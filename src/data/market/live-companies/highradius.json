@@ -1,0 +1,347 @@
+{
+  "companyId": "highradius",
+  "companyName": "HighRadius",
+  "ats": "greenhouse",
+  "slug": "highradius",
+  "tier": "MNC",
+  "sector": "Fintech SaaS",
+  "headquarters": "Houston, USA",
+  "website": "https://www.highradius.com",
+  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "liveRoleCount": 11,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-7611164003",
+      "title": "Agent Developer Test III",
+      "level": "Senior",
+      "location": "Hyderabad, Telangana, India",
+      "workplaceType": "unspecified",
+      "department": "Product & Engineering",
+      "sourceUrl": "https://www.highradius.com/about/careers-list/?gh_jid=7611164003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "19a060cda9592348f99659ca82e6c46621205a1f0d3e930658c22153e6d1d591",
+      "competencies": [
+        "java",
+        "python",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "End-to-End Testing",
+        "Integration Testing",
+        "Postman",
+        "Performance & Load Testing",
+        "CI/CD Pipelines",
+        "Jenkins",
+        "GitHub Actions",
+        "Azure",
+        "Java",
+        "Python",
+        "JavaScript",
+        "SQL",
+        "Microservices",
+        "Docker"
+      ],
+      "preferredSkills": [
+        "Machine Learning"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-7608479003",
+      "title": "Forward Deployed Architect II",
+      "level": "Staff",
+      "location": "Hyderabad, Telangana, India",
+      "workplaceType": "unspecified",
+      "department": "Consulting",
+      "sourceUrl": "https://www.highradius.com/about/careers-list/?gh_jid=7608479003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "0deda0378dbda51bdfdeb0cf020c427aa442830a8a9245220f41295b8520b458",
+      "competencies": [
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Ansible",
+        "System Design",
+        "Cross-Functional Collaboration",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-7807746003",
+      "title": "Forward Deployed Architect II",
+      "level": "Staff",
+      "location": "Hyderabad, Telangana, India",
+      "workplaceType": "unspecified",
+      "department": "Consulting",
+      "sourceUrl": "https://www.highradius.com/about/careers-list/?gh_jid=7807746003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "82efdd5778d27a000f42c7acf38a0b88820deb9a20dc7fd0a4a66da346eca618",
+      "competencies": [
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Ansible",
+        "System Design",
+        "Computer Science Fundamentals",
+        "Cross-Functional Collaboration",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-7807744003",
+      "title": "Forward Deployed Architect II",
+      "level": "Staff",
+      "location": "Hyderabad, Telangana, India",
+      "workplaceType": "unspecified",
+      "department": "Consulting",
+      "sourceUrl": "https://www.highradius.com/about/careers-list/?gh_jid=7807744003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "b1c0a3f4edabdcef73d81fc3fe0d969f0c45f3d5ccd8fdf7373211a52e203eda",
+      "competencies": [
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Ansible",
+        "System Design",
+        "Computer Science Fundamentals",
+        "Cross-Functional Collaboration",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-7601743003",
+      "title": "Forward Deployed Engineer (AP)",
+      "level": "Mid-Level",
+      "location": "Hyderabad, Telangana, India",
+      "workplaceType": "unspecified",
+      "department": "Sales",
+      "sourceUrl": "https://www.highradius.com/about/careers-list/?gh_jid=7601743003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "997a49acbf3dfa477aad158c6c40179bacec741f18ea146bcb451f833104d65e",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Natural Language Processing"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-7565703003",
+      "title": "Forward Deployed Engineer (Expansion)",
+      "level": "Mid-Level",
+      "location": "Hyderabad, Telangana, India",
+      "workplaceType": "unspecified",
+      "department": "Sales",
+      "sourceUrl": "https://www.highradius.com/about/careers-list/?gh_jid=7565703003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "61c54d58e84f0eca35f66d35a102806fb0bd0d4fcebcc8e3cb15d65adfdafcc2",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Natural Language Processing"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-7705552003",
+      "title": "Forward Deployed Engineer II",
+      "level": "Mid-Level",
+      "location": "Hyderabad, Telangana, India",
+      "workplaceType": "unspecified",
+      "department": "Sales",
+      "sourceUrl": "https://www.highradius.com/about/careers-list/?gh_jid=7705552003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "60c95dc5d60876cd3fb271989768d0adefa96d9da5dbee208c136af8a65100a8",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Natural Language Processing"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-7490280003",
+      "title": "Java Architect",
+      "level": "Staff",
+      "location": "Hyderabad, Telangana, India",
+      "workplaceType": "unspecified",
+      "department": "Product & Engineering",
+      "sourceUrl": "https://www.highradius.com/about/careers-list/?gh_jid=7490280003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "4c6c40489e6fc20ca41b58e6fd97bd9d5fa97aa83434bbf2c7d7edb87ba253f8",
+      "competencies": [
+        "java",
+        "aws",
+        "ml",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "Machine Learning",
+        "Spring Boot",
+        "MySQL",
+        "Elasticsearch",
+        "AWS",
+        "System Design"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree"
+      }
+    },
+    {
+      "id": "gh-8196368003",
+      "title": "Senior Architect",
+      "level": "Staff",
+      "location": "Hyderabad, Telangana, India",
+      "workplaceType": "unspecified",
+      "department": "Product & Engineering",
+      "sourceUrl": "https://www.highradius.com/about/careers-list/?gh_jid=8196368003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "1234e8a04803988d5825f200cd2348f8ff1ba63ca823a2312eb29b0493a9783d",
+      "competencies": [
+        "java",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Feature Engineering",
+        "System Design",
+        "Microservices",
+        "Clean Architecture",
+        "Object-Oriented Design",
+        "Database Transactions",
+        "Security Compliance",
+        "High Availability & Fault Tolerance",
+        "PostgreSQL",
+        "MySQL",
+        "Distributed Systems",
+        "Kafka",
+        "Redis",
+        "Java",
+        "Spring Boot"
+      ],
+      "facts": {
+        "yearsMin": 12,
+        "yearsMax": 16
+      }
+    },
+    {
+      "id": "gh-8196365003",
+      "title": "Senior Architect",
+      "level": "Staff",
+      "location": "Hyderabad, Telangana, India",
+      "workplaceType": "unspecified",
+      "department": "Product & Engineering",
+      "sourceUrl": "https://www.highradius.com/about/careers-list/?gh_jid=8196365003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "ac495b0ae2fe1e8eac98118e17cc823150c2950e32670cacee943292a06fd095",
+      "competencies": [
+        "java",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Feature Engineering",
+        "System Design",
+        "Microservices",
+        "Clean Architecture",
+        "Object-Oriented Design",
+        "Database Transactions",
+        "Security Compliance",
+        "High Availability & Fault Tolerance",
+        "PostgreSQL",
+        "MySQL",
+        "Distributed Systems",
+        "Kafka",
+        "Redis",
+        "Java",
+        "Spring Boot"
+      ],
+      "facts": {
+        "yearsMin": 12,
+        "yearsMax": 16
+      }
+    },
+    {
+      "id": "gh-8200225003",
+      "title": "Senior Web Developer",
+      "level": "Senior",
+      "location": "Hyderabad, Telangana, India",
+      "workplaceType": "unspecified",
+      "department": "Marketing",
+      "sourceUrl": "https://www.highradius.com/about/careers-list/?gh_jid=8200225003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "5814d58d0b4e48076994aefe71e3581a45f879e5494091a2899b79cac93e6858",
+      "competencies": [
+        "react",
+        "typescript",
+        "aws",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Search Engine Optimization",
+        "AWS",
+        "Web Performance Optimization",
+        "PHP",
+        "Object-Oriented Programming",
+        "MySQL",
+        "SQL",
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Tailwind CSS",
+        "React",
+        "Next.js",
+        "Linux",
+        "GraphQL"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "yearsMax": 8
+      }
+    }
+  ]
+}

@@ -1,0 +1,326 @@
+{
+  "companyId": "towerresearch",
+  "companyName": "Tower Research Capital",
+  "ats": "greenhouse",
+  "slug": "towerresearchcapital",
+  "tier": "MNC",
+  "sector": "Quantitative Trading",
+  "headquarters": "New York, USA",
+  "website": "https://www.tower-research.com",
+  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "liveRoleCount": 9,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-8486702",
+      "title": "Hardware Engineer III",
+      "level": "Senior",
+      "location": "Gurgaon",
+      "workplaceType": "unspecified",
+      "department": "Market Access",
+      "sourceUrl": "https://www.tower-research.com/open-positions/?gh_jid=8486702",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "640aea9c3139381f1b848c603b5159749fc11d09831a665b18c8613007d313c9",
+      "competencies": [
+        "python",
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "System Design",
+        "Linux",
+        "Shell Scripting",
+        "Python",
+        "C",
+        "C++"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "yearsMax": 10
+      }
+    },
+    {
+      "id": "gh-7746119",
+      "title": "Information Security Engineer III",
+      "level": "Senior",
+      "location": "Gurgaon",
+      "workplaceType": "unspecified",
+      "department": "Information Security and Enterprise Engineering",
+      "sourceUrl": "https://www.tower-research.com/open-positions/?gh_jid=7746119",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "41ffbee0850b7220e862a05001ba0b81f6bd483818ce4317b6ff2318b3f55419",
+      "competencies": [
+        "python",
+        "aws",
+        "ml",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "System Design",
+        "Python",
+        "Shell Scripting",
+        "AWS",
+        "Cybersecurity",
+        "Linux",
+        "OAuth2 & JWT",
+        "Web Security & OWASP",
+        "C++",
+        "Root Cause Analysis & Debugging",
+        "Jira",
+        "Jira & Agile"
+      ],
+      "facts": {
+        "yearsMin": 5
+      }
+    },
+    {
+      "id": "gh-4357723",
+      "title": "Low Latency Developer",
+      "level": "Mid-Level",
+      "location": "Gurgaon",
+      "workplaceType": "unspecified",
+      "department": "Quantitative Research & Trading",
+      "sourceUrl": "https://www.tower-research.com/open-positions/?gh_jid=4357723",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "e822f8d139b82a7dd94f8d3c71f23bc4bd032041afdea60ca731640f55d64a5f",
+      "competencies": [
+        "python",
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "System Design",
+        "C++",
+        "Linux",
+        "Python",
+        "Computer Science Fundamentals",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 5,
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-8036383",
+      "title": "Platform as a Service Engineer",
+      "level": "Mid-Level",
+      "location": "Gurgaon",
+      "workplaceType": "unspecified",
+      "department": "Infrastructure Engineering",
+      "sourceUrl": "https://www.tower-research.com/open-positions/?gh_jid=8036383",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "7c14ca02c2a69a8fc42c454ae0fc64bee20386d2b19c8d814c79f0e297c4ccff",
+      "competencies": [
+        "python",
+        "golang",
+        "kubernetes",
+        "ml",
+        "devops",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "System Design",
+        "Kubernetes",
+        "Python",
+        "Rust",
+        "Go",
+        "C++",
+        "Linux",
+        "Terraform",
+        "Ansible",
+        "Prometheus",
+        "Distributed Systems",
+        "Kafka",
+        "Networking Protocols",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 7,
+        "degree": "PhD"
+      }
+    },
+    {
+      "id": "gh-6629676",
+      "title": "Python Developer",
+      "level": "Mid-Level",
+      "location": "Gurgaon",
+      "workplaceType": "unspecified",
+      "department": "Quantitative Research & Trading",
+      "sourceUrl": "https://www.tower-research.com/open-positions/?gh_jid=6629676",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "d02fee6878f148cdf8438b9deba14d8634f9082c6b52ed57eddca19590329da6",
+      "competencies": [
+        "python",
+        "ml",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "Machine Learning",
+        "System Design",
+        "ETL Pipelines",
+        "Pandas",
+        "Linux",
+        "C++",
+        "CI/CD Pipelines",
+        "Elasticsearch",
+        "Prometheus"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 5
+      }
+    },
+    {
+      "id": "gh-7102180",
+      "title": "Quantitative Developer",
+      "level": "Unspecified",
+      "location": "Gurgaon",
+      "workplaceType": "unspecified",
+      "department": "Quantitative Research & Trading",
+      "sourceUrl": "https://www.tower-research.com/open-positions/?gh_jid=7102180",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "d16cde25bed50b0486ecbbb0f38257561da0f16a2421d331ce0aed81676a13c2",
+      "competencies": [
+        "python",
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "System Design",
+        "C++",
+        "Linux",
+        "Python",
+        "Computer Science Fundamentals",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-8312239",
+      "title": "Reliability Engineer II",
+      "level": "Mid-Level",
+      "location": "Gurgaon",
+      "workplaceType": "unspecified",
+      "department": "Post-Trade ",
+      "sourceUrl": "https://www.tower-research.com/open-positions/?gh_jid=8312239",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "4a9e67ae53a263b2791a8994936b39640aa25faedd9121f19ea031e7f4612b15",
+      "competencies": [
+        "java",
+        "python",
+        "ml",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "System Design",
+        "Java",
+        "Python",
+        "Linux",
+        "Shell Scripting",
+        "SQL",
+        "MySQL",
+        "PostgreSQL",
+        "MongoDB",
+        "Elasticsearch",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "yearsMax": 6
+      }
+    },
+    {
+      "id": "gh-8232832",
+      "title": "Software Engineer II",
+      "level": "Mid-Level",
+      "location": "Gurgaon",
+      "workplaceType": "unspecified",
+      "department": "Core AI and Machine Learning",
+      "sourceUrl": "https://www.tower-research.com/open-positions/?gh_jid=8232832",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "2f2581aa8a68d981d4382669bb3f46cff641310d48973f5a4c00b20224583c7b",
+      "competencies": [
+        "python",
+        "ml",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "System Design",
+        "ETL Pipelines",
+        "Deep Learning",
+        "Python",
+        "PyTorch",
+        "TensorFlow",
+        "Git",
+        "CI/CD Pipelines",
+        "MLOps",
+        "Linux",
+        "SQL",
+        "Shell Scripting"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "yearsMax": 6,
+        "degree": "PhD"
+      }
+    },
+    {
+      "id": "gh-8286542",
+      "title": "Systems Engineer III",
+      "level": "Senior",
+      "location": "Gurgaon",
+      "workplaceType": "unspecified",
+      "department": "Information Security and Enterprise Engineering",
+      "sourceUrl": "https://www.tower-research.com/open-positions/?gh_jid=8286542",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "fd005e0d035ef9a0802808caec3aa6a17be8f88b849f581ae901ec09820fa6a3",
+      "competencies": [
+        "python",
+        "ml",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "System Design",
+        "Operating Systems",
+        "Networking Protocols",
+        "Ansible",
+        "Python",
+        "Cybersecurity",
+        "Linux",
+        "Root Cause Analysis & Debugging",
+        "Jira & Agile",
+        "Jira"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "yearsMax": 6
+      }
+    }
+  ]
+}

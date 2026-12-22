@@ -1,0 +1,1729 @@
+{
+  "companyId": "highlevel",
+  "companyName": "HighLevel",
+  "ats": "lever",
+  "slug": "gohighlevel",
+  "tier": "MNC",
+  "sector": "Marketing SaaS",
+  "headquarters": "Dallas, USA",
+  "website": "https://www.gohighlevel.com",
+  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "liveRoleCount": 41,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "lever-ea8ed99e-59bf-4c23-8cb6-71609f2d9313",
+      "title": "Director, Cloud Infrastructure",
+      "level": "Director / Leadership",
+      "location": "India",
+      "workplaceType": "remote",
+      "team": "Platform",
+      "department": "Platform",
+      "sourceUrl": "https://jobs.lever.co/gohighlevel/ea8ed99e-59bf-4c23-8cb6-71609f2d9313",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "6b0eb19f2c6cc4ecb8234d2c565404bc13579a175bb8df9ad6eb6eb51b9625bf",
+      "competencies": [
+        "aws",
+        "kubernetes",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "Microservices",
+        "System Design",
+        "Cloud Architecture",
+        "GCP",
+        "CI/CD Pipelines",
+        "Site Reliability Engineering",
+        "Cloud Cost Optimization",
+        "Terraform",
+        "High Availability & Fault Tolerance",
+        "Grafana",
+        "AWS",
+        "Cybersecurity",
+        "Kubernetes",
+        "Distributed Systems"
+      ],
+      "facts": {
+        "yearsMin": 14,
+        "degree": "Bachelor’s degree",
+        "employment": "Employee India"
+      }
+    },
+    {
+      "id": "lever-03c20542-a178-4162-89f2-8feccd658d82",
+      "title": "Engineering Manager - I",
+      "level": "Engineering Manager",
+      "location": "India",
+      "workplaceType": "remote",
+      "team": "Engineering-Commerce",
+      "department": "Commerce",
+      "sourceUrl": "https://jobs.lever.co/gohighlevel/03c20542-a178-4162-89f2-8feccd658d82",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "741a02e8321d24c4432f4a9294f3272830dababe6921c0b1f2675ee839b02ca7",
+      "competencies": [
+        "golang",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "Microservices",
+        "System Design",
+        "Distributed Systems",
+        "Go",
+        "High Availability & Fault Tolerance",
+        "Message Queuing Patterns",
+        "gRPC",
+        "Contract Testing",
+        "Kubernetes",
+        "GCP",
+        "Redis",
+        "MongoDB",
+        "Serverless Databases",
+        "Real-Time Analytics"
+      ],
+      "facts": {
+        "yearsMin": 8
+      }
+    },
+    {
+      "id": "lever-13a4725e-8511-47f6-a0b6-3db420ad5930",
+      "title": "Engineering Manager II - Custom Objects Team",
+      "level": "Engineering Manager",
+      "location": "India",
+      "workplaceType": "remote",
+      "team": "CRM & Automation",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/gohighlevel/13a4725e-8511-47f6-a0b6-3db420ad5930",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "1cf6cbb4c35558927b85d606d55edf65a20c0baa4510e2e4a511950e0e12c6ae",
+      "competencies": [
+        "nodejs",
+        "typescript",
+        "aws",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "Microservices",
+        "System Design",
+        "Feature Engineering",
+        "Distributed Systems",
+        "Node.js",
+        "TypeScript",
+        "GCP",
+        "Serverless Databases",
+        "MongoDB",
+        "Redis",
+        "Elasticsearch",
+        "Real-Time Analytics",
+        "Prometheus",
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "employment": "Employee India"
+      }
+    },
+    {
+      "id": "lever-f7a500e3-5307-4162-ad84-a495e71a3383",
+      "title": "Engineering Manager II - Platform Backend",
+      "level": "Engineering Manager",
+      "location": "India",
+      "workplaceType": "remote",
+      "team": "Platform",
+      "department": "Platform",
+      "sourceUrl": "https://jobs.lever.co/gohighlevel/f7a500e3-5307-4162-ad84-a495e71a3383",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "3d839a8bb6556fa8e10944a6cbd3172b2036575c0914d80d78ef3e18c4268b6f",
+      "competencies": [
+        "python",
+        "nodejs",
+        "aws",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "Microservices",
+        "System Design",
+        "Distributed Systems",
+        "Prometheus",
+        "Site Reliability Engineering",
+        "Python",
+        "Node.js",
+        "GCP",
+        "AWS",
+        "Feature Engineering",
+        "High Availability & Fault Tolerance",
+        "Grafana",
+        "Elasticsearch",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "employment": "Employee India"
+      }
+    },
+    {
+      "id": "lever-ce928065-f2cf-4412-a5e7-32677e6f4e4b",
+      "title": "Full Stack Builder (Team of One)",
+      "level": "Unspecified",
+      "location": "India",
+      "workplaceType": "remote",
+      "team": "AI & Marketplace",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/gohighlevel/ce928065-f2cf-4412-a5e7-32677e6f4e4b",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "06051f4ad1b0168206eec9ff23f6ed2b44fc89f34ef241d33ad58bf6b07a80c2",
+      "competencies": [
+        "java",
+        "python",
+        "nodejs",
+        "react",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "Microservices",
+        "System Design",
+        "Grafana"
+      ],
+      "preferredSkills": [
+        "ETL Pipelines",
+        "Vue.js",
+        "Angular",
+        "Node.js",
+        "Python",
+        "Java",
+        "Statistical Analysis & A/B Testing"
+      ],
+      "facts": {
+        "employment": "Employee India"
+      }
+    },
+    {
+      "id": "lever-29c16f45-a4ca-4eb8-bc4a-1738dc9219c1",
+      "title": "Lead Engineer - AI Studio",
+      "level": "Lead",
+      "location": "India",
+      "workplaceType": "remote",
+      "team": "LeadGen",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/gohighlevel/29c16f45-a4ca-4eb8-bc4a-1738dc9219c1",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "4114c43f4dccf65e1ebfdbb1efd44fb034114de8fcd887507d71f93ce4e9c217",
+      "competencies": [
+        "golang",
+        "nodejs",
+        "react",
+        "ml",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "Microservices",
+        "System Design",
+        "React",
+        "Feature Engineering",
+        "Statistical Analysis & A/B Testing",
+        "Distributed Systems",
+        "Go",
+        "NestJS",
+        "PostgreSQL",
+        "Serverless Databases",
+        "Generative AI",
+        "Prometheus",
+        "Grafana",
+        "Distributed Tracing"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "employment": "EE Full-Time"
+      }
+    },
+    {
+      "id": "lever-4313ec17-52ae-46a7-8cad-ff9c53c7e826",
+      "title": "Lead Engineer - Payments & Commerce Platform",
+      "level": "Lead",
+      "location": "India",
+      "workplaceType": "remote",
+      "team": "Engineering-Commerce",
+      "department": "Commerce",
+      "sourceUrl": "https://jobs.lever.co/gohighlevel/4313ec17-52ae-46a7-8cad-ff9c53c7e826",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "6da11a2ef41f673dcff3e3ca478a4d98f355ef0f435f67a0a910830c175786ba",
+      "competencies": [
+        "golang",
+        "react",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "Microservices",
+        "System Design",
+        "Go",
+        "MongoDB",
+        "Serverless Databases",
+        "Real-Time Analytics",
+        "GCP",
+        "Redis",
+        "Distributed Tracing",
+        "Data Modeling",
+        "gRPC",
+        "Ansible",
+        "Message Queuing Patterns",
+        "Prometheus"
+      ],
+      "facts": {
+        "employment": "Employee India"
+      }
+    },
+    {
+      "id": "lever-13731bd7-f2e5-4017-a512-651edfc155c4",
+      "title": "Lead Engineer Fullstack (Affiliate Manager & Loyalty Program)",
+      "level": "Engineering Manager",
+      "location": "India",
+      "workplaceType": "remote",
+      "team": "LeadGen",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/gohighlevel/13731bd7-f2e5-4017-a512-651edfc155c4",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "6dcbfebb9e2004da5197f72cea09fd91cb1b0b520e76ab10ac5bd5ffa96cb172",
+      "competencies": [
+        "nodejs",
+        "react",
+        "typescript",
+        "aws",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "Microservices",
+        "System Design",
+        "CI/CD Pipelines",
+        "Node.js",
+        "TypeScript",
+        "JavaScript",
+        "MongoDB",
+        "REST APIs",
+        "Distributed Systems",
+        "Object-Oriented Design",
+        "AWS",
+        "GCP",
+        "Technical Leadership & Mentorship",
+        "Jira & Agile"
+      ],
+      "preferredSkills": [
+        "Vue.js",
+        "React",
+        "Redis",
+        "Kafka",
+        "RabbitMQ",
+        "Real-Time Analytics"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "employment": "Employee India"
+      }
+    },
+    {
+      "id": "lever-2ed5358c-1960-4063-a0ea-f5ae4207c426",
+      "title": "Lead Product Data Analyst - AI Products",
+      "level": "Lead",
+      "location": "India",
+      "workplaceType": "remote",
+      "team": "Analytics & Data Science",
+      "department": "Data",
+      "sourceUrl": "https://jobs.lever.co/gohighlevel/2ed5358c-1960-4063-a0ea-f5ae4207c426",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "5f0d46e1664ad8584cd9613cdc7046df0f4cf6f9a963851cebf133912c44ba06",
+      "competencies": [
+        "python",
+        "ml",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "Microservices",
+        "System Design",
+        "Statistical Analysis & A/B Testing",
+        "SQL",
+        "Python",
+        "Snowflake",
+        "Data Warehousing"
+      ],
+      "preferredSkills": [
+        "Machine Learning"
+      ],
+      "facts": {
+        "employment": "Employee India"
+      }
+    },
+    {
+      "id": "lever-b14addba-e132-4dfa-ba07-f69455ac13ae",
+      "title": "Lead SDET - AI",
+      "level": "Lead",
+      "location": "India",
+      "workplaceType": "remote",
+      "team": "SDET",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/gohighlevel/b14addba-e132-4dfa-ba07-f69455ac13ae",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "f1c349c476099c73a56de703fdb5d309d33cc14ae2f2a758d072d14a90c74a8c",
+      "competencies": [
+        "aws",
+        "ml",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "Microservices",
+        "System Design",
+        "Generative AI"
+      ],
+      "preferredSkills": [
+        "CI/CD Pipelines",
+        "AWS",
+        "GCP",
+        "Azure",
+        "MLOps"
+      ],
+      "facts": {
+        "yearsMin": 7,
+        "employment": "Employee India"
+      }
+    },
+    {
+      "id": "lever-ec11cca8-6c38-4ab0-bf5d-7f1d20e3caee",
+      "title": "Lead SDET - Performance Testing",
+      "level": "Lead",
+      "location": "India",
+      "workplaceType": "remote",
+      "team": "SDET",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/gohighlevel/ec11cca8-6c38-4ab0-bf5d-7f1d20e3caee",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "4098608ee5eb44f66ff58a01e5b18934cf691b4022913608bb7a9ce3c8653f97",
+      "competencies": [
+        "java",
+        "python",
+        "nodejs",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "Microservices",
+        "System Design",
+        "Kubernetes",
+        "CI/CD Pipelines",
+        "Prometheus",
+        "Distributed Systems",
+        "Performance & Load Testing",
+        "Python",
+        "JavaScript",
+        "TypeScript",
+        "Java",
+        "Grafana",
+        "Distributed Tracing",
+        "Node.js"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "employment": "Employee India"
+      }
+    },
+    {
+      "id": "lever-f48eefac-a6f1-4fdf-9480-96ce03aecd29",
+      "title": "Lead Security Engineer - Penetration Testing & AI Security",
+      "level": "Lead",
+      "location": "India",
+      "workplaceType": "remote",
+      "team": "Cyber Security",
+      "department": "IT & Security",
+      "sourceUrl": "https://jobs.lever.co/gohighlevel/f48eefac-a6f1-4fdf-9480-96ce03aecd29",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "74c6a79d93990b768e17d1e9ca861bc4142aa48d35c4e5d6f6516ab3f206bd22",
+      "competencies": [
+        "python",
+        "golang",
+        "typescript",
+        "kubernetes",
+        "ml",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Web Security & OWASP",
+        "Operating Systems",
+        "Microservices",
+        "System Design",
+        "DevSecOps",
+        "Cybersecurity",
+        "OAuth2 & JWT",
+        "CI/CD Pipelines",
+        "Vulnerability Scanning",
+        "Terraform",
+        "Generative AI",
+        "Machine Learning",
+        "ETL Pipelines",
+        "Ansible",
+        "Docker"
+      ],
+      "preferredSkills": [
+        "Feature Engineering"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "employment": "EE Full-Time"
+      }
+    },
+    {
+      "id": "lever-7dd65f11-f2f6-43fd-bff4-da44f959a47c",
+      "title": "Lead/Staff Engineer - Applied AI",
+      "level": "Staff",
+      "location": "India",
+      "workplaceType": "remote",
+      "team": "AI & Marketplace",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/gohighlevel/7dd65f11-f2f6-43fd-bff4-da44f959a47c",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "42c7ab16938866267ca2935c18e70089c3b996f16c710750cf1f89445d5eed23",
+      "competencies": [
+        "python",
+        "typescript",
+        "aws",
+        "ml",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "Microservices",
+        "System Design",
+        "Generative AI",
+        "Statistical Analysis & A/B Testing",
+        "Machine Learning",
+        "Natural Language Processing",
+        "Vector Search & Embeddings",
+        "GCP",
+        "AWS",
+        "PyTorch",
+        "MLOps",
+        "LangChain",
+        "Python",
+        "CI/CD Pipelines"
+      ],
+      "facts": {
+        "yearsMin": 9,
+        "employment": "Employee India"
+      }
+    },
+    {
+      "id": "lever-13cbdf7e-ec82-4a0f-aec1-3bc55add776d",
+      "title": "Principal Product Manager - Conversation AI",
+      "level": "Principal",
+      "location": "India",
+      "workplaceType": "remote",
+      "team": "Product Management",
+      "department": "Product",
+      "sourceUrl": "https://jobs.lever.co/gohighlevel/13cbdf7e-ec82-4a0f-aec1-3bc55add776d",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "b6c0894ab0e375581c6a247c8b757bf7866ef6727368f0de904e6cbf668e1654",
+      "competencies": [
+        "ml",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "Microservices",
+        "System Design",
+        "Prometheus",
+        "Generative AI"
+      ],
+      "preferredSkills": [
+        "Grafana",
+        "Feature Engineering"
+      ],
+      "facts": {
+        "yearsMin": 12,
+        "employment": "Employee India"
+      }
+    },
+    {
+      "id": "lever-fc267177-ceaf-46c5-b7e8-d96098f47782",
+      "title": "Principal Product Manager - Knowledge Bases & Ask AI",
+      "level": "Principal",
+      "location": "India",
+      "workplaceType": "remote",
+      "team": "Product Management",
+      "department": "Product",
+      "sourceUrl": "https://jobs.lever.co/gohighlevel/fc267177-ceaf-46c5-b7e8-d96098f47782",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "64828b97d84f17c42dd58326f02553e48533e4165a2ec9e4d3bcb4c093e09800",
+      "competencies": [
+        "typescript",
+        "ml",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "Microservices",
+        "System Design",
+        "Prometheus",
+        "Data Structures",
+        "Generative AI"
+      ],
+      "preferredSkills": [
+        "JavaScript",
+        "SQL",
+        "Grafana",
+        "Feature Engineering"
+      ],
+      "facts": {
+        "yearsMin": 12,
+        "employment": "Employee India"
+      }
+    },
+    {
+      "id": "lever-7d3eed7a-fbd5-4ec2-a087-890300efaf6a",
+      "title": "Principal Product Manager - Voice AI",
+      "level": "Principal",
+      "location": "India",
+      "workplaceType": "remote",
+      "team": "Product Management",
+      "department": "Product",
+      "sourceUrl": "https://jobs.lever.co/gohighlevel/7d3eed7a-fbd5-4ec2-a087-890300efaf6a",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "066fb3cc5ab1a96424f0253ce0d4ca357f3282fd8bde675776ecd5018d470cda",
+      "competencies": [
+        "ml",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "Microservices",
+        "System Design",
+        "Prometheus",
+        "Generative AI"
+      ],
+      "preferredSkills": [
+        "Grafana",
+        "Feature Engineering"
+      ],
+      "facts": {
+        "yearsMin": 12,
+        "employment": "Employee India"
+      }
+    },
+    {
+      "id": "lever-01aa8ff3-d250-40a1-89e2-5341f66f1a36",
+      "title": "Product Solution Engineer",
+      "level": "Mid-Level",
+      "location": "India",
+      "workplaceType": "remote",
+      "team": "SDET",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/gohighlevel/01aa8ff3-d250-40a1-89e2-5341f66f1a36",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "86cc36a0db0cd27a1f15a38872d4445f2726cf10f5b9dbf16c86ac0eab50c7e6",
+      "competencies": [
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "Microservices",
+        "System Design",
+        "SQL",
+        "Integration Testing",
+        "Postman",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "yearsMax": 4,
+        "degree": "Bachelor’s degree",
+        "employment": "Employee India"
+      }
+    },
+    {
+      "id": "lever-6311f25e-fb4c-4700-b3ee-3ba813b05231",
+      "title": "Senior SDE (Full Stack - Backend Heavy)",
+      "level": "Senior",
+      "location": "India",
+      "workplaceType": "remote",
+      "team": "Technology Exec Office",
+      "department": "Technology Exec Office",
+      "sourceUrl": "https://jobs.lever.co/gohighlevel/6311f25e-fb4c-4700-b3ee-3ba813b05231",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "1811a89c5f7983eb4fff901f2567268c0a776d39ed1812df0d9381fa805316ab",
+      "competencies": [
+        "nodejs",
+        "typescript",
+        "aws",
+        "databases",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "Microservices",
+        "System Design",
+        "Statistical Analysis & A/B Testing",
+        "Node.js",
+        "NestJS",
+        "Serverless Databases",
+        "PostgreSQL",
+        "Elasticsearch",
+        "Redis",
+        "GCP",
+        "Serverless",
+        "REST APIs",
+        "Data Modeling",
+        "Security Compliance"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "employment": "Employee India"
+      }
+    },
+    {
+      "id": "lever-b5070476-0bfd-45c8-b0f6-b7aad6d8e68e",
+      "title": "Senior SDE (Full Stack - Frontend Heavy ) (Special Projects)",
+      "level": "Senior",
+      "location": "India",
+      "workplaceType": "remote",
+      "team": "Technology Exec Office",
+      "department": "Technology Exec Office",
+      "sourceUrl": "https://jobs.lever.co/gohighlevel/b5070476-0bfd-45c8-b0f6-b7aad6d8e68e",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "5f91a9979e28e359d2698ede940c48886698c22e941644d5ed93947f796c2a68",
+      "competencies": [
+        "nodejs",
+        "react",
+        "typescript",
+        "aws",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "Microservices",
+        "System Design",
+        "Grafana",
+        "Vue.js",
+        "TypeScript",
+        "Statistical Analysis & A/B Testing",
+        "Node.js",
+        "NestJS",
+        "Serverless Databases",
+        "PostgreSQL",
+        "Elasticsearch",
+        "Redis",
+        "JavaScript",
+        "HTML5"
+      ],
+      "preferredSkills": [
+        "Design Systems",
+        "GCP",
+        "Serverless",
+        "End-to-End Testing"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "employment": "Employee India"
+      }
+    },
+    {
+      "id": "lever-13c8402f-8cf0-4b09-b666-43e71b8b525e",
+      "title": "Software Development Engineer - Backend",
+      "level": "Mid-Level",
+      "location": "India",
+      "workplaceType": "remote",
+      "team": "Engineering-Commerce",
+      "department": "Commerce",
+      "sourceUrl": "https://jobs.lever.co/gohighlevel/13c8402f-8cf0-4b09-b666-43e71b8b525e",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "e45ccb62f5e3918f5129dd16f86a72f2dfb393d1f66a21f6c5f35fe62b17af6b",
+      "competencies": [
+        "golang",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "Microservices",
+        "System Design",
+        "Enterprise Integration Patterns",
+        "Distributed Tracing",
+        "GCP",
+        "CI/CD Pipelines",
+        "PostgreSQL",
+        "Kafka",
+        "Distributed Systems",
+        "Message Queuing Patterns",
+        "Kubernetes",
+        "Data Modeling",
+        "Go",
+        "Real-Time Analytics"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "employment": "Employee India"
+      }
+    },
+    {
+      "id": "lever-92002249-671d-4d08-96b0-e87c1d6082cb",
+      "title": "Software Development Engineer II - CRM",
+      "level": "Mid-Level",
+      "location": "India",
+      "workplaceType": "remote",
+      "team": "CRM & Automation",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/gohighlevel/92002249-671d-4d08-96b0-e87c1d6082cb",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "d49b32bace319156165f5d5dc5f9a75934cb1809f461998a3b49bf60ea7c5c0e",
+      "competencies": [
+        "golang",
+        "nodejs",
+        "react",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "Microservices",
+        "System Design",
+        "Node.js",
+        "Go",
+        "SQL",
+        "Vue.js",
+        "State Management",
+        "Kafka",
+        "RabbitMQ",
+        "Message Queuing Patterns",
+        "Distributed Systems",
+        "Redis",
+        "TypeScript",
+        "Tailwind CSS"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "employment": "Employee India"
+      }
+    },
+    {
+      "id": "lever-e5334935-0cf7-4c61-9a3e-77cf7eb1848f",
+      "title": "Software Development Engineer II (Frontend) - Opportunities",
+      "level": "Mid-Level",
+      "location": "India",
+      "workplaceType": "remote",
+      "team": "CRM & Automation",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/gohighlevel/e5334935-0cf7-4c61-9a3e-77cf7eb1848f",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "bd3725647fb2022ffcc9f23f1ae077b858393e67425fdac736a4ce548332f741",
+      "competencies": [
+        "nodejs",
+        "react",
+        "typescript",
+        "databases",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "Microservices",
+        "System Design",
+        "Vue.js",
+        "Web Performance Optimization",
+        "NestJS",
+        "JavaScript",
+        "TypeScript",
+        "React",
+        "REST APIs",
+        "Node.js",
+        "CSS3"
+      ],
+      "preferredSkills": [
+        "WebSockets",
+        "End-to-End Testing",
+        "MongoDB",
+        "Redis",
+        "Zero Trust Security",
+        "Jira & Agile"
+      ],
+      "facts": {
+        "employment": "Employee India"
+      }
+    },
+    {
+      "id": "lever-254ef24c-ff4b-42c9-8b43-603e55e650a3",
+      "title": "Software Development Engineer II (Fullstack) - Contacts",
+      "level": "Mid-Level",
+      "location": "India",
+      "workplaceType": "remote",
+      "team": "CRM & Automation",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/gohighlevel/254ef24c-ff4b-42c9-8b43-603e55e650a3",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "35895048c7a66bd345f64e04152c68aaae649f04af3a3a5fbf37602b7aa3cffd",
+      "competencies": [
+        "nodejs",
+        "react",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "Microservices",
+        "System Design",
+        "Node.js",
+        "TypeScript",
+        "NestJS",
+        "REST APIs",
+        "Vue.js",
+        "Prometheus",
+        "JavaScript",
+        "React",
+        "Angular",
+        "Git",
+        "CI/CD Pipelines",
+        "Technical Leadership & Mentorship"
+      ],
+      "preferredSkills": [
+        "Redux",
+        "MongoDB",
+        "Serverless Databases",
+        "Redis",
+        "Elasticsearch",
+        "Docker",
+        "Kubernetes",
+        "GCP"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "employment": "Employee India"
+      }
+    },
+    {
+      "id": "lever-2e98a975-95da-4d26-b3b6-a0708fbcee42",
+      "title": "Software Development Engineer III (Backend) - Contacts",
+      "level": "Senior",
+      "location": "India",
+      "workplaceType": "remote",
+      "team": "CRM & Automation",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/gohighlevel/2e98a975-95da-4d26-b3b6-a0708fbcee42",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "58e275606b1270273ca0fdd8b3f1d1ffe8badda50683964a560ef54985a659ff",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "nodejs",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "Microservices",
+        "System Design",
+        "Prometheus",
+        "TypeScript",
+        "Node.js",
+        "JavaScript",
+        "Go",
+        "Java",
+        "Python",
+        "C#",
+        "Distributed Systems",
+        "Data Modeling",
+        "Caching Strategies",
+        "Docker"
+      ],
+      "preferredSkills": [
+        "Kafka",
+        "Redis",
+        "Kubernetes"
+      ],
+      "facts": {
+        "employment": "Employee India"
+      }
+    },
+    {
+      "id": "lever-a718fab2-3fc6-4acd-b364-883f5fc59cac",
+      "title": "Software Development Engineer III (CRM - Opportunities - AI)",
+      "level": "Senior",
+      "location": "India",
+      "workplaceType": "remote",
+      "team": "CRM & Automation",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/gohighlevel/a718fab2-3fc6-4acd-b364-883f5fc59cac",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "3c6629fc31d40cd43d409c6bbdde7cb57cfda3c319c1d6cf0fb6f8bde0f4e5b4",
+      "competencies": [
+        "golang",
+        "nodejs",
+        "react",
+        "ml",
+        "databases",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "Microservices",
+        "System Design",
+        "Machine Learning",
+        "Distributed Systems",
+        "Message Queuing Patterns",
+        "Concurrency & Multithreading",
+        "Vue.js",
+        "Data Modeling",
+        "SQL",
+        "REST APIs",
+        "Node.js"
+      ],
+      "preferredSkills": [
+        "Kafka",
+        "Redis",
+        "MongoDB",
+        "PostgreSQL",
+        "Elasticsearch",
+        "Real-Time Analytics",
+        "NestJS",
+        "Go",
+        "Zero Trust Security"
+      ],
+      "facts": {
+        "employment": "Employee India"
+      }
+    },
+    {
+      "id": "lever-ab0b9373-1219-4194-ae9a-6bdf50891749",
+      "title": "Software Development Engineer III (CRM - Opportunities)",
+      "level": "Senior",
+      "location": "India",
+      "workplaceType": "remote",
+      "team": "CRM & Automation",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/gohighlevel/ab0b9373-1219-4194-ae9a-6bdf50891749",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "13376e7a928e32cdec4d8f6256b3e3c0391e53bac5be2c7fc737ce4163aa1f73",
+      "competencies": [
+        "nodejs",
+        "react",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "Microservices",
+        "System Design",
+        "Distributed Systems",
+        "Message Queuing Patterns",
+        "Concurrency & Multithreading",
+        "Vue.js",
+        "Data Modeling",
+        "SQL",
+        "REST APIs",
+        "Node.js",
+        "Kafka",
+        "Redis",
+        "MongoDB",
+        "PostgreSQL"
+      ],
+      "facts": {
+        "employment": "Employee India"
+      }
+    },
+    {
+      "id": "lever-5d01c8a3-1f6b-479e-828e-3bce3fab65c2",
+      "title": "Sr. People Technology Lead",
+      "level": "Lead",
+      "location": "India",
+      "workplaceType": "remote",
+      "team": "People Technology",
+      "department": "People",
+      "sourceUrl": "https://jobs.lever.co/gohighlevel/5d01c8a3-1f6b-479e-828e-3bce3fab65c2",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "fb42122bacf87e617f225e408b695709337fe3f201b6a72b7462c9b9a7df65eb",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "Microservices",
+        "System Design",
+        "Feature Engineering",
+        "Enterprise Integration Patterns"
+      ],
+      "facts": {
+        "employment": "Employee India"
+      }
+    },
+    {
+      "id": "lever-39718784-e43b-43b6-9fee-5a33975e7640",
+      "title": "Sr. SDE - Platform",
+      "level": "Senior",
+      "location": "India",
+      "workplaceType": "remote",
+      "team": "CRM & Automation",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/gohighlevel/39718784-e43b-43b6-9fee-5a33975e7640",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "90ac15ec19b6581df3534c12dc23ef73237684fe89ce3e109d272b058173557a",
+      "competencies": [
+        "golang",
+        "nodejs",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "Microservices",
+        "System Design",
+        "GCP",
+        "Redis",
+        "High Availability & Fault Tolerance",
+        "Node.js",
+        "MongoDB",
+        "Serverless Databases",
+        "Caching Strategies",
+        "Grafana",
+        "Message Queuing Patterns",
+        "TypeScript",
+        "Real-Time Analytics",
+        "Elasticsearch"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "employment": "Employee India"
+      }
+    },
+    {
+      "id": "lever-9b47be08-219e-4c47-94cb-8a915cdfcab8",
+      "title": "Sr. SDE - Ticketing (Fullstack)",
+      "level": "Senior",
+      "location": "India",
+      "workplaceType": "remote",
+      "team": "CRM & Automation",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/gohighlevel/9b47be08-219e-4c47-94cb-8a915cdfcab8",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "58d6fece0a1ea6fe0d3d3743a7b7d7248596babc35aaa8d3e8ef7196378e2637",
+      "competencies": [
+        "golang",
+        "nodejs",
+        "react",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "Microservices",
+        "System Design",
+        "Go",
+        "Vue.js",
+        "GCP",
+        "Node.js",
+        "MongoDB",
+        "Serverless Databases",
+        "Redis",
+        "Site Reliability Engineering",
+        "Grafana",
+        "AWS",
+        "TypeScript",
+        "Kubernetes"
+      ],
+      "preferredSkills": [
+        "Prometheus",
+        "Distributed Tracing",
+        "Real-Time Analytics",
+        "Elasticsearch",
+        "Zero Trust Security",
+        "Helm",
+        "CI/CD Pipelines",
+        "Jenkins",
+        "WebSockets"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "employment": "Employee India"
+      }
+    },
+    {
+      "id": "lever-225f9dfc-2b20-45a3-a315-ac248b314c9c",
+      "title": "Sr. SDE (Email)",
+      "level": "Senior",
+      "location": "India",
+      "workplaceType": "remote",
+      "team": "LeadGen",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/gohighlevel/225f9dfc-2b20-45a3-a315-ac248b314c9c",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "d6621dd95d0c6b50cb72c734d4c24ba0aa739592600936f1323ccefdbcabccbe",
+      "competencies": [
+        "golang",
+        "nodejs",
+        "react",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "Microservices",
+        "System Design",
+        "Vue.js",
+        "Node.js",
+        "NestJS",
+        "Grafana",
+        "Web Performance Optimization",
+        "State Management",
+        "Redis",
+        "Real-Time Analytics",
+        "MongoDB",
+        "Serverless Databases",
+        "Natural Language Processing",
+        "Unit Testing"
+      ],
+      "preferredSkills": [
+        "Go",
+        "ETL Pipelines"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "Employee India"
+      }
+    },
+    {
+      "id": "lever-aa1ac843-c6a4-471f-8783-de8089e9d325",
+      "title": "Sr. SDE (Fullstack ) - Workflows",
+      "level": "Senior",
+      "location": "India",
+      "workplaceType": "remote",
+      "team": "CRM & Automation",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/gohighlevel/aa1ac843-c6a4-471f-8783-de8089e9d325",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "663f57c681401fc90fb23eab21422d2ac099463f5c03f4a2e038ff5c7a8c23ac",
+      "competencies": [
+        "nodejs",
+        "react",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "Microservices",
+        "System Design",
+        "Feature Engineering",
+        "Node.js",
+        "Vue.js",
+        "CI/CD Pipelines",
+        "Docker",
+        "REST APIs",
+        "MongoDB",
+        "Serverless Databases",
+        "Kubernetes",
+        "GCP",
+        "Grafana",
+        "End-to-End Testing"
+      ],
+      "preferredSkills": [
+        "Kafka",
+        "RabbitMQ"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "yearsMax": 5,
+        "employment": "Employee India"
+      }
+    },
+    {
+      "id": "lever-1690c983-943c-4eb9-b9dc-0fef04118442",
+      "title": "Sr. SDET Manager - Email Systems",
+      "level": "Engineering Manager",
+      "location": "India",
+      "workplaceType": "remote",
+      "team": "SDET",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/gohighlevel/1690c983-943c-4eb9-b9dc-0fef04118442",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "6f67590af4a3d06f1ea14cea11b7f2d7b84d9a36dd6e79f7a2ec993827804b55",
+      "competencies": [
+        "java",
+        "python",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "ml",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "Microservices",
+        "System Design",
+        "CI/CD Pipelines",
+        "Prometheus",
+        "Machine Learning",
+        "End-to-End Testing",
+        "Java",
+        "Python",
+        "JavaScript",
+        "TypeScript",
+        "Jenkins",
+        "GitHub Actions",
+        "Docker",
+        "Kubernetes"
+      ],
+      "preferredSkills": [
+        "Continuous Delivery",
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "employment": "Employee India"
+      }
+    },
+    {
+      "id": "lever-d541f10d-0202-4327-a229-625f95843189",
+      "title": "Sr.SDE - Users",
+      "level": "Senior",
+      "location": "India",
+      "workplaceType": "remote",
+      "team": "CRM & Automation",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/gohighlevel/d541f10d-0202-4327-a229-625f95843189",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "df2971a71f2def2133c9e50aa0e04d7ca2d2226ef5633607b812175909ab3a2d",
+      "competencies": [
+        "nodejs",
+        "typescript",
+        "aws",
+        "databases",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "Microservices",
+        "System Design",
+        "OAuth2 & JWT",
+        "TypeScript",
+        "JavaScript",
+        "AWS",
+        "MongoDB",
+        "Serverless Databases",
+        "SQL",
+        "Elasticsearch",
+        "Security Compliance",
+        "Caching Strategies",
+        "Node.js",
+        "NestJS"
+      ],
+      "facts": {
+        "employment": "Employee India"
+      }
+    },
+    {
+      "id": "lever-7cc61c43-4203-467c-8b67-721925cb0fd1",
+      "title": "Staff Backend Engineer - Trust & Control Safety Systems",
+      "level": "Staff",
+      "location": "India",
+      "workplaceType": "remote",
+      "team": "Revex",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/gohighlevel/7cc61c43-4203-467c-8b67-721925cb0fd1",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "f51ae51f6be676216d665dd9349acabb338ed216c8726211f1b83028979fad2a",
+      "competencies": [
+        "nodejs",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "Microservices",
+        "System Design",
+        "MongoDB",
+        "Serverless Databases",
+        "Elasticsearch",
+        "Prometheus",
+        "Grafana",
+        "Continuous Documentation",
+        "Design Systems",
+        "Distributed Systems",
+        "Message Queuing Patterns",
+        "Cross-Functional Collaboration"
+      ],
+      "preferredSkills": [
+        "Real-Time Analytics",
+        "ETL Pipelines",
+        "Redis",
+        "Big Data Technologies",
+        "Feature Engineering",
+        "Kafka",
+        "Node.js"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "employment": "Employee India"
+      }
+    },
+    {
+      "id": "lever-9fe6cd8e-85ac-41ed-8c20-fe2a947a5f47",
+      "title": "Staff Engineer - AI Platform",
+      "level": "Staff",
+      "location": "India",
+      "workplaceType": "remote",
+      "team": "Platform",
+      "department": "Platform",
+      "sourceUrl": "https://jobs.lever.co/gohighlevel/9fe6cd8e-85ac-41ed-8c20-fe2a947a5f47",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "88095c9dfe0eb1c7199d5c47bae0d4a3c51f87b1c8bc72cce104a4aa3151c168",
+      "competencies": [
+        "python",
+        "golang",
+        "nodejs",
+        "aws",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "Microservices",
+        "System Design",
+        "Prometheus",
+        "GCP",
+        "AWS",
+        "Feature Engineering",
+        "Site Reliability Engineering",
+        "Go",
+        "Python",
+        "Node.js",
+        "Grafana",
+        "Elasticsearch",
+        "Distributed Systems",
+        "High Availability & Fault Tolerance"
+      ],
+      "facts": {
+        "yearsMin": 12,
+        "employment": "Employee India"
+      }
+    },
+    {
+      "id": "lever-0dcefcc6-3306-40d5-a8b2-3a227718e51c",
+      "title": "Staff Engineer - Backend",
+      "level": "Staff",
+      "location": "India",
+      "workplaceType": "remote",
+      "team": "CRM & Automation",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/gohighlevel/0dcefcc6-3306-40d5-a8b2-3a227718e51c",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "ec83bb506c6cb6a72407429cf31211f68d781013bd3e843d521c8441eefda217",
+      "competencies": [
+        "java",
+        "golang",
+        "nodejs",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "Microservices",
+        "System Design",
+        "Distributed Systems",
+        "Design Systems",
+        "Message Queuing Patterns",
+        "High Availability & Fault Tolerance",
+        "Prometheus",
+        "Grafana",
+        "Node.js",
+        "TypeScript",
+        "Go",
+        "Java",
+        "REST APIs",
+        "Caching Strategies"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "employment": "EE Full-Time"
+      }
+    },
+    {
+      "id": "lever-4eb09872-4256-45b7-b754-634ba1a2f0c7",
+      "title": "Staff Engineer - CRM & Automation",
+      "level": "Staff",
+      "location": "India",
+      "workplaceType": "remote",
+      "team": "CRM & Automation",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/gohighlevel/4eb09872-4256-45b7-b754-634ba1a2f0c7",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "171a95945773573ad41ae57b4c6ae8b4dee0061828684c924011d8f0069614c7",
+      "competencies": [
+        "nodejs",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "Microservices",
+        "System Design",
+        "Feature Engineering",
+        "GCP",
+        "Redis",
+        "Design Systems",
+        "Message Queuing Patterns",
+        "Node.js",
+        "TypeScript",
+        "MongoDB",
+        "Serverless Databases",
+        "Real-Time Analytics",
+        "Elasticsearch",
+        "Distributed Systems"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "employment": "Employee India"
+      }
+    },
+    {
+      "id": "lever-5b51c71b-a61e-41e4-82e3-7fa4deb2678a",
+      "title": "Staff Engineer - Platform Frontend",
+      "level": "Staff",
+      "location": "India",
+      "workplaceType": "remote",
+      "team": "Platform",
+      "department": "Platform",
+      "sourceUrl": "https://jobs.lever.co/gohighlevel/5b51c71b-a61e-41e4-82e3-7fa4deb2678a",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "40abfd9dcd8ea7a71ca6a1b4259135b3f0b72fcef0d4228bcc89df418e6eadda",
+      "competencies": [
+        "nodejs",
+        "react",
+        "typescript",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "Microservices",
+        "System Design",
+        "Microfrontends",
+        "Design Systems",
+        "Vue.js",
+        "Angular",
+        "Svelte",
+        "Prometheus",
+        "Contract Testing",
+        "Web Performance Optimization",
+        "Web Accessibility",
+        "Distributed Systems",
+        "JavaScript",
+        "TypeScript"
+      ],
+      "facts": {
+        "employment": "Employee India"
+      }
+    },
+    {
+      "id": "lever-30e5e3c1-c7e6-49fc-8598-2fd10b937ce0",
+      "title": "Staff Engineer – Distributed Data Systems & Infrastructure",
+      "level": "Staff",
+      "location": "India",
+      "workplaceType": "remote",
+      "team": "Platform",
+      "department": "Platform",
+      "sourceUrl": "https://jobs.lever.co/gohighlevel/30e5e3c1-c7e6-49fc-8598-2fd10b937ce0",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "88b6a5d1eb0a37906df9e0c44e5c5035f66ab2f4528a77748548c52f44e5045d",
+      "competencies": [
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "Microservices",
+        "System Design",
+        "Design Systems",
+        "Distributed Systems",
+        "High Availability & Fault Tolerance",
+        "MySQL",
+        "PostgreSQL",
+        "MongoDB",
+        "Cassandra",
+        "DynamoDB",
+        "SQL"
+      ],
+      "facts": {
+        "yearsMin": 9,
+        "employment": "Employee India"
+      }
+    },
+    {
+      "id": "lever-ff1b1484-a414-4d3a-9a94-d1a542eb7c08",
+      "title": "Staff Product Manager - Email AI",
+      "level": "Engineering Manager",
+      "location": "India",
+      "workplaceType": "remote",
+      "team": "Product Management",
+      "department": "Product",
+      "sourceUrl": "https://jobs.lever.co/gohighlevel/ff1b1484-a414-4d3a-9a94-d1a542eb7c08",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "ef21f2312a9a3a7e812f46c4977bf26fe32517a84e6361c1965b66ebc2ea6439",
+      "competencies": [
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "Microservices",
+        "System Design",
+        "Machine Learning",
+        "Generative AI",
+        "Cross-Functional Collaboration"
+      ],
+      "preferredSkills": [
+        "Natural Language Processing"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "employment": "Employee India"
+      }
+    },
+    {
+      "id": "lever-b3553b34-22d5-414c-81a0-ef7f2d627259",
+      "title": "Staff Product Manager – Voice AI",
+      "level": "Engineering Manager",
+      "location": "India",
+      "workplaceType": "remote",
+      "team": "Product Management",
+      "department": "Product",
+      "sourceUrl": "https://jobs.lever.co/gohighlevel/b3553b34-22d5-414c-81a0-ef7f2d627259",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "cfe475ce9673313ad8d65f9878d27843e1dfe2aae6ee2dc63a37e3cd5dfa5a8a",
+      "competencies": [
+        "ml",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "Microservices",
+        "System Design",
+        "Prometheus",
+        "Generative AI",
+        "ETL Pipelines"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "yearsMax": 12,
+        "employment": "Employee India"
+      }
+    }
+  ]
+}

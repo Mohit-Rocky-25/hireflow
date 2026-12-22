@@ -1,0 +1,16 @@
+{
+  "companyId": "logitech",
+  "companyName": "Logitech",
+  "ats": "workday",
+  "slug": "logitech/wd5/Logitech",
+  "tier": "MNC",
+  "sector": "Consumer Electronics",
+  "headquarters": "Lausanne, Switzerland",
+  "website": "https://www.logitech.com",
+  "lastSyncedAt": "1970-01-01T00:00:00.000Z",
+  "liveRoleCount": 0,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": []
+}

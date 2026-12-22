@@ -1,0 +1,16 @@
+{
+  "companyId": "broadcom",
+  "companyName": "Broadcom",
+  "ats": "workday",
+  "slug": "broadcom/wd1/External_Career",
+  "tier": "MNC",
+  "sector": "Semiconductors & Software",
+  "headquarters": "Palo Alto, USA",
+  "website": "https://www.broadcom.com",
+  "lastSyncedAt": "1970-01-01T00:00:00.000Z",
+  "liveRoleCount": 0,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": []
+}

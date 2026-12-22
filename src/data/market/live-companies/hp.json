@@ -1,0 +1,16 @@
+{
+  "companyId": "hp",
+  "companyName": "HP",
+  "ats": "workday",
+  "slug": "hp/wd5/ExternalCareerSite",
+  "tier": "MNC",
+  "sector": "Computer Hardware",
+  "headquarters": "Palo Alto, USA",
+  "website": "https://www.hp.com",
+  "lastSyncedAt": "1970-01-01T00:00:00.000Z",
+  "liveRoleCount": 0,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": []
+}

@@ -1,0 +1,16 @@
+{
+  "companyId": "redhat",
+  "companyName": "Red Hat",
+  "ats": "workday",
+  "slug": "redhat/wd5/Jobs",
+  "tier": "MNC",
+  "sector": "Open Source Software",
+  "headquarters": "Raleigh, USA",
+  "website": "https://www.redhat.com",
+  "lastSyncedAt": "1970-01-01T00:00:00.000Z",
+  "liveRoleCount": 0,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": []
+}

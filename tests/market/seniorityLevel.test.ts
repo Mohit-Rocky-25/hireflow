@@ -13,6 +13,10 @@ describe('extractSeniorityLevel', () => {
     ['University Graduate - Software Engineer', undefined, 'Entry / Fresher'],
     ['Campus Hire 2026 - Developer', undefined, 'Entry / Fresher'],
     ['2026 Batch Software Engineer', undefined, 'Entry / Fresher'],
+    ['Associate SDE', undefined, 'Entry / Fresher'],
+    ['Associate Software Engineer', 1, 'Entry / Fresher'],
+    // Banks call people with years of experience "Associate", so the years decide from 3 up.
+    ['Associate, Software Engineering', 3, 'Mid-Level'],
     ['Senior Software Engineer', 0, 'Senior'],
     ['Staff Engineer', undefined, 'Staff'],
     ['Software Engineer II', undefined, 'Mid-Level'],

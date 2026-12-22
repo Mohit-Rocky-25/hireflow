@@ -1,0 +1,546 @@
+{
+  "companyId": "acceldata",
+  "companyName": "Acceldata",
+  "ats": "lever",
+  "slug": "acceldata",
+  "tier": "MNC",
+  "sector": "Data Observability",
+  "headquarters": "Campbell, USA",
+  "website": "https://www.acceldata.io",
+  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "liveRoleCount": 13,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "lever-3fc169fa-1b94-481d-8104-e55054e666c5",
+      "title": "Principal / Staff Engineer – Open Data Platform (Big Data Ecosystem)",
+      "level": "Principal",
+      "location": "Bengaluru",
+      "workplaceType": "on-site",
+      "team": "R&D (Dev)",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/acceldata/3fc169fa-1b94-481d-8104-e55054e666c5",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "77dd70a4f4f308b0a191462ab4383f2a34847525a274ae417f20a9e7ad2fe3bd",
+      "competencies": [
+        "java",
+        "python",
+        "kubernetes",
+        "devops",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Prometheus",
+        "Natural Language Processing",
+        "Distributed Systems",
+        "Big Data Technologies",
+        "Apache Spark",
+        "Kafka",
+        "Kubernetes",
+        "Performance & Load Testing",
+        "Operating Systems",
+        "Java",
+        "Data Encryption & SSL/TLS",
+        "High Availability & Fault Tolerance",
+        "System Design",
+        "Python",
+        "Memory Profiling & Optimization"
+      ],
+      "preferredSkills": [
+        "Release Management"
+      ],
+      "facts": {
+        "yearsMin": 12,
+        "employment": "Full-Time"
+      }
+    },
+    {
+      "id": "lever-e1d55b53-c011-4992-8ad3-1c221a70420f",
+      "title": "Senior AI Engineer – Backend Engineering (Agentic AI)",
+      "level": "Senior",
+      "location": "Bengaluru",
+      "workplaceType": "on-site",
+      "team": "R&D (Dev)",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/acceldata/e1d55b53-c011-4992-8ad3-1c221a70420f",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "d4c1685d524ef29d66c6f456b17c38edcc630cf0e3200d8aa85b56ccf9cd7b87",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Prometheus",
+        "ETL Pipelines",
+        "Generative AI",
+        "Vector Search & Embeddings",
+        "Natural Language Processing",
+        "System Design",
+        "Python",
+        "Java",
+        "Go",
+        "REST APIs",
+        "Microservices",
+        "Distributed Systems",
+        "LangChain",
+        "SQL",
+        "Data Structures"
+      ],
+      "preferredSkills": [
+        "Kafka",
+        "Docker",
+        "Kubernetes",
+        "CI/CD Pipelines",
+        "Feature Engineering"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "lever-c0498570-71dc-419a-a35d-9cd3f6eaf2ec",
+      "title": "Senior DevOps Engineer",
+      "level": "Senior",
+      "location": "Bengaluru",
+      "workplaceType": "on-site",
+      "team": "R&D (Dev)",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/acceldata/c0498570-71dc-419a-a35d-9cd3f6eaf2ec",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "96820a853b892fd8f9dc7ee3f47101af31fa0477588e91d188de4286b32a5ffc",
+      "competencies": [
+        "aws",
+        "kubernetes",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Prometheus",
+        "ETL Pipelines",
+        "AWS",
+        "Azure",
+        "GCP",
+        "CI/CD Pipelines",
+        "Kubernetes",
+        "Grafana",
+        "EKS",
+        "Docker",
+        "Helm",
+        "Ansible",
+        "Continuous Delivery",
+        "Linux",
+        "Feature Engineering"
+      ],
+      "facts": {
+        "yearsMin": 4
+      }
+    },
+    {
+      "id": "lever-2a53928c-625a-4ef8-b971-eba9670dedc9",
+      "title": "Senior Full Stack Engineer",
+      "level": "Senior",
+      "location": "Bengaluru",
+      "workplaceType": "on-site",
+      "team": "R&D (Dev)",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/acceldata/2a53928c-625a-4ef8-b971-eba9670dedc9",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "21bb898e61aabc5d83cb4164e3e48bf4242a8acf3bc14083525f5a9cb21724ef",
+      "competencies": [
+        "java",
+        "react",
+        "typescript",
+        "devops",
+        "kotlin",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Prometheus",
+        "ETL Pipelines",
+        "Angular",
+        "React",
+        "TypeScript",
+        "Cross-Browser Compatibility",
+        "Java",
+        "Kotlin",
+        "System Design",
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "State Management",
+        "Microservices",
+        "Feature Engineering"
+      ],
+      "facts": {
+        "employment": "Full-Time"
+      }
+    },
+    {
+      "id": "lever-c1d6cc81-a14e-4663-aac3-2ac21e8d2172",
+      "title": "Senior SDET - Open Data Platform (ODP)",
+      "level": "Senior",
+      "location": "Bengaluru",
+      "workplaceType": "on-site",
+      "team": "ODP",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/acceldata/c1d6cc81-a14e-4663-aac3-2ac21e8d2172",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "8d0a546021b4b1f49364f0d4c1dc1f73159e0f0e6323296c5f1a1851692f28ca",
+      "competencies": [
+        "java",
+        "kubernetes",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "System Design",
+        "Big Data Technologies",
+        "Integration Testing",
+        "CI/CD Pipelines",
+        "Git",
+        "Jenkins",
+        "SQL",
+        "Data Lake Architecture",
+        "Real-Time Analytics",
+        "Kubernetes",
+        "Distributed Systems"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "yearsMax": 10,
+        "degree": "Bachelor’s degree",
+        "employment": "Full-Time"
+      }
+    },
+    {
+      "id": "lever-495913ff-d0ef-4234-b44e-ac2470c53540",
+      "title": "Senior SDET – Backend Automation (Kafka/Spark)",
+      "level": "Senior",
+      "location": "Bengaluru",
+      "workplaceType": "on-site",
+      "team": "QE",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/acceldata/495913ff-d0ef-4234-b44e-ac2470c53540",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "d28c085dadc047b45208606c4d8d50846750df9967ced38f0e1b6c3a7009bc58",
+      "competencies": [
+        "java",
+        "python",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Kafka",
+        "Prometheus",
+        "ETL Pipelines",
+        "Microservices",
+        "Distributed Systems",
+        "End-to-End Testing",
+        "Apache Spark",
+        "MongoDB",
+        "Real-Time Analytics",
+        "CI/CD Pipelines",
+        "Java",
+        "Python",
+        "Integration Testing",
+        "Postman",
+        "Cassandra"
+      ],
+      "facts": {
+        "employment": "Full-Time"
+      }
+    },
+    {
+      "id": "lever-9c037a7b-4d1a-4c97-a05c-7948072e13e1",
+      "title": "Senior Software Engineer - Backend",
+      "level": "Senior",
+      "location": "Bengaluru",
+      "workplaceType": "on-site",
+      "team": "R&D (Dev)",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/acceldata/9c037a7b-4d1a-4c97-a05c-7948072e13e1",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "cfece136b1aa40ffb1fd49279ef3b4b8085797df277eba85456982424016da20",
+      "competencies": [
+        "java",
+        "databases",
+        "devops",
+        "kotlin",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Prometheus",
+        "ETL Pipelines",
+        "Feature Engineering",
+        "Java",
+        "Kotlin",
+        "Data Structures",
+        "Algorithms",
+        "DBMS",
+        "MongoDB",
+        "Elasticsearch",
+        "Distributed Systems",
+        "SQL"
+      ],
+      "preferredSkills": [
+        "Kafka",
+        "Data Governance & Quality"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "yearsMax": 8,
+        "employment": "Full-Time"
+      }
+    },
+    {
+      "id": "lever-d2f5cb2d-fb99-46a8-9694-d66400b516bf",
+      "title": "Senior Software Engineer – Open Data Platform (Big Data Ecosystem)",
+      "level": "Senior",
+      "location": "Bengaluru",
+      "workplaceType": "on-site",
+      "team": "R&D (Dev)",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/acceldata/d2f5cb2d-fb99-46a8-9694-d66400b516bf",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "00b1ae98c1bc29529f9ba40fb0195343a8c8161c0501e585345e849f35c0014a",
+      "competencies": [
+        "java",
+        "python",
+        "kubernetes",
+        "devops",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Prometheus",
+        "Natural Language Processing",
+        "Distributed Systems",
+        "Big Data Technologies",
+        "Apache Spark",
+        "Kafka",
+        "Kubernetes",
+        "System Design",
+        "Performance & Load Testing",
+        "Operating Systems",
+        "Data Encryption & SSL/TLS",
+        "Java",
+        "Python",
+        "Data Structures",
+        "Algorithms"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "yearsMax": 8,
+        "employment": "Full-Time"
+      }
+    },
+    {
+      "id": "lever-0c47e882-83ff-471e-ba75-5543796aa34a",
+      "title": "Software Engineer – Open Data Platform (Big Data Ecosystem)",
+      "level": "Entry / Fresher",
+      "location": "Bengaluru",
+      "workplaceType": "on-site",
+      "team": "R&D (Dev)",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/acceldata/0c47e882-83ff-471e-ba75-5543796aa34a",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "7afb0b310f3a25075b3c3f5eeb3fd32895a50c1e0d7c526e5dff56241f22f548",
+      "competencies": [
+        "java",
+        "python",
+        "kubernetes",
+        "devops",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Prometheus",
+        "Natural Language Processing",
+        "Distributed Systems",
+        "Big Data Technologies",
+        "Apache Spark",
+        "Kafka",
+        "Kubernetes",
+        "System Design",
+        "Performance & Load Testing",
+        "Operating Systems",
+        "Data Encryption & SSL/TLS",
+        "Java",
+        "Python",
+        "Data Structures",
+        "Algorithms"
+      ],
+      "facts": {
+        "yearsMin": 1,
+        "yearsMax": 3,
+        "employment": "Full-Time"
+      }
+    },
+    {
+      "id": "lever-9f6a7669-5697-40e2-a0b3-07c3cdb45792",
+      "title": "Staff Engineer ( Backend )",
+      "level": "Staff",
+      "location": "Bengaluru",
+      "workplaceType": "on-site",
+      "team": "R&D (Dev)",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/acceldata/9f6a7669-5697-40e2-a0b3-07c3cdb45792",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "20fcd8413f7d35f76c643b48cbdd5c0eb89a7f6516c0a59c36a6641260f88ac8",
+      "competencies": [
+        "java",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Prometheus",
+        "ETL Pipelines",
+        "Distributed Systems",
+        "Java",
+        "Microservices",
+        "Object-Oriented Design",
+        "Data Structures",
+        "Algorithms",
+        "System Design",
+        "High Availability & Fault Tolerance",
+        "Performance & Load Testing",
+        "CI/CD Pipelines",
+        "Clean Architecture",
+        "Apache Spark",
+        "Big Data Technologies"
+      ],
+      "facts": {
+        "employment": "Full-Time"
+      }
+    },
+    {
+      "id": "lever-63634645-c457-4c73-a1bd-7bc8e1dc18c8",
+      "title": "Staff Platform Engineer",
+      "level": "Staff",
+      "location": "Bengaluru",
+      "workplaceType": "on-site",
+      "team": "R&D (Dev)",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/acceldata/63634645-c457-4c73-a1bd-7bc8e1dc18c8",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "0e30c2e3e6b1c13e025bf33288a43f90e696d34d8b310cc7c6f6369d81d69d18",
+      "competencies": [
+        "golang",
+        "aws",
+        "kubernetes",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Prometheus",
+        "ETL Pipelines",
+        "Shell Scripting",
+        "Linux",
+        "Docker",
+        "AWS",
+        "Go",
+        "Data Structures & Algorithms",
+        "REST APIs",
+        "Kubernetes"
+      ],
+      "preferredSkills": [
+        "Big Data Technologies",
+        "Feature Engineering"
+      ],
+      "facts": {
+        "yearsMin": 9,
+        "yearsMax": 12,
+        "employment": "Full-Time"
+      }
+    },
+    {
+      "id": "lever-6f07801a-7678-4293-a123-a194a9c03464",
+      "title": "Staff Product Support Engineer - Cloud Support",
+      "level": "Staff",
+      "location": "Bengaluru",
+      "workplaceType": "hybrid",
+      "team": "Support",
+      "department": "Customer Success",
+      "sourceUrl": "https://jobs.lever.co/acceldata/6f07801a-7678-4293-a123-a194a9c03464",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "5ec7d98807a02c0f7eb308eafc4ad406a3b16cc97adeffa2498ac607adcab798",
+      "competencies": [
+        "aws",
+        "kubernetes",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS",
+        "Azure",
+        "GCP",
+        "Kubernetes",
+        "Docker",
+        "Linux",
+        "Prometheus"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "employment": "Full-Time"
+      }
+    },
+    {
+      "id": "lever-d527fc32-5f61-4c3e-9e55-1294681ff03a",
+      "title": "Staff Software Engineer- Backend",
+      "level": "Staff",
+      "location": "Bengaluru",
+      "workplaceType": "on-site",
+      "team": "R&D (Dev)",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/acceldata/d527fc32-5f61-4c3e-9e55-1294681ff03a",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "b7a469a7296ffc9e1b0f0176111f3b5685622bb89067c4b755a22816df0ad82c",
+      "competencies": [
+        "java",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Prometheus",
+        "ETL Pipelines",
+        "Distributed Systems",
+        "Java",
+        "Microservices",
+        "System Design",
+        "High Availability & Fault Tolerance",
+        "Cassandra",
+        "MongoDB",
+        "DynamoDB",
+        "Kafka",
+        "Apache Spark",
+        "Snowflake",
+        "Big Data Technologies",
+        "Feature Engineering"
+      ],
+      "facts": {
+        "employment": "Full-Time"
+      }
+    }
+  ]
+}

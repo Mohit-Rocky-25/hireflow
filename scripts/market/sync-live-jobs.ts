@@ -1,6 +1,7 @@
 // ============================================================
-// HireFlow — live job sync (runs in GitHub Actions every 3 days)
-// Reads public job boards (Greenhouse, Lever, Ashby, SmartRecruiters) for India tech roles.
+// HireFlow — live job sync (runs daily in GitHub Actions)
+// Reads public job boards (Greenhouse, Lever, Ashby, SmartRecruiters, Workday, Oracle, Eightfold and a
+// few employers' own lists) for India tech roles.
 // Copyright: only facts are kept (title, level, place, team, skills, years, degree) plus a link
 // to the original posting; HireFlow writes its own summary. No posting text is stored.
 // Closed postings drop out on the next successful sync; if a board can't be reached, the last
@@ -10,8 +11,10 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { extractRoleFacts, htmlToText, writeSummary, type RoleFacts } from './roleFacts';
+import { ENTERPRISE_ATS, readEnterpriseBoard, type EnterpriseAts } from './enterpriseBoards';
+import { compactRole, hydrateCompany, type StoredCompanyData } from '../../src/data/market/liveRoleStore';
 
-export type AtsKind = 'lever' | 'greenhouse' | 'ashby' | 'smartrecruiters' | 'workable' | 'recruitee';
+export type AtsKind = 'lever' | 'greenhouse' | 'ashby' | 'smartrecruiters' | 'workable' | 'recruitee' | EnterpriseAts;
 
 export interface FlagshipRegistryEntry {
   id: string;
@@ -22,6 +25,8 @@ export interface FlagshipRegistryEntry {
   sector: string;
   headquarters: string;
   website: string;
+  /** The employer is not in the curated catalogue: its profile is built from this board alone. */
+  standalone?: boolean;
 }
 
 export interface LiveVerifiedRole {
@@ -66,7 +71,13 @@ export interface LiveCompanyData {
   headquarters: string;
   website: string;
   lastSyncedAt: string;
+  /** Roles stored here (at most MAX_ROLES_PER_EMPLOYER). */
   liveRoleCount: number;
+  /** India tech roles open on the board, when that is more than we store. */
+  boardRoleCount?: number;
+  standalone?: boolean;
+  /** Open postings that named no skill we can read; kept so they are not opened again every day. */
+  noSkillIds?: string[];
   status: 'verified';
   confidence: 'high';
   roles: LiveVerifiedRole[];
@@ -76,7 +87,7 @@ export interface LiveMarketIndex {
   lastSyncTimestamp: string;
   totalLiveRoles: number;
   companyCount: number;
-  cadence: '3-days';
+  cadence: 'daily';
   companies: Array<{
     companyId: string;
     companyName: string;
@@ -97,9 +108,14 @@ export function isIndiaLocation(loc: string | null | undefined): boolean {
   return INDIA_RE.test(loc) || /\bremote\s*[-–,(]\s*(?:india|apac|global|worldwide|anywhere)\b/i.test(loc);
 }
 
+const NOT_SOFTWARE_RE =
+  /\b(manufactur\w*|supplier|materials?|industrial engineer\w*|mechanical|civil|piping|hvac|supply chain|field service|plant|production engineer|process engineer|construction|structural|maintenance|co-?ordinator|management trainee|securities services|instrumentation|chemical|welding|tooling|sales engineer|data ?cent(er|re) (technician|operations)|electrical (design|maintenance)|safety engineer|project engineer|customer support)\b/;
+
 export function isTechRole(title: string, department?: string): boolean {
   const ti = title.toLowerCase();
-  if (/\b(sales|account executive|recruit|talent acquisition|marketing|legal|counsel|finance|accountant|accounting|tax|audit|payroll|customer success|business development|loss prevention|slp|facilit|procurement|human resources|\bhr\b|office|admin|receptionist|warehouse|store|field executive|delivery executive)\b/.test(ti)) return false;
+  if (/\b(sales|account executive|recruit|talent acquisition|marketing|legal|counsel|finance|accountant|accounting|tax|audit|payroll|customer success|business development|loss prevention|slp|facilit|procurement|human resources|\bhr\b|office|admin|receptionist|warehouse|store|field executive|delivery executive|foreman|quality associate|quality services)\b/.test(ti)) return false;
+  // Factory, site and supply jobs with "engineer" in the title are not tech roles for this catalogue.
+  if (NOT_SOFTWARE_RE.test(ti) && !/\b(software|sre|devops|cloud|data|full[- ]?stack|backend|frontend|python|java|machine learning)\b/.test(ti)) return false;
   // Titles alone decide most roles; the department only helps when the title is generic ("Lead", "Associate").
   if (/\b(software|engineer|engineering|developer|programmer|architect|backend|back-end|frontend|front-end|full[- ]?stack|platform|infrastructure|cloud|devops|sre|site reliability|machine learning|\bml\b|\bai\b|deep learning|data scien|data engineer|data analyst|analytics engineer|bi developer|appsec|cyber|security engineer|security analyst|security researcher|\bqa\b|quality engineer|sdet|test automation|automation tester|mobile|\bios\b|android|firmware|embedded|distributed systems|tech lead|technical lead|sde\b|sde[- ]?\d|sde i)/.test(ti)) return true;
   const t = `${ti} ${(department || '').toLowerCase()}`;
@@ -119,9 +135,12 @@ export function extractSeniorityLevel(title: string, yearsMin?: number): string 
   if (/\b(staff|architect)\b/.test(t)) return 'Staff';
   if (/\b(lead|tech lead|team lead)\b/.test(t)) return 'Lead';
   if (/\b(senior|sr\.?|iii)\b/.test(t)) return 'Senior';
+  // Banks and consultancies use "Associate" for people with years of experience: the years decide.
+  const experienced = typeof yearsMin === 'number' && yearsMin >= 3;
   if (/\b(ii|mid)\b|\bsde[- ]?2\b|\b(engineer|developer)\s*2\b/.test(t)) return 'Mid-Level';
   if (
-    /\b(junior|jr\.?|associate|entry|fresher|graduate|new grad|campus|university|batch)\b/.test(t) ||
+    /\b(junior|jr\.?|entry|fresher|graduate|new grad|campus|university|batch)\b/.test(t) ||
+    (/\bassociate\b/.test(t) && !experienced) ||
     /\bsde[- ]?(1|i)\b/.test(t) ||
     /\b(engineer|developer)\s*(1|i)\b/.test(t)
   ) {
@@ -133,6 +152,21 @@ export function extractSeniorityLevel(title: string, yearsMin?: number): string 
     return 'Senior';
   }
   return 'Unspecified';
+}
+
+const CITIES: Array<[RegExp, string]> = [
+  [/bengaluru|bangalore/i, 'Bengaluru'], [/hyderabad/i, 'Hyderabad'], [/\bpune\b/i, 'Pune'], [/gurugram|gurgaon/i, 'Gurugram'], [/noida/i, 'Noida'],
+  [/mumbai/i, 'Mumbai'], [/chennai/i, 'Chennai'], [/delhi/i, 'Delhi'], [/kolkata/i, 'Kolkata'], [/ahmedabad/i, 'Ahmedabad'], [/gandhinagar/i, 'Gandhinagar'],
+  [/kochi|cochin/i, 'Kochi'], [/coimbatore/i, 'Coimbatore'], [/jaipur/i, 'Jaipur'], [/chandigarh/i, 'Chandigarh'], [/thiruvananthapuram|trivandrum/i, 'Thiruvananthapuram'],
+  [/vadodara|baroda/i, 'Vadodara'], [/indore/i, 'Indore'], [/nagpur/i, 'Nagpur'], [/mysuru|mysore/i, 'Mysuru'], [/sanand/i, 'Sanand'], [/visakhapatnam|vizag/i, 'Visakhapatnam'],
+];
+
+/** Large employers write places as office codes ("IN KA BANGALORE Home Office PTPP1"): keep the city. */
+export function tidyLocation(raw: string): string {
+  const text = raw.replace(/\s+/g, ' ').trim();
+  const cities = [...new Set(CITIES.filter(([re]) => re.test(text)).map(([, name]) => name))];
+  if (cities.length) return `${cities.slice(0, 3).join(', ')}, India`;
+  return /remote/i.test(text) ? 'Remote, India' : 'India';
 }
 
 function workplaceOf(...hints: (string | undefined | null)[]): LiveVerifiedRole['workplaceType'] {
@@ -302,29 +336,74 @@ export async function boardCompanyName(ats: AtsKind, slug: string): Promise<stri
   return null;
 }
 
+const isEnterprise = (ats: AtsKind): ats is EnterpriseAts => (ENTERPRISE_ATS as readonly string[]).includes(ats);
+const wantedRole = (title: string, location: string, department?: string) => isIndiaLocation(location) && isTechRole(title, department);
+
 export async function fetchRawPostings(ats: AtsKind, slug: string): Promise<RawPosting[]> {
   if (ats === 'greenhouse') return rawGreenhouse(slug);
   if (ats === 'lever') return rawLever(slug);
   if (ats === 'ashby') return rawAshby(slug);
   if (ats === 'workable') return rawWorkable(slug);
   if (ats === 'recruitee') return rawRecruitee(slug);
+  if (isEnterprise(ats)) return readEnterpriseBoard(ats, slug, { wanted: wantedRole });
   return rawSmartRecruiters(slug);
 }
 
-const ATS_LABEL: Record<AtsKind, string> = { greenhouse: 'Greenhouse', lever: 'Lever', ashby: 'Ashby', smartrecruiters: 'SmartRecruiters', workable: 'Workable', recruitee: 'Recruitee' };
+const ATS_LABEL: Record<AtsKind, string> = { greenhouse: 'Greenhouse', lever: 'Lever', ashby: 'Ashby', smartrecruiters: 'SmartRecruiters', workable: 'Workable', recruitee: 'Recruitee', workday: 'Workday', oracle: 'Oracle Recruiting', eightfold: 'Eightfold', amazon: 'amazon.jobs', atlassian: 'careers' };
+
+/** The page loads every stored role, so one large employer must not crowd out the rest. */
+export const MAX_ROLES_PER_EMPLOYER = 80;
+
+const LEVEL_ORDER = ['Intern', 'Entry / Fresher', 'Mid-Level', 'Unspecified', 'Senior', 'Lead', 'Staff', 'Engineering Manager', 'Principal', 'Director / Leadership'];
+
+/**
+ * Picks the roles to store when a board has more than the limit: early-career roles first, and one of
+ * each title before repeats, so students see the widest choice. Order is stable between runs.
+ */
+export function chooseRoles(roles: LiveVerifiedRole[], max = MAX_ROLES_PER_EMPLOYER): LiveVerifiedRole[] {
+  const unique = [...new Map(roles.map((r) => [r.id, r])).values()];
+  if (unique.length <= max) return unique;
+  const rank = (r: LiveVerifiedRole) => { const i = LEVEL_ORDER.indexOf(r.level); return i < 0 ? 3 : i; };
+  const seen = new Map<string, number>();
+  const sorted = unique.sort((a, b) => rank(a) - rank(b) || a.id.localeCompare(b.id));
+  const withRepeat = sorted.map((r) => {
+    const key = r.title.toLowerCase().replace(/[^a-z]+/g, ' ').trim();
+    const n = seen.get(key) ?? 0;
+    seen.set(key, n + 1);
+    // An early-career title may appear twice before others get a turn; anything else once.
+    return { r, repeat: rank(r) <= 1 ? Math.max(0, n - 1) : n };
+  });
+  return withRepeat.sort((a, b) => a.repeat - b.repeat || rank(a.r) - rank(b.r) || a.r.id.localeCompare(b.r.id)).slice(0, max).map((x) => x.r);
+}
 
 /** India tech postings from one board, as copyright-safe role facts. */
-export async function fetchCompanyRoles(company: FlagshipRegistryEntry, nowIso: string): Promise<LiveVerifiedRole[]> {
-  const raw = await fetchRawPostings(company.ats, company.slug);
+export async function fetchCompanyRoles(company: FlagshipRegistryEntry, nowIso: string, previous: LiveVerifiedRole[] = [], noSkillIds: string[] = []): Promise<LiveVerifiedRole[]> {
+  const skipped = new Set(noSkillIds.splice(0));
+  const before = new Map(previous.map((r) => [r.id, r]));
+  const raw = isEnterprise(company.ats)
+    ? await readEnterpriseBoard(company.ats, company.slug, { wanted: wantedRole, known: new Set([...before.keys(), ...skipped]), maxDetails: company.ats === 'workday' ? 12 : MAX_ROLES_PER_EMPLOYER, maxListed: company.ats === 'workday' ? 400 : undefined })
+    : await fetchRawPostings(company.ats, company.slug);
   const roles: LiveVerifiedRole[] = [];
   for (const p of raw) {
+    // Still listed and already read on an earlier day: keep the facts, refresh the date.
+    const seen = before.get(p.id);
+    if (!p.title) {
+      if (seen) roles.push({ ...seen, lastVerified: nowIso });
+      else if (skipped.has(p.id)) noSkillIds.push(p.id);
+      continue;
+    }
     if (!p.title || !p.url) continue;
     if (!isIndiaLocation(p.location)) continue;
     if (!isTechRole(p.title, `${p.team || ''} ${p.department || ''}`)) continue;
     const ex = extractRoleFacts(p.title, p.plain, { employment: p.employment });
+    // No skill could be read, so a resume cannot be matched to it. Remember it, to avoid opening it again.
+    if (!ex.requiredSkills.length && !ex.preferredSkills.length) {
+      if (isEnterprise(company.ats)) noSkillIds.push(p.id);
+      continue;
+    }
     const workplaceType = workplaceOf(p.workplaceHint, p.location);
     const level = extractSeniorityLevel(p.title, ex.facts?.yearsMin);
-    const location = p.location.replace(/\s+/g, ' ').trim();
+    const location = isEnterprise(company.ats) ? tidyLocation(p.location) : p.location.replace(/\s+/g, ' ').trim();
     roles.push({
       id: p.id,
       title: p.title.trim(),
@@ -363,11 +442,11 @@ export function writeManifest(ids: string[]): void {
   const sorted = [...ids].sort();
   const lines = [
     '// GENERATED by scripts/market/sync-live-jobs.ts. Do not edit by hand.',
-    "import type { LiveCompanyData } from '../../../../scripts/market/sync-live-jobs';",
+    "import type { StoredCompanyData } from '../liveRoleStore';",
     ...sorted.map((id) => `import ${safe(id)} from './${id}.json';`),
     '',
-    'export const LIVE_COMPANY_FILES: Record<string, LiveCompanyData> = {',
-    ...sorted.map((id) => `  ${JSON.stringify(id)}: ${safe(id)} as unknown as LiveCompanyData,`),
+    'export const LIVE_COMPANY_FILES: Record<string, StoredCompanyData> = {',
+    ...sorted.map((id) => `  ${JSON.stringify(id)}: ${safe(id)} as unknown as StoredCompanyData,`),
     '};',
     '',
   ];
@@ -375,6 +454,10 @@ export function writeManifest(ids: string[]): void {
 }
 
 // ── Main ──
+
+/** A board that could not be read for this long no longer counts as live, so its roles are hidden. */
+export const STALE_AFTER_DAYS = 14;
+export const isStale = (lastSyncedAt: string, nowIso: string) => Date.parse(nowIso) - Date.parse(lastSyncedAt) > STALE_AFTER_DAYS * 86_400_000;
 
 export async function runLiveMarketSync(): Promise<LiveMarketIndex> {
   if (!fs.existsSync(OUTPUT_DIR)) fs.mkdirSync(OUTPUT_DIR, { recursive: true });
@@ -386,22 +469,33 @@ export async function runLiveMarketSync(): Promise<LiveMarketIndex> {
   const indexCompanies: LiveMarketIndex['companies'] = [];
   const written: string[] = [];
 
-  for (const company of registry) {
+  // Boards on different systems are read side by side; Workday requests queue inside the reader.
+  const readOne = async (company: FlagshipRegistryEntry) => {
     const file = path.join(OUTPUT_DIR, `${company.id}.json`);
-    const cached: LiveCompanyData | null = fs.existsSync(file) ? (() => { try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return null; } })() : null;
+    const stored: LiveCompanyData | null = fs.existsSync(file) ? (() => { try { return hydrateCompany(JSON.parse(fs.readFileSync(file, 'utf8')) as StoredCompanyData); } catch { return null; } })() : null;
+    // Re-apply today's rules to roles read on earlier days, so an improved rule reaches them too.
+    const cached = stored && { ...stored, roles: stored.roles.filter((r) => isTechRole(r.title, `${r.team || ''} ${r.department || ''}`) && r.requiredSkills.length + (r.preferredSkills?.length ?? 0) > 0).map((r) => ({ ...r, level: extractSeniorityLevel(r.title, r.facts?.yearsMin) })) };
     let roles: LiveVerifiedRole[];
     let syncedAt = nowIso;
+    let onBoard = 0;
+    const noSkillIds = [...(cached?.noSkillIds ?? [])];
     try {
-      roles = await fetchCompanyRoles(company, nowIso);
+      const all = await fetchCompanyRoles(company, nowIso, cached?.roles, noSkillIds);
+      onBoard = all.length;
+      roles = chooseRoles(all);
       // Keep the first-seen date of postings that are still open.
       const prev = new Map((cached?.roles || []).map((r) => [r.id, r]));
       roles = roles.map((r) => ({ ...r, firstSeen: prev.get(r.id)?.firstSeen || prev.get(r.id)?.lastVerified || r.firstSeen }));
-      console.log(`  [OK] ${company.name} (${company.ats}/${company.slug}): ${roles.length} open India tech roles`);
+      console.log(`  [OK] ${company.name} (${company.ats}/${company.slug}): ${roles.length} open India tech roles${onBoard > roles.length ? ` stored of ${onBoard}` : ''}`);
     } catch (err) {
       console.error(`  [FAIL] ${company.name}: ${(err as Error).message}; keeping last good copy`);
-      if (!cached) continue;
-      roles = cached.roles;
-      syncedAt = cached.lastSyncedAt;
+      if (!cached) {
+        // Never read yet: record the employer with no roles, dated far back so it goes first next time.
+        syncedAt = '1970-01-01T00:00:00.000Z';
+      }
+      if (cached) syncedAt = cached.lastSyncedAt;
+      // Too long without a reading: we can no longer say these roles are open.
+      roles = !cached || isStale(cached.lastSyncedAt, nowIso) ? [] : cached.roles;
     }
 
     const data: LiveCompanyData = {
@@ -415,11 +509,14 @@ export async function runLiveMarketSync(): Promise<LiveMarketIndex> {
       website: company.website,
       lastSyncedAt: syncedAt,
       liveRoleCount: roles.length,
+      ...(onBoard > roles.length ? { boardRoleCount: onBoard } : {}),
+      ...(company.standalone ? { standalone: true } : {}),
+      ...(noSkillIds.length ? { noSkillIds } : {}),
       status: 'verified',
       confidence: 'high',
       roles,
     };
-    fs.writeFileSync(file, JSON.stringify(data, null, 2) + '\n', 'utf8');
+    fs.writeFileSync(file, JSON.stringify({ ...data, roles: data.roles.map((r) => compactRole(r, data)) } satisfies StoredCompanyData, null, 2) + '\n', 'utf8');
     written.push(company.id);
 
     const freq = new Map<string, number>();
@@ -433,9 +530,16 @@ export async function runLiveMarketSync(): Promise<LiveMarketIndex> {
       topSkills: [...freq.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([s]) => s),
     });
     totalLiveRoles += roles.length;
-  }
+  };
+  // Longest-unread boards first: Workday limits how much it serves per day, so every employer gets its turn.
+  const readAt = (c: FlagshipRegistryEntry) => { try { return JSON.parse(fs.readFileSync(path.join(OUTPUT_DIR, `${c.id}.json`), 'utf8')).lastSyncedAt as string; } catch { return ''; } };
+  const order = new Map(registry.map((c) => [c.id, readAt(c)]));
+  registry.sort((a, b) => order.get(a.id)!.localeCompare(order.get(b.id)!) || a.id.localeCompare(b.id));
+  let next = 0;
+  await Promise.all(Array.from({ length: 6 }, async () => { while (next < registry.length) await readOne(registry[next++]); }));
+  indexCompanies.sort((a, b) => a.companyId.localeCompare(b.companyId));
 
-  const index: LiveMarketIndex = { lastSyncTimestamp: nowIso, totalLiveRoles, companyCount: indexCompanies.length, cadence: '3-days', companies: indexCompanies };
+  const index: LiveMarketIndex = { lastSyncTimestamp: nowIso, totalLiveRoles, companyCount: indexCompanies.length, cadence: 'daily', companies: indexCompanies };
   fs.writeFileSync(path.join(OUTPUT_DIR, 'index.json'), JSON.stringify(index, null, 2) + '\n', 'utf8');
   writeManifest(written);
   console.log(`[HireFlow job sync] ${totalLiveRoles} roles across ${indexCompanies.length} employers`);

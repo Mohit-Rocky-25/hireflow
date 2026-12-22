@@ -91,10 +91,11 @@ export function normalizeCompanyKey(id: string, name: string): string {
   if (LOGO_COMPONENTS[nameClean]) return nameClean;
 
   // Substring alias resolution
+  const words = new Set(`${id} ${name}`.toLowerCase().split(/[^a-z0-9]+/));
   for (const [alias, key] of Object.entries(EXACT_ALIASES)) {
-    if (alias.length >= 3 && (idClean.includes(alias) || nameClean.includes(alias))) {
-      return key;
-    }
+    // A three-letter alias must be a whole word: "adi" is Analog Devices, but not in "HighRadius" or "Trading".
+    const found = alias.length === 3 ? words.has(alias) : alias.length > 3 && (idClean.includes(alias) || nameClean.includes(alias));
+    if (found) return key;
   }
 
   // Partial matches against logo component keys

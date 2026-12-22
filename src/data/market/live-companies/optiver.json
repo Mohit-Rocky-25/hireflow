@@ -1,0 +1,64 @@
+{
+  "companyId": "optiver",
+  "companyName": "Optiver",
+  "ats": "greenhouse",
+  "slug": "optiverus",
+  "tier": "MNC",
+  "sector": "Quantitative Trading",
+  "headquarters": "Amsterdam, Netherlands",
+  "website": "https://optiver.com",
+  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "liveRoleCount": 2,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-8602146002",
+      "title": "Data Center Engineer",
+      "level": "Unspecified",
+      "location": "Mumbai, India",
+      "workplaceType": "unspecified",
+      "department": "Infrastructure",
+      "sourceUrl": "https://www.optiver.com/join-us/jobs/8602146002/?gh_jid=8602146002",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "c8f05e7a2449a6a142f6e6f371441ea258123e0438579168820bdd256ba1af2d",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "API Gateway",
+        "Operating Systems",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8682192002",
+      "title": "Lead Quantitative Engineer",
+      "level": "Lead",
+      "location": "Mumbai, India",
+      "workplaceType": "unspecified",
+      "department": "Software",
+      "sourceUrl": "https://www.optiver.com/join-us/jobs/8682192002/?gh_jid=8682192002",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "6890939856d02b21d6e5befaf0bf4a53b88314fd486de5423cba4baaa407917a",
+      "competencies": [
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "API Gateway",
+        "C++",
+        "System Design",
+        "Machine Learning",
+        "Technical Leadership & Mentorship",
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "yearsMin": 8
+      }
+    }
+  ]
+}

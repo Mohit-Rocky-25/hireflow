@@ -1,0 +1,625 @@
+{
+  "companyId": "celonis",
+  "companyName": "Celonis",
+  "ats": "greenhouse",
+  "slug": "celonis",
+  "tier": "MNC",
+  "sector": "Process Mining SaaS",
+  "headquarters": "Munich, Germany",
+  "website": "https://www.celonis.com",
+  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "liveRoleCount": 19,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-8198070003",
+      "title": "Analytics Engineer",
+      "level": "Unspecified",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/celonis/jobs/8198070003?gh_jid=8198070003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "7b31f193d8477709fec52b6566ac04f7df506c294b40d6ae4df947370ac60362",
+      "competencies": [
+        "python",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "SQL",
+        "Python",
+        "Grafana",
+        "Git"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-7784391003",
+      "title": "Associate (AI) Solution Consultant",
+      "level": "Entry / Fresher",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Value Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/celonis/jobs/7784391003?gh_jid=7784391003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "28ec75b90c29c4db17a5d763c0c4ffa6e26f860e2fda9e564d61308e20f12a54",
+      "competencies": [
+        "python",
+        "ml",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "SQL",
+        "Python",
+        "Generative AI",
+        "LangChain",
+        "Pandas",
+        "Scikit-Learn",
+        "PyTorch",
+        "Computer Science Fundamentals"
+      ],
+      "preferredSkills": [
+        "LlamaIndex"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8203121003",
+      "title": "Associate Technology Consultant - Galaxy Graduate Program",
+      "level": "Entry / Fresher",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Services",
+      "sourceUrl": "https://job-boards.greenhouse.io/celonis/jobs/8203121003?gh_jid=8203121003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "ac99c3c9439bdcd79690fd3c8423be6a8a39a868658e27d9906ffc8581f5f35f",
+      "competencies": [
+        "python",
+        "ml",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "SQL",
+        "Python",
+        "Machine Learning"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-7885808003",
+      "title": "Full stack AI Engineer",
+      "level": "Mid-Level",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Value Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/celonis/jobs/7885808003?gh_jid=7885808003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "38ab6de55dc52e98824ba1ff539bbfad7913914402fdd7261fe384dc3033e9b3",
+      "competencies": [
+        "java",
+        "python",
+        "nodejs",
+        "react",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "React",
+        "Angular",
+        "Python",
+        "Node.js",
+        "Java",
+        "REST APIs",
+        "Natural Language Processing",
+        "CI/CD Pipelines",
+        "JavaScript",
+        "TypeScript",
+        "HTML5",
+        "CSS3",
+        "SQL",
+        "OAuth2 & JWT",
+        "Git"
+      ],
+      "preferredSkills": [
+        "AWS",
+        "Azure",
+        "Docker",
+        "Microservices"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "yearsMax": 5
+      }
+    },
+    {
+      "id": "gh-7635142003",
+      "title": "Lead Applied Value Engineer",
+      "level": "Lead",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Value Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/celonis/jobs/7635142003?gh_jid=7635142003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "5b3f883052cdecbafd7cef68ec70164903b13566d1b4b400844d728e5f3024e0",
+      "competencies": [
+        "python",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Grafana",
+        "Python",
+        "SQL",
+        "Cross-Functional Collaboration",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-7635174003",
+      "title": "Lead Applied Value Engineer -CMT -NAM",
+      "level": "Lead",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Value Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/celonis/jobs/7635174003?gh_jid=7635174003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "0f79ae0d5f649de42ffeaf21b31c17f58f22801252c695d66a5955ae859635df",
+      "competencies": [
+        "python",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Grafana",
+        "Python",
+        "SQL",
+        "Cross-Functional Collaboration",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-7852906003",
+      "title": "Lead Applied Value Engineer (Hi-tech)",
+      "level": "Lead",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Value Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/celonis/jobs/7852906003?gh_jid=7852906003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "17ffc6b687fd33db100cbb5fd915c6d05ac3c9bf149eda616c41716771053e9d",
+      "competencies": [
+        "python",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Grafana",
+        "SQL",
+        "Python",
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "yearsMin": 9
+      }
+    },
+    {
+      "id": "gh-8037525003",
+      "title": "Lead Solutions Architect",
+      "level": "Staff",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Services",
+      "sourceUrl": "https://job-boards.greenhouse.io/celonis/jobs/8037525003?gh_jid=8037525003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "ff75b6d75eb2482f1883e63f7fda69affdd9c72dc9cbcaee56b17f582c65ea2a",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Ansible",
+        "SQL",
+        "Kafka",
+        "OAuth2 & JWT",
+        "REST APIs",
+        "Python",
+        "ETL Pipelines",
+        "Data Encryption & SSL/TLS",
+        "Generative AI",
+        "Natural Language Processing",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Linux"
+      ],
+      "preferredSkills": [
+        "Snowflake",
+        "Docker"
+      ],
+      "facts": {
+        "yearsMin": 8
+      }
+    },
+    {
+      "id": "gh-7618692003",
+      "title": "Principal Enterprise Architect",
+      "level": "Principal",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Value Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/celonis/jobs/7618692003?gh_jid=7618692003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "116e219e77660262db40bd507e41add16b360e5c67720761c3c96430876ae30d",
+      "competencies": [
+        "python",
+        "aws",
+        "databases",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "SQL",
+        "Python",
+        "Cloud Architecture",
+        "Cybersecurity"
+      ],
+      "preferredSkills": [
+        "ETL Pipelines",
+        "AWS",
+        "Azure",
+        "GCP"
+      ],
+      "facts": {
+        "yearsMin": 15,
+        "yearsMax": 25
+      }
+    },
+    {
+      "id": "gh-7635158003",
+      "title": "Senior Applied Value Engineer -CMT - NAM",
+      "level": "Senior",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Value Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/celonis/jobs/7635158003?gh_jid=7635158003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "afc2c6600c293e1029a1895e50a0c429e86c42748dd7ec6b22648a1eceb8854d",
+      "competencies": [
+        "python",
+        "aws",
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Generative AI",
+        "Python",
+        "LangChain",
+        "Pandas",
+        "Scikit-Learn",
+        "PyTorch"
+      ],
+      "preferredSkills": [
+        "LlamaIndex",
+        "AWS",
+        "Azure",
+        "GCP"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "degree": "Master’s degree"
+      }
+    },
+    {
+      "id": "gh-7635342003",
+      "title": "Senior Applied Value Engineer -CPG - NAM",
+      "level": "Senior",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Value Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/celonis/jobs/7635342003?gh_jid=7635342003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "087cfaca0b301ea32c02d9c6e0f58ec012f28e649f0d17b481b8aa7287e487b5",
+      "competencies": [
+        "python",
+        "aws",
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Generative AI",
+        "Python",
+        "LangChain",
+        "Pandas",
+        "Scikit-Learn",
+        "PyTorch"
+      ],
+      "preferredSkills": [
+        "LlamaIndex",
+        "AWS",
+        "Azure",
+        "GCP"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "degree": "Master’s degree"
+      }
+    },
+    {
+      "id": "gh-7635190003",
+      "title": "Senior Applied Value Engineer- CPGR-NAM",
+      "level": "Senior",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Value Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/celonis/jobs/7635190003?gh_jid=7635190003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "783e5a0721c9f58830d532bf0938f2546209990b310af0f7090658cc2aa89a42",
+      "competencies": [
+        "python",
+        "aws",
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Generative AI",
+        "Python",
+        "LangChain",
+        "Pandas",
+        "Scikit-Learn",
+        "PyTorch"
+      ],
+      "preferredSkills": [
+        "LlamaIndex",
+        "AWS",
+        "Azure",
+        "GCP"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "degree": "Master’s degree"
+      }
+    },
+    {
+      "id": "gh-6318670003",
+      "title": "Senior Applied Value Engineer - DACH-Hitachi Energy",
+      "level": "Senior",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Value Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/celonis/jobs/6318670003?gh_jid=6318670003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "a398c7a17972bd22370b7b9073a1a4930dbe9d019b5a0c6799bce3747f712715",
+      "competencies": [
+        "python",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Grafana",
+        "SQL",
+        "Python",
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-7650598003",
+      "title": "Senior Applied Value Engineer | Healthcare & Lifesciences",
+      "level": "Senior",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Value Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/celonis/jobs/7650598003?gh_jid=7650598003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "5eddc0a40203bf8a87f707e9a19446e3797db73f2960e5a810c4999d5d95e4f8",
+      "competencies": [
+        "python",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Grafana",
+        "SQL",
+        "Python",
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "yearsMin": 9
+      }
+    },
+    {
+      "id": "gh-8198058003",
+      "title": "Senior Data Scientist",
+      "level": "Senior",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Corporate",
+      "sourceUrl": "https://job-boards.greenhouse.io/celonis/jobs/8198058003?gh_jid=8198058003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "4b62b2daf0c0fa828612ee1531dc88a6b04e7cb735301de790da67b158817073",
+      "competencies": [
+        "python",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Grafana",
+        "Generative AI",
+        "Machine Learning",
+        "Statistical Analysis & A/B Testing",
+        "Python",
+        "Pandas",
+        "SQL",
+        "Apache Spark",
+        "PyTorch",
+        "TensorFlow",
+        "Natural Language Processing",
+        "LangChain",
+        "MLOps",
+        "Docker",
+        "Kubernetes"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-7791303003",
+      "title": "Senior Software Engineer",
+      "level": "Senior",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/celonis/jobs/7791303003?gh_jid=7791303003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "a5a8eae7189ab6a25dcdc9bfbf08023e263d95db33700485e67a610312673de2",
+      "competencies": [
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "C++",
+        "Algorithms",
+        "Distributed Systems",
+        "Linux",
+        "Terraform"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-7991058003",
+      "title": "Solutions Architect",
+      "level": "Staff",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Services",
+      "sourceUrl": "https://job-boards.greenhouse.io/celonis/jobs/7991058003?gh_jid=7991058003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "7c4b0dad6eeeef1088530404a4a8ecb9f09e4690de6fa5f9c35bf9d57efb51ad",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Ansible",
+        "SQL",
+        "Kafka",
+        "OAuth2 & JWT",
+        "REST APIs",
+        "Python",
+        "ETL Pipelines",
+        "Data Encryption & SSL/TLS",
+        "Generative AI",
+        "Natural Language Processing",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Linux"
+      ],
+      "preferredSkills": [
+        "Snowflake",
+        "Docker"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "yearsMax": 8
+      }
+    },
+    {
+      "id": "gh-7886054003",
+      "title": "Staff Data Engineer",
+      "level": "Staff",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Corporate",
+      "sourceUrl": "https://job-boards.greenhouse.io/celonis/jobs/7886054003?gh_jid=7886054003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "4a00f37bcd009fc21bc093217df2039fe838e9ad87f0e7c4c3d13e284a119786",
+      "competencies": [
+        "aws",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Grafana",
+        "Prometheus",
+        "GCP",
+        "AWS",
+        "Azure",
+        "Computer Science Fundamentals",
+        "Jira"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "degree": "Bachelor’s or Master’s degree"
+      }
+    },
+    {
+      "id": "gh-7791343003",
+      "title": "Staff Software Engineer",
+      "level": "Staff",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/celonis/jobs/7791343003?gh_jid=7791343003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "3d15f53f0f6ef13092e2f8b5160f5df13ff9798c17e0b71ee92ac0cc2a544249",
+      "competencies": [
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "C++",
+        "Algorithms",
+        "Distributed Systems",
+        "Linux",
+        "Terraform"
+      ],
+      "facts": {
+        "yearsMin": 10
+      }
+    }
+  ]
+}

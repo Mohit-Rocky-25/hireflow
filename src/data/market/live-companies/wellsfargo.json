@@ -1,0 +1,16 @@
+{
+  "companyId": "wellsfargo",
+  "companyName": "Wells Fargo",
+  "ats": "workday",
+  "slug": "wf/wd1/WellsFargoJobs",
+  "tier": "MNC",
+  "sector": "Banking",
+  "headquarters": "San Francisco, USA",
+  "website": "https://www.wellsfargo.com",
+  "lastSyncedAt": "1970-01-01T00:00:00.000Z",
+  "liveRoleCount": 0,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": []
+}

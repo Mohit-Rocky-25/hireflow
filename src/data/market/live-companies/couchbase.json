@@ -1,0 +1,176 @@
+{
+  "companyId": "couchbase",
+  "companyName": "Couchbase",
+  "ats": "greenhouse",
+  "slug": "couchbaseinc",
+  "tier": "MNC",
+  "sector": "Databases",
+  "headquarters": "Santa Clara, USA",
+  "website": "https://www.couchbase.com",
+  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "liveRoleCount": 5,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-4696687006",
+      "title": "Director, AI Engineering",
+      "level": "Director / Leadership",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "110 R&D Core",
+      "sourceUrl": "https://job-boards.greenhouse.io/couchbaseinc/jobs/4696687006",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "046b69801c72b5e009dc7d44a33662e2a48df30121580cdc9a98b1a0e46e4158",
+      "competencies": [
+        "java",
+        "python",
+        "aws",
+        "ml",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Feature Engineering",
+        "Distributed Systems",
+        "Site Reliability Engineering",
+        "System Design",
+        "AWS",
+        "GCP",
+        "Azure",
+        "Generative AI",
+        "Python",
+        "Java",
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "yearsMin": 15
+      }
+    },
+    {
+      "id": "gh-4733702006",
+      "title": "Senior Technical Support Engineer",
+      "level": "Senior",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "520 Tech Support",
+      "sourceUrl": "https://job-boards.greenhouse.io/couchbaseinc/jobs/4733702006",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "d951f1ed3fb7147067d813b9f921e28173223e84f6850f21732aa152a5d19c2c",
+      "competencies": [
+        "golang",
+        "kubernetes",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Go",
+        "Distributed Systems",
+        "Linux",
+        "Kubernetes",
+        "Docker",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "yearsMax": 10,
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-4729241006",
+      "title": "Sr Software Engineer",
+      "level": "Senior",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "110 R&D Core",
+      "sourceUrl": "https://job-boards.greenhouse.io/couchbaseinc/jobs/4729241006",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "ffd2f729a402566f61bd6fab9f2b969900e1d5a1d0a6430a24785b15b9bf18d2",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "aws",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Go",
+        "Java",
+        "C++",
+        "Shell Scripting",
+        "Python",
+        "Distributed Systems",
+        "Computer Networks",
+        "AWS",
+        "GCP",
+        "Azure"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 6
+      }
+    },
+    {
+      "id": "gh-4692093006",
+      "title": "Sr Solution Architect",
+      "level": "Staff",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "245 Solution Architects",
+      "sourceUrl": "https://job-boards.greenhouse.io/couchbaseinc/jobs/4692093006",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "20e2b858fe730822a956b3c3f46a75f4dfeaa97e11c636dc7a23d2b05ecc8ece",
+      "competencies": [
+        "aws",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "SQL",
+        "Performance & Load Testing",
+        "AWS",
+        "Azure",
+        "GCP",
+        "DBMS",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-4733688006",
+      "title": "Technical Support Engineer II",
+      "level": "Mid-Level",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "520 Tech Support",
+      "sourceUrl": "https://job-boards.greenhouse.io/couchbaseinc/jobs/4733688006",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "b2c9f5c15e40c1e8a46d7447dd99c8b36764ac35bbbe9ea34c23dd3903057489",
+      "competencies": [
+        "golang",
+        "kubernetes",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Go",
+        "Distributed Systems",
+        "Linux",
+        "Kubernetes",
+        "Docker",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "yearsMax": 7,
+        "degree": "Bachelor’s degree"
+      }
+    }
+  ]
+}

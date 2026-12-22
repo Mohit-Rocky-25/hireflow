@@ -7,8 +7,8 @@
   "sector": "Identity Management & Cloud Security",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://www.okta.com",
-  "lastSyncedAt": "2026-12-22T06:46:47.578Z",
-  "liveRoleCount": 75,
+  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "liveRoleCount": 74,
   "status": "verified",
   "confidence": "high",
   "roles": [
@@ -16,16 +16,11 @@
       "id": "gh-8377182",
       "title": "Demo Engineering Developer",
       "level": "Unspecified",
-      "desc": "Demo Engineering Developer at Okta India, SE Leadership & Shared Services (Bengaluru, India). The posting centres on Grafana, React, Node.js and AWS, plus 7 more skills.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "SE Leadership & Shared Services",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8377182",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "73881c5ad8b826fd18687d425cd8fc0668e5e554d29e408804600505c65b0929",
       "competencies": [
         "nodejs",
@@ -53,36 +48,17 @@
       "preferredSkills": [
         "Machine Learning"
       ],
-      "toolsAndTech": [
-        "Grafana",
-        "React",
-        "Node.js",
-        "AWS",
-        "Serverless",
-        "DynamoDB",
-        "Terraform",
-        "Ansible",
-        "GraphQL",
-        "OAuth2 & JWT",
-        "System Design",
-        "Machine Learning"
-      ],
       "facts": {}
     },
     {
       "id": "gh-8267278",
       "title": "Digital Solutions Manager (Recruiting Tech & Learning Platforms)",
       "level": "Engineering Manager",
-      "desc": "Digital Solutions Manager (Recruiting Tech & Learning Platforms) at Okta India, Total Rewards (Bengaluru, India). The posting centres on ETL Pipelines, System Design, Machine Learning and Root Cause Analysis & Debugging.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "Total Rewards",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8267278",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-11T02:56:47.319Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "42d8d54f2d5c782f01d68199f1a1a5b8015d819dfccf9a9f4c17454d11aaf550",
       "competencies": [
         "ml",
@@ -94,83 +70,17 @@
         "Machine Learning",
         "Root Cause Analysis & Debugging"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "ETL Pipelines",
-        "System Design",
-        "Machine Learning",
-        "Root Cause Analysis & Debugging"
-      ],
       "facts": {}
-    },
-    {
-      "id": "gh-8378013",
-      "title": "Engineering Manager",
-      "level": "Engineering Manager",
-      "desc": "Engineering Manager at Okta India, CIAM Devex (Bengaluru). The posting centres on OAuth2 & JWT, Node.js, React and PostgreSQL, plus 3 more skills. It asks for 8–12 years of experience.",
-      "location": "Bengaluru",
-      "workplaceType": "unspecified",
-      "department": "CIAM Devex",
-      "source": "Official Okta India Greenhouse job board",
-      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8378013",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "832ec141853d3bbb303fd4e6607544713f85a40bea45912ef0fe3d65c3978190",
-      "competencies": [
-        "nodejs",
-        "react",
-        "aws",
-        "kubernetes",
-        "ml",
-        "databases",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "OAuth2 & JWT",
-        "Node.js",
-        "React",
-        "PostgreSQL",
-        "MongoDB",
-        "AWS",
-        "Azure"
-      ],
-      "preferredSkills": [
-        "Kubernetes",
-        "Machine Learning"
-      ],
-      "toolsAndTech": [
-        "OAuth2 & JWT",
-        "Node.js",
-        "React",
-        "PostgreSQL",
-        "MongoDB",
-        "AWS",
-        "Azure",
-        "Kubernetes",
-        "Machine Learning"
-      ],
-      "facts": {
-        "yearsMin": 8,
-        "yearsMax": 12
-      }
     },
     {
       "id": "gh-8395428",
       "title": "Engineering Manager",
       "level": "Engineering Manager",
-      "desc": "Engineering Manager at Okta India, CIAM Devex (Bengaluru). The posting centres on OAuth2 & JWT, Node.js, React and PostgreSQL, plus 3 more skills. It asks for 8–12 years of experience.",
       "location": "Bengaluru",
       "workplaceType": "unspecified",
       "department": "CIAM Devex",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8395428",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "832ec141853d3bbb303fd4e6607544713f85a40bea45912ef0fe3d65c3978190",
       "competencies": [
         "nodejs",
@@ -195,87 +105,58 @@
         "Kubernetes",
         "Machine Learning"
       ],
-      "toolsAndTech": [
-        "OAuth2 & JWT",
-        "Node.js",
-        "React",
-        "PostgreSQL",
-        "MongoDB",
-        "AWS",
-        "Azure",
-        "Kubernetes",
-        "Machine Learning"
-      ],
       "facts": {
         "yearsMin": 8,
         "yearsMax": 12
       }
     },
     {
-      "id": "gh-8312605",
-      "title": "Manager, Customer Identity, Security Engineering",
+      "id": "gh-8378013",
+      "title": "Engineering Manager",
       "level": "Engineering Manager",
-      "desc": "Manager, Customer Identity, Security Engineering at Okta India, Security Engineering (Bengaluru, India). The posting centres on OAuth2 & JWT, System Design, Machine Learning and Web Security & OWASP, plus 4 more skills. It asks for 8+ years of experience.",
-      "location": "Bengaluru, India",
+      "location": "Bengaluru",
       "workplaceType": "unspecified",
-      "department": "Security Engineering",
-      "source": "Official Okta India Greenhouse job board",
-      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8312605",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
+      "department": "CIAM Devex",
+      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8378013",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "f9c3c10c0de97631c8c40cdd4130d729ce4cb0ab7d787b8124d9a89bbb23e03d",
+      "contentHash": "832ec141853d3bbb303fd4e6607544713f85a40bea45912ef0fe3d65c3978190",
       "competencies": [
+        "nodejs",
+        "react",
         "aws",
         "kubernetes",
         "ml",
+        "databases",
         "security",
-        "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
         "OAuth2 & JWT",
-        "System Design",
-        "Machine Learning",
-        "Web Security & OWASP",
+        "Node.js",
+        "React",
+        "PostgreSQL",
+        "MongoDB",
         "AWS",
-        "Azure",
-        "Kubernetes",
-        "Distributed Systems"
+        "Azure"
       ],
       "preferredSkills": [
-        "Site Reliability Engineering"
-      ],
-      "toolsAndTech": [
-        "OAuth2 & JWT",
-        "System Design",
-        "Machine Learning",
-        "Web Security & OWASP",
-        "AWS",
-        "Azure",
         "Kubernetes",
-        "Distributed Systems",
-        "Site Reliability Engineering"
+        "Machine Learning"
       ],
       "facts": {
-        "yearsMin": 8
+        "yearsMin": 8,
+        "yearsMax": 12
       }
     },
     {
       "id": "gh-8501105",
       "title": "Manager, Engineering",
       "level": "Engineering Manager",
-      "desc": "Manager, Engineering at Okta India, Security Engineering (Bengaluru). The posting centres on AWS, GCP, Azure and Generative AI, plus 4 more skills. It asks for 3–5 years of experience and a bachelor's or master's degree.",
       "location": "Bengaluru",
       "workplaceType": "unspecified",
       "department": "Security Engineering",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8501105",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-21T05:44:29.103Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "a14a5ede590d77dc6c0313931d98912be2e1514f1b41d847fbcb72569b6a701a",
       "competencies": [
         "aws",
@@ -284,17 +165,6 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "AWS",
-        "GCP",
-        "Azure",
-        "Generative AI",
-        "Cybersecurity",
-        "High Availability & Fault Tolerance",
-        "Machine Learning",
-        "Technical Leadership & Mentorship"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
         "AWS",
         "GCP",
         "Azure",
@@ -314,16 +184,11 @@
       "id": "gh-8405177",
       "title": "Manager, Engineering",
       "level": "Engineering Manager",
-      "desc": "Manager, Engineering at Okta India, SW Eng - Applications (Bengaluru). The posting centres on System Design and Technical Leadership & Mentorship. It asks for 8+ years of experience.",
       "location": "Bengaluru",
       "workplaceType": "unspecified",
       "department": "SW Eng - Applications",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8405177",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "01a504b1d5f3ad9d96fdb450e61507ca25b7f76e23cccf8722ba59f724eda6a2",
       "competencies": [
         "java",
@@ -344,16 +209,6 @@
         "GCP",
         "Machine Learning"
       ],
-      "toolsAndTech": [
-        "System Design",
-        "Technical Leadership & Mentorship",
-        "Java",
-        "Go",
-        "AWS",
-        "Azure",
-        "GCP",
-        "Machine Learning"
-      ],
       "facts": {
         "yearsMin": 8
       }
@@ -362,16 +217,11 @@
       "id": "gh-8242296",
       "title": "Manager, Engineering - Identity Threat Protection",
       "level": "Engineering Manager",
-      "desc": "Manager, Engineering - Identity Threat Protection at Okta India, SW Eng - Core Identity (Bengaluru, India). The posting centres on OAuth2 & JWT, Machine Learning, Java and Continuous Delivery, plus 1 more skill. It asks for 7–10 years of experience.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "SW Eng - Core Identity",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8242296",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "5a65ea8c6b347742713881c94671527fcd7815397aa0d8b3c8fe082a92baf006",
       "competencies": [
         "java",
@@ -380,14 +230,6 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "OAuth2 & JWT",
-        "Machine Learning",
-        "Java",
-        "Continuous Delivery",
-        "Cross-Functional Collaboration"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
         "OAuth2 & JWT",
         "Machine Learning",
         "Java",
@@ -403,16 +245,11 @@
       "id": "gh-7247309",
       "title": "Manager, Site Reliability Engineer",
       "level": "Engineering Manager",
-      "desc": "Manager, Site Reliability Engineer at Okta India, SW Eng - Infrastructure (Bengaluru, India). The posting centres on CI/CD Pipelines, Terraform, Vulnerability Scanning and Feature Engineering, plus 10 more skills. It asks for 2+ years of experience and a bachelor's degree.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "SW Eng - Infrastructure",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=7247309",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "cf155a20e0a6e796e86da26cb97ef71e5f71b318a2cfdeca2042e15aa464c5db",
       "competencies": [
         "java",
@@ -438,23 +275,6 @@
         "Machine Learning",
         "Root Cause Analysis & Debugging"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "CI/CD Pipelines",
-        "Terraform",
-        "Vulnerability Scanning",
-        "Feature Engineering",
-        "Site Reliability Engineering",
-        "Kubernetes",
-        "Java",
-        "AWS",
-        "Elastic Container Service",
-        "Linux",
-        "GCP",
-        "EKS",
-        "Machine Learning",
-        "Root Cause Analysis & Debugging"
-      ],
       "facts": {
         "yearsMin": 2,
         "degree": "Bachelor’s degree"
@@ -464,16 +284,11 @@
       "id": "gh-8074824",
       "title": "People Technology Delivery Lead",
       "level": "Lead",
-      "desc": "People Technology Delivery Lead at Okta India, BT People Legal and Finance Technology (Bengaluru, India). The posting centres on Data Structures, Distributed Systems, Machine Learning and Jira & Agile. It asks for 10+ years of experience.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "BT People Legal and Finance Technology",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8074824",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-11T02:56:47.319Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "0ca4966e0d1b641834e1bb2d178a99b7afb15a305dca89333bbacec81f0f2f7c",
       "competencies": [
         "ml",
@@ -481,13 +296,6 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "Data Structures",
-        "Distributed Systems",
-        "Machine Learning",
-        "Jira & Agile"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
         "Data Structures",
         "Distributed Systems",
         "Machine Learning",
@@ -501,16 +309,11 @@
       "id": "gh-8056218",
       "title": "Principal Architect, Professional Services R&D",
       "level": "Principal",
-      "desc": "Principal Architect, Professional Services R&D at Okta India, Professional Services (Bengaluru, India). The posting centres on Java, React, Python and .NET, plus 9 more skills. It asks for 10+ years of experience.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "Professional Services",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8056218",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "4f264d54cddd99d5f0f4182b2a01d4590332bf67e21d0088552819444f4a3648",
       "competencies": [
         "java",
@@ -537,22 +340,6 @@
         "GCP",
         "Machine Learning"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Java",
-        "React",
-        "Python",
-        ".NET",
-        "System Design",
-        "Object-Oriented Design",
-        "Distributed Systems",
-        "Node.js",
-        "C#",
-        "AWS",
-        "Azure",
-        "GCP",
-        "Machine Learning"
-      ],
       "facts": {
         "yearsMin": 10
       }
@@ -561,16 +348,11 @@
       "id": "gh-8469682",
       "title": "Principal Data Platform Engineer",
       "level": "Principal",
-      "desc": "Principal Data Platform Engineer at Okta India, Data & Insights (Bengaluru). The posting centres on System Design, Snowflake, Airflow and Data Warehousing, plus 7 more skills. It asks for 12+ years of experience.",
       "location": "Bengaluru",
       "workplaceType": "unspecified",
       "department": "Data & Insights",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8469682",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "c8669d2c364b35e44401e8739489cd9f7b92f8c3bbc88a02388a346fc917a829",
       "competencies": [
         "aws",
@@ -601,23 +383,6 @@
         "EKS",
         "Security Compliance"
       ],
-      "toolsAndTech": [
-        "System Design",
-        "Snowflake",
-        "Airflow",
-        "Data Warehousing",
-        "Prometheus",
-        "MLOps",
-        "Terraform",
-        "CI/CD Pipelines",
-        "Feature Engineering",
-        "Machine Learning",
-        "AWS",
-        "Natural Language Processing",
-        "Generative AI",
-        "Kubernetes",
-        "EKS"
-      ],
       "facts": {
         "yearsMin": 12
       }
@@ -626,16 +391,11 @@
       "id": "gh-7781674",
       "title": "Principal Software Engineer",
       "level": "Principal",
-      "desc": "Principal Software Engineer at Okta India, SW Eng - Infrastructure (Bengaluru, India). The posting centres on Ansible, Cloud Architecture, Redis and Elasticsearch, plus 11 more skills. It asks for 12+ years of experience and a bachelor's degree.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "SW Eng - Infrastructure",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=7781674",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "2fb567b83bca51da168b159fa2ba2e934fd12d5872f1990507fac72540e4f73b",
       "competencies": [
         "java",
@@ -672,166 +432,20 @@
         "Kubernetes",
         "Machine Learning"
       ],
-      "toolsAndTech": [
-        "Ansible",
-        "Cloud Architecture",
-        "Redis",
-        "Elasticsearch",
-        "Docker",
-        "Terraform",
-        "AWS",
-        "Microservices",
-        "Object-Oriented Programming",
-        "Java",
-        "MySQL",
-        "Spring Boot",
-        "Technical Leadership & Mentorship",
-        "Root Cause Analysis & Debugging",
-        "Computer Science Fundamentals"
-      ],
       "facts": {
         "yearsMin": 12,
         "degree": "Bachelor’s degree"
       }
     },
     {
-      "id": "gh-7741663",
-      "title": "Principal Software Engineer",
-      "level": "Principal",
-      "desc": "Principal Software Engineer at Okta India, BT Engineering Services (Bengaluru, India). The posting centres on AWS, Serverless, Prometheus and Java, plus 11 more skills. It asks for 12+ years of experience.",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "BT Engineering Services",
-      "source": "Official Okta India Greenhouse job board",
-      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=7741663",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "9c227b4f028126f2db4573c4b88bef0731b34b439c6726f5ca46797ba40aebf0",
-      "competencies": [
-        "java",
-        "python",
-        "react",
-        "typescript",
-        "aws",
-        "ml",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "AWS",
-        "Serverless",
-        "Prometheus",
-        "Java",
-        "Python",
-        "React",
-        "Next.js",
-        "TypeScript",
-        "Grafana",
-        "Terraform",
-        "CI/CD Pipelines",
-        "GraphQL",
-        "Integration Testing",
-        "Machine Learning",
-        "Technical Leadership & Mentorship"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "AWS",
-        "Serverless",
-        "Prometheus",
-        "Java",
-        "Python",
-        "React",
-        "Next.js",
-        "TypeScript",
-        "Grafana",
-        "Terraform",
-        "CI/CD Pipelines",
-        "GraphQL",
-        "Integration Testing",
-        "Machine Learning",
-        "Technical Leadership & Mentorship"
-      ],
-      "facts": {
-        "yearsMin": 12
-      }
-    },
-    {
-      "id": "gh-7696955",
-      "title": "Principal Software Engineer",
-      "level": "Principal",
-      "desc": "Principal Software Engineer at Okta India, SW Eng - Core Identity (Bengaluru, India). The posting centres on OAuth2 & JWT, Java, Spring Boot and Object-Oriented Programming, plus 8 more skills. It asks for 12+ years of experience.",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "SW Eng - Core Identity",
-      "source": "Official Okta India Greenhouse job board",
-      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=7696955",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "10731df35fc49f28adcd76fa2ad542cca60f3f6b1415a4df0eb57c8f4a7abddf",
-      "competencies": [
-        "java",
-        "aws",
-        "ml",
-        "devops",
-        "security",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "OAuth2 & JWT",
-        "Java",
-        "Spring Boot",
-        "Object-Oriented Programming",
-        "Object-Oriented Design",
-        "Distributed Systems",
-        "AWS",
-        "GCP",
-        "CI/CD Pipelines",
-        "Technical Leadership & Mentorship",
-        "Root Cause Analysis & Debugging",
-        "Jira & Agile"
-      ],
-      "preferredSkills": [
-        "Machine Learning"
-      ],
-      "toolsAndTech": [
-        "OAuth2 & JWT",
-        "Java",
-        "Spring Boot",
-        "Object-Oriented Programming",
-        "Object-Oriented Design",
-        "Distributed Systems",
-        "AWS",
-        "GCP",
-        "CI/CD Pipelines",
-        "Technical Leadership & Mentorship",
-        "Root Cause Analysis & Debugging",
-        "Jira & Agile",
-        "Machine Learning"
-      ],
-      "facts": {
-        "yearsMin": 12
-      }
-    },
-    {
       "id": "gh-7849955",
       "title": "Principal Software Engineer",
       "level": "Principal",
-      "desc": "Principal Software Engineer at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on System Design, Prometheus, CI/CD Pipelines and Distributed Systems, plus 11 more skills. It asks for a bachelor's degree.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "SW Eng - Applications",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=7849955",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "0ca8fef40878a21e5ac5b3328a8ef72d021e87be616dc79a4e733cbbd7383f5e",
       "competencies": [
         "nodejs",
@@ -861,42 +475,100 @@
         "End-to-End Testing",
         "Data Modeling"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "System Design",
-        "Prometheus",
-        "CI/CD Pipelines",
-        "Distributed Systems",
-        "JavaScript",
-        "TypeScript",
-        "React",
-        "Node.js",
-        "Express.js",
-        "GraphQL",
-        "gRPC",
-        "Microservices",
-        "Unit Testing",
-        "End-to-End Testing",
-        "Data Modeling"
-      ],
       "facts": {
         "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-7741663",
+      "title": "Principal Software Engineer",
+      "level": "Principal",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "BT Engineering Services",
+      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=7741663",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "contentHash": "9c227b4f028126f2db4573c4b88bef0731b34b439c6726f5ca46797ba40aebf0",
+      "competencies": [
+        "java",
+        "python",
+        "react",
+        "typescript",
+        "aws",
+        "ml",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS",
+        "Serverless",
+        "Prometheus",
+        "Java",
+        "Python",
+        "React",
+        "Next.js",
+        "TypeScript",
+        "Grafana",
+        "Terraform",
+        "CI/CD Pipelines",
+        "GraphQL",
+        "Integration Testing",
+        "Machine Learning",
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {
+        "yearsMin": 12
+      }
+    },
+    {
+      "id": "gh-7696955",
+      "title": "Principal Software Engineer",
+      "level": "Principal",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "SW Eng - Core Identity",
+      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=7696955",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "contentHash": "10731df35fc49f28adcd76fa2ad542cca60f3f6b1415a4df0eb57c8f4a7abddf",
+      "competencies": [
+        "java",
+        "aws",
+        "ml",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "OAuth2 & JWT",
+        "Java",
+        "Spring Boot",
+        "Object-Oriented Programming",
+        "Object-Oriented Design",
+        "Distributed Systems",
+        "AWS",
+        "GCP",
+        "CI/CD Pipelines",
+        "Technical Leadership & Mentorship",
+        "Root Cause Analysis & Debugging",
+        "Jira & Agile"
+      ],
+      "preferredSkills": [
+        "Machine Learning"
+      ],
+      "facts": {
+        "yearsMin": 12
       }
     },
     {
       "id": "gh-8358102",
       "title": "Principal Software Engineer - Backend, Identity Threat Protection",
       "level": "Principal",
-      "desc": "Principal Software Engineer - Backend, Identity Threat Protection at Okta India, SW Eng - Applications (Bengaluru). The posting centres on Machine Learning, OAuth2 & JWT, Feature Engineering and Java, plus 10 more skills. It asks for 12+ years of experience.",
       "location": "Bengaluru",
       "workplaceType": "unspecified",
       "department": "SW Eng - Applications",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8358102",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "82dae201598d8f069617b36e80bc24375313f07d49da307542c0070047db5474",
       "competencies": [
         "java",
@@ -923,23 +595,6 @@
         "Vue.js",
         "Technical Leadership & Mentorship"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Machine Learning",
-        "OAuth2 & JWT",
-        "Feature Engineering",
-        "Java",
-        "Object-Oriented Design",
-        "Distributed Systems",
-        "AWS",
-        "GCP",
-        "Azure",
-        "System Design",
-        "React",
-        "Angular",
-        "Vue.js",
-        "Technical Leadership & Mentorship"
-      ],
       "facts": {
         "yearsMin": 12
       }
@@ -948,16 +603,11 @@
       "id": "gh-8229910",
       "title": "Principal UI Software Engineer",
       "level": "Principal",
-      "desc": "Principal UI Software Engineer at Okta India, SW Eng - Core Identity (Bengaluru, India). The posting centres on React, TypeScript, OAuth2 & JWT and System Design, plus 9 more skills. It asks for 13+ years of experience.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "SW Eng - Core Identity",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8229910",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "1726d09b5aae80e9fe1db86a07975adbe27adf04178b73c8120845b4317651b9",
       "competencies": [
         "react",
@@ -985,23 +635,6 @@
         "Design Systems",
         "Machine Learning"
       ],
-      "toolsAndTech": [
-        "React",
-        "TypeScript",
-        "OAuth2 & JWT",
-        "System Design",
-        "State Management",
-        "JavaScript",
-        "HTML5",
-        "CSS3",
-        "Webpack",
-        "Jest",
-        "End-to-End Testing",
-        "Git",
-        "Technical Leadership & Mentorship",
-        "Design Systems",
-        "Machine Learning"
-      ],
       "facts": {
         "yearsMin": 13
       }
@@ -1010,26 +643,17 @@
       "id": "gh-8505865",
       "title": "Senior Engineering Technical Program Manager",
       "level": "Engineering Manager",
-      "desc": "Senior Engineering Technical Program Manager at Okta India, Security Engineering (Bengaluru). The posting centres on Machine Learning. It asks for 4+ years of experience.",
       "location": "Bengaluru",
       "workplaceType": "unspecified",
       "department": "Security Engineering",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8505865",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-22T06:46:47.578Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "d5d0e8db5edb95567005d6c86b327b8efcf0d0a5ffa99291d7a6c34cfde33841",
       "competencies": [
         "ml",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Machine Learning"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
         "Machine Learning"
       ],
       "facts": {
@@ -1040,16 +664,11 @@
       "id": "gh-8239244",
       "title": "Senior Fullstack Engineer (Java Heavy + Front End)",
       "level": "Senior",
-      "desc": "Senior Fullstack Engineer (Java Heavy + Front End) at Okta India, SW Eng - Applications (Bengaluru). The posting centres on Java, OAuth2 & JWT, AWS and Spring Boot, plus 11 more skills.",
       "location": "Bengaluru",
       "workplaceType": "unspecified",
       "department": "SW Eng - Applications",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8239244",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "8cf6f7ac1bdc8c5b38c6c3dfe1fdc5ec349a0139f010d4ddb609768402fb75bd",
       "competencies": [
         "java",
@@ -1079,40 +698,17 @@
         "Technical Leadership & Mentorship",
         "Root Cause Analysis & Debugging"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Java",
-        "OAuth2 & JWT",
-        "AWS",
-        "Spring Boot",
-        "React",
-        "Prometheus",
-        "Grafana",
-        "Distributed Systems",
-        "MySQL",
-        "Redis",
-        "REST APIs",
-        "Kafka",
-        "Machine Learning",
-        "Technical Leadership & Mentorship",
-        "Root Cause Analysis & Debugging"
-      ],
       "facts": {}
     },
     {
       "id": "gh-8185311",
       "title": "Senior Fullstack Engineer (Java + React.js)",
       "level": "Senior",
-      "desc": "Senior Fullstack Engineer (Java + React.js) at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on Java, React, Feature Engineering and Grafana, plus 11 more skills.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "SW Eng - Applications",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8185311",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "ced861154b0e276a21c0575a468cf19830b1453d97d65af8f8d3b1e0ce581cca",
       "competencies": [
         "java",
@@ -1142,40 +738,17 @@
         "REST APIs",
         "AWS"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Java",
-        "React",
-        "Feature Engineering",
-        "Grafana",
-        "State Management",
-        "Prometheus",
-        "Object-Oriented Programming",
-        "Spring Boot",
-        "TypeScript",
-        "Distributed Systems",
-        "MySQL",
-        "Caching Strategies",
-        "Redis",
-        "REST APIs",
-        "AWS"
-      ],
       "facts": {}
     },
     {
       "id": "gh-8379112",
       "title": "Senior Identity Specialist-Governance",
       "level": "Senior",
-      "desc": "Senior Identity Specialist-Governance at Okta India, Sales Engineering (Bengaluru, India). The posting centres on Azure, Python, Machine Learning and Cross-Functional Collaboration.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "Sales Engineering",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8379112",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "5a1adfa967b5eae6d156ba436fbaa3ace0cf66e1f508ee223218cc29c632f832",
       "competencies": [
         "python",
@@ -1189,29 +762,17 @@
         "Machine Learning",
         "Cross-Functional Collaboration"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Azure",
-        "Python",
-        "Machine Learning",
-        "Cross-Functional Collaboration"
-      ],
       "facts": {}
     },
     {
       "id": "gh-8242984",
       "title": "Senior Site Reliability Engineer",
       "level": "Senior",
-      "desc": "Senior Site Reliability Engineer at Okta India, Tech Ops (Bengaluru, India). The posting centres on Prometheus, Site Reliability Engineering, System Design and Grafana, plus 11 more skills.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "Tech Ops",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8242984",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "c3829c594493620e6a962c76d8994b3aef7afe312020f63abadd5106b63cb4ba",
       "competencies": [
         "python",
@@ -1240,40 +801,17 @@
         "Go",
         "PostgreSQL"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Prometheus",
-        "Site Reliability Engineering",
-        "System Design",
-        "Grafana",
-        "Python",
-        "Terraform",
-        "CI/CD Pipelines",
-        "Continuous Delivery",
-        "AWS",
-        "GCP",
-        "Kubernetes",
-        "Feature Engineering",
-        "Helm",
-        "Go",
-        "PostgreSQL"
-      ],
       "facts": {}
     },
     {
       "id": "gh-8255907",
       "title": "Senior Site Reliability Engineer - Kubernetes & AWS",
       "level": "Senior",
-      "desc": "Senior Site Reliability Engineer - Kubernetes & AWS at Okta India, SW Eng - Infrastructure (Bengaluru). The posting centres on Kubernetes, AWS, GCP and Elastic Container Service, plus 11 more skills. It asks for 3–5 years of experience.",
       "location": "Bengaluru",
       "workplaceType": "unspecified",
       "department": "SW Eng - Infrastructure",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8255907",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "3e372464361e035fa1400df02f6acc4ddf7c7457536b9fceac6ef2b28d2303e8",
       "competencies": [
         "python",
@@ -1303,24 +841,6 @@
         "Grafana",
         "Site Reliability Engineering"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Kubernetes",
-        "AWS",
-        "GCP",
-        "Elastic Container Service",
-        "EKS",
-        "Microservices",
-        "CI/CD Pipelines",
-        "Continuous Delivery",
-        "System Design",
-        "Prometheus",
-        "Terraform",
-        "Ansible",
-        "Feature Engineering",
-        "Grafana",
-        "Site Reliability Engineering"
-      ],
       "facts": {
         "yearsMin": 3,
         "yearsMax": 5
@@ -1330,16 +850,11 @@
       "id": "gh-8242449",
       "title": "Senior software engineer",
       "level": "Senior",
-      "desc": "Senior software engineer at Okta India, Security Engineering (Bengaluru, India). The posting centres on Machine Learning, Web Security & OWASP, AWS and Azure, plus 1 more skill. It asks for 4+ years of experience.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "Security Engineering",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8242449",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-20T05:06:29.525Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "95de629da4a9815647ea69ed541c11953518e9d51d8ba7b9bd30d8dc0b9a0d18",
       "competencies": [
         "aws",
@@ -1358,32 +873,83 @@
       "preferredSkills": [
         "Site Reliability Engineering"
       ],
-      "toolsAndTech": [
-        "Machine Learning",
-        "Web Security & OWASP",
+      "facts": {
+        "yearsMin": 4
+      }
+    },
+    {
+      "id": "gh-8505853",
+      "title": "Senior Software Engineer",
+      "level": "Senior",
+      "location": "Bengaluru",
+      "workplaceType": "unspecified",
+      "department": "SW Eng - Core Identity",
+      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8505853",
+      "firstSeen": "2026-12-22T06:46:47.578Z",
+      "contentHash": "59cad85e70f1d1497506453717c42a7fd1703fbeccae455f74660fa72fa0ce59",
+      "competencies": [
+        "java",
+        "aws",
+        "ml",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "OAuth2 & JWT",
+        "System Design",
+        "Java",
+        "C#",
+        "Distributed Systems",
         "AWS",
-        "Azure",
-        "Kubernetes",
-        "Site Reliability Engineering"
+        "Cybersecurity",
+        "Machine Learning"
       ],
       "facts": {
         "yearsMin": 4
       }
     },
     {
+      "id": "gh-8039085",
+      "title": "Senior Software Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Developer Relations",
+      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8039085",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "contentHash": "eddd6e57adc66216908bdeebee07aa00bce474a69b4c3b45fa605c8a5ebd168a",
+      "competencies": [
+        "python",
+        "typescript",
+        "ml",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "CI/CD Pipelines",
+        "JavaScript",
+        "TypeScript",
+        "Python",
+        "Generative AI"
+      ],
+      "preferredSkills": [
+        "Machine Learning"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
       "id": "gh-8432329",
       "title": "Senior Software Engineer",
       "level": "Senior",
-      "desc": "Senior Software Engineer at Okta India, SW Eng - Infrastructure (Bengaluru). The posting centres on Distributed Systems, OAuth2 & JWT, System Design and Go, plus 11 more skills. It asks for 5+ years of experience and a bachelor's degree.",
       "location": "Bengaluru",
       "workplaceType": "unspecified",
       "department": "SW Eng - Infrastructure",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8432329",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "7be64c277b4400e6cd2f85ecac06cdededafaed2d8e8685473f8050d6f7b83ea",
       "competencies": [
         "java",
@@ -1422,118 +988,8 @@
         "CSS3",
         "Machine Learning"
       ],
-      "toolsAndTech": [
-        "Distributed Systems",
-        "OAuth2 & JWT",
-        "System Design",
-        "Go",
-        "Java",
-        "Node.js",
-        "Prometheus",
-        "Grafana",
-        "TypeScript",
-        "PostgreSQL",
-        "MongoDB",
-        "Docker",
-        "Kubernetes",
-        "AWS",
-        "Azure"
-      ],
       "facts": {
         "yearsMin": 5,
-        "degree": "Bachelor’s degree"
-      }
-    },
-    {
-      "id": "gh-8505853",
-      "title": "Senior Software Engineer",
-      "level": "Senior",
-      "desc": "Senior Software Engineer at Okta India, SW Eng - Core Identity (Bengaluru). The posting centres on OAuth2 & JWT, System Design, Java and C#, plus 4 more skills. It asks for 4+ years of experience.",
-      "location": "Bengaluru",
-      "workplaceType": "unspecified",
-      "department": "SW Eng - Core Identity",
-      "source": "Official Okta India Greenhouse job board",
-      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8505853",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
-      "firstSeen": "2026-12-22T06:46:47.578Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "59cad85e70f1d1497506453717c42a7fd1703fbeccae455f74660fa72fa0ce59",
-      "competencies": [
-        "java",
-        "aws",
-        "ml",
-        "security",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "OAuth2 & JWT",
-        "System Design",
-        "Java",
-        "C#",
-        "Distributed Systems",
-        "AWS",
-        "Cybersecurity",
-        "Machine Learning"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "OAuth2 & JWT",
-        "System Design",
-        "Java",
-        "C#",
-        "Distributed Systems",
-        "AWS",
-        "Cybersecurity",
-        "Machine Learning"
-      ],
-      "facts": {
-        "yearsMin": 4
-      }
-    },
-    {
-      "id": "gh-8039085",
-      "title": "Senior Software Engineer",
-      "level": "Senior",
-      "desc": "Senior Software Engineer at Okta India, Developer Relations (Bengaluru, India). The posting centres on CI/CD Pipelines, JavaScript, TypeScript and Python, plus 1 more skill. It asks for 4+ years of experience and a bachelor's degree.",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "Developer Relations",
-      "source": "Official Okta India Greenhouse job board",
-      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8039085",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "eddd6e57adc66216908bdeebee07aa00bce474a69b4c3b45fa605c8a5ebd168a",
-      "competencies": [
-        "python",
-        "typescript",
-        "ml",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "CI/CD Pipelines",
-        "JavaScript",
-        "TypeScript",
-        "Python",
-        "Generative AI"
-      ],
-      "preferredSkills": [
-        "Machine Learning"
-      ],
-      "toolsAndTech": [
-        "CI/CD Pipelines",
-        "JavaScript",
-        "TypeScript",
-        "Python",
-        "Generative AI",
-        "Machine Learning"
-      ],
-      "facts": {
-        "yearsMin": 4,
         "degree": "Bachelor’s degree"
       }
     },
@@ -1541,16 +997,11 @@
       "id": "gh-8441027",
       "title": "Senior Software Engineer",
       "level": "Senior",
-      "desc": "Senior Software Engineer at Okta India, BT People Legal and Finance Technology (Bengaluru). The posting centres on System Design, Generative AI, AWS and JavaScript, plus 5 more skills. It asks for 5+ years of experience.",
       "location": "Bengaluru",
       "workplaceType": "unspecified",
       "department": "BT People Legal and Finance Technology",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8441027",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "cab3dbdd2136ce902f2fc94456ceb138a174f5169aac93cda8efe0df82f3800a",
       "competencies": [
         "typescript",
@@ -1571,18 +1022,6 @@
         "Microservices",
         "Elastic Container Service"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "System Design",
-        "Generative AI",
-        "AWS",
-        "JavaScript",
-        "SQL",
-        "Machine Learning",
-        "Natural Language Processing",
-        "Microservices",
-        "Elastic Container Service"
-      ],
       "facts": {
         "yearsMin": 5
       }
@@ -1591,16 +1030,11 @@
       "id": "gh-8443723",
       "title": "Senior Software Engineer - Authentication",
       "level": "Senior",
-      "desc": "Senior Software Engineer - Authentication at Okta India, SW Eng - Core Identity (Bengaluru). The posting centres on OAuth2 & JWT, Java, AWS and System Design, plus 8 more skills. It asks for 5+ years of experience.",
       "location": "Bengaluru",
       "workplaceType": "unspecified",
       "department": "SW Eng - Core Identity",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8443723",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "08e0899f7c2c41393f959810eb977676aac7730ac023b75499546a965a894108",
       "competencies": [
         "java",
@@ -1628,21 +1062,6 @@
       "preferredSkills": [
         "Machine Learning"
       ],
-      "toolsAndTech": [
-        "OAuth2 & JWT",
-        "Java",
-        "AWS",
-        "System Design",
-        "Spring Boot",
-        "Object-Oriented Programming",
-        "Object-Oriented Design",
-        "Distributed Systems",
-        "CI/CD Pipelines",
-        "Technical Leadership & Mentorship",
-        "Root Cause Analysis & Debugging",
-        "Jira & Agile",
-        "Machine Learning"
-      ],
       "facts": {
         "yearsMin": 5
       }
@@ -1651,16 +1070,11 @@
       "id": "gh-8113501",
       "title": "Senior Software Engineer, Customer Dev Tools (Auth0)",
       "level": "Senior",
-      "desc": "Senior Software Engineer, Customer Dev Tools (Auth0) at Okta India, CIAM Devex (Bengaluru, India). The posting centres on OAuth2 & JWT, JavaScript, TypeScript and Node.js, plus 7 more skills. It asks for 5+ years of experience.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "CIAM Devex",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8113501",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "bfb8bcbfa6c9945283665196455250af07838cfff4512581cb4d533c0d0d77c1",
       "competencies": [
         "nodejs",
@@ -1688,21 +1102,6 @@
         "Security Compliance",
         "Machine Learning"
       ],
-      "toolsAndTech": [
-        "OAuth2 & JWT",
-        "JavaScript",
-        "TypeScript",
-        "Node.js",
-        "React",
-        "Vue.js",
-        "Angular",
-        "Next.js",
-        "CI/CD Pipelines",
-        "GitHub Actions",
-        "Root Cause Analysis & Debugging",
-        "Security Compliance",
-        "Machine Learning"
-      ],
       "facts": {
         "yearsMin": 5
       }
@@ -1711,16 +1110,11 @@
       "id": "gh-8203481",
       "title": "Senior Software Engineer - Fullstack",
       "level": "Senior",
-      "desc": "Senior Software Engineer - Fullstack at Okta India, BT Engineering Services (Bengaluru, India). The posting centres on AWS, Prometheus, Java and Python, plus 10 more skills. It asks for 5+ years of experience.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "BT Engineering Services",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8203481",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "e31fcdd091338056396acb779f65795314b3d5a3527a828dffc7e231dc1d19a2",
       "competencies": [
         "java",
@@ -1748,23 +1142,6 @@
         "Machine Learning",
         "Technical Leadership & Mentorship"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "AWS",
-        "Prometheus",
-        "Java",
-        "Python",
-        "React",
-        "Next.js",
-        "TypeScript",
-        "Grafana",
-        "Terraform",
-        "CI/CD Pipelines",
-        "GraphQL",
-        "Integration Testing",
-        "Machine Learning",
-        "Technical Leadership & Mentorship"
-      ],
       "facts": {
         "yearsMin": 5
       }
@@ -1773,16 +1150,11 @@
       "id": "gh-8317731",
       "title": "Senior Software Engineer - Full Stack",
       "level": "Senior",
-      "desc": "Senior Software Engineer - Full Stack at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on OAuth2 & JWT, Express.js, Unit Testing and Prometheus, plus 11 more skills. It asks for 4–6 years of experience.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "SW Eng - Applications",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8317731",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "e1bd42c2bce55d3ccd2718698979bfde07028e7f262a60fb1bc24d86c3b65209",
       "competencies": [
         "nodejs",
@@ -1817,23 +1189,6 @@
         "Web Security & OWASP",
         "Machine Learning"
       ],
-      "toolsAndTech": [
-        "OAuth2 & JWT",
-        "Express.js",
-        "Unit Testing",
-        "Prometheus",
-        "Node.js",
-        "TypeScript",
-        "JavaScript",
-        "React",
-        "Asynchronous Programming",
-        "REST APIs",
-        "MySQL",
-        "Redis",
-        "PostgreSQL",
-        "AWS",
-        "GCP"
-      ],
       "facts": {
         "yearsMin": 4,
         "yearsMax": 6
@@ -1843,16 +1198,11 @@
       "id": "gh-8358353",
       "title": "Senior Software Engineer - Full Stack Developer",
       "level": "Senior",
-      "desc": "Senior Software Engineer - Full Stack Developer at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on OAuth2 & JWT, System Design, Site Reliability Engineering and Java, plus 11 more skills. It asks for 5+ years of experience.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "SW Eng - Applications",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8358353",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "defc220d818ff51dbc3facd7d39352b15f547708ddf1f9d55808aca0bd0eb2a1",
       "competencies": [
         "java",
@@ -1881,24 +1231,6 @@
         "Jira",
         "Technical Leadership & Mentorship"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "OAuth2 & JWT",
-        "System Design",
-        "Site Reliability Engineering",
-        "Java",
-        "Go",
-        "JavaScript",
-        "React",
-        "Angular",
-        "gRPC",
-        "Unit Testing",
-        "AWS",
-        "GCP",
-        "Machine Learning",
-        "Jira",
-        "Technical Leadership & Mentorship"
-      ],
       "facts": {
         "yearsMin": 5
       }
@@ -1907,16 +1239,11 @@
       "id": "gh-7744555",
       "title": "Senior Software Engineer in Test",
       "level": "Senior",
-      "desc": "Senior Software Engineer in Test at Okta India, Engineering Quality (Bengaluru, India). The posting centres on High Availability & Fault Tolerance, CI/CD Pipelines, Prometheus and Java, plus 10 more skills. It asks for 4+ years of experience.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "Engineering Quality",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=7744555",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "575370032c563f62d863287ce37847ca8edb0fbf30bcab8960ba3e395bb8bc4a",
       "competencies": [
         "java",
@@ -1953,23 +1280,6 @@
         "Kubernetes",
         "Machine Learning"
       ],
-      "toolsAndTech": [
-        "High Availability & Fault Tolerance",
-        "CI/CD Pipelines",
-        "Prometheus",
-        "Java",
-        "End-to-End Testing",
-        "Docker",
-        "Jenkins",
-        "GitHub Actions",
-        "Python",
-        "Shell Scripting",
-        "Scalable Logging & Monitoring",
-        "Elasticsearch",
-        "SQL",
-        "Integration Testing",
-        "AWS"
-      ],
       "facts": {
         "yearsMin": 4
       }
@@ -1978,16 +1288,11 @@
       "id": "gh-7529446",
       "title": "Senior Software Engineer - Java Developer",
       "level": "Senior",
-      "desc": "Senior Software Engineer - Java Developer at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on Java, Prometheus, CI/CD Pipelines and Machine Learning, plus 10 more skills. It asks for 4+ years of experience.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "SW Eng - Applications",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=7529446",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "1c1a6371610dfbc436059316baf6a898edb47eb689b7d26b1527a339393ec0f4",
       "competencies": [
         "java",
@@ -2013,23 +1318,6 @@
         "Computer Science Fundamentals",
         "Cross-Functional Collaboration"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Java",
-        "Prometheus",
-        "CI/CD Pipelines",
-        "Machine Learning",
-        "Data Structures",
-        "Algorithms",
-        "System Design",
-        "Distributed Systems",
-        "Spring Boot",
-        "SQL",
-        "Statistical Analysis & A/B Testing",
-        "Technical Leadership & Mentorship",
-        "Computer Science Fundamentals",
-        "Cross-Functional Collaboration"
-      ],
       "facts": {
         "yearsMin": 4
       }
@@ -2038,16 +1326,11 @@
       "id": "gh-8154916",
       "title": "Senior Software Engineer (NetSuite Developer)",
       "level": "Senior",
-      "desc": "Senior Software Engineer (NetSuite Developer) at Okta India, BT People Legal and Finance Technology (Bengaluru). The posting centres on System Design, Generative AI, AWS and JavaScript, plus 5 more skills. It asks for 5–8 years of experience.",
       "location": "Bengaluru",
       "workplaceType": "unspecified",
       "department": "BT People Legal and Finance Technology",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8154916",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "eaf9e30509c967d9357aa20339c832c22e6f21c60f5dfa5140838747db6a9e38",
       "competencies": [
         "typescript",
@@ -2068,18 +1351,6 @@
         "Microservices",
         "Elastic Container Service"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "System Design",
-        "Generative AI",
-        "AWS",
-        "JavaScript",
-        "SQL",
-        "Machine Learning",
-        "Natural Language Processing",
-        "Microservices",
-        "Elastic Container Service"
-      ],
       "facts": {
         "yearsMin": 5,
         "yearsMax": 8
@@ -2089,16 +1360,11 @@
       "id": "gh-8223817",
       "title": "Senior Software Engineer Salesforce",
       "level": "Senior",
-      "desc": "Senior Software Engineer Salesforce at Okta India, BT Go To Market Technology (Bengaluru, India). The posting centres on OAuth2 & JWT, System Design, Serverless and AWS, plus 9 more skills. It asks for 5+ years of experience.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "BT Go To Market Technology",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8223817",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "e60791614dfd2f7eb918f408dd2f625e233cec8dbb67dfe8188867cb1b57a73b",
       "competencies": [
         "java",
@@ -2125,22 +1391,6 @@
         "CI/CD Pipelines",
         "Security Compliance"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "OAuth2 & JWT",
-        "System Design",
-        "Serverless",
-        "AWS",
-        "Python",
-        "LangChain",
-        "Java",
-        "JavaScript",
-        "Machine Learning",
-        "API Gateway",
-        "Generative AI",
-        "CI/CD Pipelines",
-        "Security Compliance"
-      ],
       "facts": {
         "yearsMin": 5
       }
@@ -2149,16 +1399,11 @@
       "id": "gh-8505863",
       "title": "Senior Software Engineer, Security",
       "level": "Senior",
-      "desc": "Senior Software Engineer, Security at Okta India, Security Engineering (Bengaluru). The posting centres on Distributed Systems, Java, Python and Web Security & OWASP, plus 9 more skills. It asks for 3+ years of experience.",
       "location": "Bengaluru",
       "workplaceType": "unspecified",
       "department": "Security Engineering",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8505863",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-22T06:46:47.578Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "94eb76623f70652afe37112ef049ccbb365380831f84fedee79122d9c7376d8a",
       "competencies": [
         "java",
@@ -2195,23 +1440,6 @@
         "Terraform",
         "Machine Learning"
       ],
-      "toolsAndTech": [
-        "Distributed Systems",
-        "Java",
-        "Python",
-        "Web Security & OWASP",
-        "Data Encryption & SSL/TLS",
-        "OAuth2 & JWT",
-        "Unit Testing",
-        "AWS",
-        "GCP",
-        "Microservices",
-        "Algorithms",
-        "Technical Leadership & Mentorship",
-        "Computer Science Fundamentals",
-        "MySQL",
-        "Redis"
-      ],
       "facts": {
         "yearsMin": 3
       }
@@ -2220,16 +1448,11 @@
       "id": "gh-7765038",
       "title": "Senior Software Engineer – Tooling & Platform (Terraform)",
       "level": "Senior",
-      "desc": "Senior Software Engineer – Tooling & Platform (Terraform) at Okta India, SW Eng - Infrastructure (Bengaluru). The posting centres on Terraform, Continuous Delivery, Microservices and AWS, plus 11 more skills. It asks for 4+ years of experience.",
       "location": "Bengaluru",
       "workplaceType": "unspecified",
       "department": "SW Eng - Infrastructure",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=7765038",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "395e1d9eddce44bcd06047296fdd9660e38674f0c9d7aa2276b035bc3fc412cd",
       "competencies": [
         "java",
@@ -2259,24 +1482,6 @@
         "Kubernetes",
         "Linux"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Terraform",
-        "Continuous Delivery",
-        "Microservices",
-        "AWS",
-        "Elastic Container Service",
-        "EKS",
-        "System Design",
-        "Java",
-        "Python",
-        "Go",
-        "GCP",
-        "CI/CD Pipelines",
-        "Docker",
-        "Kubernetes",
-        "Linux"
-      ],
       "facts": {
         "yearsMin": 4
       }
@@ -2285,16 +1490,11 @@
       "id": "gh-7882676",
       "title": "Software Architect, Java Backend",
       "level": "Staff",
-      "desc": "Software Architect, Java Backend at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on Java, OAuth2 & JWT, System Design and Distributed Systems, plus 10 more skills. It asks for 4+ years of experience.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "SW Eng - Applications",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=7882676",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "082be626209d48dc9d68c75b6cba5f81994bd6d448b41754dacf36047d2d3714",
       "competencies": [
         "java",
@@ -2321,23 +1521,6 @@
         "Cybersecurity",
         "Machine Learning"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Java",
-        "OAuth2 & JWT",
-        "System Design",
-        "Distributed Systems",
-        "Site Reliability Engineering",
-        "Spring Boot",
-        "Object-Oriented Design",
-        "AWS",
-        "GCP",
-        "Real-Time Analytics",
-        "MySQL",
-        "PostgreSQL",
-        "Cybersecurity",
-        "Machine Learning"
-      ],
       "facts": {
         "yearsMin": 4
       }
@@ -2346,16 +1529,11 @@
       "id": "gh-7233212",
       "title": "Software Backend Architect",
       "level": "Staff",
-      "desc": "Software Backend Architect at Okta India, SW Eng - Core Identity (Bengaluru, India). The posting centres on OAuth2 & JWT, Cybersecurity, Java and Spring Boot, plus 9 more skills. It asks for 18+ years of experience.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "SW Eng - Core Identity",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=7233212",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "da537fa6d56d245baa61d1900f1ce0058f74d289108106615f5f3c8fd02ddd1a",
       "competencies": [
         "java",
@@ -2386,23 +1564,6 @@
         "JavaScript",
         "Machine Learning"
       ],
-      "toolsAndTech": [
-        "OAuth2 & JWT",
-        "Cybersecurity",
-        "Java",
-        "Spring Boot",
-        "Object-Oriented Programming",
-        "Object-Oriented Design",
-        "MySQL",
-        "PostgreSQL",
-        "AWS",
-        "GCP",
-        "CI/CD Pipelines",
-        "Root Cause Analysis & Debugging",
-        "Jira & Agile",
-        "JavaScript",
-        "Machine Learning"
-      ],
       "facts": {
         "yearsMin": 18
       }
@@ -2411,16 +1572,11 @@
       "id": "gh-8168822",
       "title": "Solutions Engineer, Okta",
       "level": "Senior",
-      "desc": "Solutions Engineer, Okta at Okta India, SE Leadership & Shared Services (Bengaluru, India). The posting centres on Feature Engineering, AWS, OAuth2 & JWT and REST APIs, plus 1 more skill. It asks for 5+ years of experience.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "SE Leadership & Shared Services",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8168822",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "c3261fa22c9799e528ce1e98482b9e196c74c081419ce125a4a78225ef21c21d",
       "competencies": [
         "aws",
@@ -2435,14 +1591,6 @@
         "REST APIs",
         "Machine Learning"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Feature Engineering",
-        "AWS",
-        "OAuth2 & JWT",
-        "REST APIs",
-        "Machine Learning"
-      ],
       "facts": {
         "yearsMin": 5
       }
@@ -2451,16 +1599,11 @@
       "id": "gh-8472498",
       "title": "Staff Data Platform Engineer",
       "level": "Staff",
-      "desc": "Staff Data Platform Engineer at Okta India, Data & Insights (Bengaluru). The posting centres on Feature Engineering, System Design, Snowflake and Airflow, plus 6 more skills. It asks for 8+ years of experience.",
       "location": "Bengaluru",
       "workplaceType": "unspecified",
       "department": "Data & Insights",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8472498",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-13T15:45:35.834Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "f26797c17122b5a7b759cd96072d5f9af749b7ed9da7617d36dd8d2ec662ff22",
       "competencies": [
         "aws",
@@ -2489,23 +1632,6 @@
         "EKS",
         "Machine Learning"
       ],
-      "toolsAndTech": [
-        "Feature Engineering",
-        "System Design",
-        "Snowflake",
-        "Airflow",
-        "Data Warehousing",
-        "Prometheus",
-        "MLOps",
-        "Terraform",
-        "CI/CD Pipelines",
-        "AWS",
-        "Natural Language Processing",
-        "Generative AI",
-        "Kubernetes",
-        "EKS",
-        "Machine Learning"
-      ],
       "facts": {
         "yearsMin": 8
       }
@@ -2514,16 +1640,11 @@
       "id": "gh-8130056",
       "title": "Staff DevSecOps Engineer, Enterprise Technology",
       "level": "Staff",
-      "desc": "Staff DevSecOps Engineer, Enterprise Technology at Okta India, BT Go To Market Technology (Bengaluru). The posting centres on DevSecOps, Next.js, Prometheus and OAuth2 & JWT, plus 11 more skills.",
       "location": "Bengaluru",
       "workplaceType": "unspecified",
       "department": "BT Go To Market Technology",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8130056",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "6324e4456e7c98ab25f227ed75511644172bfd4480e9d7409c666a47657ab731",
       "competencies": [
         "python",
@@ -2558,39 +1679,17 @@
         "Serverless",
         "Machine Learning"
       ],
-      "toolsAndTech": [
-        "DevSecOps",
-        "Next.js",
-        "Prometheus",
-        "OAuth2 & JWT",
-        "Cybersecurity",
-        "CI/CD Pipelines",
-        "GitHub Actions",
-        "Vulnerability Scanning",
-        "Code Review & Quality Standards",
-        "Web Security & OWASP",
-        "AWS",
-        "GraphQL",
-        "React",
-        "Scalable Logging & Monitoring",
-        "Security Compliance"
-      ],
       "facts": {}
     },
     {
       "id": "gh-7593555",
       "title": "Staff Engineer - Fullstack",
       "level": "Staff",
-      "desc": "Staff Engineer - Fullstack at Okta India, CIAM Devex (Bengaluru, India). The posting centres on OAuth2 & JWT, Node.js, TypeScript and PostgreSQL, plus 9 more skills. It asks for 8+ years of experience.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "CIAM Devex",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=7593555",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "fc2cabc929791d70c7d74e214dcfd8fcb0a2607fbf1dd0324bf458fe9fe837a4",
       "competencies": [
         "nodejs",
@@ -2619,22 +1718,6 @@
         "Azure",
         "Machine Learning"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "OAuth2 & JWT",
-        "Node.js",
-        "TypeScript",
-        "PostgreSQL",
-        "MongoDB",
-        "Distributed Systems",
-        "JavaScript",
-        "React",
-        "SQL",
-        "Docker",
-        "AWS",
-        "Azure",
-        "Machine Learning"
-      ],
       "facts": {
         "yearsMin": 8
       }
@@ -2643,16 +1726,11 @@
       "id": "gh-8242227",
       "title": "Staff FullStack Engineer",
       "level": "Staff",
-      "desc": "Staff FullStack Engineer at Okta India, BT Go To Market Technology (Bengaluru). The posting centres on System Design, Python, LangChain and AWS, plus 9 more skills.",
       "location": "Bengaluru",
       "workplaceType": "unspecified",
       "department": "BT Go To Market Technology",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8242227",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "b871a121bdc027e3736b80c3ed1528fc85b6b4e937705da08402a688594ce6f8",
       "competencies": [
         "python",
@@ -2678,38 +1756,17 @@
         "API Gateway",
         "Terraform"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "System Design",
-        "Python",
-        "LangChain",
-        "AWS",
-        "Generative AI",
-        "Machine Learning",
-        "Pandas",
-        "Serverless",
-        "React",
-        "Next.js",
-        "TypeScript",
-        "API Gateway",
-        "Terraform"
-      ],
       "facts": {}
     },
     {
       "id": "gh-7471202",
       "title": "Staff Full-Stack Engineer",
       "level": "Staff",
-      "desc": "Staff Full-Stack Engineer at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on JavaScript, React, Node.js and TypeScript, plus 8 more skills. It asks for 8+ years of experience.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "SW Eng - Applications",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=7471202",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "70d646b59905024729c7a20b7f32b16c166aa0f543dfb7304cbdb4d1fa9850cf",
       "competencies": [
         "nodejs",
@@ -2736,21 +1793,6 @@
         "Distributed Systems",
         "Machine Learning"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "JavaScript",
-        "React",
-        "Node.js",
-        "TypeScript",
-        "PostgreSQL",
-        "System Design",
-        "Prometheus",
-        "Express.js",
-        "Docker",
-        "Kubernetes",
-        "Distributed Systems",
-        "Machine Learning"
-      ],
       "facts": {
         "yearsMin": 8
       }
@@ -2759,16 +1801,11 @@
       "id": "gh-8110864",
       "title": "Staff Network Engineer",
       "level": "Staff",
-      "desc": "Staff Network Engineer at Okta India, BT Engineering Services (Bengaluru, India). The posting centres on Distributed Systems, Terraform, Prometheus and AWS, plus 6 more skills. It asks for 8+ years of experience and a phd.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "BT Engineering Services",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8110864",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "bd145533915cb0c7a812e2e1f3ee55d78f4a36bb6a044ad17decee5ea0b513c6",
       "competencies": [
         "python",
@@ -2790,19 +1827,6 @@
         "Machine Learning",
         "Technical Leadership & Mentorship"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Distributed Systems",
-        "Terraform",
-        "Prometheus",
-        "AWS",
-        "Networking Protocols",
-        "Ansible",
-        "Grafana",
-        "Python",
-        "Machine Learning",
-        "Technical Leadership & Mentorship"
-      ],
       "facts": {
         "yearsMin": 8,
         "degree": "PhD"
@@ -2812,16 +1836,11 @@
       "id": "gh-8242975",
       "title": "Staff Site Reliability Engineer",
       "level": "Staff",
-      "desc": "Staff Site Reliability Engineer at Okta India, SW Eng - Infrastructure (Bengaluru, India). The posting centres on OAuth2 & JWT, Prometheus, Site Reliability Engineering and System Design, plus 11 more skills.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "SW Eng - Infrastructure",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8242975",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "b7b361518b3d733a656ab3378c628bf2273660aa7cb0e9a07875ad8c3ce83fd6",
       "competencies": [
         "python",
@@ -2855,39 +1874,17 @@
         "Microservices",
         "Machine Learning"
       ],
-      "toolsAndTech": [
-        "OAuth2 & JWT",
-        "Prometheus",
-        "Site Reliability Engineering",
-        "System Design",
-        "Grafana",
-        "Python",
-        "Terraform",
-        "CI/CD Pipelines",
-        "Continuous Delivery",
-        "Kubernetes",
-        "EKS",
-        "GCP",
-        "Helm",
-        "Git",
-        "Go"
-      ],
       "facts": {}
     },
     {
       "id": "gh-6671260",
       "title": "Staff Site Reliability Engineer, Security- GCP",
       "level": "Staff",
-      "desc": "Staff Site Reliability Engineer, Security- GCP at Okta India, Security Engineering (Bengaluru, India). The posting centres on GCP, Site Reliability Engineering, AWS and CI/CD Pipelines, plus 11 more skills. It asks for 8+ years of experience and a bachelor's degree.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "Security Engineering",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=6671260",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "95aba28fa85385152bd729c0971a32650449410d38718bde85177583216ef651",
       "competencies": [
         "python",
@@ -2921,23 +1918,6 @@
         "Cybersecurity",
         "Machine Learning"
       ],
-      "toolsAndTech": [
-        "GCP",
-        "Site Reliability Engineering",
-        "AWS",
-        "CI/CD Pipelines",
-        "DevSecOps",
-        "Terraform",
-        "Python",
-        "Ruby",
-        "Docker",
-        "Kubernetes",
-        "OAuth2 & JWT",
-        "Linux",
-        "Data Encryption & SSL/TLS",
-        "Scalable Logging & Monitoring",
-        "Grafana"
-      ],
       "facts": {
         "yearsMin": 8,
         "degree": "Bachelor’s degree"
@@ -2947,16 +1927,11 @@
       "id": "gh-8236496",
       "title": "Staff Software Engineer",
       "level": "Staff",
-      "desc": "Staff Software Engineer at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on OAuth2 & JWT, Scalable Logging & Monitoring, Site Reliability Engineering and Java, plus 9 more skills. It asks for 5+ years of experience.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "SW Eng - Applications",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8236496",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "b17138db7948a6592a5ad5b576aaac164f00585506a9934a888134cddd57d5d3",
       "competencies": [
         "java",
@@ -2981,286 +1956,57 @@
         "Root Cause Analysis & Debugging",
         "Technical Leadership & Mentorship"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
+      "facts": {
+        "yearsMin": 5
+      }
+    },
+    {
+      "id": "gh-8345801",
+      "title": "Staff Software Engineer",
+      "level": "Staff",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "CIAM Devex",
+      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8345801",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "contentHash": "5d4cf99611d55bc5f576bd90cc29a6e8d0f7655620157bfc8bfa78b3eda3dfe2",
+      "competencies": [
+        "nodejs",
+        "react",
+        "typescript",
+        "kubernetes",
+        "ml",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
         "OAuth2 & JWT",
-        "Scalable Logging & Monitoring",
-        "Site Reliability Engineering",
-        "Java",
-        "Spring Boot",
-        "AWS",
-        "GCP",
-        "Real-Time Analytics",
-        "Unit Testing",
+        "React",
+        "Node.js",
         "JavaScript",
-        "Machine Learning",
-        "Root Cause Analysis & Debugging",
-        "Technical Leadership & Mentorship"
+        "TypeScript",
+        "Kubernetes",
+        "Terraform",
+        "CI/CD Pipelines"
+      ],
+      "preferredSkills": [
+        "Continuous Documentation",
+        "Machine Learning"
       ],
       "facts": {
         "yearsMin": 5
       }
     },
     {
-      "id": "gh-7599312",
-      "title": "Staff Software Engineer",
-      "level": "Staff",
-      "desc": "Staff Software Engineer at Okta India, SW Eng - Infrastructure (Bengaluru). The posting centres on AWS, Azure, Distributed Systems and Go, plus 8 more skills.",
-      "location": "Bengaluru",
-      "workplaceType": "unspecified",
-      "department": "SW Eng - Infrastructure",
-      "source": "Official Okta India Greenhouse job board",
-      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=7599312",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "1351cde617a9cb0d4f180150de5fe22ef7765f5bb1664e216df1410cdc39cf3d",
-      "competencies": [
-        "golang",
-        "aws",
-        "kubernetes",
-        "ml",
-        "databases",
-        "devops",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "AWS",
-        "Azure",
-        "Distributed Systems",
-        "Go",
-        "Terraform",
-        "Kubernetes",
-        "PostgreSQL",
-        "MongoDB",
-        "Redis",
-        "DynamoDB",
-        "Machine Learning",
-        "Technical Leadership & Mentorship"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "AWS",
-        "Azure",
-        "Distributed Systems",
-        "Go",
-        "Terraform",
-        "Kubernetes",
-        "PostgreSQL",
-        "MongoDB",
-        "Redis",
-        "DynamoDB",
-        "Machine Learning",
-        "Technical Leadership & Mentorship"
-      ],
-      "facts": {}
-    },
-    {
-      "id": "gh-8450541",
-      "title": "Staff Software Engineer",
-      "level": "Staff",
-      "desc": "Staff Software Engineer at Okta India, SW Eng - Applications (Bengaluru). The posting centres on OAuth2 & JWT, Site Reliability Engineering, Scalable Logging & Monitoring and Java, plus 11 more skills. It asks for 6+ years of experience.",
-      "location": "Bengaluru",
-      "workplaceType": "unspecified",
-      "department": "SW Eng - Applications",
-      "source": "Official Okta India Greenhouse job board",
-      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8450541",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "9a7f4ddccd2b27b4bcea65967b3b7aa2621bf5eba8ae3a8b0df80373e8e1c98a",
-      "competencies": [
-        "java",
-        "typescript",
-        "aws",
-        "ml",
-        "databases",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "OAuth2 & JWT",
-        "Site Reliability Engineering",
-        "Scalable Logging & Monitoring",
-        "Java",
-        "Spring Boot",
-        "AWS",
-        "GCP",
-        "Real-Time Analytics",
-        "MySQL",
-        "PostgreSQL",
-        "Unit Testing",
-        "JavaScript",
-        "Azure",
-        "Machine Learning",
-        "Technical Leadership & Mentorship"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "OAuth2 & JWT",
-        "Site Reliability Engineering",
-        "Scalable Logging & Monitoring",
-        "Java",
-        "Spring Boot",
-        "AWS",
-        "GCP",
-        "Real-Time Analytics",
-        "MySQL",
-        "PostgreSQL",
-        "Unit Testing",
-        "JavaScript",
-        "Azure",
-        "Machine Learning",
-        "Technical Leadership & Mentorship"
-      ],
-      "facts": {
-        "yearsMin": 6
-      }
-    },
-    {
-      "id": "gh-8450545",
-      "title": "Staff Software Engineer",
-      "level": "Staff",
-      "desc": "Staff Software Engineer at Okta India, SW Eng - Core Identity (Bengaluru). The posting centres on OAuth2 & JWT, Java, Spring Boot and Object-Oriented Programming, plus 8 more skills. It asks for 7+ years of experience.",
-      "location": "Bengaluru",
-      "workplaceType": "unspecified",
-      "department": "SW Eng - Core Identity",
-      "source": "Official Okta India Greenhouse job board",
-      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8450545",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "ccbff9145a607abeba9ba67aa1420ad0b81e29277e31d66db5728b59f79fde53",
-      "competencies": [
-        "java",
-        "aws",
-        "ml",
-        "devops",
-        "security",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "OAuth2 & JWT",
-        "Java",
-        "Spring Boot",
-        "Object-Oriented Programming",
-        "Object-Oriented Design",
-        "Distributed Systems",
-        "AWS",
-        "GCP",
-        "CI/CD Pipelines",
-        "Technical Leadership & Mentorship",
-        "Root Cause Analysis & Debugging",
-        "Jira & Agile"
-      ],
-      "preferredSkills": [
-        "Machine Learning"
-      ],
-      "toolsAndTech": [
-        "OAuth2 & JWT",
-        "Java",
-        "Spring Boot",
-        "Object-Oriented Programming",
-        "Object-Oriented Design",
-        "Distributed Systems",
-        "AWS",
-        "GCP",
-        "CI/CD Pipelines",
-        "Technical Leadership & Mentorship",
-        "Root Cause Analysis & Debugging",
-        "Jira & Agile",
-        "Machine Learning"
-      ],
-      "facts": {
-        "yearsMin": 7
-      }
-    },
-    {
-      "id": "gh-8266577",
-      "title": "Staff Software Engineer",
-      "level": "Staff",
-      "desc": "Staff Software Engineer at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on OAuth2 & JWT, Machine Learning, Grafana and Feature Engineering, plus 11 more skills. It asks for 8+ years of experience.",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "SW Eng - Applications",
-      "source": "Official Okta India Greenhouse job board",
-      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8266577",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "175f1f80dad818806674a32c9d8fa81dfb8f485ce6805c054b6d6da25729bd64",
-      "competencies": [
-        "java",
-        "aws",
-        "kubernetes",
-        "ml",
-        "databases",
-        "devops",
-        "security",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "OAuth2 & JWT",
-        "Machine Learning",
-        "Grafana",
-        "Feature Engineering",
-        "Big Data Technologies",
-        "Elasticsearch",
-        "Snowflake",
-        "Java",
-        "Kafka",
-        "Apache Spark",
-        "Kubernetes",
-        "Distributed Systems",
-        "Prometheus",
-        "Technical Leadership & Mentorship",
-        "Computer Science Fundamentals"
-      ],
-      "preferredSkills": [
-        "AWS"
-      ],
-      "toolsAndTech": [
-        "OAuth2 & JWT",
-        "Machine Learning",
-        "Grafana",
-        "Feature Engineering",
-        "Big Data Technologies",
-        "Elasticsearch",
-        "Snowflake",
-        "Java",
-        "Kafka",
-        "Apache Spark",
-        "Kubernetes",
-        "Distributed Systems",
-        "Prometheus",
-        "Technical Leadership & Mentorship",
-        "Computer Science Fundamentals"
-      ],
-      "facts": {
-        "yearsMin": 8
-      }
-    },
-    {
       "id": "gh-8161278",
       "title": "Staff Software Engineer",
       "level": "Staff",
-      "desc": "Staff Software Engineer at Okta India, SW Eng - Infrastructure (Bengaluru). The posting centres on Ansible, Cloud Architecture, Redis and Elasticsearch, plus 11 more skills. It asks for 8+ years of experience and a bachelor's degree.",
       "location": "Bengaluru",
       "workplaceType": "unspecified",
       "department": "SW Eng - Infrastructure",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8161278",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "1053d00f0f8e9dc566dae9e14362bb8a7e7901112b22f5718fd697805de4c450",
       "competencies": [
         "java",
@@ -3297,23 +2043,6 @@
         "Kubernetes",
         "Machine Learning"
       ],
-      "toolsAndTech": [
-        "Ansible",
-        "Cloud Architecture",
-        "Redis",
-        "Elasticsearch",
-        "Docker",
-        "Terraform",
-        "AWS",
-        "Microservices",
-        "Object-Oriented Programming",
-        "Java",
-        "MySQL",
-        "Spring Boot",
-        "Technical Leadership & Mentorship",
-        "Root Cause Analysis & Debugging",
-        "Computer Science Fundamentals"
-      ],
       "facts": {
         "yearsMin": 8,
         "degree": "Bachelor’s degree"
@@ -3323,16 +2052,11 @@
       "id": "gh-8147075",
       "title": "Staff Software Engineer",
       "level": "Staff",
-      "desc": "Staff Software Engineer at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on Site Reliability Engineering, Java, Spring Boot and Go, plus 11 more skills. It asks for 7+ years of experience and a bachelor's degree.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "SW Eng - Applications",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8147075",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "5f31b26f5528dad1630d1caed1d1ee1af8bdb94ec578865fd6da53a88a03cb77",
       "competencies": [
         "java",
@@ -3365,98 +2089,181 @@
         "Kubernetes",
         "CI/CD Pipelines"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Site Reliability Engineering",
-        "Java",
-        "Spring Boot",
-        "Go",
-        "OAuth2 & JWT",
-        "gRPC",
-        "Distributed Systems",
-        "MySQL",
-        "PostgreSQL",
-        "Redis",
-        "AWS",
-        "Terraform",
-        "Docker",
-        "Kubernetes",
-        "CI/CD Pipelines"
-      ],
       "facts": {
         "yearsMin": 7,
         "degree": "Bachelor’s degree"
       }
     },
     {
-      "id": "gh-8345801",
+      "id": "gh-8450541",
       "title": "Staff Software Engineer",
       "level": "Staff",
-      "desc": "Staff Software Engineer at Okta India, CIAM Devex (Bengaluru, India). The posting centres on OAuth2 & JWT, React, Node.js and JavaScript, plus 4 more skills. It asks for 5+ years of experience.",
-      "location": "Bengaluru, India",
+      "location": "Bengaluru",
       "workplaceType": "unspecified",
-      "department": "CIAM Devex",
-      "source": "Official Okta India Greenhouse job board",
-      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8345801",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
+      "department": "SW Eng - Applications",
+      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8450541",
       "firstSeen": "2026-12-11T02:27:35.612Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "5d4cf99611d55bc5f576bd90cc29a6e8d0f7655620157bfc8bfa78b3eda3dfe2",
+      "contentHash": "9a7f4ddccd2b27b4bcea65967b3b7aa2621bf5eba8ae3a8b0df80373e8e1c98a",
       "competencies": [
-        "nodejs",
-        "react",
+        "java",
         "typescript",
-        "kubernetes",
+        "aws",
         "ml",
-        "devops",
+        "databases",
         "security",
         "systemdesign"
       ],
       "requiredSkills": [
         "OAuth2 & JWT",
-        "React",
-        "Node.js",
+        "Site Reliability Engineering",
+        "Scalable Logging & Monitoring",
+        "Java",
+        "Spring Boot",
+        "AWS",
+        "GCP",
+        "Real-Time Analytics",
+        "MySQL",
+        "PostgreSQL",
+        "Unit Testing",
         "JavaScript",
-        "TypeScript",
-        "Kubernetes",
-        "Terraform",
-        "CI/CD Pipelines"
+        "Azure",
+        "Machine Learning",
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {
+        "yearsMin": 6
+      }
+    },
+    {
+      "id": "gh-8450545",
+      "title": "Staff Software Engineer",
+      "level": "Staff",
+      "location": "Bengaluru",
+      "workplaceType": "unspecified",
+      "department": "SW Eng - Core Identity",
+      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8450545",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "contentHash": "ccbff9145a607abeba9ba67aa1420ad0b81e29277e31d66db5728b59f79fde53",
+      "competencies": [
+        "java",
+        "aws",
+        "ml",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "OAuth2 & JWT",
+        "Java",
+        "Spring Boot",
+        "Object-Oriented Programming",
+        "Object-Oriented Design",
+        "Distributed Systems",
+        "AWS",
+        "GCP",
+        "CI/CD Pipelines",
+        "Technical Leadership & Mentorship",
+        "Root Cause Analysis & Debugging",
+        "Jira & Agile"
       ],
       "preferredSkills": [
-        "Continuous Documentation",
-        "Machine Learning"
-      ],
-      "toolsAndTech": [
-        "OAuth2 & JWT",
-        "React",
-        "Node.js",
-        "JavaScript",
-        "TypeScript",
-        "Kubernetes",
-        "Terraform",
-        "CI/CD Pipelines",
-        "Continuous Documentation",
         "Machine Learning"
       ],
       "facts": {
-        "yearsMin": 5
+        "yearsMin": 7
       }
+    },
+    {
+      "id": "gh-8266577",
+      "title": "Staff Software Engineer",
+      "level": "Staff",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "SW Eng - Applications",
+      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8266577",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "contentHash": "175f1f80dad818806674a32c9d8fa81dfb8f485ce6805c054b6d6da25729bd64",
+      "competencies": [
+        "java",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "OAuth2 & JWT",
+        "Machine Learning",
+        "Grafana",
+        "Feature Engineering",
+        "Big Data Technologies",
+        "Elasticsearch",
+        "Snowflake",
+        "Java",
+        "Kafka",
+        "Apache Spark",
+        "Kubernetes",
+        "Distributed Systems",
+        "Prometheus",
+        "Technical Leadership & Mentorship",
+        "Computer Science Fundamentals"
+      ],
+      "preferredSkills": [
+        "AWS"
+      ],
+      "facts": {
+        "yearsMin": 8
+      }
+    },
+    {
+      "id": "gh-7599312",
+      "title": "Staff Software Engineer",
+      "level": "Staff",
+      "location": "Bengaluru",
+      "workplaceType": "unspecified",
+      "department": "SW Eng - Infrastructure",
+      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=7599312",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "contentHash": "1351cde617a9cb0d4f180150de5fe22ef7765f5bb1664e216df1410cdc39cf3d",
+      "competencies": [
+        "golang",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS",
+        "Azure",
+        "Distributed Systems",
+        "Go",
+        "Terraform",
+        "Kubernetes",
+        "PostgreSQL",
+        "MongoDB",
+        "Redis",
+        "DynamoDB",
+        "Machine Learning",
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {}
     },
     {
       "id": "gh-8081016",
       "title": "Staff Software Engineer",
       "level": "Staff",
-      "desc": "Staff Software Engineer at Okta India, SW Eng - Infrastructure (Bengaluru, India). The posting centres on Continuous Delivery, Terraform, Microservices and AWS, plus 11 more skills. It asks for 7+ years of experience.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "SW Eng - Infrastructure",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8081016",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "42ab220863130ab1cddda593385ce11a99c9bd11481205c344f175299dd6132b",
       "competencies": [
         "java",
@@ -3490,23 +2297,6 @@
         "Generative AI",
         "Machine Learning"
       ],
-      "toolsAndTech": [
-        "Continuous Delivery",
-        "Terraform",
-        "Microservices",
-        "AWS",
-        "Elastic Container Service",
-        "EKS",
-        "System Design",
-        "Java",
-        "Python",
-        "Go",
-        "GCP",
-        "CI/CD Pipelines",
-        "Docker",
-        "Kubernetes",
-        "Linux"
-      ],
       "facts": {
         "yearsMin": 7
       }
@@ -3515,16 +2305,11 @@
       "id": "gh-8242386",
       "title": "Staff Software Engineer - Advanced Threat Protection",
       "level": "Staff",
-      "desc": "Staff Software Engineer - Advanced Threat Protection at Okta India, Security Engineering (Bengaluru, India). The posting centres on OAuth2 & JWT, Machine Learning, Web Security & OWASP and Distributed Systems, plus 3 more skills. It asks for 8+ years of experience.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "Security Engineering",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8242386",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "162374f3d3bab6e463531c48a58e23ee6f5dbc988a504f5a5da9403e15180842",
       "competencies": [
         "aws",
@@ -3546,16 +2331,6 @@
       "preferredSkills": [
         "Site Reliability Engineering"
       ],
-      "toolsAndTech": [
-        "OAuth2 & JWT",
-        "Machine Learning",
-        "Web Security & OWASP",
-        "Distributed Systems",
-        "AWS",
-        "Azure",
-        "Kubernetes",
-        "Site Reliability Engineering"
-      ],
       "facts": {
         "yearsMin": 8
       }
@@ -3564,16 +2339,11 @@
       "id": "gh-8484371",
       "title": "Staff Software Engineer, Apple",
       "level": "Staff",
-      "desc": "Staff Software Engineer, Apple at Okta India, SW Eng - Core Identity (Bengaluru). The posting centres on Distributed Systems, iOS Development, CI/CD Pipelines and Swift, plus 6 more skills. It asks for 7+ years of experience.",
       "location": "Bengaluru",
       "workplaceType": "unspecified",
       "department": "SW Eng - Core Identity",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8484371",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-16T13:18:40.893Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "1e0b7addfafd75ea8545199f9e3693c51c25d71614d750750f42e1352ce527f9",
       "competencies": [
         "ml",
@@ -3595,19 +2365,6 @@
         "Technical Leadership & Mentorship",
         "Cross-Functional Collaboration"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Distributed Systems",
-        "iOS Development",
-        "CI/CD Pipelines",
-        "Swift",
-        "Data Encryption & SSL/TLS",
-        "OAuth2 & JWT",
-        "Cybersecurity",
-        "Machine Learning",
-        "Technical Leadership & Mentorship",
-        "Cross-Functional Collaboration"
-      ],
       "facts": {
         "yearsMin": 7
       }
@@ -3616,16 +2373,11 @@
       "id": "gh-8443645",
       "title": "Staff Software Engineer - Authentication",
       "level": "Staff",
-      "desc": "Staff Software Engineer - Authentication at Okta India, SW Eng - Core Identity (Bengaluru). The posting centres on OAuth2 & JWT, Java, Spring Boot and Object-Oriented Programming, plus 7 more skills. It asks for 8+ years of experience.",
       "location": "Bengaluru",
       "workplaceType": "unspecified",
       "department": "SW Eng - Core Identity",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8443645",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "86580f835d67e35557326b1db2b95e7226075b103eeb8c9d437e6f39f24ea29e",
       "competencies": [
         "java",
@@ -3652,20 +2404,6 @@
       "preferredSkills": [
         "Machine Learning"
       ],
-      "toolsAndTech": [
-        "OAuth2 & JWT",
-        "Java",
-        "Spring Boot",
-        "Object-Oriented Programming",
-        "Object-Oriented Design",
-        "Distributed Systems",
-        "AWS",
-        "CI/CD Pipelines",
-        "Technical Leadership & Mentorship",
-        "Root Cause Analysis & Debugging",
-        "Jira & Agile",
-        "Machine Learning"
-      ],
       "facts": {
         "yearsMin": 8
       }
@@ -3674,16 +2412,11 @@
       "id": "gh-8484344",
       "title": "Staff Software Engineer, Backend",
       "level": "Staff",
-      "desc": "Staff Software Engineer, Backend at Okta India, SW Eng - Applications (Bengaluru). The posting centres on Distributed Systems, Java, CI/CD Pipelines and Spring Boot, plus 11 more skills. It asks for 7+ years of experience.",
       "location": "Bengaluru",
       "workplaceType": "unspecified",
       "department": "SW Eng - Applications",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8484344",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-16T13:18:40.893Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "0ae4dd6cdbd33a08bec37b011f3778e8dd27e13c36b8f32b5abed61b5eb9859d",
       "competencies": [
         "java",
@@ -3714,24 +2447,6 @@
         "React",
         "gRPC"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Distributed Systems",
-        "Java",
-        "CI/CD Pipelines",
-        "Spring Boot",
-        "PostgreSQL",
-        "MySQL",
-        "Data Modeling",
-        "Object-Oriented Design",
-        "System Design",
-        "iOS Development",
-        "Android Development",
-        "OAuth2 & JWT",
-        "Cybersecurity",
-        "React",
-        "gRPC"
-      ],
       "facts": {
         "yearsMin": 7
       }
@@ -3740,16 +2455,11 @@
       "id": "gh-8358096",
       "title": "Staff Software Engineer - Backend, Identity Threat Protection",
       "level": "Staff",
-      "desc": "Staff Software Engineer - Backend, Identity Threat Protection at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on Machine Learning, OAuth2 & JWT, Feature Engineering and Java, plus 10 more skills. It asks for 8+ years of experience.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "SW Eng - Applications",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8358096",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "9df8162a4de9855e860d5965131f9264ff5390000af4c01bb06775c417cd5fdd",
       "competencies": [
         "java",
@@ -3776,23 +2486,6 @@
         "Vue.js",
         "Technical Leadership & Mentorship"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Machine Learning",
-        "OAuth2 & JWT",
-        "Feature Engineering",
-        "Java",
-        "Object-Oriented Design",
-        "Distributed Systems",
-        "AWS",
-        "GCP",
-        "Azure",
-        "System Design",
-        "React",
-        "Angular",
-        "Vue.js",
-        "Technical Leadership & Mentorship"
-      ],
       "facts": {
         "yearsMin": 8
       }
@@ -3801,16 +2494,11 @@
       "id": "gh-8236508",
       "title": "Staff Software Engineer - Full Stack",
       "level": "Staff",
-      "desc": "Staff Software Engineer - Full Stack at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on OAuth2 & JWT, AWS, Distributed Systems and React, plus 11 more skills.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "SW Eng - Applications",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8236508",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "88d4781727811490267d084414ed1d50f876470930d7cd0f941f8ede4203eaed",
       "competencies": [
         "java",
@@ -3840,40 +2528,17 @@
         "Machine Learning",
         "Technical Leadership & Mentorship"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "OAuth2 & JWT",
-        "AWS",
-        "Distributed Systems",
-        "React",
-        "Prometheus",
-        "Grafana",
-        "Java",
-        "Spring Boot",
-        "Design Systems",
-        "MySQL",
-        "Caching Strategies",
-        "Redis",
-        "Kafka",
-        "Machine Learning",
-        "Technical Leadership & Mentorship"
-      ],
       "facts": {}
     },
     {
       "id": "gh-7831189",
       "title": "Staff Software Engineer, Identity Administration (Full Stack)",
       "level": "Staff",
-      "desc": "Staff Software Engineer, Identity Administration (Full Stack) at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on React, State Management, Java and Integration Testing, plus 11 more skills. It asks for 7+ years of experience and a bachelor's degree.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "SW Eng - Applications",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=7831189",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "33e7e38612ebe5b76a9476e913fb48a612d3da970524d2bb1e4748d452429b4d",
       "competencies": [
         "java",
@@ -3902,24 +2567,6 @@
         "REST APIs",
         "OAuth2 & JWT"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "React",
-        "State Management",
-        "Java",
-        "Integration Testing",
-        "Jest",
-        "End-to-End Testing",
-        "Site Reliability Engineering",
-        "JavaScript",
-        "TypeScript",
-        "Webpack & Vite",
-        "CSS3",
-        "Spring Boot",
-        "Go",
-        "REST APIs",
-        "OAuth2 & JWT"
-      ],
       "facts": {
         "yearsMin": 7,
         "degree": "Bachelor’s degree"
@@ -3929,16 +2576,11 @@
       "id": "gh-8022950",
       "title": "Staff Software Engineer - Infra & Database",
       "level": "Staff",
-      "desc": "Staff Software Engineer - Infra & Database at Okta India, SW Eng - Infrastructure (Bengaluru). The posting centres on AWS, Azure, Distributed Systems and Go, plus 8 more skills.",
       "location": "Bengaluru",
       "workplaceType": "unspecified",
       "department": "SW Eng - Infrastructure",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8022950",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-16T13:18:40.893Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "89ef5890e8bce139aeb3df1d3df37cc06bec74eab64b0d3b2499ae43dffc52d7",
       "competencies": [
         "golang",
@@ -3964,37 +2606,17 @@
         "Machine Learning",
         "Technical Leadership & Mentorship"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "AWS",
-        "Azure",
-        "Distributed Systems",
-        "Go",
-        "Terraform",
-        "Kubernetes",
-        "PostgreSQL",
-        "MongoDB",
-        "Redis",
-        "DynamoDB",
-        "Machine Learning",
-        "Technical Leadership & Mentorship"
-      ],
       "facts": {}
     },
     {
       "id": "gh-8236530",
       "title": "Staff Software Engineer, Lifecycle Management",
       "level": "Staff",
-      "desc": "Staff Software Engineer, Lifecycle Management at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on OAuth2 & JWT, Feature Engineering, Java and Microservices, plus 11 more skills. It asks for 6+ years of experience and a bachelor's degree.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "SW Eng - Applications",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8236530",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "8dbcb58d7f07562b03cb8780f36e47e139ba892d54c0dc071f94bdc0c942f4aa",
       "competencies": [
         "java",
@@ -4024,95 +2646,8 @@
         "PostgreSQL",
         "Data Modeling"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "OAuth2 & JWT",
-        "Feature Engineering",
-        "Java",
-        "Microservices",
-        "System Design",
-        "gRPC",
-        "Prometheus",
-        "Spring Boot",
-        "AWS",
-        "GCP",
-        "Azure",
-        "Real-Time Analytics",
-        "MySQL",
-        "PostgreSQL",
-        "Data Modeling"
-      ],
       "facts": {
         "yearsMin": 6,
-        "degree": "Bachelor’s degree"
-      }
-    },
-    {
-      "id": "gh-8325962",
-      "title": "Staff Software Engineer, Security Engineering",
-      "level": "Staff",
-      "desc": "Staff Software Engineer, Security Engineering at Okta India, Security Engineering (Bengaluru, India). The posting centres on OAuth2 & JWT, Python, Node.js and Go, plus 8 more skills. It asks for a bachelor's degree.",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "Security Engineering",
-      "source": "Official Okta India Greenhouse job board",
-      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8325962",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "88e3d1c222cea965eca2e43d150c704afa64cbb7d7577e9f1e4cc64aca880aa1",
-      "competencies": [
-        "python",
-        "golang",
-        "nodejs",
-        "aws",
-        "kubernetes",
-        "ml",
-        "devops",
-        "security",
-        "databases",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "OAuth2 & JWT",
-        "Python",
-        "Node.js",
-        "Go",
-        "ETL Pipelines",
-        "Microservices",
-        "System Design",
-        "Docker",
-        "AWS",
-        "Azure",
-        "Kubernetes",
-        "Technical Leadership & Mentorship"
-      ],
-      "preferredSkills": [
-        "Kafka",
-        "Terraform",
-        "Security Compliance",
-        "Machine Learning"
-      ],
-      "toolsAndTech": [
-        "OAuth2 & JWT",
-        "Python",
-        "Node.js",
-        "Go",
-        "ETL Pipelines",
-        "Microservices",
-        "System Design",
-        "Docker",
-        "AWS",
-        "Azure",
-        "Kubernetes",
-        "Technical Leadership & Mentorship",
-        "Kafka",
-        "Terraform",
-        "Security Compliance"
-      ],
-      "facts": {
         "degree": "Bachelor’s degree"
       }
     },
@@ -4120,16 +2655,11 @@
       "id": "gh-8505874",
       "title": "Staff Software Engineer, Security Engineering",
       "level": "Staff",
-      "desc": "Staff Software Engineer, Security Engineering at Okta India, Security Engineering (Bengaluru). The posting centres on Distributed Systems, Java, Python and Web Security & OWASP, plus 11 more skills. It asks for 5+ years of experience.",
       "location": "Bengaluru",
       "workplaceType": "unspecified",
       "department": "Security Engineering",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8505874",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-22T06:46:47.578Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "881163f89e233f603ce8c306faafbb537599b0de57e392e6b18e0dfb2f49dd2c",
       "competencies": [
         "java",
@@ -4167,41 +2697,66 @@
         "Terraform",
         "Machine Learning"
       ],
-      "toolsAndTech": [
-        "Distributed Systems",
-        "Java",
-        "Python",
-        "Web Security & OWASP",
-        "Data Encryption & SSL/TLS",
-        "OAuth2 & JWT",
-        "Unit Testing",
-        "AWS",
-        "GCP",
-        "Docker",
-        "Kubernetes",
-        "Microservices",
-        "Algorithms",
-        "Technical Leadership & Mentorship",
-        "Computer Science Fundamentals"
-      ],
       "facts": {
         "yearsMin": 5
+      }
+    },
+    {
+      "id": "gh-8325962",
+      "title": "Staff Software Engineer, Security Engineering",
+      "level": "Staff",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Security Engineering",
+      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8325962",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
+      "contentHash": "88e3d1c222cea965eca2e43d150c704afa64cbb7d7577e9f1e4cc64aca880aa1",
+      "competencies": [
+        "python",
+        "golang",
+        "nodejs",
+        "aws",
+        "kubernetes",
+        "ml",
+        "devops",
+        "security",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "OAuth2 & JWT",
+        "Python",
+        "Node.js",
+        "Go",
+        "ETL Pipelines",
+        "Microservices",
+        "System Design",
+        "Docker",
+        "AWS",
+        "Azure",
+        "Kubernetes",
+        "Technical Leadership & Mentorship"
+      ],
+      "preferredSkills": [
+        "Kafka",
+        "Terraform",
+        "Security Compliance",
+        "Machine Learning"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree"
       }
     },
     {
       "id": "gh-8007091",
       "title": "Staff Software Engineer - Windows",
       "level": "Staff",
-      "desc": "Staff Software Engineer - Windows at Okta India, SW Eng - Core Identity (Bengaluru, India). The posting centres on Distributed Systems, CI/CD Pipelines, C++ and C#, plus 8 more skills. It asks for 7+ years of experience.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "SW Eng - Core Identity",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8007091",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "da0b7bdb85f170530da839c364d98f4be8af3358057f8167a0b5c80512dfd602",
       "competencies": [
         "ml",
@@ -4224,21 +2779,6 @@
         "Technical Leadership & Mentorship",
         "Cross-Functional Collaboration"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Distributed Systems",
-        "CI/CD Pipelines",
-        "C++",
-        "C#",
-        ".NET",
-        "Linux Kernel & Systems Programming",
-        "Data Encryption & SSL/TLS",
-        "OAuth2 & JWT",
-        "Cybersecurity",
-        "Machine Learning",
-        "Technical Leadership & Mentorship",
-        "Cross-Functional Collaboration"
-      ],
       "facts": {
         "yearsMin": 7
       }
@@ -4247,16 +2787,11 @@
       "id": "gh-8487643",
       "title": "Staff Software Engineer - Windows",
       "level": "Staff",
-      "desc": "Staff Software Engineer - Windows at Okta India, SW Eng - Applications (Bengaluru). The posting centres on OAuth2 & JWT, C#, .NET and Object-Oriented Programming, plus 7 more skills. It asks for 8+ years of experience.",
       "location": "Bengaluru",
       "workplaceType": "unspecified",
       "department": "SW Eng - Applications",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8487643",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-16T13:18:40.893Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "e10882eadbb6bf5a5210fef48fbafd757f5c4a3839ff36b42b1de0292a9a3d0c",
       "competencies": [
         "aws",
@@ -4285,23 +2820,6 @@
         "Cybersecurity",
         "Machine Learning"
       ],
-      "toolsAndTech": [
-        "OAuth2 & JWT",
-        "C#",
-        ".NET",
-        "Object-Oriented Programming",
-        "Object-Oriented Design",
-        "CI/CD Pipelines",
-        "Linux",
-        "Data Encryption & SSL/TLS",
-        "Technical Leadership & Mentorship",
-        "Jira & Agile",
-        "Root Cause Analysis & Debugging",
-        "Linux Kernel & Systems Programming",
-        "gRPC",
-        "AWS",
-        "Cybersecurity"
-      ],
       "facts": {
         "yearsMin": 8
       }
@@ -4310,16 +2828,11 @@
       "id": "gh-8484346",
       "title": "Staff Software Engineer, Windows",
       "level": "Staff",
-      "desc": "Staff Software Engineer, Windows at Okta India, SW Eng - Core Identity (Bengaluru). The posting centres on Distributed Systems, CI/CD Pipelines, C++ and C#, plus 8 more skills. It asks for 7+ years of experience.",
       "location": "Bengaluru",
       "workplaceType": "unspecified",
       "department": "SW Eng - Core Identity",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8484346",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-16T13:18:40.893Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "b26ea63b0f83ed39c606519c622fe7c1e86408d51ac7d77cb9645d0033f17571",
       "competencies": [
         "ml",
@@ -4342,21 +2855,6 @@
         "Technical Leadership & Mentorship",
         "Cross-Functional Collaboration"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Distributed Systems",
-        "CI/CD Pipelines",
-        "C++",
-        "C#",
-        ".NET",
-        "Linux Kernel & Systems Programming",
-        "Data Encryption & SSL/TLS",
-        "OAuth2 & JWT",
-        "Cybersecurity",
-        "Machine Learning",
-        "Technical Leadership & Mentorship",
-        "Cross-Functional Collaboration"
-      ],
       "facts": {
         "yearsMin": 7
       }
@@ -4365,16 +2863,11 @@
       "id": "gh-8102369",
       "title": "Staff SRE for K8s Platform Team (AWS, Kubernetes, Platform Creation, Helm, Karpenter, Istio)",
       "level": "Staff",
-      "desc": "Staff SRE for K8s Platform Team (AWS, Kubernetes, Platform Creation, Helm, Karpenter, Istio) at Okta India, SW Eng - Infrastructure (Bengaluru, India). The posting centres on Site Reliability Engineering, AWS, Kubernetes and Helm, plus 11 more skills. It asks for 5+ years of experience.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "SW Eng - Infrastructure",
-      "source": "Official Okta India Greenhouse job board",
       "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8102369",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "8f0659f9e4714d3444848c8805f9ff961ac3984770b318b23eadf1e393e6f6d7",
       "competencies": [
         "python",
@@ -4407,23 +2900,6 @@
         "OAuth2 & JWT",
         "Docker",
         "Machine Learning"
-      ],
-      "toolsAndTech": [
-        "Site Reliability Engineering",
-        "AWS",
-        "Kubernetes",
-        "Helm",
-        "Zero Trust Security",
-        "High Availability & Fault Tolerance",
-        "Feature Engineering",
-        "EKS",
-        "Elastic Container Service",
-        "Prometheus",
-        "CI/CD Pipelines",
-        "Terraform",
-        "Ansible",
-        "Serverless",
-        "API Gateway"
       ],
       "facts": {
         "yearsMin": 5

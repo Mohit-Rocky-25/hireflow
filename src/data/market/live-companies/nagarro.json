@@ -1,0 +1,886 @@
+{
+  "companyId": "nagarro",
+  "companyName": "Nagarro",
+  "ats": "smartrecruiters",
+  "slug": "Nagarro1",
+  "tier": "MNC",
+  "sector": "IT Services",
+  "headquarters": "Munich, Germany",
+  "website": "https://www.nagarro.com",
+  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "liveRoleCount": 32,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "sr-744000167247299",
+      "title": "Associate Staff Engineer (OutSystems)",
+      "level": "Staff",
+      "location": "Gurugram, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Nagarro1/744000167247299",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "4d52b0d99bb24e5b6fab3188f9e7164c4258a75cb949b34002bc2dfd02e7b3c5",
+      "competencies": [
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Web Security & OWASP",
+        "OAuth2 & JWT",
+        "Root Cause Analysis & Debugging",
+        "Technical Leadership & Mentorship",
+        "Jira & Agile"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000166925230",
+      "title": "Associate Staff Engineer (Cloud Infra)",
+      "level": "Staff",
+      "location": "Mumbai, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Nagarro1/744000166925230",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "5f9ecde1f69160c224eb9292fd1bd51a870ad41be438fb0b044b3608135b57f2",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Kubernetes",
+        "GitHub Actions",
+        "Jenkins",
+        "CI/CD Pipelines",
+        "Git",
+        "Python",
+        "Shell Scripting",
+        "Azure",
+        "AWS",
+        "Docker",
+        "Microservices",
+        "Unit Testing",
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000166924889",
+      "title": "Associate Staff Engineer (JFrog Artifactory)",
+      "level": "Staff",
+      "location": "Gurugram, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Nagarro1/744000166924889",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "baaa8cbd4f7bf75cdc048cd450fd0191bfc03edab74fd382534bb9521eef6dd5",
+      "competencies": [
+        "java",
+        "python",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Site Reliability Engineering",
+        "Kubernetes",
+        "Azure",
+        "Helm",
+        "GitHub Actions",
+        "CI/CD Pipelines",
+        "Git",
+        "Terraform",
+        "Ansible",
+        "Python",
+        "Shell Scripting",
+        "MySQL",
+        "Java",
+        "Prometheus",
+        "Grafana"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000166119849",
+      "title": "Senior Staff Engineer (Data Platforms)",
+      "level": "Staff",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Nagarro1/744000166119849",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "1517da954d4e16417cee730895bae26537f6f5b374fc009921ac019c50aab266",
+      "competencies": [
+        "aws",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Data Governance & Quality",
+        "Data Structures",
+        "Git",
+        "Snowflake",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Serverless",
+        "System Design",
+        "Jira & Agile",
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000164959289",
+      "title": "Associate Staff Engineer, ServiceNow (GRC)",
+      "level": "Staff",
+      "location": "Remote, India",
+      "workplaceType": "remote",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Nagarro1/744000164959289",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "b8896e07d4f4e5b9b5eb113d80fbdfd6583f182b596092d00e3c07c48c568351",
+      "competencies": [
+        "react",
+        "typescript",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "JavaScript",
+        "Angular",
+        "Integration Testing",
+        "Root Cause Analysis & Debugging",
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000164955509",
+      "title": "Senior Staff Engineer (Python + Soda Core)",
+      "level": "Staff",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Nagarro1/744000164955509",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "4c25d3aba94e7849ccdf373268809f00869bdac11df1fe98e5ddd7b93da19815",
+      "competencies": [
+        "python",
+        "aws",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "SQL",
+        "Prometheus",
+        "ETL Pipelines",
+        "CI/CD Pipelines",
+        "Snowflake",
+        "Data Governance & Quality",
+        "Data Warehousing",
+        "Airflow",
+        "Azure",
+        "GitHub Actions",
+        "Jenkins",
+        "Grafana",
+        "Cross-Functional Collaboration",
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000164773629",
+      "title": "Associate Principal Engineer, AI Architect",
+      "level": "Principal",
+      "location": "Remote, India",
+      "workplaceType": "remote",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Nagarro1/744000164773629",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "bf6b47f2931bef66b0e1e39f50290a48c63ecb7e816f97b55dd0fb1cf9f985a4",
+      "competencies": [
+        "python",
+        "nodejs",
+        "react",
+        "aws",
+        "ml",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "Microservices",
+        "FastAPI",
+        "Node.js",
+        "Deep Learning",
+        "Generative AI",
+        "System Design",
+        "Machine Learning",
+        "Natural Language Processing",
+        "Vector Search & Embeddings",
+        "AWS",
+        "GCP",
+        "Azure",
+        "CI/CD Pipelines",
+        "Distributed Systems"
+      ],
+      "facts": {
+        "yearsMin": 9,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000164741179",
+      "title": "Staff Engineer, ServiceNow ATF",
+      "level": "Staff",
+      "location": "Remote, India",
+      "workplaceType": "remote",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Nagarro1/744000164741179",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "2c812f85dfbf9d13cf8f0586c5837dfb58ad71757e5813dda1c3e27683d81882",
+      "competencies": [
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Integration Testing",
+        "Grafana",
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000162663529",
+      "title": "Senior Staff Engineer (Infor M3 Technical Developer)",
+      "level": "Staff",
+      "location": "Remote, India",
+      "workplaceType": "remote",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Nagarro1/744000162663529",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "df22bb8c41eb30bf10de74f083f9d77d0f55c593724329d2ab5168ee09828144",
+      "competencies": [
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "SQL",
+        "Integration Testing",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000162246364",
+      "title": "Staff Engineer, SAP TM",
+      "level": "Staff",
+      "location": "Remote, India",
+      "workplaceType": "remote",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Nagarro1/744000162246364",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "64f2725bb1a4f52a5996bd59299f2e2a3de76f04358eea38cfc832e2c90e89ea",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000149803619",
+      "title": "Senior Staff Engineer, ServiceNow (HAM)",
+      "level": "Staff",
+      "location": "Remote, India",
+      "workplaceType": "remote",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Nagarro1/744000149803619",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "f3bfa433a0fa3cf72a6a1ca8c9545a32d268c902365ddbef6d3ed263fd38a2fb",
+      "competencies": [
+        "react",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Integration Testing",
+        "Angular",
+        "Cross-Functional Collaboration",
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {
+        "yearsMin": 7,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000148959749",
+      "title": "Staff Engineer, ServiceNow (AI Ops & Event Management)",
+      "level": "Staff",
+      "location": "Remote, India",
+      "workplaceType": "remote",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Nagarro1/744000148959749",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "35440cef32d2b049865de8b417f145b87e27a1b3671a522654eeba7423188063",
+      "competencies": [
+        "typescript",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "JavaScript",
+        "Prometheus",
+        "Integration Testing",
+        "Root Cause Analysis & Debugging",
+        "Cross-Functional Collaboration",
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000148457229",
+      "title": "Associate Principal Engineer, ServiceNow(CMDB,ITOM,ITSM)",
+      "level": "Principal",
+      "location": "Remote, India",
+      "workplaceType": "remote",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Nagarro1/744000148457229",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "7f147d47fbe01f699b325111c67c6411d0929d1e13d6f6e0da2b4337fc088470",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Integration Testing",
+        "Cross-Functional Collaboration",
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {
+        "yearsMin": 9,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000146888359",
+      "title": "Staff Engineer, ServiceNow (CMDB & ATF)",
+      "level": "Staff",
+      "location": "Remote, India",
+      "workplaceType": "remote",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Nagarro1/744000146888359",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "01fd4123fce26376d915de091874da7a896c053f947477a07e2af8abc0d66a32",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "REST APIs",
+        "End-to-End Testing",
+        "Root Cause Analysis & Debugging",
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000142820166",
+      "title": "Principal Engineer",
+      "level": "Principal",
+      "location": "Remote, India",
+      "workplaceType": "remote",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Nagarro1/744000142820166",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "607019d662b0cf31499ce1101cf8fbc9e423e0ea6cbb525926e42635977e9dd3",
+      "competencies": [
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Object-Oriented Design",
+        "Ansible",
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000139963980",
+      "title": "Staff Engineer, ServiceNow (HAM)",
+      "level": "Staff",
+      "location": "Remote, India",
+      "workplaceType": "remote",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Nagarro1/744000139963980",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "38265edd045473ac90b50dd34a4e12fe7ecf9a3ff332875821b02391aa32f89f",
+      "competencies": [
+        "react",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Integration Testing",
+        "Angular",
+        "Cross-Functional Collaboration",
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000135421325",
+      "title": "Associate Principal Engineer, ServiceNow (HAM)",
+      "level": "Principal",
+      "location": "Remote, India",
+      "workplaceType": "remote",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Nagarro1/744000135421325",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "0b094a96f105c58d7d28279be5b8546b8bd60232ee357d00a1309405c297536a",
+      "competencies": [
+        "react",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Integration Testing",
+        "Angular",
+        "Cross-Functional Collaboration",
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {
+        "yearsMin": 9,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000116101017",
+      "title": "Principal Engineer,Pharma Recipe Authoring",
+      "level": "Principal",
+      "location": "Remote, India",
+      "workplaceType": "remote",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Nagarro1/744000116101017",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "68a20c1d8c1b1afbb1df401a052b0bc29fe9afded812f7c50f820579000f6c1e",
+      "competencies": [
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Kafka",
+        "System Design",
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000102050365",
+      "title": "Staff Engineer, Java Backbase",
+      "level": "Staff",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Nagarro1/744000102050365",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "06b461f0cc24e0623c8ad5d92d1c0697b05ca32a3887579276804a4df80f4f22",
+      "competencies": [
+        "java",
+        "kubernetes",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "Microservices",
+        "Spring Boot",
+        "System Design",
+        "Docker",
+        "Kubernetes",
+        "CI/CD Pipelines",
+        "Unit Testing",
+        "Integration Testing"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000096962666",
+      "title": "Staff Engineer, Java",
+      "level": "Staff",
+      "location": "Gurugram, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Nagarro1/744000096962666",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "626d7d46daa7291762e43352d6efce0fbab5aa9eeacf7aae129bb8e6552dfc3f",
+      "competencies": [
+        "java",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "Object-Oriented Programming",
+        "Spring Boot",
+        "Microservices",
+        "Docker",
+        "Kubernetes",
+        "Azure",
+        "MongoDB",
+        "SQL",
+        "PostgreSQL",
+        "AWS",
+        "GCP",
+        "CI/CD Pipelines",
+        "Jenkins",
+        "Integration Testing"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000091295541",
+      "title": "Staff Engineer, CRM Salesforce (Einstein Analytics)",
+      "level": "Staff",
+      "location": "Remote, India",
+      "workplaceType": "remote",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Nagarro1/744000091295541",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "c34c80b0add48f9617e103ce37fdd7b5f4368a0b79420582abbc4de180d673c3",
+      "competencies": [
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Object-Oriented Design",
+        "CI/CD Pipelines",
+        "Git",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000079699061",
+      "title": "Staff Engineer, Java",
+      "level": "Staff",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Nagarro1/744000079699061",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "e00fc04847588b1e585d75997ec4be22cac8c9aa5507233bd11aa347bc150eda",
+      "competencies": [
+        "java",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "Spring Boot",
+        "Microservices",
+        "Kafka",
+        "MongoDB",
+        "Redis",
+        "REST APIs",
+        "SQL",
+        "Webpack & Vite",
+        "CI/CD Pipelines",
+        "Object-Oriented Design",
+        "Data Structures",
+        "Algorithms",
+        "Unit Testing",
+        "Object-Oriented Programming"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000033780415",
+      "title": "Staff Engineer (Adobe Campaign Adobe Real-Time CDP)",
+      "level": "Staff",
+      "location": "Remote, India",
+      "workplaceType": "remote",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Nagarro1/744000033780415",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "4386babbbe4cc2582761d5ad5fe4225acdd30db19a4b203dbee3e5c882cef6e4",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Data Modeling",
+        "ETL Pipelines"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000033780065",
+      "title": "Associate Staff Engineer (Adobe Campaign Adobe Real-Time CDP)",
+      "level": "Staff",
+      "location": "Remote, India",
+      "workplaceType": "remote",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Nagarro1/744000033780065",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "814c78ea0d910f30507ca424f36ca5038817b6813d36575b1b623cdee45820b9",
+      "competencies": [
+        "python",
+        "aws",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "GCP",
+        "Data Modeling",
+        "Python",
+        "Airflow",
+        "SQL",
+        "System Design",
+        "Object-Oriented Design"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-743999909340845",
+      "title": "Associate Principal Engineer, PHP",
+      "level": "Principal",
+      "location": "Remote, India",
+      "workplaceType": "remote",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Nagarro1/743999909340845",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "0289daa766a80f73e4d451579c44743bf859330d6abe55be32fe2c8c8059233c",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "PHP"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-743999909340444",
+      "title": "Associate Staff Engineer, PHP Drupal",
+      "level": "Staff",
+      "location": "Remote, India",
+      "workplaceType": "remote",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Nagarro1/743999909340444",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "1235eecb8757842aaa6a2e203cce830b77c133de2cfafe5efddebf9feec228cf",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "PHP"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-743999908312518",
+      "title": "Associate Staff Engineer, PHP Magento",
+      "level": "Staff",
+      "location": "Remote, India",
+      "workplaceType": "remote",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Nagarro1/743999908312518",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "52d621fe763b36aefe936760f8c03f8897c9d4c7e8634c34221275b467834cf8",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "PHP"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-743999907676463",
+      "title": "Staff Engineer, Machine Learning",
+      "level": "Staff",
+      "location": "Remote, India",
+      "workplaceType": "remote",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Nagarro1/743999907676463",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "405435dbb07a0b4516d7d84bc44d5b9959772b7f707817848c18ad5364655a0d",
+      "competencies": [
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-743999907116326",
+      "title": "Associate Staff Engineer, Hybris",
+      "level": "Staff",
+      "location": "Remote, India",
+      "workplaceType": "remote",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Nagarro1/743999907116326",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "6e196c70455dc874d0ef7fd3a8ae37cecc9f0f3802a7c47cb42691d8ae2164bc",
+      "competencies": [
+        "java",
+        "typescript",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "Spring Boot",
+        "JavaScript",
+        "Jira & Agile"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-743999906804377",
+      "title": "Staff Engineer, PHP Drupal",
+      "level": "Staff",
+      "location": "Remote, India",
+      "workplaceType": "remote",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Nagarro1/743999906804377",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "0662da11a9da8bf3cf4a3dd6b4a6a72e2e4a4c206fa0299a12d9ba6f5d19d111",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "PHP"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-743999906500162",
+      "title": "Associate Staff Engineer, PHP Magento",
+      "level": "Staff",
+      "location": "Remote, India",
+      "workplaceType": "remote",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Nagarro1/743999906500162",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "52d621fe763b36aefe936760f8c03f8897c9d4c7e8634c34221275b467834cf8",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "PHP"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-743999905726576",
+      "title": "Staff Engineer, PHP",
+      "level": "Staff",
+      "location": "Remote, India",
+      "workplaceType": "remote",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Nagarro1/743999905726576",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "37b3a67cbb2e5ca8781ed85c4cc6db61252abd37feb63ed1f0191dbc2ad46323",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "PHP"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    }
+  ]
+}

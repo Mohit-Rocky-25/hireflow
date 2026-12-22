@@ -1,0 +1,160 @@
+{
+  "companyId": "arcesium",
+  "companyName": "Arcesium",
+  "ats": "greenhouse",
+  "slug": "arcesiumllc",
+  "tier": "MNC",
+  "sector": "Fintech",
+  "headquarters": "New York, USA",
+  "website": "https://www.arcesium.com",
+  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "liveRoleCount": 5,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-5326999007",
+      "title": "Lead Engineer - Order and Execution Management Systems",
+      "level": "Lead",
+      "location": "Bengaluru; Gurugram; Hyderabad",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://job-boards.greenhouse.io/arcesiumllc/jobs/5326999007",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "f8a879b7d09f041d3e75ee5347f4e1f9bcc1a3528f37d45e2675a852d532ba9d",
+      "competencies": [
+        "java",
+        "golang",
+        "databases",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Feature Engineering",
+        "High Availability & Fault Tolerance",
+        "Java",
+        "Go",
+        "Rust",
+        "C++",
+        "C#",
+        "SQL",
+        "Security Compliance",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-5284040007",
+      "title": "Principal Solution Architect , CS3",
+      "level": "Principal",
+      "location": "Bengaluru; Gurugram; Hyderabad",
+      "workplaceType": "unspecified",
+      "department": "Client and Partner Development",
+      "sourceUrl": "https://job-boards.greenhouse.io/arcesiumllc/jobs/5284040007",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "047e7a8649d2870784ad1e6b0dfc54f9013829c50f76366807df0100796c67a5",
+      "competencies": [
+        "python",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Distributed Systems",
+        "Data Lake Architecture",
+        "Snowflake",
+        "Python"
+      ],
+      "facts": {
+        "yearsMin": 7,
+        "yearsMax": 12
+      }
+    },
+    {
+      "id": "gh-5309048007",
+      "title": "Principal Solution Architect - Investor Allocation, CPD",
+      "level": "Principal",
+      "location": "Bengaluru; Gurugram; Hyderabad",
+      "workplaceType": "unspecified",
+      "department": "Client and Partner Development",
+      "sourceUrl": "https://job-boards.greenhouse.io/arcesiumllc/jobs/5309048007",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "aa30e09aa243821d41d2636254dad4ce0442f7b81facf81f9817076151be0e9f",
+      "competencies": [
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Security Compliance",
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "yearsMax": 12,
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-5319947007",
+      "title": "Senior Consultant - Information Security",
+      "level": "Senior",
+      "location": "Bengaluru; Gurugram; Hyderabad",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://job-boards.greenhouse.io/arcesiumllc/jobs/5319947007",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "847d37ea49059c55ac29350180a028bb4732b71b40fa4caa2a7012d2ccfafa87",
+      "competencies": [
+        "python",
+        "aws",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS",
+        "Linux",
+        "Python",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "yearsMax": 5,
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-5240786007",
+      "title": "Software Engineer III - Linux & AWS",
+      "level": "Senior",
+      "location": "Hyderabad",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://job-boards.greenhouse.io/arcesiumllc/jobs/5240786007",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "2d454254dad69df987da41c4a29c55ec56d71457180a477be9e414049242f173",
+      "competencies": [
+        "aws",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Linux",
+        "AWS",
+        "Ansible",
+        "Scalable Logging & Monitoring",
+        "Networking Protocols",
+        "Prometheus",
+        "Message Queuing Patterns",
+        "Security Compliance",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree"
+      }
+    }
+  ]
+}

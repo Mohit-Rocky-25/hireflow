@@ -7,7 +7,7 @@
   "sector": "Cloud Communications & Customer Engagement",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://www.twilio.com",
-  "lastSyncedAt": "2026-12-22T06:46:47.578Z",
+  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
   "liveRoleCount": 9,
   "status": "verified",
   "confidence": "high",
@@ -16,16 +16,11 @@
       "id": "gh-8258587",
       "title": "Machine Learning Engineer (L3)",
       "level": "Unspecified",
-      "desc": "Machine Learning Engineer (L3) at Twilio India, Engineering (remote, open to India). The posting centres on Machine Learning, Statistical Analysis & A/B Testing, Python and AWS, plus 4 more skills.",
       "location": "Remote - India",
       "workplaceType": "remote",
       "department": "Engineering",
-      "source": "Official Twilio India Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8258587",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "bf1bc4e4fe67cc5bb30d3eb7494ab5a881e54b2481666b4c28e8a43d1f962e6f",
       "competencies": [
         "python",
@@ -43,33 +38,17 @@
         "Algorithms",
         "Natural Language Processing"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Machine Learning",
-        "Statistical Analysis & A/B Testing",
-        "Python",
-        "AWS",
-        "GCP",
-        "Azure",
-        "Algorithms",
-        "Natural Language Processing"
-      ],
       "facts": {}
     },
     {
       "id": "gh-8258597",
       "title": "Principal, Machine Learning Engineer (L5)",
       "level": "Principal",
-      "desc": "Principal, Machine Learning Engineer (L5) at Twilio India, Engineering (remote, open to India). The posting centres on Machine Learning, Statistical Analysis & A/B Testing, Python and AWS, plus 4 more skills.",
       "location": "Remote - India",
       "workplaceType": "remote",
       "department": "Engineering",
-      "source": "Official Twilio India Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8258597",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "80382e841dc84f2c2dc922a459d5f9f98583c1bd14af73b19da135b2ddc12fa1",
       "competencies": [
         "python",
@@ -87,33 +66,17 @@
         "Algorithms",
         "Natural Language Processing"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Machine Learning",
-        "Statistical Analysis & A/B Testing",
-        "Python",
-        "AWS",
-        "GCP",
-        "Azure",
-        "Algorithms",
-        "Natural Language Processing"
-      ],
       "facts": {}
     },
     {
       "id": "gh-8406767",
       "title": "Senior Manager, Software Engineering (L5)",
       "level": "Engineering Manager",
-      "desc": "Senior Manager, Software Engineering (L5) at Twilio India, Engineering (Bengaluru, India). The posting centres on Natural Language Processing, Distributed Systems, AWS and EKS, plus 9 more skills. It asks for 15+ years of experience.",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "Engineering",
-      "source": "Official Twilio India Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8406767",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "ee6cc703b7256d302390b6c0f06fafba29e36d84b8bdb93f9872ab2711ef65f4",
       "competencies": [
         "aws",
@@ -141,22 +104,6 @@
       "preferredSkills": [
         "Feature Engineering"
       ],
-      "toolsAndTech": [
-        "Natural Language Processing",
-        "Distributed Systems",
-        "AWS",
-        "EKS",
-        "DynamoDB",
-        "Kafka",
-        "Microservices",
-        "Kubernetes",
-        "Terraform",
-        "Site Reliability Engineering",
-        "Jira & Agile",
-        "Cross-Functional Collaboration",
-        "Root Cause Analysis & Debugging",
-        "Feature Engineering"
-      ],
       "facts": {
         "yearsMin": 15
       }
@@ -165,16 +112,11 @@
       "id": "gh-8258593",
       "title": "Staff Machine Learning Engineer (L4)",
       "level": "Staff",
-      "desc": "Staff Machine Learning Engineer (L4) at Twilio India, Engineering (remote, open to India). The posting centres on Machine Learning, Statistical Analysis & A/B Testing, Python and AWS, plus 4 more skills.",
       "location": "Remote - India",
       "workplaceType": "remote",
       "department": "Engineering",
-      "source": "Official Twilio India Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8258593",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "81c7679709757d4fa6bf9af1f6b7889ad1411541faa08047bf770dba5dee36ea",
       "competencies": [
         "python",
@@ -192,33 +134,17 @@
         "Algorithms",
         "Natural Language Processing"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Machine Learning",
-        "Statistical Analysis & A/B Testing",
-        "Python",
-        "AWS",
-        "GCP",
-        "Azure",
-        "Algorithms",
-        "Natural Language Processing"
-      ],
       "facts": {}
     },
     {
       "id": "gh-7966928",
       "title": "Tech Lead /Sr. Principal Engineer (L6)",
       "level": "Principal",
-      "desc": "Tech Lead /Sr. Principal Engineer (L6) at Twilio India, Engineering (remote, open to India). The posting centres on Statistical Analysis & A/B Testing, Machine Learning, JavaScript and Python, plus 8 more skills. It asks for 12+ years of experience.",
       "location": "Remote - India",
       "workplaceType": "remote",
       "department": "Engineering",
-      "source": "Official Twilio India Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/7966928",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "6c07b258eaf4c41844ca1182fac9afb3f5956f578e01e8a4ccc9448edfea076f",
       "competencies": [
         "java",
@@ -252,73 +178,19 @@
         "Azure",
         "Distributed Systems"
       ],
-      "toolsAndTech": [
-        "Statistical Analysis & A/B Testing",
-        "Machine Learning",
-        "JavaScript",
-        "Python",
-        "Java",
-        "React",
-        "Angular",
-        "Node.js",
-        "Spring Boot",
-        "SQL",
-        "Natural Language Processing",
-        "Technical Leadership & Mentorship",
-        "Cloud Architecture",
-        "AWS",
-        "Azure"
-      ],
       "facts": {
         "yearsMin": 12
       }
     },
     {
-      "id": "gh-8486142",
-      "title": "Technical Support Engineer 2",
-      "level": "Mid-Level",
-      "desc": "Technical Support Engineer 2 at Twilio India, Customer Support (remote, open to India). The posting centres on SQL, REST APIs and Root Cause Analysis & Debugging.",
-      "location": "Remote - India",
-      "workplaceType": "remote",
-      "department": "Customer Support",
-      "source": "Official Twilio India Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8486142",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
-      "firstSeen": "2026-12-16T13:18:40.893Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "4c7137367b1a92d05c367d9a121c359e0d6e08492c686ee1170cf311d507d26d",
-      "competencies": [
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "SQL",
-        "REST APIs",
-        "Root Cause Analysis & Debugging"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "SQL",
-        "REST APIs",
-        "Root Cause Analysis & Debugging"
-      ],
-      "facts": {}
-    },
-    {
       "id": "gh-8473209",
       "title": "Technical Support Engineer 2",
       "level": "Mid-Level",
-      "desc": "Technical Support Engineer 2 at Twilio India, Customer Support (remote, open to India). The posting centres on JavaScript, Node.js, C# and Java, plus 6 more skills. It asks for 2+ years of experience.",
       "location": "Remote - India",
       "workplaceType": "remote",
       "department": "Customer Support",
-      "source": "Official Twilio India Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8473209",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-16T13:18:40.893Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "e6738ed0f1bd482b2bceb3f00be014019fbf6c4e5ffeb4e09d694862915e690f",
       "competencies": [
         "java",
@@ -344,37 +216,62 @@
       "preferredSkills": [
         "Serverless"
       ],
-      "toolsAndTech": [
-        "JavaScript",
-        "Node.js",
-        "C#",
-        "Java",
-        "Python",
-        "React",
-        "Object-Oriented Programming",
-        "SQL",
-        "Data Encryption & SSL/TLS",
-        "Root Cause Analysis & Debugging",
-        "Serverless"
-      ],
       "facts": {
         "yearsMin": 2
+      }
+    },
+    {
+      "id": "gh-8486142",
+      "title": "Technical Support Engineer 2",
+      "level": "Mid-Level",
+      "location": "Remote - India",
+      "workplaceType": "remote",
+      "department": "Customer Support",
+      "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8486142",
+      "firstSeen": "2026-12-16T13:18:40.893Z",
+      "contentHash": "4c7137367b1a92d05c367d9a121c359e0d6e08492c686ee1170cf311d507d26d",
+      "competencies": [
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "SQL",
+        "REST APIs",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8028473",
+      "title": "Technical Support Engineer 2",
+      "level": "Mid-Level",
+      "location": "Remote - India",
+      "workplaceType": "remote",
+      "department": "Customer Support",
+      "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8028473",
+      "firstSeen": "2026-12-13T15:45:35.834Z",
+      "contentHash": "a42fded33591325ae2c240e9381231bae5a18041bf6cfd1b1f866b49afc1241f",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Root Cause Analysis & Debugging",
+        "Jira"
+      ],
+      "facts": {
+        "yearsMin": 3
       }
     },
     {
       "id": "gh-8414242",
       "title": "Technical Support Engineer 2",
       "level": "Mid-Level",
-      "desc": "Technical Support Engineer 2 at Twilio India, Services (remote, open to India). The posting centres on JavaScript, Node.js, C# and Java, plus 6 more skills. It asks for 2+ years of experience.",
       "location": "Remote - India",
       "workplaceType": "remote",
       "department": "Services",
-      "source": "Official Twilio India Greenhouse job board",
       "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8414242",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "73374accb2e0177f7f9100ed6d32d93b9b43eeda3acd3e5afc6907e6c61eec84",
       "competencies": [
         "java",
@@ -400,53 +297,8 @@
       "preferredSkills": [
         "Serverless"
       ],
-      "toolsAndTech": [
-        "JavaScript",
-        "Node.js",
-        "C#",
-        "Java",
-        "Python",
-        "React",
-        "Object-Oriented Programming",
-        "SQL",
-        "Data Encryption & SSL/TLS",
-        "Root Cause Analysis & Debugging",
-        "Serverless"
-      ],
       "facts": {
         "yearsMin": 2
-      }
-    },
-    {
-      "id": "gh-8028473",
-      "title": "Technical Support Engineer 2",
-      "level": "Mid-Level",
-      "desc": "Technical Support Engineer 2 at Twilio India, Customer Support (remote, open to India). The posting centres on Root Cause Analysis & Debugging and Jira. It asks for 3+ years of experience.",
-      "location": "Remote - India",
-      "workplaceType": "remote",
-      "department": "Customer Support",
-      "source": "Official Twilio India Greenhouse job board",
-      "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8028473",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
-      "firstSeen": "2026-12-13T15:45:35.834Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "a42fded33591325ae2c240e9381231bae5a18041bf6cfd1b1f866b49afc1241f",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "Root Cause Analysis & Debugging",
-        "Jira"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Root Cause Analysis & Debugging",
-        "Jira"
-      ],
-      "facts": {
-        "yearsMin": 3
       }
     }
   ]

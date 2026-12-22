@@ -7,7 +7,7 @@
   "sector": "Cloud Data Protection & Cyber Resiliency",
   "headquarters": "Pune, Maharashtra",
   "website": "https://www.druva.com",
-  "lastSyncedAt": "2026-12-22T06:46:47.578Z",
+  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
   "liveRoleCount": 4,
   "status": "verified",
   "confidence": "high",
@@ -16,16 +16,11 @@
       "id": "gh-8814777002",
       "title": "Senior Staff Engineer, Product Security",
       "level": "Staff",
-      "desc": "Senior Staff Engineer, Product Security at Druva, Engineering Product Security (Pune, Maharashtra, India). The posting centres on DevSecOps, Vulnerability Scanning, CI/CD Pipelines and Cybersecurity, plus 7 more skills. It asks for 6–10 years of experience.",
       "location": "Pune, Maharashtra, India",
       "workplaceType": "unspecified",
       "department": "Engineering Product Security",
-      "source": "Official Druva Greenhouse job board",
       "sourceUrl": "https://www.druva.com/why-druva/explore/careers/jobs/8814777002/?gh_jid=8814777002",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "bd23935b9c59d360370196cbb17ae34433a666c857f8708c8eadb01f4e9f55cb",
       "competencies": [
         "python",
@@ -48,20 +43,6 @@
         "Data Encryption & SSL/TLS",
         "OAuth2 & JWT"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "DevSecOps",
-        "Vulnerability Scanning",
-        "CI/CD Pipelines",
-        "Cybersecurity",
-        "Web Security & OWASP",
-        "Natural Language Processing",
-        "Python",
-        "Go",
-        "JavaScript",
-        "Data Encryption & SSL/TLS",
-        "OAuth2 & JWT"
-      ],
       "facts": {
         "yearsMin": 6,
         "yearsMax": 10
@@ -71,16 +52,11 @@
       "id": "gh-8564138002",
       "title": "Senior Staff Software Engineer",
       "level": "Staff",
-      "desc": "Senior Staff Software Engineer at Druva, Druva Cloud Platform (Pune, Maharashtra, India). The posting centres on AWS, OAuth2 & JWT, Prometheus and Feature Engineering, plus 11 more skills. It asks for a bachelor's or master's degree.",
       "location": "Pune, Maharashtra, India",
       "workplaceType": "unspecified",
       "department": "Druva Cloud Platform",
-      "source": "Official Druva Greenhouse job board",
       "sourceUrl": "https://www.druva.com/why-druva/explore/careers/jobs/8564138002/?gh_jid=8564138002",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-22T06:46:47.578Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "b487a9b5955e982a13d30395533a690aed36430037a06de4a0713a7a1cf567a6",
       "competencies": [
         "python",
@@ -111,24 +87,6 @@
         "EKS",
         "DynamoDB"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "AWS",
-        "OAuth2 & JWT",
-        "Prometheus",
-        "Feature Engineering",
-        "Microservices",
-        "Python",
-        "CI/CD Pipelines",
-        "Grafana",
-        "Distributed Systems",
-        "Go",
-        "Concurrency & Multithreading",
-        "Data Structures",
-        "gRPC",
-        "EKS",
-        "DynamoDB"
-      ],
       "facts": {
         "degree": "Bachelor’s or Master’s degree"
       }
@@ -137,16 +95,11 @@
       "id": "gh-7775798002",
       "title": "Senior Staff Software Engineer (Distributed Filesystem)",
       "level": "Staff",
-      "desc": "Senior Staff Software Engineer (Distributed Filesystem) at Druva, Foundation Technology (Pune). The posting centres on AWS, Distributed Systems, Algorithms and High Availability & Fault Tolerance, plus 10 more skills. It asks for 6+ years of experience and a bachelor's or master's degree.",
       "location": "Pune",
       "workplaceType": "unspecified",
       "department": "Foundation Technology",
-      "source": "Official Druva Greenhouse job board",
       "sourceUrl": "https://www.druva.com/why-druva/explore/careers/jobs/7775798002/?gh_jid=7775798002",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "8bd55bdde6eb2621d74100f9be23536e322aa8e9e878bc3a0038c6a47c2625b3",
       "competencies": [
         "java",
@@ -173,23 +126,6 @@
         "Generative AI",
         "Computer Science Fundamentals"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "AWS",
-        "Distributed Systems",
-        "Algorithms",
-        "High Availability & Fault Tolerance",
-        "Python",
-        "C++",
-        "Java",
-        "Linux",
-        "Data Structures",
-        "Microservices",
-        "Docker",
-        "Kubernetes",
-        "Generative AI",
-        "Computer Science Fundamentals"
-      ],
       "facts": {
         "yearsMin": 6,
         "degree": "Bachelor’s or Master’s degree"
@@ -199,16 +135,11 @@
       "id": "gh-8207141002",
       "title": "Senior Staff Software Engineer, Distributed Systems",
       "level": "Staff",
-      "desc": "Senior Staff Software Engineer, Distributed Systems at Druva, Foundation Technology (Pune, Maharashtra, India). The posting centres on Distributed Systems, AWS, Generative AI and Python, plus 8 more skills. It asks for 5–7 years of experience and a master's degree.",
       "location": "Pune, Maharashtra, India",
       "workplaceType": "unspecified",
       "department": "Foundation Technology",
-      "source": "Official Druva Greenhouse job board",
       "sourceUrl": "https://www.druva.com/why-druva/explore/careers/jobs/8207141002/?gh_jid=8207141002",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-18T05:28:33.632Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "c642ed9ad3e693afa6336f8802a9504732a68f0518866a36e65bd156d1e0c1bc",
       "competencies": [
         "java",
@@ -220,21 +151,6 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "Distributed Systems",
-        "AWS",
-        "Generative AI",
-        "Python",
-        "C++",
-        "Java",
-        "Linux",
-        "Data Structures",
-        "Algorithms",
-        "System Design",
-        "Kubernetes",
-        "Computer Science Fundamentals"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
         "Distributed Systems",
         "AWS",
         "Generative AI",

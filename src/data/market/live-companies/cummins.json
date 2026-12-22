@@ -1,0 +1,45 @@
+{
+  "companyId": "cummins",
+  "companyName": "Cummins",
+  "ats": "oracle",
+  "slug": "fa-espx-saasfaprod1.fa.ocs.oraclecloud.com/CX_1",
+  "tier": "MNC",
+  "sector": "Power Technology",
+  "headquarters": "Columbus, USA",
+  "website": "https://www.cummins.com",
+  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "liveRoleCount": 1,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "orc-fa-espx-saasfaprod1-2441928",
+      "title": "Cybersecurity Leader India Region",
+      "level": "Senior",
+      "location": "Pune, India",
+      "workplaceType": "on-site",
+      "department": "Systems/Information Technology",
+      "sourceUrl": "https://fa-espx-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/2441928",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "b602129557d051391a68329bd000756b1e37707a59335e3b839b0ed135c14f47",
+      "competencies": [
+        "aws",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity",
+        "Security Compliance",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "employment": "Full time"
+      }
+    }
+  ]
+}

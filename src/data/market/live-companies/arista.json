@@ -1,0 +1,610 @@
+{
+  "companyId": "arista",
+  "companyName": "Arista Networks",
+  "ats": "smartrecruiters",
+  "slug": "AristaNetworks",
+  "tier": "MNC",
+  "sector": "Networking",
+  "headquarters": "Santa Clara, USA",
+  "website": "https://www.arista.com",
+  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "liveRoleCount": 20,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "sr-744000167379869",
+      "title": "FPGA Design Engineer",
+      "level": "Unspecified",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "department": "Hardware Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/AristaNetworks/744000167379869",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "c5c62e526a29cec942f54ef38080d23f1356b232bc20455b6652846cfb1c9989",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "Networking Protocols",
+        "System Design",
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000167377969",
+      "title": "ECAD Engineer",
+      "level": "Unspecified",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "department": "Hardware Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/AristaNetworks/744000167377969",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "0d6c5699db898a4692a08da56fb27b054622949701b9220a5236f804ff25c1fd",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Linux Kernel & Systems Programming"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000164729099",
+      "title": "Software Test Engineer Network Access & Security",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "department": "Software Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/AristaNetworks/744000164729099",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "fa7bca24119dbd85e9cc81e250749d75f370afb906728270c7b03f2642ad81a1",
+      "competencies": [
+        "python",
+        "aws",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Linux",
+        "System Design",
+        "Integration Testing",
+        "Networking Protocols",
+        "Data Encryption & SSL/TLS",
+        "OAuth2 & JWT",
+        "Azure",
+        "Python",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "yearsMax": 7,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000163144459",
+      "title": "Software Engineer (Routing Protocols/ Systems)",
+      "level": "Senior",
+      "location": "Pune, MH, India",
+      "workplaceType": "hybrid",
+      "department": "Software Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/AristaNetworks/744000163144459",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "518874c17413ad3af00176ce7c6db36fa94715391e7075830bbf4fdae612e59b",
+      "competencies": [
+        "python",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "Linux",
+        "C",
+        "C++",
+        "Python",
+        "Distributed Systems",
+        "Computer Science Fundamentals",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000158051849",
+      "title": "Software Developer(SRE) - CloudVision as a Service (CVaaS)",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "department": "Software Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/AristaNetworks/744000158051849",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "f80aa9a4311d353fb0c32cd86145ac65e83dd970ca77641b134fd2aaf37359b5",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Site Reliability Engineering",
+        "Kubernetes",
+        "CI/CD Pipelines",
+        "GCP",
+        "Big Data Technologies",
+        "Elasticsearch",
+        "Real-Time Analytics",
+        "Kafka",
+        "TensorFlow",
+        "Machine Learning",
+        "Prometheus",
+        "Grafana",
+        "Scalable Logging & Monitoring",
+        "System Design",
+        "Python"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000157964409",
+      "title": "Software Engineer (Platform/EOS/Networking)",
+      "level": "Unspecified",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "Software Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/AristaNetworks/744000157964409",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "08ab3a07d1fee34ddca469a893734774df89ca5d6be3e0e290a9dfeab1303532",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Algorithms",
+        "System Design",
+        "C++"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000154647541",
+      "title": "Network System Test Engineer (Manual/Solution)",
+      "level": "Unspecified",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "department": "Software Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/AristaNetworks/744000154647541",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "9f81defcb0da0f8d8345ab28c4e8ceb7a2c77b379892352d09bfa9d4c8c66ee3",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Networking Protocols",
+        "Linux",
+        "System Design",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000150058443",
+      "title": "Software Engineer-Kernel/Driver",
+      "level": "Mid-Level",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "department": "Software Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/AristaNetworks/744000150058443",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "10a5509f0124c06673c3542eb582ff67b36296e57d3793231c1df57ba04d6ac7",
+      "competencies": [
+        "python",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "C",
+        "C++",
+        "Python",
+        "Linux",
+        "Distributed Systems",
+        "Computer Science Fundamentals",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000146960659",
+      "title": "Site Reliability Engineer - SRE (Platform Software Team)",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "Software Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/AristaNetworks/744000146960659",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "8861b77475af327f5bb793e129ba0604b38b2b74803a143b8f8b5a9ddcc705b0",
+      "competencies": [
+        "python",
+        "kubernetes",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Site Reliability Engineering",
+        "Computer Networks",
+        "System Design",
+        "Prometheus",
+        "Python",
+        "Shell Scripting",
+        "Linux",
+        "Kubernetes",
+        "Ansible",
+        "Docker",
+        "MySQL",
+        "DBMS",
+        "Grafana",
+        "CI/CD Pipelines",
+        "GitLab CI"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000143091750",
+      "title": "Diagnostics Software Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "department": "Platform Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/AristaNetworks/744000143091750",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "356f69b32e7bcc6f51a9f3368a38dac139083dc53b1c5f2a557e694781fb4f15",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Computer Networks",
+        "C",
+        "Python",
+        "Shell Scripting",
+        "Linux",
+        "Git",
+        "C++",
+        "Networking Protocols",
+        "Technical Leadership & Mentorship",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000132384890",
+      "title": "Software Engineer (Wifi/ Embedded)",
+      "level": "Unspecified",
+      "location": "Chennai, TN, India",
+      "workplaceType": "hybrid",
+      "department": "Software Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/AristaNetworks/744000132384890",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "27ad0931c38f2b76b52b95ac3834fb406ec6a966798444b06fe1d1efaf54a880",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "C++",
+        "Linux",
+        "Operating Systems",
+        "Data Encryption & SSL/TLS",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000132384634",
+      "title": "Software Engineer (Wifi/ Embedded)",
+      "level": "Unspecified",
+      "location": "Chennai, TN, India",
+      "workplaceType": "unspecified",
+      "department": "Software Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/AristaNetworks/744000132384634",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "27ad0931c38f2b76b52b95ac3834fb406ec6a966798444b06fe1d1efaf54a880",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "C++",
+        "Linux",
+        "Operating Systems",
+        "Data Encryption & SSL/TLS",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000132384629",
+      "title": "Software Engineer (Wifi/ Embedded)",
+      "level": "Unspecified",
+      "location": "Pune, MH, India",
+      "workplaceType": "hybrid",
+      "department": "Software Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/AristaNetworks/744000132384629",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "27ad0931c38f2b76b52b95ac3834fb406ec6a966798444b06fe1d1efaf54a880",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "C++",
+        "Linux",
+        "Operating Systems",
+        "Data Encryption & SSL/TLS",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000132384569",
+      "title": "Software Engineer (Wifi/ Embedded)",
+      "level": "Unspecified",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "department": "Software Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/AristaNetworks/744000132384569",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "27ad0931c38f2b76b52b95ac3834fb406ec6a966798444b06fe1d1efaf54a880",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "C++",
+        "Linux",
+        "Operating Systems",
+        "Data Encryption & SSL/TLS",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000121126778",
+      "title": "Software Test Engineer (Cloud)",
+      "level": "Senior",
+      "location": "Pune, MH, India",
+      "workplaceType": "unspecified",
+      "department": "Software Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/AristaNetworks/744000121126778",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "1bb77dcc20ad8df55c0603775aae8cdd38920c7846da33fb9e9948885a555afc",
+      "competencies": [
+        "python",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Microservices",
+        "Big Data Technologies",
+        "Apache Spark",
+        "Kafka",
+        "Elasticsearch",
+        "SQL",
+        "Distributed Systems",
+        "High Availability & Fault Tolerance",
+        "Linux",
+        "Python",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "yearsMax": 15,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000110745065",
+      "title": "Technical Solutions Engineer",
+      "level": "Unspecified",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "department": "Customer Support",
+      "sourceUrl": "https://jobs.smartrecruiters.com/AristaNetworks/744000110745065",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "45b9ae155a02f7aef7cf909588029f6eaf99aee756bb385078782a0da035bff7",
+      "competencies": [
+        "java",
+        "python",
+        "typescript",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Linux",
+        "C++",
+        "Java",
+        "Python",
+        "JavaScript",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "degree": "Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000103470262",
+      "title": "Customer Reliability Engineer (CRE)",
+      "level": "Unspecified",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "Software Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/AristaNetworks/744000103470262",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "83a68ec8d93d545c7194bf3431d051dfeb669184e3ceb28ed72d211a6ba7bb4f",
+      "competencies": [
+        "python",
+        "golang",
+        "aws",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Site Reliability Engineering",
+        "Linux",
+        "Networking Protocols",
+        "AWS",
+        "Terraform",
+        "CI/CD Pipelines",
+        "Prometheus",
+        "Grafana",
+        "Python",
+        "Go",
+        "Shell Scripting",
+        "C",
+        "C++",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000103241897",
+      "title": "Software Engineer (Platform/EOS/Networking)",
+      "level": "Unspecified",
+      "location": "Chennai, TN, India",
+      "workplaceType": "hybrid",
+      "department": "Software Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/AristaNetworks/744000103241897",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "fc1f241b3ac9eb3a61eaaa9451183e7ae1489bb241feed51bc6a6f695358a344",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Algorithms",
+        "System Design",
+        "C++"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000103096425",
+      "title": "Software Engineer- SONiC",
+      "level": "Mid-Level",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "department": "Software Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/AristaNetworks/744000103096425",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "07044440dcec6a3da4a0a83d56432d7f3030a54ecb6b9194a4d089d97c2df960",
+      "competencies": [
+        "python",
+        "kubernetes",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Microservices",
+        "Algorithms",
+        "System Design",
+        "C++",
+        "Python",
+        "Computer Science Fundamentals"
+      ],
+      "preferredSkills": [
+        "Redis",
+        "Docker"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 9,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000101547755",
+      "title": "Software Engineer (Routing Protocols)",
+      "level": "Mid-Level",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "Software Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/AristaNetworks/744000101547755",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "b1969648def8663450217bed43b28b2c1b57bd6e85b5bc6d5ce509568c9ad789",
+      "competencies": [
+        "python",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "Linux",
+        "C",
+        "C++",
+        "Python",
+        "Distributed Systems",
+        "Computer Science Fundamentals",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "yearsMax": 8,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    }
+  ]
+}

@@ -1,0 +1,254 @@
+{
+  "companyId": "zensar",
+  "companyName": "Zensar",
+  "ats": "oracle",
+  "slug": "fa-etvl-saasfaprod1.fa.ocs.oraclecloud.com/CX_1",
+  "tier": "IT Services",
+  "sector": "IT Services",
+  "headquarters": "India",
+  "website": "",
+  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "liveRoleCount": 9,
+  "noSkillIds": [
+    "orc-fa-etvl-saasfaprod1-154074"
+  ],
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "orc-fa-etvl-saasfaprod1-154976",
+      "title": "DE&A - Core - Cloud Data Engineering - Snowflake Data Engineering",
+      "level": "Unspecified",
+      "location": "Pune, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://fa-etvl-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/154976",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "9629a57de9a8bf83964db236d94b362ae679c8afcb812c4e584601487e84b1b4",
+      "competencies": [
+        "python",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Snowflake",
+        "Data Warehousing",
+        "SQL",
+        "Python",
+        "Git"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "orc-fa-etvl-saasfaprod1-154987",
+      "title": "DE&A - AIML - Machine Learning - Python",
+      "level": "Unspecified",
+      "location": "Pune, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://fa-etvl-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/154987",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "9c8292d447aca706e8b829a7fb6c8c687123da9a8e0296528e1b9ae196d287ab",
+      "competencies": [
+        "python",
+        "aws",
+        "ml",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Python",
+        "Snowflake",
+        "Azure",
+        "Generative AI"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "orc-fa-etvl-saasfaprod1-154984",
+      "title": "DE&A - AIML - Machine Learning - Python",
+      "level": "Unspecified",
+      "location": "Pune, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://fa-etvl-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/154984",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "ecf7fcf91bd01a52eb6fd3a0ce18caf38d9c96866b4d75472a9badaebba92605",
+      "competencies": [
+        "python",
+        "aws",
+        "ml",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Python",
+        "Azure",
+        "OAuth2 & JWT",
+        "C#",
+        ".NET"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "orc-fa-etvl-saasfaprod1-154441_3",
+      "title": "Sr Java Developer ||6-9 Yrs || India",
+      "level": "Senior",
+      "location": "India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://fa-etvl-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/154441_3",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "c41eca047e4e94ef7c9f2a5c1b79fbd045f9ffa8c246f0e86cc4da06f1818cea",
+      "competencies": [
+        "java",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java"
+      ],
+      "facts": {
+        "yearsMin": 6
+      }
+    },
+    {
+      "id": "orc-fa-etvl-saasfaprod1-154974",
+      "title": "DE&A - Core - Advanced Data Engineering - Data Modeling",
+      "level": "Unspecified",
+      "location": "Pune, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://fa-etvl-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/154974",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "1101113d5a2bd61e7fd9163be75ad6a1b2d8d6a3ff6641b2af01fd7c0ce53041",
+      "competencies": [
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Data Modeling",
+        "Snowflake",
+        "SQL",
+        "Data Warehousing"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "orc-fa-etvl-saasfaprod1-154975",
+      "title": "DE&A - Core - Cloud Data Engineering - Snowflake Data Engineering",
+      "level": "Unspecified",
+      "location": "Pune, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://fa-etvl-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/154975",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "4687e85f59c932fdb73484f36ee1e1a0e85fa27564448b9da805dad6db5879c0",
+      "competencies": [
+        "python",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Snowflake",
+        "Data Warehousing",
+        "Kafka",
+        "SQL",
+        "Python",
+        "SQL Server",
+        "CI/CD Pipelines"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "orc-fa-etvl-saasfaprod1-154972",
+      "title": "DE&A - AIML - ML Ops (Azure)",
+      "level": "Unspecified",
+      "location": "Pune, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://fa-etvl-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/154972",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "d3d73363994dab74a55b328e55afae4750258d2dfa82560551bccf55519dec89",
+      "competencies": [
+        "aws",
+        "ml",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Azure",
+        "Snowflake",
+        "Generative AI"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "orc-fa-etvl-saasfaprod1-153559_3",
+      "title": "DE&A - Core - Advanced Visualization & Cloud Reporting - Azure Analysis Services",
+      "level": "Unspecified",
+      "location": "Pune, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://fa-etvl-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/153559_3",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "441f8be145a5e1490b3cef541ab815145343fe653a853535a2de217b9f948bc9",
+      "competencies": [
+        "python",
+        "aws",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Azure",
+        "ETL Pipelines",
+        "Apache Spark",
+        "Grafana",
+        "Data Warehousing",
+        "CI/CD Pipelines",
+        "Data Modeling",
+        "SQL Server",
+        "SQL",
+        "Python"
+      ],
+      "preferredSkills": [
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "orc-fa-etvl-saasfaprod1-150865",
+      "title": "MDM AE Platform developer",
+      "level": "Mid-Level",
+      "location": "India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://fa-etvl-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/150865",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "a2a8fc73e3d3ea801eee128baae2e646ae6f369eac912a6086765766d8f301eb",
+      "competencies": [
+        "java",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "Microservices",
+        "Spring Boot",
+        "Kafka",
+        "SQL",
+        "SQL Server",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Docker",
+        "Kubernetes",
+        "CI/CD Pipelines",
+        "Git"
+      ],
+      "facts": {
+        "yearsMin": 4
+      }
+    }
+  ]
+}

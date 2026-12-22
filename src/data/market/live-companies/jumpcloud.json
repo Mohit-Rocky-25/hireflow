@@ -1,0 +1,593 @@
+{
+  "companyId": "jumpcloud",
+  "companyName": "JumpCloud",
+  "ats": "lever",
+  "slug": "jumpcloud",
+  "tier": "MNC",
+  "sector": "Identity & Device Management",
+  "headquarters": "Louisville, USA",
+  "website": "https://jumpcloud.com",
+  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "liveRoleCount": 14,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "lever-5021c758-9273-43f3-ac21-8d1b4fdb57fa",
+      "title": "Chief Architect - India",
+      "level": "Staff",
+      "location": "Bangalore, India - Remote",
+      "workplaceType": "remote",
+      "team": "Software Engineering",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/jumpcloud/5021c758-9273-43f3-ac21-8d1b4fdb57fa",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "be452cc44c08adc093d91e6d7fff5c93d40db95036a6c26d96c5753501a9bed3",
+      "competencies": [
+        "python",
+        "golang",
+        "aws",
+        "kubernetes",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS",
+        "ETL Pipelines"
+      ],
+      "preferredSkills": [
+        "Security Compliance",
+        "Python",
+        "Go",
+        "Cloud Architecture",
+        "GCP",
+        "Azure",
+        "Kubernetes",
+        "Docker"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "Full Time"
+      }
+    },
+    {
+      "id": "lever-5e232fd2-36cf-4826-9a8f-73203e7554dd",
+      "title": "Engineering Manager, Authorization - India",
+      "level": "Engineering Manager",
+      "location": "Bangalore, India - Remote",
+      "workplaceType": "remote",
+      "team": "Software Engineering",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/jumpcloud/5e232fd2-36cf-4826-9a8f-73203e7554dd",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "0cc47151ce8cab1f365c93fda01116ca47afcbd295922e731b46d8174f702923",
+      "competencies": [
+        "aws",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "OAuth2 & JWT",
+        "System Design",
+        "Feature Engineering",
+        "AWS",
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {
+        "yearsMin": 12,
+        "degree": "Bachelor’s degree",
+        "employment": "Full Time"
+      }
+    },
+    {
+      "id": "lever-135899b9-8cd1-4803-b3d8-919673540640",
+      "title": "Engineering Manager, Devices - India",
+      "level": "Engineering Manager",
+      "location": "Bangalore, India - Remote",
+      "workplaceType": "remote",
+      "team": "Software Engineering",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/jumpcloud/135899b9-8cd1-4803-b3d8-919673540640",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "8b8ea88022bdf9a6460fc2ae9722202074951aa5f699c547d8792660bd8a2942",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "aws",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS",
+        "GCP",
+        "Azure"
+      ],
+      "preferredSkills": [
+        "Operating Systems",
+        "Go",
+        "C++",
+        "Python",
+        "Java"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "degree": "Bachelor’s degree",
+        "employment": "Full Time"
+      }
+    },
+    {
+      "id": "lever-828ca670-fdab-4b79-91ef-8995db298a19",
+      "title": "Engineering Manager, Privileged Access Management (PAM)  - India",
+      "level": "Engineering Manager",
+      "location": "Bangalore, India - Remote",
+      "workplaceType": "remote",
+      "team": "Software Engineering",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/jumpcloud/828ca670-fdab-4b79-91ef-8995db298a19",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "bc1d1e2b87e830b742443410cb8c11914ef39744036da4157b1dacec51a9ba87",
+      "competencies": [
+        "java",
+        "golang",
+        "nodejs",
+        "typescript",
+        "aws",
+        "databases",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Scalable Logging & Monitoring",
+        "Grafana",
+        "Site Reliability Engineering",
+        "Node.js",
+        "JavaScript",
+        "Go",
+        "C#",
+        ".NET",
+        "Terraform",
+        "Continuous Delivery",
+        "AWS",
+        "GCP",
+        "MongoDB",
+        "Ansible"
+      ],
+      "preferredSkills": [
+        "OAuth2 & JWT"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "degree": "Bachelor’s degree",
+        "employment": "Full Time"
+      }
+    },
+    {
+      "id": "lever-2eeaedae-6d0b-49d1-874d-1651e735e6e7",
+      "title": "Principal Cloud Platform Engineer - India",
+      "level": "Principal",
+      "location": "Bangalore, India - Remote",
+      "workplaceType": "remote",
+      "team": "Software Engineering",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/jumpcloud/2eeaedae-6d0b-49d1-874d-1651e735e6e7",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "e1e4af58e0e6c89c908a051b448589c3b2c49b0108cba306be58e4421864ba08",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS",
+        "GCP",
+        "Kubernetes",
+        "Python",
+        "CI/CD Pipelines",
+        "Continuous Delivery",
+        "Cloud Architecture",
+        "High Availability & Fault Tolerance",
+        "Site Reliability Engineering",
+        "System Design",
+        "Load Balancing",
+        "Networking Protocols",
+        "Terraform",
+        "Cloud Cost Optimization",
+        "Continuous Documentation"
+      ],
+      "preferredSkills": [
+        "Zero Trust Security",
+        "API Gateway",
+        "Nginx",
+        "Rate Limiting & Throttling",
+        "Feature Engineering",
+        "PostgreSQL",
+        "MongoDB",
+        "Redis",
+        "Kafka",
+        "DevSecOps"
+      ],
+      "facts": {
+        "yearsMin": 12,
+        "degree": "Bachelor’s degree",
+        "employment": "Full Time"
+      }
+    },
+    {
+      "id": "lever-f6cf0d3c-f5f0-4140-9b47-36849bba00eb",
+      "title": "Senior Mobile Software Engineer (Android), Identity & Security - India",
+      "level": "Senior",
+      "location": "Bangalore, India - Remote",
+      "workplaceType": "remote",
+      "team": "Software Engineering",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/jumpcloud/f6cf0d3c-f5f0-4140-9b47-36849bba00eb",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "9c22240d5755bcf065564d2057fd760e54ef9179e6544595b98d287cd7c34621",
+      "competencies": [
+        "golang",
+        "aws",
+        "devops",
+        "security",
+        "kotlin",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Android Development",
+        "Kotlin",
+        "OAuth2 & JWT",
+        "Data Encryption & SSL/TLS",
+        "CI/CD Pipelines",
+        "Mobile App Deployment",
+        "GitHub Actions",
+        "Grafana",
+        "WebSockets",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "AWS",
+        "Go"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "yearsMax": 12,
+        "degree": "Bachelor’s degree",
+        "employment": "Full Time"
+      }
+    },
+    {
+      "id": "lever-37d0a298-3983-4afa-9091-8de433022349",
+      "title": "Senior Salesforce Developer - India",
+      "level": "Senior",
+      "location": "Bangalore, India - Remote",
+      "workplaceType": "remote",
+      "team": "Revenue Operations",
+      "department": "Sales",
+      "sourceUrl": "https://jobs.lever.co/jumpcloud/37d0a298-3983-4afa-9091-8de433022349",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "c8deded418d7af6456aae9624f567bdcd0724c7f229e9640ac3aae121cdcf38c",
+      "competencies": [
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "OAuth2 & JWT",
+        "Git",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "CI/CD Pipelines"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "degree": "Bachelor’s degree",
+        "employment": "Full Time"
+      }
+    },
+    {
+      "id": "lever-549138e6-6a6d-49f2-960c-2de7a9e0f4f6",
+      "title": "Senior Salesforce Quality Engineer - India",
+      "level": "Senior",
+      "location": "Bangalore, India - Remote",
+      "workplaceType": "remote",
+      "team": "Revenue Operations",
+      "department": "Sales",
+      "sourceUrl": "https://jobs.lever.co/jumpcloud/549138e6-6a6d-49f2-960c-2de7a9e0f4f6",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "fd8a65cc7a4174617acf9d9e4d9e9d798a3252dce1f001a22cf634b22b6eac19",
+      "competencies": [
+        "typescript",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "End-to-End Testing"
+      ],
+      "preferredSkills": [
+        "JavaScript",
+        "Integration Testing",
+        "Postman",
+        "SQL",
+        "CI/CD Pipelines"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "degree": "Bachelor’s degree",
+        "employment": "Full Time"
+      }
+    },
+    {
+      "id": "lever-0dce2d6a-7e11-40a3-bd2c-a96055f4ee12",
+      "title": "Senior Software Engineer - Privileged Access Management (PAM / IAM)- India",
+      "level": "Senior",
+      "location": "Bangalore, India - Remote",
+      "workplaceType": "remote",
+      "team": "Software Engineering",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/jumpcloud/0dce2d6a-7e11-40a3-bd2c-a96055f4ee12",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "e7c514942b71679d61263b756f5d2ac5785a2ae0142ca098cb9d1f9a4cb732d2",
+      "competencies": [
+        "golang",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS",
+        "Microservices",
+        "C#",
+        ".NET",
+        "Go",
+        "TypeScript",
+        "gRPC",
+        "Continuous Delivery",
+        "End-to-End Testing",
+        "System Design",
+        "Linux",
+        "Prometheus",
+        "Grafana",
+        "Site Reliability Engineering",
+        "PostgreSQL"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "Full Time"
+      }
+    },
+    {
+      "id": "lever-0c72f8ee-8074-4d46-ba36-5217fba8cfa6",
+      "title": "Senior Software Engineer, Authorization - India",
+      "level": "Senior",
+      "location": "Bangalore, India - Remote",
+      "workplaceType": "remote",
+      "team": "Software Engineering",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/jumpcloud/0c72f8ee-8074-4d46-ba36-5217fba8cfa6",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "e0097cedb1d3c02884cd06bf9e797b5bdc558bf3c17e651ca29948f50b9e7ab6",
+      "competencies": [
+        "python",
+        "golang",
+        "nodejs",
+        "react",
+        "aws",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "OAuth2 & JWT",
+        "Go",
+        "Node.js",
+        "Python",
+        "CI/CD Pipelines",
+        "Vue.js",
+        "AWS",
+        "Terraform",
+        "Continuous Delivery",
+        "Distributed Systems"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "degree": "Bachelor’s degree",
+        "employment": "Full Time"
+      }
+    },
+    {
+      "id": "lever-c8ecd304-2d2c-40a2-81d2-17f41e1d6426",
+      "title": "Software Engineer, Developer Experience - India",
+      "level": "Mid-Level",
+      "location": "Bangalore, India - Remote",
+      "workplaceType": "remote",
+      "team": "Software Engineering",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/jumpcloud/c8ecd304-2d2c-40a2-81d2-17f41e1d6426",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "c2a80207285ad05d15a2a5f58b4351e9efb38ed79d98095b432c729b5c6dc0e0",
+      "competencies": [
+        "python",
+        "golang",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "CI/CD Pipelines",
+        "GitHub Actions",
+        "Python",
+        "TypeScript",
+        "Prometheus",
+        "Scalable Logging & Monitoring",
+        "Grafana",
+        "Distributed Tracing",
+        "Go",
+        "Jenkins",
+        "GitLab CI",
+        "Docker",
+        "Kubernetes",
+        "Helm",
+        "Continuous Delivery"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "degree": "Bachelor’s degree",
+        "employment": "Full Time"
+      }
+    },
+    {
+      "id": "lever-60f9796e-9f63-416e-8c7b-8e16cd2ee3dc",
+      "title": "Staff Data Engineer , India",
+      "level": "Staff",
+      "location": "Bangalore, India - Remote",
+      "workplaceType": "remote",
+      "team": "Data Analytics",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/jumpcloud/60f9796e-9f63-416e-8c7b-8e16cd2ee3dc",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "cb7a7fb063aca59e6427f3826566214cd777ee7b8f540325fc0502b41ef0df77",
+      "competencies": [
+        "python",
+        "ml",
+        "databases",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Data Warehousing",
+        "Data Modeling",
+        "ETL Pipelines",
+        "Machine Learning",
+        "SQL",
+        "Python",
+        "Airflow",
+        "Kafka",
+        "Prometheus",
+        "MLOps",
+        "Feature Engineering",
+        "Generative AI"
+      ],
+      "preferredSkills": [
+        "Snowflake",
+        "gRPC",
+        "Data Lake Architecture",
+        "OAuth2 & JWT"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "Full Time"
+      }
+    },
+    {
+      "id": "lever-70b35b11-8ce1-4eea-a9fd-44f30fe617f5",
+      "title": "Staff Engineer, Cloud Platform - India",
+      "level": "Staff",
+      "location": "Bangalore, India - Remote",
+      "workplaceType": "remote",
+      "team": "Software Engineering",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/jumpcloud/70b35b11-8ce1-4eea-a9fd-44f30fe617f5",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "c76936f9bcf54e01927840d144d92d9f94c94dabd2677e9a5827e10e04b5027d",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Prometheus",
+        "Cloud Cost Optimization",
+        "High Availability & Fault Tolerance",
+        "AWS",
+        "GCP",
+        "Scalable Logging & Monitoring",
+        "Grafana",
+        "Distributed Tracing",
+        "Site Reliability Engineering",
+        "Python",
+        "ETL Pipelines",
+        "Terraform",
+        "Kubernetes",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "degree": "Bachelor’s degree",
+        "employment": "Full Time"
+      }
+    },
+    {
+      "id": "lever-b8ed1bf7-4a73-4a10-9e4f-a9d95bf520f2",
+      "title": "Staff Software Engineer, Identity & AI Platform- India",
+      "level": "Staff",
+      "location": "Bangalore, India - Remote",
+      "workplaceType": "remote",
+      "team": "Software Engineering",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/jumpcloud/b8ed1bf7-4a73-4a10-9e4f-a9d95bf520f2",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "a9e396c1a7d449be1f76e25c70c21256d5c3911e76d2b1d7f3d04e99db290069",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Kafka",
+        "PostgreSQL",
+        "Redis",
+        "Kubernetes",
+        "Go",
+        "Object-Oriented Design",
+        "TypeScript",
+        "Java",
+        "Python",
+        "Distributed Systems",
+        "Data Modeling",
+        "NoSQL Architecture",
+        "OAuth2 & JWT",
+        "AWS",
+        "GCP"
+      ],
+      "preferredSkills": [
+        "gRPC"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "Full Time"
+      }
+    }
+  ]
+}

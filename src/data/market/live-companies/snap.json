@@ -1,0 +1,15 @@
+{
+  "companyId": "snap",
+  "companyName": "Snap",
+  "ats": "workday",
+  "slug": "snapchat/wd1/snap",
+  "tier": "Tech Giant",
+  "sector": "Technology",
+  "headquarters": "San Francisco, CA",
+  "website": "",
+  "lastSyncedAt": "1970-01-01T00:00:00.000Z",
+  "liveRoleCount": 0,
+  "status": "verified",
+  "confidence": "high",
+  "roles": []
+}

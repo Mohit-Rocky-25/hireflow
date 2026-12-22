@@ -1,0 +1,230 @@
+{
+  "companyId": "singlestore",
+  "companyName": "SingleStore",
+  "ats": "greenhouse",
+  "slug": "singlestore",
+  "tier": "MNC",
+  "sector": "Databases",
+  "headquarters": "San Francisco, USA",
+  "website": "https://www.singlestore.com",
+  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "liveRoleCount": 6,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-8237241",
+      "title": "Principal Solutions Engineer",
+      "level": "Principal",
+      "location": "India",
+      "workplaceType": "unspecified",
+      "department": "EMEA SE",
+      "sourceUrl": "https://job-boards.greenhouse.io/singlestore/jobs/8237241",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "b6ae75d526b437eae74a4d5affe095edd22cc49b355dc877d90c30666e2c67bc",
+      "competencies": [
+        "java",
+        "python",
+        "kubernetes",
+        "ml",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Distributed Systems",
+        "SQL Server",
+        "PostgreSQL",
+        "MongoDB",
+        "Snowflake",
+        "Linux",
+        "Kubernetes",
+        "Python",
+        "Java",
+        "ETL Pipelines"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-7573638",
+      "title": "Senior Platform Engineer",
+      "level": "Senior",
+      "location": "India",
+      "workplaceType": "unspecified",
+      "department": "Internal Services",
+      "sourceUrl": "https://job-boards.greenhouse.io/singlestore/jobs/7573638",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "a728483d0ac0e77685ef5c97cf15cf990ee05ca892ae489eb20424c8c857022f",
+      "competencies": [
+        "python",
+        "golang",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "SQL",
+        "Kubernetes",
+        "Terraform",
+        "CI/CD Pipelines",
+        "AWS",
+        "GCP",
+        "Azure",
+        "Prometheus",
+        "Continuous Delivery",
+        "GitHub Actions",
+        "Helm",
+        "Go",
+        "Python",
+        "Grafana",
+        "Site Reliability Engineering"
+      ],
+      "preferredSkills": [
+        "Cloud Cost Optimization",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "yearsMax": 10
+      }
+    },
+    {
+      "id": "gh-7863285",
+      "title": "Senior System Engineer",
+      "level": "Senior",
+      "location": "Hyderabad",
+      "workplaceType": "unspecified",
+      "department": "Internal Services",
+      "sourceUrl": "https://job-boards.greenhouse.io/singlestore/jobs/7863285",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "b179e922b101c6a59acfa1ffbae5570628a5b1c2f832bbd78d5273d4cfde2710",
+      "competencies": [
+        "python",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Feature Engineering",
+        "High Availability & Fault Tolerance",
+        "Distributed Systems",
+        "C++",
+        "Python",
+        "Shell Scripting",
+        "Root Cause Analysis & Debugging",
+        "Computer Science Fundamentals"
+      ],
+      "preferredSkills": [
+        "SQL"
+      ],
+      "facts": {
+        "yearsMin": 5
+      }
+    },
+    {
+      "id": "gh-7866479",
+      "title": "Sr./Principal Software Engineer",
+      "level": "Principal",
+      "location": "United States, Portugal, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/singlestore/jobs/7866479",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "9d05f4a4d756c177c9a81608ae6713677af964de934823f6d9d8050084293b38",
+      "competencies": [
+        "golang",
+        "react",
+        "kubernetes",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Distributed Systems",
+        "Grafana",
+        "System Design",
+        "Go",
+        "Kubernetes"
+      ],
+      "preferredSkills": [
+        "React",
+        "SQL"
+      ],
+      "facts": {
+        "yearsMin": 6
+      }
+    },
+    {
+      "id": "gh-7867768",
+      "title": "Sr./Principal Software Engineer",
+      "level": "Principal",
+      "location": "India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/singlestore/jobs/7867768",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "9d05f4a4d756c177c9a81608ae6713677af964de934823f6d9d8050084293b38",
+      "competencies": [
+        "golang",
+        "react",
+        "kubernetes",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Distributed Systems",
+        "Grafana",
+        "System Design",
+        "Go",
+        "Kubernetes"
+      ],
+      "preferredSkills": [
+        "React",
+        "SQL"
+      ],
+      "facts": {
+        "yearsMin": 6
+      }
+    },
+    {
+      "id": "gh-8267309",
+      "title": "Support Engineer",
+      "level": "Unspecified",
+      "location": "India",
+      "workplaceType": "unspecified",
+      "department": "Technical Support",
+      "sourceUrl": "https://job-boards.greenhouse.io/singlestore/jobs/8267309",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "7338d10c71e7c098edb1bb8baea874b6e0d64333a4dd865681be7098c59d3ab5",
+      "competencies": [
+        "python",
+        "golang",
+        "aws",
+        "kubernetes",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Linux",
+        "SQL",
+        "MySQL",
+        "Kubernetes",
+        "Python",
+        "Shell Scripting",
+        "Go",
+        "Distributed Systems",
+        "AWS",
+        "GCP"
+      ],
+      "facts": {}
+    }
+  ]
+}

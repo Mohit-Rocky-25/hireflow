@@ -1,0 +1,90 @@
+{
+  "companyId": "kpmg",
+  "companyName": "KPMG",
+  "ats": "oracle",
+  "slug": "ejgk.fa.em2.oraclecloud.com/CX_3",
+  "tier": "MNC",
+  "sector": "Consulting",
+  "headquarters": "Amstelveen, NL",
+  "website": "",
+  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "liveRoleCount": 2,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "orc-ejgk-30052576",
+      "title": "Cyber S&G -DSA-Assistant Manager",
+      "level": "Engineering Manager",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://ejgk.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3/job/30052576",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "34c5b1411cae06a976f4abb755e8726e3e173da7bbab66917c73b597bb08fe24",
+      "competencies": [
+        "python",
+        "aws",
+        "databases",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Data Structures & Algorithms",
+        "Cybersecurity",
+        "Data Governance & Quality",
+        "SQL",
+        "Cross-Functional Collaboration"
+      ],
+      "preferredSkills": [
+        "AWS",
+        "Azure",
+        "GCP",
+        "Python",
+        "Security Compliance"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 8,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-ejgk-30052578",
+      "title": "Cyber S&G - DSA- Consultant",
+      "level": "Mid-Level",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://ejgk.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3/job/30052578",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "b48e7726e68c7d677886f238d8acf1d9352bd57bcb23e541f4688c956a468154",
+      "competencies": [
+        "python",
+        "aws",
+        "databases",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Data Structures & Algorithms",
+        "Cybersecurity",
+        "Data Governance & Quality",
+        "SQL",
+        "Cross-Functional Collaboration"
+      ],
+      "preferredSkills": [
+        "AWS",
+        "Azure",
+        "GCP",
+        "Python",
+        "Security Compliance"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 8,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    }
+  ]
+}

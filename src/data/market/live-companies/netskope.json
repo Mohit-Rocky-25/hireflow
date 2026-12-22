@@ -1,0 +1,444 @@
+{
+  "companyId": "netskope",
+  "companyName": "Netskope",
+  "ats": "greenhouse",
+  "slug": "netskope",
+  "tier": "MNC",
+  "sector": "Cloud Security",
+  "headquarters": "Santa Clara, USA",
+  "website": "https://www.netskope.com",
+  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "liveRoleCount": 12,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-8222507",
+      "title": "Principal Engineer, DLP",
+      "level": "Principal",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "unspecified",
+      "department": "Security Services",
+      "sourceUrl": "https://www.netskope.com/company/careers/open-positions/?gh_jid=8222507",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "36d32c2cc4fa9c0f7fc5190c1e7bfa54fe38a1b3b5ffec8700c2ad73e5ee919f",
+      "competencies": [
+        "python",
+        "golang",
+        "aws",
+        "kubernetes",
+        "ml",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Algorithms",
+        "Machine Learning",
+        "C++",
+        "Go",
+        "Python",
+        "C",
+        "Data Structures",
+        "Data Encryption & SSL/TLS",
+        "Docker",
+        "Kubernetes",
+        "GCP",
+        "AWS",
+        "Azure",
+        "CI/CD Pipelines",
+        "Jenkins"
+      ],
+      "facts": {
+        "yearsMin": 12
+      }
+    },
+    {
+      "id": "gh-8260826",
+      "title": "Principal Product Manager, AI Security",
+      "level": "Principal",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "unspecified",
+      "department": "Product Management",
+      "sourceUrl": "https://www.netskope.com/company/careers/open-positions/?gh_jid=8260826",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "4588d5c0f1b808f6a860f272a2f2da289150fb78be7b88f06a4584cfff2d24d9",
+      "competencies": [
+        "ml",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity",
+        "Machine Learning"
+      ],
+      "facts": {
+        "yearsMin": 10
+      }
+    },
+    {
+      "id": "gh-8088811",
+      "title": "Sr. Site Reliability Engineer, Engineering Stack Support",
+      "level": "Senior",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "unspecified",
+      "department": "Site Reliability Engineering",
+      "sourceUrl": "https://www.netskope.com/company/careers/open-positions/?gh_jid=8088811",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "643768c8c9980b3f6059e3c4eb9dc5cc5154226ce6ad14870c7682b008259e1f",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Feature Engineering",
+        "Linux",
+        "Networking Protocols",
+        "Data Encryption & SSL/TLS",
+        "Algorithms",
+        "Data Structures",
+        "Java",
+        "Python",
+        "Go",
+        "Ansible",
+        "Kubernetes",
+        "SQL",
+        "CI/CD Pipelines",
+        "AWS",
+        "GCP"
+      ],
+      "facts": {
+        "yearsMin": 5
+      }
+    },
+    {
+      "id": "gh-7906191",
+      "title": "Sr. Staff Engineer, Enterprise Browser",
+      "level": "Staff",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "unspecified",
+      "department": "Cloud Platform",
+      "sourceUrl": "https://www.netskope.com/company/careers/open-positions/?gh_jid=7906191",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "48c1e0c28b7422dc35b84f57fc9482ce32e6efea3847f099186c014acaf2e84a",
+      "competencies": [
+        "kubernetes",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "C++",
+        "gRPC",
+        "Distributed Systems",
+        "System Design",
+        "High Availability & Fault Tolerance",
+        "Docker",
+        "Data Structures",
+        "Algorithms",
+        "Unit Testing",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 3
+      }
+    },
+    {
+      "id": "gh-8176573",
+      "title": "Sr. Staff Engineer, Secure Web Gateway",
+      "level": "Staff",
+      "location": "India",
+      "workplaceType": "unspecified",
+      "department": "Cloud Data Path",
+      "sourceUrl": "https://www.netskope.com/company/careers/open-positions/?gh_jid=8176573",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "3e36e9330aea27b47b641f7dd0d6ef6266fc1cd6db833878891847c2feb5c977",
+      "competencies": [
+        "python",
+        "ml",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "System Design",
+        "Prometheus",
+        "Data Encryption & SSL/TLS",
+        "Data Structures",
+        "Algorithms",
+        "C",
+        "C++",
+        "Python",
+        "Generative AI",
+        "Linux",
+        "Computer Science Fundamentals"
+      ],
+      "preferredSkills": [
+        "Unit Testing",
+        "LangChain",
+        "LlamaIndex",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 15
+      }
+    },
+    {
+      "id": "gh-8413320",
+      "title": "Sr.Staff SDET,Malware and Threat Protection",
+      "level": "Staff",
+      "location": "India",
+      "workplaceType": "unspecified",
+      "department": "Security Services",
+      "sourceUrl": "https://www.netskope.com/company/careers/open-positions/?gh_jid=8413320",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "2a45941c5f2322c1c7fcc2d7302c9bb5fcc901ee0e990a838f2cec78ef338d81",
+      "competencies": [
+        "java",
+        "python",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "CI/CD Pipelines",
+        "Python",
+        "Java",
+        "ETL Pipelines",
+        "Linux",
+        "Redis",
+        "Kafka",
+        "Jenkins",
+        "Elasticsearch",
+        "End-to-End Testing",
+        "Docker",
+        "Kubernetes",
+        "AWS",
+        "GCP"
+      ],
+      "facts": {
+        "yearsMin": 12,
+        "degree": "Bachelor’s or Master’s degree"
+      }
+    },
+    {
+      "id": "gh-7981775",
+      "title": "Staff Engineer, DSPM",
+      "level": "Staff",
+      "location": "India",
+      "workplaceType": "unspecified",
+      "department": "Data Engineering",
+      "sourceUrl": "https://www.netskope.com/company/careers/open-positions/?gh_jid=7981775",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "831f8fa3bf30672972ec46ba53e39d16f5eac2ec5aaffde85f95b393fb98c94b",
+      "competencies": [
+        "java",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "PostgreSQL",
+        "CI/CD Pipelines",
+        "Java",
+        "REST APIs",
+        "gRPC",
+        "AWS",
+        "Docker",
+        "Kubernetes",
+        "Cybersecurity",
+        "Jira & Agile",
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {
+        "yearsMin": 8
+      }
+    },
+    {
+      "id": "gh-8334578",
+      "title": "Staff Site Reliability Engineer",
+      "level": "Staff",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "unspecified",
+      "department": "Site Reliability Engineering",
+      "sourceUrl": "https://www.netskope.com/company/careers/open-positions/?gh_jid=8334578",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "a900c9226df3186deb2ef7a275e7bb24d65ebe8d76f3df3cb71afa384d649da1",
+      "competencies": [
+        "java",
+        "python",
+        "kubernetes",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Site Reliability Engineering",
+        "Kubernetes",
+        "Docker",
+        "Feature Engineering",
+        "Ansible",
+        "Linux",
+        "C",
+        "C++",
+        "Java",
+        "Python",
+        "Ruby",
+        "Algorithms",
+        "Data Structures",
+        "CI/CD Pipelines",
+        "Jenkins"
+      ],
+      "facts": {
+        "yearsMin": 8
+      }
+    },
+    {
+      "id": "gh-8059161",
+      "title": "Staff / Sr. Staff, Endpoint Client Engineer (C++)",
+      "level": "Staff",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "unspecified",
+      "department": "Security Services",
+      "sourceUrl": "https://www.netskope.com/company/careers/open-positions/?gh_jid=8059161",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "5cb62e57909f74e25ae854b5367fcae7cafdf44583ffeb3ce9a5d78508afe0c0",
+      "competencies": [
+        "ml",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "C++",
+        "Distributed Systems",
+        "High Availability & Fault Tolerance",
+        "Prometheus",
+        "Machine Learning",
+        "Grafana",
+        "Message Queuing Patterns",
+        "Data Structures",
+        "Algorithms"
+      ],
+      "facts": {
+        "yearsMin": 10
+      }
+    },
+    {
+      "id": "gh-8220879",
+      "title": "Staff/Sr.Staff Engineer, Endpoint DLP",
+      "level": "Staff",
+      "location": "India",
+      "workplaceType": "unspecified",
+      "department": "Security Services",
+      "sourceUrl": "https://www.netskope.com/company/careers/open-positions/?gh_jid=8220879",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "74cc3e75ee79c8c96af89de1b1c31a4bbd39c98984b133094c7b212be42a2701",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Data Structures",
+        "Algorithms",
+        "C++",
+        "C",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 12
+      }
+    },
+    {
+      "id": "gh-8070841",
+      "title": "Staff/Sr.Staff Engineer,Windows/MacOS/LinuxOS- Endpoint Client",
+      "level": "Staff",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "unspecified",
+      "department": "Security Services",
+      "sourceUrl": "https://www.netskope.com/company/careers/open-positions/?gh_jid=8070841",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "77bbe6c616392009e7a1ce5ef6dd650d20d851f8ed7c25b6ba9c96d60ebd491d",
+      "competencies": [
+        "devops",
+        "swift",
+        "kotlin",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Linux",
+        "iOS Development",
+        "Android Development",
+        "Operating Systems",
+        "C++",
+        "System Design",
+        "Prometheus",
+        "Data Structures",
+        "Algorithms",
+        "Networking Protocols",
+        "Data Encryption & SSL/TLS",
+        "CI/CD Pipelines",
+        "Jenkins",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 10
+      }
+    },
+    {
+      "id": "gh-8468186",
+      "title": "Staff  / Sr. Staff Software Developement Engineer in Test, Endpoint",
+      "level": "Staff",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "unspecified",
+      "department": "Quality Engineering",
+      "sourceUrl": "https://www.netskope.com/company/careers/open-positions/?gh_jid=8468186",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "9e341696007bc50c3824779aae0e2158ed3c12e3dbd061e2f67f3feb38feddd9",
+      "competencies": [
+        "java",
+        "python",
+        "aws",
+        "kubernetes",
+        "devops",
+        "security",
+        "swift",
+        "kotlin",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Linux",
+        "Android Development",
+        "iOS Development",
+        "Operating Systems",
+        "Grafana",
+        "Python",
+        "Natural Language Processing",
+        "Java",
+        "CI/CD Pipelines",
+        "End-to-End Testing",
+        "Docker",
+        "Kubernetes",
+        "AWS",
+        "Azure",
+        "GCP"
+      ],
+      "facts": {}
+    }
+  ]
+}

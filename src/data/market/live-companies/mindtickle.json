@@ -1,0 +1,148 @@
+{
+  "companyId": "mindtickle",
+  "companyName": "Mindtickle",
+  "ats": "lever",
+  "slug": "mindtickle",
+  "tier": "MNC",
+  "sector": "Sales Enablement SaaS",
+  "headquarters": "San Francisco, USA",
+  "website": "https://www.mindtickle.com",
+  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "liveRoleCount": 4,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "lever-864ac315-d7c5-4cd5-ab44-0e33d08f48f1",
+      "title": "AI Product Engineer",
+      "level": "Senior",
+      "location": "Pune, Maharashtra",
+      "workplaceType": "hybrid",
+      "team": "Product Operations",
+      "department": "Product",
+      "sourceUrl": "https://jobs.lever.co/mindtickle/864ac315-d7c5-4cd5-ab44-0e33d08f48f1",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "ff2934fab9467b311a8c78637cdd71651799182d335d18e4cf4c252bd2ee833e",
+      "competencies": [
+        "python",
+        "ml",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Generative AI",
+        "Natural Language Processing",
+        "SQL",
+        "Grafana",
+        "ETL Pipelines",
+        "Python",
+        "FastAPI",
+        "Django",
+        "Machine Learning",
+        "Data Warehousing",
+        "Snowflake"
+      ],
+      "preferredSkills": [
+        "Airflow",
+        "Jira"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "employment": "Full-Time"
+      }
+    },
+    {
+      "id": "lever-a2bc1371-eade-465a-a017-46c746742baa",
+      "title": "Lead Design Engineer",
+      "level": "Lead",
+      "location": "Pune, Maharashtra",
+      "workplaceType": "on-site",
+      "team": "Design",
+      "department": "Product",
+      "sourceUrl": "https://jobs.lever.co/mindtickle/a2bc1371-eade-465a-a017-46c746742baa",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "956e070621e12465a1bd752c581ca2d6e989ea1ba72932fa13ad1b790603648d",
+      "competencies": [
+        "nodejs",
+        "react",
+        "typescript",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Express.js",
+        "Design Systems",
+        "Figma",
+        "React",
+        "TypeScript",
+        "CSS3",
+        "Web Accessibility"
+      ],
+      "facts": {
+        "employment": "Full-Time"
+      }
+    },
+    {
+      "id": "lever-d62b36db-b088-48c7-a606-4ed458e30208",
+      "title": "Security and Automation Engineer",
+      "level": "Unspecified",
+      "location": "Pune, Maharashtra",
+      "workplaceType": "hybrid",
+      "team": "Information Security & Privacy",
+      "department": "G&A",
+      "sourceUrl": "https://jobs.lever.co/mindtickle/d62b36db-b088-48c7-a606-4ed458e30208",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "abfe5caa1c90b1ad6dc7622025cf657aad3609f9de66cd271dc146a6fe69a432",
+      "competencies": [
+        "python",
+        "aws",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Grafana",
+        "Python",
+        "GCP",
+        "OAuth2 & JWT",
+        "AWS"
+      ],
+      "preferredSkills": [
+        "Terraform",
+        "Git",
+        "CI/CD Pipelines"
+      ],
+      "facts": {
+        "employment": "Full-Time"
+      }
+    },
+    {
+      "id": "lever-3ce036e8-d4f9-4086-bec4-186676ea109e",
+      "title": "SME Engineer IT",
+      "level": "Unspecified",
+      "location": "Pune, Maharashtra",
+      "workplaceType": "on-site",
+      "team": "Business Technology",
+      "department": "G&A",
+      "sourceUrl": "https://jobs.lever.co/mindtickle/3ce036e8-d4f9-4086-bec4-186676ea109e",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "1e622b2cb14d09d25b5ff184e9cc2861124ddc8c78cb8c89b03d892999d21ac3",
+      "competencies": [
+        "aws",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Shell Scripting",
+        "OAuth2 & JWT",
+        "Azure",
+        "Operating Systems",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "employment": "Full-Time"
+      }
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "companyId": "observeai",
+  "companyName": "Observe.AI",
+  "ats": "greenhouse",
+  "slug": "observeai",
+  "tier": "MNC",
+  "sector": "Conversation AI",
+  "headquarters": "",
+  "website": "https://www.observe.ai",
+  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "liveRoleCount": 1,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-5457986008",
+      "title": "Technical Support Engineer - 3",
+      "level": "Senior",
+      "location": "Bengaluru",
+      "workplaceType": "unspecified",
+      "department": "Customer Support",
+      "sourceUrl": "https://www.observe.ai/position?gh_jid=5457986008",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "f5bd114b6da8f248a20b6f776b2237a766c6bd998ea315b14b45fec0d3f69d4d",
+      "competencies": [
+        "python",
+        "aws",
+        "ml",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Feature Engineering",
+        "Site Reliability Engineering",
+        "SQL",
+        "System Design",
+        "REST APIs",
+        "Python",
+        "AWS",
+        "Machine Learning",
+        "Root Cause Analysis & Debugging",
+        "Cross-Functional Collaboration",
+        "Jira"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "yearsMax": 10
+      }
+    }
+  ]
+}

@@ -7,7 +7,7 @@
   "sector": "Global Travel & Marketplace Infrastructure",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://www.airbnb.com",
-  "lastSyncedAt": "2026-12-22T06:46:47.578Z",
+  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
   "liveRoleCount": 1,
   "status": "verified",
   "confidence": "high",
@@ -16,26 +16,17 @@
       "id": "gh-7525479",
       "title": "Senior Staff Software Engineer, Payments",
       "level": "Staff",
-      "desc": "Senior Staff Software Engineer, Payments at Airbnb, Engineering (remote, open to India). The posting centres on Technical Leadership & Mentorship. It asks for 15+ years of experience.",
       "location": "Remote - Bengaluru, India",
       "workplaceType": "remote",
       "department": "Engineering",
-      "source": "Official Airbnb Greenhouse job board",
       "sourceUrl": "https://careers.airbnb.com/positions/7525479?gh_jid=7525479",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "14c1f21d33b838380ddfafb8f3c2d217add58a6db862b360ffa7926b157ff3f6",
       "competencies": [
         "systemdesign",
         "dsa"
       ],
       "requiredSkills": [
-        "Technical Leadership & Mentorship"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
         "Technical Leadership & Mentorship"
       ],
       "facts": {

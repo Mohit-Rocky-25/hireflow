@@ -1,0 +1,794 @@
+{
+  "companyId": "genpact",
+  "companyName": "Genpact",
+  "ats": "workday",
+  "slug": "genpact/wd108/External_Careers",
+  "tier": "MNC",
+  "sector": "Consulting",
+  "headquarters": "India",
+  "website": "",
+  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "liveRoleCount": 24,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "wd-genpact-JR10042413-1",
+      "title": "Sr. Developer, Salesforce 4B",
+      "level": "Senior",
+      "location": "Noida, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-GIPLAssotech-Business-CresterraPlot-22Sec-135-Noida/Sr-Developer--Salesforce-4B_JR10042413-1",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "bc02b8bfffe610c6e70de19d8fb6518225d43deb59eca0cac4beac90dbabb7db",
+      "competencies": [
+        "typescript",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Grafana",
+        "JavaScript",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-genpact-JR10042424",
+      "title": "Engineer, Application Development 4A",
+      "level": "Unspecified",
+      "location": "Gurugram, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-Ph-V--STPI-Gurgaon/Engineer--Application-Development-4A_JR10042424",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "25396eb858db39eb8e3ed4983b212b8904a3854ef6f6e1e5f32b3fa948e4d0c1",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Natural Language Processing",
+        "Generative AI",
+        "AWS",
+        "Elastic Container Service",
+        "EKS",
+        "API Gateway",
+        "Git",
+        "CI/CD Pipelines",
+        "Prometheus",
+        "Grafana",
+        "Security Compliance",
+        "Vector Search & Embeddings",
+        "Elasticsearch",
+        "Python",
+        "REST APIs"
+      ],
+      "preferredSkills": [
+        "LangChain",
+        "LlamaIndex",
+        "Machine Learning",
+        "Terraform",
+        "MLOps"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-genpact-JR10042423-1",
+      "title": "Data Engineer 4A",
+      "level": "Unspecified",
+      "location": "Hyderabad, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-Floor-1-to-12-Hafeezpet-Phoenix-Hyderabad/Data-Engineer-4A_JR10042423-1",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "f19538b9c94431355bb8ec2995c881e8e62de20280c53f1fcb030f7f0c83d15f",
+      "competencies": [
+        "python",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "ETL Pipelines",
+        "SQL",
+        "Python",
+        "Apache Spark",
+        "Unit Testing",
+        "Data Modeling",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-genpact-JR10042418",
+      "title": "Sr. Data Engineer 4B",
+      "level": "Senior",
+      "location": "Hyderabad, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-Floor-1-to-12-Hafeezpet-Phoenix-Hyderabad/Sr-Data-Engineer-4B_JR10042418",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "b51cfd9d7206ecde23767621d851f1622e2ce636adc223819d6f8c5ec1fef431",
+      "competencies": [
+        "aws",
+        "devops",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "ETL Pipelines",
+        "CI/CD Pipelines",
+        "Prometheus",
+        "Grafana",
+        "Azure",
+        "Apache Spark",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-genpact-JR10042417",
+      "title": "Sr. Data Engineer 4B",
+      "level": "Senior",
+      "location": "Hyderabad, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-Floor-1-to-12-Hafeezpet-Phoenix-Hyderabad/Sr-Data-Engineer-4B_JR10042417",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "b51cfd9d7206ecde23767621d851f1622e2ce636adc223819d6f8c5ec1fef431",
+      "competencies": [
+        "aws",
+        "devops",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "ETL Pipelines",
+        "CI/CD Pipelines",
+        "Prometheus",
+        "Grafana",
+        "Azure",
+        "Apache Spark",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-genpact-JR10042414",
+      "title": "Lead Data Engineer 4C",
+      "level": "Lead",
+      "location": "Noida, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-Stellar-STPI-Noida/Lead-Data-Engineer-4C_JR10042414",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "c588f8610a88233105d6e1e859673cd69f08d474be3807ab876ff70b40fc6472",
+      "competencies": [
+        "aws",
+        "devops",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "CI/CD Pipelines",
+        "Prometheus",
+        "Apache Spark",
+        "Azure",
+        "AWS",
+        "Technical Leadership & Mentorship",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-genpact-JR10042398",
+      "title": "Engineer, Testing & QA 4A",
+      "level": "Unspecified",
+      "location": "Bengaluru, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India--GF11-Pritech-Park-Bangalore/Engineer--Testing---QA-4A_JR10042398",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "a636cb509e03af67581057b7b07b4a6556beafe732c24f5afd407cb2450a569f",
+      "competencies": [
+        "java",
+        "python",
+        "aws",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "Java",
+        "End-to-End Testing",
+        "Object-Oriented Design",
+        "CI/CD Pipelines",
+        "Spring Boot",
+        "Git",
+        "Integration Testing",
+        "Postman",
+        "Microservices",
+        "Jira & Agile",
+        "Computer Science Fundamentals"
+      ],
+      "preferredSkills": [
+        "GitHub Actions",
+        "Jenkins",
+        "Azure"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-genpact-JR10042395",
+      "title": "Lead Engineer, DevOps 4C",
+      "level": "Lead",
+      "location": "Bengaluru, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India--GF11-Pritech-Park-Bangalore/Lead-Engineer--DevOps-4C_JR10042395",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "2550c010f7fdb1b3fc2c1d9e654770f12cee3dc3935834233a9f2c3df24c4077",
+      "competencies": [
+        "java",
+        "python",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Site Reliability Engineering",
+        "CI/CD Pipelines",
+        "AWS",
+        "Azure",
+        "High Availability & Fault Tolerance",
+        "System Design",
+        "GCP",
+        "Grafana",
+        "Jenkins",
+        "GitHub Actions",
+        "GitLab CI",
+        "Docker",
+        "Kubernetes",
+        "Terraform",
+        "Python"
+      ],
+      "preferredSkills": [
+        "Prometheus",
+        "Elasticsearch",
+        "Scalable Logging & Monitoring",
+        "DevSecOps",
+        "Microservices",
+        "Ansible",
+        "Java"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-genpact-JR10042394",
+      "title": "Sr. Integration Engineer, Product 4B",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India--GF11-Pritech-Park-Bangalore/Sr-Integration-Engineer--Product-4B_JR10042394",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "5301b1935a983958014d912df4301f22cf66114472df857a85cadb62ffc3df68",
+      "competencies": [
+        "java",
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "REST APIs",
+        "Java",
+        "Microservices",
+        "Spring Boot",
+        "System Design",
+        "Integration Testing",
+        "Python",
+        "Technical Leadership & Mentorship",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-genpact-JR10033683-14",
+      "title": "Architect - Enterprise Application - SAP N 4D",
+      "level": "Staff",
+      "location": "Hyderabad, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-Floor-1-to-12-Hafeezpet-Phoenix-Hyderabad/Architect---Enterprise-Application---SAP-N-4D_JR10033683-14",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "9d8d3602155222ac1514a3f5ed1ef37ddac9700813990ea07671a971571554e3",
+      "competencies": [
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "OAuth2 & JWT",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-genpact-JR10042369",
+      "title": "Sr. Integration Engineer, Product 4B",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India--GF11-Pritech-Park-Bangalore/Sr-Integration-Engineer--Product-4B_JR10042369",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "5301b1935a983958014d912df4301f22cf66114472df857a85cadb62ffc3df68",
+      "competencies": [
+        "java",
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "REST APIs",
+        "Java",
+        "Microservices",
+        "Spring Boot",
+        "System Design",
+        "Integration Testing",
+        "Python",
+        "Technical Leadership & Mentorship",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-genpact-JR10041840-1",
+      "title": "Tech Associate, Cloud & Infra Services 5B",
+      "level": "Entry / Fresher",
+      "location": "Bengaluru, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India--GF11-Pritech-Park-Bangalore/Tech-Associate--Cloud---Infra-Services-5B_JR10041840-1",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "675e28e539899dd159a436deb2a54f59c342122bbbadc3dba804c27f32d0caff",
+      "competencies": [
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Elastic Container Service",
+        "AWS",
+        "Linux",
+        "Docker",
+        "GCP",
+        "Terraform",
+        "Jenkins",
+        "Kubernetes",
+        "Azure",
+        "Ansible",
+        "SQL",
+        "Root Cause Analysis & Debugging",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-genpact-JR10042367",
+      "title": "Tech Lead, Enterprise Applications 4C",
+      "level": "Lead",
+      "location": "Bengaluru, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India--GF11-Pritech-Park-Bangalore/Tech-Lead--Enterprise-Applications-4C_JR10042367",
+      "firstSeen": "2026-12-22T11:47:54.674Z",
+      "contentHash": "133ac37b43449a5da32c3ee5ce35cf569ca68045102ea42c0b5cf8a74597047b",
+      "competencies": [
+        "java",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "Technical Leadership & Mentorship",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-genpact-JR10042364",
+      "title": "Sr. AI Engineer 4B",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India--GF11-Pritech-Park-Bangalore/Sr-AI-Engineer-4B_JR10042364",
+      "firstSeen": "2026-12-22T11:47:54.674Z",
+      "contentHash": "f564a51cdd9610d94fcb0824734df168ed2dffac2fe1ecedb5707deae9533b13",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "Git",
+        "CI/CD Pipelines",
+        "Object-Oriented Design",
+        "REST APIs",
+        "FastAPI",
+        "Flask",
+        "Django",
+        "SQL",
+        "Generative AI",
+        "LangChain",
+        "LlamaIndex",
+        "Unit Testing",
+        "Machine Learning",
+        "Deep Learning"
+      ],
+      "preferredSkills": [
+        "AWS",
+        "Scalable Logging & Monitoring",
+        "Docker",
+        "OAuth2 & JWT"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-genpact-JR10042362",
+      "title": "Tech Lead, Application Development 4C",
+      "level": "Lead",
+      "location": "Bengaluru, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India--GF11-Pritech-Park-Bangalore/Tech-Lead--Application-Development-4C_JR10042362",
+      "firstSeen": "2026-12-22T11:47:54.674Z",
+      "contentHash": "220aacff7881099203b5caa2bc169360f455c2014d4541f30241970b2a7319b8",
+      "competencies": [
+        "java",
+        "python",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "Git",
+        "CI/CD Pipelines",
+        "Object-Oriented Design",
+        "REST APIs",
+        "FastAPI",
+        "Flask",
+        "Django",
+        "SQL",
+        "Generative AI",
+        "LangChain",
+        "LlamaIndex",
+        "Unit Testing",
+        "Java",
+        "MySQL"
+      ],
+      "preferredSkills": [
+        "AWS",
+        "Scalable Logging & Monitoring",
+        "Docker",
+        "OAuth2 & JWT"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-genpact-JR10037800",
+      "title": "Sr. Data Analyst 4B",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-GIPL-Prestige-Technology-Park-IV-Bangalore/Sr-Data-Analyst-4B_JR10037800",
+      "firstSeen": "2026-12-22T11:47:54.674Z",
+      "contentHash": "133f42bfe74c99bb0a8642e8899636a03c06fb1ba2ca8862bbc9d5b1e944256d",
+      "competencies": [
+        "python",
+        "aws",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Apache Spark",
+        "Azure",
+        "Python",
+        "Root Cause Analysis & Debugging",
+        "Cross-Functional Collaboration",
+        "Computer Science Fundamentals"
+      ],
+      "preferredSkills": [
+        "SQL"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-genpact-JR10042357-1",
+      "title": "Technical Architect 4D",
+      "level": "Staff",
+      "location": "Bengaluru, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India--GF11-Pritech-Park-Bangalore/Technical-Architect-4D_JR10042357-1",
+      "firstSeen": "2026-12-22T11:47:54.674Z",
+      "contentHash": "bcf6289b29509d44797add94447c5d2c0f7a3394b83e2aaabb9400be2b19691a",
+      "competencies": [
+        "python",
+        "react",
+        "aws",
+        "kubernetes",
+        "ml",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "AWS",
+        "Generative AI",
+        "REST APIs",
+        "FastAPI",
+        "Flask",
+        "Django",
+        "React",
+        "OAuth2 & JWT",
+        "Elastic Container Service",
+        "API Gateway",
+        "Cybersecurity",
+        "Vulnerability Scanning",
+        "Kubernetes",
+        "Cloud Architecture"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-genpact-JR10042356",
+      "title": "Tech Lead, Salesforce 4C",
+      "level": "Lead",
+      "location": "Hyderabad, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-Floor-1-to-12-Hafeezpet-Phoenix-Hyderabad/Tech-Lead--Salesforce-4C_JR10042356",
+      "firstSeen": "2026-12-22T11:47:54.674Z",
+      "contentHash": "60eaa512a58d347b8dc430699c3560954e9c60d0785f87efa773f95c5235b564",
+      "competencies": [
+        "python",
+        "aws",
+        "databases",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "SQL",
+        "System Design",
+        "Security Compliance",
+        "Grafana",
+        "Azure",
+        "Technical Leadership & Mentorship",
+        "Jira & Agile",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-genpact-JR10042354",
+      "title": "Sr. Developer, SAP 4B",
+      "level": "Senior",
+      "location": "Hyderabad, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-Floor-1-to-12-Hafeezpet-Phoenix-Hyderabad/Sr-Developer--SAP-4B_JR10042354",
+      "firstSeen": "2026-12-22T11:47:54.674Z",
+      "contentHash": "9d8260feb61c590562800cbfd48a5fe6738e20b1c559ed4e2ae8bd398d6fd4e5",
+      "competencies": [
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Grafana",
+        "Integration Testing",
+        "Jenkins",
+        "GitHub Actions",
+        "Zero Trust Security",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-genpact-JR10042352",
+      "title": "Sr. Developer, Salesforce 4B",
+      "level": "Senior",
+      "location": "Hyderabad, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-Floor-1-to-12-Hafeezpet-Phoenix-Hyderabad/Sr-Developer--Salesforce-4B_JR10042352",
+      "firstSeen": "2026-12-22T11:47:54.674Z",
+      "contentHash": "7ecc15fe79e38574b367a252861bcfc4b621592e2b709749b99e75e53b0d795f",
+      "competencies": [
+        "typescript",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Grafana",
+        "SQL",
+        "JavaScript",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-genpact-JR10042351-1",
+      "title": "Sr. Developer, SAP 4B",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India--GF11-Pritech-Park-Bangalore/Sr-Developer--SAP-4B_JR10042351-1",
+      "firstSeen": "2026-12-22T11:47:54.674Z",
+      "contentHash": "8438a3ec7e43adae83704a900164dd5d56bc9ab47780d1821c91d040b1c839be",
+      "competencies": [
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Grafana",
+        "Integration Testing",
+        "Jenkins",
+        "GitHub Actions",
+        "Zero Trust Security",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-genpact-JR10042340",
+      "title": "Lead Data Engineer 4C",
+      "level": "Lead",
+      "location": "Chennai, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-RMZ-One-Paramount-Porur-Chennai/Lead-Data-Engineer-4C_JR10042340",
+      "firstSeen": "2026-12-22T11:47:54.674Z",
+      "contentHash": "3e50efff122c3d3b1ea5aad16b038cd922cd16e64b0ffe658248ae263bb6a5ba",
+      "competencies": [
+        "aws",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "CI/CD Pipelines",
+        "Prometheus",
+        "Apache Spark",
+        "Azure",
+        "Snowflake",
+        "SQL",
+        "Terraform",
+        "Technical Leadership & Mentorship",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-genpact-JR10040723-1",
+      "title": "Tech Lead, SAP 4C",
+      "level": "Lead",
+      "location": "Hyderabad, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-Floor-1-to-12-Hafeezpet-Phoenix-Hyderabad/Tech-Lead--SAP-4C_JR10040723-1",
+      "firstSeen": "2026-12-22T11:47:54.674Z",
+      "contentHash": "e05e04406d5743d74e6893c95581534b66d07e0a968d163cc61b1b65562f04a1",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Unit Testing",
+        "Integration Testing",
+        "Technical Leadership & Mentorship",
+        "Root Cause Analysis & Debugging",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-genpact-JR10042326",
+      "title": "Delivery Manager, Data Engineering 4D",
+      "level": "Engineering Manager",
+      "location": "Mumbai, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-GIPL-The-Square-4th-Floor-Andheri-East-Mumbai/Delivery-Manager--Data-Engineering-4D_JR10042326",
+      "firstSeen": "2026-12-22T11:47:54.674Z",
+      "contentHash": "0d10996b9c440943e54825007e8c6f67dd68ce423fdff7eea37760c77a9d0356",
+      "competencies": [
+        "aws",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Release Management",
+        "Azure",
+        "Jira & Agile",
+        "Computer Science Fundamentals",
+        "Jira"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    }
+  ]
+}

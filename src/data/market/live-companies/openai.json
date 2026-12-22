@@ -1,0 +1,99 @@
+{
+  "companyId": "openai",
+  "companyName": "OpenAI",
+  "ats": "ashby",
+  "slug": "openai",
+  "tier": "MNC",
+  "sector": "AI Research & Platform",
+  "headquarters": "San Francisco, USA",
+  "website": "https://openai.com",
+  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "liveRoleCount": 3,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "ashby-bf036b23-cd23-46d0-a02f-4b1483f4698a",
+      "title": "Applied AI Engineer",
+      "level": "Unspecified",
+      "location": "Delhi, India",
+      "workplaceType": "remote",
+      "team": "Technical Success",
+      "department": "Go To Market",
+      "sourceUrl": "https://jobs.ashbyhq.com/openai/bf036b23-cd23-46d0-a02f-4b1483f4698a",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "1918e9d761ea48a9fe4b185fc9a2d35475adc7e1189c573c941bb6f906a6aab4",
+      "competencies": [
+        "python",
+        "typescript",
+        "ml",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Prometheus",
+        "Ansible",
+        "Machine Learning",
+        "Python",
+        "JavaScript",
+        "TypeScript",
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "employment": "FullTime"
+      }
+    },
+    {
+      "id": "ashby-28cd6fe2-4096-426b-8b08-52a66458e2c6",
+      "title": "Applied AI Architect",
+      "level": "Staff",
+      "location": "Delhi, India",
+      "workplaceType": "remote",
+      "team": "Technical Success",
+      "department": "Go To Market",
+      "sourceUrl": "https://jobs.ashbyhq.com/openai/28cd6fe2-4096-426b-8b08-52a66458e2c6",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "ba418c669b29f1c03aae7594c8d442cf7f0bab7343bef9ce38a85575785d6173",
+      "competencies": [
+        "python",
+        "typescript",
+        "aws",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cloud Architecture",
+        "Distributed Systems",
+        "Python",
+        "JavaScript"
+      ],
+      "facts": {
+        "employment": "FullTime"
+      }
+    },
+    {
+      "id": "ashby-66421a9a-d7be-4a42-84a2-4aea105a45ee",
+      "title": "Manager, Applied AI Architects (India)",
+      "level": "Engineering Manager",
+      "location": "Delhi, India",
+      "workplaceType": "remote",
+      "team": "Technical Success",
+      "department": "Go To Market",
+      "sourceUrl": "https://jobs.ashbyhq.com/openai/66421a9a-d7be-4a42-84a2-4aea105a45ee",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "9aa78b9866762c06696bbcbd487450e3fbe37cdce7dc12fab11263db42d50f9b",
+      "competencies": [
+        "aws",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cloud Architecture"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "employment": "FullTime"
+      }
+    }
+  ]
+}

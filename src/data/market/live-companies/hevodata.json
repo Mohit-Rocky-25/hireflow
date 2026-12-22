@@ -1,0 +1,610 @@
+{
+  "companyId": "hevodata",
+  "companyName": "Hevo Data",
+  "ats": "lever",
+  "slug": "hevodata",
+  "tier": "MNC",
+  "sector": "Data Integration",
+  "headquarters": "Bengaluru, Karnataka",
+  "website": "https://hevodata.com",
+  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "liveRoleCount": 16,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "lever-4eccaf98-ba19-42ea-b040-e0976d4dadfe",
+      "title": "Associate SDE",
+      "level": "Entry / Fresher",
+      "location": "Bangalore, India",
+      "workplaceType": "on-site",
+      "team": "Backend",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/hevodata/4eccaf98-ba19-42ea-b040-e0976d4dadfe",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "34d730b74dc170bba37c0a2e34d526cdacf251e237c46c55534f54481eba08b3",
+      "competencies": [
+        "java",
+        "python",
+        "typescript",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Snowflake",
+        "Postman",
+        "Object-Oriented Programming",
+        "ETL Pipelines",
+        "REST APIs",
+        "Java",
+        "TypeScript",
+        "Python",
+        "Data Structures",
+        "Algorithms",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "lever-96993ebc-609a-4733-84cd-e1a0c3e69fda",
+      "title": "Customer Experience Engineer",
+      "level": "Unspecified",
+      "location": "Pune, Maharashtra",
+      "workplaceType": "on-site",
+      "team": "Associate",
+      "department": "CX",
+      "sourceUrl": "https://jobs.lever.co/hevodata/96993ebc-609a-4733-84cd-e1a0c3e69fda",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "80d10ead3de4ba54bad452f336db41c89211e60b4e1195da98675707bf873527",
+      "competencies": [
+        "java",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Site Reliability Engineering",
+        "SQL",
+        "Data Warehousing",
+        "REST APIs",
+        "Java",
+        "Object-Oriented Programming",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "PostgreSQL",
+        "MySQL",
+        "SQL Server"
+      ],
+      "facts": {
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "lever-ac0280cd-321a-427f-b83a-f9827d6d415d",
+      "title": "Director of Engineering, Agentic Connectors",
+      "level": "Director / Leadership",
+      "location": "Pune, Maharashtra",
+      "workplaceType": "on-site",
+      "team": "General Engineering",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/hevodata/ac0280cd-321a-427f-b83a-f9827d6d415d",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "da06fc89e34e8ce2c1287fae4eac301797361371e3639669d81a79df13f099f9",
+      "competencies": [
+        "java",
+        "kubernetes",
+        "ml",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Snowflake",
+        "Continuous Documentation",
+        "GraphQL",
+        "Distributed Systems",
+        "Java",
+        "Kafka",
+        "Kubernetes",
+        "Generative AI",
+        "Postman",
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "lever-c8c4adc7-f565-46cb-8928-ae2b57555d48",
+      "title": "Engineering Manager",
+      "level": "Engineering Manager",
+      "location": "Bengaluru, India",
+      "workplaceType": "on-site",
+      "team": "Backend",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/hevodata/c8c4adc7-f565-46cb-8928-ae2b57555d48",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "b0971b65a3458736ed4d595279375f2e78525c7391608bf2ca403fb4d0e2ca2f",
+      "competencies": [
+        "devops",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "ETL Pipelines",
+        "Data Warehousing",
+        "Snowflake",
+        "Data Lake Architecture",
+        "Prometheus",
+        "Distributed Systems",
+        "System Design",
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "lever-3d380ee9-dc7e-4b84-ab18-6558eafd3f45",
+      "title": "Platform Engineer III",
+      "level": "Senior",
+      "location": "Bangalore, India",
+      "workplaceType": "on-site",
+      "team": "DevOps",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/hevodata/3d380ee9-dc7e-4b84-ab18-6558eafd3f45",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "bdda55415ec38666722ae6f7ab10f4464eee90960a7e5bc3ecd5dbb792af19d5",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "react",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "ETL Pipelines",
+        "Kafka",
+        "Java",
+        "React",
+        "Angular",
+        "TypeScript",
+        "MySQL",
+        "Redis",
+        "Site Reliability Engineering",
+        "Distributed Systems",
+        "Python",
+        "Go",
+        "Ruby",
+        "Shell Scripting",
+        "Networking Protocols"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 6,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "lever-77fcac7b-da15-44a5-809f-48e78100e3e6",
+      "title": "Platform Engineer IV",
+      "level": "Senior",
+      "location": "Bangalore, India",
+      "workplaceType": "on-site",
+      "team": "DevOps",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/hevodata/77fcac7b-da15-44a5-809f-48e78100e3e6",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "62f747d8d514cbf23184f8b4e46d27390793088c7e06a636aea14dcaa1bd257b",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "react",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "ETL Pipelines",
+        "Kafka",
+        "Java",
+        "React",
+        "Angular",
+        "TypeScript",
+        "MySQL",
+        "Redis",
+        "Site Reliability Engineering",
+        "Distributed Systems",
+        "Python",
+        "Go",
+        "Shell Scripting",
+        "Networking Protocols",
+        "Docker"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "lever-6cbbe304-e065-4711-bf3e-756795d2bc2a",
+      "title": "SDE I",
+      "level": "Entry / Fresher",
+      "location": "Bangalore, India",
+      "workplaceType": "on-site",
+      "team": "Backend",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/hevodata/6cbbe304-e065-4711-bf3e-756795d2bc2a",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "8d4e4b3967392111323d5e22853b636eea029c4b75e2bde11d5395c0af8c518c",
+      "competencies": [
+        "java",
+        "python",
+        "typescript",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Object-Oriented Programming",
+        "ETL Pipelines",
+        "REST APIs",
+        "Java",
+        "TypeScript",
+        "Python",
+        "Data Structures",
+        "Algorithms",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "lever-53987105-3d28-42b1-9132-3672abcef2aa",
+      "title": "SDE II",
+      "level": "Mid-Level",
+      "location": "Bangalore, India",
+      "workplaceType": "on-site",
+      "team": "Backend",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/hevodata/53987105-3d28-42b1-9132-3672abcef2aa",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "4972f57db743d8fb3d3ec3b80e47ebf65d6e30644957af7ce17cf5291ed7b010",
+      "competencies": [
+        "java",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Neo4j",
+        "OAuth2 & JWT",
+        "System Design",
+        "ETL Pipelines",
+        "Object-Oriented Design",
+        "High Availability & Fault Tolerance",
+        "Java",
+        "Data Structures",
+        "Algorithms",
+        "Technical Leadership & Mentorship",
+        "Root Cause Analysis & Debugging",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "lever-3d8a647b-44f5-4615-8623-2f9142b34602",
+      "title": "SDE III",
+      "level": "Senior",
+      "location": "Bangalore, India",
+      "workplaceType": "on-site",
+      "team": "Backend",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/hevodata/3d8a647b-44f5-4615-8623-2f9142b34602",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "0a87fe789baacd53d87e26707dcaa9cfd52afdf87591fb31219f17a8cd56d0ad",
+      "competencies": [
+        "java",
+        "python",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Object-Oriented Design",
+        "Load Balancing",
+        "High Availability & Fault Tolerance",
+        "Java",
+        "Python",
+        "Data Structures",
+        "Algorithms",
+        "Distributed Systems",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "yearsMax": 8,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "lever-c396cf1e-6a73-475d-b84b-aa90f916c8a2",
+      "title": "SDE-  IV  / Lead Engineer",
+      "level": "Lead",
+      "location": "Bangalore, India",
+      "workplaceType": "on-site",
+      "team": "Backend",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/hevodata/c396cf1e-6a73-475d-b84b-aa90f916c8a2",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "7e6412db722985ae343f6184640c56b08d89c0d7069172bae1b95e0ff4638174",
+      "competencies": [
+        "java",
+        "python",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Object-Oriented Design",
+        "Load Balancing",
+        "High Availability & Fault Tolerance",
+        "Java",
+        "Python",
+        "Data Structures",
+        "Algorithms",
+        "Distributed Systems",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "yearsMax": 8,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "lever-d257fbd4-a19d-4960-859a-f872c61dfc86",
+      "title": "Senior Compliance Engineer",
+      "level": "Senior",
+      "location": "Bangalore, India",
+      "workplaceType": "on-site",
+      "team": "DevOps",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/hevodata/d257fbd4-a19d-4960-859a-f872c61dfc86",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "a8faf9738354484f172c155aeda1678f8192a67a943aa53c276be1d36dd06ddd",
+      "competencies": [
+        "aws",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Security Compliance",
+        "AWS"
+      ],
+      "facts": {
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "lever-bfdebed3-3762-4854-a1e9-01bda6bebe09",
+      "title": "Senior Customer Experience Engineer",
+      "level": "Senior",
+      "location": "Pune, Maharashtra",
+      "workplaceType": "on-site",
+      "team": "Sr. CXE",
+      "department": "CX",
+      "sourceUrl": "https://jobs.lever.co/hevodata/bfdebed3-3762-4854-a1e9-01bda6bebe09",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "62c901e767288107bc0dd8fd3b51cc8f7c3100311f80feb28b5251b5e1eb63f8",
+      "competencies": [
+        "java",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "SQL",
+        "ETL Pipelines",
+        "Data Warehousing",
+        "REST APIs",
+        "Distributed Systems",
+        "Java",
+        "Object-Oriented Programming",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "PostgreSQL",
+        "MySQL",
+        "SQL Server"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 6,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "lever-ac91f4b5-76a8-45a3-bed2-41859dc64d17",
+      "title": "Solutions Engineer",
+      "level": "Mid-Level",
+      "location": "Bangalore, India",
+      "workplaceType": "on-site",
+      "team": "Sales Engineering",
+      "department": "Sales",
+      "sourceUrl": "https://jobs.lever.co/hevodata/ac91f4b5-76a8-45a3-bed2-41859dc64d17",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "0cd97473459f668f9f9541bf7d8298da19192c1b9c8dc38c35d1968483267a14",
+      "competencies": [
+        "aws",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "ETL Pipelines",
+        "PostgreSQL",
+        "Kafka",
+        "Data Warehousing",
+        "Snowflake",
+        "MySQL",
+        "AWS",
+        "GCP",
+        "Azure",
+        "SQL",
+        "Airflow",
+        "Jira"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "yearsMax": 4,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "lever-272ae17d-2b06-4b62-b596-e3687b0f744d",
+      "title": "Staff Platform Engineer",
+      "level": "Staff",
+      "location": "Bangalore, India",
+      "workplaceType": "on-site",
+      "team": "DevOps",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/hevodata/272ae17d-2b06-4b62-b596-e3687b0f744d",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "5917282005d49acd73e6da9fe99f37c57ef5484c6c7fe7646ce935106be9133b",
+      "competencies": [
+        "python",
+        "golang",
+        "aws",
+        "kubernetes",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Prometheus",
+        "AWS",
+        "Kubernetes",
+        "GCP",
+        "Grafana",
+        "Site Reliability Engineering",
+        "Terraform",
+        "Ansible",
+        "CI/CD Pipelines",
+        "EKS",
+        "Python",
+        "Go",
+        "Shell Scripting",
+        "Jenkins"
+      ],
+      "preferredSkills": [
+        "Cloud Architecture",
+        "Cloud Cost Optimization",
+        "Security Compliance"
+      ],
+      "facts": {
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "lever-5a453311-2088-4916-812e-ec402e9c6a1c",
+      "title": "Staff Software Engineer",
+      "level": "Staff",
+      "location": "Bangalore, India",
+      "workplaceType": "on-site",
+      "team": "Backend",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/hevodata/5a453311-2088-4916-812e-ec402e9c6a1c",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "b3930fa2a1755d12cd77a907c1a369bfcfbd9502e02cea3b8bfc5c88da244a03",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "aws",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cloud Architecture",
+        "Java",
+        "Python",
+        "Go",
+        "C++",
+        "Distributed Systems",
+        "SQL",
+        "Apache Spark",
+        "Kafka",
+        "Big Data Technologies",
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "lever-c6b90bb1-d645-4bb5-9f87-44aec3dd2783",
+      "title": "Tech Lead Manager - Autonomous Connectors",
+      "level": "Engineering Manager",
+      "location": "Bengaluru, India",
+      "workplaceType": "on-site",
+      "team": "Backend",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/hevodata/c6b90bb1-d645-4bb5-9f87-44aec3dd2783",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "5c3e0634fef09d3b303b117a9904212be83c6ea7bf79ba552bf4c73fb5e47c4e",
+      "competencies": [
+        "java",
+        "kubernetes",
+        "ml",
+        "security",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "OAuth2 & JWT",
+        "Distributed Systems",
+        "Natural Language Processing",
+        "Generative AI",
+        "High Availability & Fault Tolerance",
+        "Java",
+        "Kubernetes",
+        "Snowflake",
+        "Postman",
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "employment": "Full time"
+      }
+    }
+  ]
+}

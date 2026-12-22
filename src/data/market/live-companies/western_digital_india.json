@@ -1,0 +1,324 @@
+{
+  "companyId": "western_digital_india",
+  "companyName": "SanDisk India Device Design Centre Private Limited",
+  "ats": "smartrecruiters",
+  "slug": "WesternDigital",
+  "tier": "Product MNC",
+  "sector": "NAND Flash Memory, SSD Firmware & Storage Hardware",
+  "headquarters": "Bengaluru, Karnataka",
+  "website": "",
+  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "liveRoleCount": 7,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "sr-744000165930383",
+      "title": "Data Platform Technical Leader /Technologist, Data Analytics Engineering",
+      "level": "Unspecified",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "department": "Information Technology",
+      "sourceUrl": "https://jobs.smartrecruiters.com/WesternDigital/744000165930383",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "5804ab2688c4c8f6cc85042ce19ea7c50e5387e7d83d09bed4e6fbc9acc57619",
+      "competencies": [
+        "java",
+        "python",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Kubernetes",
+        "CI/CD Pipelines",
+        "ETL Pipelines",
+        "Kafka",
+        "Continuous Delivery",
+        "Python",
+        "Java"
+      ],
+      "preferredSkills": [
+        "Cloud Cost Optimization",
+        "Data Modeling",
+        "SQL",
+        "Distributed Systems",
+        "Real-Time Analytics",
+        "Big Data Technologies",
+        "Apache Spark",
+        "Elasticsearch",
+        "Helm",
+        "Terraform"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000165291130",
+      "title": "Senior Manager, Data Analytics Engineering",
+      "level": "Engineering Manager",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "department": "Information Technology",
+      "sourceUrl": "https://jobs.smartrecruiters.com/WesternDigital/744000165291130",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "98fb3031d8979a17e45248e35ca582a69ef0d43e87380b553336f7900dd74e02",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "kubernetes",
+        "devops",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Kafka",
+        "Prometheus",
+        "Python",
+        "Java",
+        "Go",
+        "Distributed Systems",
+        "ETL Pipelines",
+        "Kubernetes",
+        "Technical Leadership & Mentorship"
+      ],
+      "preferredSkills": [
+        "CI/CD Pipelines",
+        "Continuous Delivery"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000165003179",
+      "title": "Manager, Data Science",
+      "level": "Engineering Manager",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "department": "Information Technology",
+      "sourceUrl": "https://jobs.smartrecruiters.com/WesternDigital/744000165003179",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "d670015c9004e730ff0b3b7fa27745605cb23c92775307bd5a6567f6384274b6",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Generative AI",
+        "Python",
+        "FastAPI",
+        "REST APIs",
+        "Microservices",
+        "Natural Language Processing",
+        "NoSQL Architecture",
+        "Vector Search & Embeddings",
+        "AWS",
+        "Docker",
+        "Kubernetes",
+        "CI/CD Pipelines",
+        "Continuous Delivery",
+        "Kafka",
+        "System Design"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000164468970",
+      "title": "Software Engineer, Manufacturing Technologies /Senior Engineer, Software Development Engineering (Apps)",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "department": "Information Technology",
+      "sourceUrl": "https://jobs.smartrecruiters.com/WesternDigital/744000164468970",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "ac176fe1478f7783827387742502636808075bf879ec3fb1c0bfce9655e9b34e",
+      "competencies": [
+        "java",
+        "python",
+        "kubernetes",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "CI/CD Pipelines",
+        "Git",
+        "Docker",
+        "C++",
+        "C#",
+        "Java",
+        "Python",
+        "Object-Oriented Design",
+        "Data Structures",
+        "SQL",
+        "Computer Science Fundamentals"
+      ],
+      "preferredSkills": [
+        "Linux",
+        "Kafka",
+        "RabbitMQ",
+        "Integration Testing",
+        "Prometheus",
+        "Grafana"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000164467100",
+      "title": "Data Engineering Tech Lead / Technologist, Data Analytics Engineering",
+      "level": "Lead",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "department": "Information Technology",
+      "sourceUrl": "https://jobs.smartrecruiters.com/WesternDigital/744000164467100",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "8a74dc92b7ce9dc791f22b66683197552a8526f05b75f92994df05928eb42632",
+      "competencies": [
+        "java",
+        "python",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "ETL Pipelines",
+        "CI/CD Pipelines",
+        "Python",
+        "Java",
+        "Kafka",
+        "SQL",
+        "Kubernetes",
+        "Continuous Delivery",
+        "Cloud Cost Optimization",
+        "AWS",
+        "GCP",
+        "Azure",
+        "Technical Leadership & Mentorship",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000163989839",
+      "title": "System Development and Support Engineer 2 /Analyst 2, Applications Programming",
+      "level": "Mid-Level",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "department": "Information Technology",
+      "sourceUrl": "https://jobs.smartrecruiters.com/WesternDigital/744000163989839",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "91ba0058ad8e7a59c44d026f3426698cb84f5dc15ff3f3e83d70317a4cfd3b18",
+      "competencies": [
+        "java",
+        "python",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "ETL Pipelines",
+        "Machine Learning",
+        "Generative AI",
+        "Prometheus",
+        "SQL",
+        "Git",
+        "Java",
+        "Linux",
+        ".NET",
+        "Python",
+        "RabbitMQ",
+        "REST APIs",
+        "CI/CD Pipelines",
+        "Docker",
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000163970139",
+      "title": "Principal Engineer, Manufacturing Technologies / Software Development Engineering (Apps)",
+      "level": "Principal",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "department": "Information Technology",
+      "sourceUrl": "https://jobs.smartrecruiters.com/WesternDigital/744000163970139",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "a3879e49ad4226e7265970548969184ac2aac8d49607a228bf17ed8639695208",
+      "competencies": [
+        "java",
+        "python",
+        "kubernetes",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "C++",
+        "C#",
+        "Java",
+        "Python",
+        "High Availability & Fault Tolerance",
+        "Kafka",
+        "SQL",
+        "Integration Testing",
+        "CI/CD Pipelines",
+        "Docker",
+        "Technical Leadership & Mentorship",
+        "Computer Science Fundamentals"
+      ],
+      "preferredSkills": [
+        "Kubernetes",
+        "Continuous Delivery",
+        "Distributed Systems",
+        "RabbitMQ",
+        "Database Indexing & Query Tuning",
+        "Data Modeling",
+        "Git",
+        "Prometheus",
+        "Grafana"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    }
+  ]
+}

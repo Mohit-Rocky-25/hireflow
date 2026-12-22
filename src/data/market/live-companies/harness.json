@@ -1,0 +1,137 @@
+{
+  "companyId": "harness",
+  "companyName": "Harness",
+  "ats": "greenhouse",
+  "slug": "harnessinc",
+  "tier": "MNC",
+  "sector": "DevOps Platform",
+  "headquarters": "San Francisco, USA",
+  "website": "https://www.harness.io",
+  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "liveRoleCount": 3,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-5047997007",
+      "title": "Senior Devops Engineer - Customer Engineering Team",
+      "level": "Senior",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "unspecified",
+      "department": "Cloud Engineering & DevOps",
+      "sourceUrl": "https://www.harness.io/company/jobs/apply?gh_jid=5047997007&gh_jid=5047997007",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "a878cbdd309c7c61cc7a332c99637a9871213c8dc416b1ba8673b2028b21203f",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Web Security & OWASP",
+        "System Design",
+        "AWS",
+        "Azure",
+        "GCP",
+        "CI/CD Pipelines",
+        "Terraform",
+        "Prometheus",
+        "Site Reliability Engineering",
+        "High Availability & Fault Tolerance",
+        "Grafana",
+        "Kubernetes",
+        "Helm",
+        "Ansible",
+        "Jenkins"
+      ],
+      "facts": {
+        "yearsMin": 3
+      }
+    },
+    {
+      "id": "gh-5324142007",
+      "title": "Senior Security Engineer - Cloud & Infrastructure Security",
+      "level": "Senior",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "unspecified",
+      "department": "Security Engineering",
+      "sourceUrl": "https://www.harness.io/company/jobs/apply?gh_jid=5324142007&gh_jid=5324142007",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "2b06ed5974409a726b2462eb225ee1146728c62ae8fe463fc6faa3d73fe8ae35",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Web Security & OWASP",
+        "AWS",
+        "Kubernetes",
+        "Terraform",
+        "Site Reliability Engineering",
+        "GCP",
+        "OAuth2 & JWT",
+        "Python",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Distributed Systems"
+      ],
+      "facts": {
+        "yearsMin": 6
+      }
+    },
+    {
+      "id": "gh-5284038007",
+      "title": "Senior Software Engineer( Senior FDE) - Customer Engineering",
+      "level": "Senior",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "unspecified",
+      "department": "Software Development",
+      "sourceUrl": "https://www.harness.io/company/jobs/apply?gh_jid=5284038007&gh_jid=5284038007",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "e733ed6f3db2a1c1d8ad0c7bfabddcc4173747f7e8fdc76c70409d03e62380d3",
+      "competencies": [
+        "java",
+        "python",
+        "aws",
+        "kubernetes",
+        "devops",
+        "security",
+        "swift",
+        "kotlin",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Web Security & OWASP",
+        "CI/CD Pipelines",
+        "Continuous Delivery",
+        "Python",
+        "Java",
+        "Jenkins",
+        "GitLab CI",
+        "GitHub Actions",
+        "Docker",
+        "Kubernetes",
+        "Terraform",
+        "Ansible",
+        "AWS",
+        "GCP",
+        "Azure"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "yearsMax": 6,
+        "degree": "Bachelor’s degree"
+      }
+    }
+  ]
+}

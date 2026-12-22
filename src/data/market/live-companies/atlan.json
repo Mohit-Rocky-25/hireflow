@@ -1,0 +1,103 @@
+{
+  "companyId": "atlan",
+  "companyName": "Atlan",
+  "ats": "ashby",
+  "slug": "atlan",
+  "tier": "MNC",
+  "sector": "Data Catalogue",
+  "headquarters": "",
+  "website": "https://atlan.com",
+  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "liveRoleCount": 3,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "ashby-c6bb032c-6ac8-4b59-915c-d59b6f3a86f8",
+      "title": "AI Native Builder/Architect",
+      "level": "Staff",
+      "location": "India",
+      "workplaceType": "remote",
+      "team": "Engineering",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.ashbyhq.com/atlan/c6bb032c-6ac8-4b59-915c-d59b6f3a86f8",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "81725a2495dae001f2f3a81a7ca8ef1091316fafd89965abfc9c5acf7db9f0a4",
+      "competencies": [
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Data Governance & Quality",
+        "Prometheus"
+      ],
+      "facts": {
+        "employment": "FullTime"
+      }
+    },
+    {
+      "id": "ashby-20fe5046-b287-40f6-990f-842ad75526e5",
+      "title": "Staff Software Engineer - Infrastructure",
+      "level": "Staff",
+      "location": "India",
+      "workplaceType": "remote",
+      "team": "Engineering",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.ashbyhq.com/atlan/20fe5046-b287-40f6-990f-842ad75526e5",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "667ef61876e135088fdea07959b16c55a2245df6fc3e5c2439859a66e8ed0cd1",
+      "competencies": [
+        "aws",
+        "kubernetes",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Data Governance & Quality",
+        "Kubernetes",
+        "Prometheus",
+        "Distributed Systems",
+        "CI/CD Pipelines",
+        "Grafana",
+        "Webpack & Vite",
+        "AWS",
+        "EKS",
+        "Real-Time Analytics",
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {
+        "employment": "FullTime"
+      }
+    },
+    {
+      "id": "ashby-dbb8cec5-f9b8-46af-bbbe-9638c5646638",
+      "title": "AI Native Builder - Frontend",
+      "level": "Unspecified",
+      "location": "India",
+      "workplaceType": "remote",
+      "team": "Engineering",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.ashbyhq.com/atlan/dbb8cec5-f9b8-46af-bbbe-9638c5646638",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "d60c938540601b98bbf8fd7a9bfccef9c9b62d073dbf509f775e2e71870c1bc7",
+      "competencies": [
+        "react",
+        "typescript",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Data Governance & Quality",
+        "React",
+        "Vue.js",
+        "TypeScript",
+        "Prometheus"
+      ],
+      "facts": {
+        "employment": "FullTime"
+      }
+    }
+  ]
+}

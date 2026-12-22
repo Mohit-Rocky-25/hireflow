@@ -1,0 +1,322 @@
+{
+  "companyId": "texas_instruments_india",
+  "companyName": "Texas Instruments (India) Private Limited",
+  "ats": "oracle",
+  "slug": "edbz.fa.us2.oraclecloud.com/CX",
+  "tier": "Product MNC",
+  "sector": "Analog & Embedded Semiconductor Circuit Design",
+  "headquarters": "Bengaluru, Karnataka",
+  "website": "",
+  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "liveRoleCount": 12,
+  "noSkillIds": [
+    "orc-edbz-25020422"
+  ],
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "orc-edbz-25020752",
+      "title": "Senior Analog Mixed Signal DV Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering - Product Dev",
+      "sourceUrl": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25020752",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "6ed0fa70cb87e138d2bcd767f31d1996e877356adead6cbc1e91769bb9773b82",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [],
+      "preferredSkills": [
+        "Python"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "orc-edbz-25020753",
+      "title": "Digital Mixed Signal DV Engineer",
+      "level": "Mid-Level",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering - Product Dev",
+      "sourceUrl": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25020753",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "e2695b79da872121fd6797efa6b3bd1e904635e32b16fbf25db453bc4e81fa28",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cross-Functional Collaboration"
+      ],
+      "preferredSkills": [
+        "Python",
+        "Shell Scripting"
+      ],
+      "facts": {
+        "yearsMin": 3
+      }
+    },
+    {
+      "id": "orc-edbz-25020670",
+      "title": "Design Verification Engineer",
+      "level": "Unspecified",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering - Product Dev",
+      "sourceUrl": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25020670",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "a35bd77275e3a8b23e564d14f9f4621770f573acd8f5bdf6888fb3fde6bdb856",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [],
+      "preferredSkills": [
+        "Python"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree"
+      }
+    },
+    {
+      "id": "orc-edbz-25020198",
+      "title": "Applications Engineer",
+      "level": "Mid-Level",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering - Product Dev",
+      "sourceUrl": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25020198",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "c04750dbfd7d54b9bd9bed3e49f65b24c871003f4693938badaad6a00781a5ef",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "C",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "yearsMax": 5
+      }
+    },
+    {
+      "id": "orc-edbz-25020352",
+      "title": "Validation Engineering Manager",
+      "level": "Engineering Manager",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering - Product Dev",
+      "sourceUrl": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25020352",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "547ff398a86ed40fa2e030be70ba6f226ce7d937f79ff58db410e7c61179a256",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "degree": "Bachelor’s or Master’s degree"
+      }
+    },
+    {
+      "id": "orc-edbz-25019205",
+      "title": "Sr. Network Security Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Information Technology",
+      "sourceUrl": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25019205",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "500de0458945d2ec96c183a593d5907c5b04157e377f54a4b149b830f713cdfc",
+      "competencies": [
+        "python",
+        "aws",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Prisma",
+        "Networking Protocols",
+        "AWS",
+        "Azure",
+        "DevSecOps",
+        "Python",
+        "Ansible",
+        "Terraform"
+      ],
+      "preferredSkills": [
+        "REST APIs",
+        "Git",
+        "Cybersecurity",
+        "Scalable Logging & Monitoring"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "degree": "Bachelor’s or Master’s degree"
+      }
+    },
+    {
+      "id": "orc-edbz-25017823",
+      "title": "RF Device Modeling Engineer",
+      "level": "Unspecified",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering - Product Dev",
+      "sourceUrl": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25017823",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "1ef53b18d89ea74fd8cffda8db0d53292cb19abebef1c4b224ef3ad1517b5893",
+      "competencies": [
+        "python",
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning"
+      ],
+      "preferredSkills": [
+        "Python"
+      ],
+      "facts": {
+        "degree": "Master’s degree"
+      }
+    },
+    {
+      "id": "orc-edbz-25018078",
+      "title": "Senior Analog Mixed Signal DV Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering - Product Dev",
+      "sourceUrl": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25018078",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "ef36c9cc1461a935b97c1e52c96006dbd65f89b3ab1394a2a78d3d8c76e9c2d7",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [],
+      "preferredSkills": [
+        "Python"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "orc-edbz-25018077",
+      "title": "Senior Silicon Validation Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering - Product Dev",
+      "sourceUrl": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25018077",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "265e2b0e62c4173350fc24eba0f25f06c7cfb407223b2124d216937431190e30",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Python"
+      ],
+      "facts": {
+        "yearsMin": 3
+      }
+    },
+    {
+      "id": "orc-edbz-25018079",
+      "title": "Lead Analog Design Engineer",
+      "level": "Lead",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering - Product Dev",
+      "sourceUrl": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25018079",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "c9d0889f95d5c1a558f7d58cb159e2243f3ead8fc9457673ed77d56d0e4e5c63",
+      "competencies": [
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [],
+      "preferredSkills": [
+        "Distributed Systems"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "orc-edbz-25010837",
+      "title": "Integration Architect",
+      "level": "Staff",
+      "location": "India",
+      "workplaceType": "unspecified",
+      "department": "Information Technology",
+      "sourceUrl": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25010837",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "0c7b3f8e4dba944a05b1688ad2784f8b5790385775cf03a5107675dc5992c931",
+      "competencies": [
+        "java",
+        "nodejs",
+        "react",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Serverless",
+        "CI/CD Pipelines",
+        "Prometheus",
+        "Site Reliability Engineering",
+        "Spring Boot",
+        "Angular",
+        "React",
+        "Node.js",
+        "Microservices",
+        "Kubernetes",
+        "MongoDB",
+        "OAuth2 & JWT",
+        "Cross-Functional Collaboration"
+      ],
+      "preferredSkills": [
+        "Search Engine Optimization",
+        "Generative AI",
+        "Feature Engineering",
+        "Distributed Systems"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "orc-edbz-25009962",
+      "title": "AMS Verification Engineer",
+      "level": "Unspecified",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering - Product Dev",
+      "sourceUrl": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25009962",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "6a7e52c0ec5aaf6386476beba89c325605294fd3a5ee374d8d60e5bdb7520a2f",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [],
+      "preferredSkills": [
+        "Python"
+      ],
+      "facts": {}
+    }
+  ]
+}

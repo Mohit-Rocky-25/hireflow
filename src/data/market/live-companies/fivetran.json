@@ -1,0 +1,574 @@
+{
+  "companyId": "fivetran",
+  "companyName": "Fivetran",
+  "ats": "greenhouse",
+  "slug": "fivetran",
+  "tier": "MNC",
+  "sector": "Data Integration",
+  "headquarters": "Oakland, USA",
+  "website": "https://www.fivetran.com",
+  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "liveRoleCount": 15,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-8044038003",
+      "title": "Senior Site Reliability Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, Karnataka, India, APAC",
+      "workplaceType": "unspecified",
+      "department": "Engineering Department",
+      "sourceUrl": "https://www.fivetran.com/careers/job?gh_jid=8044038003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "3b0d4b943585bd5c637eee17a91b19f1d578ca6adbc84d7bb42d872d8d529f31",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Data Warehousing",
+        "Site Reliability Engineering",
+        "Kubernetes",
+        "EKS",
+        "Azure",
+        "GCP",
+        "AWS",
+        "Terraform",
+        "Ansible",
+        "CI/CD Pipelines",
+        "Python",
+        "Shell Scripting",
+        "Java",
+        "Linux",
+        "Operating Systems"
+      ],
+      "facts": {
+        "yearsMin": 6
+      }
+    },
+    {
+      "id": "gh-7999076003",
+      "title": "Senior Software Development Engineer in Test",
+      "level": "Senior",
+      "location": "Bengaluru, Karnataka, India, APAC",
+      "workplaceType": "unspecified",
+      "department": "Engineering Department",
+      "sourceUrl": "https://www.fivetran.com/careers/job?gh_jid=7999076003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "c8f1903410312ffa9b9eb55db2ccf319de6cdd713a8c13abe891ac9ecdd112f0",
+      "competencies": [
+        "java",
+        "aws",
+        "kubernetes",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Data Warehousing",
+        "Docker",
+        "Kubernetes",
+        "AWS",
+        "GCP",
+        "Terraform",
+        "Monorepo Tooling",
+        "Java",
+        "CI/CD Pipelines",
+        "Object-Oriented Programming",
+        "Distributed Systems",
+        "Message Queuing Patterns",
+        "Concurrency & Multithreading",
+        "Azure",
+        "Jenkins"
+      ],
+      "facts": {
+        "yearsMin": 5
+      }
+    },
+    {
+      "id": "gh-7868591003",
+      "title": "Senior Software Development Engineer in Test, Database Automation",
+      "level": "Senior",
+      "location": "Bengaluru, Karnataka, India, APAC",
+      "workplaceType": "unspecified",
+      "department": "Engineering Department",
+      "sourceUrl": "https://www.fivetran.com/careers/job?gh_jid=7868591003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "197ffb2ce7a06979242a41555d6c6739477c5e8db6fe0665abbc34eba3254cca",
+      "competencies": [
+        "java",
+        "python",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Data Warehousing",
+        "ETL Pipelines",
+        "Java",
+        "Shell Scripting",
+        "Python",
+        "Docker",
+        "Kubernetes",
+        "Terraform",
+        "Monorepo Tooling",
+        "AWS",
+        "GCP",
+        "Azure",
+        "Prometheus",
+        "Grafana",
+        "Scalable Logging & Monitoring"
+      ],
+      "preferredSkills": [
+        "Snowflake",
+        "SQL Server",
+        "MySQL"
+      ],
+      "facts": {
+        "yearsMin": 6
+      }
+    },
+    {
+      "id": "gh-8046982003",
+      "title": "Senior Software Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, Karnataka, India, APAC",
+      "workplaceType": "unspecified",
+      "department": "Engineering Department",
+      "sourceUrl": "https://www.fivetran.com/careers/job?gh_jid=8046982003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "bd49853668e99f76ccaade78093c25b0152e031128da0c5477645041995a3ecb",
+      "competencies": [
+        "java",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Data Warehousing",
+        "ETL Pipelines",
+        "Kubernetes",
+        "Java",
+        "PostgreSQL",
+        "AWS",
+        "GCP",
+        "Azure",
+        "Grafana",
+        "Docker",
+        "SQL",
+        "Data Lake Architecture",
+        "Distributed Systems",
+        "System Design",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 5
+      }
+    },
+    {
+      "id": "gh-7787913003",
+      "title": "Senior Software Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, Karnataka, India, APAC",
+      "workplaceType": "unspecified",
+      "department": "Engineering Department",
+      "sourceUrl": "https://www.fivetran.com/careers/job?gh_jid=7787913003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "ae9113e4b7efe000ec31e954bb093c56ab26a82f5adbdecc8410088ef131edc7",
+      "competencies": [
+        "python",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Data Warehousing",
+        "SQL",
+        "Snowflake",
+        "Prometheus",
+        "Continuous Documentation",
+        "Python"
+      ],
+      "preferredSkills": [
+        "CI/CD Pipelines",
+        "GitHub Actions"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-7780075003",
+      "title": "Senior Software Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, Karnataka, India, APAC",
+      "workplaceType": "unspecified",
+      "department": "Engineering Department",
+      "sourceUrl": "https://www.fivetran.com/careers/job?gh_jid=7780075003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "d5084a0854d00ccf57f0aadf53e00e00adda70c635e2e7e54fc80006522f7d59",
+      "competencies": [
+        "java",
+        "aws",
+        "kubernetes",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Data Warehousing",
+        "ETL Pipelines",
+        "Kubernetes",
+        "Java",
+        "SQL",
+        "Docker",
+        "AWS",
+        "GCP",
+        "Azure",
+        "Distributed Systems",
+        "Algorithms",
+        "Data Structures"
+      ],
+      "facts": {
+        "yearsMin": 5
+      }
+    },
+    {
+      "id": "gh-8046052003",
+      "title": "Senior Software Engineer, Fusion Adapters",
+      "level": "Senior",
+      "location": "Bengaluru, Karnataka, India, APAC",
+      "workplaceType": "unspecified",
+      "department": "Engineering Department",
+      "sourceUrl": "https://www.fivetran.com/careers/job?gh_jid=8046052003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "7d59129d6049fb70ea0d6196329af07c48a97c38d95b3dc891350daf2097f660",
+      "competencies": [
+        "golang",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Data Warehousing",
+        "Rust",
+        "Continuous Documentation",
+        "Go",
+        "C++"
+      ],
+      "preferredSkills": [
+        "Big Data Technologies",
+        "Real-Time Analytics"
+      ],
+      "facts": {
+        "yearsMin": 6
+      }
+    },
+    {
+      "id": "gh-7798462003",
+      "title": "Software Development Engineer in Test II",
+      "level": "Mid-Level",
+      "location": "Bengaluru, Karnataka, India, APAC",
+      "workplaceType": "unspecified",
+      "department": "Engineering Department",
+      "sourceUrl": "https://www.fivetran.com/careers/job?gh_jid=7798462003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "c83668058c1db4d708c487f670e176fd6714409ad3f30d59261f24914fa83e03",
+      "competencies": [
+        "java",
+        "aws",
+        "kubernetes",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Data Warehousing",
+        "Docker",
+        "Kubernetes",
+        "AWS",
+        "GCP",
+        "Terraform",
+        "Monorepo Tooling",
+        "Java",
+        "CI/CD Pipelines",
+        "Object-Oriented Programming",
+        "Distributed Systems",
+        "Message Queuing Patterns",
+        "Concurrency & Multithreading",
+        "Azure",
+        "Jenkins"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 5
+      }
+    },
+    {
+      "id": "gh-7723267003",
+      "title": "Staff Site Reliability Engineer",
+      "level": "Staff",
+      "location": "Bengaluru, Karnataka, India, APAC",
+      "workplaceType": "unspecified",
+      "department": "Engineering Department",
+      "sourceUrl": "https://www.fivetran.com/careers/job?gh_jid=7723267003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "0275118f32bcee1f8e742cdff98d4ce576ad2c6eb432f78fe7d1e337c84222fd",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Data Warehousing",
+        "Site Reliability Engineering",
+        "Kubernetes",
+        "EKS",
+        "Azure",
+        "GCP",
+        "AWS",
+        "Terraform",
+        "Ansible",
+        "CI/CD Pipelines",
+        "Python",
+        "Shell Scripting",
+        "Java",
+        "Linux",
+        "Operating Systems"
+      ],
+      "facts": {
+        "yearsMin": 9
+      }
+    },
+    {
+      "id": "gh-8036626003",
+      "title": "Staff Software Engineer",
+      "level": "Staff",
+      "location": "Bengaluru, Karnataka, India, APAC",
+      "workplaceType": "unspecified",
+      "department": "Engineering Department",
+      "sourceUrl": "https://www.fivetran.com/careers/job?gh_jid=8036626003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "b7908d040be86d6fbbb1ed0c919a82dba6733afbc44c893fd9060e53450fdfa5",
+      "competencies": [
+        "java",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Data Warehousing",
+        "ETL Pipelines",
+        "Kubernetes",
+        "Java",
+        "SQL",
+        "AWS",
+        "GCP",
+        "Azure",
+        "Grafana",
+        "Distributed Systems",
+        "Algorithms",
+        "Data Structures",
+        "Prometheus"
+      ],
+      "preferredSkills": [
+        "Snowflake",
+        "SQL Server",
+        "Docker",
+        "DBMS"
+      ],
+      "facts": {
+        "yearsMin": 8
+      }
+    },
+    {
+      "id": "gh-7818352003",
+      "title": "Staff Software Engineer, dbt core",
+      "level": "Staff",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering Department",
+      "sourceUrl": "https://www.fivetran.com/careers/job?gh_jid=7818352003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "11f6482125e4a7496b07c247d9c65991c3aee6fe7d1387f25d6d73f0644f487e",
+      "competencies": [
+        "python",
+        "golang",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Data Warehousing",
+        "Python",
+        "Linux",
+        "System Design",
+        "Distributed Systems",
+        "High Availability & Fault Tolerance",
+        "Computer Science Fundamentals"
+      ],
+      "preferredSkills": [
+        "Go",
+        "Rust"
+      ],
+      "facts": {
+        "yearsMin": 6
+      }
+    },
+    {
+      "id": "gh-7818226003",
+      "title": "Staff Software Engineer, Full Stack",
+      "level": "Staff",
+      "location": "Bengaluru, Karnataka, India, APAC",
+      "workplaceType": "unspecified",
+      "department": "Engineering Department",
+      "sourceUrl": "https://www.fivetran.com/careers/job?gh_jid=7818226003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "0edf1ca625c1a23dd1a012a54c1f13aca085541232c857ded83d7115da847269",
+      "competencies": [
+        "python",
+        "react",
+        "typescript",
+        "kubernetes",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Data Warehousing",
+        "Python",
+        "TypeScript",
+        "Kubernetes",
+        "React",
+        "PostgreSQL",
+        "Prometheus"
+      ],
+      "preferredSkills": [
+        "SQL",
+        "Snowflake",
+        "Rust"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-7818250003",
+      "title": "Staff Software Engineer, Fusion Adapters",
+      "level": "Staff",
+      "location": "Bengaluru, Karnataka, India, APAC",
+      "workplaceType": "unspecified",
+      "department": "Engineering Department",
+      "sourceUrl": "https://www.fivetran.com/careers/job?gh_jid=7818250003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "abd9912481c685943fbdf32bb5ab961c3d52a6abae824977da9be7de47b862a8",
+      "competencies": [
+        "golang",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Data Warehousing",
+        "Rust",
+        "Continuous Documentation",
+        "Go",
+        "C++",
+        "Big Data Technologies",
+        "Real-Time Analytics"
+      ],
+      "facts": {
+        "yearsMin": 6
+      }
+    },
+    {
+      "id": "gh-7818294003",
+      "title": "Staff Software Engineer, Infrastructure",
+      "level": "Staff",
+      "location": "Bengaluru, Karnataka, India, APAC",
+      "workplaceType": "unspecified",
+      "department": "Engineering Department",
+      "sourceUrl": "https://www.fivetran.com/careers/job?gh_jid=7818294003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "5c8c1f663dffcefefcc93128b9e11c1b77fc9d00b2bd7d0138a9fcdfc886ccf9",
+      "competencies": [
+        "python",
+        "golang",
+        "aws",
+        "kubernetes",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Data Warehousing",
+        "GCP",
+        "Azure",
+        "AWS",
+        "Feature Engineering",
+        "Terraform",
+        "Kubernetes",
+        "Python",
+        "Shell Scripting",
+        "Helm",
+        "CI/CD Pipelines",
+        "Go",
+        "Scalable Logging & Monitoring",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 10
+      }
+    },
+    {
+      "id": "gh-8201478003",
+      "title": "Systems Engineer II, R&D Business Systems",
+      "level": "Mid-Level",
+      "location": "Bengaluru, Karnataka, India, APAC",
+      "workplaceType": "unspecified",
+      "department": "Systems Engineering Department",
+      "sourceUrl": "https://www.fivetran.com/careers/job?gh_jid=8201478003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "fe39f7a708e96b6dea4a58ff4cd036f6083f8acd0658b201bc8009ac3638103a",
+      "competencies": [
+        "python",
+        "databases",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Data Warehousing",
+        "ETL Pipelines",
+        "Python",
+        "Grafana",
+        "REST APIs",
+        "OAuth2 & JWT",
+        "Jira",
+        "Root Cause Analysis & Debugging",
+        "Technical Leadership & Mentorship"
+      ],
+      "preferredSkills": [
+        "Git",
+        "SQL",
+        "Terraform"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "degree": "Bachelor’s degree"
+      }
+    }
+  ]
+}

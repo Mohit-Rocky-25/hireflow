@@ -1,0 +1,139 @@
+{
+  "companyId": "bitgo",
+  "companyName": "BitGo",
+  "ats": "greenhouse",
+  "slug": "bitgo",
+  "tier": "MNC",
+  "sector": "Digital Assets",
+  "headquarters": "Palo Alto, USA",
+  "website": "https://www.bitgo.com",
+  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "liveRoleCount": 3,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-8869949002",
+      "title": "Backend Engineer E3 - India",
+      "level": "Unspecified",
+      "location": "India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/bitgo/jobs/8869949002",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "d6dc987368f001ca1afa51825d444ca7392eb0fb14110d7d715caf30265f9c48",
+      "competencies": [
+        "nodejs",
+        "react",
+        "typescript",
+        "databases",
+        "swift",
+        "kotlin",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "TypeScript",
+        "Node.js",
+        "REST APIs",
+        "Microservices",
+        "PostgreSQL",
+        "MongoDB",
+        "Algorithms",
+        "Git",
+        "Technical Leadership & Mentorship"
+      ],
+      "preferredSkills": [
+        "React Native",
+        "iOS Development",
+        "Android Development",
+        "React"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-8362046002",
+      "title": "Data Engineer - E3",
+      "level": "Unspecified",
+      "location": "India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/bitgo/jobs/8362046002",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "2f68b7fe025c4b4286b483311486f0b814b79f274169da4cf87621a82202445e",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Data Modeling",
+        "Data Lake Architecture",
+        "Snowflake",
+        "Apache Spark",
+        "Data Warehousing",
+        "Grafana",
+        "ETL Pipelines",
+        "Distributed Systems",
+        "AWS",
+        "Data Governance & Quality",
+        "CI/CD Pipelines",
+        "Site Reliability Engineering",
+        "Prometheus",
+        "Natural Language Processing",
+        "SQL"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree"
+      }
+    },
+    {
+      "id": "gh-8879340002",
+      "title": "Mobile Engineer E2 - (React Native)",
+      "level": "Mid-Level",
+      "location": "India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/bitgo/jobs/8879340002",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "704512528a616533f973a6cba8a18e4d79ea4717115dca0e120bb2e9c3a25c92",
+      "competencies": [
+        "java",
+        "react",
+        "typescript",
+        "databases",
+        "devops",
+        "security",
+        "swift",
+        "kotlin",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "React Native",
+        "iOS Development",
+        "Android Development",
+        "JavaScript",
+        "TypeScript",
+        "Swift",
+        "Kotlin",
+        "Java",
+        "React",
+        "State Management",
+        "OAuth2 & JWT",
+        "SQL",
+        "MySQL",
+        "PostgreSQL",
+        "REST APIs"
+      ],
+      "facts": {
+        "yearsMin": 4
+      }
+    }
+  ]
+}

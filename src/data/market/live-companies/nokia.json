@@ -1,0 +1,113 @@
+{
+  "companyId": "nokia",
+  "companyName": "Nokia",
+  "ats": "oracle",
+  "slug": "fa-evmr-saasfaprod1.fa.ocs.oraclecloud.com/CX_1",
+  "tier": "MNC",
+  "sector": "Telecom & Networking",
+  "headquarters": "Espoo, Finland",
+  "website": "https://www.nokia.com",
+  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "liveRoleCount": 4,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "orc-fa-evmr-saasfaprod1-42398",
+      "title": "Staff Hardware Development Engineer - High Speed Board Design",
+      "level": "Staff",
+      "location": "India",
+      "workplaceType": "hybrid",
+      "department": "Applied R&D",
+      "sourceUrl": "https://fa-evmr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/42398",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "ddc233521abfde025da009335d21e984ea4383b504998a03ce543ab7efe07b82",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-fa-evmr-saasfaprod1-42600",
+      "title": "Staff SW Development Engineer",
+      "level": "Staff",
+      "location": "India",
+      "workplaceType": "hybrid",
+      "department": "Applied R&D",
+      "sourceUrl": "https://fa-evmr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/42600",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "2d43b6edfaf4dc324748d7b7ed927c2e8787a0f2cd4cb344e22237de9f2cbd3d",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "C++",
+        "Linux",
+        "Algorithms",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "yearsMax": 12,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-fa-evmr-saasfaprod1-42599",
+      "title": "Principal Software Development Engineer",
+      "level": "Principal",
+      "location": "India",
+      "workplaceType": "hybrid",
+      "department": "Applied R&D",
+      "sourceUrl": "https://fa-evmr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/42599",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "a0fdcff31626e2bf3c1167b0cb451326c7b6a92484a891002eea01361c4c52f2",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "C++",
+        "Linux",
+        "Algorithms",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 12,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-fa-evmr-saasfaprod1-41021",
+      "title": "Regional Technology Specialist – Mission Critical & Enterprise",
+      "level": "Senior",
+      "location": "India",
+      "workplaceType": "hybrid",
+      "department": "Product, Portfolio & Solution Management",
+      "sourceUrl": "https://fa-evmr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/41021",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "c5189f9cf00968e8156a1364825e0b8cd10670c1bfeb20b6b367bc6ca9bc6c5c",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "employment": "Full time"
+      }
+    }
+  ]
+}

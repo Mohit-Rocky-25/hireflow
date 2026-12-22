@@ -1,0 +1,685 @@
+{
+  "companyId": "experian",
+  "companyName": "Experian",
+  "ats": "smartrecruiters",
+  "slug": "Experian",
+  "tier": "MNC",
+  "sector": "Credit & Data Analytics",
+  "headquarters": "Dublin, Ireland",
+  "website": "https://www.experian.com",
+  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "liveRoleCount": 21,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "sr-744000168453590",
+      "title": "Senior Manager, Platform Engineering",
+      "level": "Engineering Manager",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Experian/744000168453590",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "439e0685ecd264b53d139e1a64f94acba4aee5dfc0db86970a24f5f033d1e56a",
+      "competencies": [
+        "python",
+        "aws",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "High Availability & Fault Tolerance",
+        "Terraform",
+        "Ansible",
+        "Site Reliability Engineering",
+        "Prometheus",
+        "AWS",
+        "Azure",
+        "CI/CD Pipelines",
+        "Python",
+        "SQL",
+        "Shell Scripting",
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "yearsMin": 12,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000168216559",
+      "title": "Senior Software Engineer",
+      "level": "Senior",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Experian/744000168216559",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "a9594bd498d218feaf0c7250a318f0baf1ac292b534c19169d1e45cfc68d830b",
+      "competencies": [
+        "react",
+        "aws",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "C#",
+        ".NET",
+        "Microservices",
+        "AWS",
+        "React",
+        "Vue.js",
+        "CI/CD Pipelines",
+        "SQL Server",
+        "Object-Oriented Design",
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000166885649",
+      "title": "Senior Oracle Applications Techno-functional Consultant",
+      "level": "Senior",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "Information Technology & Systems",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Experian/744000166885649",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "6182319078e4dd708a7db3f68d31dc87943e87edbc869ce9d90866c488f2782b",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Jira & Agile",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000165690719",
+      "title": "Information Security Analyst",
+      "level": "Unspecified",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "Information Security",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Experian/744000165690719",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "6bf3662dbacbb8730edc149ade09bc667fab290fa654de4c53f882eb2f35eb17",
+      "competencies": [
+        "aws",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Azure",
+        "AWS",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000165175779",
+      "title": "Operations Engineer - SailPoint Identity Security Cloud (ISC)",
+      "level": "Mid-Level",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "Information Security",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Experian/744000165175779",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "54d5282076201c4240b8e5b24d9b0f3f8956e0fd1e4206ce989cc8f063c329bd",
+      "competencies": [
+        "python",
+        "typescript",
+        "aws",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "JavaScript",
+        "Grafana",
+        "Security Compliance",
+        "AWS",
+        "REST APIs",
+        "OAuth2 & JWT",
+        "DevSecOps",
+        "Cybersecurity",
+        "Root Cause Analysis & Debugging",
+        "Cross-Functional Collaboration"
+      ],
+      "preferredSkills": [
+        "Azure"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000164753980",
+      "title": "Software Development Engineer for Test",
+      "level": "Mid-Level",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Experian/744000164753980",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "2ad2e17c59d227dff3a6a56f992215c2a0a85f4a9806e6a3c7401b01073d56a4",
+      "competencies": [
+        "nodejs",
+        "react",
+        "aws",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Microservices",
+        "Postman",
+        "CI/CD Pipelines",
+        "End-to-End Testing",
+        "Distributed Systems",
+        "Integration Testing",
+        ".NET",
+        "Node.js",
+        "React",
+        "AWS",
+        "DynamoDB",
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000164510049",
+      "title": "Engineering Manager",
+      "level": "Engineering Manager",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Experian/744000164510049",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "5907097ec202c7cdaf051c27a80b3e81dd38e644d4971710d94a19b9e733b32b",
+      "competencies": [
+        "java",
+        "aws",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "AWS",
+        "High Availability & Fault Tolerance",
+        "System Design",
+        "CI/CD Pipelines",
+        "Jira",
+        "Jira & Agile"
+      ],
+      "facts": {
+        "yearsMin": 12,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000164364395",
+      "title": "Senior Software Engineer",
+      "level": "Senior",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Experian/744000164364395",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "7456059dec6f1510f2b10b66bb2ee47cc27595e893228aa6908a1904d28a10b4",
+      "competencies": [
+        "react",
+        "typescript",
+        "aws",
+        "ml",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        ".NET",
+        "C#",
+        "React",
+        "TypeScript",
+        "SQL Server",
+        "SQL",
+        "AWS",
+        "EKS",
+        "CI/CD Pipelines",
+        "Jenkins",
+        "Generative AI",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 7,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000163410651",
+      "title": "Senior Staff AI & ML Engineer",
+      "level": "Staff",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Experian/744000163410651",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "7f9c124b86373bbb3acfd6850ac6875cf31dace6f423a76e934cb8629efb3c77",
+      "competencies": [
+        "aws",
+        "ml",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Generative AI",
+        "ETL Pipelines",
+        "Azure",
+        "Kafka",
+        "Data Lake Architecture",
+        "Scikit-Learn",
+        "MLOps",
+        "Distributed Tracing",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "degree": "PhD",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000163399589",
+      "title": "Analytics Consultant",
+      "level": "Senior",
+      "location": "Mumbai, India",
+      "workplaceType": "unspecified",
+      "department": "Analytics",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Experian/744000163399589",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "6c4376ce52bac67d427692597e6514da9cf07139986f8fa06d0709bc6127c5ee",
+      "competencies": [
+        "python",
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Python",
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000162762745",
+      "title": "Technical Architect (.NET / Azure)",
+      "level": "Staff",
+      "location": "Hyderabad, India",
+      "workplaceType": "hybrid",
+      "department": "Technology",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Experian/744000162762745",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "4aac2cf16198874b9faa9a4c25222c864e6cd12daf8772bf297d67914bc0a4e7",
+      "competencies": [
+        "react",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        ".NET",
+        "System Design",
+        "Cloud Architecture",
+        "Azure",
+        "Kubernetes",
+        "High Availability & Fault Tolerance",
+        "Docker",
+        "Serverless",
+        "CI/CD Pipelines",
+        "Terraform",
+        "C#",
+        "SQL",
+        "Machine Learning",
+        "SQL Server",
+        "Angular"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000161782709",
+      "title": "Performance Testing Lead",
+      "level": "Lead",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Experian/744000161782709",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "a98946174b50d91e8d9a18a7ff8c398cc99858793ec36cb9162541681d022cb3",
+      "competencies": [
+        "aws",
+        "kubernetes",
+        "ml",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Performance & Load Testing",
+        "AWS",
+        "Machine Learning",
+        "Prometheus",
+        "Grafana"
+      ],
+      "preferredSkills": [
+        "CI/CD Pipelines",
+        "Docker",
+        "Kubernetes",
+        "Microservices"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000161730729",
+      "title": "Senior Security Service Edge Engineer",
+      "level": "Senior",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Experian/744000161730729",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "979308f74b5052cc65f60e1ed028ea54d6cafc059531b5721c79bda624a6e61a",
+      "competencies": [
+        "aws",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "OAuth2 & JWT",
+        "Cloud Architecture",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000161284669",
+      "title": "Analytics Consultant",
+      "level": "Senior",
+      "location": "Mumbai, India",
+      "workplaceType": "unspecified",
+      "department": "Analytics",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Experian/744000161284669",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "375e4bb68e7c94338150b3bdd872bab31a09930cc60b312c20bd8b409c7504d7",
+      "competencies": [
+        "python",
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Python",
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000161215119",
+      "title": "Senior Web Engineer (AI Fluent)",
+      "level": "Senior",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Experian/744000161215119",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "d3731a309d5904b08a40d01b3b4aba64e6326c65c6ebbac050dccb53a3649862",
+      "competencies": [
+        "nodejs",
+        "react",
+        "typescript",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "JavaScript",
+        "TypeScript",
+        "React",
+        "REST APIs",
+        "Node.js",
+        "Design Systems"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000161072217",
+      "title": "Senior Software Development Engineer in Test",
+      "level": "Senior",
+      "location": "Hyderabad, India",
+      "workplaceType": "hybrid",
+      "department": "Technology",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Experian/744000161072217",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "7a3617b10035d7ecd4294c0ec878fbc0735d595ac2a38749322cc64d87bd7d55",
+      "competencies": [
+        "java",
+        "python",
+        "typescript",
+        "aws",
+        "ml",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "CI/CD Pipelines",
+        "End-to-End Testing",
+        "C#",
+        "Java",
+        "JavaScript",
+        "Python",
+        "Ruby",
+        "SQL",
+        "Generative AI",
+        "Azure",
+        "Jira & Agile"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000161070099",
+      "title": "Senior Data Protection Engineer",
+      "level": "Senior",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Experian/744000161070099",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "fc0b216eb4c8f4067b2c0cd1d1b4c53dd19a5c17ea634d761cb9f5ee677a9df2",
+      "competencies": [
+        "aws",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS",
+        "SQL Server",
+        "Scalable Logging & Monitoring",
+        "Grafana",
+        "Prometheus",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 13,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000161069415",
+      "title": "Senior Data Protection Engineer",
+      "level": "Senior",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Experian/744000161069415",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "c896207e675d70be92da8f1f5a36b16d5ed8682a7c5a95ebef9fc21dc7e3d79b",
+      "competencies": [
+        "aws",
+        "databases",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS",
+        "Grafana",
+        "Cybersecurity",
+        "SQL Server",
+        "Azure",
+        "Prometheus",
+        "Scalable Logging & Monitoring",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 9,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000161059610",
+      "title": "BI Developer (Oracle Apex)",
+      "level": "Unspecified",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "Information Technology & Systems",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Experian/744000161059610",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "97ac806b95280e3c8c5d47ca8f15d8910baaa58a65d17fe331c45223f8f5e5cd",
+      "competencies": [
+        "ml",
+        "databases",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Grafana",
+        "OAuth2 & JWT",
+        "REST APIs",
+        "Unit Testing",
+        "Web Security & OWASP",
+        "Data Warehousing",
+        "SQL",
+        "Generative AI",
+        "Data Modeling",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000159115439",
+      "title": "Demand & Software Asset management Specialist II",
+      "level": "Mid-Level",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "Finance",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Experian/744000159115439",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "dd32d58741123f39861052ae225b9ede72369260eab4a87bd1784b4ae4445494",
+      "competencies": [
+        "aws",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Grafana",
+        "Cloud Cost Optimization",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000159050969",
+      "title": "Risk Analyst – Data Science & Analytics",
+      "level": "Mid-Level",
+      "location": "Mumbai, Maharashtra, India",
+      "workplaceType": "unspecified",
+      "department": "Analytics",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Experian/744000159050969",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "6899939afb1d2e1823a0284da78d6c5b7a1e8a3b9d96a338e18ca4c6321f9ed2",
+      "competencies": [
+        "python",
+        "ml",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Python",
+        "SQL",
+        "Feature Engineering",
+        "Git",
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "employment": "Full-time"
+      }
+    }
+  ]
+}

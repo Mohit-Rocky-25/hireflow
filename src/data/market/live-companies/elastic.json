@@ -7,7 +7,7 @@
   "sector": "Search AI & Enterprise Observability",
   "headquarters": "Bengaluru / Pune",
   "website": "https://www.elastic.co",
-  "lastSyncedAt": "2026-12-22T06:46:47.578Z",
+  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
   "liveRoleCount": 5,
   "status": "verified",
   "confidence": "high",
@@ -16,16 +16,11 @@
       "id": "gh-7447246",
       "title": "Consulting Architect - Observability",
       "level": "Staff",
-      "desc": "Consulting Architect - Observability at Elastic India, Consulting - Global - COE (India). The posting centres on Prometheus, Elasticsearch, Data Modeling and Feature Engineering, plus 11 more skills.",
       "location": "India",
       "workplaceType": "unspecified",
       "department": "Consulting - Global - COE",
-      "source": "Official Elastic India Greenhouse job board",
       "sourceUrl": "https://jobs.elastic.co/jobs?gh_jid=7447246&gh_jid=7447246",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "588551bb4aa657431807644b1df2e5627e6d9340b4dbb798750ddbda07964c9e",
       "competencies": [
         "python",
@@ -59,39 +54,17 @@
         "Ansible",
         "Terraform"
       ],
-      "toolsAndTech": [
-        "Prometheus",
-        "Elasticsearch",
-        "Data Modeling",
-        "Feature Engineering",
-        "System Design",
-        "Distributed Tracing",
-        "AWS",
-        "Azure",
-        "GCP",
-        "Linux",
-        "Docker",
-        "Kubernetes",
-        "Python",
-        "JavaScript",
-        "Go"
-      ],
       "facts": {}
     },
     {
       "id": "gh-8414808",
       "title": "Manager, Salesforce Revenue Cloud",
       "level": "Engineering Manager",
-      "desc": "Manager, Salesforce Revenue Cloud at Elastic India, IT (India). The posting centres on Elasticsearch, Prometheus, Data Modeling and Feature Engineering, plus 3 more skills. It asks for 10+ years of experience.",
       "location": "India",
       "workplaceType": "unspecified",
       "department": "IT",
-      "source": "Official Elastic India Greenhouse job board",
       "sourceUrl": "https://jobs.elastic.co/jobs?gh_jid=8414808&gh_jid=8414808",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "58afeb18361f6f71eda9bae7f6e046ee383539341cf396eb76bb83b71fcecb72",
       "competencies": [
         "databases",
@@ -99,16 +72,6 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "Elasticsearch",
-        "Prometheus",
-        "Data Modeling",
-        "Feature Engineering",
-        "Data Structures",
-        "Technical Leadership & Mentorship",
-        "Jira & Agile"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
         "Elasticsearch",
         "Prometheus",
         "Data Modeling",
@@ -125,16 +88,11 @@
       "id": "gh-8226083",
       "title": "Senior Partner Solutions Architect",
       "level": "Staff",
-      "desc": "Senior Partner Solutions Architect at Elastic India, SA - APJ - India (Bangalore, India). The posting centres on Elasticsearch, Prometheus, Ansible and Data Encryption & SSL/TLS, plus 8 more skills.",
       "location": "Bangalore, India",
       "workplaceType": "unspecified",
       "department": "SA - APJ - India",
-      "source": "Official Elastic India Greenhouse job board",
       "sourceUrl": "https://jobs.elastic.co/jobs?gh_jid=8226083&gh_jid=8226083",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "ed408283e74582a9f61ce59e27386dd3e2d9a503580630e3bd53fb2669a6f104",
       "competencies": [
         "aws",
@@ -158,20 +116,26 @@
         "AWS",
         "Azure"
       ],
-      "preferredSkills": [],
-      "toolsAndTech": [
+      "facts": {}
+    },
+    {
+      "id": "gh-7621743",
+      "title": "Senior Solutions Architect",
+      "level": "Staff",
+      "location": "Delhi, India",
+      "workplaceType": "unspecified",
+      "department": "SA - APJ - Management and Support",
+      "sourceUrl": "https://jobs.elastic.co/jobs?gh_jid=7621743&gh_jid=7621743",
+      "firstSeen": "2026-11-07T08:33:13.906Z",
+      "contentHash": "0b179eb74149aa60f4d7f83983d95534147a3c540e31601503af7e4419c9738e",
+      "competencies": [
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
         "Elasticsearch",
-        "Prometheus",
-        "Ansible",
-        "Data Encryption & SSL/TLS",
-        "Cybersecurity",
-        "Site Reliability Engineering",
-        "DevSecOps",
-        "Vector Search & Embeddings",
-        "Generative AI",
-        "Natural Language Processing",
-        "AWS",
-        "Azure"
+        "Prometheus"
       ],
       "facts": {}
     },
@@ -179,16 +143,11 @@
       "id": "gh-8111756",
       "title": "Senior Solutions Architect",
       "level": "Staff",
-      "desc": "Senior Solutions Architect at Elastic India, SA - APJ - Management and Support (Mumbai, India). The posting centres on Elasticsearch and Prometheus.",
       "location": "Mumbai, India",
       "workplaceType": "unspecified",
       "department": "SA - APJ - Management and Support",
-      "source": "Official Elastic India Greenhouse job board",
       "sourceUrl": "https://jobs.elastic.co/jobs?gh_jid=8111756&gh_jid=8111756",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
       "firstSeen": "2026-12-10T16:36:54.549Z",
-      "confidence": "high",
-      "status": "verified",
       "contentHash": "0b179eb74149aa60f4d7f83983d95534147a3c540e31601503af7e4419c9738e",
       "competencies": [
         "databases",
@@ -196,42 +155,6 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "Elasticsearch",
-        "Prometheus"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
-        "Elasticsearch",
-        "Prometheus"
-      ],
-      "facts": {}
-    },
-    {
-      "id": "gh-7621743",
-      "title": "Senior Solutions Architect",
-      "level": "Staff",
-      "desc": "Senior Solutions Architect at Elastic India, SA - APJ - Management and Support (Delhi, India). The posting centres on Elasticsearch and Prometheus.",
-      "location": "Delhi, India",
-      "workplaceType": "unspecified",
-      "department": "SA - APJ - Management and Support",
-      "source": "Official Elastic India Greenhouse job board",
-      "sourceUrl": "https://jobs.elastic.co/jobs?gh_jid=7621743&gh_jid=7621743",
-      "lastVerified": "2026-12-22T06:46:47.578Z",
-      "firstSeen": "2026-11-07T08:33:13.906Z",
-      "confidence": "high",
-      "status": "verified",
-      "contentHash": "0b179eb74149aa60f4d7f83983d95534147a3c540e31601503af7e4419c9738e",
-      "competencies": [
-        "databases",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Elasticsearch",
-        "Prometheus"
-      ],
-      "preferredSkills": [],
-      "toolsAndTech": [
         "Elasticsearch",
         "Prometheus"
       ],

@@ -1,0 +1,15 @@
+{
+  "companyId": "intel",
+  "companyName": "Intel India",
+  "ats": "workday",
+  "slug": "intel/wd1/External",
+  "tier": "Tier S",
+  "sector": "Semiconductors & Systems",
+  "headquarters": "Bengaluru / Hyderabad",
+  "website": "https://jobs.intel.com",
+  "lastSyncedAt": "1970-01-01T00:00:00.000Z",
+  "liveRoleCount": 0,
+  "status": "verified",
+  "confidence": "high",
+  "roles": []
+}

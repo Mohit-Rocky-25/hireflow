@@ -8,6 +8,8 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { COMPANIES } from '../../src/pages/demo/talentLensData';
+import { CANDIDATES } from './boardCandidates';
+import { ENTERPRISE_ATS, readEnterpriseBoard, type EnterpriseAts } from './enterpriseBoards';
 import { REGISTRY_PATH, boardCompanyName, fetchRawPostings, isIndiaLocation, isTechRole, type AtsKind, type FlagshipRegistryEntry } from './sync-live-jobs';
 
 const norm = (s: string) => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]/g, '');
@@ -74,6 +76,34 @@ async function probe(entry: { id: string; name: string }): Promise<{ ats: AtsKin
   return null;
 }
 
+/** Tests a few waiting candidates per run; a confirmed board joins the registry. */
+async function testCandidates(known: Set<string>, max = 14): Promise<FlagshipRegistryEntry[]> {
+  const found: FlagshipRegistryEntry[] = [];
+  // A different part of the list each week, so slow days do not block the same employers forever.
+  const week = Math.floor(Date.now() / (7 * 86_400_000));
+  const waiting = CANDIDATES.filter((c) => !known.has(c.id));
+  const start = waiting.length ? (week * max) % waiting.length : 0;
+  for (const c of [...waiting.slice(start), ...waiting.slice(0, start)].slice(0, max)) {
+    if (found.some((f) => f.id === c.id)) continue;
+    try {
+      const wanted = (t: string, l: string, d?: string) => isIndiaLocation(l) && isTechRole(t, d);
+      const got = (ENTERPRISE_ATS as readonly string[]).includes(c.ats)
+        ? await readEnterpriseBoard(c.ats as EnterpriseAts, c.slug, { wanted, maxDetails: 2, maxListed: 40 })
+        : (await fetchRawPostings(c.ats, c.slug)).filter((p) => wanted(p.title, p.location));
+      if (!got.length) { console.log(`  [none] ${c.name}: no India tech roles right now`); continue; }
+      const own = (COMPANIES as any[]).find((x) => x.id === c.id);
+      found.push({
+        id: c.id, name: c.name, ats: c.ats, slug: c.slug, tier: own?.tier || 'MNC', sector: c.sector || own?.industry || 'Technology',
+        headquarters: c.headquarters || own?.hq || 'India', website: c.website || own?.sourceUrl || '', ...(c.standalone ? { standalone: true } : {}),
+      });
+      console.log(`  [FOUND] ${c.name}: ${c.ats}/${c.slug}`);
+    } catch (e) {
+      console.log(`  [wait] ${c.name}: ${(e as Error).message}`);
+    }
+  }
+  return found;
+}
+
 async function main() {
   const registry: FlagshipRegistryEntry[] = JSON.parse(fs.readFileSync(REGISTRY_PATH, 'utf8'));
   const known = new Set(registry.map((r) => r.id));
@@ -102,6 +132,7 @@ async function main() {
       } else report[c.id] = 'no public board with India tech roles';
     });
   }
+  found.push(...(await testCandidates(new Set([...known, ...found.map((f) => f.id)]))));
   const next = [...registry, ...found];
   fs.writeFileSync(REGISTRY_PATH, JSON.stringify(next, null, 2) + '\n', 'utf8');
   fs.writeFileSync(path.join(path.dirname(REGISTRY_PATH), 'discovery-report.json'), JSON.stringify({ checkedAt: new Date().toISOString(), added: found.length, results: report }, null, 2) + '\n', 'utf8');

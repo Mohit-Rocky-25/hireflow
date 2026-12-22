@@ -1,0 +1,252 @@
+{
+  "companyId": "snowflake",
+  "companyName": "Snowflake",
+  "ats": "ashby",
+  "slug": "snowflake",
+  "tier": "MNC",
+  "sector": "Data & AI Platform",
+  "headquarters": "Bozeman, USA",
+  "website": "https://www.snowflake.com",
+  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "liveRoleCount": 6,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "ashby-7297bab6-d578-437d-b8de-b3fd85a2f5a1",
+      "title": "Senior Solution Engineer - GCC",
+      "level": "Senior",
+      "location": "IN-Bangalore-MSO",
+      "workplaceType": "remote",
+      "team": "Solution Engineering",
+      "department": "Solution Engineering",
+      "sourceUrl": "https://jobs.ashbyhq.com/snowflake/7297bab6-d578-437d-b8de-b3fd85a2f5a1",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "d15947ec8908c33dbe7e1756f93df89a44e2bcc308d4729808e73a667238f6c3",
+      "competencies": [
+        "python",
+        "aws",
+        "ml",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Snowflake",
+        "Data Warehousing",
+        "SQL",
+        "Python",
+        "Big Data Technologies",
+        "Machine Learning",
+        "AWS",
+        "Azure",
+        "Data Modeling",
+        "Feature Engineering"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "employment": "FullTime"
+      }
+    },
+    {
+      "id": "ashby-dd74b9e7-ebed-4d23-94d0-1fbb4d90b180",
+      "title": "Senior Solution Engineer - GCC (FSI)",
+      "level": "Senior",
+      "location": "IN-Bangalore-MSO",
+      "workplaceType": "unspecified",
+      "team": "Solution Engineering",
+      "department": "Solution Engineering",
+      "sourceUrl": "https://jobs.ashbyhq.com/snowflake/dd74b9e7-ebed-4d23-94d0-1fbb4d90b180",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "79532a40b8712bfa8d69474854f34ef958e47745ec8415b0044316bc046e9d87",
+      "competencies": [
+        "python",
+        "aws",
+        "ml",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Snowflake",
+        "Data Warehousing",
+        "SQL",
+        "Python",
+        "Big Data Technologies",
+        "Machine Learning",
+        "AWS",
+        "Azure",
+        "Data Modeling",
+        "Feature Engineering"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "employment": "FullTime"
+      }
+    },
+    {
+      "id": "ashby-96d20061-a887-44a4-87e7-1a033e68f2ff",
+      "title": "Senior Software Engineer, Cortex Tools",
+      "level": "Senior",
+      "location": "IN-Bangalore-MSO",
+      "workplaceType": "remote",
+      "team": "Engineering",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.ashbyhq.com/snowflake/96d20061-a887-44a4-87e7-1a033e68f2ff",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "f6ff03ded7a3c3990b0794d3843ee6123939f6426122a83df30a8ef0c1b894b3",
+      "competencies": [
+        "java",
+        "golang",
+        "typescript",
+        "kubernetes",
+        "databases",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Snowflake",
+        "Prometheus",
+        "OAuth2 & JWT",
+        "Distributed Systems",
+        "TypeScript",
+        "Go",
+        "Java",
+        "MongoDB",
+        "PostgreSQL",
+        "Docker",
+        "Kubernetes",
+        "Feature Engineering",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "employment": "FullTime"
+      }
+    },
+    {
+      "id": "ashby-86da04ed-74b3-4cde-aa86-98cb580f63a6",
+      "title": "Cloud Support Engineer (Night Shift)",
+      "level": "Mid-Level",
+      "location": "IN-Pune",
+      "workplaceType": "on-site",
+      "team": "Global Support",
+      "department": "Global Support",
+      "sourceUrl": "https://jobs.ashbyhq.com/snowflake/86da04ed-74b3-4cde-aa86-98cb580f63a6",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "efc578ac6d834153df5ddba1dc56e1444ad964c63ec3b6eabd9defc8e05a3b88",
+      "competencies": [
+        "aws",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Snowflake",
+        "Release Management",
+        "DBMS",
+        "SQL",
+        "Cloud Architecture",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Caching Strategies",
+        "High Availability & Fault Tolerance",
+        "Feature Engineering"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "FullTime"
+      }
+    },
+    {
+      "id": "ashby-ed2af114-3dd7-4f9d-8c26-24dd4b26a754",
+      "title": "Lead Forward Deployed Engineer",
+      "level": "Lead",
+      "location": "IN-Bangalore-MSO",
+      "workplaceType": "remote",
+      "team": "Professional Services",
+      "department": "Professional Services",
+      "sourceUrl": "https://jobs.ashbyhq.com/snowflake/ed2af114-3dd7-4f9d-8c26-24dd4b26a754",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "001190bf57a0ab57d9698b9f5dfa6f73285932728cdf74e5b08b003f43968b94",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "aws",
+        "ml",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Snowflake",
+        "Machine Learning",
+        "Python",
+        "Go",
+        "Java",
+        "C++",
+        "Generative AI",
+        "Technical Leadership & Mentorship",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Data Modeling",
+        "Data Warehousing",
+        "SQL",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Feature Engineering"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "degree": "Bachelor’s degree",
+        "employment": "FullTime"
+      }
+    },
+    {
+      "id": "ashby-a276eb40-644b-4384-9d9a-bae1c263baa6",
+      "title": "Forward Deployed Engineer, Frontier Engineering",
+      "level": "Mid-Level",
+      "location": "IN-Bangalore-MSO",
+      "workplaceType": "remote",
+      "team": "Engineering",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.ashbyhq.com/snowflake/a276eb40-644b-4384-9d9a-bae1c263baa6",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "f755e0691717f102b623ac5fc783fbe32d58ce6768d7dba990092704b214a38e",
+      "competencies": [
+        "python",
+        "aws",
+        "ml",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Snowflake",
+        "Python",
+        "SQL",
+        "Prometheus",
+        "Natural Language Processing",
+        "Generative AI"
+      ],
+      "preferredSkills": [
+        "Statistical Analysis & A/B Testing",
+        "MLOps",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Pandas",
+        "Feature Engineering"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "degree": "Bachelor’s degree",
+        "employment": "FullTime"
+      }
+    }
+  ]
+}

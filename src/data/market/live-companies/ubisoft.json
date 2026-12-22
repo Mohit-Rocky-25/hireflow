@@ -1,0 +1,93 @@
+{
+  "companyId": "ubisoft",
+  "companyName": "Ubisoft",
+  "ats": "smartrecruiters",
+  "slug": "Ubisoft2",
+  "tier": "MNC",
+  "sector": "Gaming",
+  "headquarters": "Saint-Mandé, France",
+  "website": "https://www.ubisoft.com",
+  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "liveRoleCount": 2,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "sr-744000164750449",
+      "title": "Technical Architect",
+      "level": "Staff",
+      "location": "Pune, MH, India",
+      "workplaceType": "unspecified",
+      "department": "Ubisoft",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Ubisoft2/744000164750449",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "bdcea53760130b107ec2eec7c4642431926bd9462e488f45247dd149a814c32a",
+      "competencies": [
+        "python",
+        "kubernetes",
+        "ml",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Generative AI",
+        "System Design",
+        "Machine Learning",
+        "Statistical Analysis & A/B Testing",
+        "C++",
+        "C#",
+        "Python",
+        "Object-Oriented Design",
+        "Technical Leadership & Mentorship"
+      ],
+      "preferredSkills": [
+        "Natural Language Processing",
+        "Computer Vision",
+        "Distributed Systems",
+        "Docker",
+        "CI/CD Pipelines"
+      ],
+      "facts": {
+        "yearsMin": 12,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000158789335",
+      "title": "R&D Engineer (GEN AI/ ML)",
+      "level": "Unspecified",
+      "location": "Pune, MH, India",
+      "workplaceType": "unspecified",
+      "department": "Ubisoft",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Ubisoft2/744000158789335",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "11233002a12e9139f8192b868ef08daed6b6129b32d6fd7703c8bb0605e7cdd9",
+      "competencies": [
+        "python",
+        "ml",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Generative AI",
+        "ETL Pipelines",
+        "Ansible",
+        "CI/CD Pipelines",
+        "Git",
+        "Python",
+        "Jenkins",
+        "C++",
+        "C#",
+        "Computer Science Fundamentals",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    }
+  ]
+}

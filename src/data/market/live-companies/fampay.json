@@ -1,0 +1,120 @@
+{
+  "companyId": "fampay",
+  "companyName": "FamPay",
+  "ats": "lever",
+  "slug": "fampay",
+  "tier": "MNC",
+  "sector": "Fintech",
+  "headquarters": "Bengaluru, Karnataka",
+  "website": "https://fampay.in",
+  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "liveRoleCount": 3,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "lever-811d4537-ade2-43fa-83c5-e2d07839b402",
+      "title": "Data Analyst",
+      "level": "Mid-Level",
+      "location": "Bengaluru",
+      "workplaceType": "on-site",
+      "team": "Product",
+      "sourceUrl": "https://jobs.lever.co/fampay/811d4537-ade2-43fa-83c5-e2d07839b402",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "c3a1f6924fa3fcf5b1da0d553c547e32f5b2b9996e8fcba94e92b2f42cd57074",
+      "competencies": [
+        "python",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "SQL",
+        "Python",
+        "Real-Time Analytics",
+        "Grafana"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 5,
+        "degree": "Bachelor’s degree",
+        "employment": "Fulltime- Office"
+      }
+    },
+    {
+      "id": "lever-9b8d4eaa-cd29-4aec-8dcc-a33fd78d5657",
+      "title": "SDE 2 Infra",
+      "level": "Mid-Level",
+      "location": "Bengaluru",
+      "workplaceType": "on-site",
+      "team": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/fampay/9b8d4eaa-cd29-4aec-8dcc-a33fd78d5657",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "76fd44ca94f787ccf005490e3d40f0f5a03135d4c914e06994847dd33536d2df",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "devops",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Kubernetes",
+        "Feature Engineering",
+        "Kafka",
+        "Prometheus",
+        "CI/CD Pipelines",
+        "Terraform",
+        "Operating Systems",
+        "Site Reliability Engineering",
+        "Continuous Delivery",
+        "Linux",
+        "Grafana",
+        "Networking Protocols",
+        "EKS",
+        "GCP",
+        "Azure"
+      ],
+      "preferredSkills": [
+        "Scalable Logging & Monitoring",
+        "Distributed Tracing",
+        "Vulnerability Scanning",
+        "DevSecOps",
+        "Real-Time Analytics"
+      ],
+      "facts": {
+        "employment": "Full Time"
+      }
+    },
+    {
+      "id": "lever-df8548ac-a0e4-4cd6-a97c-427231b4b3e9",
+      "title": "Security Engineer 2",
+      "level": "Mid-Level",
+      "location": "Bengaluru",
+      "workplaceType": "on-site",
+      "team": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/fampay/df8548ac-a0e4-4cd6-a97c-427231b4b3e9",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "03d7a934e3bd7a7ec63804e5f2ed20f5b26b7fea5919287569017df95821c868",
+      "competencies": [
+        "aws",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Web Security & OWASP",
+        "Vulnerability Scanning",
+        "AWS",
+        "Azure"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "yearsMax": 5,
+        "employment": "Full Time"
+      }
+    }
+  ]
+}

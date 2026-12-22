@@ -1,0 +1,177 @@
+{
+  "companyId": "honeywell_hts",
+  "companyName": "Honeywell Technology Solutions Lab Private Limited",
+  "ats": "oracle",
+  "slug": "ibqbjb.fa.ocs.oraclecloud.com/CX_1",
+  "tier": "Product MNC",
+  "sector": "Aerospace, Industrial Automation & Connected Software",
+  "headquarters": "Bengaluru, Karnataka",
+  "website": "",
+  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "liveRoleCount": 5,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "orc-ibqbjb-162991",
+      "title": "Software Engineer II",
+      "level": "Mid-Level",
+      "location": "Bengaluru, India",
+      "workplaceType": "hybrid",
+      "department": "Engineering",
+      "sourceUrl": "https://ibqbjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/162991",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "83c42395639f4dc508e0cffe27955b4efb7b258beeea8ef1808e97dc4ec1a32c",
+      "competencies": [
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "C++",
+        "Object-Oriented Programming",
+        "Object-Oriented Design",
+        "SQL Server",
+        "C#",
+        "System Design",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-ibqbjb-162195",
+      "title": "Director AI",
+      "level": "Director / Leadership",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://ibqbjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/162195",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "54d2480de17229d9c3ba04d0c46f90367273907e813c193b93be1f6d14f4a1fb",
+      "competencies": [
+        "ml",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity",
+        "Security Compliance",
+        "Feature Engineering",
+        "Generative AI",
+        "Machine Learning",
+        "Ansible",
+        "Enterprise Integration Patterns",
+        "System Design",
+        "ETL Pipelines",
+        "MLOps",
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-ibqbjb-161707",
+      "title": "Software Engr II",
+      "level": "Mid-Level",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://ibqbjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/161707",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "a24c86c1a8b355e963e76cdbdfc73fc031b79e4666b8b598e0adb7e2ff66e91e",
+      "competencies": [
+        "nodejs",
+        "react",
+        "typescript",
+        "kubernetes",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "React",
+        "CSS3",
+        ".NET",
+        "Node.js",
+        "Jest",
+        "C#",
+        "Object-Oriented Programming",
+        "SQL Server",
+        "Design Systems",
+        "Docker",
+        "Kubernetes",
+        "JavaScript",
+        "gRPC",
+        "GraphQL",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-ibqbjb-157471",
+      "title": "Sr Director Engineering",
+      "level": "Director / Leadership",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://ibqbjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/157471",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "591b5399fab4f5fe831dfd4b05849fbdcd10397ac1b1f90db813fabccf16f682",
+      "competencies": [
+        "aws",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Performance & Load Testing",
+        "Operating Systems",
+        "GCP",
+        "Cybersecurity",
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-ibqbjb-159038",
+      "title": "Advanced Cyber Sec Archt/Engr",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://ibqbjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/159038",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "d53ff594b7890b1b44b2a3623a3a3e08afd55f55c989b245dfcc278f0e7fb871",
+      "competencies": [
+        "python",
+        "aws",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity",
+        "Scalable Logging & Monitoring",
+        "Linux",
+        "Operating Systems",
+        "Azure",
+        "AWS",
+        "Python",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "employment": "Full time"
+      }
+    }
+  ]
+}
