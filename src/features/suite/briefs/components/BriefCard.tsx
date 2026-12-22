@@ -98,7 +98,7 @@ export function BriefCard({
         {/* One-line real-world anchor */}
         {brief.realWorldAnchor?.system && (
           <p className="text-xs text-silver leading-snug">
-            <span className="text-white/80 font-medium">A small version of: </span>
+            <span className="text-white/80 font-medium">Real-world version: </span>
             {brief.realWorldAnchor.system}
           </p>
         )}

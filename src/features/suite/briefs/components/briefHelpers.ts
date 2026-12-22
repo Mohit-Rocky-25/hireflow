@@ -49,7 +49,7 @@ export function buildBriefText(brief: ProjectBrief): string {
     ...(brief.summary ? ['', brief.summary] : []),
     ...section('REAL-WORLD ANCHOR', anchor
       ? [
-          `A small version of: ${anchor.system}`,
+          `Real-world version: ${anchor.system}`,
           anchor.howThisMirrorsIt,
           ...anchor.sources.map((s) => `- ${s.title} (${s.publisher}): ${s.url}`),
         ]

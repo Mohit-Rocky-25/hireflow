@@ -148,6 +148,11 @@ async function fetchOne(url: string, wantBody: boolean): Promise<FetchOutcome & 
       } else {
         await res.body?.cancel().catch(() => {});
       }
+      // Rate limited: wait and ask once more before reporting a failure.
+      if (res.status === 429 && attempt === 0) {
+        await sleep(8000);
+        continue;
+      }
       return { status: res.status, text, finalUrl: res.url };
     } catch (e) {
       const err = e as { code?: string; name?: string; cause?: { code?: string } };
