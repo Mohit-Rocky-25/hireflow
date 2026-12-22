@@ -1900,24 +1900,32 @@ export function roleJdText(role: Role, companyName: string): string {
     const seen = new Set<string>();
     return xs.filter((x) => x && !seen.has(x.toLowerCase()) && seen.add(x.toLowerCase()));
   };
-  const required = uniq([
-    ...(role.requiredSkills || []).map((s: any) => (typeof s === 'string' ? s : s?.skill)).filter(Boolean).map(readable),
-    ...(role.competencies || []).map(readable),
-  ]);
+  // "Computer Science Fundamentals" is read from the degree line, which the eligibility check covers.
+  const named = (role.requiredSkills || [])
+    .map((s: any) => (typeof s === 'string' ? s : s?.skill))
+    .filter((s: string) => s && s !== 'Computer Science Fundamentals')
+    .map((s: string) => (s === 'Object-Oriented Design' ? 'Object Oriented Design' : s))
+    .map(readable);
+  // A live posting is scored on the skills read from that posting. HireFlow's own broad groups ("DSA",
+  // "System Design") only sort roles in the list; they are not something the employer asked for.
+  const fromPosting = Boolean((role as { isLiveVerified?: boolean }).isLiveVerified) && named.length > 0;
+  const required = uniq([...named, ...(fromPosting ? [] : (role.competencies || []).map(readable))]);
   const preferred = uniq((role.preferredSkills || []).map((s: any) => (typeof s === 'string' ? s : s?.skill)).filter(Boolean).map(readable)).filter(
     (p) => !required.some((r) => r.toLowerCase() === p.toLowerCase())
   );
   const years = requiredYearsForRole(role);
   const lines = [
     `${role.title} at ${companyName}${role.level ? ` (${role.level})` : ''}`,
-    role.desc,
+    // The summary only repeats the skills below, so a live role's report quotes the skill lines instead.
+    fromPosting ? '' : role.desc,
     '',
     'Required:',
     ...required.map((s) => `- ${s}`),
     ...(years > 0 ? [`- ${years}+ years of experience`] : []),
   ];
   if (preferred.length) lines.push('', 'Preferred:', ...preferred.map((s) => `- ${s}`));
-  if (role.requiredQualifications?.length) lines.push('', 'Eligibility:', ...role.requiredQualifications.map((q) => `- ${q}`));
+  const qualifications = (role.requiredQualifications || []).filter((q) => !fromPosting || !/^(?:hands-on with|nice to have)\b/i.test(q));
+  if (qualifications.length) lines.push('', 'Eligibility:', ...qualifications.map((q) => `- ${q}`));
   if (role.responsibilities?.length) lines.push('', 'Responsibilities:', ...role.responsibilities.map((r) => `- ${r}`));
   return lines.filter((l) => l !== undefined && l !== null).join('\n');
 }

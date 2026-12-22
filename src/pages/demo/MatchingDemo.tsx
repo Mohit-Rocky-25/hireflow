@@ -18,8 +18,10 @@ import {
 import { useTalentLensStore, setCompaniesResolver } from "./useTalentLensStore";
 import { useProfileStore } from "../../store/profileStore";
 import { toast } from "../../components/ui/Toast";
-import { parseResumeFile } from "../../features/ats/fileParser";
-import { searchCompanies, deduplicateCompanies, isLiveAtsCompany } from "../../lib/companySearchEngine";
+import { readResumeFile, RESUME_FILE_TYPES } from "./engine/readResumeFile";
+import { fresherCompanyRoles } from "./engine/roleOrder";
+import { resumeNames } from "./engine/resumeNames";
+import { searchCompanies, deduplicateCompanies, isLiveAtsCompany, hasFresherRoles } from "../../lib/companySearchEngine";
 import { getMarketSummary } from "../../data/market";
 import { CompanyLogo, hasCompanyLogo } from "../../components/common/CompanyLogo";
 import { orderByProminence } from "../../lib/companyProminence";
@@ -82,6 +84,7 @@ export function MatchingDemo() {
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [dragActive, setDragActive] = React.useState(false);
+  const [fileError, setFileError] = React.useState("");
 
   // Auto-populate active profile resume if talentLens store is currently empty
   useEffect(() => {
@@ -99,20 +102,10 @@ export function MatchingDemo() {
   }, [searchParams, setStep]);
 
   const handleFileUpload = useCallback(async (file: File) => {
-    try {
-      const res = await parseResumeFile(file);
-      if (res.success && res.text) {
-        setResume(res.text, res.fileName || file.name);
-      } else {
-        const reader = new FileReader();
-        reader.onload = (e) => setResume((e.target?.result as string) || "", file.name);
-        reader.readAsText(file);
-      }
-    } catch {
-      const reader = new FileReader();
-      reader.onload = (e) => setResume((e.target?.result as string) || "", file.name);
-      reader.readAsText(file);
-    }
+    setFileError("");
+    const res = await readResumeFile(file);
+    if (res.ok) setResume(res.text, res.fileName);
+    else setFileError(`${file.name}: ${res.message}`);
   }, [setResume]);
 
   const handleDrop = useCallback((e: React.DragEvent) => {
@@ -126,6 +119,7 @@ export function MatchingDemo() {
   const companies = useCompanies();
   const cleanCompanies = React.useMemo(() => (companies ? orderByProminence(deduplicateCompanies(companies), hasCompanyLogo) : []), [companies]);
   const liveCount = React.useMemo(() => cleanCompanies.filter(isLiveAtsCompany).length, [cleanCompanies]);
+  const fresherCount = React.useMemo(() => cleanCompanies.filter(hasFresherRoles).length, [cleanCompanies]);
   const fullProfilesCount = React.useMemo(() => cleanCompanies.filter(c => c.depth !== 'basic' && !c.isBasicListing).length, [cleanCompanies]);
   const basicCount = cleanCompanies.length - fullProfilesCount;
 
@@ -138,7 +132,13 @@ export function MatchingDemo() {
     });
   }, [cleanCompanies, companySearch, industryFilter, tierFilter, depthFilter]);
 
-  const filteredCompanies = searchResult.results;
+  // On the fresher filter, employers with an opening live today come first.
+  const filteredCompanies = React.useMemo(() => {
+    if (depthFilter !== 'fresher' || companySearch.trim()) return searchResult.results;
+    const live = (c: (typeof searchResult.results)[number]) =>
+      fresherCompanyRoles(c.roles || []).some(r => r.isLiveVerified) ? 0 : 1;
+    return [...searchResult.results].sort((a, b) => live(a) - live(b));
+  }, [searchResult, depthFilter, companySearch]);
   const scoredResults = searchResult.scoredResults;
 
   return (
@@ -307,11 +307,15 @@ Include:
                   <input
                     ref={fileInputRef}
                     type="file"
-                    accept=".txt,.pdf,.doc,.docx"
+                    accept={RESUME_FILE_TYPES}
                     className="hidden"
                     onChange={e => { const f = e.target.files?.[0]; if (f) handleFileUpload(f); }}
                   />
                 </div>
+              )}
+
+              {uploadMode === "upload" && fileError && (
+                <p role="alert" className="mt-3 rounded border border-danger/60 bg-black p-3 text-sm text-danger">{fileError}</p>
               )}
 
               {uploadMode === "upload" && resumeFileName && (
@@ -465,6 +469,7 @@ Include:
                   <option value="All">All Employers ({cleanCompanies.length})</option>
                   <option value="full_only">Full Profiles Only ({fullProfilesCount})</option>
                   <option value="basic_only">Basic Directory Listings ({basicCount})</option>
+                  <option value="fresher">Fresher and intern roles ({fresherCount})</option>
                   <option value="live_ats">ATS Catalog ({liveCount})</option>
                   <option value="benchmarks">Reference profiles ({cleanCompanies.length - liveCount})</option>
                 </select>
@@ -508,6 +513,18 @@ Include:
                   }`}
                 >
                   Basic Directory ({basicCount})
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={depthFilter === 'fresher'}
+                  onClick={() => setDepthFilter(depthFilter === 'fresher' ? 'All' : 'fresher')}
+                  className={`px-3 py-1 rounded text-[11px] font-bold uppercase transition-all cursor-pointer border ${
+                    depthFilter === 'fresher'
+                      ? 'bg-sky/15 text-sky border-sky'
+                      : 'bg-black text-sky/90 border-sky/40 hover:border-sky'
+                  }`}
+                >
+                  Fresher &amp; intern ({fresherCount})
                 </button>
                 <button
                   type="button"
@@ -577,19 +594,10 @@ Include:
                   .sort((a, b) => skillCounts[b] - skillCounts[a])
                   .slice(0, 3);
 
-                const lowerResume = (resumeText || '').toLowerCase();
-                const matchedCount = topSkills.filter(s => lowerResume.includes(s)).length;
-                const missingSkills = topSkills.filter(s => !lowerResume.includes(s));
-                const fitLevel = !resumeText.trim()
-                  ? 'Ready to Scan'
-                  : matchedCount >= 2
-                  ? 'Strong Fit'
-                  : matchedCount === 1
-                  ? 'Moderate Fit'
-                  : 'Growth Opportunity';
-                const biggestGap = !resumeText.trim()
-                  ? null
-                  : missingSkills[0] || null;
+                const missingSkills = topSkills.filter(sk => !resumeNames(resumeText, sk, formatCompetencyName(sk)));
+                const shownCount = topSkills.length - missingSkills.length;
+                const fresherRoles = depthFilter === 'fresher' ? fresherCompanyRoles(company.roles || []) : [];
+                const liveFresher = fresherRoles.filter(r => r.isLiveVerified).length;
 
                 return (
                   <Link
@@ -660,24 +668,16 @@ Include:
                             {topSkills.map(formatCompetencyName).join(', ') || 'General Engineering'}
                           </span>
                         </div>
-                        <div className="flex items-center justify-between">
-                          <span className="text-silver font-bold uppercase tracking-[1px] text-[10px]">Fit Level:</span>
-                          <span className={`font-bold uppercase tracking-[1px] text-[10px] ${
-                            fitLevel === 'Strong Fit'
-                              ? 'text-volt'
-                              : fitLevel === 'Moderate Fit'
-                              ? 'text-pale-yellow'
-                              : 'text-silver'
-                          }`}>
-                            {fitLevel}
-                          </span>
-                        </div>
-                        {biggestGap && (
-                          <div className="flex items-center justify-between pt-1 border-t border-charcoal">
-                            <span className="text-silver font-bold uppercase tracking-[1px] text-[10px]">Key Gap:</span>
-                            <span className="font-bold text-danger uppercase tracking-[1px] text-[10px]">
-                              {formatCompetencyName(biggestGap)}
-                            </span>
+                        {topSkills.length > 0 && (
+                          <div className="flex items-center justify-between">
+                            <span className="text-silver font-bold uppercase tracking-[1px] text-[10px]">Named in your resume:</span>
+                            <span className="font-bold text-white text-[11px]">{shownCount} of {topSkills.length}</span>
+                          </div>
+                        )}
+                        {missingSkills.length > 0 && (
+                          <div className="flex items-center justify-between gap-3 pt-1 border-t border-charcoal">
+                            <span className="text-silver font-bold uppercase tracking-[1px] text-[10px] shrink-0">Not named:</span>
+                            <span className="text-silver text-[11px] truncate">{missingSkills.map(formatCompetencyName).join(', ')}</span>
                           </div>
                         )}
                       </div>
@@ -698,7 +698,9 @@ Include:
                     {/* View Roles Affordance */}
                     <div className="pt-3 border-t border-charcoal flex items-center justify-between text-xs font-semibold text-white group-hover:text-volt transition-colors">
                       <span className="text-silver text-[11px] font-mono">
-                        {company.roles.length} Roles available
+                        {depthFilter === 'fresher'
+                          ? `${fresherRoles.length + (company.roles || []).filter(r => r.isCampusProgram).length} fresher or intern${liveFresher ? ` · ${liveFresher} live now` : ''}`
+                          : `${company.roles.length} Roles available`}
                       </span>
                       <span className="inline-flex items-center gap-1 uppercase tracking-[1px] font-bold text-[11px]">
                         View Roles

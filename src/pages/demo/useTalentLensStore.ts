@@ -7,6 +7,7 @@ import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import type { AnalysisResult } from './talentLensEngine';
 import type { Company, Role } from './talentLensData';
+import { roleKey } from './engine/roleOrder';
 
 let _companiesResolver: (() => Company[]) | null = null;
 export function setCompaniesResolver(resolver: () => Company[]) {
@@ -52,6 +53,8 @@ export interface TalentLensState {
   selectedCompanyId: string | null;
   selectedRole: Role | null;
   selectedRoleTitle: string | null;
+  /** Tells apart two openings that share a title. */
+  selectedRoleKey: string | null;
   result: AnalysisResult | null;
   step: 1 | 2 | 3;
 
@@ -89,6 +92,7 @@ export const useTalentLensStore = create<TalentLensState>()(
       selectedCompanyId: null,
       selectedRole: null,
       selectedRoleTitle: null,
+      selectedRoleKey: null,
       result: null,
       step: 1,
 
@@ -122,12 +126,14 @@ export const useTalentLensStore = create<TalentLensState>()(
             company && state.selectedCompanyId === company.id
               ? state.selectedRoleTitle
               : null,
+          selectedRoleKey: company && state.selectedCompanyId === company.id ? state.selectedRoleKey : null,
         })),
 
       selectRole: (role: Role | null) =>
         set({
           selectedRole: role,
           selectedRoleTitle: role ? role.title : null,
+          selectedRoleKey: role ? roleKey(role) : null,
         }),
 
       setResult: (result: AnalysisResult | null) =>
@@ -144,6 +150,7 @@ export const useTalentLensStore = create<TalentLensState>()(
           selectedCompanyId: null,
           selectedRole: null,
           selectedRoleTitle: null,
+          selectedRoleKey: null,
           result: null,
           step: 1,
         }),
@@ -152,6 +159,7 @@ export const useTalentLensStore = create<TalentLensState>()(
         set({
           selectedRole: null,
           selectedRoleTitle: null,
+          selectedRoleKey: null,
           result: null,
           step: 2,
         }),
@@ -173,14 +181,14 @@ export const useTalentLensStore = create<TalentLensState>()(
       },
 
       getSelectedRole: () => {
-        const { selectedRole, selectedCompany, selectedCompanyId, selectedRoleTitle } = get();
+        const { selectedRole, selectedCompany, selectedCompanyId, selectedRoleTitle, selectedRoleKey } = get();
         if (selectedRole) return selectedRole;
         if (!selectedCompanyId || !selectedRoleTitle) return null;
         const company =
           selectedCompany ||
           (_companiesResolver ? _companiesResolver().find((c) => c.id === selectedCompanyId) : null);
         if (!company) return null;
-        return company.roles.find((r) => r.title === selectedRoleTitle) || null;
+        return company.roles.find((r) => roleKey(r) === selectedRoleKey) || company.roles.find((r) => r.title === selectedRoleTitle) || null;
       },
     }),
     {
@@ -204,6 +212,7 @@ export const useTalentLensStore = create<TalentLensState>()(
         depthFilter: s.depthFilter,
         selectedCompanyId: s.selectedCompanyId,
         selectedRoleTitle: s.selectedRoleTitle,
+        selectedRoleKey: s.selectedRoleKey,
         result: s.result,
         step: s.step,
       }),

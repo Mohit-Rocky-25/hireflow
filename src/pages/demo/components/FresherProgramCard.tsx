@@ -5,6 +5,7 @@ import { DataBadge } from '../../../careers-core';
 import type { FresherProgram } from '../../../careers-core';
 import type { Company } from '../talentLensData';
 import { ProgramEligibilityBadge } from './ProgramEligibilityBadge';
+import { EvaluateHereButton } from './EvaluateHereButton';
 import { CompanyLogo } from '../../../components/common/CompanyLogo';
 
 export interface FresherProgramCardProps {
@@ -165,13 +166,7 @@ export function FresherProgramCard({
             ))}
           </div>
 
-          <Link
-            to={`/tools/resume-checker?company=${company.id}&role=${encodeURIComponent(prog.roleTitle)}&program=${encodeURIComponent(prog.id)}`}
-            onClick={(e) => e.stopPropagation()}
-            className="text-xs font-bold text-volt hover:text-white uppercase tracking-wider inline-flex items-center gap-1 transition-colors"
-          >
-            Scan in ATS Roaster
-          </Link>
+          <EvaluateHereButton onEvaluate={onRunAnalysis} analyzing={analyzing} disabled={!resumeText.trim()} />
         </div>
       </div>
 

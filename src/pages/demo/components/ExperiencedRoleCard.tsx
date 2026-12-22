@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { Check, AlertTriangle, ChevronRight } from 'lucide-react';
 import type { Company, Role } from '../talentLensData';
 import { CompanyLogo } from '../../../components/common/CompanyLogo';
+import { EvaluateHereButton } from './EvaluateHereButton';
 import { DataProvenanceModal } from '../../../components/common/DataProvenanceModal';
 
 export interface ExperiencedRoleCardProps {
@@ -98,7 +99,7 @@ export function ExperiencedRoleCard({
         </div>
       </button>
 
-      {isSelected && role.isLiveVerified && <LivePostingFacts role={role} company={company} />}
+      {isSelected && role.isLiveVerified && <LivePostingFacts role={role} company={company} resumeText={resumeText} analyzing={analyzing} onRunAnalysis={onRunAnalysis} />}
 
       {/* Expanded JD Details */}
       {isSelected && !role.isLiveVerified && (role as any).fullText && (
@@ -129,13 +130,7 @@ export function ExperiencedRoleCard({
               >
                 Copy JD
               </button>
-              <Link
-                to={`/tools/resume-checker?company=${company.id}&role=${encodeURIComponent(role.title)}`}
-                onClick={(e) => e.stopPropagation()}
-                className="px-3.5 py-1.5 bg-black hover:border-white/50 border border-white/25 !text-white rounded text-xs font-bold uppercase tracking-wider transition-colors flex items-center gap-1"
-              >
-                Scan in ATS Roaster
-              </Link>
+              <EvaluateHereButton onEvaluate={onRunAnalysis} analyzing={analyzing} disabled={!resumeText.trim()} />
             </div>
           </div>
 
@@ -254,7 +249,13 @@ export function ExperiencedRoleCard({
  * A live opening: HireFlow shows only facts read from the posting and its own summary.
  * The employer's full wording stays on their job board, one click away.
  */
-function LivePostingFacts({ role, company }: { role: Role; company: Company }) {
+function LivePostingFacts({
+  role,
+  company,
+  resumeText,
+  analyzing,
+  onRunAnalysis,
+}: Pick<ExperiencedRoleCardProps, 'role' | 'company' | 'resumeText' | 'analyzing' | 'onRunAnalysis'>) {
   const lines: string[] = (role as any).requiredQualifications || [];
   return (
     <div className="mt-2.5 p-5 sm:p-6 bg-black rounded-xl border border-charcoal animate-fade-in text-left" onClick={(e) => e.stopPropagation()}>
@@ -271,12 +272,7 @@ function LivePostingFacts({ role, company }: { role: Role; company: Company }) {
               Read the full posting on {company.name}&apos;s site
             </a>
           )}
-          <Link
-            to={`/tools/resume-checker?company=${company.id}&role=${encodeURIComponent(role.title)}`}
-            className="px-3.5 py-1.5 bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 rounded text-xs font-bold"
-          >
-            Scan in ATS Roaster
-          </Link>
+          <EvaluateHereButton onEvaluate={onRunAnalysis} analyzing={analyzing} disabled={!resumeText.trim()} />
         </div>
       </div>
       {lines.length > 0 ? (
