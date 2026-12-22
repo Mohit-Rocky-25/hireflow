@@ -1363,7 +1363,7 @@
       "sources": [
         {
           "title": "Compound v2 Documentation (borrow index, liquidation)",
-          "url": "https://docs.compound.finance/v2/",
+          "url": "https://docs.compound.xyz/v2/",
           "publisher": "Compound Labs",
           "type": "official-docs",
           "checkedAt": "",
@@ -1385,7 +1385,7 @@
         "sources": [
           {
             "title": "Compound v2 Documentation (borrow index, liquidation)",
-            "url": "https://docs.compound.finance/v2/",
+            "url": "https://docs.compound.xyz/v2/",
             "publisher": "Compound Labs",
             "type": "official-docs",
             "checkedAt": "",
@@ -2547,10 +2547,10 @@
       "howThisMirrorsIt": "You rebuild the pipeline of a real scripting language: Pratt parser, compiler to bytecode, and a stack VM with closures, as in Lua and clox. You leave out a garbage collector tuned for production, a JIT and a standard library.",
       "sources": [
         {
-          "title": "Crafting Interpreters (Robert Nystrom, free online book)",
-          "url": "https://craftinginterpreters.com/",
+          "title": "munificent/craftinginterpreters (source of the Crafting Interpreters book: jlox and clox)",
+          "url": "https://github.com/munificent/craftinginterpreters",
           "publisher": "Robert Nystrom",
-          "type": "course",
+          "type": "project-repo",
           "checkedAt": "",
           "httpStatus": 0
         },
@@ -2569,10 +2569,10 @@
         "concept": "Pratt parsing with correct precedence and associativity, plus useful error messages with line and column",
         "sources": [
           {
-            "title": "Crafting Interpreters (Robert Nystrom, free online book)",
-            "url": "https://craftinginterpreters.com/",
+            "title": "munificent/craftinginterpreters (source of the Crafting Interpreters book: jlox and clox)",
+            "url": "https://github.com/munificent/craftinginterpreters",
             "publisher": "Robert Nystrom",
-            "type": "course",
+            "type": "project-repo",
             "checkedAt": "",
             "httpStatus": 0
           }
@@ -2595,10 +2595,10 @@
         "concept": "Compiling if/else and loops to bytecode with correct forward jump patching",
         "sources": [
           {
-            "title": "Crafting Interpreters (Robert Nystrom, free online book)",
-            "url": "https://craftinginterpreters.com/",
+            "title": "munificent/craftinginterpreters (source of the Crafting Interpreters book: jlox and clox)",
+            "url": "https://github.com/munificent/craftinginterpreters",
             "publisher": "Robert Nystrom",
-            "type": "course",
+            "type": "project-repo",
             "checkedAt": "",
             "httpStatus": 0
           }
@@ -4030,10 +4030,10 @@
           "httpStatus": 0
         },
         {
-          "title": "CMU 15-445/645: Database Systems",
-          "url": "https://15445.courses.cs.cmu.edu/",
-          "publisher": "Carnegie Mellon University",
-          "type": "course",
+          "title": "cmu-db/bustub (teaching database system for the CMU 15-445 database systems course)",
+          "url": "https://github.com/cmu-db/bustub",
+          "publisher": "Carnegie Mellon University Database Group",
+          "type": "project-repo",
           "checkedAt": "",
           "httpStatus": 0
         },
@@ -4065,10 +4065,10 @@
         "concept": "Buffer pool correctness",
         "sources": [
           {
-            "title": "CMU 15-445/645: Database Systems",
-            "url": "https://15445.courses.cs.cmu.edu/",
-            "publisher": "Carnegie Mellon University",
-            "type": "course",
+            "title": "cmu-db/bustub (teaching database system for the CMU 15-445 database systems course)",
+            "url": "https://github.com/cmu-db/bustub",
+            "publisher": "Carnegie Mellon University Database Group",
+            "type": "project-repo",
             "checkedAt": "",
             "httpStatus": 0
           }
@@ -5227,7 +5227,7 @@
       "sources": [
         {
           "title": "The technology behind GitHub's new code search (GitHub Blog)",
-          "url": "https://github.blog/engineering/architecture-optimization/the-technology-behind-githubs-new-code-search/",
+          "url": "https://blog.github.com/engineering/architecture-optimization/the-technology-behind-githubs-new-code-search/",
           "publisher": "GitHub",
           "type": "engineering-blog",
           "checkedAt": "",
@@ -5283,7 +5283,7 @@
         "sources": [
           {
             "title": "Reciprocal Rank Fusion outperforms Condorcet and individual rank learning methods (Cormack et al., SIGIR 2009)",
-            "url": "https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf",
+            "url": "https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf",
             "publisher": "University of Waterloo",
             "type": "paper",
             "checkedAt": "",
@@ -6738,7 +6738,7 @@
       "sources": [
         {
           "title": "How we built it: Stripe Radar (Stripe Engineering)",
-          "url": "https://stripe.com/blog/how-we-built-it-stripe-radar",
+          "url": "https://stripe.dev/blog/how-we-built-it-stripe-radar",
           "publisher": "Stripe",
           "type": "engineering-blog",
           "checkedAt": "",
@@ -12189,7 +12189,7 @@
         "sources": [
           {
             "title": "Timeouts, retries, and backoff with jitter (Amazon Builders' Library)",
-            "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+            "url": "https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter",
             "publisher": "Amazon Web Services (Builders' Library)",
             "type": "engineering-blog",
             "checkedAt": "",
@@ -12760,10 +12760,10 @@
           "httpStatus": 0
         },
         {
-          "title": "The Log: What every software engineer should know about real-time data (LinkedIn Engineering)",
-          "url": "https://engineering.linkedin.com/distributed-systems/log-what-every-software-engineer-should-know-about-real-time-datas-unifying",
-          "publisher": "LinkedIn Engineering",
-          "type": "engineering-blog",
+          "title": "Apache Kafka Documentation: Persistence (the log on the filesystem)",
+          "url": "https://kafka.apache.org/documentation/#design_filesystem",
+          "publisher": "Apache Software Foundation",
+          "type": "official-docs",
           "checkedAt": "",
           "httpStatus": 0
         }
@@ -13660,10 +13660,10 @@
           "httpStatus": 0
         },
         {
-          "title": "Bloc library documentation",
-          "url": "https://bloclibrary.dev/",
+          "title": "felangel/bloc (Bloc state management library for Flutter)",
+          "url": "https://github.com/felangel/bloc",
           "publisher": "Bloc",
-          "type": "official-docs",
+          "type": "project-repo",
           "checkedAt": "",
           "httpStatus": 0
         },
@@ -13708,10 +13708,10 @@
         "concept": "Keeping BLoC states small and testable while the UI stays responsive",
         "sources": [
           {
-            "title": "Bloc library documentation",
-            "url": "https://bloclibrary.dev/",
+            "title": "felangel/bloc (Bloc state management library for Flutter)",
+            "url": "https://github.com/felangel/bloc",
             "publisher": "Bloc",
-            "type": "official-docs",
+            "type": "project-repo",
             "checkedAt": "",
             "httpStatus": 0
           }
@@ -14272,9 +14272,9 @@
           "httpStatus": 0
         },
         {
-          "title": "Firebase Cloud Messaging: About FCM messages (priority and collapse keys)",
-          "url": "https://firebase.google.com/docs/cloud-messaging/concept-options",
-          "publisher": "Google",
+          "title": "Amazon SNS: What is Amazon SNS (push, SMS and email fan-out)",
+          "url": "https://docs.aws.amazon.com/sns/latest/dg/welcome.html",
+          "publisher": "Amazon Web Services",
           "type": "official-docs",
           "checkedAt": "",
           "httpStatus": 0
@@ -15778,10 +15778,10 @@
           "httpStatus": 0
         },
         {
-          "title": "Kademlia: A Peer-to-peer Information System Based on the XOR Metric",
-          "url": "https://pdos.csail.mit.edu/~petar/papers/maymounkov-kademlia-lncs.pdf",
-          "publisher": "MIT PDOS",
-          "type": "paper",
+          "title": "libp2p Kademlia DHT specification",
+          "url": "https://github.com/libp2p/specs/tree/master/kad-dht",
+          "publisher": "libp2p (Protocol Labs)",
+          "type": "spec-rfc",
           "checkedAt": "",
           "httpStatus": 0
         }
@@ -15792,10 +15792,10 @@
         "concept": "Implementing Kademlia routing (XOR distance, k-buckets, iterative lookups) correctly over unreliable UDP",
         "sources": [
           {
-            "title": "Kademlia: A Peer-to-peer Information System Based on the XOR Metric",
-            "url": "https://pdos.csail.mit.edu/~petar/papers/maymounkov-kademlia-lncs.pdf",
-            "publisher": "MIT PDOS",
-            "type": "paper",
+            "title": "libp2p Kademlia DHT specification",
+            "url": "https://github.com/libp2p/specs/tree/master/kad-dht",
+            "publisher": "libp2p (Protocol Labs)",
+            "type": "spec-rfc",
             "checkedAt": "",
             "httpStatus": 0
           }
@@ -16958,7 +16958,7 @@
       "Distributed Systems"
     ],
     "realWorldAnchor": {
-      "system": "Raft-based replicated key-value stores (etcd), as taught in MIT's distributed systems course",
+      "system": "Raft-based replicated key-value stores (etcd)",
       "howThisMirrorsIt": "You rebuild the consensus core of etcd: leader election, log replication with fast backtracking and durable state before replying. You leave out membership changes, snapshots over the network and a production API.",
       "sources": [
         {
@@ -16978,10 +16978,10 @@
           "httpStatus": 0
         },
         {
-          "title": "MIT 6.5840 (6.824): Distributed Systems",
-          "url": "https://pdos.csail.mit.edu/6.824/",
-          "publisher": "MIT PDOS",
-          "type": "course",
+          "title": "The Raft Consensus Algorithm",
+          "url": "https://raft.github.io/",
+          "publisher": "Raft project",
+          "type": "official-docs",
           "checkedAt": "",
           "httpStatus": 0
         }
@@ -17315,7 +17315,7 @@
         "sources": [
           {
             "title": "Reciprocal Rank Fusion outperforms Condorcet and individual rank learning methods (Cormack et al., SIGIR 2009)",
-            "url": "https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf",
+            "url": "https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf",
             "publisher": "University of Waterloo",
             "type": "paper",
             "checkedAt": "",
@@ -19684,14 +19684,6 @@
           "type": "project-repo",
           "checkedAt": "",
           "httpStatus": 0
-        },
-        {
-          "title": "Introduction to Information Retrieval (Manning, Raghavan, Schütze)",
-          "url": "https://nlp.stanford.edu/IR-book/",
-          "publisher": "Stanford NLP Group",
-          "type": "course",
-          "checkedAt": "",
-          "httpStatus": 0
         }
       ]
     },
@@ -19700,10 +19692,10 @@
         "concept": "Designing posting lists that store document IDs, term frequencies and positions compactly (delta + varint)",
         "sources": [
           {
-            "title": "Introduction to Information Retrieval (Manning, Raghavan, Schütze)",
-            "url": "https://nlp.stanford.edu/IR-book/",
-            "publisher": "Stanford NLP Group",
-            "type": "course",
+            "title": "quickwit-oss/tantivy (full-text search engine library in Rust)",
+            "url": "https://github.com/quickwit-oss/tantivy",
+            "publisher": "Quickwit",
+            "type": "project-repo",
             "checkedAt": "",
             "httpStatus": 0
           }
@@ -21792,14 +21784,6 @@
           "httpStatus": 0
         },
         {
-          "title": "Forecasting at Scale (Taylor and Letham)",
-          "url": "https://peerj.com/preprints/3190/",
-          "publisher": "PeerJ Preprints",
-          "type": "paper",
-          "checkedAt": "",
-          "httpStatus": 0
-        },
-        {
           "title": "Forecasting: Principles and Practice, 3rd ed. (Hyndman and Athanasopoulos)",
           "url": "https://otexts.com/fpp3/",
           "publisher": "OTexts",
@@ -22448,7 +22432,7 @@
         "sources": [
           {
             "title": "Timeouts, retries, and backoff with jitter (Amazon Builders' Library)",
-            "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+            "url": "https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter",
             "publisher": "Amazon Web Services (Builders' Library)",
             "type": "engineering-blog",
             "checkedAt": "",
@@ -26226,10 +26210,10 @@
           "httpStatus": 0
         },
         {
-          "title": "Crafting Interpreters (Robert Nystrom, free online book)",
-          "url": "https://craftinginterpreters.com/",
+          "title": "munificent/craftinginterpreters (source of the Crafting Interpreters book: jlox and clox)",
+          "url": "https://github.com/munificent/craftinginterpreters",
           "publisher": "Robert Nystrom",
-          "type": "course",
+          "type": "project-repo",
           "checkedAt": "",
           "httpStatus": 0
         }
@@ -26240,10 +26224,10 @@
         "concept": "Handling operator precedence (NOT > AND > OR, comparisons above logic) and parentheses correctly in the parser",
         "sources": [
           {
-            "title": "Crafting Interpreters (Robert Nystrom, free online book)",
-            "url": "https://craftinginterpreters.com/",
+            "title": "munificent/craftinginterpreters (source of the Crafting Interpreters book: jlox and clox)",
+            "url": "https://github.com/munificent/craftinginterpreters",
             "publisher": "Robert Nystrom",
-            "type": "course",
+            "type": "project-repo",
             "checkedAt": "",
             "httpStatus": 0
           }
@@ -28786,7 +28770,7 @@
         },
         {
           "title": "Reciprocal Rank Fusion outperforms Condorcet and individual rank learning methods (Cormack et al., SIGIR 2009)",
-          "url": "https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf",
+          "url": "https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf",
           "publisher": "University of Waterloo",
           "type": "paper",
           "checkedAt": "",
@@ -28834,7 +28818,7 @@
         "sources": [
           {
             "title": "Reciprocal Rank Fusion outperforms Condorcet and individual rank learning methods (Cormack et al., SIGIR 2009)",
-            "url": "https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf",
+            "url": "https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf",
             "publisher": "University of Waterloo",
             "type": "paper",
             "checkedAt": "",
@@ -33561,7 +33545,7 @@
         "sources": [
           {
             "title": "Timeouts, retries, and backoff with jitter (Amazon Builders' Library)",
-            "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+            "url": "https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter",
             "publisher": "Amazon Web Services (Builders' Library)",
             "type": "engineering-blog",
             "checkedAt": "",
@@ -33866,7 +33850,7 @@
         "sources": [
           {
             "title": "Fairness in multi-tenant systems (Amazon Builders' Library)",
-            "url": "https://aws.amazon.com/builders-library/fairness-in-multi-tenant-systems/",
+            "url": "https://builder.aws.com/content/3Eupj3d2bo4fEvlzYbICMZNhQ3B/fairness-in-multi-tenant-systems",
             "publisher": "Amazon Web Services (Builders' Library)",
             "type": "engineering-blog",
             "checkedAt": "",
@@ -40272,7 +40256,7 @@
         "sources": [
           {
             "title": "Implementing health checks (Amazon Builders' Library)",
-            "url": "https://aws.amazon.com/builders-library/implementing-health-checks/",
+            "url": "https://builder.aws.com/content/3Ev53O39izHCtWLzp4XU6t8PC1O/implementing-health-checks",
             "publisher": "Amazon Web Services (Builders' Library)",
             "type": "engineering-blog",
             "checkedAt": "",
@@ -40285,7 +40269,7 @@
         "sources": [
           {
             "title": "Implementing health checks (Amazon Builders' Library)",
-            "url": "https://aws.amazon.com/builders-library/implementing-health-checks/",
+            "url": "https://builder.aws.com/content/3Ev53O39izHCtWLzp4XU6t8PC1O/implementing-health-checks",
             "publisher": "Amazon Web Services (Builders' Library)",
             "type": "engineering-blog",
             "checkedAt": "",
@@ -45869,10 +45853,10 @@
         "concept": "False sharing between top and bottom indices and between workers' deques",
         "sources": [
           {
-            "title": "cppreference: std::memory_order",
-            "url": "https://en.cppreference.com/w/cpp/atomic/memory_order",
-            "publisher": "cppreference.com",
-            "type": "official-docs",
+            "title": "crossbeam-rs/crossbeam (Chase-Lev deque with cache padding against false sharing)",
+            "url": "https://github.com/crossbeam-rs/crossbeam",
+            "publisher": "crossbeam project",
+            "type": "project-repo",
             "checkedAt": "",
             "httpStatus": 0
           }
@@ -46126,10 +46110,10 @@
           "httpStatus": 0
         },
         {
-          "title": "CMU 15-445/645: Database Systems",
-          "url": "https://15445.courses.cs.cmu.edu/",
-          "publisher": "Carnegie Mellon University",
-          "type": "course",
+          "title": "cmu-db/bustub (teaching database system for the CMU 15-445 database systems course)",
+          "url": "https://github.com/cmu-db/bustub",
+          "publisher": "Carnegie Mellon University Database Group",
+          "type": "project-repo",
           "checkedAt": "",
           "httpStatus": 0
         }
@@ -46166,10 +46150,10 @@
         "concept": "Pinning",
         "sources": [
           {
-            "title": "CMU 15-445/645: Database Systems",
-            "url": "https://15445.courses.cs.cmu.edu/",
-            "publisher": "Carnegie Mellon University",
-            "type": "course",
+            "title": "cmu-db/bustub (teaching database system for the CMU 15-445 database systems course)",
+            "url": "https://github.com/cmu-db/bustub",
+            "publisher": "Carnegie Mellon University Database Group",
+            "type": "project-repo",
             "checkedAt": "",
             "httpStatus": 0
           }
@@ -50919,14 +50903,6 @@
           "type": "engineering-blog",
           "checkedAt": "",
           "httpStatus": 0
-        },
-        {
-          "title": "The USE Method (Brendan Gregg)",
-          "url": "https://www.brendangregg.com/usemethod.html",
-          "publisher": "Brendan Gregg",
-          "type": "engineering-blog",
-          "checkedAt": "",
-          "httpStatus": 0
         }
       ]
     },
@@ -51968,7 +51944,7 @@
         "sources": [
           {
             "title": "Implementing health checks (Amazon Builders' Library)",
-            "url": "https://aws.amazon.com/builders-library/implementing-health-checks/",
+            "url": "https://builder.aws.com/content/3Ev53O39izHCtWLzp4XU6t8PC1O/implementing-health-checks",
             "publisher": "Amazon Web Services (Builders' Library)",
             "type": "engineering-blog",
             "checkedAt": "",
@@ -52180,8 +52156,8 @@
           "httpStatus": 0
         },
         {
-          "title": "PagerDuty Incident Response Documentation",
-          "url": "https://response.pagerduty.com/",
+          "title": "PagerDuty Incident Response Guide",
+          "url": "https://docs.pagerduty.com/ops-guides/incident-response-guide",
           "publisher": "PagerDuty",
           "type": "official-docs",
           "checkedAt": "",
@@ -53703,7 +53679,7 @@
         "sources": [
           {
             "title": "Using load shedding to avoid overload (Amazon Builders' Library)",
-            "url": "https://aws.amazon.com/builders-library/using-load-shedding-to-avoid-overload/",
+            "url": "https://builder.aws.com/content/3Eun1EEyX6p2e3VYNyRLSJzLuMV/using-load-shedding-to-avoid-overload",
             "publisher": "Amazon Web Services (Builders' Library)",
             "type": "engineering-blog",
             "checkedAt": "",
@@ -61022,7 +60998,7 @@
         },
         {
           "title": "Timeouts, retries, and backoff with jitter (Amazon Builders' Library)",
-          "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+          "url": "https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter",
           "publisher": "Amazon Web Services (Builders' Library)",
           "type": "engineering-blog",
           "checkedAt": "",
@@ -61057,7 +61033,7 @@
         "sources": [
           {
             "title": "Timeouts, retries, and backoff with jitter (Amazon Builders' Library)",
-            "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+            "url": "https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter",
             "publisher": "Amazon Web Services (Builders' Library)",
             "type": "engineering-blog",
             "checkedAt": "",
@@ -61790,10 +61766,10 @@
           "httpStatus": 0
         },
         {
-          "title": "CMU 15-445/645: Database Systems",
-          "url": "https://15445.courses.cs.cmu.edu/",
-          "publisher": "Carnegie Mellon University",
-          "type": "course",
+          "title": "cmu-db/bustub (teaching database system for the CMU 15-445 database systems course)",
+          "url": "https://github.com/cmu-db/bustub",
+          "publisher": "Carnegie Mellon University Database Group",
+          "type": "project-repo",
           "checkedAt": "",
           "httpStatus": 0
         }
@@ -61830,10 +61806,10 @@
         "concept": "Keeping plan enumeration fast for 4–6 table joins",
         "sources": [
           {
-            "title": "CMU 15-445/645: Database Systems",
-            "url": "https://15445.courses.cs.cmu.edu/",
-            "publisher": "Carnegie Mellon University",
-            "type": "course",
+            "title": "cmu-db/bustub (teaching database system for the CMU 15-445 database systems course)",
+            "url": "https://github.com/cmu-db/bustub",
+            "publisher": "Carnegie Mellon University Database Group",
+            "type": "project-repo",
             "checkedAt": "",
             "httpStatus": 0
           }
