@@ -7,7 +7,7 @@
 import React, { useState } from 'react';
 import { X, ExternalLink } from 'lucide-react';
 import type { EvidenceRef } from '../schema/types';
-import { CAMPUS_FACTS_NOTE, STATUTORY_RULES_NOTE, confirmationFor, isEvidenceVerified } from '../dataStatus';
+import { STATUTORY_RULES_NOTE, confirmationFor, isEvidenceVerified } from '../dataStatus';
 
 interface EvidenceChipProps {
   evidence?: EvidenceRef;
@@ -32,7 +32,6 @@ export const EvidenceChip: React.FC<EvidenceChipProps> = ({ evidence, label }) =
   // Data that was never confirmed on an official page shows no quote, no date and no
   // "official" link: only what is known about it (see ../dataStatus.ts).
   if (!isEvidenceVerified(evidence.subjectId, evidence.rowId)) {
-    const note = evidence.subjectId?.startsWith('govt-') ? STATUTORY_RULES_NOTE : CAMPUS_FACTS_NOTE;
     return (
       <div className="relative inline-block text-left">
         <button
@@ -54,7 +53,7 @@ export const EvidenceChip: React.FC<EvidenceChipProps> = ({ evidence, label }) =
                   <X className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
               </div>
-              <p className="mt-2 leading-relaxed text-foreground">{note}</p>
+              <p className="mt-2 leading-relaxed text-foreground">{STATUTORY_RULES_NOTE}</p>
             </div>
           </>
         )}

@@ -25,7 +25,7 @@ export function tabFor(pathname: string): AppTab['id'] | null {
   if (p === '/') return 'home';
   if (under(p, '/tools/resume-checker')) return 'check';
   if (under(p, '/demo')) return 'companies';
-  if (['/tools/career-path', '/tools/pathways', '/tools/build-briefs', '/tools/credential-engine'].some((b) => under(p, b))) return 'career';
+  if (['/tools/career-path', '/tools/offer-calculator', '/tools/cgpa-calculator', '/tools/build-briefs', '/tools/credential-engine'].some((b) => under(p, b))) return 'career';
   if (['/you', '/my-space', '/tools', '/data', '/history', '/jd-library', '/methodology', '/privacy', '/terms', '/login', '/register'].some((b) => under(p, b))) return 'you';
   return null;
 }
@@ -45,8 +45,7 @@ export function upFrom(pathname: string, search: string): string {
   const p = clean(pathname);
   if (search && search !== '?') return p;
   if (p.startsWith('/demo/')) return '/demo';
-  if (/^\/tools\/(pathways|build-briefs|credential-engine)$/.test(p)) return '/tools/career-path';
-  if (/^\/tools\/pathways\/program\//.test(p)) return '/tools/pathways';
+  if (/^\/tools\/(offer-calculator|cgpa-calculator|build-briefs|credential-engine)$/.test(p)) return '/tools/career-path';
   if (['/my-space', '/tools', '/data', '/history', '/jd-library', '/methodology', '/privacy', '/terms', '/login', '/register'].includes(p)) return '/you';
   const up = p.split('/').slice(0, -1).join('/');
   return up === '' || up === '/tools' ? '/' : up;
@@ -68,11 +67,9 @@ const TITLES: ReadonlyArray<[RegExp, string]> = [
   [/^\/tools\/build-briefs\/method/, 'How we check projects'],
   [/^\/tools\/build-briefs/, 'Projects to build'],
   [/^\/tools\/credential-engine/, 'Courses and programs'],
-  [/^\/tools\/pathways\/program/, 'Campus program'],
-  [/^\/tools\/pathways\/plan/, 'Action plan'],
-  [/^\/tools\/pathways\/offers/, 'Offer calculator'],
-  [/^\/tools\/pathways\/about-data/, 'About this data'],
-  [/^\/tools\/pathways/, 'Campus programs'],
+  [/^\/tools\/offer-calculator\/rules/, 'Rules used'],
+  [/^\/tools\/offer-calculator/, 'Offer calculator'],
+  [/^\/tools\/cgpa-calculator/, 'CGPA calculator'],
   [/^\/tools$/, 'All tools'],
   [/^\/my-space/, 'My Space'],
   [/^\/data/, 'Your data'],

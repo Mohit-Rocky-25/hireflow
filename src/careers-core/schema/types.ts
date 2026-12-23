@@ -215,6 +215,8 @@ export interface FresherProgram {
     equivalenceLevelId: string | null;
   };
   competencyProfile: Record<string, 'expert' | 'strong' | 'working'>;
+  /** Skill topics HireFlow compares a resume with; its own list, not the employer's. */
+  skillTopics?: string[];
   derivedFrom: 'official-jd' | 'program-page' | 'role-family-default';
   trajectory: TrajectoryStep[];
   status: 'active' | 'limited' | 'discontinued' | 'unverified';

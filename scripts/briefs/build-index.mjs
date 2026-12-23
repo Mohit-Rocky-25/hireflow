@@ -62,11 +62,17 @@ export function toIndex(briefs) {
   });
 }
 
+/** Step titles of each brief, so a suggestion can say which step fits a job post without the full catalogue. */
+export function toSteps(briefs) {
+  return Object.fromEntries(briefs.map((b) => [b.id, (b.milestones || []).map((m) => m.title)]));
+}
+
 const isDirectRun =
   process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;
 
 if (isDirectRun) {
   const full = JSON.parse(readFileSync('src/data/suite/project-briefs.json', 'utf8'));
   writeFileSync('src/data/suite/project-briefs.index.json', JSON.stringify(toIndex(full)) + '\n');
+  writeFileSync('src/data/suite/project-briefs.steps.json', JSON.stringify(toSteps(full)) + '\n');
   console.log(`Wrote ${full.length} brief summaries.`);
 }

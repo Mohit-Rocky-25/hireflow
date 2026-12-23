@@ -19,6 +19,7 @@ import {
   SlidersHorizontal,
 } from 'lucide-react';
 import { PhoneHead } from '../../mobile/PhoneHead';
+import { LatestJobSuggestions } from '../../suggest/LatestJobSuggestions';
 import { PublicNavbar } from '../../../components/common/PublicNavbar';
 import { CertificationsTab } from './components/CertificationsTab';
 import { EventsTab } from './components/EventsTab';
@@ -252,7 +253,9 @@ export function CredentialOpportunityEnginePage() {
         </div>
 
         {/* Tab Content Display */}
-        <div className="pt-2">
+        <div className="pt-2 space-y-8">
+          {activeTab === 'certifications' && !searchParam && <LatestJobSuggestions show={['learning']} />}
+          {activeTab === 'open_source' && <LatestJobSuggestions show={['openSource']} />}
           {activeTab === 'certifications' && (
             <CertificationsTab
               onSelectOpportunity={handleOpenOpportunity}

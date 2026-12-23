@@ -1,3 +1,4 @@
+import { coursesAndOpenSource } from '@/features/suggest/doc';
 import { v6HeadlineText, v6Markdown } from './v6Content';
 import { generateAtsRoasterReport } from './exportAtsReport';
 import { runAtsEngine } from '@/features/ats/engine';
@@ -197,8 +198,7 @@ export function generateMarkdownDossier(model: DossierModel): string {
       lines.push(`Targeted production-grade portfolio projects designed to close your identified competency gaps:`);
       lines.push(``);
       for (const [idx, p] of model.projectDrops.entries()) {
-        const diffStr = String(p.difficulty || 'Intermediate').toUpperCase();
-        lines.push(`#### Project Drop ${idx + 1}: ${p.title} (${p.domain || 'Engineering'} • ${diffStr} • ~${p.estimatedHours || 20} hrs)`);
+        lines.push(`#### Project Drop ${idx + 1}: ${p.title}${p.domain ? ` (${[p.domain, String(p.difficulty || '').toUpperCase(), p.estimatedHours ? `~${p.estimatedHours} hrs` : ''].filter(Boolean).join(' • ')})` : ''}`);
         if (p.whyThisProject) {
           lines.push(`- **Why this project**: ${p.whyThisProject}`);
         }
@@ -213,6 +213,8 @@ export function generateMarkdownDossier(model: DossierModel): string {
         lines.push(``);
       }
     }
+    const more = model.suggestions ? coursesAndOpenSource(model.suggestions) : [];
+    if (more.length) lines.push(`#### Certificates and open source for this job`, ...more.map((x) => `- ${x}`), ``);
 
     lines.push(`---`);
     lines.push(`### Cryptographic Integrity Hashes`);
@@ -263,7 +265,7 @@ export function generateMarkdownDossier(model: DossierModel): string {
       lines.push(`---`);
       lines.push(`## ATS Resume Roaster — Fit Report`);
       lines.push(``);
-      lines.push(...v6Markdown(model.v6));
+      lines.push(...v6Markdown(model.v6, model.suggestions));
     }
     if (!model.v6) {
     lines.push(`---`);

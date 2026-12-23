@@ -1,9 +1,8 @@
 // ============================================================
-// Pathways Architecture — Route 4: Offer Evaluator Page
-// Wireframe C13 Screen 4. Zero component arithmetic (Constitution E6).
+// Offer calculator (/tools/offer-calculator). Zero component arithmetic (Constitution E6).
 // ============================================================
 
-import { CAMPUS_FACTS_NOTE, CAMPUS_FACTS_VERIFIED, STATUTORY_RULES_NOTE, STATUTORY_RULES_VERIFIED } from '../dataStatus';
+import { STATUTORY_RULES_NOTE, STATUTORY_RULES_VERIFIED } from '../dataStatus';
 import { UnverifiedBanner } from '../components/UnverifiedBanner';
 import React, { useState, useMemo } from 'react';
 import { PhoneHead } from '../../features/mobile/PhoneHead';
@@ -141,10 +140,10 @@ export const OfferEvaluatorPage: React.FC = () => {
 
           <div className="flex items-center gap-2">
             <Link
-              to="/tools/pathways"
+              to="/tools/cgpa-calculator"
               className="px-3 py-2 rounded-lg bg-near-black hover:bg-hover-gray border border-border-default text-xs font-mono text-foreground transition-colors"
             >
-              Radar
+              CGPA calculator
             </Link>
             <button
               onClick={() => setShowCompareModal(true)}

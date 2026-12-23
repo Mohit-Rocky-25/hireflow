@@ -452,6 +452,24 @@ export function CareerPathHub() {
             </div>
           </div>
         </section>
+
+        <section aria-labelledby="calculators-heading" className="mt-16">
+          <h2 id="calculators-heading" className="text-3xl text-white">Calculators</h2>
+          <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
+            {[
+              { to: '/tools/cgpa-calculator', name: 'CGPA calculator', text: 'What you need to average in the semesters left to reach a cut-off.' },
+              { to: '/tools/offer-calculator', name: 'Offer calculator', text: 'An estimated monthly take-home from any CTC, and two offers side by side.' },
+            ].map((c) => (
+              <Link key={c.to} to={c.to} className="group flex items-center justify-between gap-6 rounded-lg border border-charcoal bg-near-black p-7 transition-colors hover:border-silver">
+                <span>
+                  <span className="block text-lg font-bold text-white">{c.name}</span>
+                  <span className="mt-1 block text-[15px] leading-relaxed text-silver">{c.text}</span>
+                </span>
+                <ArrowRight className="h-5 w-5 shrink-0 text-silver transition-transform group-hover:translate-x-1" aria-hidden="true" />
+              </Link>
+            ))}
+          </div>
+        </section>
       </div>
     </div>
   );

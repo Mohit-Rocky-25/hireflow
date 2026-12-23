@@ -20,7 +20,7 @@ parameters the engine uses.
 |---|---|
 | [`ats/`](ats/), [`ats-engine/`](ats-engine/), [`scoring/`](scoring/) | Evidence engine, scoring construct and validity notes (written for V5; V6 behaviour is in `src/features/ats/v6/` and `/methodology`) |
 | [`parsing/`](parsing/), [`skills/`](skills/), [`matching/`](matching/) | Resume parsing and skill-matching baselines |
-| [`pathways/`](pathways/) | Campus programs: constitution, spec, fact ledger and fetch log |
+| [`pathways/`](pathways/) | Offer calculator rules: ledger and fetch log. The campus programs described in the older files were removed on 23 Dec 2026 |
 | [`companies-100/`](companies-100/), [`careers/`](careers/) | Company catalogue research and build logs |
 | [`briefs/`](briefs/) | Build Briefs corpus, lint baselines and verification kits |
 | [`design/`](design/) | Design system, typography and layout tokens |

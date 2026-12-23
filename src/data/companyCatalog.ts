@@ -12731,11 +12731,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Software Engineer II (Entry L3) (Google Software Engineer (University Graduate))",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "Google Software Engineer (University Graduate) — Official national campus recruitment track for Google. Assessment via Google Online Challenge (GOC). Package: ₹25 - ₹35 LPA. Selection: Google Online Challenge (GOC) -> Technical Interview 1: Data Structures & Algorithms -> Technical Interview 2: Graph Theory & Optimization -> Technical Interview 3: Dynamic Programming & Recursion -> Googleyness & Leadership.",
-        "aboutRole": "Official campus recruitment track for Google. Google Engineering Residency / Noogler Orientation with assigned host and mentor.",
-        "compensation": "₹25 - ₹35 LPA",
-        "location": "Bengaluru, Hyderabad (Offices & Client Locations)",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at Google. HireFlow has not confirmed its pay, cut-offs or rounds, so check Google's own page.",
+        "compensation": "Not confirmed",
+        "location": "India",
         "competencies": [
           "dsa",
           "java",
@@ -12744,17 +12743,12 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "communication"
         ],
         "responsibilities": [
-          "Google Online Challenge (GOC) (coding): Evaluates DSA (Hard Dynamic Programming, Trees, Graphs, Strings) (60 mins, hard difficulty)",
-          "Technical Interview 1: Data Structures & Algorithms (technical): Evaluates Algorithmic problem solving, Time & Space complexity analysis (45 mins, hard difficulty)",
-          "Technical Interview 2: Graph Theory & Optimization (technical): Evaluates Shortest paths, Union-find, Topological sort, Edge cases (45 mins, hard difficulty)",
-          "Technical Interview 3: Dynamic Programming & Recursion (technical): Evaluates State space reduction, Bitmask DP, Tree DP (45 mins, hard difficulty)"
+          "DSA (Hard Dynamic Programming, Trees, Graphs, Strings)",
+          "Algorithmic problem solving, Time & Space complexity analysis",
+          "Shortest paths, Union-find, Topological sort, Edge cases",
+          "State space reduction, Bitmask DP, Tree DP"
         ],
-        "requiredQualifications": [
-          "Premier engineering institutes (IITs, NITs, BITS, IIITs) and top finalists in Google Girl Hackathon / Code Jam archives.",
-          "Eligible Degrees: B.Tech, B.E., M.Tech, Dual Degree, PhD",
-          "Eligible Branches: CSE, IT, AIML, AIDS, ECE, MNC",
-          "Backlog Policy: Zero active backlogs"
-        ]
+        "requiredQualifications": []
       }
     ]
   },
@@ -13361,11 +13355,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Software Engineer (Level 59) (Microsoft Software Engineer (University Grad))",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "Microsoft Software Engineer (University Grad) — Official national campus recruitment track for Microsoft. Assessment via Microsoft Online Assessment. Package: ₹24 - ₹32 LPA. Selection: Online Coding Assessment (3 Problems) -> Technical Interview 1: Problem Solving -> Technical Interview 2: Algorithms & Core Systems -> AA (As-Appropriate) / Hiring Manager Round.",
-        "aboutRole": "Official campus recruitment track for Microsoft. Microsoft Aspire global early-in-career onboarding experience.",
-        "compensation": "₹24 - ₹32 LPA",
-        "location": "Bengaluru, Hyderabad, Noida (Offices & Client Locations)",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at Microsoft. HireFlow has not confirmed its pay, cut-offs or rounds, so check Microsoft's own page.",
+        "compensation": "Not confirmed",
+        "location": "India",
         "competencies": [
           "dsa",
           "java",
@@ -13373,17 +13366,12 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "communication"
         ],
         "responsibilities": [
-          "Online Coding Assessment (3 Problems) (coding): Evaluates DSA (DP, Graphs, Trees, Strings), Time complexity analysis (90 mins, hard difficulty)",
-          "Technical Interview 1: Problem Solving (technical): Evaluates Algorithmic problem solving, In-place data structures (45 mins, hard difficulty)",
-          "Technical Interview 2: Algorithms & Core Systems (technical): Evaluates Tree algorithms, Concurrency, Operating systems (45 mins, hard difficulty)",
-          "AA (As-Appropriate) / Hiring Manager Round (managerial): Evaluates Growth mindset, System design fundamentals, Cultural alignment (45 mins, medium difficulty)"
+          "DSA (DP, Graphs, Trees, Strings)",
+          "Time complexity analysis",
+          "Algorithmic problem solving, In-place data structures",
+          "Tree algorithms, Concurrency, Operating systems"
         ],
-        "requiredQualifications": [
-          "Premier technology colleges nationwide.",
-          "Eligible Degrees: B.Tech, B.E., M.Tech, Dual Degree",
-          "Eligible Branches: CSE, IT, AIML, AIDS, ECE",
-          "Backlog Policy: Zero active backlogs"
-        ]
+        "requiredQualifications": []
       }
     ]
   },
@@ -15376,11 +15364,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Software Development Engineer I (L4) (Amazon SDE-1 Campus Hiring)",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "Amazon SDE-1 Campus Hiring — Official national campus recruitment track for Amazon. Assessment via Amazon Online Assessment (OA1 & OA2). Package: ₹22 - ₹30 LPA. Selection: Amazon Online Assessment (OA1: Code Debugging + Coding) -> Amazon OA2: Work Style Simulation & Reasoning -> Technical Loop 1: Data Structures & Algorithms -> Technical Loop 2: LLD & Bar Raiser.",
-        "aboutRole": "Official campus recruitment track for Amazon. Amazon internal development onboarding with designated SDE-2 mentor.",
-        "compensation": "₹22 - ₹30 LPA",
-        "location": "Bengaluru, Hyderabad, Chennai, Delhi NCR (Offices & Client Locations)",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at Amazon. HireFlow has not confirmed its pay, cut-offs or rounds, so check Amazon's own page.",
+        "compensation": "Not confirmed",
+        "location": "India",
         "competencies": [
           "dsa",
           "java",
@@ -15389,17 +15376,12 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "communication"
         ],
         "responsibilities": [
-          "Amazon Online Assessment (OA1: Code Debugging + Coding) (coding): Evaluates Debugging 7 logic bugs, 2 coding problems on arrays/strings (70 mins, medium difficulty)",
-          "Amazon OA2: Work Style Simulation & Reasoning (aptitude): Evaluates Amazon Leadership Principles scenario test, Logical reasoning (90 mins, medium difficulty)",
-          "Technical Loop 1: Data Structures & Algorithms (technical): Evaluates Trees, Graphs, Dynamic Programming, LP questions (60 mins, hard difficulty)",
-          "Technical Loop 2: LLD & Bar Raiser (technical): Evaluates Object-oriented design (SOLID), Concurrency, Deep LP probe (60 mins, hard difficulty)"
+          "Debugging 7 logic bugs",
+          "2 coding problems on arrays/strings",
+          "Amazon Leadership Principles scenario test",
+          "Logical reasoning"
         ],
-        "requiredQualifications": [
-          "Top tier campuses across India and Amazon WoW qualifiers.",
-          "Eligible Degrees: B.Tech, B.E., M.Tech, MCA",
-          "Eligible Branches: CSE, IT, AIML, AIDS, ECE",
-          "Backlog Policy: Zero active backlogs"
-        ]
+        "requiredQualifications": []
       }
     ]
   },
@@ -15691,11 +15673,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Software Engineer (Entry E3) (Meta Software Engineer (University Grad))",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "Meta Software Engineer (University Grad) — Official national campus recruitment track for Meta. Assessment via Meta Online Assessment (CodeSignal). Package: ₹28 - ₹38 LPA. Selection: Meta Online Coding Assessment (CodeSignal) -> Technical Interview 1: Data Structures & Algorithms -> Technical Interview 2: Problem Solving & Edge Cases -> Behavioral & Meta Values Interview.",
-        "aboutRole": "Official campus recruitment track for Meta. Meta Bootcamp intensive onboarding.",
-        "compensation": "₹28 - ₹38 LPA",
-        "location": "Bengaluru, Gurugram (Offices & Client Locations)",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at Meta. HireFlow has not confirmed its pay, cut-offs or rounds, so check Meta's own page.",
+        "compensation": "Not confirmed",
+        "location": "India",
         "competencies": [
           "dsa",
           "python",
@@ -15704,17 +15685,12 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "communication"
         ],
         "responsibilities": [
-          "Meta Online Coding Assessment (CodeSignal) (coding): Evaluates DSA (Hard Dynamic Programming, Trees, Graph algorithms) (70 mins, hard difficulty)",
-          "Technical Interview 1: Data Structures & Algorithms (technical): Evaluates Speed and precision in solving 2 algorithmic problems (45 mins, hard difficulty)",
-          "Technical Interview 2: Problem Solving & Edge Cases (technical): Evaluates Optimized coding under strict constraints (45 mins, hard difficulty)",
-          "Behavioral & Meta Values Interview (managerial): Evaluates Move fast, Focus on long term impact, Build awesome things (45 mins, medium difficulty)"
+          "DSA (Hard Dynamic Programming, Trees, Graph algorithms)",
+          "Speed and precision in solving 2 algorithmic problems",
+          "Optimized coding under strict constraints",
+          "Move fast, Focus on long term impact, Build awesome things"
         ],
-        "requiredQualifications": [
-          "Top tier campuses across India.",
-          "Eligible Degrees: B.Tech, B.E., M.Tech, PhD",
-          "Eligible Branches: CSE, IT, AIML, AIDS, ECE",
-          "Backlog Policy: Zero active backlogs"
-        ]
+        "requiredQualifications": []
       }
     ]
   },
@@ -16006,11 +15982,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Software Engineer (ICT2) (Apple Software Engineer (Early Career))",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "Apple Software Engineer (Early Career) — Official national campus recruitment track for Apple. Assessment via Apple Coding Assessment. Package: ₹24 - ₹34 LPA. Selection: Coding Assessment -> Technical Round 1: Problem Solving -> Technical Round 2: Core Engineering & Systems -> Apple Culture & Quality Bar.",
-        "aboutRole": "Official campus recruitment track for Apple. Apple engineering orientation and security onboarding in Bengaluru / Hyderabad.",
-        "compensation": "₹24 - ₹34 LPA",
-        "location": "Bengaluru, Hyderabad (Offices & Client Locations)",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at Apple. HireFlow has not confirmed its pay, cut-offs or rounds, so check Apple's own page.",
+        "compensation": "Not confirmed",
+        "location": "India",
         "competencies": [
           "dsa",
           "swift",
@@ -16019,17 +15994,12 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "communication"
         ],
         "responsibilities": [
-          "Coding Assessment (coding): Evaluates DSA (DP, Graphs, Trees, Strings), Time complexity analysis (90 mins, hard difficulty)",
-          "Technical Round 1: Problem Solving (technical): Evaluates Algorithmic optimization, Clean code (60 mins, hard difficulty)",
-          "Technical Round 2: Core Engineering & Systems (technical): Evaluates Concurrency, Memory management, Low-level system concepts (60 mins, hard difficulty)",
-          "Apple Culture & Quality Bar (managerial): Evaluates Attention to detail, User privacy, Quality obsession (45 mins, medium difficulty)"
+          "DSA (DP, Graphs, Trees, Strings)",
+          "Time complexity analysis",
+          "Algorithmic optimization, Clean code",
+          "Concurrency, Memory management, Low-level system concepts"
         ],
-        "requiredQualifications": [
-          "Premier technology campuses across India.",
-          "Eligible Degrees: B.Tech, B.E., M.Tech",
-          "Eligible Branches: CSE, IT, AIML, AIDS, ECE",
-          "Backlog Policy: Zero active backlogs"
-        ]
+        "requiredQualifications": []
       }
     ]
   },
@@ -16348,11 +16318,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Software Development Engineer I (Flipkart SDE-1 Campus Hiring)",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "Flipkart SDE-1 Campus Hiring — Official national campus recruitment track for Flipkart. Assessment via Flipkart GRiD / HackerEarth Assessment. Package: ₹18 - ₹26 LPA. Selection: Online Coding Assessment (Flipkart GRiD / Campus) -> Machine Coding Round (LLD) -> DSA Problem Solving & CS Fundamentals -> Hiring Manager & Culture Fitment.",
-        "aboutRole": "Official campus recruitment track for Flipkart. Flipkart Engineering Bootcamp followed by integration into core commerce/logistics squads.",
-        "compensation": "₹18 - ₹26 LPA",
-        "location": "Bengaluru (Offices & Client Locations)",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at Flipkart. HireFlow has not confirmed its pay, cut-offs or rounds, so check Flipkart's own page.",
+        "compensation": "Not confirmed",
+        "location": "India",
         "competencies": [
           "dsa",
           "java",
@@ -16361,17 +16330,12 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "communication"
         ],
         "responsibilities": [
-          "Online Coding Assessment (Flipkart GRiD / Campus) (coding): Evaluates Hard DSA (Graphs, Dynamic Programming, Segment Trees), Algorithmic efficiency (90 mins, hard difficulty)",
-          "Machine Coding Round (LLD) (coding): Evaluates Low-level design of clean, modular, extensible object-oriented systems (e.g. In-memory Cache, Snake & Ladder, Ride Sharing) (120 mins, hard difficulty)",
-          "DSA Problem Solving & CS Fundamentals (technical): Evaluates Complex algorithmic challenges, OS concurrency, DBMS indexing (60 mins, hard difficulty)",
-          "Hiring Manager & Culture Fitment (managerial): Evaluates Customer first mindset, Bias for action, Ownership (45 mins, medium difficulty)"
+          "Hard DSA (Graphs, Dynamic Programming, Segment Trees)",
+          "Algorithmic efficiency",
+          "Low-level design of clean, modular, extensible object-oriented systems (e.g. In-memory Cache, Snake & Ladder, Ride Sharing)",
+          "Complex algorithmic challenges"
         ],
-        "requiredQualifications": [
-          "Premier campus visits and open national qualifiers via Flipkart GRiD hackathon.",
-          "Eligible Degrees: B.Tech, B.E., M.Tech, Dual Degree",
-          "Eligible Branches: CSE, IT, AIML, AIDS, ECE",
-          "Backlog Policy: Zero active backlogs permitted"
-        ]
+        "requiredQualifications": []
       }
     ]
   },
@@ -16662,11 +16626,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Software Development Engineer I (Zomato SDE-1 Campus Hiring)",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "Zomato SDE-1 Campus Hiring — Official national campus recruitment track for Zomato. Assessment via Zomato Coding Assessment. Package: ₹16 - ₹22 LPA. Selection: Coding Assessment (3 Problems) -> Technical Round 1: Algorithms & Data Structures -> Technical Round 2: Practical Coding & Systems -> Founder / Leadership Alignment.",
-        "aboutRole": "Official campus recruitment track for Zomato. Immediate deployment into fast-paced engineering squads in Gurugram.",
-        "compensation": "₹16 - ₹22 LPA",
-        "location": "Gurugram (Offices & Client Locations)",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at Zomato. HireFlow has not confirmed its pay, cut-offs or rounds, so check Zomato's own page.",
+        "compensation": "Not confirmed",
+        "location": "India",
         "competencies": [
           "dsa",
           "golang",
@@ -16675,17 +16638,12 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "communication"
         ],
         "responsibilities": [
-          "Coding Assessment (3 Problems) (coding): Evaluates DSA (Dynamic Programming, Graph algorithms, Hash maps), Clean code (90 mins, hard difficulty)",
-          "Technical Round 1: Algorithms & Data Structures (technical): Evaluates Algorithmic optimization, Time/space trade-offs (60 mins, hard difficulty)",
-          "Technical Round 2: Practical Coding & Systems (technical): Evaluates Real-world API building, Concurrency, Caching with Redis (60 mins, hard difficulty)",
-          "Founder / Leadership Alignment (managerial): Evaluates Extreme ownership, Speed of execution, High bar for quality (45 mins, medium difficulty)"
+          "DSA (Dynamic Programming, Graph algorithms, Hash maps)",
+          "Clean code",
+          "Algorithmic optimization, Time/space trade-offs",
+          "Real-world API building, Concurrency, Caching with Redis"
         ],
-        "requiredQualifications": [
-          "Top tier campuses; strong emphasis on fast execution.",
-          "Eligible Degrees: B.Tech, B.E., M.Tech",
-          "Eligible Branches: CSE, IT, AIML, AIDS, ECE",
-          "Backlog Policy: Zero active backlogs"
-        ]
+        "requiredQualifications": []
       }
     ]
   },
@@ -17035,11 +16993,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Software Development Engineer I (Razorpay SDE-1 Campus Hiring)",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "Razorpay SDE-1 Campus Hiring — Official national campus recruitment track for Razorpay. Assessment via Razorpay HackerRank Challenge. Package: ₹18 - ₹24 LPA. Selection: Coding Assessment -> Technical Round 1: DSA Deep Dive -> Technical Round 2: LLD & Core Engineering -> Culture & Hiring Manager Round.",
-        "aboutRole": "Official campus recruitment track for Razorpay. Payment infrastructure and financial security onboarding in Bengaluru.",
-        "compensation": "₹18 - ₹24 LPA",
-        "location": "Bengaluru (Offices & Client Locations)",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at Razorpay. HireFlow has not confirmed its pay, cut-offs or rounds, so check Razorpay's own page.",
+        "compensation": "Not confirmed",
+        "location": "India",
         "competencies": [
           "dsa",
           "golang",
@@ -17048,17 +17005,12 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "communication"
         ],
         "responsibilities": [
-          "Coding Assessment (coding): Evaluates DSA (DP, Graph, Trees, Trie), Algorithmic efficiency (90 mins, hard difficulty)",
-          "Technical Round 1: DSA Deep Dive (technical): Evaluates Problem solving, Space and time complexity optimization (60 mins, hard difficulty)",
-          "Technical Round 2: LLD & Core Engineering (technical): Evaluates Object-oriented design patterns, Database transactions, Idempotency basics (60 mins, hard difficulty)",
-          "Culture & Hiring Manager Round (managerial): Evaluates Razorpay values (Think Differently, Deliver Customer Delight, Extreme Ownership) (45 mins, medium difficulty)"
+          "DSA (DP, Graph, Trees, Trie)",
+          "Algorithmic efficiency",
+          "Problem solving, Space and time complexity optimization",
+          "Object-oriented design patterns, Database transactions, Idempotency basics"
         ],
-        "requiredQualifications": [
-          "Premier technology colleges across India.",
-          "Eligible Degrees: B.Tech, B.E., M.Tech",
-          "Eligible Branches: CSE, IT, AIML, AIDS, ECE",
-          "Backlog Policy: Zero active backlogs"
-        ]
+        "requiredQualifications": []
       }
     ]
   },
@@ -17350,11 +17302,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Software Engineer (PhonePe Software Engineer University Grad)",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "PhonePe Software Engineer University Grad — Official national campus recruitment track for PhonePe. Assessment via PhonePe Coding Assessment (DoSelect / HackerRank). Package: ₹20 - ₹26 LPA. Selection: Coding Assessment -> Technical Round 1: DSA & Problem Solving -> Technical Round 2: Architecture & Concurrency -> Leadership & Engineering Culture.",
-        "aboutRole": "Official campus recruitment track for PhonePe. High-throughput payment switch engineering boot camp in Bengaluru.",
-        "compensation": "₹20 - ₹26 LPA",
-        "location": "Bengaluru, Pune (Offices & Client Locations)",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at PhonePe. HireFlow has not confirmed its pay, cut-offs or rounds, so check PhonePe's own page.",
+        "compensation": "Not confirmed",
+        "location": "India",
         "competencies": [
           "dsa",
           "java",
@@ -17363,17 +17314,12 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "communication"
         ],
         "responsibilities": [
-          "Coding Assessment (coding): Evaluates DSA (Advanced DP, Graph, Trie, Heap), Math & Number theory (90 mins, hard difficulty)",
-          "Technical Round 1: DSA & Problem Solving (technical): Evaluates Algorithmic optimization, Time and space complexity trade-offs (60 mins, hard difficulty)",
-          "Technical Round 2: Architecture & Concurrency (technical): Evaluates Multi-threading, Distributed messaging (Kafka), Relational databases (60 mins, hard difficulty)",
-          "Leadership & Engineering Culture (managerial): Evaluates Scale, Resilience under billions of transactions, Ownership (45 mins, medium difficulty)"
+          "DSA (Advanced DP, Graph, Trie, Heap)",
+          "Math & Number theory",
+          "Algorithmic optimization, Time and space complexity trade-offs",
+          "Multi-threading, Distributed messaging (Kafka), Relational databases"
         ],
-        "requiredQualifications": [
-          "Premier technology campuses (IITs, NITs, BITS, top state colleges).",
-          "Eligible Degrees: B.Tech, B.E., M.Tech",
-          "Eligible Branches: CSE, IT, AIML, AIDS, ECE",
-          "Backlog Policy: Zero active backlogs"
-        ]
+        "requiredQualifications": []
       }
     ]
   },
@@ -17710,11 +17656,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Software Development Engineer I (Swiggy SDE-1 Campus Hiring)",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "Swiggy SDE-1 Campus Hiring — Official national campus recruitment track for Swiggy. Assessment via Swiggy Online Assessment (HackerRank). Package: ₹16 - ₹22 LPA. Selection: Online Coding Challenge -> Machine Coding / Problem Solving Round -> Core CS & Problem Solving Round -> Hiring Manager & Cultural Fit.",
-        "aboutRole": "Official campus recruitment track for Swiggy. Remote-first engineering team onboarding with mentorship pairing.",
-        "compensation": "₹16 - ₹22 LPA",
-        "location": "Bengaluru, Remote (Offices & Client Locations)",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at Swiggy. HireFlow has not confirmed its pay, cut-offs or rounds, so check Swiggy's own page.",
+        "compensation": "Not confirmed",
+        "location": "India",
         "competencies": [
           "dsa",
           "golang",
@@ -17723,17 +17668,12 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "communication"
         ],
         "responsibilities": [
-          "Online Coding Challenge (coding): Evaluates DSA (Graphs, Dynamic Programming, Arrays, Trees), Complexity optimization (90 mins, hard difficulty)",
-          "Machine Coding / Problem Solving Round (coding): Evaluates Clean code, Design patterns, Modular backend component implementation (90 mins, hard difficulty)",
-          "Core CS & Problem Solving Round (technical): Evaluates Algorithms, Multithreading, Relational & NoSQL databases (60 mins, hard difficulty)",
-          "Hiring Manager & Cultural Fit (managerial): Evaluates Swiggy values (Consumer First, Never Settle), Resilience (45 mins, medium difficulty)"
+          "DSA (Graphs, Dynamic Programming, Arrays, Trees)",
+          "Complexity optimization",
+          "Clean code, Design patterns, Modular backend component implementation",
+          "Algorithms, Multithreading, Relational & NoSQL databases"
         ],
-        "requiredQualifications": [
-          "Premier engineering campuses across India.",
-          "Eligible Degrees: B.Tech, B.E., M.Tech",
-          "Eligible Branches: CSE, IT, AIML, AIDS, ECE",
-          "Backlog Policy: Zero active backlogs"
-        ]
+        "requiredQualifications": []
       }
     ]
   },
@@ -18044,11 +17984,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Software Engineer (CRED Software Engineer Campus Hiring)",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "CRED Software Engineer Campus Hiring — Official national campus recruitment track for CRED. Assessment via CRED HackerRank Challenge. Package: ₹24 - ₹32 LPA. Selection: Coding Assessment -> Machine Coding Round -> Technical Round 2: Core Architecture & Craftsmanship -> Culture & Craft Alignment.",
-        "aboutRole": "Official campus recruitment track for CRED. Direct mentorship under principal engineers in Bengaluru.",
-        "compensation": "₹24 - ₹32 LPA",
-        "location": "Bengaluru (Offices & Client Locations)",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at CRED. HireFlow has not confirmed its pay, cut-offs or rounds, so check CRED's own page.",
+        "compensation": "Not confirmed",
+        "location": "India",
         "competencies": [
           "dsa",
           "golang",
@@ -18057,17 +17996,12 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "communication"
         ],
         "responsibilities": [
-          "Coding Assessment (coding): Evaluates DSA (Hard Dynamic Programming, Graph algorithms, Bitwise manipulations), Clean code (90 mins, hard difficulty)",
-          "Machine Coding Round (coding): Evaluates End-to-end design and coding of a modular backend service with concurrency & caching (120 mins, hard difficulty)",
-          "Technical Round 2: Core Architecture & Craftsmanship (technical): Evaluates Distributed systems primitives, Database internals, Microservice communication (60 mins, hard difficulty)",
-          "Culture & Craft Alignment (managerial): Evaluates Obsession with craft, Taste in product design, High individual ownership (45 mins, hard difficulty)"
+          "DSA (Hard Dynamic Programming, Graph algorithms, Bitwise manipulations)",
+          "Clean code",
+          "End-to-end design and coding of a modular backend service with concurrency & caching",
+          "Distributed systems primitives, Database internals, Microservice communication"
         ],
-        "requiredQualifications": [
-          "Top premier institutions (IITs, BITS, top NITs); extreme emphasis on product taste.",
-          "Eligible Degrees: B.Tech, B.E., M.Tech",
-          "Eligible Branches: CSE, IT, AIML, AIDS, ECE",
-          "Backlog Policy: Zero active backlogs"
-        ]
+        "requiredQualifications": []
       }
     ]
   },
@@ -19170,11 +19104,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Assistant Systems Engineer (TCS Ninja Hiring)",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "TCS Ninja Hiring — Official national campus recruitment track for TCS. Assessment via TCS iON Platform (National Qualifier Test — strictly proctored: disabled copy-paste, per-section locked timers, negative marking on cognitive sub-sections). Package: ₹3.4 - ₹3.6 LPA. Selection: TCS NQT Cognitive Assessment -> TCS NQT Programming Logic & Hands-on Coding -> Technical & HR Interview.",
-        "aboutRole": "Official campus recruitment track for TCS. TCS Xplore Pre-Onboarding Foundation: Mandatory Coursework & Proctored Assessment (CPA). Scoring >80% unlocks early joining priority (Batch A July) and ₹40,000–₹60,000 one-time incentive; failure to pass delays joining window by 3–6 months. Followed by 3-month Initial Learning Program (ILP) at TCS Trivandrum / virtual.",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at TCS, described on its own page.",
         "compensation": "₹3.4 - ₹3.6 LPA",
-        "location": "Bengaluru, Chennai, Hyderabad, Pune (Offices & Client Locations)",
+        "location": "India",
         "competencies": [
           "dsa",
           "java",
@@ -19182,25 +19115,25 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "communication"
         ],
         "responsibilities": [
-          "TCS NQT Cognitive Assessment (aptitude): Evaluates Numerical Ability, Verbal Ability, Reasoning Ability (75 mins, medium difficulty)",
-          "TCS NQT Programming Logic & Hands-on Coding (coding): Evaluates C/C++/Java/Python basics, Strings, arrays, basic algorithms (45 mins, easy difficulty)",
-          "Technical & HR Interview (technical): Evaluates Core CS subjects, Project discussion, Willingness to relocate (30 mins, medium difficulty)"
+          "Numerical Ability",
+          "Verbal Ability",
+          "Reasoning Ability",
+          "C/C++/Java/Python basics"
         ],
         "requiredQualifications": [
-          "Standard 60% / 6.0 CGPA throughout 10th, 12th, and graduation without active backlogs.",
-          "Eligible Degrees: B.Tech, B.E., MCA, M.Tech, M.Sc",
-          "Eligible Branches: CSE, IT, ECE, EEE, ME, CIVIL, MCA",
-          "Backlog Policy: No active backlogs allowed at the time of appearing"
+          "Minimum 6 CGPA or equivalent",
+          "Zero pending backlogs",
+          "Academic gap of 24 months or less",
+          "Graduating in 2024, 2025, 2026"
         ]
       },
       {
         "title": "Systems Engineer (TCS Digital Hiring)",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "TCS Digital Hiring — Official national campus recruitment track for TCS. Assessment via TCS iON Advanced (Advanced Coding in Trees, Graphs, DP — zero IDE autocomplete, strict memory/CPU limits). Package: ₹7.09 - ₹7.6 LPA. Selection: NQT Advanced Cognitive & Quantitative -> NQT Advanced Coding (2 Problems) -> Digital Technical & Design Interview.",
-        "aboutRole": "Official campus recruitment track for TCS. Fast-track Digital Onboarding: Mandatory Xplore Advanced certification. Immediate post-joining eligibility for Wings1 DCA articulation to unlock early band increments to ₹9+ LPA.",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at TCS, described on its own page.",
         "compensation": "₹7.09 - ₹7.6 LPA",
-        "location": "Bengaluru, Hyderabad, Pune, Chennai (Offices & Client Locations)",
+        "location": "India",
         "competencies": [
           "dsa",
           "java",
@@ -19210,25 +19143,25 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "communication"
         ],
         "responsibilities": [
-          "NQT Advanced Cognitive & Quantitative (aptitude): Evaluates Advanced Quantitative, Advanced Reasoning Logic (40 mins, medium difficulty)",
-          "NQT Advanced Coding (2 Problems) (coding): Evaluates Data Structures, Dynamic Programming, Graph algorithms, Time complexity optimization (90 mins, hard difficulty)",
-          "Digital Technical & Design Interview (technical): Evaluates System architecture basics, Full stack project deep dive, Cloud/AI fundamentals (45 mins, hard difficulty)"
+          "Advanced Quantitative",
+          "Advanced Reasoning Logic",
+          "Data Structures",
+          "Dynamic Programming"
         ],
         "requiredQualifications": [
-          "Scored in top 10% of NQT Advanced Coding section or selected via institutional premium drives.",
-          "Eligible Degrees: B.Tech, B.E., MCA, M.Tech",
-          "Eligible Branches: CSE, IT, AIML, AIDS, ECE, EEE",
-          "Backlog Policy: Zero active backlogs permitted"
+          "Minimum 6 CGPA or equivalent",
+          "Zero pending backlogs",
+          "Academic gap of 24 months or less",
+          "Graduating in 2024, 2025, 2026"
         ]
       },
       {
         "title": "Systems Engineer (Prime Cadre) (TCS Prime Hiring)",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "TCS Prime Hiring — Official national campus recruitment track for TCS. Assessment via TCS iON Prime Tier (Elite Algorithms, System Architecture, & AI/Cloud Assessment). Package: ₹9.09 - ₹11.8 LPA. Selection: Prime Coding Challenge (HackQuest / CodeVita round) -> Prime Technical In-depth Panel.",
-        "aboutRole": "Official campus recruitment track for TCS. TCS Prime Fast-Track Acceleration: Streamlined 6-week elite bootcamp with direct deployment to TCS Research & Innovation (TRDDC) or AI Excellence Centers.",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at TCS, described on its own page.",
         "compensation": "₹9.09 - ₹11.8 LPA",
-        "location": "Bengaluru, Hyderabad, Pune, Mumbai (Offices & Client Locations)",
+        "location": "India",
         "competencies": [
           "dsa",
           "systemdesign",
@@ -19238,14 +19171,16 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "communication"
         ],
         "responsibilities": [
-          "Prime Coding Challenge (HackQuest / CodeVita round) (coding): Evaluates Advanced Competitive Programming, Trie, Segment Trees, Hard DP (120 mins, hard difficulty)",
-          "Prime Technical In-depth Panel (technical): Evaluates Distributed Systems, Research / Open Source contributions, Algorithmic efficiency (60 mins, hard difficulty)"
+          "Advanced Competitive Programming",
+          "Trie",
+          "Segment Trees",
+          "Hard DP"
         ],
         "requiredQualifications": [
-          "Reserved for elite programmers clearing the highest tier of NQT Prime or HackQuest/CodeVita.",
-          "Eligible Degrees: B.Tech, B.E., M.Tech",
-          "Eligible Branches: CSE, IT, AIML, AIDS, DS",
-          "Backlog Policy: Zero active or historical backlogs"
+          "Minimum 6 CGPA or equivalent",
+          "Zero pending backlogs",
+          "Academic gap of 24 months or less",
+          "Graduating in 2024, 2025, 2026"
         ]
       }
     ]
@@ -20061,11 +19996,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Systems Engineer (Infosys Systems Engineer Campus Hiring)",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "Infosys Systems Engineer Campus Hiring — Official national campus recruitment track for Infosys. Assessment via Infosys Springboard Assessment (Strict sectional cutoffs: Numerical Puzzle Solving, Mathematical Ability, Reasoning, Verbal, & Pseudocode analysis). Package: ₹3.6 - ₹4 LPA. Selection: Reasoning Ability & Mathematical Critical Thinking -> Pseudocode & Numerical Puzzle Solving -> Technical & HR Interview.",
-        "aboutRole": "Official campus recruitment track for Infosys. Mandatory Infosys Lex Pre-Onboarding Program: Candidates must complete self-paced Lex Foundation modules (Python, DBMS, OOP) and clear proctored readiness milestones prior to Date of Joining. Followed by residential training at Infosys Mysore campus with strict 65% qualifying exam gates (3 attempts or release).",
-        "compensation": "₹3.6 - ₹4 LPA",
-        "location": "Bengaluru, Mysuru, Pune, Hyderabad (Offices & Client Locations)",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at Infosys. HireFlow has not confirmed its pay, cut-offs or rounds, so check Infosys's own page.",
+        "compensation": "Not confirmed",
+        "location": "India",
         "competencies": [
           "dsa",
           "java",
@@ -20073,25 +20007,20 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "communication"
         ],
         "responsibilities": [
-          "Reasoning Ability & Mathematical Critical Thinking (aptitude): Evaluates Logical Reasoning, Quantitative Aptitude, Verbal Ability (60 mins, medium difficulty)",
-          "Pseudocode & Numerical Puzzle Solving (technical): Evaluates Pseudocode dry-running, Basic algorithmic puzzles (30 mins, medium difficulty)",
-          "Technical & HR Interview (technical): Evaluates Basic OOP concepts, DBMS queries, Final year project (30 mins, medium difficulty)"
+          "Logical Reasoning",
+          "Quantitative Aptitude",
+          "Verbal Ability",
+          "Pseudocode dry-running"
         ],
-        "requiredQualifications": [
-          "All engineering disciplines eligible with minimum 60% aggregate.",
-          "Eligible Degrees: B.Tech, B.E., MCA, M.Tech, M.Sc",
-          "Eligible Branches: CSE, IT, ECE, EEE, ME, CIVIL, MCA",
-          "Backlog Policy: No active backlogs allowed"
-        ]
+        "requiredQualifications": []
       },
       {
         "title": "Specialist Programmer (Infosys Specialist Programmer (HackWithInfy))",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "Infosys Specialist Programmer (HackWithInfy) — Official national campus recruitment track for Infosys. Assessment via HackWithInfy / SP Proctored Arena (HackerEarth competitive programming platform — 3 hard algorithmic problems: DP, Segment Trees, Bitmasking). Package: ₹9.5 - ₹10 LPA. Selection: HackWithInfy Round 1 (Online Coding) -> HackWithInfy Grand Finale / Technical Interview.",
-        "aboutRole": "Official campus recruitment track for Infosys. High-velocity Specialist Training at Mysore campus with focused deep dives in Distributed Systems, Generative AI, and Cloud Architecture. Immediate deployment to Global Digital Hubs.",
-        "compensation": "₹9.5 - ₹10 LPA",
-        "location": "Bengaluru, Pune, Hyderabad, Chennai (Offices & Client Locations)",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at Infosys, described on its own page.",
+        "compensation": "Not confirmed",
+        "location": "India",
         "competencies": [
           "dsa",
           "java",
@@ -20100,14 +20029,13 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "communication"
         ],
         "responsibilities": [
-          "HackWithInfy Round 1 (Online Coding) (coding): Evaluates Dynamic Programming, Graph Theory, Data Structures (Trees, Queues, Fenwick Trees) (180 mins, hard difficulty)",
-          "HackWithInfy Grand Finale / Technical Interview (technical): Evaluates Algorithmic optimization, System design, Deep dive into hackathon submissions (60 mins, hard difficulty)"
+          "Dynamic Programming",
+          "Graph Theory",
+          "Data Structures (Trees, Queues, Fenwick Trees)",
+          "Algorithmic optimization"
         ],
         "requiredQualifications": [
-          "Top finalists and qualifiers in HackWithInfy algorithmic coding contest.",
-          "Eligible Degrees: B.Tech, B.E., M.Tech, MCA",
-          "Eligible Branches: CSE, IT, AIML, AIDS, ECE",
-          "Backlog Policy: No active backlogs permitted"
+          "Graduating in 2027"
         ]
       }
     ]
@@ -20670,11 +20598,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Software Engineer I (L3) (Uber Software Engineer (University Grad))",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "Uber Software Engineer (University Grad) — Official national campus recruitment track for Uber. Assessment via Uber HackerRank Challenge. Package: ₹26 - ₹36 LPA. Selection: Coding Assessment -> Technical Round 1: Problem Solving -> Technical Round 2: Architecture & Concurrency -> Cultural Alignment / Leadership.",
-        "aboutRole": "Official campus recruitment track for Uber. Marketplace and dispatch infrastructure engineering onboarding in Bengaluru / Hyderabad.",
-        "compensation": "₹26 - ₹36 LPA",
-        "location": "Bengaluru, Hyderabad (Offices & Client Locations)",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at Uber. HireFlow has not confirmed its pay, cut-offs or rounds, so check Uber's own page.",
+        "compensation": "Not confirmed",
+        "location": "India",
         "competencies": [
           "dsa",
           "golang",
@@ -20683,17 +20610,12 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "communication"
         ],
         "responsibilities": [
-          "Coding Assessment (coding): Evaluates DSA (DP, Graph, Trees, Strings), Time complexity analysis (90 mins, hard difficulty)",
-          "Technical Round 1: Problem Solving (technical): Evaluates Data structures, Algorithm efficiency (60 mins, hard difficulty)",
-          "Technical Round 2: Architecture & Concurrency (technical): Evaluates Object-oriented design patterns, Concurrency, Caching (60 mins, hard difficulty)",
-          "Cultural Alignment / Leadership (managerial): Evaluates Go get it, Trip obsessed, Build with heart (Uber values) (45 mins, medium difficulty)"
+          "DSA (DP, Graph, Trees, Strings)",
+          "Time complexity analysis",
+          "Data structures, Algorithm efficiency",
+          "Object-oriented design patterns, Concurrency, Caching"
         ],
-        "requiredQualifications": [
-          "Premier technology campuses across India.",
-          "Eligible Degrees: B.Tech, B.E., M.Tech",
-          "Eligible Branches: CSE, IT, AIML, AIDS, ECE",
-          "Backlog Policy: Zero active backlogs"
-        ]
+        "requiredQualifications": []
       }
     ]
   },
@@ -21244,11 +21166,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Software Engineer 1 (SE1) (Adobe Software Engineer 1 (Campus))",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "Adobe Software Engineer 1 (Campus) — Official national campus recruitment track for Adobe. Assessment via Adobe Online Assessment. Package: ₹22 - ₹30 LPA. Selection: Coding Assessment -> Technical Round 1: Problem Solving -> Technical Round 2: Core Computer Science & Design -> Cultural Alignment / Leadership.",
-        "aboutRole": "Official campus recruitment track for Adobe. Noida / Bengaluru technology center onboarding.",
-        "compensation": "₹22 - ₹30 LPA",
-        "location": "Noida, Bengaluru (Offices & Client Locations)",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at Adobe. HireFlow has not confirmed its pay, cut-offs or rounds, so check Adobe's own page.",
+        "compensation": "Not confirmed",
+        "location": "India",
         "competencies": [
           "dsa",
           "java",
@@ -21257,17 +21178,12 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "communication"
         ],
         "responsibilities": [
-          "Coding Assessment (coding): Evaluates DSA (DP, Graph, Trees, Strings), Time complexity analysis (90 mins, hard difficulty)",
-          "Technical Round 1: Problem Solving (technical): Evaluates Data structures, Algorithm efficiency (60 mins, hard difficulty)",
-          "Technical Round 2: Core Computer Science & Design (technical): Evaluates OOPs, Operating systems, Multi-threading, C++/Java internals (60 mins, hard difficulty)",
-          "Cultural Alignment / Leadership (managerial): Evaluates Genuine, Exceptional, Innovative, Involved (Adobe values) (45 mins, medium difficulty)"
+          "DSA (DP, Graph, Trees, Strings)",
+          "Time complexity analysis",
+          "Data structures, Algorithm efficiency",
+          "OOPs, Operating systems, Multi-threading, C++/Java internals"
         ],
-        "requiredQualifications": [
-          "Premier technology colleges nationwide.",
-          "Eligible Degrees: B.Tech, B.E., M.Tech, Dual Degree",
-          "Eligible Branches: CSE, IT, AIML, AIDS, ECE",
-          "Backlog Policy: Zero active backlogs"
-        ]
+        "requiredQualifications": []
       }
     ]
   },
@@ -21936,11 +21852,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Software Engineer (JPMorgan Chase Software Engineer Program (SEP))",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "JPMorgan Chase Software Engineer Program (SEP) — Official national campus recruitment track for J.P. Morgan. Assessment via Code for Good Hackathon / HackerRank Assessment. Package: ₹16 - ₹20 LPA. Selection: Coding Assessment (2 Problems) -> Code for Good Hackathon / Technical Evaluation -> Behavioral & Leadership Discussion.",
-        "aboutRole": "Official campus recruitment track for J.P. Morgan. Comprehensive SEP global curriculum with continuous learning modules.",
-        "compensation": "₹16 - ₹20 LPA",
-        "location": "Bengaluru, Hyderabad, Mumbai (Offices & Client Locations)",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at J.P. Morgan. HireFlow has not confirmed its pay, cut-offs or rounds, so check J.P. Morgan's own page.",
+        "compensation": "Not confirmed",
+        "location": "India",
         "competencies": [
           "dsa",
           "java",
@@ -21949,16 +21864,12 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "communication"
         ],
         "responsibilities": [
-          "Coding Assessment (2 Problems) (coding): Evaluates DSA (Arrays, Strings, Trees, Greedy), Optimization (60 mins, medium difficulty)",
-          "Code for Good Hackathon / Technical Evaluation (project-review): Evaluates 24-hour collaborative team hackathon solving NGO/real-world challenges (1440 mins, hard difficulty)",
-          "Behavioral & Leadership Discussion (managerial): Evaluates Collaboration, Agile culture, Resilience (45 mins, medium difficulty)"
+          "DSA (Arrays, Strings, Trees, Greedy)",
+          "Optimization",
+          "24-hour collaborative team hackathon solving NGO/real-world challenges",
+          "Collaboration, Agile culture, Resilience"
         ],
-        "requiredQualifications": [
-          "Minimum 7.0 CGPA; high conversion rate from Code for Good hackathon finalists.",
-          "Eligible Degrees: B.Tech, B.E., MCA, M.Tech",
-          "Eligible Branches: CSE, IT, AIML, AIDS, ECE",
-          "Backlog Policy: No active backlogs allowed"
-        ]
+        "requiredQualifications": []
       }
     ]
   },
@@ -22786,11 +22697,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Software Development Engineer I (Meesho SDE-1 Campus Hiring)",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "Meesho SDE-1 Campus Hiring — Official national campus recruitment track for Meesho. Assessment via Meesho HackerRank Assessment. Package: ₹18 - ₹24 LPA. Selection: Coding Assessment -> Technical Round 1: Algorithms -> Technical Round 2: LLD & Core Systems -> Cultural Alignment / Leadership.",
-        "aboutRole": "Official campus recruitment track for Meesho. Direct placement into core consumer/supplier engineering pods.",
-        "compensation": "₹18 - ₹24 LPA",
-        "location": "Bengaluru (Offices & Client Locations)",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at Meesho. HireFlow has not confirmed its pay, cut-offs or rounds, so check Meesho's own page.",
+        "compensation": "Not confirmed",
+        "location": "India",
         "competencies": [
           "dsa",
           "java",
@@ -22798,17 +22708,12 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "communication"
         ],
         "responsibilities": [
-          "Coding Assessment (coding): Evaluates DSA (DP, Graphs, Trees, Strings), Time complexity analysis (90 mins, hard difficulty)",
-          "Technical Round 1: Algorithms (technical): Evaluates Problem solving, Edge case handling (60 mins, hard difficulty)",
-          "Technical Round 2: LLD & Core Systems (technical): Evaluates Object oriented principles, Database schema design, Microservices concepts (60 mins, hard difficulty)",
-          "Cultural Alignment / Leadership (managerial): Evaluates Speed over perfection, User first, Problem solving mindset (45 mins, medium difficulty)"
+          "DSA (DP, Graphs, Trees, Strings)",
+          "Time complexity analysis",
+          "Problem solving, Edge case handling",
+          "Object oriented principles, Database schema design, Microservices concepts"
         ],
-        "requiredQualifications": [
-          "Top tier campuses across India.",
-          "Eligible Degrees: B.Tech, B.E., M.Tech",
-          "Eligible Branches: CSE, IT, AIML, AIDS, ECE",
-          "Backlog Policy: Zero active backlogs"
-        ]
+        "requiredQualifications": []
       }
     ]
   },
@@ -23524,11 +23429,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Software Engineer (Freshworks Campus Software Engineer Program)",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "Freshworks Campus Software Engineer Program — Official national campus recruitment track for Freshworks. Assessment via Freshworks Online Assessment (HackerEarth). Package: ₹10 - ₹14 LPA. Selection: Coding Assessment -> Technical Round 1: Problem Solving -> Technical Round 2: Web & Database Engineering -> Cultural Alignment / Freshworks Values.",
-        "aboutRole": "Official campus recruitment track for Freshworks. Freshworks Academy SaaS product engineering training in Chennai.",
-        "compensation": "₹10 - ₹14 LPA",
-        "location": "Chennai, Bengaluru (Offices & Client Locations)",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at Freshworks. HireFlow has not confirmed its pay, cut-offs or rounds, so check Freshworks's own page.",
+        "compensation": "Not confirmed",
+        "location": "India",
         "competencies": [
           "dsa",
           "react",
@@ -23537,17 +23441,12 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "communication"
         ],
         "responsibilities": [
-          "Coding Assessment (coding): Evaluates DSA (Arrays, Strings, Recursion, Trees), Core CS fundamentals (75 mins, medium difficulty)",
-          "Technical Round 1: Problem Solving (technical): Evaluates Data structures, Time complexity, Algorithm efficiency (60 mins, medium difficulty)",
-          "Technical Round 2: Web & Database Engineering (technical): Evaluates OOPs, Relational databases, REST API design, Web fundamentals (45 mins, medium difficulty)",
-          "Cultural Alignment / Freshworks Values (managerial): Evaluates Customer empathy, Craftsmanship, Teamwork (30 mins, easy difficulty)"
+          "DSA (Arrays, Strings, Recursion, Trees)",
+          "Core CS fundamentals",
+          "Data structures, Time complexity, Algorithm efficiency",
+          "OOPs, Relational databases, REST API design, Web fundamentals"
         ],
-        "requiredQualifications": [
-          "Engineering colleges across South and West India.",
-          "Eligible Degrees: B.Tech, B.E., MCA, M.Tech",
-          "Eligible Branches: CSE, IT, AIML, AIDS, ECE",
-          "Backlog Policy: Zero active backlogs"
-        ]
+        "requiredQualifications": []
       }
     ]
   },
@@ -24107,11 +24006,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Graduate Software Engineer (P3) (Atlassian Graduate Software Engineer Program)",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "Atlassian Graduate Software Engineer Program — Official national campus recruitment track for Atlassian. Assessment via Atlassian Coding Assessment (HackerRank). Package: ₹24 - ₹32 LPA. Selection: Coding Assessment -> Technical Round 1: Problem Solving -> Technical Round 2: System Craft & Design -> Values Interview (Atlassian Core Values).",
-        "aboutRole": "Official campus recruitment track for Atlassian. Remote-first global graduate onboarding cohort.",
-        "compensation": "₹24 - ₹32 LPA",
-        "location": "Bengaluru, Remote (Offices & Client Locations)",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at Atlassian. HireFlow has not confirmed its pay, cut-offs or rounds, so check Atlassian's own page.",
+        "compensation": "Not confirmed",
+        "location": "India",
         "competencies": [
           "dsa",
           "java",
@@ -24120,17 +24018,12 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "communication"
         ],
         "responsibilities": [
-          "Coding Assessment (coding): Evaluates DSA (DP, Graph, Trees, Strings), Time complexity analysis (90 mins, hard difficulty)",
-          "Technical Round 1: Problem Solving (technical): Evaluates Data structures, Algorithm efficiency (60 mins, hard difficulty)",
-          "Technical Round 2: System Craft & Design (technical): Evaluates Object-oriented design patterns, Concurrency, Caching (60 mins, hard difficulty)",
-          "Values Interview (Atlassian Core Values) (managerial): Evaluates Open company no bullshit, Build with heart and balance (45 mins, medium difficulty)"
+          "DSA (DP, Graph, Trees, Strings)",
+          "Time complexity analysis",
+          "Data structures, Algorithm efficiency",
+          "Object-oriented design patterns, Concurrency, Caching"
         ],
-        "requiredQualifications": [
-          "Premier technology campuses across India.",
-          "Eligible Degrees: B.Tech, B.E., M.Tech",
-          "Eligible Branches: CSE, IT, AIML, AIDS, ECE",
-          "Backlog Policy: Zero active backlogs"
-        ]
+        "requiredQualifications": []
       }
     ]
   },
@@ -24944,11 +24837,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Project Engineer (Wipro Elite National Talent Hunt (NLTH))",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "Wipro Elite National Talent Hunt (NLTH) — Official national campus recruitment track for Wipro. Assessment via Wipro NLTH (AMCAT/Aon CoCubes Platform — Aptitude, Verbal, Automata Fix coding, and automated AI Written Communication evaluation). Package: ₹3.5 - ₹3.8 LPA. Selection: Aptitude & Written Communication Test -> Online Coding Challenge (2 Questions) -> Business & Technical Discussion.",
-        "aboutRole": "Official campus recruitment track for Wipro. Mandatory Wipro Velocity (Project Based Pre-skilling - PBP): Candidates must complete self-paced modules and achieve >=60% in proctored milestone assessments to receive Date of Joining. Scoring >75% qualifies candidates for Wipro Turbo upgrade test (elevation from ₹3.5 to ₹6.5 LPA).",
-        "compensation": "₹3.5 - ₹3.8 LPA",
-        "location": "Bengaluru, Hyderabad, Pune, Chennai (Offices & Client Locations)",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at Wipro. HireFlow has not confirmed its pay, cut-offs or rounds, so check Wipro's own page.",
+        "compensation": "Not confirmed",
+        "location": "India",
         "competencies": [
           "dsa",
           "java",
@@ -24956,16 +24848,12 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "communication"
         ],
         "responsibilities": [
-          "Aptitude & Written Communication Test (aptitude): Evaluates Logical Reasoning, Quantitative Ability, English Essay Writing (68 mins, easy difficulty)",
-          "Online Coding Challenge (2 Questions) (coding): Evaluates Basic programming in Java/C/C++/Python, Arrays and string manipulations (60 mins, easy difficulty)",
-          "Business & Technical Discussion (technical): Evaluates Project presentation, Basics of programming, Flexibility on domains (25 mins, medium difficulty)"
+          "Logical Reasoning",
+          "Quantitative Ability",
+          "English Essay Writing",
+          "Basic programming in Java/C/C++/Python"
         ],
-        "requiredQualifications": [
-          "All branches eligible with 60% minimum in 10th, 12th, and engineering.",
-          "Eligible Degrees: B.Tech, B.E., MCA, M.Tech",
-          "Eligible Branches: CSE, IT, ECE, EEE, ME, CIVIL",
-          "Backlog Policy: Max 1 active backlog allowed at test stage; 0 at joining"
-        ]
+        "requiredQualifications": []
       }
     ]
   },
@@ -25783,11 +25671,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Graduate Engineer Trainee (HCLTech Graduate Engineer Trainee (GET))",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "HCLTech Graduate Engineer Trainee (GET) — Official national campus recruitment track for HCLTech. Assessment via HCL First Careers Assessment. Package: ₹4.25 - ₹4.75 LPA. Selection: Aptitude & Technical MCQ Test -> Technical Interview -> HR & Fitment Discussion.",
-        "aboutRole": "Official campus recruitment track for HCLTech. Structured technical training at HCLTech campuses (Noida, Madurai, Lucknow).",
-        "compensation": "₹4.25 - ₹4.75 LPA",
-        "location": "Noida, Bengaluru, Chennai, Hyderabad (Offices & Client Locations)",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at HCLTech, described on its own page.",
+        "compensation": "Not confirmed",
+        "location": "India",
         "competencies": [
           "dsa",
           "java",
@@ -25795,16 +25682,12 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "communication"
         ],
         "responsibilities": [
-          "Aptitude & Technical MCQ Test (aptitude): Evaluates Quantitative reasoning, Logical skills, Language ability, Computer science fundamentals (60 mins, medium difficulty)",
-          "Technical Interview (technical): Evaluates Programming in C/Java/Python, Operating systems, DBMS basics (30 mins, medium difficulty)",
-          "HR & Fitment Discussion (hr): Evaluates Relocation preferences, Shift readiness (15 mins, easy difficulty)"
+          "Quantitative reasoning",
+          "Logical skills",
+          "Language ability",
+          "Computer science fundamentals"
         ],
-        "requiredQualifications": [
-          "Minimum 65% aggregate throughout academic history.",
-          "Eligible Degrees: B.Tech, B.E., MCA, M.Tech",
-          "Eligible Branches: CSE, IT, ECE, EEE, ME",
-          "Backlog Policy: No active backlogs allowed"
-        ]
+        "requiredQualifications": []
       }
     ]
   },
@@ -26624,11 +26507,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Associate Software Engineer (Tech Mahindra Associate Software Engineer (ELTP))",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "Tech Mahindra Associate Software Engineer (ELTP) — Official national campus recruitment track for Tech Mahindra. Assessment via Tech Mahindra Assessment Portal. Package: ₹3.25 - ₹4 LPA. Selection: Aptitude & English Essay Test -> Technical & Psychometric Test -> Technical & HR Interview.",
-        "aboutRole": "Official campus recruitment track for Tech Mahindra. Comprehensive ELTP classroom and lab training program with a 2-year service agreement.",
-        "compensation": "₹3.25 - ₹4 LPA",
-        "location": "Pune, Hyderabad, Bengaluru, Chennai (Offices & Client Locations)",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at Tech Mahindra. HireFlow has not confirmed its pay, cut-offs or rounds, so check Tech Mahindra's own page.",
+        "compensation": "Not confirmed",
+        "location": "India",
         "competencies": [
           "dsa",
           "java",
@@ -26636,16 +26518,12 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "communication"
         ],
         "responsibilities": [
-          "Aptitude & English Essay Test (aptitude): Evaluates Logical reasoning, Quantitative ability, Written communication (60 mins, easy difficulty)",
-          "Technical & Psychometric Test (technical): Evaluates Computer fundamentals, Personality profile assessment (45 mins, medium difficulty)",
-          "Technical & HR Interview (technical): Evaluates OOP concepts, Database basics, Project review (25 mins, medium difficulty)"
+          "Logical reasoning",
+          "Quantitative ability",
+          "Written communication",
+          "Computer fundamentals"
         ],
-        "requiredQualifications": [
-          "60% throughout 10th, 12th, and B.Tech without backlogs.",
-          "Eligible Degrees: B.Tech, B.E., MCA",
-          "Eligible Branches: CSE, IT, ECE, EEE, ME, CIVIL",
-          "Backlog Policy: No active backlogs allowed"
-        ]
+        "requiredQualifications": []
       }
     ]
   },
@@ -27461,11 +27339,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Programmer Analyst Trainee (GenC) (Cognizant GenC Campus Hiring)",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "Cognizant GenC Campus Hiring — Official national campus recruitment track for Cognizant. Assessment via Cognizant Superset / HirePro Platform (Strict webcam/audio AI proctoring, browser lockdown, quantitative + logical reasoning + coding). Package: ₹4 - ₹4.5 LPA. Selection: GenC Aptitude & Analytical Assessment -> Technical Interview -> HR & Suitability Interview.",
-        "aboutRole": "Official campus recruitment track for Cognizant. Continuous Skill Development (CSD) / Digital Nurture Pre-Joining Program: Mandatory learning path in Java/Fullstack/Cloud with weekly proctored quizzes. Candidates must maintain >=70% aggregate to maintain joining eligibility. 3-month post-joining internship/training.",
-        "compensation": "₹4 - ₹4.5 LPA",
-        "location": "Chennai, Bengaluru, Hyderabad, Pune (Offices & Client Locations)",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at Cognizant, described on its own page.",
+        "compensation": "Not confirmed",
+        "location": "India",
         "competencies": [
           "dsa",
           "java",
@@ -27473,25 +27350,20 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "communication"
         ],
         "responsibilities": [
-          "GenC Aptitude & Analytical Assessment (aptitude): Evaluates Quantitative Reasoning, Logical Analysis, Verbal Skills (70 mins, easy difficulty)",
-          "Technical Interview (technical): Evaluates Core OOP concepts, SQL queries, Basic programming logic (30 mins, medium difficulty)",
-          "HR & Suitability Interview (hr): Evaluates Location flexibility, Communication skills (15 mins, easy difficulty)"
+          "Quantitative Reasoning",
+          "Logical Analysis",
+          "Verbal Skills",
+          "Core OOP concepts"
         ],
-        "requiredQualifications": [
-          "Aggregate 60% with all engineering streams welcomed.",
-          "Eligible Degrees: B.Tech, B.E., MCA, M.Tech, M.Sc",
-          "Eligible Branches: CSE, IT, ECE, EEE, ME, CIVIL",
-          "Backlog Policy: Zero active backlogs at time of selection"
-        ]
+        "requiredQualifications": []
       },
       {
         "title": "Programmer Analyst Trainee (GenC Elevate) (Cognizant GenC Elevate / Next Hiring)",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "Cognizant GenC Elevate / Next Hiring — Official national campus recruitment track for Cognizant. Assessment via Cognizant Skill Assessment (Advanced DSA, Web Architecture, SQL/NoSQL & live technical problem solving). Package: ₹6.5 - ₹7.5 LPA. Selection: GenC Elevate Advanced Coding Round -> Subject Matter Technical Interview.",
-        "aboutRole": "Official campus recruitment track for Cognizant. Elevate Specialized Track: Advanced full-stack training with accelerated project pairing in Cloud Modernization & AI practice areas.",
-        "compensation": "₹6.5 - ₹7.5 LPA",
-        "location": "Bengaluru, Chennai, Hyderabad, Pune (Offices & Client Locations)",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at Cognizant, described on its own page.",
+        "compensation": "Not confirmed",
+        "location": "India",
         "competencies": [
           "dsa",
           "java",
@@ -27500,15 +27372,12 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "communication"
         ],
         "responsibilities": [
-          "GenC Elevate Advanced Coding Round (coding): Evaluates Advanced Data Structures, Algorithms, SQL & Database optimization (90 mins, hard difficulty)",
-          "Subject Matter Technical Interview (technical): Evaluates Full-stack system architecture, Cloud concepts, Real-world problem solving (45 mins, hard difficulty)"
+          "Advanced Data Structures",
+          "Algorithms",
+          "SQL & Database optimization",
+          "Full-stack system architecture"
         ],
-        "requiredQualifications": [
-          "High scoring candidates from the skill-based coding round or tier-1 partner colleges.",
-          "Eligible Degrees: B.Tech, B.E., M.Tech, MCA",
-          "Eligible Branches: CSE, IT, AIML, AIDS, ECE",
-          "Backlog Policy: Zero active backlogs"
-        ]
+        "requiredQualifications": []
       }
     ]
   },
@@ -28062,12 +27931,11 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       },
       {
         "title": "Graduate Trainee (LTIMindtree Graduate Trainee Hiring)",
-        "level": "Intern",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "LTIMindtree Graduate Trainee Hiring — Official national campus recruitment track for LTIMindtree. Assessment via LTIMindtree Online Assessment. Package: ₹4 - ₹5 LPA. Selection: Quantitative, Logical & Verbal Aptitude -> Coding Assessment -> Technical & HR Discussion.",
-        "aboutRole": "Official campus recruitment track for LTIMindtree. Post-onboarding technical training with a standard 2-year service agreement.",
-        "compensation": "₹4 - ₹5 LPA",
-        "location": "Mumbai, Bengaluru, Pune, Chennai (Offices & Client Locations)",
+        "level": "Entry / Fresher",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at LTIMindtree. HireFlow has not confirmed its pay, cut-offs or rounds, so check LTIMindtree's own page.",
+        "compensation": "Not confirmed",
+        "location": "India",
         "competencies": [
           "dsa",
           "java",
@@ -28075,16 +27943,12 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "communication"
         ],
         "responsibilities": [
-          "Quantitative, Logical & Verbal Aptitude (aptitude): Evaluates Aptitude basics, Logical puzzles, Verbal comprehension (60 mins, medium difficulty)",
-          "Coding Assessment (coding): Evaluates Basic programming in Java/Python, Array/String manipulation (45 mins, medium difficulty)",
-          "Technical & HR Discussion (technical): Evaluates Core CS subjects, Project overview, Learning aptitude (30 mins, medium difficulty)"
+          "Aptitude basics",
+          "Logical puzzles",
+          "Verbal comprehension",
+          "Basic programming in Java/Python"
         ],
-        "requiredQualifications": [
-          "Standard 60% requirement throughout education.",
-          "Eligible Degrees: B.Tech, B.E., MCA",
-          "Eligible Branches: CSE, IT, ECE, EEE, ME",
-          "Backlog Policy: No active backlogs permitted"
-        ]
+        "requiredQualifications": []
       }
     ]
   },
@@ -28948,27 +28812,21 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Graduate Engineer Trainee (Tata Motors Graduate Engineer Trainee (GET))",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "Tata Motors Graduate Engineer Trainee (GET) — Official national campus recruitment track for Tata Motors. Assessment via Tata Motors Assessment Portal. Package: ₹6.5 - ₹8.5 LPA. Selection: Aptitude & Technical Engineering Assessment -> Group Discussion (Case Study) -> Technical Interview -> HR & Tata Values Fitment.",
-        "aboutRole": "Official campus recruitment track for Tata Motors. Comprehensive 1-year training: 3 months classroom at Pune Training Division + 9 months rotational plant stints.",
-        "compensation": "₹6.5 - ₹8.5 LPA",
-        "location": "Pune, Jamshedpur, Sanand, Pantnagar (Offices & Client Locations)",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at Tata Motors. HireFlow has not confirmed its pay, cut-offs or rounds, so check Tata Motors's own page.",
+        "compensation": "Not confirmed",
+        "location": "India",
         "competencies": [
           "communication",
           "leadership"
         ],
         "responsibilities": [
-          "Aptitude & Technical Engineering Assessment (aptitude): Evaluates Engineering Mathematics, Strength of Materials, Thermodynamics, Mechatronics, Logical Reasoning (75 mins, medium difficulty)",
-          "Group Discussion (Case Study) (gd): Evaluates EV Transition, Sustainable Mobility, Autonomous Safety in Indian Driving Conditions (30 mins, medium difficulty)",
-          "Technical Interview (technical): Evaluates Powertrain basics, FEA/CAD, Battery chemistry, Final year automotive project (45 mins, hard difficulty)",
-          "HR & Tata Values Fitment (hr): Evaluates Tata Code of Conduct, Long term engineering commitment, Plant location flexibility (20 mins, easy difficulty)"
+          "Engineering Mathematics",
+          "Strength of Materials, Thermodynamics, Mechatronics",
+          "Logical Reasoning",
+          "EV Transition, Sustainable Mobility, Autonomous Safety in Indian Driving Conditions"
         ],
-        "requiredQualifications": [
-          "Premier and national engineering institutions with Mechanical, Automobile, Mechatronics, or Electrical streams.",
-          "Eligible Degrees: B.Tech, B.E.",
-          "Eligible Branches: ME, AUTO, MECHATRONICS, EE, EEE, ECE",
-          "Backlog Policy: Zero active backlogs at time of joining"
-        ]
+        "requiredQualifications": []
       }
     ]
   },
@@ -29257,27 +29115,21 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Graduate Engineer Trainee (Mahindra Graduate Engineer Trainee (GET))",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "Mahindra Graduate Engineer Trainee (GET) — Official national campus recruitment track for Mahindra. Assessment via Mahindra Online Assessment. Package: ₹6 - ₹8 LPA. Selection: Aptitude & Technical Engineering Assessment -> Group Discussion -> Technical Interview -> HR & Mahindra Rise Culture Interview.",
-        "aboutRole": "Official campus recruitment track for Mahindra. 1-year structured GET program: 3 months classroom at Mahindra Institute of Quality / MRV + 9 months rotational assignments.",
-        "compensation": "₹6 - ₹8 LPA",
-        "location": "Chennai, Pune, Mumbai, Zaheerabad (Offices & Client Locations)",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at Mahindra. HireFlow has not confirmed its pay, cut-offs or rounds, so check Mahindra's own page.",
+        "compensation": "Not confirmed",
+        "location": "India",
         "competencies": [
           "communication",
           "leadership"
         ],
         "responsibilities": [
-          "Aptitude & Technical Engineering Assessment (aptitude): Evaluates Core mechanical/automotive engineering MCQ, Numerical & logical aptitude (75 mins, medium difficulty)",
-          "Group Discussion (gd): Evaluates Future of Indian EV adoption, Farm mechanization, Safety regulations (30 mins, medium difficulty)",
-          "Technical Interview (technical): Evaluates Chassis engineering, IC engines vs EVs, CAD/CAM, Thermal systems, Project deep dive (45 mins, hard difficulty)",
-          "HR & Mahindra Rise Culture Interview (hr): Evaluates Rise pillars (Accept No Limits, Alternative Thinking, Driving Positive Change) (20 mins, easy difficulty)"
+          "Core mechanical/automotive engineering MCQ",
+          "Numerical & logical aptitude",
+          "Future of Indian EV adoption, Farm mechanization, Safety regulations",
+          "Chassis engineering, IC engines vs EVs, CAD/CAM, Thermal systems, Project deep dive"
         ],
-        "requiredQualifications": [
-          "Premier and state engineering colleges.",
-          "Eligible Degrees: B.Tech, B.E.",
-          "Eligible Branches: ME, AUTO, MECHATRONICS, EE, EEE",
-          "Backlog Policy: Zero active backlogs"
-        ]
+        "requiredQualifications": []
       }
     ]
   },
@@ -31561,11 +31413,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Software Development Engineer I (Groww SDE-1 Campus Hiring)",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "Groww SDE-1 Campus Hiring — Official national campus recruitment track for Groww. Assessment via Groww Online Assessment. Package: ₹16 - ₹22 LPA. Selection: Coding Assessment -> Technical Round 1: Problem Solving -> Technical Round 2: LLD & Core Systems -> Cultural Alignment / Leadership.",
-        "aboutRole": "Official campus recruitment track for Groww. Financial technology and regulatory compliance onboarding in Bengaluru.",
-        "compensation": "₹16 - ₹22 LPA",
-        "location": "Bengaluru (Offices & Client Locations)",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at Groww. HireFlow has not confirmed its pay, cut-offs or rounds, so check Groww's own page.",
+        "compensation": "Not confirmed",
+        "location": "India",
         "competencies": [
           "dsa",
           "java",
@@ -31574,17 +31425,12 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "communication"
         ],
         "responsibilities": [
-          "Coding Assessment (coding): Evaluates DSA (DP, Graph, Trees, Strings), Time complexity analysis (90 mins, hard difficulty)",
-          "Technical Round 1: Problem Solving (technical): Evaluates Data structures, Algorithm efficiency (60 mins, hard difficulty)",
-          "Technical Round 2: LLD & Core Systems (technical): Evaluates Object-oriented design patterns, Concurrency, Caching (60 mins, hard difficulty)",
-          "Cultural Alignment / Leadership (managerial): Evaluates Customer first, High integrity, Transparency (45 mins, medium difficulty)"
+          "DSA (DP, Graph, Trees, Strings)",
+          "Time complexity analysis",
+          "Data structures, Algorithm efficiency",
+          "Object-oriented design patterns, Concurrency, Caching"
         ],
-        "requiredQualifications": [
-          "Top tier campuses across India.",
-          "Eligible Degrees: B.Tech, B.E., M.Tech",
-          "Eligible Branches: CSE, IT, AIML, AIDS, ECE",
-          "Backlog Policy: Zero active backlogs"
-        ]
+        "requiredQualifications": []
       }
     ]
   },
@@ -35884,11 +35730,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Associate Member of Technical Staff (AMTS) (Salesforce Futureforce AMTS Program)",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "Salesforce Futureforce AMTS Program — Official national campus recruitment track for Salesforce (India). Assessment via Salesforce HackerRank Assessment. Package: ₹22 - ₹30 LPA. Selection: Coding Assessment -> Technical Round 1: Problem Solving -> Technical Round 2: Core Systems & LLD -> Cultural Alignment / Leadership.",
-        "aboutRole": "Official campus recruitment track for Salesforce (India). Salesforce Futureforce global engineering onboarding.",
-        "compensation": "₹22 - ₹30 LPA",
-        "location": "Hyderabad, Bengaluru (Offices & Client Locations)",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at Salesforce (India). HireFlow has not confirmed its pay, cut-offs or rounds, so check Salesforce (India)'s own page.",
+        "compensation": "Not confirmed",
+        "location": "India",
         "competencies": [
           "dsa",
           "java",
@@ -35897,17 +35742,12 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "communication"
         ],
         "responsibilities": [
-          "Coding Assessment (coding): Evaluates DSA (DP, Graph, Trees, Strings), Time complexity analysis (90 mins, hard difficulty)",
-          "Technical Round 1: Problem Solving (technical): Evaluates Data structures, Algorithm efficiency (60 mins, hard difficulty)",
-          "Technical Round 2: Core Systems & LLD (technical): Evaluates Object-oriented design patterns, Concurrency, Caching (60 mins, hard difficulty)",
-          "Cultural Alignment / Leadership (managerial): Evaluates Trust, Customer Success, Innovation, Equality (Ohana values) (45 mins, medium difficulty)"
+          "DSA (DP, Graph, Trees, Strings)",
+          "Time complexity analysis",
+          "Data structures, Algorithm efficiency",
+          "Object-oriented design patterns, Concurrency, Caching"
         ],
-        "requiredQualifications": [
-          "Premier technology campuses across India.",
-          "Eligible Degrees: B.Tech, B.E., M.Tech",
-          "Eligible Branches: CSE, IT, AIML, AIDS, ECE",
-          "Backlog Policy: Zero active backlogs"
-        ]
+        "requiredQualifications": []
       }
     ]
   },
@@ -36704,11 +36544,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Associate Applications Developer (IC1) (Oracle Associate Software Engineer (IC1))",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "Oracle Associate Software Engineer (IC1) — Official national campus recruitment track for Oracle. Assessment via Oracle Coding Assessment. Package: ₹14 - ₹18 LPA. Selection: Coding Assessment -> Technical Round 1: Problem Solving -> Technical Round 2: LLD & Databases -> HR & Fitment Interview.",
-        "aboutRole": "Official campus recruitment track for Oracle. OCI and enterprise application engineering onboarding in Bengaluru / Hyderabad.",
-        "compensation": "₹14 - ₹18 LPA",
-        "location": "Bengaluru, Hyderabad, Pune (Offices & Client Locations)",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at Oracle. HireFlow has not confirmed its pay, cut-offs or rounds, so check Oracle's own page.",
+        "compensation": "Not confirmed",
+        "location": "India",
         "competencies": [
           "dsa",
           "java",
@@ -36716,17 +36555,12 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "communication"
         ],
         "responsibilities": [
-          "Coding Assessment (coding): Evaluates DSA (Trees, Dynamic Programming, Arrays), Core CS fundamentals (75 mins, medium difficulty)",
-          "Technical Round 1: Problem Solving (technical): Evaluates Data structures, Time complexity, Algorithm dry-run (45 mins, medium difficulty)",
-          "Technical Round 2: LLD & Databases (technical): Evaluates OOPs, Database schema, REST APIs (45 mins, medium difficulty)",
-          "HR & Fitment Interview (hr): Evaluates Team alignment, Passion for database and cloud tech (20 mins, easy difficulty)"
+          "DSA (Trees, Dynamic Programming, Arrays)",
+          "Core CS fundamentals",
+          "Data structures, Time complexity, Algorithm dry-run",
+          "OOPs, Database schema, REST APIs"
         ],
-        "requiredQualifications": [
-          "Engineering colleges across India.",
-          "Eligible Degrees: B.Tech, B.E., MCA, M.Tech",
-          "Eligible Branches: CSE, IT, AIML, AIDS, ECE",
-          "Backlog Policy: Zero active backlogs"
-        ]
+        "requiredQualifications": []
       }
     ]
   },
@@ -37398,11 +37232,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Software Development Engineer I (Walmart Global Tech SDE-1 Campus Hiring)",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "Walmart Global Tech SDE-1 Campus Hiring — Official national campus recruitment track for Walmart Global Tech. Assessment via Walmart CodeHers / Unstop Assessment. Package: ₹18 - ₹24 LPA. Selection: Coding Round (HackerEarth/Unstop) -> Technical Interview Round 1 -> Technical Interview Round 2: LLD & Core Systems -> Hiring Manager & Leadership Fitment.",
-        "aboutRole": "Official campus recruitment track for Walmart Global Tech. Direct onboarding into core retail engineering squads.",
-        "compensation": "₹18 - ₹24 LPA",
-        "location": "Bengaluru, Chennai (Offices & Client Locations)",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at Walmart Global Tech. HireFlow has not confirmed its pay, cut-offs or rounds, so check Walmart Global Tech's own page.",
+        "compensation": "Not confirmed",
+        "location": "India",
         "competencies": [
           "dsa",
           "java",
@@ -37411,17 +37244,12 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "communication"
         ],
         "responsibilities": [
-          "Coding Round (HackerEarth/Unstop) (coding): Evaluates DSA (Dynamic Programming, Graph, Greedy), String algorithms (90 mins, hard difficulty)",
-          "Technical Interview Round 1 (technical): Evaluates Data structures & algorithm implementation, Code complexity optimization (60 mins, hard difficulty)",
-          "Technical Interview Round 2: LLD & Core Systems (technical): Evaluates Object oriented design principles (SOLID), Concurrency, Databases (60 mins, hard difficulty)",
-          "Hiring Manager & Leadership Fitment (managerial): Evaluates Past projects, Retail scale challenges, Customer centricity (45 mins, medium difficulty)"
+          "DSA (Dynamic Programming, Graph, Greedy)",
+          "String algorithms",
+          "Data structures & algorithm implementation",
+          "Code complexity optimization"
         ],
-        "requiredQualifications": [
-          "Minimum 7.0 CGPA; CodeHers competition open nationwide.",
-          "Eligible Degrees: B.Tech, B.E., M.Tech, Dual Degree",
-          "Eligible Branches: CSE, IT, AIML, AIDS, ECE",
-          "Backlog Policy: Zero active backlogs"
-        ]
+        "requiredQualifications": []
       }
     ]
   },
@@ -37706,11 +37534,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Software Engineer 1 (PayPal University Graduate Engineering Program)",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "PayPal University Graduate Engineering Program — Official national campus recruitment track for PayPal (India). Assessment via PayPal Coding Challenge (HackerRank). Package: ₹18 - ₹25 LPA. Selection: Coding Assessment (3 Problems) -> Technical Interview 1: Problem Solving & Algorithms -> Technical Interview 2: LLD & System Components -> Behavioral & Values Alignment.",
-        "aboutRole": "Official campus recruitment track for PayPal (India). Direct integration into Chennai / Bengaluru payments and risk engineering teams.",
-        "compensation": "₹18 - ₹25 LPA",
-        "location": "Chennai, Bengaluru (Offices & Client Locations)",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at PayPal (India). HireFlow has not confirmed its pay, cut-offs or rounds, so check PayPal (India)'s own page.",
+        "compensation": "Not confirmed",
+        "location": "India",
         "competencies": [
           "dsa",
           "java",
@@ -37719,17 +37546,12 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "communication"
         ],
         "responsibilities": [
-          "Coding Assessment (3 Problems) (coding): Evaluates Advanced DSA (Graphs, Dynamic Programming, Heap), Math & Complexity (90 mins, hard difficulty)",
-          "Technical Interview 1: Problem Solving & Algorithms (technical): Evaluates Algorithmic problem solving, Data structures optimization (60 mins, hard difficulty)",
-          "Technical Interview 2: LLD & System Components (technical): Evaluates Object oriented architecture, Design patterns, Concurrency, Database design (60 mins, hard difficulty)",
-          "Behavioral & Values Alignment (managerial): Evaluates Collaboration, Diversity & inclusion, Customer empathy (45 mins, medium difficulty)"
+          "Advanced DSA (Graphs, Dynamic Programming, Heap)",
+          "Math & Complexity",
+          "Algorithmic problem solving, Data structures optimization",
+          "Object oriented architecture, Design patterns, Concurrency, Database design"
         ],
-        "requiredQualifications": [
-          "Minimum 7.5 CGPA; premier technology institutions across India.",
-          "Eligible Degrees: B.Tech, B.E., M.Tech",
-          "Eligible Branches: CSE, IT, AIML, AIDS, ECE",
-          "Backlog Policy: Zero active backlogs"
-        ]
+        "requiredQualifications": []
       }
     ]
   },
@@ -38903,11 +38725,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Associate Software Engineer (IC1) (NVIDIA Associate Software Engineer (IC1))",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "NVIDIA Associate Software Engineer (IC1) — Official national campus recruitment track for NVIDIA (India). Assessment via NVIDIA Online Technical Assessment. Package: ₹20 - ₹28 LPA. Selection: Technical Assessment -> Technical Round 1: Algorithms & Systems -> Technical Round 2: Low-Level Architecture -> Hiring Manager & Culture Alignment.",
-        "aboutRole": "Official campus recruitment track for NVIDIA (India). GPU computing and AI platform onboarding in Bengaluru / Pune.",
-        "compensation": "₹20 - ₹28 LPA",
-        "location": "Bengaluru, Pune (Offices & Client Locations)",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at NVIDIA (India). HireFlow has not confirmed its pay, cut-offs or rounds, so check NVIDIA (India)'s own page.",
+        "compensation": "Not confirmed",
+        "location": "India",
         "competencies": [
           "dsa",
           "python",
@@ -38915,17 +38736,12 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "communication"
         ],
         "responsibilities": [
-          "Technical Assessment (technical): Evaluates C/C++ deep dive, Algorithms, OS internals, Concurrency, GPU basics (90 mins, hard difficulty)",
-          "Technical Round 1: Algorithms & Systems (technical): Evaluates Data structures, Multi-threaded programming, Memory architectures (60 mins, hard difficulty)",
-          "Technical Round 2: Low-Level Architecture (technical): Evaluates SIMD, CUDA/GPU fundamentals, Compiler optimizations, Cache coherence (60 mins, hard difficulty)",
-          "Hiring Manager & Culture Alignment (managerial): Evaluates Innovation passion, Intellectual honesty, Team first (45 mins, medium difficulty)"
+          "C/C++ deep dive, Algorithms, OS internals, Concurrency, GPU basics",
+          "Data structures, Multi-threaded programming, Memory architectures",
+          "SIMD, CUDA/GPU fundamentals, Compiler optimizations, Cache coherence",
+          "Innovation passion, Intellectual honesty, Team first"
         ],
-        "requiredQualifications": [
-          "Premier technology colleges across India.",
-          "Eligible Degrees: B.Tech, B.E., M.Tech, Dual Degree",
-          "Eligible Branches: CSE, IT, AIML, AIDS, ECE",
-          "Backlog Policy: Zero active backlogs"
-        ]
+        "requiredQualifications": []
       }
     ]
   },
@@ -40174,11 +39990,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Associate Software Engineer (ASSE) (Bosch Graduate Engineer Trainee (GET))",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "Bosch Graduate Engineer Trainee (GET) — Official national campus recruitment track for Bosch Global Software Technologies. Assessment via Bosch Online Assessment. Package: ₹6 - ₹8 LPA. Selection: Technical & Aptitude Assessment -> Technical Interview 1: Embedded C & Microcontrollers -> Technical Interview 2: Automotive Systems & Design -> HR & Fitment Discussion.",
-        "aboutRole": "Official campus recruitment track for Bosch Global Software Technologies. Bosch Mobility Solutions training center onboarding in Bengaluru / Coimbatore.",
-        "compensation": "₹6 - ₹8 LPA",
-        "location": "Bengaluru, Coimbatore, Pune (Offices & Client Locations)",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at Bosch Global Software Technologies. HireFlow has not confirmed its pay, cut-offs or rounds, so check Bosch Global Software Technologies's own page.",
+        "compensation": "Not confirmed",
+        "location": "India",
         "competencies": [
           "dsa",
           "python",
@@ -40186,17 +40001,12 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "communication"
         ],
         "responsibilities": [
-          "Technical & Aptitude Assessment (technical): Evaluates C/Embedded C basics, Digital electronics, Microcontroller architecture, Logical reasoning (75 mins, medium difficulty)",
-          "Technical Interview 1: Embedded C & Microcontrollers (technical): Evaluates Timers, Interrupts, CAN/LIN protocols, Memory layout (45 mins, medium difficulty)",
-          "Technical Interview 2: Automotive Systems & Design (technical): Evaluates AUTOSAR basics, RTOS, Sensor integration, Final year embedded project (45 mins, medium difficulty)",
-          "HR & Fitment Discussion (hr): Evaluates Team alignment, Passion for mobility technologies (20 mins, easy difficulty)"
+          "C/Embedded C basics",
+          "Digital electronics",
+          "Microcontroller architecture",
+          "Logical reasoning"
         ],
-        "requiredQualifications": [
-          "Engineering colleges across South and West India.",
-          "Eligible Degrees: B.Tech, B.E., M.Tech",
-          "Eligible Branches: ECE, EEE, CSE, AUTO, MECHATRONICS",
-          "Backlog Policy: Zero active backlogs"
-        ]
+        "requiredQualifications": []
       }
     ]
   },
@@ -44982,11 +44792,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Software Engineer (Entry) (LinkedIn Associate Software Engineer (Campus))",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "LinkedIn Associate Software Engineer (Campus) — Official national campus recruitment track for LinkedIn. Assessment via LinkedIn HackerRank Challenge. Package: ₹22 - ₹30 LPA. Selection: Coding Assessment -> Technical Round 1: Problem Solving -> Technical Round 2: Core Engineering & LLD -> Cultural Alignment / Leadership.",
-        "aboutRole": "Official campus recruitment track for LinkedIn. Global early-in-career software engineering onboarding in Bengaluru.",
-        "compensation": "₹22 - ₹30 LPA",
-        "location": "Bengaluru (Offices & Client Locations)",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at LinkedIn. HireFlow has not confirmed its pay, cut-offs or rounds, so check LinkedIn's own page.",
+        "compensation": "Not confirmed",
+        "location": "India",
         "competencies": [
           "dsa",
           "java",
@@ -44995,17 +44804,12 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "communication"
         ],
         "responsibilities": [
-          "Coding Assessment (coding): Evaluates DSA (DP, Graph, Trees, Strings), Time complexity analysis (90 mins, hard difficulty)",
-          "Technical Round 1: Problem Solving (technical): Evaluates Data structures, Algorithm efficiency (60 mins, hard difficulty)",
-          "Technical Round 2: Core Engineering & LLD (technical): Evaluates Object-oriented design patterns, Concurrency, Caching (60 mins, hard difficulty)",
-          "Cultural Alignment / Leadership (managerial): Evaluates Members first, Relationships matter, Be open honest and constructive (45 mins, medium difficulty)"
+          "DSA (DP, Graph, Trees, Strings)",
+          "Time complexity analysis",
+          "Data structures, Algorithm efficiency",
+          "Object-oriented design patterns, Concurrency, Caching"
         ],
-        "requiredQualifications": [
-          "Premier technology campuses across India.",
-          "Eligible Degrees: B.Tech, B.E., M.Tech",
-          "Eligible Branches: CSE, IT, AIML, AIDS, ECE",
-          "Backlog Policy: Zero active backlogs"
-        ]
+        "requiredQualifications": []
       }
     ]
   },
@@ -45838,11 +45642,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Analyst (Software Engineer) (Capgemini Exceller Analyst Hiring)",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "Capgemini Exceller Analyst Hiring — Official national campus recruitment track for Capgemini. Assessment via Capgemini Exceller Assessment (CoCubes/Aon). Package: ₹4 - ₹4.25 LPA. Selection: Pseudocode & Technical MCQ -> English Communication Test -> Game-Based Aptitude Assessment -> Behavioral & Technical Interview.",
-        "aboutRole": "Official campus recruitment track for Capgemini. Capgemini University training curriculum.",
-        "compensation": "₹4 - ₹4.25 LPA",
-        "location": "Bengaluru, Mumbai, Pune, Hyderabad (Offices & Client Locations)",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at Capgemini, described on its own page.",
+        "compensation": "Not confirmed",
+        "location": "India",
         "competencies": [
           "dsa",
           "java",
@@ -45850,17 +45653,12 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "communication"
         ],
         "responsibilities": [
-          "Pseudocode & Technical MCQ (technical): Evaluates Data structures basics, Algorithms logic, OOPs (30 mins, medium difficulty)",
-          "English Communication Test (other): Evaluates Grammar, Reading comprehension, Vocabulary (30 mins, easy difficulty)",
-          "Game-Based Aptitude Assessment (aptitude): Evaluates Inductive reasoning, Grid challenge, Motion challenge (30 mins, medium difficulty)",
-          "Behavioral & Technical Interview (technical): Evaluates Project presentation, Willingness to learn new tech (25 mins, medium difficulty)"
+          "Data structures basics",
+          "Algorithms logic",
+          "OOPs",
+          "Grammar, Reading comprehension, Vocabulary"
         ],
-        "requiredQualifications": [
-          "Standard 60% criteria across academics.",
-          "Eligible Degrees: B.Tech, B.E., MCA, M.Tech",
-          "Eligible Branches: CSE, IT, ECE, EEE, ME, CIVIL",
-          "Backlog Policy: Zero active backlogs at time of evaluation"
-        ]
+        "requiredQualifications": []
       }
     ]
   },
@@ -46406,11 +46204,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Associate Software Engineer (Accenture Associate Software Engineer (ASE))",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "Accenture Associate Software Engineer (ASE) — Official national campus recruitment track for Accenture. Assessment via Accenture Assessment Platform. Package: ₹4.5 - ₹4.6 LPA. Selection: Cognitive & Technical Assessment -> Hands-on Coding Assessment -> Communication Assessment (Automated AI) -> Technical & Learning Agility Interview.",
-        "aboutRole": "Official campus recruitment track for Accenture. Accenture Learning & Talent Development training before project billing.",
-        "compensation": "₹4.5 - ₹4.6 LPA",
-        "location": "Bengaluru, Hyderabad, Pune, Gurugram (Offices & Client Locations)",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at Accenture. HireFlow has not confirmed its pay, cut-offs or rounds, so check Accenture's own page.",
+        "compensation": "Not confirmed",
+        "location": "India",
         "competencies": [
           "dsa",
           "java",
@@ -46418,17 +46215,12 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "communication"
         ],
         "responsibilities": [
-          "Cognitive & Technical Assessment (aptitude): Evaluates Cognitive reasoning, Technical basics (Pseudo-code, Cloud, Network Security) (90 mins, medium difficulty)",
-          "Hands-on Coding Assessment (coding): Evaluates Coding 2 problems in C/C++/Java/Python (45 mins, medium difficulty)",
-          "Communication Assessment (Automated AI) (other): Evaluates Fluency, Pronunciation, Sentence Mastery, Vocabulary (20 mins, medium difficulty)",
-          "Technical & Learning Agility Interview (technical): Evaluates Project discussion, Agile principles, Problem solving (30 mins, medium difficulty)"
+          "Cognitive reasoning",
+          "Technical basics (Pseudo-code, Cloud, Network Security)",
+          "Coding 2 problems in C/C++/Java/Python",
+          "Fluency, Pronunciation, Sentence Mastery, Vocabulary"
         ],
-        "requiredQualifications": [
-          "Minimum 65% or 6.5 CGPA without active backlogs.",
-          "Eligible Degrees: B.Tech, B.E., MCA, M.Tech, M.Sc",
-          "Eligible Branches: CSE, IT, ECE, EEE, ME, CIVIL",
-          "Backlog Policy: Zero active backlogs at time of selection and joining"
-        ]
+        "requiredQualifications": []
       }
     ]
   },
@@ -51387,11 +51179,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Software Developer (Member Technical Staff) (Zoho Software Developer Campus Hiring)",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "Zoho Software Developer Campus Hiring — Official national campus recruitment track for Zoho. Assessment via Zoho Recruitment Test Platform. Package: ₹6 - ₹10.5 LPA. Selection: Round 1: C/C++/Java Programming Logic & Flow -> Round 2: Basic Programming (5 Questions) -> Round 3: Advanced Programming (Machine Coding) -> Round 4: Technical Interview -> Round 5: HR & Cultural Alignment.",
-        "aboutRole": "Official campus recruitment track for Zoho. Hands-on incubation within product engineering teams at Chennai or Tenkasi.",
-        "compensation": "₹6 - ₹10.5 LPA",
-        "location": "Chennai, Tenkasi, Salem, Madurai (Offices & Client Locations)",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at Zoho. HireFlow has not confirmed its pay, cut-offs or rounds, so check Zoho's own page.",
+        "compensation": "Not confirmed",
+        "location": "India",
         "competencies": [
           "dsa",
           "java",
@@ -51399,17 +51190,12 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "communication"
         ],
         "responsibilities": [
-          "Round 1: C/C++/Java Programming Logic & Flow (aptitude): Evaluates Pseudocode dry-run, Pointer arithmetic, Recursion tracing, Time complexity (60 mins, medium difficulty)",
-          "Round 2: Basic Programming (5 Questions) (coding): Evaluates String manipulations, Pattern generation, Array manipulation without built-in libraries (90 mins, medium difficulty)",
-          "Round 3: Advanced Programming (Machine Coding) (coding): Evaluates Building complete console applications (e.g. Railway Reservation System, Dungeon Game, Banking Terminal) with OOP principles (150 mins, hard difficulty)",
-          "Round 4: Technical Interview (technical): Evaluates Deep dive into Round 3 implementation, Data structure internals, Edge cases (60 mins, hard difficulty)"
+          "Pseudocode dry-run, Pointer arithmetic, Recursion tracing, Time complexity",
+          "String manipulations, Pattern generation, Array manipulation without built-in libraries",
+          "Building complete console applications (e.g. Railway Reservation System, Dungeon Game, Banking Terminal) with OOP principles",
+          "Deep dive into Round 3 implementation, Data structure internals, Edge cases"
         ],
-        "requiredQualifications": [
-          "True meritocratic hiring; zero cutoff on marks/degree if candidate passes practical programming rounds.",
-          "Eligible Degrees: B.Tech, B.E., MCA, B.Sc, BCA, M.Tech",
-          "Eligible Branches: CSE, IT, ECE, EEE, ME, CIVIL, BCA, BSC, MCA",
-          "Backlog Policy: Backlogs allowed if programming competency is proven"
-        ]
+        "requiredQualifications": []
       }
     ]
   },
@@ -52974,11 +52760,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Software Engineer (Grade 6) (Cisco Associate Software Engineer (Grade 6))",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "Cisco Associate Software Engineer (Grade 6) — Official national campus recruitment track for Cisco. Assessment via Cisco Online Assessment. Package: ₹14 - ₹18 LPA. Selection: Technical Assessment -> Technical Round 1: Problem Solving & Networking -> Technical Round 2: Systems & Design -> HR & Fitment Interview.",
-        "aboutRole": "Official campus recruitment track for Cisco. Cisco networking and cloud software onboarding in Bengaluru.",
-        "compensation": "₹14 - ₹18 LPA",
-        "location": "Bengaluru (Offices & Client Locations)",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at Cisco. HireFlow has not confirmed its pay, cut-offs or rounds, so check Cisco's own page.",
+        "compensation": "Not confirmed",
+        "location": "India",
         "competencies": [
           "dsa",
           "python",
@@ -52987,17 +52772,12 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "communication"
         ],
         "responsibilities": [
-          "Technical Assessment (technical): Evaluates DSA problems, Networking fundamentals (TCP/IP, Routing), OS concepts (75 mins, medium difficulty)",
-          "Technical Round 1: Problem Solving & Networking (technical): Evaluates Data structures, Socket programming, Protocol stacks (45 mins, medium difficulty)",
-          "Technical Round 2: Systems & Design (technical): Evaluates OOPs, Concurrency, Distributed networking concepts (45 mins, medium difficulty)",
-          "HR & Fitment Interview (hr): Evaluates Team alignment, Passion for cloud and networking (20 mins, easy difficulty)"
+          "DSA problems, Networking fundamentals (TCP/IP, Routing), OS concepts",
+          "Data structures, Socket programming, Protocol stacks",
+          "OOPs, Concurrency, Distributed networking concepts",
+          "Team alignment, Passion for cloud and networking"
         ],
-        "requiredQualifications": [
-          "Engineering colleges across India.",
-          "Eligible Degrees: B.Tech, B.E., MCA, M.Tech",
-          "Eligible Branches: CSE, IT, AIML, AIDS, ECE",
-          "Backlog Policy: Zero active backlogs"
-        ]
+        "requiredQualifications": []
       }
     ]
   },
@@ -53554,28 +53334,22 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Associate Engineer (Qualcomm Associate Engineer Campus Hiring)",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "Qualcomm Associate Engineer Campus Hiring — Official national campus recruitment track for Qualcomm. Assessment via Qualcomm Online Assessment. Package: ₹16 - ₹22 LPA. Selection: Technical Assessment -> Technical Round 1: Embedded C & Data Structures -> Technical Round 2: Core Engineering -> HR & Fitment Interview.",
-        "aboutRole": "Official campus recruitment track for Qualcomm. Snapdragon and wireless modem onboarding in Hyderabad / Bengaluru.",
-        "compensation": "₹16 - ₹22 LPA",
-        "location": "Hyderabad, Bengaluru, Chennai (Offices & Client Locations)",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at Qualcomm. HireFlow has not confirmed its pay, cut-offs or rounds, so check Qualcomm's own page.",
+        "compensation": "Not confirmed",
+        "location": "India",
         "competencies": [
           "dsa",
           "databases",
           "communication"
         ],
         "responsibilities": [
-          "Technical Assessment (technical): Evaluates C/C++ basics, Data structures, Digital design, OS concepts (75 mins, medium difficulty)",
-          "Technical Round 1: Embedded C & Data Structures (technical): Evaluates Bitwise operations, Memory alignment, Linked lists, Pointers (45 mins, medium difficulty)",
-          "Technical Round 2: Core Engineering (technical): Evaluates RTOS concepts, Interrupt handlers, Concurrency, Hardware interfaces (45 mins, medium difficulty)",
-          "HR & Fitment Interview (hr): Evaluates Team alignment, Passion for wireless and mobile tech (20 mins, easy difficulty)"
+          "C/C++ basics, Data structures, Digital design, OS concepts",
+          "Bitwise operations, Memory alignment, Linked lists, Pointers",
+          "RTOS concepts, Interrupt handlers, Concurrency, Hardware interfaces",
+          "Team alignment, Passion for wireless and mobile tech"
         ],
-        "requiredQualifications": [
-          "Engineering colleges across India.",
-          "Eligible Degrees: B.Tech, B.E., M.Tech",
-          "Eligible Branches: CSE, ECE, EEE, AIML",
-          "Backlog Policy: Zero active backlogs"
-        ]
+        "requiredQualifications": []
       }
     ]
   },
@@ -59149,11 +58923,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Software Engineer (InMobi Software Engineer Campus Hiring)",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "InMobi Software Engineer Campus Hiring — Official national campus recruitment track for InMobi. Assessment via InMobi Coding Assessment (HackerRank). Package: ₹16 - ₹22 LPA. Selection: Coding Assessment -> Technical Round 1: Problem Solving -> Technical Round 2: LLD & Core Systems -> Cultural Alignment / Leadership.",
-        "aboutRole": "Official campus recruitment track for InMobi. High throughput real-time auction systems onboarding in Bengaluru.",
-        "compensation": "₹16 - ₹22 LPA",
-        "location": "Bengaluru (Offices & Client Locations)",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at InMobi. HireFlow has not confirmed its pay, cut-offs or rounds, so check InMobi's own page.",
+        "compensation": "Not confirmed",
+        "location": "India",
         "competencies": [
           "dsa",
           "java",
@@ -59161,17 +58934,12 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "communication"
         ],
         "responsibilities": [
-          "Coding Assessment (coding): Evaluates DSA (DP, Graph, Trees, Strings), Time complexity analysis (90 mins, hard difficulty)",
-          "Technical Round 1: Problem Solving (technical): Evaluates Data structures, Algorithm efficiency (60 mins, hard difficulty)",
-          "Technical Round 2: LLD & Core Systems (technical): Evaluates Object-oriented design patterns, Concurrency, Caching (60 mins, hard difficulty)",
-          "Cultural Alignment / Leadership (managerial): Evaluates Imagination, Free spirited, Being human (InMobi values) (45 mins, medium difficulty)"
+          "DSA (DP, Graph, Trees, Strings)",
+          "Time complexity analysis",
+          "Data structures, Algorithm efficiency",
+          "Object-oriented design patterns, Concurrency, Caching"
         ],
-        "requiredQualifications": [
-          "Top tier campuses across India.",
-          "Eligible Degrees: B.Tech, B.E., M.Tech",
-          "Eligible Branches: CSE, IT, AIML, AIDS, ECE",
-          "Backlog Policy: Zero active backlogs"
-        ]
+        "requiredQualifications": []
       }
     ]
   },
@@ -60028,11 +59796,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Engineering Intern (Select Emerging Talent) (Netflix Emerging Talent / Summer Engineering Intern)",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "Netflix Emerging Talent / Summer Engineering Intern — Official national campus recruitment track for Netflix India. Assessment via Netflix Technical Screening. Package: Competitive Campus Band. Selection: Technical Assessment & Deep Dive -> System Architecture & Netflix Culture.",
-        "aboutRole": "Official campus recruitment track for Netflix India. High freedom-and-responsibility summer project incubation.",
-        "compensation": "Competitive Campus Band",
-        "location": "Mumbai, Bengaluru (Offices & Client Locations)",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at Netflix India. HireFlow has not confirmed its pay, cut-offs or rounds, so check Netflix India's own page.",
+        "compensation": "Not confirmed",
+        "location": "India",
         "competencies": [
           "dsa",
           "systemdesign",
@@ -60040,15 +59807,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "communication"
         ],
         "responsibilities": [
-          "Technical Assessment & Deep Dive (technical): Evaluates Distributed systems, Algorithms, Operating systems, Concurrency (90 mins, hard difficulty)",
-          "System Architecture & Netflix Culture (managerial): Evaluates Freedom and Responsibility, Extreme context over control, Self-discipline (60 mins, hard difficulty)"
+          "Distributed systems, Algorithms, Operating systems, Concurrency",
+          "Freedom and Responsibility, Extreme context over control, Self-discipline"
         ],
-        "requiredQualifications": [
-          "Extremely limited opportunistic hiring. General new grad hiring is not practiced; lateral entry starts at Senior Software Engineer (L5).",
-          "Eligible Degrees: B.Tech, B.E., M.Tech, PhD",
-          "Eligible Branches: CSE, IT, AIML",
-          "Backlog Policy: Zero backlogs"
-        ]
+        "requiredQualifications": []
       }
     ]
   },
@@ -60343,11 +60105,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Software Engineer (Paytm Software Engineer Campus Hiring)",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "Paytm Software Engineer Campus Hiring — Official national campus recruitment track for Paytm (One97). Assessment via Paytm Coding Assessment (CoCubes / HackerEarth). Package: ₹10 - ₹15 LPA. Selection: Coding Assessment -> Technical Round 1: Problem Solving -> Technical Round 2: LLD & Databases -> HR & Fitment Interview.",
-        "aboutRole": "Official campus recruitment track for Paytm (One97). Noida technology center onboarding.",
-        "compensation": "₹10 - ₹15 LPA",
-        "location": "Noida, Bengaluru (Offices & Client Locations)",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at Paytm (One97). HireFlow has not confirmed its pay, cut-offs or rounds, so check Paytm (One97)'s own page.",
+        "compensation": "Not confirmed",
+        "location": "India",
         "competencies": [
           "dsa",
           "java",
@@ -60356,17 +60117,12 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "communication"
         ],
         "responsibilities": [
-          "Coding Assessment (coding): Evaluates DSA (Trees, Dynamic Programming, Arrays), Core CS fundamentals (75 mins, medium difficulty)",
-          "Technical Round 1: Problem Solving (technical): Evaluates Data structures, Time complexity, Algorithm dry-run (45 mins, medium difficulty)",
-          "Technical Round 2: LLD & Databases (technical): Evaluates OOPs, Database schema, REST APIs (45 mins, medium difficulty)",
-          "HR & Fitment Interview (hr): Evaluates Team alignment, Passion for fintech (20 mins, easy difficulty)"
+          "DSA (Trees, Dynamic Programming, Arrays)",
+          "Core CS fundamentals",
+          "Data structures, Time complexity, Algorithm dry-run",
+          "OOPs, Database schema, REST APIs"
         ],
-        "requiredQualifications": [
-          "Engineering colleges across North & South India.",
-          "Eligible Degrees: B.Tech, B.E., MCA, M.Tech",
-          "Eligible Branches: CSE, IT, AIML, AIDS, ECE",
-          "Backlog Policy: Zero active backlogs"
-        ]
+        "requiredQualifications": []
       }
     ]
   },
@@ -60411,11 +60167,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Software Development Engineer I (Zepto SDE-1 Campus Hiring)",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "Zepto SDE-1 Campus Hiring — Official national campus recruitment track for Zepto. Assessment via Zepto Coding Challenge. Package: ₹18 - ₹24 LPA. Selection: Coding Assessment -> Technical Round 1: Problem Solving -> Technical Round 2: Practical Coding & LLD -> Cultural Alignment / Leadership.",
-        "aboutRole": "Official campus recruitment track for Zepto. Dark store warehouse and real-time dispatch systems onboarding in Bengaluru.",
-        "compensation": "₹18 - ₹24 LPA",
-        "location": "Bengaluru, Mumbai (Offices & Client Locations)",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at Zepto. HireFlow has not confirmed its pay, cut-offs or rounds, so check Zepto's own page.",
+        "compensation": "Not confirmed",
+        "location": "India",
         "competencies": [
           "dsa",
           "golang",
@@ -60423,17 +60178,12 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "communication"
         ],
         "responsibilities": [
-          "Coding Assessment (coding): Evaluates DSA (Graphs, Dynamic Programming, Heap), Complexity optimization (90 mins, hard difficulty)",
-          "Technical Round 1: Problem Solving (technical): Evaluates Data structures, Algorithm efficiency (60 mins, hard difficulty)",
-          "Technical Round 2: Practical Coding & LLD (technical): Evaluates Object-oriented design patterns, Concurrency, Caching (60 mins, hard difficulty)",
-          "Cultural Alignment / Leadership (managerial): Evaluates Execution speed, Quick commerce scale, Resilience (45 mins, medium difficulty)"
+          "DSA (Graphs, Dynamic Programming, Heap)",
+          "Complexity optimization",
+          "Data structures, Algorithm efficiency",
+          "Object-oriented design patterns, Concurrency, Caching"
         ],
-        "requiredQualifications": [
-          "Top tier campuses across India.",
-          "Eligible Degrees: B.Tech, B.E., M.Tech",
-          "Eligible Branches: CSE, IT, AIML, AIDS, ECE",
-          "Backlog Policy: Zero active backlogs"
-        ]
+        "requiredQualifications": []
       }
     ]
   },
@@ -60478,11 +60228,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Software Development Engineer I (Ola SDE-1 Campus Hiring)",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "Ola SDE-1 Campus Hiring — Official national campus recruitment track for Ola. Assessment via Ola Online Assessment. Package: ₹10 - ₹15 LPA. Selection: Coding Assessment -> Technical Round 1: Problem Solving -> Technical Round 2: LLD & Databases -> HR & Fitment Interview.",
-        "aboutRole": "Official campus recruitment track for Ola. Bengaluru technology center onboarding.",
-        "compensation": "₹10 - ₹15 LPA",
-        "location": "Bengaluru (Offices & Client Locations)",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at Ola. HireFlow has not confirmed its pay, cut-offs or rounds, so check Ola's own page.",
+        "compensation": "Not confirmed",
+        "location": "India",
         "competencies": [
           "dsa",
           "java",
@@ -60490,17 +60239,12 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "communication"
         ],
         "responsibilities": [
-          "Coding Assessment (coding): Evaluates DSA (Trees, Graphs, Arrays), Core CS fundamentals (75 mins, medium difficulty)",
-          "Technical Round 1: Problem Solving (technical): Evaluates Data structures, Time complexity, Algorithm dry-run (45 mins, medium difficulty)",
-          "Technical Round 2: LLD & Databases (technical): Evaluates OOPs, Database schema, REST APIs (45 mins, medium difficulty)",
-          "HR & Fitment Interview (hr): Evaluates Team alignment, Passion for mobility and tech (20 mins, easy difficulty)"
+          "DSA (Trees, Graphs, Arrays)",
+          "Core CS fundamentals",
+          "Data structures, Time complexity, Algorithm dry-run",
+          "OOPs, Database schema, REST APIs"
         ],
-        "requiredQualifications": [
-          "Engineering colleges across India.",
-          "Eligible Degrees: B.Tech, B.E., M.Tech",
-          "Eligible Branches: CSE, IT, AIML, AIDS, ECE",
-          "Backlog Policy: Zero active backlogs"
-        ]
+        "requiredQualifications": []
       }
     ]
   },
@@ -60545,11 +60289,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Software Development Engineer I (Myntra SDE-1 Campus Hiring (HackerRamp))",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "Myntra SDE-1 Campus Hiring (HackerRamp) — Official national campus recruitment track for Myntra. Assessment via HackerRamp / Unstop Assessment. Package: ₹18 - ₹24 LPA. Selection: Coding Assessment (HackerRamp / Campus) -> Technical Round 1: Problem Solving -> Technical Round 2: LLD & Core Engineering -> Cultural Alignment / Leadership.",
-        "aboutRole": "Official campus recruitment track for Myntra. Bengaluru fashion e-commerce engineering onboarding.",
-        "compensation": "₹18 - ₹24 LPA",
-        "location": "Bengaluru (Offices & Client Locations)",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at Myntra. HireFlow has not confirmed its pay, cut-offs or rounds, so check Myntra's own page.",
+        "compensation": "Not confirmed",
+        "location": "India",
         "competencies": [
           "dsa",
           "java",
@@ -60557,17 +60300,12 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "communication"
         ],
         "responsibilities": [
-          "Coding Assessment (HackerRamp / Campus) (coding): Evaluates DSA (DP, Graph, Trees, Strings), Time complexity analysis (90 mins, hard difficulty)",
-          "Technical Round 1: Problem Solving (technical): Evaluates Data structures, Algorithm efficiency, Edge cases (60 mins, hard difficulty)",
-          "Technical Round 2: LLD & Core Engineering (technical): Evaluates Object-oriented design patterns, Database schema, Rest APIs (60 mins, hard difficulty)",
-          "Cultural Alignment / Leadership (managerial): Evaluates Customer empathy, Fashion tech innovation, Ownership (45 mins, medium difficulty)"
+          "DSA (DP, Graph, Trees, Strings)",
+          "Time complexity analysis",
+          "Data structures, Algorithm efficiency, Edge cases",
+          "Object-oriented design patterns, Database schema, Rest APIs"
         ],
-        "requiredQualifications": [
-          "Top tier campuses and nationwide finalists in HackerRamp.",
-          "Eligible Degrees: B.Tech, B.E., M.Tech",
-          "Eligible Branches: CSE, IT, AIML, AIDS, ECE",
-          "Backlog Policy: Zero active backlogs"
-        ]
+        "requiredQualifications": []
       }
     ]
   },
@@ -60612,11 +60350,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Software Engineer (Nykaa Software Engineer Campus Hiring)",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "Nykaa Software Engineer Campus Hiring — Official national campus recruitment track for Nykaa. Assessment via Nykaa Online Assessment. Package: ₹12 - ₹16 LPA. Selection: Coding Assessment -> Technical Round 1: Problem Solving -> Technical Round 2: LLD & Databases -> HR & Fitment Interview.",
-        "aboutRole": "Official campus recruitment track for Nykaa. Gurugram / Mumbai technology center onboarding.",
-        "compensation": "₹12 - ₹16 LPA",
-        "location": "Gurugram, Mumbai (Offices & Client Locations)",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at Nykaa. HireFlow has not confirmed its pay, cut-offs or rounds, so check Nykaa's own page.",
+        "compensation": "Not confirmed",
+        "location": "India",
         "competencies": [
           "dsa",
           "java",
@@ -60624,17 +60361,12 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "communication"
         ],
         "responsibilities": [
-          "Coding Assessment (coding): Evaluates DSA (Trees, Dynamic Programming, Arrays), Core CS fundamentals (75 mins, medium difficulty)",
-          "Technical Round 1: Problem Solving (technical): Evaluates Data structures, Time complexity, Algorithm dry-run (45 mins, medium difficulty)",
-          "Technical Round 2: LLD & Databases (technical): Evaluates OOPs, Database schema, REST APIs (45 mins, medium difficulty)",
-          "HR & Fitment Interview (hr): Evaluates Team alignment, Passion for e-commerce and retail (20 mins, easy difficulty)"
+          "DSA (Trees, Dynamic Programming, Arrays)",
+          "Core CS fundamentals",
+          "Data structures, Time complexity, Algorithm dry-run",
+          "OOPs, Database schema, REST APIs"
         ],
-        "requiredQualifications": [
-          "Engineering colleges across North & West India.",
-          "Eligible Degrees: B.Tech, B.E., MCA, M.Tech",
-          "Eligible Branches: CSE, IT, AIML, AIDS, ECE",
-          "Backlog Policy: Zero active backlogs"
-        ]
+        "requiredQualifications": []
       }
     ]
   },
@@ -60679,11 +60411,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Software Development Engineer I (ShareChat SDE-1 Campus Hiring)",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "ShareChat SDE-1 Campus Hiring — Official national campus recruitment track for ShareChat (Mohalla Tech). Assessment via ShareChat Coding Challenge. Package: ₹18 - ₹25 LPA. Selection: Coding Assessment -> Technical Round 1: Problem Solving -> Technical Round 2: Practical Coding & LLD -> Cultural Alignment / Leadership.",
-        "aboutRole": "Official campus recruitment track for ShareChat (Mohalla Tech). High scale social feed and streaming media onboarding in Bengaluru.",
-        "compensation": "₹18 - ₹25 LPA",
-        "location": "Bengaluru (Offices & Client Locations)",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at ShareChat (Mohalla Tech). HireFlow has not confirmed its pay, cut-offs or rounds, so check ShareChat (Mohalla Tech)'s own page.",
+        "compensation": "Not confirmed",
+        "location": "India",
         "competencies": [
           "dsa",
           "golang",
@@ -60691,17 +60422,12 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "communication"
         ],
         "responsibilities": [
-          "Coding Assessment (coding): Evaluates DSA (DP, Graph, Trees, Strings), Time complexity analysis (90 mins, hard difficulty)",
-          "Technical Round 1: Problem Solving (technical): Evaluates Data structures, Algorithm efficiency (60 mins, hard difficulty)",
-          "Technical Round 2: Practical Coding & LLD (technical): Evaluates Object-oriented design patterns, Concurrency, Distributed caching (60 mins, hard difficulty)",
-          "Cultural Alignment / Leadership (managerial): Evaluates Ownership, Speed, User empathy in Bharat (45 mins, medium difficulty)"
+          "DSA (DP, Graph, Trees, Strings)",
+          "Time complexity analysis",
+          "Data structures, Algorithm efficiency",
+          "Object-oriented design patterns, Concurrency, Distributed caching"
         ],
-        "requiredQualifications": [
-          "Top tier campuses across India.",
-          "Eligible Degrees: B.Tech, B.E., M.Tech",
-          "Eligible Branches: CSE, IT, AIML, AIDS, ECE",
-          "Backlog Policy: Zero active backlogs"
-        ]
+        "requiredQualifications": []
       }
     ]
   },
@@ -60746,11 +60472,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Engineer I (Band 28) (American Express Campus Technology Analyst)",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "American Express Campus Technology Analyst — Official national campus recruitment track for American Express India. Assessment via American Express Online Assessment (HackerEarth). Package: ₹15 - ₹18 LPA. Selection: Online Coding & Aptitude Test -> Technical Interview Round 1 -> Technical & Systems Round 2 -> Behavioral & Leadership Fitment.",
-        "aboutRole": "Official campus recruitment track for American Express India. Structured onboarding program in Gurugram / Bengaluru technology hubs.",
-        "compensation": "₹15 - ₹18 LPA",
-        "location": "Gurugram, Bengaluru (Offices & Client Locations)",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at American Express India. HireFlow has not confirmed its pay, cut-offs or rounds, so check American Express India's own page.",
+        "compensation": "Not confirmed",
+        "location": "India",
         "competencies": [
           "dsa",
           "java",
@@ -60759,17 +60484,12 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "communication"
         ],
         "responsibilities": [
-          "Online Coding & Aptitude Test (coding): Evaluates DSA (Trees, Graphs, DP), SQL & Database queries, Logical reasoning (90 mins, hard difficulty)",
-          "Technical Interview Round 1 (technical): Evaluates Data structures, Algorithm efficiency, Object oriented design (60 mins, hard difficulty)",
-          "Technical & Systems Round 2 (technical): Evaluates Payment gateway concepts, Concurrency, Microservices basics (45 mins, medium difficulty)",
-          "Behavioral & Leadership Fitment (managerial): Evaluates Team collaboration, Problem solving under deadlines (30 mins, medium difficulty)"
+          "DSA (Trees, Graphs, DP)",
+          "SQL & Database queries",
+          "Logical reasoning",
+          "Data structures, Algorithm efficiency, Object oriented design"
         ],
-        "requiredQualifications": [
-          "Minimum 7.0 CGPA throughout engineering.",
-          "Eligible Degrees: B.Tech, B.E., M.Tech",
-          "Eligible Branches: CSE, IT, AIML, AIDS, ECE",
-          "Backlog Policy: No active backlogs allowed"
-        ]
+        "requiredQualifications": []
       }
     ]
   },
@@ -60814,11 +60534,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Engineer (Software Development) (Target India Campus Technology Program)",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "Target India Campus Technology Program — Official national campus recruitment track for Target India. Assessment via Target Coding Challenge (HackerRank). Package: ₹13 - ₹16 LPA. Selection: Target Online Coding Assessment -> Technical Interview 1: Problem Solving -> Technical Interview 2: Engineering & Design -> Culture & Behavioral Interview.",
-        "aboutRole": "Official campus recruitment track for Target India. Retail tech induction program at Target India headquarters in Bengaluru.",
-        "compensation": "₹13 - ₹16 LPA",
-        "location": "Bengaluru (Offices & Client Locations)",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at Target India. HireFlow has not confirmed its pay, cut-offs or rounds, so check Target India's own page.",
+        "compensation": "Not confirmed",
+        "location": "India",
         "competencies": [
           "dsa",
           "java",
@@ -60827,17 +60546,12 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "communication"
         ],
         "responsibilities": [
-          "Target Online Coding Assessment (coding): Evaluates DSA (Arrays, Strings, Recursion, Trees), Core CS fundamentals (75 mins, medium difficulty)",
-          "Technical Interview 1: Problem Solving (technical): Evaluates Algorithm design, Time and space complexity analysis (60 mins, medium difficulty)",
-          "Technical Interview 2: Engineering & Design (technical): Evaluates OOPs, Database schema design, Web architecture basics (45 mins, medium difficulty)",
-          "Culture & Behavioral Interview (managerial): Evaluates Target core values, Team collaboration, Customer focus (30 mins, easy difficulty)"
+          "DSA (Arrays, Strings, Recursion, Trees)",
+          "Core CS fundamentals",
+          "Algorithm design, Time and space complexity analysis",
+          "OOPs, Database schema design, Web architecture basics"
         ],
-        "requiredQualifications": [
-          "Minimum 6.5 CGPA; on-campus visits to established engineering colleges.",
-          "Eligible Degrees: B.Tech, B.E., M.Tech",
-          "Eligible Branches: CSE, IT, AIML, AIDS, ECE",
-          "Backlog Policy: Zero active backlogs"
-        ]
+        "requiredQualifications": []
       }
     ]
   },
@@ -60882,11 +60596,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Software Engineer (Visa Software Engineer College Graduate Program)",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "Visa Software Engineer College Graduate Program — Official national campus recruitment track for Visa India. Assessment via Visa Online Assessment (CodeSignal / HackerRank). Package: ₹18 - ₹24 LPA. Selection: Online Coding Assessment (3 Problems) -> Technical Interview 1: Data Structures & Algorithms -> Technical Interview 2: System Architecture & Security -> Managerial & Behavioral Interview.",
-        "aboutRole": "Official campus recruitment track for Visa India. Comprehensive payments security and payment protocols onboarding.",
-        "compensation": "₹18 - ₹24 LPA",
-        "location": "Bengaluru (Offices & Client Locations)",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at Visa India. HireFlow has not confirmed its pay, cut-offs or rounds, so check Visa India's own page.",
+        "compensation": "Not confirmed",
+        "location": "India",
         "competencies": [
           "dsa",
           "java",
@@ -60895,17 +60608,12 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "communication"
         ],
         "responsibilities": [
-          "Online Coding Assessment (3 Problems) (coding): Evaluates DSA (DP, Graphs, Trees, Strings), Algorithmic efficiency (90 mins, hard difficulty)",
-          "Technical Interview 1: Data Structures & Algorithms (technical): Evaluates Complex algorithm design, In-place data transformations (60 mins, hard difficulty)",
-          "Technical Interview 2: System Architecture & Security (technical): Evaluates OOP design patterns, Database ACID properties, Concurrency, API design (60 mins, hard difficulty)",
-          "Managerial & Behavioral Interview (managerial): Evaluates Leadership principles, Mission-critical systems mindset (45 mins, medium difficulty)"
+          "DSA (DP, Graphs, Trees, Strings)",
+          "Algorithmic efficiency",
+          "Complex algorithm design, In-place data transformations",
+          "OOP design patterns, Database ACID properties, Concurrency, API design"
         ],
-        "requiredQualifications": [
-          "Minimum 7.0 CGPA; premier engineering campuses.",
-          "Eligible Degrees: B.Tech, B.E., M.Tech",
-          "Eligible Branches: CSE, IT, AIML, AIDS, ECE",
-          "Backlog Policy: Zero active backlogs"
-        ]
+        "requiredQualifications": []
       }
     ]
   },
@@ -60950,11 +60658,10 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Software Engineer (Mastercard Launch Campus Program)",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "Mastercard Launch Campus Program — Official national campus recruitment track for Mastercard India. Assessment via Mastercard Assessment (HackerRank). Package: ₹14 - ₹18 LPA. Selection: Coding & Aptitude Assessment -> Technical Interview 1: Data Structures -> Technical Interview 2: Java / Microservices -> Behavioral & Leadership Fitment.",
-        "aboutRole": "Official campus recruitment track for Mastercard India. Mastercard Launch global cohort development program.",
-        "compensation": "₹14 - ₹18 LPA",
-        "location": "Pune, Gurugram, Vadodara (Offices & Client Locations)",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at Mastercard India. HireFlow has not confirmed its pay, cut-offs or rounds, so check Mastercard India's own page.",
+        "compensation": "Not confirmed",
+        "location": "India",
         "competencies": [
           "dsa",
           "java",
@@ -60963,17 +60670,12 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "communication"
         ],
         "responsibilities": [
-          "Coding & Aptitude Assessment (coding): Evaluates DSA problems, SQL queries, Aptitude & Logical thinking (75 mins, medium difficulty)",
-          "Technical Interview 1: Data Structures (technical): Evaluates Trees, Graphs, Hash maps, Algorithms complexity (60 mins, hard difficulty)",
-          "Technical Interview 2: Java / Microservices (technical): Evaluates OOPs principles, Rest APIs, Multithreading, Relational databases (45 mins, medium difficulty)",
-          "Behavioral & Leadership Fitment (managerial): Evaluates Cultural alignment, High integrity standards, Teamwork (30 mins, easy difficulty)"
+          "DSA problems",
+          "SQL queries",
+          "Aptitude & Logical thinking",
+          "Trees, Graphs, Hash maps, Algorithms complexity"
         ],
-        "requiredQualifications": [
-          "Minimum 7.0 CGPA throughout college.",
-          "Eligible Degrees: B.Tech, B.E., M.Tech",
-          "Eligible Branches: CSE, IT, AIML, AIDS, ECE",
-          "Backlog Policy: Zero active backlogs"
-        ]
+        "requiredQualifications": []
       }
     ]
   },
@@ -61018,26 +60720,21 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Graduate Engineer Trainee (L&T Graduate Engineer Trainee (GET))",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "L&T Graduate Engineer Trainee (GET) — Official national campus recruitment track for Larsen & Toubro (L&T). Assessment via L&T Online Assessment Portal. Package: ₹5.5 - ₹7 LPA. Selection: L&T Technical & General Assessment -> Technical Interview -> HR & Project Site Readiness Interview.",
-        "aboutRole": "Official campus recruitment track for Larsen & Toubro (L&T). L&T Leadership Development Academy (LDA Lonavala) induction followed by major project site postings (metro, bridge, nuclear, energy).",
-        "compensation": "₹5.5 - ₹7 LPA",
-        "location": "Mumbai, Chennai, Delhi NCR, Project Sites Pan-India (Offices & Client Locations)",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at Larsen & Toubro (L&T). HireFlow has not confirmed its pay, cut-offs or rounds, so check Larsen & Toubro (L&T)'s own page.",
+        "compensation": "Not confirmed",
+        "location": "India",
         "competencies": [
           "communication",
           "leadership"
         ],
         "responsibilities": [
-          "L&T Technical & General Assessment (aptitude): Evaluates Core engineering discipline MCQ, Quantitative & Logical ability, English comprehension (90 mins, medium difficulty)",
-          "Technical Interview (technical): Evaluates Structural mechanics, Surveying, Fluid dynamics, Power systems, Project design calculations (45 mins, hard difficulty)",
-          "HR & Project Site Readiness Interview (hr): Evaluates Site readiness across remote infrastructure projects, Values alignment (20 mins, easy difficulty)"
+          "Core engineering discipline MCQ",
+          "Quantitative & Logical ability",
+          "English comprehension",
+          "Structural mechanics, Surveying, Fluid dynamics, Power systems, Project design calculations"
         ],
-        "requiredQualifications": [
-          "Engineering colleges across India with accredited Civil, Mechanical, or Electrical departments.",
-          "Eligible Degrees: B.Tech, B.E.",
-          "Eligible Branches: CIVIL, ME, EE, EEE",
-          "Backlog Policy: Zero active backlogs at time of selection and joining"
-        ]
+        "requiredQualifications": []
       }
     ]
   },
@@ -61133,28 +60830,22 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Associate Engineer (Grade 5) (Intel Associate Hardware/Software Engineer)",
         "level": "Entry / Fresher",
-        "experienceLevel": "Fresher (0 YoE / 2026-2027 Batch)",
-        "desc": "Intel Associate Hardware/Software Engineer — Official national campus recruitment track for Intel India. Assessment via Intel Online Assessment. Package: ₹14 - ₹20 LPA. Selection: Technical & Aptitude Assessment -> Technical Round 1: Architecture & Embedded Concepts -> Technical Round 2: Problem Solving & Design -> HR & Fitment Interview.",
-        "aboutRole": "Official campus recruitment track for Intel India. Silicon architecture and firmware lab onboarding in Bengaluru.",
-        "compensation": "₹14 - ₹20 LPA",
-        "location": "Bengaluru (Offices & Client Locations)",
+        "experienceLevel": "Fresher",
+        "desc": "A fresher role at Intel India. HireFlow has not confirmed its pay, cut-offs or rounds, so check Intel India's own page.",
+        "compensation": "Not confirmed",
+        "location": "India",
         "competencies": [
           "dsa",
           "devops",
           "communication"
         ],
         "responsibilities": [
-          "Technical & Aptitude Assessment (technical): Evaluates C/C++ basics, Digital electronics, Computer architecture, OS fundamentals (75 mins, medium difficulty)",
-          "Technical Round 1: Architecture & Embedded Concepts (technical): Evaluates Processor pipelines, Memory hierarchies, C pointers and bit manipulations (45 mins, medium difficulty)",
-          "Technical Round 2: Problem Solving & Design (technical): Evaluates Firmware debug scenarios, Concurrency, Hardware-software interface (45 mins, medium difficulty)",
-          "HR & Fitment Interview (hr): Evaluates Team alignment, Passion for semiconductors (20 mins, easy difficulty)"
+          "C/C++ basics, Digital electronics, Computer architecture, OS fundamentals",
+          "Processor pipelines, Memory hierarchies, C pointers and bit manipulations",
+          "Firmware debug scenarios, Concurrency, Hardware-software interface",
+          "Team alignment, Passion for semiconductors"
         ],
-        "requiredQualifications": [
-          "Engineering colleges across India.",
-          "Eligible Degrees: B.Tech, B.E., M.Tech",
-          "Eligible Branches: CSE, ECE, EEE, AIML",
-          "Backlog Policy: Zero active backlogs"
-        ]
+        "requiredQualifications": []
       }
     ]
   },

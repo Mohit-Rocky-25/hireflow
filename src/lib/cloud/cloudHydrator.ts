@@ -29,7 +29,6 @@ import { useAtsToolStore, type AtsScanHistoryEntry } from '@/store/tools/atsStor
 import { useInterviewToolStore } from '@/store/tools/interviewStore';
 import { useJobTrackerToolStore } from '@/store/tools/jobTrackerStore';
 import { usePortfolioToolStore } from '@/store/tools/portfolioStore';
-import { usePathwaysProfileStore } from '@/pathways/profile/profileStore';
 import { useStore } from '@/store/useStore';
 import { SuiteStorage } from '@/features/suite/profile/storage';
 import { CredentialsStorage } from '@/features/suite/credentials/storage';
@@ -160,7 +159,6 @@ export function resetAllUserMemoryStores(): void {
   useInterviewToolStore.getState().resetInterviewTool();
   useJobTrackerToolStore.getState().resetJobTrackerTool();
   usePortfolioToolStore.getState().resetPortfolioTool();
-  usePathwaysProfileStore.getState().resetProfile();
   useStore.getState().clearAllUserData();
   SuiteStorage.clearAll();
   CredentialsStorage.clearAll();

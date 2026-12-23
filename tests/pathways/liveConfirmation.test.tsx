@@ -4,7 +4,6 @@ import { describe, expect, it } from 'vitest';
 import { renderToString } from 'react-dom/server';
 import confirmations from '../../src/pathways/facts/confirmations.generated.json';
 import { PATHWAYS_STATUTORY_RULES } from '../../src/pathways/facts/rules.generated';
-import { PATHWAYS_PROGRAMS } from '../../src/pathways/facts/programs.generated';
 import { EvidenceChip } from '../../src/pathways/components/EvidenceChip';
 import { confirmationFor, isEvidenceVerified } from '../../src/pathways/dataStatus';
 
@@ -28,8 +27,7 @@ describe('facts confirmed by the live check', () => {
   });
 
   it('a fact the check did not confirm still says Not verified, whatever else the report found', () => {
-    const facts = PATHWAYS_PROGRAMS.flatMap((p) => Object.values(p.evidence));
-    const unconfirmed = facts.find((e) => confirmationFor(e.rowId)?.status !== 'confirmed');
+    const unconfirmed = PATHWAYS_STATUTORY_RULES.find((e) => confirmationFor(e.rowId)?.status !== 'confirmed');
     expect(unconfirmed).toBeTruthy();
     const html = renderToString(<EvidenceChip evidence={unconfirmed!} />);
     expect(html).toContain('Not verified');

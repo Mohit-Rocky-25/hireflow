@@ -1,6 +1,6 @@
 // ============================================================
 // What a visitor can do before signing in (owner decision, 17 Dec 2026).
-// Browsing (landing, companies, roles, briefs, career paths, Pathways) stays open. Every tool that
+// Browsing (landing, companies, roles, briefs, career paths, calculators) stays open. Every tool that
 // reads a resume (ATS Roaster, TalentLens "Score my fit", AI reading) and every save to My Space
 // needs a Google sign-in. There are no guest scans and nothing is kept in the browser for guests.
 // ============================================================

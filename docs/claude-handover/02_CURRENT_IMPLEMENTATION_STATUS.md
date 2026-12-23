@@ -8,6 +8,12 @@
 - **E. Planned / Unimplemented** — Live LLM providers, server-side ATS API in prod.  
 - **F. Deprecated / Superseded / Dead** — Retained in repo for tests or history; bypassed by live UI.
 
+> **23 Dec 2026.** `/tools/pathways` (20 campus programs) and the action plan were removed: none of their figures was
+> confirmed on an official page. The offer calculator moved to `/tools/offer-calculator`, the CGPA calculator to
+> `/tools/cgpa-calculator`; old links redirect. Campus programs on company pages and the roadmap show a figure only when
+> `careers-core/data/campusOfficialChecks.ts` says the employer's page states it (`careers-core/derive/shownPrograms.ts`).
+> Project, certificate and open source suggestions everywhere come from `src/features/suggest/`, for one post and one resume.
+
 ---
 
 ## 1. Capability Classification Matrix

@@ -12,8 +12,6 @@ import { HireFlowLogo } from '../components/brand/HireFlowLogo';
 import { LANDING_TOP_COMPANIES } from '../data/landingCompanies';
 import { LogoMarquee } from '../features/landing/LogoMarquee';
 import { PLATFORM_DATA_META, getCompanyCountsSummary, formatCount } from '../data/meta';
-import { PATHWAYS_MANIFEST } from '../pathways/facts/manifest.generated';
-import { CAMPUS_FACTS_VERIFIED } from '../pathways/dataStatus';
 import { DataProvenanceModal } from '../components/common/DataProvenanceModal';
 import { LandingStory } from '../features/landing/LandingStory';
 import { HeroScan } from '../features/landing/HeroScan';
@@ -25,11 +23,6 @@ import { CountUp, CursorGlow, EASE, RiseWords, ScrollProgress, Stagger, StaggerI
 
 const TOTAL_COMPANIES = PLATFORM_DATA_META.companyCounts.totalPlatformListings;
 const TOTAL_ROLES = formatCount(PLATFORM_DATA_META.companyCounts.totalRoles);
-const TOTAL_CAMPUS_PROGRAMS = PATHWAYS_MANIFEST.totalPrograms;
-// Says "verified" only once the campus facts are rebuilt from fetched official pages (see src/pathways/dataStatus.ts).
-const CAMPUS_PROGRAMS_LINE = CAMPUS_FACTS_VERIFIED
-  ? `${TOTAL_CAMPUS_PROGRAMS} verified campus programs with estimated CTC ranges & eligibility criteria.`
-  : `${TOTAL_CAMPUS_PROGRAMS} campus programs with estimated CTC ranges & eligibility criteria. Not yet verified against official pages: confirm on each company's careers site.`;
 const TOP_COMPANIES = LANDING_TOP_COMPANIES;
 
 export function LandingPage() {
@@ -224,27 +217,27 @@ function DesktopLanding() {
                 </div>
               </StaggerItem>
 
-              {/* Card 4: Campus Intelligence (Wide 2-col) */}
+              {/* Card 4: next steps picked for each job (wide) */}
               <StaggerItem className="shiny-edge-card md:col-span-2 relative rounded-2xl bg-near-black border border-charcoal p-8 sm:p-10 overflow-hidden group hover:border-sky/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_30px_80px_-40px_rgba(250,255,105,0.35)]" onMouseMove={trackCursor}>
                 <CursorGlow />
                 <div className="relative z-10 flex flex-col h-full justify-between">
                   <div className="flex items-center justify-between mb-6">
                     <span className="text-[12.5px] font-semibold text-volt bg-black px-2.5 py-1 rounded-md border border-charcoal">
-                      Campus Programs
+                      Next steps
                     </span>
                     <span className="text-[12px] text-sky font-semibold">
-                      2026–27
+                      Picked for each job
                     </span>
                   </div>
                   <div>
                     <div className="text-[52px] sm:text-[64px] font-black text-white tracking-tight leading-none mb-3">
-                      &apos;26-27
+                      <CountUp value={PLATFORM_DATA_META.catalogCounts.buildBriefs} />
                     </div>
                     <p className="text-[19px] sm:text-[21px] font-semibold text-white mb-2 font-serif">
-                      Campus Intelligence
+                      Projects to choose from
                     </p>
                     <p className="text-[14px] sm:text-[15px] text-silver leading-relaxed">
-                      {CAMPUS_PROGRAMS_LINE}
+                      Paste a job and HireFlow picks the projects, certificates and open source work that fit that post and your resume.
                     </p>
                   </div>
                 </div>

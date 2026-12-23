@@ -10,6 +10,7 @@
 //   7. Safety note & provenance footer
 // ============================================================
 import { useIsPhone } from '../../../mobile/useIsPhone';
+// Opened from reports that live only in their page, so every link here opens in a new tab.
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
@@ -130,7 +131,7 @@ export function BriefDetailModal({
                 </span>
               )}
             </div>
-            <Link to="/tools/build-briefs/method" onClick={onClose} className="text-xs font-semibold text-sky hover:underline">
+            <Link to="/tools/build-briefs/method" target="_blank" rel="noopener noreferrer" className="text-xs font-semibold text-sky hover:underline">
               How we check this
             </Link>
           </div>
@@ -184,7 +185,8 @@ export function BriefDetailModal({
               )}
               <Link
                 to="/demo"
-                onClick={onClose}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-sky hover:underline"
               >
                 Explore roles in TalentLens <ArrowRight className="w-3 h-3" />
@@ -566,7 +568,7 @@ export function BriefDetailModal({
                   <footer className="max-w-[680px] border-t border-charcoal pt-5 text-xs leading-relaxed text-silver space-y-1.5">
                     <p>
                       Drafted with {brief.provenance?.draftedWith === 'human' ? 'human authoring' : 'AI assistance'}, checked against{' '}
-                      <Link to="/tools/build-briefs/method" onClick={onClose} className="text-sky hover:underline">
+                      <Link to="/tools/build-briefs/method" target="_blank" rel="noopener noreferrer" className="text-sky hover:underline">
                         {brief.provenance?.method ?? 'HireFlow Brief Method v3'}
                       </Link>{' '}
                       on <span className="text-white">{brief.provenance?.lastChecked ?? brief.lastReviewed}</span>.

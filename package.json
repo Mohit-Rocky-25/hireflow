@@ -74,11 +74,11 @@
     "check:ui-math": "node scripts/pathways/check-ui-math.mjs",
     "check:pathways-claims": "node scripts/pathways/check-claims.mjs",
     "pathways:apply-correction": "node scripts/pathways/apply-correction.mjs",
-    "pathways:refresh-plan": "node scripts/pathways/refresh-plan.mjs",
     "pathways:diff": "node scripts/pathways/diff-ledger.mjs",
     "start": "node --env-file-if-exists=.env ./node_modules/vite/bin/vite.js",
     "ai:eval": "node scripts/ai-eval.mjs",
     "ai:check": "node scripts/ai-check.mjs",
+    "opensource:build": "node scripts/opensource/build.mjs",
     "briefs:index": "node scripts/briefs/build-index.mjs",
     "briefs:demand": "npx tsx scripts/briefs/build-demand.ts",
     "briefs:demand:check": "npx tsx scripts/briefs/build-demand.ts --check"

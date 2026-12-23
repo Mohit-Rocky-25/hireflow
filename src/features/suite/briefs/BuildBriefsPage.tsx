@@ -11,6 +11,7 @@ import { readSkillQuery } from '../skillQuery';
 import { briefsForSkill } from './briefSkillMatch';
 import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import { LatestJobSuggestions } from '../../suggest/LatestJobSuggestions';
 import { PhoneHead } from '../../mobile/PhoneHead';
 import { PublicNavbar } from '../../../components/common/PublicNavbar';
 import { ArrowRight, Search, X, ShieldCheck } from 'lucide-react';
@@ -310,6 +311,9 @@ export function BuildBriefsPage() {
             </Link>
           </div>
         )}
+
+        {/* Picked for the newest scan's job post and resume */}
+        {!rawQuery && <LatestJobSuggestions show={['projects']} />}
 
         {/* Track picker with counts */}
         <section aria-label="Engineering tracks" className="space-y-3">

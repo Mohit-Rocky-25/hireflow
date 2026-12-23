@@ -8,7 +8,6 @@ import { LogOut, ChevronDown, Menu, X, Trash2, Home, ArrowLeft } from 'lucide-re
 import { HireFlowMark } from '@/components/brand/HireFlowLogo';
 import { useSafeBack } from '@/lib/nav/useSafeBack';
 import { PLATFORM_DATA_META } from '@/data/meta';
-import { PATHWAYS_MANIFEST } from '@/pathways/facts/manifest.generated';
 
 const K = PLATFORM_DATA_META.catalogCounts;
 const C = PLATFORM_DATA_META.companyCounts;
@@ -19,7 +18,9 @@ const TOOL_MENU = [
   { to: '/demo', name: 'TalentLens', note: `How you fit ${C.totalPlatformListings} employers' roles` },
   { to: '/tools/build-briefs', name: 'Build Briefs', note: `${K.buildBriefs} projects that close a gap` },
   { to: '/tools/credential-engine', name: 'Opportunities', note: `${K.opportunities} courses and programs` },
-  { to: '/tools/career-path', name: 'Career Path', note: `Levels, pay and ${PATHWAYS_MANIFEST.totalPrograms} campus programs` },
+  { to: '/tools/career-path', name: 'Career Path', note: 'Levels, pay and a roadmap' },
+  { to: '/tools/offer-calculator', name: 'Offer calculator', note: 'Take-home pay from any CTC' },
+  { to: '/tools/cgpa-calculator', name: 'CGPA calculator', note: 'What you need to average from here' },
   { to: '/my-space', name: 'My Space', note: 'Your scans, library and plan' },
 ];
 

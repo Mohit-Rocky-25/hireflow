@@ -7,7 +7,7 @@ import manifestData from '../data/manifest.json';
 import { PLATFORM_COMPANIES } from '../data/companies';
 import { PLATFORM_LEVELS } from '../data/levels';
 import { PLATFORM_ROLES } from '../data/roles';
-import { PLATFORM_FRESHER_PROGRAMS } from '../data/fresherPrograms';
+import { SHOWN_PROGRAMS, isOfficiallyConfirmed } from '../derive/shownPrograms';
 import { PLATFORM_BRANCHES, BRANCH_FAMILIES } from '../data/branches';
 import { PLATFORM_EQUIVALENCE_LEVELS } from '../data/equivalence';
 import { PLATFORM_COMPETENCIES } from '../data/competencies';
@@ -208,16 +208,19 @@ export const careers = {
 
   programs: {
     query(filter?: (p: FresherProgram) => boolean): FresherProgram[] {
-      return filter ? PLATFORM_FRESHER_PROGRAMS.filter(filter) : PLATFORM_FRESHER_PROGRAMS;
+      return filter ? SHOWN_PROGRAMS.filter(filter) : SHOWN_PROGRAMS;
     },
 
     get(programId: string): FresherProgram | undefined {
-      return PLATFORM_FRESHER_PROGRAMS.find((p) => p.id === programId);
+      return SHOWN_PROGRAMS.find((p) => p.id === programId);
     },
+
+    /** True when the employer's own page describes this program. */
+    isConfirmed: isOfficiallyConfirmed,
 
     forCompany(companyId: string): FresherProgram[] {
       const canonical = resolveCompanyId(companyId);
-      return PLATFORM_FRESHER_PROGRAMS.filter((p) => p.companyId === canonical);
+      return SHOWN_PROGRAMS.filter((p) => p.companyId === canonical);
     },
 
     forBranch(codeOrFamily: string): FresherProgram[] {
@@ -225,7 +228,7 @@ export const careers = {
       const branchMeta = PLATFORM_BRANCHES.find((b) => b.code === branchCode);
       const family = branchMeta ? branchMeta.family : (codeOrFamily as BranchFamily);
 
-      return PLATFORM_FRESHER_PROGRAMS.filter(
+      return SHOWN_PROGRAMS.filter(
         (p) =>
           p.eligibility.branchCodes.includes(branchCode) ||
           p.eligibility.branchFamilies.includes(family)
@@ -242,11 +245,15 @@ export const careers = {
           reasons: [`Program "${programId}" not found in careers registry.`],
         };
       }
+      const rules = prog.eligibility;
+      if (rules.minCgpa === null && rules.backlogPolicy === null) {
+        return { status: 'unknown', reasons: ['The company does not publish its cut-offs, so this cannot be checked here.'] };
+      }
       return evaluateEligibility(facts, prog);
     },
 
     matrixFor(branchFamily: BranchFamily) {
-      return getBranchEligibilityMatrix(PLATFORM_FRESHER_PROGRAMS, branchFamily);
+      return getBranchEligibilityMatrix(SHOWN_PROGRAMS, branchFamily);
     },
   },
 
@@ -351,7 +358,7 @@ export const careers = {
         companies: allCompanies.length,
         levels: levelsCount,
         roles: rolesCount,
-        fresherPrograms: PLATFORM_FRESHER_PROGRAMS.length,
+        fresherPrograms: SHOWN_PROGRAMS.length,
         branches: PLATFORM_BRANCHES.length,
         equivalenceLevels: Object.keys(PLATFORM_EQUIVALENCE_LEVELS).length,
         competencies: Object.keys(PLATFORM_COMPETENCIES).length,
@@ -360,7 +367,7 @@ export const careers = {
 
     coverage() {
       const companiesWithPrograms = new Set(
-        PLATFORM_FRESHER_PROGRAMS.map((p) => p.companyId)
+        SHOWN_PROGRAMS.map((p) => p.companyId)
       );
       return {
         totalCompanies: PLATFORM_COMPANIES.length,
@@ -394,7 +401,7 @@ export const careers = {
         ? PLATFORM_ROLES.filter((r) => r.title.toLowerCase().includes(q))
         : [],
       programs: types.includes('program')
-        ? PLATFORM_FRESHER_PROGRAMS.filter(
+        ? SHOWN_PROGRAMS.filter(
             (p) =>
               p.programName.toLowerCase().includes(q) ||
               p.roleTitle.toLowerCase().includes(q) ||

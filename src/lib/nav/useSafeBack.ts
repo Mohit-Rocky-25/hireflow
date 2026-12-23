@@ -12,7 +12,7 @@ export function parentOf(pathname: string, search: string): string {
   if (parts.length <= 1) return '/';
   // /tools/<tool> → /tools hub; deeper pages → their parent page. Some path segments are not pages
   // of their own (e.g. /demo/company/:slug), so skip past them.
-  const NOT_A_PAGE = new Set(['/demo/company', '/tools/pathways/program']);
+  const NOT_A_PAGE = new Set(['/demo/company']);
   let up = parts.slice(0, -1);
   while (up.length > 1 && NOT_A_PAGE.has('/' + up.join('/'))) up = up.slice(0, -1);
   return '/' + up.join('/');

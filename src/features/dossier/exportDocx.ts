@@ -1,3 +1,4 @@
+import { coursesAndOpenSource } from '@/features/suggest/doc';
 import { fixGapLabel, quoteValidityLabel, resolveDossierDimensions, type DossierModel } from './dossierModel';
 import { SCORE_DESCRIPTOR } from '../../scoring/spec/canonicalSpec';
 import { v6DocSections, v6HeadlineText } from './v6Content';
@@ -230,7 +231,7 @@ export async function generateDocxDossier(model: DossierModel): Promise<Blob> {
           new Paragraph({
             children: [
               new TextRun({
-                text: `Project Drop ${idx + 1}: ${p.title || 'Engineering Project'} (${p.domain || 'Software'} • ${String(p.difficulty || 'Intermediate').toUpperCase()} • ~${p.estimatedHours || 20} hrs)`,
+                text: `Project Drop ${idx + 1}: ${p.title}${p.domain ? ` (${[p.domain, String(p.difficulty || '').toUpperCase(), p.estimatedHours ? `~${p.estimatedHours} hrs` : ''].filter(Boolean).join(' • ')})` : ''}`,
                 bold: true,
               }),
             ],
@@ -244,6 +245,7 @@ export async function generateDocxDossier(model: DossierModel): Promise<Blob> {
         ])
       );
     }
+    for (const line of model.suggestions ? coursesAndOpenSource(model.suggestions) : []) children.push(new Paragraph({ text: `• ${line}` }));
   }
 
   // =========================================================================
@@ -278,7 +280,7 @@ export async function generateDocxDossier(model: DossierModel): Promise<Blob> {
     if (model.v6) {
       const cell = (text: string, bold = false) =>
         new TableCell({ children: [new Paragraph({ children: [new TextRun({ text, bold })] })] });
-      for (const sec of v6DocSections(model.v6)) {
+      for (const sec of v6DocSections(model.v6, model.suggestions)) {
         children.push(new Paragraph({ text: sec.title.toUpperCase(), heading: HeadingLevel.HEADING_2 }));
         if (sec.subtitle) children.push(new Paragraph({ children: [new TextRun({ text: sec.subtitle, italics: true })] }));
         for (const p of sec.paragraphs) children.push(new Paragraph({ text: p }));

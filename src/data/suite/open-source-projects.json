@@ -1,0 +1,2750 @@
+[
+ {
+  "id": "oss-apache-airflow",
+  "repo": "apache/airflow",
+  "name": "airflow",
+  "what": "Schedules and monitors data pipelines",
+  "languages": [
+   "Python"
+  ],
+  "skills": [
+   "Airflow",
+   "ETL",
+   "Python",
+   "Docker",
+   "SQL"
+  ],
+  "area": "data",
+  "url": "https://github.com/apache/airflow",
+  "guideUrl": "https://github.com/apache/airflow/blob/HEAD/CONTRIBUTING.rst",
+  "lastCommit": "2026-12-23",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-apache-kafka",
+  "repo": "apache/kafka",
+  "name": "kafka",
+  "what": "Event streaming platform used between services",
+  "languages": [
+   "Java",
+   "Scala"
+  ],
+  "skills": [
+   "Kafka",
+   "Java",
+   "Distributed Systems",
+   "Event-Driven Architecture"
+  ],
+  "area": "backend",
+  "url": "https://github.com/apache/kafka",
+  "guideUrl": "https://github.com/apache/kafka/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-apache-spark",
+  "repo": "apache/spark",
+  "name": "spark",
+  "what": "Processes very large datasets across many machines",
+  "languages": [
+   "Scala",
+   "Java",
+   "Python"
+  ],
+  "skills": [
+   "Apache Spark",
+   "Scala",
+   "SQL",
+   "Big Data"
+  ],
+  "area": "data",
+  "url": "https://github.com/apache/spark",
+  "guideUrl": "https://github.com/apache/spark/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-23",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-apache-flink",
+  "repo": "apache/flink",
+  "name": "flink",
+  "what": "Processes live data streams",
+  "languages": [
+   "Java"
+  ],
+  "skills": [
+   "Apache Flink",
+   "Java",
+   "Distributed Systems"
+  ],
+  "area": "data",
+  "url": "https://github.com/apache/flink",
+  "guideUrl": "https://github.com/apache/flink/blob/HEAD/.github/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-apache-superset",
+  "repo": "apache/superset",
+  "name": "superset",
+  "what": "Dashboards and charts on top of SQL databases",
+  "languages": [
+   "Python",
+   "TypeScript"
+  ],
+  "skills": [
+   "BI and Visualization",
+   "SQL",
+   "React",
+   "Flask",
+   "Python"
+  ],
+  "area": "data",
+  "url": "https://github.com/apache/superset",
+  "guideUrl": "https://github.com/apache/superset/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-apache-iceberg",
+  "repo": "apache/iceberg",
+  "name": "iceberg",
+  "what": "Table format for data lakes",
+  "languages": [
+   "Java",
+   "Python"
+  ],
+  "skills": [
+   "Data Lakes",
+   "Java",
+   "Apache Spark",
+   "Data Warehousing"
+  ],
+  "area": "data",
+  "url": "https://github.com/apache/iceberg",
+  "guideUrl": "https://github.com/apache/iceberg/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-dbt-labs-dbt-core",
+  "repo": "dbt-labs/dbt-core",
+  "name": "dbt-core",
+  "what": "Turns SQL files into tested data models",
+  "languages": [
+   "Python"
+  ],
+  "skills": [
+   "dbt",
+   "SQL",
+   "Data Modeling",
+   "Python"
+  ],
+  "area": "data",
+  "url": "https://github.com/dbt-labs/dbt-core",
+  "guideUrl": "https://github.com/dbt-labs/dbt-core/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-23",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-dagster-io-dagster",
+  "repo": "dagster-io/dagster",
+  "name": "dagster",
+  "what": "Builds and tests data pipelines",
+  "languages": [
+   "Python",
+   "TypeScript"
+  ],
+  "skills": [
+   "ETL",
+   "Python",
+   "Data Quality",
+   "Airflow"
+  ],
+  "area": "data",
+  "url": "https://github.com/dagster-io/dagster",
+  "guideUrl": "https://github.com/dagster-io/dagster/blob/HEAD/.github/CONTRIBUTING.md",
+  "lastCommit": "2026-12-21",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-prefecthq-prefect",
+  "repo": "PrefectHQ/prefect",
+  "name": "prefect",
+  "what": "Runs Python workflows with retries and logs",
+  "languages": [
+   "Python"
+  ],
+  "skills": [
+   "ETL",
+   "Python",
+   "FastAPI"
+  ],
+  "area": "data",
+  "url": "https://github.com/PrefectHQ/prefect",
+  "guideUrl": "https://github.com/PrefectHQ/prefect/blob/HEAD/.github/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-great-expectations-great-expectations",
+  "repo": "great-expectations/great_expectations",
+  "name": "great_expectations",
+  "what": "Tests that data is correct",
+  "languages": [
+   "Python"
+  ],
+  "skills": [
+   "Data Quality",
+   "Python",
+   "Pandas",
+   "SQL"
+  ],
+  "area": "data",
+  "url": "https://github.com/great-expectations/great_expectations",
+  "guideUrl": "https://github.com/great-expectations/great_expectations/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-15",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-metabase-metabase",
+  "repo": "metabase/metabase",
+  "name": "metabase",
+  "what": "Lets a company ask questions of its data without SQL",
+  "languages": [
+   "TypeScript"
+  ],
+  "skills": [
+   "BI and Visualization",
+   "SQL",
+   "React",
+   "Tableau",
+   "Power BI"
+  ],
+  "area": "data",
+  "url": "https://github.com/metabase/metabase",
+  "guideUrl": "https://github.com/metabase/metabase/blob/HEAD/docs/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-duckdb-duckdb",
+  "repo": "duckdb/duckdb",
+  "name": "duckdb",
+  "what": "Fast analytics database that runs inside your program",
+  "languages": [
+   "C++",
+   "Python"
+  ],
+  "skills": [
+   "SQL",
+   "C++",
+   "SQL Optimization",
+   "Database Internals"
+  ],
+  "area": "database",
+  "url": "https://github.com/duckdb/duckdb",
+  "guideUrl": "https://github.com/duckdb/duckdb/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-pola-rs-polars",
+  "repo": "pola-rs/polars",
+  "name": "polars",
+  "what": "Fast table library for data work",
+  "languages": [
+   "Rust",
+   "Python"
+  ],
+  "skills": [
+   "Pandas",
+   "Rust",
+   "Python",
+   "Data Analysis"
+  ],
+  "area": "data",
+  "url": "https://github.com/pola-rs/polars",
+  "guideUrl": "https://github.com/pola-rs/polars/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-23",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-numpy-numpy",
+  "repo": "numpy/numpy",
+  "name": "numpy",
+  "what": "Number arrays for Python",
+  "languages": [
+   "Python",
+   "C"
+  ],
+  "skills": [
+   "NumPy",
+   "Python",
+   "C"
+  ],
+  "area": "ml",
+  "url": "https://github.com/numpy/numpy",
+  "guideUrl": "https://github.com/numpy/numpy/blob/HEAD/CONTRIBUTING.rst",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-scikit-learn-scikit-learn",
+  "repo": "scikit-learn/scikit-learn",
+  "name": "scikit-learn",
+  "what": "Classic machine learning in Python",
+  "languages": [
+   "Python"
+  ],
+  "skills": [
+   "Scikit-learn",
+   "Machine Learning",
+   "Python",
+   "Statistics"
+  ],
+  "area": "ml",
+  "url": "https://github.com/scikit-learn/scikit-learn",
+  "guideUrl": "https://github.com/scikit-learn/scikit-learn/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-pytorch-pytorch",
+  "repo": "pytorch/pytorch",
+  "name": "pytorch",
+  "what": "Deep learning framework",
+  "languages": [
+   "Python",
+   "C++"
+  ],
+  "skills": [
+   "PyTorch",
+   "Deep Learning",
+   "C++",
+   "Python"
+  ],
+  "area": "ml",
+  "url": "https://github.com/pytorch/pytorch",
+  "guideUrl": "https://github.com/pytorch/pytorch/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-23",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-huggingface-transformers",
+  "repo": "huggingface/transformers",
+  "name": "transformers",
+  "what": "Ready-made language and vision models",
+  "languages": [
+   "Python"
+  ],
+  "skills": [
+   "Hugging Face",
+   "NLP",
+   "PyTorch",
+   "LLMs",
+   "Python"
+  ],
+  "area": "ml",
+  "url": "https://github.com/huggingface/transformers",
+  "guideUrl": "https://github.com/huggingface/transformers/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-23",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-run-llama-llama-index",
+  "repo": "run-llama/llama_index",
+  "name": "llama_index",
+  "what": "Answers questions from your own documents",
+  "languages": [
+   "Python"
+  ],
+  "skills": [
+   "RAG",
+   "LLMs",
+   "Vector Databases",
+   "Python"
+  ],
+  "area": "ml",
+  "url": "https://github.com/run-llama/llama_index",
+  "guideUrl": "https://github.com/run-llama/llama_index/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-21",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-vllm-project-vllm",
+  "repo": "vllm-project/vllm",
+  "name": "vllm",
+  "what": "Serves language models quickly",
+  "languages": [
+   "Python",
+   "C++"
+  ],
+  "skills": [
+   "LLMs",
+   "PyTorch",
+   "Python",
+   "MLOps"
+  ],
+  "area": "ml",
+  "url": "https://github.com/vllm-project/vllm",
+  "guideUrl": "https://github.com/vllm-project/vllm/blob/HEAD/.github/CONTRIBUTING.md",
+  "lastCommit": "2026-12-23",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-mlflow-mlflow",
+  "repo": "mlflow/mlflow",
+  "name": "mlflow",
+  "what": "Tracks experiments and stores models",
+  "languages": [
+   "Python",
+   "TypeScript"
+  ],
+  "skills": [
+   "MLOps",
+   "Python",
+   "Machine Learning",
+   "React"
+  ],
+  "area": "ml",
+  "url": "https://github.com/mlflow/mlflow",
+  "guideUrl": "https://github.com/mlflow/mlflow/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-23",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-kubeflow-pipelines",
+  "repo": "kubeflow/pipelines",
+  "name": "pipelines",
+  "what": "Runs machine learning steps on Kubernetes",
+  "languages": [
+   "Python",
+   "Go",
+   "TypeScript"
+  ],
+  "skills": [
+   "MLOps",
+   "Kubernetes",
+   "Go",
+   "Python"
+  ],
+  "area": "ml",
+  "url": "https://github.com/kubeflow/pipelines",
+  "guideUrl": "https://github.com/kubeflow/pipelines/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-feast-dev-feast",
+  "repo": "feast-dev/feast",
+  "name": "feast",
+  "what": "Stores the inputs models need",
+  "languages": [
+   "Python",
+   "Go"
+  ],
+  "skills": [
+   "MLOps",
+   "Feature Store",
+   "Python",
+   "Redis"
+  ],
+  "area": "ml",
+  "url": "https://github.com/feast-dev/feast",
+  "guideUrl": "https://github.com/feast-dev/feast/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-opencv-opencv",
+  "repo": "opencv/opencv",
+  "name": "opencv",
+  "what": "Computer vision library",
+  "languages": [
+   "C++",
+   "Python"
+  ],
+  "skills": [
+   "Computer Vision",
+   "OpenCV",
+   "C++",
+   "Python"
+  ],
+  "area": "ml",
+  "url": "https://github.com/opencv/opencv",
+  "guideUrl": "https://github.com/opencv/opencv/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-23",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-qdrant-qdrant",
+  "repo": "qdrant/qdrant",
+  "name": "qdrant",
+  "what": "Search by meaning, for AI apps",
+  "languages": [
+   "Rust",
+   "Python"
+  ],
+  "skills": [
+   "Vector Databases",
+   "Rust",
+   "RAG"
+  ],
+  "area": "ml",
+  "url": "https://github.com/qdrant/qdrant",
+  "guideUrl": "https://github.com/qdrant/qdrant/blob/HEAD/docs/CONTRIBUTING.md",
+  "lastCommit": "2026-12-21",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-project-monai-monai",
+  "repo": "Project-MONAI/MONAI",
+  "name": "MONAI",
+  "what": "Deep learning for medical images",
+  "languages": [
+   "Python"
+  ],
+  "skills": [
+   "PyTorch",
+   "Medical Imaging",
+   "Computer Vision",
+   "Python"
+  ],
+  "area": "health",
+  "url": "https://github.com/Project-MONAI/MONAI",
+  "guideUrl": "https://github.com/Project-MONAI/MONAI/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-10",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-facebook-react",
+  "repo": "facebook/react",
+  "name": "react",
+  "what": "Library for building web interfaces",
+  "languages": [
+   "JavaScript",
+   "TypeScript"
+  ],
+  "skills": [
+   "React",
+   "JavaScript",
+   "TypeScript"
+  ],
+  "area": "frontend",
+  "url": "https://github.com/facebook/react",
+  "guideUrl": "https://github.com/facebook/react/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-21",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-vercel-next-js",
+  "repo": "vercel/next.js",
+  "name": "next.js",
+  "what": "React framework for full websites",
+  "languages": [
+   "TypeScript",
+   "JavaScript",
+   "Rust"
+  ],
+  "skills": [
+   "Next.js",
+   "React",
+   "TypeScript"
+  ],
+  "area": "frontend",
+  "url": "https://github.com/vercel/next.js",
+  "guideUrl": "https://github.com/vercel/next.js/blob/HEAD/contributing.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-vuejs-core",
+  "repo": "vuejs/core",
+  "name": "core",
+  "what": "Framework for web interfaces",
+  "languages": [
+   "TypeScript",
+   "JavaScript"
+  ],
+  "skills": [
+   "Vue.js",
+   "TypeScript",
+   "JavaScript"
+  ],
+  "area": "frontend",
+  "url": "https://github.com/vuejs/core",
+  "guideUrl": "https://github.com/vuejs/core/blob/HEAD/.github/contributing.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-angular-angular",
+  "repo": "angular/angular",
+  "name": "angular",
+  "what": "Framework for large web apps",
+  "languages": [
+   "TypeScript"
+  ],
+  "skills": [
+   "Angular",
+   "TypeScript",
+   "RxJS"
+  ],
+  "area": "frontend",
+  "url": "https://github.com/angular/angular",
+  "guideUrl": "https://github.com/angular/angular/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-vitejs-vite",
+  "repo": "vitejs/vite",
+  "name": "vite",
+  "what": "Development server and build tool for the web",
+  "languages": [
+   "TypeScript",
+   "JavaScript"
+  ],
+  "skills": [
+   "Vite",
+   "JavaScript",
+   "TypeScript",
+   "Webpack"
+  ],
+  "area": "frontend",
+  "url": "https://github.com/vitejs/vite",
+  "guideUrl": "https://github.com/vitejs/vite/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-storybookjs-storybook",
+  "repo": "storybookjs/storybook",
+  "name": "storybook",
+  "what": "Workshop for building and testing interface parts",
+  "languages": [
+   "TypeScript",
+   "JavaScript"
+  ],
+  "skills": [
+   "Storybook",
+   "React",
+   "Accessibility",
+   "TypeScript"
+  ],
+  "area": "frontend",
+  "url": "https://github.com/storybookjs/storybook",
+  "guideUrl": "https://github.com/storybookjs/storybook/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-mui-material-ui",
+  "repo": "mui/material-ui",
+  "name": "material-ui",
+  "what": "React parts that follow Material Design",
+  "languages": [
+   "TypeScript",
+   "JavaScript"
+  ],
+  "skills": [
+   "Material UI",
+   "React",
+   "CSS",
+   "Accessibility"
+  ],
+  "area": "frontend",
+  "url": "https://github.com/mui/material-ui",
+  "guideUrl": "https://github.com/mui/material-ui/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-tailwindlabs-tailwindcss",
+  "repo": "tailwindlabs/tailwindcss",
+  "name": "tailwindcss",
+  "what": "Styling with small CSS classes",
+  "languages": [
+   "TypeScript",
+   "JavaScript",
+   "Rust"
+  ],
+  "skills": [
+   "Tailwind CSS",
+   "CSS",
+   "TypeScript"
+  ],
+  "area": "frontend",
+  "url": "https://github.com/tailwindlabs/tailwindcss",
+  "guideUrl": "https://github.com/tailwindlabs/tailwindcss/blob/HEAD/.github/CONTRIBUTING.md",
+  "lastCommit": "2026-12-09",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-excalidraw-excalidraw",
+  "repo": "excalidraw/excalidraw",
+  "name": "excalidraw",
+  "what": "Online whiteboard with hand-drawn look",
+  "languages": [
+   "TypeScript"
+  ],
+  "skills": [
+   "React",
+   "TypeScript",
+   "WebSockets",
+   "Canvas"
+  ],
+  "area": "frontend",
+  "url": "https://github.com/excalidraw/excalidraw",
+  "guideUrl": "https://github.com/excalidraw/excalidraw/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-penpot-penpot",
+  "repo": "penpot/penpot",
+  "name": "penpot",
+  "what": "Design and prototyping tool",
+  "languages": [
+   "JavaScript"
+  ],
+  "skills": [
+   "UI/UX Design",
+   "Figma",
+   "Prototyping",
+   "CSS"
+  ],
+  "area": "design",
+  "url": "https://github.com/penpot/penpot",
+  "guideUrl": "https://github.com/penpot/penpot/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-nestjs-nest",
+  "repo": "nestjs/nest",
+  "name": "nest",
+  "what": "Structured Node.js framework",
+  "languages": [
+   "TypeScript",
+   "JavaScript"
+  ],
+  "skills": [
+   "NestJS",
+   "Node.js",
+   "TypeScript",
+   "Microservices"
+  ],
+  "area": "backend",
+  "url": "https://github.com/nestjs/nest",
+  "guideUrl": "https://github.com/nestjs/nest/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-strapi-strapi",
+  "repo": "strapi/strapi",
+  "name": "strapi",
+  "what": "Content management system with an API",
+  "languages": [
+   "TypeScript",
+   "JavaScript"
+  ],
+  "skills": [
+   "Node.js",
+   "REST APIs",
+   "GraphQL",
+   "React",
+   "TypeScript"
+  ],
+  "area": "backend",
+  "url": "https://github.com/strapi/strapi",
+  "guideUrl": "https://github.com/strapi/strapi/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-spring-projects-spring-boot",
+  "repo": "spring-projects/spring-boot",
+  "name": "spring-boot",
+  "what": "Framework most Java services use",
+  "languages": [
+   "Java"
+  ],
+  "skills": [
+   "Spring Boot",
+   "Java",
+   "REST APIs"
+  ],
+  "area": "backend",
+  "url": "https://github.com/spring-projects/spring-boot",
+  "guideUrl": "https://github.com/spring-projects/spring-boot/blob/HEAD/CONTRIBUTING.adoc",
+  "lastCommit": "2026-12-21",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-spring-projects-spring-framework",
+  "repo": "spring-projects/spring-framework",
+  "name": "spring-framework",
+  "what": "Core of the Spring ecosystem",
+  "languages": [
+   "Java",
+   "Kotlin"
+  ],
+  "skills": [
+   "Spring Boot",
+   "Java",
+   "Design Patterns"
+  ],
+  "area": "backend",
+  "url": "https://github.com/spring-projects/spring-framework",
+  "guideUrl": "https://github.com/spring-projects/spring-framework/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-quarkusio-quarkus",
+  "repo": "quarkusio/quarkus",
+  "name": "quarkus",
+  "what": "Java framework for containers",
+  "languages": [
+   "Java",
+   "Kotlin"
+  ],
+  "skills": [
+   "Java",
+   "Microservices",
+   "Kubernetes",
+   "Hibernate"
+  ],
+  "area": "backend",
+  "url": "https://github.com/quarkusio/quarkus",
+  "guideUrl": "https://github.com/quarkusio/quarkus/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-hibernate-hibernate-orm",
+  "repo": "hibernate/hibernate-orm",
+  "name": "hibernate-orm",
+  "what": "Saves Java objects to databases",
+  "languages": [
+   "Java"
+  ],
+  "skills": [
+   "Hibernate",
+   "Java",
+   "SQL"
+  ],
+  "area": "backend",
+  "url": "https://github.com/hibernate/hibernate-orm",
+  "guideUrl": "https://github.com/hibernate/hibernate-orm/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-23",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-django-django",
+  "repo": "django/django",
+  "name": "django",
+  "what": "Full web framework in Python",
+  "languages": [
+   "Python"
+  ],
+  "skills": [
+   "Django",
+   "Python",
+   "SQL"
+  ],
+  "area": "backend",
+  "url": "https://github.com/django/django",
+  "guideUrl": "https://github.com/django/django/blob/HEAD/CONTRIBUTING.rst",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-pallets-flask",
+  "repo": "pallets/flask",
+  "name": "flask",
+  "what": "Small web framework in Python",
+  "languages": [
+   "Python"
+  ],
+  "skills": [
+   "Flask",
+   "Python",
+   "REST APIs"
+  ],
+  "area": "backend",
+  "url": "https://github.com/pallets/flask",
+  "guideUrl": "https://github.com/pallets/flask/blob/HEAD/docs/contributing.rst",
+  "lastCommit": "2026-10-30",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-rails-rails",
+  "repo": "rails/rails",
+  "name": "rails",
+  "what": "Web framework in Ruby",
+  "languages": [
+   "Ruby",
+   "JavaScript"
+  ],
+  "skills": [
+   "Ruby on Rails",
+   "Ruby",
+   "SQL"
+  ],
+  "area": "backend",
+  "url": "https://github.com/rails/rails",
+  "guideUrl": "https://github.com/rails/rails/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-laravel-framework",
+  "repo": "laravel/framework",
+  "name": "framework",
+  "what": "Web framework in PHP",
+  "languages": [
+   "PHP"
+  ],
+  "skills": [
+   "PHP",
+   "Laravel",
+   "SQL"
+  ],
+  "area": "backend",
+  "url": "https://github.com/laravel/framework",
+  "guideUrl": "https://github.com/laravel/framework/blob/HEAD/.github/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-dotnet-aspnetcore",
+  "repo": "dotnet/aspnetcore",
+  "name": "aspnetcore",
+  "what": "Web framework in C#",
+  "languages": [
+   "C#"
+  ],
+  "skills": [
+   "ASP.NET Core",
+   "C#",
+   "REST APIs"
+  ],
+  "area": "backend",
+  "url": "https://github.com/dotnet/aspnetcore",
+  "guideUrl": "https://github.com/dotnet/aspnetcore/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-dotnet-efcore",
+  "repo": "dotnet/efcore",
+  "name": "efcore",
+  "what": "Saves C# objects to databases",
+  "languages": [
+   "C#"
+  ],
+  "skills": [
+   "C#",
+   ".NET",
+   "SQL Server",
+   "Entity Framework"
+  ],
+  "area": "backend",
+  "url": "https://github.com/dotnet/efcore",
+  "guideUrl": "https://github.com/dotnet/efcore/blob/HEAD/.github/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-graphql-graphql-js",
+  "repo": "graphql/graphql-js",
+  "name": "graphql-js",
+  "what": "Reference GraphQL library",
+  "languages": [
+   "TypeScript",
+   "JavaScript"
+  ],
+  "skills": [
+   "GraphQL",
+   "TypeScript",
+   "JavaScript"
+  ],
+  "area": "backend",
+  "url": "https://github.com/graphql/graphql-js",
+  "guideUrl": "https://github.com/graphql/graphql-js/blob/HEAD/.github/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-grpc-grpc-go",
+  "repo": "grpc/grpc-go",
+  "name": "grpc-go",
+  "what": "Fast calls between Go services",
+  "languages": [
+   "Go"
+  ],
+  "skills": [
+   "gRPC",
+   "Go",
+   "Microservices"
+  ],
+  "area": "backend",
+  "url": "https://github.com/grpc/grpc-go",
+  "guideUrl": "https://github.com/grpc/grpc-go/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-17",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-rabbitmq-rabbitmq-server",
+  "repo": "rabbitmq/rabbitmq-server",
+  "name": "rabbitmq-server",
+  "what": "Message queue between services",
+  "languages": [
+   "Erlang",
+   "JavaScript",
+   "Java"
+  ],
+  "skills": [
+   "RabbitMQ",
+   "Message Queues",
+   "Distributed Systems"
+  ],
+  "area": "backend",
+  "url": "https://github.com/rabbitmq/rabbitmq-server",
+  "guideUrl": "https://github.com/rabbitmq/rabbitmq-server/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-celery-celery",
+  "repo": "celery/celery",
+  "name": "celery",
+  "what": "Runs background jobs in Python",
+  "languages": [
+   "Python"
+  ],
+  "skills": [
+   "Celery",
+   "Python",
+   "Message Queues",
+   "Redis"
+  ],
+  "area": "backend",
+  "url": "https://github.com/celery/celery",
+  "guideUrl": "https://github.com/celery/celery/blob/HEAD/CONTRIBUTING.rst",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-temporalio-temporal",
+  "repo": "temporalio/temporal",
+  "name": "temporal",
+  "what": "Runs long workflows that survive crashes",
+  "languages": [
+   "Go"
+  ],
+  "skills": [
+   "Go",
+   "Distributed Systems",
+   "Microservices",
+   "Event-Driven Architecture"
+  ],
+  "area": "backend",
+  "url": "https://github.com/temporalio/temporal",
+  "guideUrl": "https://github.com/temporalio/temporal/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-23",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-valkey-io-valkey",
+  "repo": "valkey-io/valkey",
+  "name": "valkey",
+  "what": "In-memory store and cache",
+  "languages": [
+   "C"
+  ],
+  "skills": [
+   "Redis",
+   "Caching",
+   "C"
+  ],
+  "area": "database",
+  "url": "https://github.com/valkey-io/valkey",
+  "guideUrl": "https://github.com/valkey-io/valkey/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-23",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-postgres-postgres",
+  "repo": "postgres/postgres",
+  "name": "postgres",
+  "what": "Open-source SQL database",
+  "languages": [
+   "C",
+   "SQL"
+  ],
+  "skills": [
+   "PostgreSQL",
+   "C",
+   "SQL",
+   "Database Internals"
+  ],
+  "area": "database",
+  "url": "https://github.com/postgres/postgres",
+  "guideUrl": "https://github.com/postgres/postgres/blob/HEAD/.github/CONTRIBUTING.md",
+  "lastCommit": "2026-12-23",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-mongodb-mongo-python-driver",
+  "repo": "mongodb/mongo-python-driver",
+  "name": "mongo-python-driver",
+  "what": "Official Python driver for MongoDB",
+  "languages": [
+   "Python"
+  ],
+  "skills": [
+   "MongoDB",
+   "Python"
+  ],
+  "area": "database",
+  "url": "https://github.com/mongodb/mongo-python-driver",
+  "guideUrl": "https://github.com/mongodb/mongo-python-driver/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-21",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-prisma-prisma",
+  "repo": "prisma/prisma",
+  "name": "prisma",
+  "what": "Typed database access for Node.js",
+  "languages": [
+   "TypeScript",
+   "Rust"
+  ],
+  "skills": [
+   "Prisma",
+   "TypeScript",
+   "SQL",
+   "PostgreSQL"
+  ],
+  "area": "database",
+  "url": "https://github.com/prisma/prisma",
+  "guideUrl": "https://github.com/prisma/prisma/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-elastic-elasticsearch",
+  "repo": "elastic/elasticsearch",
+  "name": "elasticsearch",
+  "what": "Search engine",
+  "languages": [
+   "Java"
+  ],
+  "skills": [
+   "Elasticsearch",
+   "Java",
+   "Distributed Systems"
+  ],
+  "area": "database",
+  "url": "https://github.com/elastic/elasticsearch",
+  "guideUrl": "https://github.com/elastic/elasticsearch/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-opensearch-project-opensearch",
+  "repo": "opensearch-project/OpenSearch",
+  "name": "OpenSearch",
+  "what": "Search and log analytics engine",
+  "languages": [
+   "Java"
+  ],
+  "skills": [
+   "Elasticsearch",
+   "Java",
+   "Log Analysis",
+   "AWS"
+  ],
+  "area": "database",
+  "url": "https://github.com/opensearch-project/OpenSearch",
+  "guideUrl": "https://github.com/opensearch-project/OpenSearch/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-clickhouse-clickhouse",
+  "repo": "ClickHouse/ClickHouse",
+  "name": "ClickHouse",
+  "what": "Analytics database for huge tables",
+  "languages": [
+   "C++",
+   "SQL"
+  ],
+  "skills": [
+   "ClickHouse",
+   "C++",
+   "SQL",
+   "SQL Optimization"
+  ],
+  "area": "database",
+  "url": "https://github.com/ClickHouse/ClickHouse",
+  "guideUrl": "https://github.com/ClickHouse/ClickHouse/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-23",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-cockroachdb-cockroach",
+  "repo": "cockroachdb/cockroach",
+  "name": "cockroach",
+  "what": "SQL database spread over many machines",
+  "languages": [
+   "Go"
+  ],
+  "skills": [
+   "Distributed Systems",
+   "Go",
+   "SQL",
+   "PostgreSQL"
+  ],
+  "area": "database",
+  "url": "https://github.com/cockroachdb/cockroach",
+  "guideUrl": "https://github.com/cockroachdb/cockroach/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-02",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-etcd-io-etcd",
+  "repo": "etcd-io/etcd",
+  "name": "etcd",
+  "what": "Stores settings for Kubernetes and other clusters",
+  "languages": [
+   "Go"
+  ],
+  "skills": [
+   "Distributed Systems",
+   "Go",
+   "Kubernetes",
+   "Raft"
+  ],
+  "area": "database",
+  "url": "https://github.com/etcd-io/etcd",
+  "guideUrl": "https://github.com/etcd-io/etcd/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-kubernetes-kubernetes",
+  "repo": "kubernetes/kubernetes",
+  "name": "kubernetes",
+  "what": "Runs containers across many machines",
+  "languages": [
+   "Go"
+  ],
+  "skills": [
+   "Kubernetes",
+   "Go",
+   "Docker",
+   "Distributed Systems"
+  ],
+  "area": "devops",
+  "url": "https://github.com/kubernetes/kubernetes",
+  "guideUrl": "https://github.com/kubernetes/kubernetes/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-helm-helm",
+  "repo": "helm/helm",
+  "name": "helm",
+  "what": "Package manager for Kubernetes",
+  "languages": [
+   "Go"
+  ],
+  "skills": [
+   "Helm",
+   "Kubernetes",
+   "Go"
+  ],
+  "area": "devops",
+  "url": "https://github.com/helm/helm",
+  "guideUrl": "https://github.com/helm/helm/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-argoproj-argo-cd",
+  "repo": "argoproj/argo-cd",
+  "name": "argo-cd",
+  "what": "Deploys to Kubernetes from Git",
+  "languages": [
+   "Go",
+   "TypeScript"
+  ],
+  "skills": [
+   "Argo CD",
+   "Kubernetes",
+   "CI/CD",
+   "Go"
+  ],
+  "area": "devops",
+  "url": "https://github.com/argoproj/argo-cd",
+  "guideUrl": "https://github.com/argoproj/argo-cd/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-prometheus-prometheus",
+  "repo": "prometheus/prometheus",
+  "name": "prometheus",
+  "what": "Collects metrics and raises alerts",
+  "languages": [
+   "Go",
+   "TypeScript"
+  ],
+  "skills": [
+   "Prometheus",
+   "Go",
+   "Monitoring",
+   "Observability"
+  ],
+  "area": "devops",
+  "url": "https://github.com/prometheus/prometheus",
+  "guideUrl": "https://github.com/prometheus/prometheus/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-grafana-grafana",
+  "repo": "grafana/grafana",
+  "name": "grafana",
+  "what": "Dashboards for metrics and logs",
+  "languages": [
+   "Go",
+   "TypeScript"
+  ],
+  "skills": [
+   "Grafana",
+   "Go",
+   "React",
+   "TypeScript",
+   "Observability"
+  ],
+  "area": "devops",
+  "url": "https://github.com/grafana/grafana",
+  "guideUrl": "https://github.com/grafana/grafana/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-23",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-open-telemetry-opentelemetry-collector-contrib",
+  "repo": "open-telemetry/opentelemetry-collector-contrib",
+  "name": "opentelemetry-collector-contrib",
+  "what": "Gathers traces, metrics and logs",
+  "languages": [
+   "Go"
+  ],
+  "skills": [
+   "OpenTelemetry",
+   "Go",
+   "Distributed Tracing",
+   "Observability"
+  ],
+  "area": "devops",
+  "url": "https://github.com/open-telemetry/opentelemetry-collector-contrib",
+  "guideUrl": "https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-jenkinsci-jenkins",
+  "repo": "jenkinsci/jenkins",
+  "name": "jenkins",
+  "what": "Automation server for builds",
+  "languages": [
+   "Java",
+   "JavaScript"
+  ],
+  "skills": [
+   "Jenkins",
+   "CI/CD",
+   "Java"
+  ],
+  "area": "devops",
+  "url": "https://github.com/jenkinsci/jenkins",
+  "guideUrl": "https://github.com/jenkinsci/jenkins/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-ansible-ansible",
+  "repo": "ansible/ansible",
+  "name": "ansible",
+  "what": "Sets up servers from written steps",
+  "languages": [
+   "Python"
+  ],
+  "skills": [
+   "Ansible",
+   "Python",
+   "Linux"
+  ],
+  "area": "devops",
+  "url": "https://github.com/ansible/ansible",
+  "guideUrl": "https://github.com/ansible/ansible/blob/HEAD/hacking",
+  "lastCommit": "2026-12-21",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-opentofu-opentofu",
+  "repo": "opentofu/opentofu",
+  "name": "opentofu",
+  "what": "Creates cloud servers from code",
+  "languages": [
+   "Go"
+  ],
+  "skills": [
+   "Terraform",
+   "Go",
+   "AWS",
+   "Infrastructure as Code"
+  ],
+  "area": "devops",
+  "url": "https://github.com/opentofu/opentofu",
+  "guideUrl": "https://github.com/opentofu/opentofu/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-hashicorp-terraform-provider-azurerm",
+  "repo": "hashicorp/terraform-provider-azurerm",
+  "name": "terraform-provider-azurerm",
+  "what": "Lets Terraform manage Azure",
+  "languages": [
+   "Go"
+  ],
+  "skills": [
+   "Terraform",
+   "Azure",
+   "Go"
+  ],
+  "area": "devops",
+  "url": "https://github.com/hashicorp/terraform-provider-azurerm",
+  "guideUrl": "https://github.com/hashicorp/terraform-provider-azurerm/blob/HEAD/contributing",
+  "lastCommit": "2026-12-18",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-hashicorp-terraform-provider-google",
+  "repo": "hashicorp/terraform-provider-google",
+  "name": "terraform-provider-google",
+  "what": "Lets Terraform manage Google Cloud",
+  "languages": [
+   "Go"
+  ],
+  "skills": [
+   "Terraform",
+   "GCP",
+   "Go"
+  ],
+  "area": "devops",
+  "url": "https://github.com/hashicorp/terraform-provider-google",
+  "guideUrl": "https://github.com/hashicorp/terraform-provider-google/blob/HEAD/.github/CONTRIBUTING.md",
+  "lastCommit": "2026-12-16",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-containerd-containerd",
+  "repo": "containerd/containerd",
+  "name": "containerd",
+  "what": "Runs the containers under Docker and Kubernetes",
+  "languages": [
+   "Go"
+  ],
+  "skills": [
+   "Docker",
+   "Go",
+   "Linux"
+  ],
+  "area": "devops",
+  "url": "https://github.com/containerd/containerd",
+  "guideUrl": "https://github.com/containerd/containerd/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-moby-moby",
+  "repo": "moby/moby",
+  "name": "moby",
+  "what": "The engine inside Docker",
+  "languages": [
+   "Go"
+  ],
+  "skills": [
+   "Docker",
+   "Go",
+   "Linux"
+  ],
+  "area": "devops",
+  "url": "https://github.com/moby/moby",
+  "guideUrl": "https://github.com/moby/moby/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-21",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-nginx-nginx",
+  "repo": "nginx/nginx",
+  "name": "nginx",
+  "what": "Web server and load balancer",
+  "languages": [
+   "C"
+  ],
+  "skills": [
+   "Nginx",
+   "C",
+   "Load Balancing",
+   "Linux"
+  ],
+  "area": "devops",
+  "url": "https://github.com/nginx/nginx",
+  "guideUrl": "https://github.com/nginx/nginx/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-traefik-traefik",
+  "repo": "traefik/traefik",
+  "name": "traefik",
+  "what": "Routes traffic to services automatically",
+  "languages": [
+   "Go",
+   "TypeScript"
+  ],
+  "skills": [
+   "Load Balancing",
+   "Go",
+   "Docker",
+   "Kubernetes"
+  ],
+  "area": "devops",
+  "url": "https://github.com/traefik/traefik",
+  "guideUrl": "https://github.com/traefik/traefik/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-17",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-serverless-serverless",
+  "repo": "serverless/serverless",
+  "name": "serverless",
+  "what": "Deploys functions to the cloud",
+  "languages": [
+   "JavaScript",
+   "Python"
+  ],
+  "skills": [
+   "Serverless",
+   "AWS",
+   "Node.js",
+   "JavaScript"
+  ],
+  "area": "devops",
+  "url": "https://github.com/serverless/serverless",
+  "guideUrl": "https://github.com/serverless/serverless/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-16",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-aws-aws-cdk",
+  "repo": "aws/aws-cdk",
+  "name": "aws-cdk",
+  "what": "Creates AWS resources from code",
+  "languages": [
+   "TypeScript",
+   "Python",
+   "Java"
+  ],
+  "skills": [
+   "AWS",
+   "TypeScript",
+   "Infrastructure as Code",
+   "Serverless"
+  ],
+  "area": "devops",
+  "url": "https://github.com/aws/aws-cdk",
+  "guideUrl": "https://github.com/aws/aws-cdk/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-flutter-flutter",
+  "repo": "flutter/flutter",
+  "name": "flutter",
+  "what": "Builds phone apps from one codebase",
+  "languages": [
+   "Dart"
+  ],
+  "skills": [
+   "Flutter",
+   "Dart",
+   "Mobile Development"
+  ],
+  "area": "mobile",
+  "url": "https://github.com/flutter/flutter",
+  "guideUrl": "https://github.com/flutter/flutter/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-23",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-facebook-react-native",
+  "repo": "facebook/react-native",
+  "name": "react-native",
+  "what": "Builds phone apps with React",
+  "languages": [
+   "JavaScript",
+   "TypeScript",
+   "Kotlin",
+   "C++"
+  ],
+  "skills": [
+   "React Native",
+   "JavaScript",
+   "TypeScript"
+  ],
+  "area": "mobile",
+  "url": "https://github.com/facebook/react-native",
+  "guideUrl": "https://github.com/facebook/react-native/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-23",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-android-nowinandroid",
+  "repo": "android/nowinandroid",
+  "name": "nowinandroid",
+  "what": "Google's full sample Android app",
+  "languages": [
+   "Kotlin"
+  ],
+  "skills": [
+   "Kotlin",
+   "Jetpack Compose",
+   "Android SDK"
+  ],
+  "area": "mobile",
+  "url": "https://github.com/android/nowinandroid",
+  "guideUrl": "https://github.com/android/nowinandroid/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-10-20",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-wordpress-mobile-wordpress-android",
+  "repo": "wordpress-mobile/WordPress-Android",
+  "name": "WordPress-Android",
+  "what": "The WordPress app for Android",
+  "languages": [
+   "Kotlin",
+   "Java"
+  ],
+  "skills": [
+   "Android SDK",
+   "Kotlin",
+   "Java"
+  ],
+  "area": "mobile",
+  "url": "https://github.com/wordpress-mobile/WordPress-Android",
+  "guideUrl": "https://github.com/wordpress-mobile/WordPress-Android/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-alamofire-alamofire",
+  "repo": "Alamofire/Alamofire",
+  "name": "Alamofire",
+  "what": "Networking library for Swift apps",
+  "languages": [
+   "Swift"
+  ],
+  "skills": [
+   "Swift",
+   "iOS Development",
+   "REST APIs"
+  ],
+  "area": "mobile",
+  "url": "https://github.com/Alamofire/Alamofire",
+  "guideUrl": "https://github.com/Alamofire/Alamofire/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-01",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-microsoft-playwright",
+  "repo": "microsoft/playwright",
+  "name": "playwright",
+  "what": "Tests websites in real browsers",
+  "languages": [
+   "TypeScript",
+   "Python"
+  ],
+  "skills": [
+   "Playwright",
+   "TypeScript",
+   "Test Automation"
+  ],
+  "area": "qa",
+  "url": "https://github.com/microsoft/playwright",
+  "guideUrl": "https://github.com/microsoft/playwright/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-seleniumhq-selenium",
+  "repo": "SeleniumHQ/selenium",
+  "name": "selenium",
+  "what": "Controls browsers for testing",
+  "languages": [
+   "Java",
+   "Python",
+   "JavaScript",
+   "C#",
+   "Ruby"
+  ],
+  "skills": [
+   "Selenium",
+   "Java",
+   "Python",
+   "Test Automation"
+  ],
+  "area": "qa",
+  "url": "https://github.com/SeleniumHQ/selenium",
+  "guideUrl": "https://github.com/SeleniumHQ/selenium/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-cypress-io-cypress",
+  "repo": "cypress-io/cypress",
+  "name": "cypress",
+  "what": "Tests web apps in the browser",
+  "languages": [
+   "TypeScript",
+   "JavaScript"
+  ],
+  "skills": [
+   "Cypress",
+   "JavaScript",
+   "TypeScript",
+   "Test Automation"
+  ],
+  "area": "qa",
+  "url": "https://github.com/cypress-io/cypress",
+  "guideUrl": "https://github.com/cypress-io/cypress/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-pytest-dev-pytest",
+  "repo": "pytest-dev/pytest",
+  "name": "pytest",
+  "what": "Test runner for Python",
+  "languages": [
+   "Python"
+  ],
+  "skills": [
+   "pytest",
+   "Python",
+   "Test Automation"
+  ],
+  "area": "qa",
+  "url": "https://github.com/pytest-dev/pytest",
+  "guideUrl": "https://github.com/pytest-dev/pytest/blob/HEAD/CONTRIBUTING.rst",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-junit-team-junit-framework",
+  "repo": "junit-team/junit-framework",
+  "name": "junit-framework",
+  "what": "Test framework for Java",
+  "languages": [
+   "Java",
+   "Kotlin"
+  ],
+  "skills": [
+   "JUnit",
+   "Java",
+   "Test Automation"
+  ],
+  "area": "qa",
+  "url": "https://github.com/junit-team/junit-framework",
+  "guideUrl": "https://github.com/junit-team/junit-framework/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-20",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-jestjs-jest",
+  "repo": "jestjs/jest",
+  "name": "jest",
+  "what": "Test runner for JavaScript",
+  "languages": [
+   "TypeScript",
+   "JavaScript"
+  ],
+  "skills": [
+   "Jest",
+   "JavaScript",
+   "TypeScript"
+  ],
+  "area": "qa",
+  "url": "https://github.com/jestjs/jest",
+  "guideUrl": "https://github.com/jestjs/jest/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-23",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-grafana-k6",
+  "repo": "grafana/k6",
+  "name": "k6",
+  "what": "Load testing tool",
+  "languages": [
+   "Go",
+   "JavaScript"
+  ],
+  "skills": [
+   "Performance Testing",
+   "Load Testing",
+   "Go",
+   "JavaScript"
+  ],
+  "area": "qa",
+  "url": "https://github.com/grafana/k6",
+  "guideUrl": "https://github.com/grafana/k6/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-21",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-apache-jmeter",
+  "repo": "apache/jmeter",
+  "name": "jmeter",
+  "what": "Load testing tool for servers",
+  "languages": [
+   "Java"
+  ],
+  "skills": [
+   "JMeter",
+   "Performance Testing",
+   "Java",
+   "API Testing"
+  ],
+  "area": "qa",
+  "url": "https://github.com/apache/jmeter",
+  "guideUrl": "https://github.com/apache/jmeter/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-20",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-robotframework-robotframework",
+  "repo": "robotframework/robotframework",
+  "name": "robotframework",
+  "what": "Test automation written in plain keywords",
+  "languages": [
+   "Python"
+  ],
+  "skills": [
+   "Robot Framework",
+   "Test Automation",
+   "Python"
+  ],
+  "area": "qa",
+  "url": "https://github.com/robotframework/robotframework",
+  "guideUrl": "https://github.com/robotframework/robotframework/blob/HEAD/CONTRIBUTING.rst",
+  "lastCommit": "2026-12-18",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-zaproxy-zaproxy",
+  "repo": "zaproxy/zaproxy",
+  "name": "zaproxy",
+  "what": "Finds security holes in websites",
+  "languages": [
+   "Java"
+  ],
+  "skills": [
+   "Penetration Testing",
+   "OWASP",
+   "Application Security",
+   "Java"
+  ],
+  "area": "security",
+  "url": "https://github.com/zaproxy/zaproxy",
+  "guideUrl": "https://github.com/zaproxy/zaproxy/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-sigmahq-sigma",
+  "repo": "SigmaHQ/sigma",
+  "name": "sigma",
+  "what": "Shared rules that detect attacks in logs",
+  "languages": [
+   "YAML",
+   "Python"
+  ],
+  "skills": [
+   "SIEM",
+   "Splunk",
+   "KQL",
+   "MITRE ATT&CK",
+   "Threat Detection"
+  ],
+  "area": "security",
+  "url": "https://github.com/SigmaHQ/sigma",
+  "guideUrl": "https://github.com/SigmaHQ/sigma/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-elastic-detection-rules",
+  "repo": "elastic/detection-rules",
+  "name": "detection-rules",
+  "what": "Rules that detect attacks in Elastic",
+  "languages": [
+   "Python"
+  ],
+  "skills": [
+   "SIEM",
+   "Elasticsearch",
+   "MITRE ATT&CK",
+   "Python",
+   "Threat Detection"
+  ],
+  "area": "security",
+  "url": "https://github.com/elastic/detection-rules",
+  "guideUrl": "https://github.com/elastic/detection-rules/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-projectdiscovery-nuclei-templates",
+  "repo": "projectdiscovery/nuclei-templates",
+  "name": "nuclei-templates",
+  "what": "Checks for known security holes",
+  "languages": [
+   "YAML"
+  ],
+  "skills": [
+   "Vulnerability Management",
+   "Penetration Testing",
+   "Application Security"
+  ],
+  "area": "security",
+  "url": "https://github.com/projectdiscovery/nuclei-templates",
+  "guideUrl": "https://github.com/projectdiscovery/nuclei-templates/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-23",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-aquasecurity-trivy",
+  "repo": "aquasecurity/trivy",
+  "name": "trivy",
+  "what": "Finds security problems in containers",
+  "languages": [
+   "Go"
+  ],
+  "skills": [
+   "Vulnerability Management",
+   "Docker",
+   "Kubernetes",
+   "Go"
+  ],
+  "area": "security",
+  "url": "https://github.com/aquasecurity/trivy",
+  "guideUrl": "https://github.com/aquasecurity/trivy/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-semgrep-semgrep",
+  "repo": "semgrep/semgrep",
+  "name": "semgrep",
+  "what": "Finds bugs and security problems in code",
+  "languages": [
+   "Python"
+  ],
+  "skills": [
+   "Application Security",
+   "Static Analysis",
+   "Python"
+  ],
+  "area": "security",
+  "url": "https://github.com/semgrep/semgrep",
+  "guideUrl": "https://github.com/semgrep/semgrep/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-17",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-keycloak-keycloak",
+  "repo": "keycloak/keycloak",
+  "name": "keycloak",
+  "what": "Login and access control for apps",
+  "languages": [
+   "Java",
+   "TypeScript"
+  ],
+  "skills": [
+   "OAuth",
+   "IAM",
+   "Java",
+   "Single Sign-On"
+  ],
+  "area": "security",
+  "url": "https://github.com/keycloak/keycloak",
+  "guideUrl": "https://github.com/keycloak/keycloak/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-wireshark-wireshark",
+  "repo": "wireshark/wireshark",
+  "name": "wireshark",
+  "what": "Shows what is happening on a network",
+  "languages": [
+   "C",
+   "C++"
+  ],
+  "skills": [
+   "Network Security",
+   "TCP/IP",
+   "C",
+   "Networking"
+  ],
+  "area": "security",
+  "url": "https://github.com/wireshark/wireshark",
+  "guideUrl": "https://github.com/wireshark/wireshark/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-oisf-suricata",
+  "repo": "OISF/suricata",
+  "name": "suricata",
+  "what": "Detects attacks in network traffic",
+  "languages": [
+   "C",
+   "Rust"
+  ],
+  "skills": [
+   "Network Security",
+   "Intrusion Detection",
+   "C",
+   "Rust"
+  ],
+  "area": "security",
+  "url": "https://github.com/OISF/suricata",
+  "guideUrl": "https://github.com/OISF/suricata/blob/HEAD/.github/CONTRIBUTING.md",
+  "lastCommit": "2026-12-18",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-netbox-community-netbox",
+  "repo": "netbox-community/netbox",
+  "name": "netbox",
+  "what": "Keeps records of a company's network",
+  "languages": [
+   "Python"
+  ],
+  "skills": [
+   "Networking",
+   "Django",
+   "Python",
+   "Network Automation"
+  ],
+  "area": "network",
+  "url": "https://github.com/netbox-community/netbox",
+  "guideUrl": "https://github.com/netbox-community/netbox/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-zephyrproject-rtos-zephyr",
+  "repo": "zephyrproject-rtos/zephyr",
+  "name": "zephyr",
+  "what": "Operating system for small devices",
+  "languages": [
+   "C"
+  ],
+  "skills": [
+   "Embedded C",
+   "RTOS",
+   "Embedded Systems",
+   "C",
+   "Device Drivers"
+  ],
+  "area": "embedded",
+  "url": "https://github.com/zephyrproject-rtos/zephyr",
+  "guideUrl": "https://github.com/zephyrproject-rtos/zephyr/blob/HEAD/CONTRIBUTING.rst",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-freertos-freertos-kernel",
+  "repo": "FreeRTOS/FreeRTOS-Kernel",
+  "name": "FreeRTOS-Kernel",
+  "what": "Tiny operating system for microcontrollers",
+  "languages": [
+   "C"
+  ],
+  "skills": [
+   "RTOS",
+   "Embedded C",
+   "Embedded Systems",
+   "C"
+  ],
+  "area": "embedded",
+  "url": "https://github.com/FreeRTOS/FreeRTOS-Kernel",
+  "guideUrl": "https://github.com/FreeRTOS/FreeRTOS-Kernel/blob/HEAD/.github/CONTRIBUTING.md",
+  "lastCommit": "2026-11-30",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-arduino-arduino-cli",
+  "repo": "arduino/arduino-cli",
+  "name": "arduino-cli",
+  "what": "Command-line tools for Arduino boards",
+  "languages": [
+   "Go"
+  ],
+  "skills": [
+   "Arduino",
+   "Embedded Systems",
+   "Go"
+  ],
+  "area": "embedded",
+  "url": "https://github.com/arduino/arduino-cli",
+  "guideUrl": "https://github.com/arduino/arduino-cli/blob/HEAD/docs/CONTRIBUTING.md",
+  "lastCommit": "2026-12-20",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-espressif-esp-idf",
+  "repo": "espressif/esp-idf",
+  "name": "esp-idf",
+  "what": "Software kit for ESP32 chips",
+  "languages": [
+   "C"
+  ],
+  "skills": [
+   "ESP32",
+   "Embedded C",
+   "IoT",
+   "FreeRTOS",
+   "C"
+  ],
+  "area": "embedded",
+  "url": "https://github.com/espressif/esp-idf",
+  "guideUrl": "https://github.com/espressif/esp-idf/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-20",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-home-assistant-core",
+  "repo": "home-assistant/core",
+  "name": "core",
+  "what": "Runs smart homes",
+  "languages": [
+   "Python"
+  ],
+  "skills": [
+   "IoT",
+   "Python",
+   "MQTT",
+   "Home Automation"
+  ],
+  "area": "embedded",
+  "url": "https://github.com/home-assistant/core",
+  "guideUrl": "https://github.com/home-assistant/core/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-ros2-rclcpp",
+  "repo": "ros2/rclcpp",
+  "name": "rclcpp",
+  "what": "C++ library for robots",
+  "languages": [
+   "C++"
+  ],
+  "skills": [
+   "ROS",
+   "Robotics",
+   "C++"
+  ],
+  "area": "embedded",
+  "url": "https://github.com/ros2/rclcpp",
+  "guideUrl": "https://github.com/ros2/rclcpp/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-autowarefoundation-autoware-universe",
+  "repo": "autowarefoundation/autoware_universe",
+  "name": "autoware_universe",
+  "what": "Software for self-driving cars",
+  "languages": [
+   "C++",
+   "Python"
+  ],
+  "skills": [
+   "Autonomous Vehicles",
+   "ROS",
+   "C++",
+   "Robotics"
+  ],
+  "area": "embedded",
+  "url": "https://github.com/autowarefoundation/autoware_universe",
+  "guideUrl": "https://github.com/autowarefoundation/autoware_universe/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-verilator-verilator",
+  "repo": "verilator/verilator",
+  "name": "verilator",
+  "what": "Tests chip designs quickly",
+  "languages": [
+   "C++",
+   "Python"
+  ],
+  "skills": [
+   "Verilog",
+   "SystemVerilog",
+   "VLSI",
+   "C++"
+  ],
+  "area": "embedded",
+  "url": "https://github.com/verilator/verilator",
+  "guideUrl": "https://github.com/verilator/verilator/blob/HEAD/docs/CONTRIBUTING.rst",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-yosyshq-yosys",
+  "repo": "YosysHQ/yosys",
+  "name": "yosys",
+  "what": "Turns Verilog into chip logic",
+  "languages": [
+   "C++"
+  ],
+  "skills": [
+   "Verilog",
+   "VLSI",
+   "FPGA",
+   "C++"
+  ],
+  "area": "embedded",
+  "url": "https://github.com/YosysHQ/yosys",
+  "guideUrl": "https://github.com/YosysHQ/yosys/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-cocotb-cocotb",
+  "repo": "cocotb/cocotb",
+  "name": "cocotb",
+  "what": "Tests chip designs in Python",
+  "languages": [
+   "Python"
+  ],
+  "skills": [
+   "Verilog",
+   "VHDL",
+   "FPGA",
+   "Python",
+   "SystemVerilog"
+  ],
+  "area": "embedded",
+  "url": "https://github.com/cocotb/cocotb",
+  "guideUrl": "https://github.com/cocotb/cocotb/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-freecad-freecad",
+  "repo": "FreeCAD/FreeCAD",
+  "name": "FreeCAD",
+  "what": "3D design program for parts and machines",
+  "languages": [
+   "C++",
+   "Python"
+  ],
+  "skills": [
+   "CAD",
+   "SolidWorks",
+   "AutoCAD",
+   "Mechanical Design",
+   "Python"
+  ],
+  "area": "mechanical",
+  "url": "https://github.com/FreeCAD/FreeCAD",
+  "guideUrl": "https://github.com/FreeCAD/FreeCAD/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-23",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-osgeo-gdal",
+  "repo": "OSGeo/gdal",
+  "name": "gdal",
+  "what": "Reads and converts map data",
+  "languages": [
+   "C++",
+   "Python"
+  ],
+  "skills": [
+   "GIS",
+   "Geospatial Analysis",
+   "C++",
+   "Python"
+  ],
+  "area": "civil",
+  "url": "https://github.com/OSGeo/gdal",
+  "guideUrl": "https://github.com/OSGeo/gdal/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-23",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-qgis-qgis",
+  "repo": "qgis/QGIS",
+  "name": "QGIS",
+  "what": "Map-making program",
+  "languages": [
+   "C++",
+   "Python"
+  ],
+  "skills": [
+   "GIS",
+   "ArcGIS",
+   "Geospatial Analysis",
+   "Python"
+  ],
+  "area": "civil",
+  "url": "https://github.com/qgis/QGIS",
+  "guideUrl": "https://github.com/qgis/QGIS/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-frappe-erpnext",
+  "repo": "frappe/erpnext",
+  "name": "erpnext",
+  "what": "Business software made in India: accounts, stock, HR",
+  "languages": [
+   "Python",
+   "JavaScript"
+  ],
+  "skills": [
+   "ERP",
+   "SAP",
+   "Accounting",
+   "Python",
+   "Inventory Management"
+  ],
+  "area": "business",
+  "url": "https://github.com/frappe/erpnext",
+  "guideUrl": "https://github.com/frappe/erpnext/blob/HEAD/.github/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-odoo-odoo",
+  "repo": "odoo/odoo",
+  "name": "odoo",
+  "what": "Business software: sales, stock, accounts",
+  "languages": [
+   "Python",
+   "JavaScript"
+  ],
+  "skills": [
+   "ERP",
+   "CRM",
+   "Accounting",
+   "Python"
+  ],
+  "area": "business",
+  "url": "https://github.com/odoo/odoo",
+  "guideUrl": "https://github.com/odoo/odoo/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-twentyhq-twenty",
+  "repo": "twentyhq/twenty",
+  "name": "twenty",
+  "what": "Open-source CRM",
+  "languages": [
+   "TypeScript"
+  ],
+  "skills": [
+   "CRM",
+   "Salesforce",
+   "React",
+   "NestJS",
+   "TypeScript"
+  ],
+  "area": "business",
+  "url": "https://github.com/twentyhq/twenty",
+  "guideUrl": "https://github.com/twentyhq/twenty/blob/HEAD/.github/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-posthog-posthog",
+  "repo": "PostHog/posthog",
+  "name": "posthog",
+  "what": "Shows how people use a product",
+  "languages": [
+   "Python",
+   "TypeScript"
+  ],
+  "skills": [
+   "Product Analytics",
+   "A/B Testing",
+   "React",
+   "Django",
+   "ClickHouse"
+  ],
+  "area": "product",
+  "url": "https://github.com/PostHog/posthog",
+  "guideUrl": "https://github.com/PostHog/posthog/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-09",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-growthbook-growthbook",
+  "repo": "growthbook/growthbook",
+  "name": "growthbook",
+  "what": "Runs A/B tests",
+  "languages": [
+   "TypeScript",
+   "Python"
+  ],
+  "skills": [
+   "A/B Testing",
+   "Product Analytics",
+   "Statistics",
+   "React"
+  ],
+  "area": "product",
+  "url": "https://github.com/growthbook/growthbook",
+  "guideUrl": "https://github.com/growthbook/growthbook/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-openmrs-openmrs-core",
+  "repo": "openmrs/openmrs-core",
+  "name": "openmrs-core",
+  "what": "Hospital records used in many countries",
+  "languages": [
+   "Java"
+  ],
+  "skills": [
+   "Healthcare IT",
+   "Java",
+   "HL7",
+   "FHIR",
+   "Electronic Health Records"
+  ],
+  "area": "health",
+  "url": "https://github.com/openmrs/openmrs-core",
+  "guideUrl": "https://github.com/openmrs/openmrs-core/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-21",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-ohcnetwork-care",
+  "repo": "ohcnetwork/care",
+  "name": "care",
+  "what": "Hospital management software made in India",
+  "languages": [
+   "Python"
+  ],
+  "skills": [
+   "Healthcare IT",
+   "Django",
+   "Python",
+   "PostgreSQL"
+  ],
+  "area": "health",
+  "url": "https://github.com/ohcnetwork/care",
+  "guideUrl": "https://github.com/ohcnetwork/care/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-20",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-lballabio-quantlib",
+  "repo": "lballabio/QuantLib",
+  "name": "QuantLib",
+  "what": "Library for pricing financial products",
+  "languages": [
+   "C++",
+   "Python"
+  ],
+  "skills": [
+   "Quantitative Finance",
+   "Derivatives",
+   "C++",
+   "Financial Modeling"
+  ],
+  "area": "finance",
+  "url": "https://github.com/lballabio/QuantLib",
+  "guideUrl": "https://github.com/lballabio/QuantLib/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-juspay-hyperswitch",
+  "repo": "juspay/hyperswitch",
+  "name": "hyperswitch",
+  "what": "Payment switch made in India",
+  "languages": [
+   "Rust"
+  ],
+  "skills": [
+   "Payments",
+   "Rust",
+   "PostgreSQL",
+   "Redis",
+   "FinTech"
+  ],
+  "area": "finance",
+  "url": "https://github.com/juspay/hyperswitch",
+  "guideUrl": "https://github.com/juspay/hyperswitch/blob/HEAD/docs/CONTRIBUTING.md",
+  "lastCommit": "2026-12-23",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-openzeppelin-openzeppelin-contracts",
+  "repo": "OpenZeppelin/openzeppelin-contracts",
+  "name": "openzeppelin-contracts",
+  "what": "Safe building blocks for smart contracts",
+  "languages": [
+   "Solidity",
+   "JavaScript"
+  ],
+  "skills": [
+   "Solidity",
+   "Blockchain",
+   "Smart Contracts"
+  ],
+  "area": "blockchain",
+  "url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+  "guideUrl": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-electron-electron",
+  "repo": "electron/electron",
+  "name": "electron",
+  "what": "Builds desktop apps with web technology",
+  "languages": [
+   "C++",
+   "TypeScript"
+  ],
+  "skills": [
+   "JavaScript",
+   "Node.js",
+   "C++",
+   "TypeScript"
+  ],
+  "area": "frontend",
+  "url": "https://github.com/electron/electron",
+  "guideUrl": "https://github.com/electron/electron/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-21",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-rust-lang-rust",
+  "repo": "rust-lang/rust",
+  "name": "rust",
+  "what": "The Rust language",
+  "languages": [
+   "Rust"
+  ],
+  "skills": [
+   "Rust",
+   "Compilers",
+   "Systems Programming"
+  ],
+  "area": "systems",
+  "url": "https://github.com/rust-lang/rust",
+  "guideUrl": "https://github.com/rust-lang/rust/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-golang-go",
+  "repo": "golang/go",
+  "name": "go",
+  "what": "The Go language",
+  "languages": [
+   "Go"
+  ],
+  "skills": [
+   "Go",
+   "Compilers",
+   "Systems Programming"
+  ],
+  "area": "systems",
+  "url": "https://github.com/golang/go",
+  "guideUrl": "https://github.com/golang/go/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-python-cpython",
+  "repo": "python/cpython",
+  "name": "cpython",
+  "what": "The Python language",
+  "languages": [
+   "Python",
+   "C"
+  ],
+  "skills": [
+   "Python",
+   "C",
+   "Systems Programming"
+  ],
+  "area": "systems",
+  "url": "https://github.com/python/cpython",
+  "guideUrl": "https://github.com/python/cpython/blob/HEAD/.github/CONTRIBUTING.rst",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-envoyproxy-envoy",
+  "repo": "envoyproxy/envoy",
+  "name": "envoy",
+  "what": "Passes traffic between services",
+  "languages": [
+   "C++"
+  ],
+  "skills": [
+   "Service Mesh",
+   "C++",
+   "gRPC",
+   "Load Balancing"
+  ],
+  "area": "systems",
+  "url": "https://github.com/envoyproxy/envoy",
+  "guideUrl": "https://github.com/envoyproxy/envoy/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-godotengine-godot",
+  "repo": "godotengine/godot",
+  "name": "godot",
+  "what": "Game engine",
+  "languages": [
+   "C++",
+   "C#"
+  ],
+  "skills": [
+   "Game Development",
+   "C++",
+   "Unity",
+   "Computer Graphics"
+  ],
+  "area": "games",
+  "url": "https://github.com/godotengine/godot",
+  "guideUrl": "https://github.com/godotengine/godot/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-ankitects-anki",
+  "repo": "ankitects/anki",
+  "name": "anki",
+  "what": "Flashcard program",
+  "languages": [
+   "Rust",
+   "Python",
+   "TypeScript"
+  ],
+  "skills": [
+   "Python",
+   "Rust",
+   "TypeScript"
+  ],
+  "area": "product",
+  "url": "https://github.com/ankitects/anki",
+  "guideUrl": "https://github.com/ankitects/anki/blob/HEAD/docs/contributing.md",
+  "lastCommit": "2026-12-17",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-moodle-moodle",
+  "repo": "moodle/moodle",
+  "name": "moodle",
+  "what": "Online course system used by universities",
+  "languages": [
+   "PHP",
+   "JavaScript"
+  ],
+  "skills": [
+   "PHP",
+   "E-learning",
+   "Instructional Design",
+   "JavaScript"
+  ],
+  "area": "education",
+  "url": "https://github.com/moodle/moodle",
+  "guideUrl": "https://github.com/moodle/moodle/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-15",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-kubernetes-website",
+  "repo": "kubernetes/website",
+  "name": "website",
+  "what": "The Kubernetes documentation",
+  "languages": [
+   "Markdown",
+   "HTML"
+  ],
+  "skills": [
+   "Technical Writing",
+   "Documentation",
+   "Kubernetes"
+  ],
+  "area": "docs",
+  "url": "https://github.com/kubernetes/website",
+  "guideUrl": "https://github.com/kubernetes/website/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ },
+ {
+  "id": "oss-mdn-content",
+  "repo": "mdn/content",
+  "name": "content",
+  "what": "The best-known web documentation",
+  "languages": [
+   "Markdown",
+   "JavaScript"
+  ],
+  "skills": [
+   "Technical Writing",
+   "Documentation",
+   "HTML",
+   "CSS",
+   "JavaScript"
+  ],
+  "area": "docs",
+  "url": "https://github.com/mdn/content",
+  "guideUrl": "https://github.com/mdn/content/blob/HEAD/CONTRIBUTING.md",
+  "lastCommit": "2026-12-22",
+  "checkedOn": "2026-12-23"
+ }
+]

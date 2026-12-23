@@ -1,3 +1,4 @@
+import { coursesAndOpenSource } from '@/features/suggest/doc';
 import { fixGapLabel, quoteValidityLabel, resolveDossierDimensions, type DossierModel } from './dossierModel';
 import { SCORE_DESCRIPTOR } from '../../scoring/spec/canonicalSpec';
 import { validateReport } from '@/pages/demo/engine/reportValidator';
@@ -1218,6 +1219,24 @@ export async function generatePdfDossier(rawModel: DossierModel): Promise<Uint8A
       y -= 36;
     }
 
+    const more = model.suggestions
+      ? [...(model.suggestions.ownProject ? [`${model.suggestions.ownProject.title}. ${model.suggestions.ownProject.steps.join(' ')}`] : []), ...coursesAndOpenSource(model.suggestions)]
+      : [];
+    if (more.length > 0) {
+      checkNewPage(30);
+      page.drawText('Certificates and open source for this job', { x: margin, y: y - 10, size: 9, font: fontBold, color: rgb(0.25, 0.12, 0.45) });
+      y -= 18;
+      for (const item of more) {
+        for (const [n, line] of wrapText(safePdfText(item), 104).entries()) {
+          checkNewPage(12);
+          page.drawText(n === 0 ? `- ${line}` : `  ${line}`, { x: margin + 4, y: y - 8, size: 7.5, font: fontRegular, color: rgb(0.2, 0.22, 0.26) });
+          y -= 10.5;
+        }
+        y -= 3;
+      }
+      y -= 6;
+    }
+
     // Subsection 5: Sourcing, Disclosures & Local Execution
     drawSubsectionBanner(
       5,
@@ -1291,7 +1310,7 @@ export async function generatePdfDossier(rawModel: DossierModel): Promise<Uint8A
 
     if (model.v6) {
       // V6 Fit report: the same sections and numbers as the screen (Overview, Fix first, Skills, Resume audit).
-      const v6Sections = v6DocSections(model.v6);
+      const v6Sections = v6DocSections(model.v6, model.suggestions);
       for (const [idx, sec] of v6Sections.entries()) {
         drawSubsectionBanner(`Part ${idx + 1}`, sec.title, sec.subtitle, rgb(0.08, 0.3, 0.6));
         for (const para of sec.paragraphs) {

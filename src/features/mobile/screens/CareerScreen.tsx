@@ -1,9 +1,8 @@
 // The Career tab: one clear first step, then the other ways to look ahead.
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeftRight, ArrowRight, Award, Calculator, ChartNoAxesColumnIncreasing, Columns3, GraduationCap, Hammer, Milestone, Target, TrendingUp } from 'lucide-react';
+import { ArrowLeftRight, ArrowRight, Award, Calculator, ChartNoAxesColumnIncreasing, Columns3, GraduationCap, Hammer, Target, TrendingUp } from 'lucide-react';
 import { PLATFORM_DATA_META } from '../../../data/meta';
-import { PATHWAYS_MANIFEST } from '../../../pathways/facts/manifest.generated';
 import { Row } from '../ui';
 
 /** The logo's crossbar as a road: volt is where you are, sky is where you are going. */
@@ -29,7 +28,7 @@ export function CareerScreen({ position }: { position: { tier: string; next: str
     <main id="main-content" className="hm-screen hm-in">
       <div style={{ paddingTop: 8 }}>
         <h1 className="hm-h1">From campus to the company you want</h1>
-        <p className="hm-lead">Real eligibility rules, pay in INR, and the steps in between.</p>
+        <p className="hm-lead">Levels, pay in INR, and the steps in between.</p>
       </div>
 
       <Link to="/tools/career-path/dream-job-roadmap" className="hm-card hm-feature">
@@ -59,11 +58,10 @@ export function CareerScreen({ position }: { position: { tier: string; next: str
       <section className="hm-section" aria-labelledby="career-ready">
         <h2 id="career-ready" style={{ marginBottom: 12 }}>Get ready</h2>
         <div className="hm-list">
-          <Row to="/tools/pathways" icon={GraduationCap} title="Campus programs" sub={`${PATHWAYS_MANIFEST.totalPrograms} hiring programs and their rules`} />
           <Row to="/tools/build-briefs" icon={Hammer} title="Projects to build" sub={`${PLATFORM_DATA_META.catalogCounts.buildBriefs} projects that prove a skill`} />
           <Row to="/tools/credential-engine" icon={Award} title="Courses and programs" sub={`${PLATFORM_DATA_META.catalogCounts.opportunities} certifications, contests and fellowships`} />
-          <Row to="/tools/pathways/plan" icon={Milestone} title="Action plan" sub="Week by week for one campus program" />
-          <Row to="/tools/pathways/offers" icon={Calculator} title="Offer calculator" sub="Take-home pay from any CTC" />
+          <Row to="/tools/cgpa-calculator" icon={GraduationCap} title="CGPA calculator" sub="What you need to average from here" />
+          <Row to="/tools/offer-calculator" icon={Calculator} title="Offer calculator" sub="Take-home pay from any CTC" />
         </div>
       </section>
     </main>

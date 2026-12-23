@@ -1,0 +1,151 @@
+# repo | what it is (plain words) | languages | skills it uses or teaches | area
+apache/airflow | Schedules and monitors data pipelines | Python | Airflow, ETL, Python, Docker, SQL | data
+apache/kafka | Event streaming platform used between services | Java, Scala | Kafka, Java, Distributed Systems, Event-Driven Architecture | backend
+apache/spark | Processes very large datasets across many machines | Scala, Java, Python | Apache Spark, Scala, SQL, Big Data | data
+apache/flink | Processes live data streams | Java | Apache Flink, Java, Distributed Systems | data
+apache/superset | Dashboards and charts on top of SQL databases | Python, TypeScript | BI and Visualization, SQL, React, Flask, Python | data
+apache/iceberg | Table format for data lakes | Java, Python | Data Lakes, Java, Apache Spark, Data Warehousing | data
+dbt-labs/dbt-core | Turns SQL files into tested data models | Python | dbt, SQL, Data Modeling, Python | data
+dagster-io/dagster | Builds and tests data pipelines | Python, TypeScript | ETL, Python, Data Quality, Airflow | data
+PrefectHQ/prefect | Runs Python workflows with retries and logs | Python | ETL, Python, FastAPI | data
+great-expectations/great_expectations | Tests that data is correct | Python | Data Quality, Python, Pandas, SQL | data
+metabase/metabase | Lets a company ask questions of its data without SQL | TypeScript | BI and Visualization, SQL, React, Tableau, Power BI | data
+duckdb/duckdb | Fast analytics database that runs inside your program | C++, Python | SQL, C++, SQL Optimization, Database Internals | database
+pola-rs/polars | Fast table library for data work | Rust, Python | Pandas, Rust, Python, Data Analysis | data
+pandas-dev/pandas | The standard Python table library | Python | Pandas, Python, NumPy, Data Analysis | data
+numpy/numpy | Number arrays for Python | Python, C | NumPy, Python, C | ml
+scikit-learn/scikit-learn | Classic machine learning in Python | Python | Scikit-learn, Machine Learning, Python, Statistics | ml
+pytorch/pytorch | Deep learning framework | Python, C++ | PyTorch, Deep Learning, C++, Python | ml
+huggingface/transformers | Ready-made language and vision models | Python | Hugging Face, NLP, PyTorch, LLMs, Python | ml
+langchain-ai/langchain | Connects language models to data and tools | Python | LangChain, LLMs, RAG, Python | ml
+run-llama/llama_index | Answers questions from your own documents | Python | RAG, LLMs, Vector Databases, Python | ml
+vllm-project/vllm | Serves language models quickly | Python, C++ | LLMs, PyTorch, Python, MLOps | ml
+mlflow/mlflow | Tracks experiments and stores models | Python, TypeScript | MLOps, Python, Machine Learning, React | ml
+kubeflow/pipelines | Runs machine learning steps on Kubernetes | Python, Go, TypeScript | MLOps, Kubernetes, Go, Python | ml
+feast-dev/feast | Stores the inputs models need | Python, Go | MLOps, Feature Store, Python, Redis | ml
+opencv/opencv | Computer vision library | C++, Python | Computer Vision, OpenCV, C++, Python | ml
+qdrant/qdrant | Search by meaning, for AI apps | Rust, Python | Vector Databases, Rust, RAG | ml
+Project-MONAI/MONAI | Deep learning for medical images | Python | PyTorch, Medical Imaging, Computer Vision, Python | health
+facebook/react | Library for building web interfaces | JavaScript, TypeScript | React, JavaScript, TypeScript | frontend
+vercel/next.js | React framework for full websites | TypeScript, JavaScript, Rust | Next.js, React, TypeScript | frontend
+vuejs/core | Framework for web interfaces | TypeScript, JavaScript | Vue.js, TypeScript, JavaScript | frontend
+angular/angular | Framework for large web apps | TypeScript | Angular, TypeScript, RxJS | frontend
+vitejs/vite | Development server and build tool for the web | TypeScript, JavaScript | Vite, JavaScript, TypeScript, Webpack | frontend
+storybookjs/storybook | Workshop for building and testing interface parts | TypeScript, JavaScript | Storybook, React, Accessibility, TypeScript | frontend
+mui/material-ui | React parts that follow Material Design | TypeScript, JavaScript | Material UI, React, CSS, Accessibility | frontend
+tailwindlabs/tailwindcss | Styling with small CSS classes | TypeScript, JavaScript, Rust | Tailwind CSS, CSS, TypeScript | frontend
+excalidraw/excalidraw | Online whiteboard with hand-drawn look | TypeScript | React, TypeScript, WebSockets, Canvas | frontend
+penpot/penpot | Design and prototyping tool | JavaScript | UI/UX Design, Figma, Prototyping, CSS | design
+expressjs/express | Small web framework for Node.js | JavaScript | Express, Node.js, REST APIs, JavaScript | backend
+nestjs/nest | Structured Node.js framework | TypeScript, JavaScript | NestJS, Node.js, TypeScript, Microservices | backend
+strapi/strapi | Content management system with an API | TypeScript, JavaScript | Node.js, REST APIs, GraphQL, React, TypeScript | backend
+spring-projects/spring-boot | Framework most Java services use | Java | Spring Boot, Java, REST APIs | backend
+spring-projects/spring-framework | Core of the Spring ecosystem | Java, Kotlin | Spring Boot, Java, Design Patterns | backend
+quarkusio/quarkus | Java framework for containers | Java, Kotlin | Java, Microservices, Kubernetes, Hibernate | backend
+hibernate/hibernate-orm | Saves Java objects to databases | Java | Hibernate, Java, SQL | backend
+django/django | Full web framework in Python | Python | Django, Python, SQL | backend
+pallets/flask | Small web framework in Python | Python | Flask, Python, REST APIs | backend
+fastapi/fastapi | Builds APIs in Python | Python | FastAPI, Python, REST APIs, OAuth | backend
+rails/rails | Web framework in Ruby | Ruby, JavaScript | Ruby on Rails, Ruby, SQL | backend
+laravel/framework | Web framework in PHP | PHP | PHP, Laravel, SQL | backend
+dotnet/aspnetcore | Web framework in C# | C# | ASP.NET Core, C#, REST APIs | backend
+dotnet/efcore | Saves C# objects to databases | C# | C#, .NET, SQL Server, Entity Framework | backend
+graphql/graphql-js | Reference GraphQL library | TypeScript, JavaScript | GraphQL, TypeScript, JavaScript | backend
+grpc/grpc-go | Fast calls between Go services | Go | gRPC, Go, Microservices | backend
+rabbitmq/rabbitmq-server | Message queue between services | Erlang, JavaScript, Java | RabbitMQ, Message Queues, Distributed Systems | backend
+celery/celery | Runs background jobs in Python | Python | Celery, Python, Message Queues, Redis | backend
+temporalio/temporal | Runs long workflows that survive crashes | Go | Go, Distributed Systems, Microservices, Event-Driven Architecture | backend
+valkey-io/valkey | In-memory store and cache | C | Redis, Caching, C | database
+postgres/postgres | Open-source SQL database | C, SQL | PostgreSQL, C, SQL, Database Internals | database
+mongodb/mongo-python-driver | Official Python driver for MongoDB | Python | MongoDB, Python | database
+prisma/prisma | Typed database access for Node.js | TypeScript, Rust | Prisma, TypeScript, SQL, PostgreSQL | database
+elastic/elasticsearch | Search engine | Java | Elasticsearch, Java, Distributed Systems | database
+opensearch-project/OpenSearch | Search and log analytics engine | Java | Elasticsearch, Java, Log Analysis, AWS | database
+ClickHouse/ClickHouse | Analytics database for huge tables | C++, SQL | ClickHouse, C++, SQL, SQL Optimization | database
+cockroachdb/cockroach | SQL database spread over many machines | Go | Distributed Systems, Go, SQL, PostgreSQL | database
+etcd-io/etcd | Stores settings for Kubernetes and other clusters | Go | Distributed Systems, Go, Kubernetes, Raft | database
+kubernetes/kubernetes | Runs containers across many machines | Go | Kubernetes, Go, Docker, Distributed Systems | devops
+helm/helm | Package manager for Kubernetes | Go | Helm, Kubernetes, Go | devops
+argoproj/argo-cd | Deploys to Kubernetes from Git | Go, TypeScript | Argo CD, Kubernetes, CI/CD, Go | devops
+prometheus/prometheus | Collects metrics and raises alerts | Go, TypeScript | Prometheus, Go, Monitoring, Observability | devops
+grafana/grafana | Dashboards for metrics and logs | Go, TypeScript | Grafana, Go, React, TypeScript, Observability | devops
+open-telemetry/opentelemetry-collector-contrib | Gathers traces, metrics and logs | Go | OpenTelemetry, Go, Distributed Tracing, Observability | devops
+jenkinsci/jenkins | Automation server for builds | Java, JavaScript | Jenkins, CI/CD, Java | devops
+ansible/ansible | Sets up servers from written steps | Python | Ansible, Python, Linux | devops
+opentofu/opentofu | Creates cloud servers from code | Go | Terraform, Go, AWS, Infrastructure as Code | devops
+hashicorp/terraform-provider-aws | Lets Terraform manage AWS | Go | Terraform, AWS, Go | devops
+hashicorp/terraform-provider-azurerm | Lets Terraform manage Azure | Go | Terraform, Azure, Go | devops
+hashicorp/terraform-provider-google | Lets Terraform manage Google Cloud | Go | Terraform, GCP, Go | devops
+containerd/containerd | Runs the containers under Docker and Kubernetes | Go | Docker, Go, Linux | devops
+moby/moby | The engine inside Docker | Go | Docker, Go, Linux | devops
+nginx/nginx | Web server and load balancer | C | Nginx, C, Load Balancing, Linux | devops
+traefik/traefik | Routes traffic to services automatically | Go, TypeScript | Load Balancing, Go, Docker, Kubernetes | devops
+serverless/serverless | Deploys functions to the cloud | JavaScript, Python | Serverless, AWS, Node.js, JavaScript | devops
+aws/aws-cdk | Creates AWS resources from code | TypeScript, Python, Java | AWS, TypeScript, Infrastructure as Code, Serverless | devops
+flutter/flutter | Builds phone apps from one codebase | Dart | Flutter, Dart, Mobile Development | mobile
+facebook/react-native | Builds phone apps with React | JavaScript, TypeScript, Kotlin, C++ | React Native, JavaScript, TypeScript | mobile
+android/nowinandroid | Google's full sample Android app | Kotlin | Kotlin, Jetpack Compose, Android SDK | mobile
+wordpress-mobile/WordPress-Android | The WordPress app for Android | Kotlin, Java | Android SDK, Kotlin, Java | mobile
+wikimedia/wikipedia-ios | The Wikipedia app for iPhone | Swift | iOS Development, Swift, UIKit | mobile
+Alamofire/Alamofire | Networking library for Swift apps | Swift | Swift, iOS Development, REST APIs | mobile
+microsoft/playwright | Tests websites in real browsers | TypeScript, Python | Playwright, TypeScript, Test Automation | qa
+SeleniumHQ/selenium | Controls browsers for testing | Java, Python, JavaScript, C#, Ruby | Selenium, Java, Python, Test Automation | qa
+cypress-io/cypress | Tests web apps in the browser | TypeScript, JavaScript | Cypress, JavaScript, TypeScript, Test Automation | qa
+appium/appium | Tests phone apps automatically | TypeScript, JavaScript | Appium, Mobile Testing, Test Automation, JavaScript | qa
+pytest-dev/pytest | Test runner for Python | Python | pytest, Python, Test Automation | qa
+junit-team/junit-framework | Test framework for Java | Java, Kotlin | JUnit, Java, Test Automation | qa
+jestjs/jest | Test runner for JavaScript | TypeScript, JavaScript | Jest, JavaScript, TypeScript | qa
+grafana/k6 | Load testing tool | Go, JavaScript | Performance Testing, Load Testing, Go, JavaScript | qa
+apache/jmeter | Load testing tool for servers | Java | JMeter, Performance Testing, Java, API Testing | qa
+robotframework/robotframework | Test automation written in plain keywords | Python | Robot Framework, Test Automation, Python | qa
+zaproxy/zaproxy | Finds security holes in websites | Java | Penetration Testing, OWASP, Application Security, Java | security
+wazuh/wazuh | Security monitoring for servers | C, C++, Python | SIEM, SOC, Security Monitoring, C++, Python | security
+SigmaHQ/sigma | Shared rules that detect attacks in logs | YAML, Python | SIEM, Splunk, KQL, MITRE ATT&CK, Threat Detection | security
+elastic/detection-rules | Rules that detect attacks in Elastic | Python | SIEM, Elasticsearch, MITRE ATT&CK, Python, Threat Detection | security
+projectdiscovery/nuclei-templates | Checks for known security holes | YAML | Vulnerability Management, Penetration Testing, Application Security | security
+aquasecurity/trivy | Finds security problems in containers | Go | Vulnerability Management, Docker, Kubernetes, Go | security
+semgrep/semgrep | Finds bugs and security problems in code | Python | Application Security, Static Analysis, Python | security
+keycloak/keycloak | Login and access control for apps | Java, TypeScript | OAuth, IAM, Java, Single Sign-On | security
+wireshark/wireshark | Shows what is happening on a network | C, C++ | Network Security, TCP/IP, C, Networking | security
+OISF/suricata | Detects attacks in network traffic | C, Rust | Network Security, Intrusion Detection, C, Rust | security
+FRRouting/frr | Routing software for networks | C, Python | Networking, BGP, OSPF, Routing and Switching, C | network
+netbox-community/netbox | Keeps records of a company's network | Python | Networking, Django, Python, Network Automation | network
+zephyrproject-rtos/zephyr | Operating system for small devices | C | Embedded C, RTOS, Embedded Systems, C, Device Drivers | embedded
+FreeRTOS/FreeRTOS-Kernel | Tiny operating system for microcontrollers | C | RTOS, Embedded C, Embedded Systems, C | embedded
+arduino/arduino-cli | Command-line tools for Arduino boards | Go | Arduino, Embedded Systems, Go | embedded
+espressif/esp-idf | Software kit for ESP32 chips | C | ESP32, Embedded C, IoT, FreeRTOS, C | embedded
+home-assistant/core | Runs smart homes | Python | IoT, Python, MQTT, Home Automation | embedded
+ros2/rclcpp | C++ library for robots | C++ | ROS, Robotics, C++ | embedded
+autowarefoundation/autoware_universe | Software for self-driving cars | C++, Python | Autonomous Vehicles, ROS, C++, Robotics | embedded
+verilator/verilator | Tests chip designs quickly | C++, Python | Verilog, SystemVerilog, VLSI, C++ | embedded
+YosysHQ/yosys | Turns Verilog into chip logic | C++ | Verilog, VLSI, FPGA, C++ | embedded
+cocotb/cocotb | Tests chip designs in Python | Python | Verilog, VHDL, FPGA, Python, SystemVerilog | embedded
+FreeCAD/FreeCAD | 3D design program for parts and machines | C++, Python | CAD, SolidWorks, AutoCAD, Mechanical Design, Python | mechanical
+OpenFOAM/OpenFOAM-dev | Simulates fluid flow | C++ | CFD, ANSYS, Fluid Mechanics, C++ | mechanical
+OSGeo/gdal | Reads and converts map data | C++, Python | GIS, Geospatial Analysis, C++, Python | civil
+qgis/QGIS | Map-making program | C++, Python | GIS, ArcGIS, Geospatial Analysis, Python | civil
+IfcOpenShell/IfcOpenShell | Reads and edits building models | Python, C++ | BIM, Revit, AutoCAD, Python | civil
+frappe/erpnext | Business software made in India: accounts, stock, HR | Python, JavaScript | ERP, SAP, Accounting, Python, Inventory Management | business
+odoo/odoo | Business software: sales, stock, accounts | Python, JavaScript | ERP, CRM, Accounting, Python | business
+frappe/hrms | HR and payroll software made in India | Python, JavaScript | HR Management, Payroll, HRIS, Python | business
+twentyhq/twenty | Open-source CRM | TypeScript | CRM, Salesforce, React, NestJS, TypeScript | business
+PostHog/posthog | Shows how people use a product | Python, TypeScript | Product Analytics, A/B Testing, React, Django, ClickHouse | product
+growthbook/growthbook | Runs A/B tests | TypeScript, Python | A/B Testing, Product Analytics, Statistics, React | product
+openmrs/openmrs-core | Hospital records used in many countries | Java | Healthcare IT, Java, HL7, FHIR, Electronic Health Records | health
+hapifhir/hapi-fhir | Exchanges health records between systems | Java | FHIR, HL7, Healthcare IT, Java | health
+ohcnetwork/care | Hospital management software made in India | Python | Healthcare IT, Django, Python, PostgreSQL | health
+lballabio/QuantLib | Library for pricing financial products | C++, Python | Quantitative Finance, Derivatives, C++, Financial Modeling | finance
+OpenBB-finance/OpenBB | Tools for financial research | Python | Financial Analysis, Python, Quantitative Finance | finance
+mojaloop/central-ledger | Ledger for payments between banks | JavaScript | Payments, Node.js, Kafka, MySQL, FinTech | finance
+juspay/hyperswitch | Payment switch made in India | Rust | Payments, Rust, PostgreSQL, Redis, FinTech | finance
+OpenZeppelin/openzeppelin-contracts | Safe building blocks for smart contracts | Solidity, JavaScript | Solidity, Blockchain, Smart Contracts | blockchain
+electron/electron | Builds desktop apps with web technology | C++, TypeScript | JavaScript, Node.js, C++, TypeScript | frontend
+rust-lang/rust | The Rust language | Rust | Rust, Compilers, Systems Programming | systems
+golang/go | The Go language | Go | Go, Compilers, Systems Programming | systems
+python/cpython | The Python language | Python, C | Python, C, Systems Programming | systems
+envoyproxy/envoy | Passes traffic between services | C++ | Service Mesh, C++, gRPC, Load Balancing | systems
+godotengine/godot | Game engine | C++, C# | Game Development, C++, Unity, Computer Graphics | games
+ankitects/anki | Flashcard program | Rust, Python, TypeScript | Python, Rust, TypeScript | product
+moodle/moodle | Online course system used by universities | PHP, JavaScript | PHP, E-learning, Instructional Design, JavaScript | education
+kubernetes/website | The Kubernetes documentation | Markdown, HTML | Technical Writing, Documentation, Kubernetes | docs
+mdn/content | The best-known web documentation | Markdown, JavaScript | Technical Writing, Documentation, HTML, CSS, JavaScript | docs

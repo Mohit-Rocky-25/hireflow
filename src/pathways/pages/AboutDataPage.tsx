@@ -3,15 +3,13 @@
 // Wireframe C13 Screen 5. Zero component arithmetic (Constitution E6).
 // ============================================================
 
-import { CAMPUS_FACTS_NOTE, CAMPUS_FACTS_VERIFIED, STATUTORY_RULES_NOTE, STATUTORY_RULES_VERIFIED } from '../dataStatus';
+import { STATUTORY_RULES_NOTE, STATUTORY_RULES_VERIFIED } from '../dataStatus';
 import { UnverifiedBanner } from '../components/UnverifiedBanner';
 import React, { useState } from 'react';
 import { PhoneHead } from '../../features/mobile/PhoneHead';
 import { PublicNavbar } from '../../components/common/PublicNavbar';
 import { Link } from 'react-router-dom';
-import { PATHWAYS_MANIFEST } from '../facts/manifest.generated';
 import { PATHWAYS_STATUTORY_RULES } from '../facts/rules.generated';
-import { EDITORIAL_ASSUMPTIONS } from '../models/assumptions';
 import { NonAffiliationFooter } from '../components/NonAffiliationFooter';
 import { FeedbackModal } from '../components/FeedbackModal';
 import { EvidenceChip } from '../components/EvidenceChip';
@@ -24,16 +22,15 @@ export const AboutDataPage: React.FC = () => {
     <div className="min-h-screen pt-[76px] md:pt-[88px] bg-black text-foreground flex flex-col justify-between font-sans">
       <PublicNavbar />
       <main className="max-w-4xl mx-auto w-full p-4 max-md:pt-0 sm:p-6 space-y-6">
-        <PhoneHead title="About this data" lead="Where campus and pay facts come from, and how HireFlow uses them." />
-        {!CAMPUS_FACTS_VERIFIED && <UnverifiedBanner note={CAMPUS_FACTS_NOTE} />}
+        <PhoneHead title="Rules used" lead="The tax and pay rules behind the offer calculator, and how far each one is checked." />
         {!STATUTORY_RULES_VERIFIED && <UnverifiedBanner note={STATUTORY_RULES_NOTE} />}
         {/* Navigation & Header */}
         <div className="flex items-center justify-between border-b border-charcoal pb-4">
           <Link
-            to="/tools/pathways"
+            to="/tools/offer-calculator"
             className="max-md:hidden text-xs font-mono text-silver hover:text-white transition-colors"
           >
-            Back to Radar
+            Back to the offer calculator
           </Link>
           <button
             onClick={() => setFeedbackOpen(true)}
@@ -44,67 +41,13 @@ export const AboutDataPage: React.FC = () => {
         </div>
 
         <div className="max-md:hidden">
-          <div className="flex items-center gap-2">
-            <span className="px-2.5 py-1 rounded text-xs font-mono font-bold bg-hover-gray text-foreground uppercase tracking-wider">
-              Provenance Ledger
-            </span>
-            <span className="text-silver text-xs font-mono font-medium">
-              Build {PATHWAYS_MANIFEST.generatedAt.slice(0, 10)}
-            </span>
-          </div>
           <h1 className="text-2xl sm:text-3xl font-black text-white mt-2 tracking-tight">
-            Pathways: Data & Methodology
+            Rules the offer calculator uses
           </h1>
           <p className="text-sm text-foreground mt-1 max-w-2xl leading-relaxed font-medium">
-            Campus program facts and compensation rules for Indian engineering graduates, and how HireFlow uses them.
+            Income tax, EPF and gratuity rules for FY 2026-27, and how far each one is checked against its official source.
           </p>
         </div>
-
-        {/* Data Provenance Census */}
-        <section className="bg-near-black/40 border border-charcoal rounded-xl p-5 space-y-4">
-          <h2 className="text-xs font-mono uppercase tracking-wider text-foreground font-bold">
-            Data Provenance Census
-          </h2>
-
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-            <div className="p-3.5 bg-black rounded-lg border border-charcoal space-y-1">
-              <div className="text-silver font-mono text-xs font-semibold">Programs</div>
-              <div className="text-2xl font-black font-mono text-white">
-                {PATHWAYS_MANIFEST.totalPrograms}
-              </div>
-              <div className="text-xs text-silver font-medium">{CAMPUS_FACTS_VERIFIED ? 'Campus tracks' : 'Not yet verified'}</div>
-            </div>
-
-            <div className="p-3.5 bg-black rounded-lg border border-charcoal space-y-1">
-              <div className="text-silver font-mono text-xs font-semibold">Ledger Facts</div>
-              <div className="text-2xl font-black font-mono text-volt">
-                {PATHWAYS_MANIFEST.totalLedgerRows}
-              </div>
-              <div className="text-xs text-silver font-medium">Recorded facts</div>
-            </div>
-
-            <div className="p-3.5 bg-black rounded-lg border border-charcoal space-y-1">
-              <div className="text-silver font-mono text-xs font-semibold">Statutory Rules</div>
-              <div className="text-2xl font-black font-mono text-success-text">
-                {PATHWAYS_MANIFEST.totalStatutoryRules}
-              </div>
-              <div className="text-xs text-silver font-medium">{STATUTORY_RULES_VERIFIED ? 'Govt notifications' : 'Being checked'}</div>
-            </div>
-
-            <div className="p-3.5 bg-black rounded-lg border border-charcoal space-y-1">
-              <div className="text-silver font-mono text-xs font-semibold">Runtime Egress</div>
-              <div className="text-2xl font-black font-mono text-white">
-                0
-              </div>
-              <div className="text-xs text-silver font-medium">Pure Local Storage</div>
-            </div>
-          </div>
-
-          <div className="p-3 bg-black/60 rounded border border-charcoal text-xs font-mono text-foreground space-y-1 font-medium">
-            <div>Programs Hash: {PATHWAYS_MANIFEST.programsHash}</div>
-            <div>Rules Hash: {PATHWAYS_MANIFEST.rulesHash}</div>
-          </div>
-        </section>
 
         {/* Statutory Rules Used */}
         <section className="bg-near-black/40 border border-charcoal rounded-xl p-5 space-y-4">
@@ -147,33 +90,6 @@ export const AboutDataPage: React.FC = () => {
           </div>
         </section>
 
-        {/* Editorial Assumptions Register */}
-        <section className="bg-near-black/40 border border-charcoal rounded-xl p-5 space-y-4">
-          <div className="flex items-center justify-between">
-            <h2 className="text-xs font-mono uppercase tracking-wider text-silver font-semibold">
-              Editorial Assumptions Register (Constitution B5)
-            </h2>
-            <span className="text-[11px] font-mono text-warning-text">All Draft Until Reviewed</span>
-          </div>
-
-          <div className="space-y-3 text-xs">
-            {Object.values(EDITORIAL_ASSUMPTIONS).map((assump) => (
-              <div key={assump.id} className="p-3 bg-black rounded-lg border border-charcoal space-y-1">
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-volt font-semibold">{assump.id}</span>
-                  <span className="px-1.5 py-0.5 rounded text-[10px] uppercase font-mono bg-warning-text/10 text-warning-text border border-warning-text/30">
-                    {assump.status}
-                  </span>
-                </div>
-                <p className="text-foreground">{assump.rationale}</p>
-                <div className="text-[11px] text-silver">
-                  Required Reviewer Category: {assump.reviewerCategory || 'Unassigned'}
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
         {/* Known Limitations (Always Shown per Spec C8) */}
         <section className="bg-near-black/40 border border-charcoal rounded-xl p-5 space-y-3">
           <h2 className="text-xs font-mono uppercase tracking-wider text-danger-text font-semibold">
@@ -182,19 +98,10 @@ export const AboutDataPage: React.FC = () => {
 
           <ul className="list-disc pl-5 space-y-1.5 text-xs text-foreground">
             <li>
-              <strong>College Tier & Referrals:</strong> Campus criteria recorded here are baseline criteria and are not yet verified on official pages. Institute tier positioning, internal referrals, and specific drive adjustments are not modelled.
-            </li>
-            <li>
-              <strong>Drive & Batch Changes:</strong> Companies may modify cutoff percentages, backlog rules, or test platforms between individual campus drives or batches.
-            </li>
-            <li>
               <strong>Tax & Statutory Updates:</strong> Tax slabs and EPFO contribution rules are governed by Finance Acts and Ministry of Labour gazettes. They reflect the FY 2026-27 regime.
             </li>
             <li>
               <strong>Not Legal or Financial Advice:</strong> All compensation evaluations and take-home estimates are computational simulations based on user input and recorded rules. They do not constitute financial or legal advice.
-            </li>
-            <li>
-              <strong>Editorial Assumptions:</strong> Action planning timelines use draft assumptions pending review by academic and placement advisory panels.
             </li>
           </ul>
         </section>

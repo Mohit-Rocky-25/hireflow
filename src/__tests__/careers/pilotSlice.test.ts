@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { careers } from '../../careers-core';
+import { CATALOG_COMPANIES } from '../../data/companyCatalog';
 
 describe('Careers Platform — Stage 4 Pilot Slice Across 4 Consumers', () => {
   const pilotProgramIds = ['tcs-ninja', 'flipkart-sde1', 'tatamotors-get'];
@@ -13,30 +14,43 @@ describe('Careers Platform — Stage 4 Pilot Slice Across 4 Consumers', () => {
       expect(prog!.programName).toBeDefined();
       expect(prog!.roleTitle).toBeDefined();
       expect(prog!.eligibility).toBeDefined();
-      expect(prog!.selectionProcess.length).toBeGreaterThan(0);
-      expect(prog!.compensation.fixedMinLPA).toBeGreaterThan(0);
-      expect(prog!.compensation.fixedMaxLPA).toBeGreaterThanOrEqual(prog!.compensation.fixedMinLPA!);
+      expect(prog!.skillTopics!.length).toBeGreaterThan(0);
       expect(prog!.provenance.sources.length).toBeGreaterThanOrEqual(1);
     }
   });
 
-  it('Consumer 1 (Career Trajectory): surfaces 5-year trajectories mapped to level ladder', () => {
-    const tcsNinja = careers.programs.get('tcs-ninja')!;
-    const trajectory = careers.trajectories.forProgram('tcs-ninja');
-    expect(trajectory.length).toBeGreaterThanOrEqual(1);
+  // Owner decision, 23 Dec 2026: a figure is shown only when the employer's own page states it.
+  it('Consumer 1: a confirmed program shows what its page states and nothing else', () => {
+    const tcs = careers.programs.get('tcs-ninja')!;
+    expect(careers.programs.isConfirmed('tcs-ninja')).toBe(true);
+    expect([tcs.compensation.fixedMinLPA, tcs.compensation.fixedMaxLPA]).toEqual([3.4, 3.6]);
+    expect(tcs.eligibility.minCgpa).toBe(6);
+    expect(tcs.training.bondAmountINR).toBeNull();
+    expect(tcs.selectionProcess).toEqual([]);
+    expect(careers.trajectories.forProgram('tcs-ninja')).toEqual([]);
+    // Cognizant's page describes the program but states no pay or cut-offs.
+    const genc = careers.programs.get('cognizant-genc')!;
+    expect([genc.compensation.fixedMinLPA, genc.eligibility.minCgpa, genc.eligibility.backlogPolicy]).toEqual([null, null, null]);
+  });
 
-    const firstStep = trajectory[0];
-    expect(firstStep.fromLevelCode).toBe('NINJA');
-    expect(firstStep.toLevelCode).toBe('DIGITAL');
-    expect(firstStep.typicalYearsMin).toBe(1.5);
-    expect(firstStep.typicalYearsMax).toBe(2.5);
+  it('no unconfirmed program shows a pay, cut-off, bond, round or date', () => {
+    const rest = careers.programs.query((p) => !careers.programs.isConfirmed(p.id));
+    expect(rest).toHaveLength(52);
+    for (const p of rest) {
+      expect(Object.values(p.compensation).filter((v) => typeof v === 'number'), p.id).toEqual([]);
+      expect([p.eligibility.minCgpa, p.eligibility.minPercentage, p.eligibility.backlogPolicy, p.eligibility.gapYearPolicy, p.eligibility.notes], p.id).toEqual([null, null, null, null, null]);
+      expect([...p.eligibility.graduationYears, ...p.selectionProcess, ...p.trajectory, ...p.seasons.typicalMonths], p.id).toEqual([]);
+      expect(Object.values(p.training).filter((v) => v !== null), p.id).toEqual([]);
+      expect(careers.eligibility.check({ cgpa: 9, backlogs: 0, branchCode: 'CSE', gradYear: 2027 }, p.id).status, p.id).toBe('unknown');
+    }
+  });
 
-    // Verify company level exists in ladder
-    const ladderLevels = careers.levels.forCompany('tcs');
-    const matchedFrom = ladderLevels.find((l) => l.levelCode === firstStep.fromLevelCode);
-    const matchedTo = ladderLevels.find((l) => l.levelCode === firstStep.toLevelCode);
-    expect(matchedFrom).toBeDefined();
-    expect(matchedTo).toBeDefined();
+  it('a company role made from an unconfirmed program never borrows another pay figure', () => {
+    const roles = CATALOG_COMPANIES.flatMap((c) => c.roles).filter((r) => /has not confirmed its pay/.test(r.desc ?? ''));
+    expect(roles.length).toBeGreaterThan(40);
+    for (const role of roles) {
+      expect((role as { compensation?: string }).compensation, role.title).toBe('Not confirmed');
+    }
   });
 
   it('Consumer 2 (TalentLens): evaluates candidate eligibility and exposes competencies', () => {
@@ -66,8 +80,6 @@ describe('Careers Platform — Stage 4 Pilot Slice Across 4 Consumers', () => {
     const getProg = careers.programs.get('tatamotors-get');
     expect(getProg).toBeDefined();
     expect(getProg!.roleFamily).toBe('core-mechanical');
-    expect(getProg!.compensation.fixedMinLPA).toBe(6.5);
-    expect(getProg!.compensation.fixedMaxLPA).toBe(8.5);
 
     const tataKeywords = careers.keywords.forRole('tatamotors-get');
     expect(tataKeywords.length).toBeGreaterThan(0);

@@ -29,6 +29,8 @@ import {
 } from '@/features/career-path/trajectoryData';
 import type { LadderSourceQuality } from '@/features/career-path/sourceQuality';
 
+const LatestJobSuggestions = React.lazy(() => import('@/features/suggest/LatestJobSuggestions').then((m) => ({ default: m.LatestJobSuggestions })));
+
 export type TrajectoryView = 'role-ladders' | 'company-ladders' | 'my-trajectory' | 'switch-paths';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -86,7 +88,12 @@ export function CareerTrajectoryPage({ view }: { view: TrajectoryView }) {
           <div className="relative mt-10">
             {view === 'role-ladders' && <RoleLadders />}
             {view === 'company-ladders' && <CompanyLadders />}
-            {view === 'my-trajectory' && <MyTrajectory />}
+            {view === 'my-trajectory' && (
+              <>
+                <MyTrajectory />
+                <React.Suspense fallback={null}><LatestJobSuggestions className="mt-8" /></React.Suspense>
+              </>
+            )}
             {view === 'switch-paths' && <SwitchPaths />}
           </div>
 

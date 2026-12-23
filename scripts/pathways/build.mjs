@@ -37,70 +37,11 @@ export function buildFacts() {
     allRows.push(...rows);
   }
 
-  // Separate program rows vs rule rows
-  const programMap = new Map();
-  const ruleRows = [];
+  // Only government rules are kept; the campus programs were removed on 23 Dec 2026.
+  const ruleRows = allRows.filter((row) => row.publisherType === 'government');
 
-  for (const row of allRows) {
-    if (row.publisherType === 'government') {
-      ruleRows.push(row);
-    } else {
-      let prog = programMap.get(row.subjectId);
-      if (!prog) {
-        prog = {
-          id: row.subjectId,
-          facts: {
-            officialName: '',
-            programName: '',
-            programPageUrl: '',
-            eligibility: {},
-            stages: [],
-          },
-          evidence: {},
-          lastChecked: row.retrievedAt ? row.retrievedAt.slice(0, 10) : new Date().toISOString().slice(0, 10),
-        };
-        programMap.set(row.subjectId, prog);
-      }
-
-      prog.evidence[row.field] = row;
-
-      // Map closed field to facts structure
-      if (row.field === 'officialName') prog.facts.officialName = row.value;
-      else if (row.field === 'programName') prog.facts.programName = row.value;
-      else if (row.field === 'programPageUrl') prog.facts.programPageUrl = row.value;
-      else if (row.field === 'bondMonths') prog.facts.bondMonths = Number(row.value);
-      else if (row.field === 'bondAmount') prog.facts.bondAmount = Number(row.value);
-      else if (row.field === 'stipend') prog.facts.stipend = Number(row.value);
-      else if (row.field.startsWith('eligibility.')) {
-        const sub = row.field.replace('eligibility.', '');
-        prog.facts.eligibility[sub] = row.value;
-      } else if (row.field === 'stage.name') {
-        prog.facts.stages.push({ name: String(row.value) });
-      } else if (row.field === 'stage.type') {
-        const lastStage = prog.facts.stages[prog.facts.stages.length - 1];
-        if (lastStage) lastStage.type = row.value;
-      }
-    }
-  }
-
-  const programs = Array.from(programMap.values());
-
-  // 1. Write programs.generated.ts
-  writeHashedFile('programs.generated.ts', `import type { ProgramRecord } from '../schema/types';\n\nexport const PATHWAYS_PROGRAMS: ProgramRecord[] = ${JSON.stringify(programs, null, 2)};\n`);
-
-  // 2. Write rules.generated.ts
+  // 1. Write rules.generated.ts
   writeHashedFile('rules.generated.ts', `import type { RuleRow } from '../schema/types';\n\nexport const PATHWAYS_STATUTORY_RULES: RuleRow[] = ${JSON.stringify(ruleRows, null, 2)};\n`);
-
-  // 3. Write manifest.generated.ts
-  const manifest = {
-    generatedAt: new Date().toISOString(),
-    totalPrograms: programs.length,
-    totalStatutoryRules: ruleRows.length,
-    totalLedgerRows: allRows.length,
-    programsHash: hashContent(JSON.stringify(programs)),
-    rulesHash: hashContent(JSON.stringify(ruleRows)),
-  };
-  writeHashedFile('manifest.generated.ts', `export const PATHWAYS_MANIFEST = ${JSON.stringify(manifest, null, 2)};\n`);
 
   console.log(`✅ Compilation successful! Generated files written to src/pathways/facts/`);
 }

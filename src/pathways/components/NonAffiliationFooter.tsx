@@ -1,38 +1,18 @@
-// ============================================================
-// Pathways Architecture — Non-Affiliation & Governance Footer
-// Constitution C14: Standardized neutral disclosure on all routes.
-// ============================================================
-
+// Footer of the offer calculator and its rules page.
 import React from 'react';
 import { Link } from 'react-router-dom';
 
-export const NonAffiliationFooter: React.FC = () => {
-  return (
-    <footer className="w-full mt-16 border-t border-charcoal/80 bg-black/60 py-8 px-4 text-center">
-      <div className="max-w-4xl mx-auto space-y-4">
-        <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-mono text-silver">
-          <Link to="/tools/pathways" className="hover:text-white transition-colors">Eligibility Radar</Link>
-          <span>•</span>
-          <Link to="/tools/pathways/plan" className="hover:text-white transition-colors">Action Plan</Link>
-          <span>•</span>
-          <Link to="/tools/pathways/offers" className="hover:text-white transition-colors">Offer Evaluator</Link>
-          <span>•</span>
-          <Link to="/tools/pathways/about-data" className="hover:text-white transition-colors">Data & Method</Link>
-        </div>
-
-        <p className="text-[11px] text-silver leading-relaxed max-w-2xl mx-auto font-sans">
-          HireFlow Pathways is an independent student decision tool. Company trademarks, logos, and program names belong to their respective holders. Inclusion does not imply sponsorship, endorsement, or formal affiliation. Eligibility criteria and compensation structures are extracted from recorded public notices and remain subject to change per institutional recruitment cycle.
-        </p>
-
-        <div className="flex items-center justify-center gap-3 pt-2 text-[11px] font-mono text-silver">
-          <span className="inline-flex items-center gap-1.5 text-success-text">
-            <span className="w-2 h-2 rounded-full bg-success-text inline-block" />
-            <span>Zero Runtime Egress (Local Only)</span>
-          </span>
-          <span>•</span>
-          <span>Stays in your browser. Never uploaded.</span>
-        </div>
-      </div>
-    </footer>
-  );
-};
+export const NonAffiliationFooter: React.FC = () => (
+  <footer className="w-full mt-16 border-t border-charcoal/80 bg-black/60 py-8 px-4 text-center">
+    <div className="max-w-2xl mx-auto space-y-4">
+      <nav aria-label="Calculators" className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-silver">
+        <Link to="/tools/offer-calculator" className="hover:text-white transition-colors">Offer calculator</Link>
+        <Link to="/tools/offer-calculator/rules" className="hover:text-white transition-colors">Rules used</Link>
+        <Link to="/tools/cgpa-calculator" className="hover:text-white transition-colors">CGPA calculator</Link>
+      </nav>
+      <p className="text-[13px] text-silver leading-relaxed">
+        An independent student tool, not affiliated with any employer or government body. Results are estimates from the numbers you enter, not financial or legal advice. What you type stays in your browser and is never uploaded.
+      </p>
+    </div>
+  </footer>
+);

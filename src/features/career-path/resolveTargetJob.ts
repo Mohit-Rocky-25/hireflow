@@ -23,13 +23,10 @@ export function buildJobDescriptionFromFresherProgram(
       ? prog.locations.join(', ')
       : 'India (Multiple Tech Hubs)';
 
-  const compStr = prog.compensation
-    ? `₹${prog.compensation.fixedMinLPA} - ₹${prog.compensation.fixedMaxLPA} LPA${
-        prog.compensation.joiningBonusINR
-          ? ` + ₹${(prog.compensation.joiningBonusINR / 100000).toFixed(1)}L Joining Bonus`
-          : ''
-      }${prog.compensation.esopNote ? ` · ${prog.compensation.esopNote}` : ''}`
-    : 'Competitive Industry Package';
+  // Only what the employer's own page states (see careers-core/derive/shownPrograms).
+  const pay = prog.compensation.fixedMinLPA
+    ? `\nCompensation: ₹${prog.compensation.fixedMinLPA} - ₹${prog.compensation.fixedMaxLPA ?? prog.compensation.fixedMinLPA} LPA`
+    : '';
 
   const competenciesList = Object.entries(prog.competencyProfile || {})
     .map(
@@ -38,40 +35,26 @@ export function buildJobDescriptionFromFresherProgram(
     )
     .join('\n');
 
-  const selectionStagesList = (prog.selectionProcess || [])
-    .map(
-      (s, idx) =>
-        `${idx + 1}. ${s.stage} (${s.type}): ${
-          s.topics && s.topics.length > 0 ? s.topics.join(', ') : 'Evaluation round'
-        }`
-    )
-    .join('\n');
-
-  const branchesStr =
-    prog.eligibility.branchCodes && prog.eligibility.branchCodes.length > 0
-      ? prog.eligibility.branchCodes.join(', ')
-      : 'CSE, IT, ECE and allied engineering branches';
-
   const degreesStr =
     prog.eligibility.degrees && prog.eligibility.degrees.length > 0
       ? prog.eligibility.degrees.join(', ')
       : 'B.Tech / B.E. / M.Tech';
 
-  const cgpaStr = prog.eligibility.minCgpa
-    ? `Minimum ${prog.eligibility.minCgpa} CGPA`
-    : 'Good academic standing';
-  const backlogStr =
-    prog.eligibility.backlogPolicy || 'Zero active backlogs at time of joining';
+  const rules = [
+    prog.eligibility.minCgpa ? `minimum ${prog.eligibility.minCgpa} CGPA` : '',
+    prog.eligibility.backlogPolicy ?? '',
+    prog.eligibility.gapYearPolicy ?? '',
+  ].filter(Boolean);
+  const batch = prog.eligibility.graduationYears.length ? ` (${prog.eligibility.graduationYears.join('-')} Batch)` : '';
 
   return `Job Title: ${prog.programName} — ${prog.roleTitle}
 Company: ${cName}
 Location: ${locStr}
 Employment Type: Full-time (${prog.campusCategory.toUpperCase()} Campus Engineering Intake)
-Experience Level: Fresher / University Graduate (${(prog.eligibility.graduationYears || [2026, 2027]).join('-')} Batch)
-Compensation: ${compStr}
+Experience Level: Fresher / University Graduate${batch}${pay}
 
 About the Role:
-${cName} is hiring university graduates for the ${prog.roleTitle} position through the ${prog.programName} program. In this role, you will be part of high-impact engineering teams building resilient, scalable systems, cloud platforms, and developer services. ${prog.training?.notes ? `New hires participate in: ${prog.training.notes}.` : ''} We are looking for talented problem-solvers with strong algorithmic foundations, curiosity, and a drive to build scalable software solutions.
+${cName} is hiring university graduates for the ${prog.roleTitle} position through the ${prog.programName} program. In this role, you will be part of high-impact engineering teams building resilient, scalable systems, cloud platforms, and developer services. We are looking for talented problem-solvers with strong algorithmic foundations, curiosity, and a drive to build scalable software solutions.
 
 Key Responsibilities:
 • Design, implement, test, and maintain robust, high-performance software applications and microservices.
@@ -82,8 +65,7 @@ Key Responsibilities:
 • Analyze, troubleshoot, and resolve system anomalies, edge-case bottlenecks, and reliability concerns.
 
 Eligibility Criteria & Qualifications:
-• Degree: ${degreesStr} in ${branchesStr}.
-• Academic Standing: ${cgpaStr} with ${backlogStr}.
+• Degree: ${degreesStr}.${rules.length ? `\n• Academic rules: ${rules.join('; ')}.` : ''}
 • Strong foundational understanding of Computer Science concepts: Data Structures & Algorithms, Object-Oriented Programming (OOP), Operating Systems, Database Management Systems (DBMS), and Computer Networks.
 • Proficiency in modern programming languages such as Java, C++, C#, Python, or TypeScript.
 • Excellent analytical, debugging, and collaborative problem-solving skills.
@@ -91,8 +73,7 @@ Eligibility Criteria & Qualifications:
 Technical Competencies Evaluated:
 ${competenciesList || '• Data Structures & Algorithms (expert)\n• Object-Oriented Design & Clean Code (strong)\n• System Design & Operating Systems (working)\n• Databases & Query Optimization (strong)'}
 
-Selection Funnel & Interview Process:
-${selectionStagesList || '1. Online Assessment: Algorithmic problem solving and data structures\n2. Technical Interview 1: Data structures, algorithms, and code implementation\n3. Technical Interview 2: Core systems, concurrency, and architecture\n4. Managerial / HR Round: Leadership principles, project discussion, and cultural fit'}`;
+Note: HireFlow wrote this text from the skills it records for the program. It is not ${cName}'s own post, so check their careers page before you apply.`;
 }
 
 export function resolveTargetJob(

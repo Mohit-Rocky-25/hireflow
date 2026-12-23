@@ -13,7 +13,6 @@ import { CountUp, CursorGlow, EASE, Reveal, Stagger, StaggerItem, trackCursor } 
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Check, ChevronDown, Minus, Quote, X } from 'lucide-react';
 import { PLATFORM_DATA_META, formatCount } from '@/data/meta';
-import { PATHWAYS_MANIFEST } from '@/pathways/facts/manifest.generated';
 
 type Variant = 'classic';
 
@@ -21,7 +20,6 @@ const C = PLATFORM_DATA_META.companyCounts;
 const K = PLATFORM_DATA_META.catalogCounts;
 const EMPLOYERS = C.totalPlatformListings;
 const ROLES = formatCount(C.totalRoles);
-const PROGRAMS = PATHWAYS_MANIFEST.totalPrograms;
 
 // ---- Style map -----------------------------------------------------
 const STYLE = {
@@ -108,8 +106,8 @@ const STEPS = [
     tool: 'Build Briefs · Opportunities',
     to: '/tools/build-briefs',
     title: 'Close the gaps with real proof',
-    body: `For each missing skill, pick one of ${K.buildBriefs} project briefs that makes you build it, or one of ${K.opportunities} courses, certifications and programs that teaches it. Each skill gets its own learning plan.`,
-    proof: 'A project or course for every gap',
+    body: `Each report picks from ${K.buildBriefs} projects, ${K.opportunities} courses and programs, and open source projects that welcome new contributors. The picks change with the job post and with your resume.`,
+    proof: 'Projects, certificates and open source for that job',
   },
   {
     tool: 'My Space',
@@ -139,7 +137,7 @@ const PROMISES = [
   },
   {
     title: 'Built for Indian early careers',
-    body: `${EMPLOYERS} employers from Indian startups to global firms, ${C.liveOpenings} live openings from official job boards, ${PROGRAMS} campus hiring programs, and pay estimates in INR labelled by how well each is sourced.`,
+    body: `${EMPLOYERS} employers from Indian startups to global firms, ${C.liveOpenings} live openings from official job boards, and pay estimates in INR labelled by how well each is sourced.`,
   },
   {
     title: 'Honest about its limits',
@@ -152,7 +150,7 @@ const TOOLKIT = [
   { name: 'TalentLens', to: '/demo', figure: ROLES, unit: `roles across ${EMPLOYERS} employers`, body: 'See how your resume lines up with real roles at the companies you want, and what each one expects.' },
   { name: 'Build Briefs', to: '/tools/build-briefs', figure: `${K.buildBriefs}`, unit: 'project briefs', body: 'Portfolio projects with scope, milestones and the skills they prove. Built to close a specific gap.' },
   { name: 'Opportunities', to: '/tools/credential-engine', figure: `${K.opportunities}`, unit: 'courses, certifications and programs', body: 'Filter by skill and cost in INR. Each listing links to its official source.' },
-  { name: 'Pathways', to: '/tools/pathways', figure: `${PROGRAMS}`, unit: 'campus hiring programs', body: 'Eligibility checks and rounds for the campus programs freshers apply to. The figures are being re-checked against official pages.' },
+  { name: 'Calculators', to: '/tools/offer-calculator', figure: '2', unit: 'calculators: take-home pay and CGPA', body: 'Turn a CTC into an estimated monthly take-home, compare two offers, or see the average you need to reach a cut-off.' },
   { name: 'Career Path', to: '/tools/career-path', figure: '4', unit: 'views: levels, ladders, switches, roadmap', body: 'Levels, ladders and a year-by-year roadmap from campus to the role you want.' },
   { name: 'My Space', to: '/my-space', figure: '5', unit: 'views: home, scans, library, plan, account', body: 'Every scan, saved job description, resume version and plan item, linked back to the tool that made it.' },
 ];

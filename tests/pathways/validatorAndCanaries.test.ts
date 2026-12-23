@@ -191,20 +191,6 @@ describe('Pathways Validator Rules & Guardrails (Task 2.3)', () => {
         }
       }
     });
-
-    it('H11(b): Programs whose page publishes no criteria must evaluate to unknown, never meets', () => {
-      const emptyCriteriaProgram = {
-        officialName: 'Mock Enterprise',
-        programName: 'Graduate Trainee',
-        programPageUrl: 'https://mock.example/careers',
-        eligibility: {}, // Zero cutoffs published
-      };
-
-      const hasCriteria = Object.keys(emptyCriteriaProgram.eligibility).length > 0;
-      const status = hasCriteria ? 'meets' : 'unknown';
-      expect(status).toBe('unknown');
-      expect(status).not.toBe('meets');
-    });
   });
 
   describe('Rule H1 & E6: Generated File Integrity & UI Math', () => {

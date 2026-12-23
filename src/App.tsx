@@ -57,11 +57,8 @@ const AuthCallbackPage = React.lazy(() => import('./features/auth/AuthCallbackPa
 const ResumeMatrixPage = React.lazy(() => import('./features/resumes/ResumeMatrixPage').then((m) => ({ default: m.ResumeMatrixPage })));
 const HistoricalResumeInspector = React.lazy(() => import('./features/inspector/HistoricalResumeInspector').then((m) => ({ default: m.HistoricalResumeInspector })));
 
-// Pathways Suite (C2 behind PATHWAYS_ENABLED)
-import { FEATURES } from './config';
-const PathwaysRadarPage = React.lazy(() => import('./pathways/pages/PathwaysRadarPage').then((m) => ({ default: m.PathwaysRadarPage })));
-const ProgramDetailPage = React.lazy(() => import('./pathways/pages/ProgramDetailPage').then((m) => ({ default: m.ProgramDetailPage })));
-const ActionPlanPage = React.lazy(() => import('./pathways/pages/ActionPlanPage').then((m) => ({ default: m.ActionPlanPage })));
+// Calculators
+const CgpaCalculatorPage = React.lazy(() => import('./pages/tools/CgpaCalculatorPage').then((m) => ({ default: m.CgpaCalculatorPage })));
 const OfferEvaluatorPage = React.lazy(() => import('./pathways/pages/OfferEvaluatorPage').then((m) => ({ default: m.OfferEvaluatorPage })));
 const AboutDataPage = React.lazy(() => import('./pathways/pages/AboutDataPage').then((m) => ({ default: m.AboutDataPage })));
 
@@ -89,6 +86,9 @@ const ROUTE_TITLES: Record<string, string> = {
   '/tools/career-path/role-ladders': 'Role Ladders | HireFlow',
   '/tools/career-path/company-ladders': 'Compare Company Ladders | HireFlow',
   '/tools/career-path/my-trajectory': 'My Career Trajectory | HireFlow',
+  '/tools/offer-calculator': 'Offer Calculator: Take-Home Pay | HireFlow',
+  '/tools/offer-calculator/rules': 'Tax and Pay Rules Used | HireFlow',
+  '/tools/cgpa-calculator': 'CGPA Calculator | HireFlow',
   '/tools/career-path/switch-paths': 'Switch Paths Between Roles | HireFlow',
   '/tools/credential-engine': 'Credential & Opportunity Engine | HireFlow',
   '/data': 'Data Management & Zero-Egress Privacy | HireFlow',
@@ -107,8 +107,6 @@ function RouteChangeHandler() {
       document.title = exact;
     } else if (location.pathname.startsWith('/demo/company/')) {
       document.title = 'Company Roles & Eligibility Calibration | HireFlow';
-    } else if (location.pathname.startsWith('/tools/pathways')) {
-      document.title = 'Pathways — Campus Intelligence & Readiness | HireFlow';
     } else {
       document.title = 'HireFlow — Candidate Career Decision Suite';
     }
@@ -315,7 +313,7 @@ export default function App() {
             <Route path="/briefs" element={<RedirectWithSearch to="/tools/build-briefs" />} />
             <Route path="/compare" element={<RedirectWithSearch to="/tools/resume-checker" />} />
             <Route path="/credentials" element={<RedirectWithSearch to="/tools/credential-engine" />} />
-            <Route path="/pathways" element={<RedirectWithSearch to="/tools/pathways" />} />
+            <Route path="/pathways" element={<Navigate to="/tools/career-path" replace />} />
             <Route path="/tools/talent-lens" element={<Navigate to="/demo" replace />} />
             <Route path="/tools/credential-engine" element={<CredentialOpportunityEnginePage />} />
             <Route path="/tools/credentials" element={<RedirectWithSearch to="/tools/credential-engine" />} />
@@ -339,12 +337,13 @@ export default function App() {
             <Route path="/methodology" element={<MethodologyPage />} />
             <Route path="/tools/methodology" element={<RedirectWithSearch to="/methodology" />} />
 
-            {/* Pathways Fresher Campus Intelligence Suite (C2 behind PATHWAYS_ENABLED) */}
-            <Route path="/tools/pathways" element={FEATURES.PATHWAYS_ENABLED ? <PathwaysRadarPage /> : <Navigate to="/tools" replace />} />
-            <Route path="/tools/pathways/program/:id" element={FEATURES.PATHWAYS_ENABLED ? <ProgramDetailPage /> : <Navigate to="/tools" replace />} />
-            <Route path="/tools/pathways/plan" element={FEATURES.PATHWAYS_ENABLED ? <ActionPlanPage /> : <Navigate to="/tools" replace />} />
-            <Route path="/tools/pathways/offers" element={FEATURES.PATHWAYS_ENABLED ? <OfferEvaluatorPage /> : <Navigate to="/tools" replace />} />
-            <Route path="/tools/pathways/about-data" element={FEATURES.PATHWAYS_ENABLED ? <AboutDataPage /> : <Navigate to="/tools" replace />} />
+            <Route path="/tools/offer-calculator" element={<OfferEvaluatorPage />} />
+            <Route path="/tools/offer-calculator/rules" element={<AboutDataPage />} />
+            <Route path="/tools/cgpa-calculator" element={<CgpaCalculatorPage />} />
+            {/* The campus programs and action plan were removed on 23 Dec 2026: their figures were never confirmed. */}
+            <Route path="/tools/pathways/offers" element={<RedirectWithSearch to="/tools/offer-calculator" />} />
+            <Route path="/tools/pathways/about-data" element={<Navigate to="/tools/offer-calculator/rules" replace />} />
+            <Route path="/tools/pathways/*" element={<Navigate to="/tools/career-path" replace />} />
 
             {/* Legacy Fallbacks (graceful redirects for old bookmarks) */}
             <Route path="/company/*" element={<Navigate to="/tools" replace />} />

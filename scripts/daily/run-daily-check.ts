@@ -20,11 +20,11 @@ import { ALL_OPPORTUNITIES } from '../../src/features/suite/credentials/data/opp
 import { PLATFORM_FRESHER_PROGRAMS } from '../../src/careers-core/data/fresherPrograms';
 import { computeOpportunityWindows } from '../../src/features/suite/credentials/engine/timelineEngine';
 import { DEFAULT_GEMINI_MODEL } from '../../src/server/ai/providers';
-import { CAMPUS_FACTS_VERIFIED } from '../../src/pathways/dataStatus';
 import {
   dateLines,
   fingerprint,
   htmlToText,
+  mayPass,
   mergeLinkProblems,
   newLines,
   rejectProposal,
@@ -36,7 +36,6 @@ import {
 const ROOT = process.cwd();
 const LINK_HEALTH_FILE = path.join(ROOT, 'src/data/linkHealth.generated.json');
 const SNAPSHOT_FILE = path.join(ROOT, 'data/daily/page-snapshots.json');
-const LEDGER_DIR = path.join(ROOT, 'docs/pathways/ledger');
 const REPORT_FILE = path.join(ROOT, 'daily-report.md');
 const PROPOSALS_FILE = path.join(ROOT, 'date-proposals.json');
 
@@ -95,15 +94,6 @@ for (const o of ALL_OPPORTUNITIES) {
 for (const p of PLATFORM_FRESHER_PROGRAMS) {
   for (const src of p.provenance?.sources ?? []) addLink(src.url, `Company campus program: ${p.programName}`);
 }
-// Campus program sources are known not to be real pages (see src/pathways/dataStatus.ts) and the
-// site no longer links them, so they are only checked again once that data is rebuilt.
-if (CAMPUS_FACTS_VERIFIED && fs.existsSync(LEDGER_DIR)) {
-  for (const f of fs.readdirSync(LEDGER_DIR).filter((x) => x.endsWith('.json'))) {
-    const rows = readJson<Array<{ url?: string; subjectId?: string }>>(path.join(LEDGER_DIR, f), []);
-    for (const r of rows) addLink(r.url, `Campus program: ${r.subjectId ?? f.replace('.json', '')}`);
-  }
-}
-
 const BRIEFS_PATH = path.join(ROOT, 'src/data/suite/project-briefs.json');
 const BRIEFS_ONLY = process.argv.includes('--briefs-only');
 const briefLinkOwners = new Map<string, Set<string>>();
@@ -131,6 +121,9 @@ if (fs.existsSync(BRIEFS_PATH)) {
     for (const p of b.similarProjects ?? []) addBriefLink(p.url, `Brief similar project: ${b.id}`);
   }
 }
+
+/** Waits before asking an unsure brief link again: long enough for a short outage to pass. */
+const BRIEF_RECHECK_SECONDS = [30, 90, 180];
 
 // ── Fetching ──────────────────────────────────────────────────
 
@@ -271,6 +264,8 @@ async function main() {
     const urls = [...briefLinkOwners.keys()];
     console.log(`Strict brief link check: ${urls.length} unique brief source URLs.`);
     let failed = 0;
+    /** No answer or a server error (5xx): often a bad moment, so these are asked again before they count. */
+    let unsure: string[] = [];
     const byHost = new Map<string, string[]>();
     for (const u of urls) {
       let host = 'invalid';
@@ -279,33 +274,51 @@ async function main() {
     }
     const hosts = [...byHost.keys()];
     let next = 0;
+    async function checkBriefLink(u: string): Promise<'settled' | 'unsure'> {
+      const r = await fetchOne(u, false);
+      const okStatus = r.status !== undefined && r.status >= 200 && r.status < 400;
+      const reqHost = new URL(u).hostname.replace(/^www\./, '');
+      const finalHost = r.finalUrl ? new URL(r.finalUrl).hostname.replace(/^www\./, '') : reqHost;
+      const sameDomain = finalHost === reqHost || finalHost.endsWith(`.${reqHost}`) || reqHost.endsWith(`.${finalHost}`);
+      // One machine-readable line per URL, so a reviewer (or a script) can record each link's real status.
+      console.log(`BRIEF_LINK_RESULT ${JSON.stringify({ url: u, status: r.status ?? null, finalUrl: r.finalUrl ?? null, ok: okStatus && sameDomain })}`);
+      if (r.status === 429) {
+        // The site answered but asked us to slow down: it is up, so warn instead of calling it broken.
+        console.warn(`RATE-LIMITED 429 ${u} (not counted as broken; re-check later)`);
+        return 'settled';
+      }
+      if (okStatus && sameDomain) return 'settled';
+      if (mayPass(r.status)) {
+        console.warn(`UNSURE ${r.status ?? r.errorCode} ${u}`);
+        return 'unsure';
+      }
+      failed++;
+      console.error(`FAIL ${r.status ?? r.errorCode} ${u}${!sameDomain ? ` -> ${r.finalUrl}` : ''} (${[...(briefLinkOwners.get(u) ?? [])].join(', ')})`);
+      return 'settled';
+    }
     async function briefWorker() {
       while (next < hosts.length) {
         const host = hosts[next++];
         for (const u of byHost.get(host)!) {
           if (host === 'invalid') { failed++; console.error(`FAIL invalid URL: ${u}`); continue; }
-          const r = await fetchOne(u, false);
-          const okStatus = r.status !== undefined && r.status >= 200 && r.status < 400;
-          const reqHost = new URL(u).hostname.replace(/^www\./, '');
-          const finalHost = r.finalUrl ? new URL(r.finalUrl).hostname.replace(/^www\./, '') : reqHost;
-          const sameDomain = finalHost === reqHost || finalHost.endsWith(`.${reqHost}`) || reqHost.endsWith(`.${finalHost}`);
-          // One machine-readable line per URL, so a reviewer (or a script) can record each link's real status.
-          console.log(`BRIEF_LINK_RESULT ${JSON.stringify({ url: u, status: r.status ?? null, finalUrl: r.finalUrl ?? null, ok: okStatus && sameDomain })}`);
-          if (r.status === 429) {
-            // The site answered but asked us to slow down: it is up, so warn instead of calling it broken.
-            console.warn(`RATE-LIMITED 429 ${u} (not counted as broken; re-check later)`);
-            await sleep(250);
-            continue;
-          }
-          if (!okStatus || !sameDomain) {
-            failed++;
-            console.error(`FAIL ${r.status ?? r.errorCode} ${u}${!sameDomain ? ` -> ${r.finalUrl}` : ''} (${[...(briefLinkOwners.get(u) ?? [])].join(', ')})`);
-          }
+          if ((await checkBriefLink(u)) === 'unsure') unsure.push(u);
           await sleep(250);
         }
       }
     }
     await Promise.all(Array.from({ length: Math.min(12, Math.max(1, hosts.length)) }, briefWorker));
+    for (const seconds of BRIEF_RECHECK_SECONDS) {
+      if (!unsure.length) break;
+      console.log(`Asking ${unsure.length} unsure link(s) again in ${seconds} s.`);
+      await sleep(seconds * 1000);
+      const again = unsure;
+      unsure = [];
+      for (const u of again) if ((await checkBriefLink(u)) === 'unsure') unsure.push(u);
+    }
+    for (const u of unsure) {
+      failed++;
+      console.error(`FAIL no good answer in ${BRIEF_RECHECK_SECONDS.length + 1} rounds ${u} (${[...(briefLinkOwners.get(u) ?? [])].join(', ')})`);
+    }
     console.log(`Brief link check done: ${urls.length - failed}/${urls.length} live, ${failed} failed.`);
     process.exit(failed > 0 ? 1 : 0);
   }
@@ -389,7 +402,6 @@ async function main() {
   }
   md.push(`**Links:** ${urls.length} checked, ${counts.ok} working, ${counts.broken} broken, ${counts.blocked} blocked our checker (not necessarily broken), ${counts.error} timed out or errored.`);
   md.push(`**Official pages watched:** ${watch.size}. ${firstRun ? 'First run: saved today\'s dated text as the baseline, so changes show from tomorrow.' : `${changed.length} changed their dates since the last check.`} ${thin} have no readable dates (pages built by scripts, or no dates published).`);
-  if (!CAMPUS_FACTS_VERIFIED) md.push('**Campus program sources:** skipped while that data is marked not verified (the site does not link them).');
   md.push(`**Gemini:** ${keyStatus}.`);
   md.push(`**Date proposals:** ${aiOn ? `${proposals.length} passed the checks${rejected.length ? `, ${rejected.length} rejected` : ''}.` : 'none (Gemini is not available).'}`, '');
   if (confirmedBroken.length) {
