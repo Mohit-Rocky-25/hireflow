@@ -1,11 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Check } from 'lucide-react';
-import { DataBadge } from '../../../careers-core';
 import type { FresherProgram } from '../../../careers-core';
 import type { Company } from '../talentLensData';
 import { ProgramEligibilityBadge } from './ProgramEligibilityBadge';
-import { CAMPUS_OFFICIAL_CHECKS } from '../../../careers-core/data/campusOfficialChecks';
+import { officialCheckFor } from '../../../careers-core/derive/shownPrograms';
 import { EvaluateHereButton } from './EvaluateHereButton';
 import { CompanyLogo } from '../../../components/common/CompanyLogo';
 
@@ -32,12 +31,15 @@ export function FresherProgramCard({
   onSelect,
   onRunAnalysis,
 }: FresherProgramCardProps) {
-  const ctcStr = prog.compensation?.fixedMinLPA
-    ? `₹${prog.compensation.fixedMinLPA}${prog.compensation.fixedMaxLPA ? ` - ₹${prog.compensation.fixedMaxLPA}` : ''} LPA`
-    : 'Competitive Market Band';
-
-  const check = CAMPUS_OFFICIAL_CHECKS[prog.id];
+  // Pay and rules are here only when the employer's own page states them.
+  const { fixedMinLPA, fixedMaxLPA } = prog.compensation;
+  const { minCgpa, backlogPolicy, gapYearPolicy, graduationYears } = prog.eligibility;
+  const check = officialCheckFor(prog.id);
   const officialUrl = check?.url ?? prog.provenance?.sources?.[0]?.url;
+  const facts: Array<[string, string]> = [];
+  if (fixedMinLPA) facts.push(['Pay', `₹${fixedMinLPA}${fixedMaxLPA && fixedMaxLPA !== fixedMinLPA ? ` to ₹${fixedMaxLPA}` : ''} LPA`]);
+  if (minCgpa) facts.push(['Cut-offs', [`${minCgpa} CGPA or equivalent`, backlogPolicy, gapYearPolicy].filter(Boolean).join(', ')]);
+  if (graduationYears.length) facts.push(['Batches', graduationYears.join(', ')]);
 
   return (
     <div className="flex flex-col">
@@ -64,17 +66,10 @@ export function FresherProgramCard({
               <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight leading-snug group-hover:text-volt transition-colors">
                 {prog.programName}
               </h3>
-              <span className="text-xs font-semibold px-2.5 py-0.5 rounded bg-black text-foreground border border-charcoal uppercase tracking-wider">
-                {prog.campusCategory.toUpperCase()}
-              </span>
-              <DataBadge entity={prog} />
-              <ProgramEligibilityBadge
-                programId={prog.id}
-                facts={candidateFacts}
-              />
+              {minCgpa !== null && <ProgramEligibilityBadge programId={prog.id} facts={candidateFacts} />}
             </div>
             <div className="text-sm font-semibold text-foreground">
-              {prog.roleTitle} · <span className="text-silver font-normal">{prog.roleFamily}</span>
+              {prog.roleTitle}
             </div>
           </div>
 
@@ -101,58 +96,16 @@ export function FresherProgramCard({
           </button>
         </div>
 
-        {/* Compensation & Criteria Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-sm py-1">
-          <div className="p-3 rounded-lg bg-black border border-charcoal">
-            <span className="text-xs text-silver uppercase font-bold tracking-wider block mb-1">
-              Compensation
-            </span>
-            <span className="font-bold text-sm sm:text-base text-volt font-mono">{ctcStr}</span>
-          </div>
-          <div className="p-3 rounded-lg bg-black border border-charcoal">
-            <span className="text-xs text-silver uppercase font-bold tracking-wider block mb-1">
-              Cutoffs &amp; Backlogs
-            </span>
-            <span className="font-semibold text-white text-sm">
-              {prog.eligibility.minCgpa ? `≥ ${prog.eligibility.minCgpa} CGPA` : 'No CGPA cutoff'} · {prog.eligibility.backlogPolicy || '0 backlogs'}
-            </span>
-          </div>
-          <div className="p-3 rounded-lg bg-black border border-charcoal">
-            <span className="text-xs text-silver uppercase font-bold tracking-wider block mb-1">
-              Eligible Branches
-            </span>
-            <span className="font-semibold text-white text-sm truncate block" title={prog.eligibility.branchCodes.join(', ')}>
-              {prog.eligibility.branchCodes.join(', ') || 'Engineering'}
-            </span>
-          </div>
-        </div>
-
-        {/* Selection Stages Stepper */}
-        <div className="pt-2.5 border-t border-charcoal">
-          <span className="text-xs font-bold uppercase tracking-wider text-silver block mb-2">
-            Selection Funnel ({prog.selectionProcess.length} Stages):
-          </span>
-          <div className="flex items-center gap-2 flex-wrap">
-            {prog.selectionProcess.map((stage, idx) => (
-              <div
-                key={idx}
-                className="w-full sm:w-auto flex items-start sm:items-center gap-1.5 px-3 py-1.5 sm:py-1 rounded bg-black border border-charcoal text-xs font-medium text-foreground"
-              >
-                <span className="text-volt font-bold">
-                  {idx + 1}.
-                </span>
-                <span className="flex flex-col sm:flex-row sm:items-center sm:gap-1.5 min-w-0">
-                  <span className="font-semibold text-white">{stage.stage}</span>
-                  {stage.topics.length > 0 && (
-                    <span className="text-xs text-silver">
-                      {stage.topics.slice(0, 2).join(', ')}
-                    </span>
-                  )}
-                </span>
+        {facts.length > 0 && (
+          <dl className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-sm py-1">
+            {facts.map(([label, value]) => (
+              <div key={label} className="p-3 rounded-lg bg-black border border-charcoal">
+                <dt className="text-xs text-silver mb-1">{label}</dt>
+                <dd className="font-semibold text-white">{value}</dd>
               </div>
             ))}
-          </div>
-        </div>
+          </dl>
+        )}
 
         {/* What the employer's own page confirms */}
         <div className="pt-2.5 border-t border-charcoal text-xs text-silver space-y-1" data-testid="official-check">
@@ -162,10 +115,10 @@ export function FresherProgramCard({
               <p>
                 <span className="font-semibold text-white">Confirmed on {company.name}&rsquo;s page:</span> {check.confirms}.
               </p>
-              {check.notStated && <p>The page does not state {check.notStated}; those above are HireFlow&rsquo;s summary.</p>}
+              {check.notStated && <p>The page does not state {check.notStated}, so HireFlow does not show them.</p>}
             </>
           ) : (
-            <p>Pay, cut-offs and rounds are HireFlow&rsquo;s summary and are not confirmed by an official notice. Check with {company.name} before you rely on them.</p>
+            <p>HireFlow could not confirm this program&rsquo;s pay, cut-offs or rounds on {company.name}&rsquo;s own pages, so none are shown.</p>
           )}
           {officialUrl && (
             <a

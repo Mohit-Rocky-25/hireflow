@@ -1,6 +1,6 @@
 // ============================================================
 // Dream Job Roadmap (/tools/career-path/dream-job-roadmap)
-// Three ways in: still in college, campus programs for your branch, already working.
+// Three ways in: still in college, campus programs, already working.
 // Each level of depth (which path → answers → plan / program) is a URL step, so Back walks out of it.
 // ============================================================
 import React, { useEffect } from 'react';
@@ -28,8 +28,8 @@ const PATHS: { id: Path; title: string; lead: string; gets: string[]; cta: strin
   {
     id: 'campus',
     title: 'Campus programs',
-    lead: 'Every fresher hiring program open to your branch: pay, cut-offs, bonds and rounds, with sources.',
-    gets: ['Filter by super dream, dream, mass', 'Each round and what it tests', 'First promotion after joining'],
+    lead: 'What companies say about fresher hiring on their own pages, and a direct link to the rest.',
+    gets: ['Pay and cut-offs only where the company states them', 'The day each page was read', 'Careers pages of other companies that hire freshers'],
     cta: 'Browse programs',
   },
   {
@@ -98,7 +98,7 @@ export function DreamJobRoadmap() {
           {path && view !== 'plan' && !program && (
             <motion.header key={path} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: EASE }} className="relative mb-12 mt-6 max-w-3xl">
               <h1 className="text-[36px] leading-[1.06] text-white sm:text-[48px]">
-                {path === 'student' ? 'Plan your path from college' : path === 'campus' ? 'Campus programs for your branch' : 'Plan your next move'}
+                {path === 'student' ? 'Plan your path from college' : path === 'campus' ? 'Campus programs' : 'Plan your next move'}
               </h1>
               <p className="mt-4 text-[17px] leading-relaxed text-silver">{PATHS.find((p) => p.id === path)!.lead}</p>
             </motion.header>
@@ -117,7 +117,6 @@ export function DreamJobRoadmap() {
 }
 
 function Chooser({ onPick }: { onPick: (p: Path) => void }) {
-  const programs = careers.programs.query().length;
   const companies = getAllCompanies().length;
   return (
     <div className="relative">
@@ -126,7 +125,7 @@ function Chooser({ onPick }: { onPick: (p: Path) => void }) {
           From where you are <span className="text-volt">to the job you want.</span>
         </h1>
         <p className="mt-5 text-[18px] leading-relaxed text-silver">
-          How to get in, what it pays at each level, and how long it usually takes. Built on {companies} company ladders and {programs} campus programs, India pay in INR.
+          How to get in, what it pays at each level, and how long it usually takes. Built on {companies} company ladders, India pay in INR.
         </p>
       </motion.header>
 

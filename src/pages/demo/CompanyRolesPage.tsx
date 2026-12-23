@@ -11,6 +11,7 @@ import { Check, Star } from 'lucide-react';
 import { PublicNavbar } from '../../components/common/PublicNavbar';
 import { careers } from '../../careers-core';
 import type { FresherProgram } from '../../careers-core';
+import { convertFresherProgramToRole } from '../../data/market/campusProgramsLoader';
 import type { AnalysisResult } from './talentLensEngine';
 import type { AiEvidenceInput } from '../../features/ats/engine/aiEvidenceMerge';
 import { COMPANIES, findCompanyBySlug, type Company, type Role } from './talentLensData';
@@ -203,13 +204,7 @@ export function CompanyRolesPage() {
     );
 
     if (matchingProg) {
-      return {
-        title: `${matchingProg.roleTitle} (${matchingProg.programName})`,
-        level: matchingProg.campusCategory.toUpperCase(),
-        desc: `${matchingProg.eligibility.notes || `Campus graduate engineering intake for ${company.name}`}. Cutoff: ${matchingProg.eligibility.minCgpa ?? 'None'} CGPA. Stages: ${matchingProg.selectionProcess.map((s) => s.stage).join(' - ')}.`,
-        competencies: Object.keys(matchingProg.competencyProfile),
-        reqLevel: matchingProg.competencyProfile as any,
-      } as Role;
+      return convertFresherProgramToRole(matchingProg, company.name);
     }
 
     return null;
@@ -260,13 +255,7 @@ export function CompanyRolesPage() {
   const programAsRole = (prog: FresherProgram): Role =>
     // The company's own record of this program carries the skills the engine scores.
     company?.roles.find((r) => r.title === `${prog.roleTitle} (${prog.programName})`) ??
-    ({
-      title: `${prog.roleTitle} (${prog.programName})`,
-      level: prog.campusCategory.toUpperCase(),
-      desc: `${prog.eligibility.notes || `Campus graduate engineering intake for ${company?.name || prog.companyId}`}. Cutoff: ${prog.eligibility.minCgpa ?? 'None'} CGPA. Stages: ${prog.selectionProcess.map((s) => s.stage).join(' - ')}.`,
-      competencies: Object.keys(prog.competencyProfile),
-      reqLevel: prog.competencyProfile as any,
-    }) as Role;
+    convertFresherProgramToRole(prog, company?.name || prog.companyId);
   const handleSelectProgram = (prog: FresherProgram) => selectRole(programAsRole(prog));
 
   // Record in Candidate OS Audit Journal
@@ -589,12 +578,12 @@ export function CompanyRolesPage() {
               {roleMode === 'fresher' && (
                 <div className="space-y-4">
                   {/* Candidate Quick Eligibility Filter Bar */}
-                  {companyPrograms.length > 0 && (
+                  {companyPrograms.some((x) => x.eligibility.minCgpa !== null) && (
                     <div className="p-3.5 bg-[#141414] border border-charcoal rounded-lg flex flex-wrap items-center justify-between gap-3 text-xs">
                       <div className="flex items-center gap-2">
                         <span className="font-bold text-white font-mono uppercase text-xs">Verify Eligibility:</span>
                         <span className="text-xs text-silver">
-                          Checks your details against the cut-offs shown on each card
+                          Checks your details against the cut-offs the company states on its page
                         </span>
                       </div>
                       <div className="flex items-center gap-2 flex-wrap">
@@ -654,7 +643,7 @@ export function CompanyRolesPage() {
                         No General Fresher / Campus Intake for {company.name}
                       </h4>
                       <p className="text-xs text-silver max-w-md mx-auto leading-relaxed">
-                        HireFlow has no verified campus program on file for {company.name}. Check {company.name}&rsquo;s official careers page for current fresher and campus openings.
+                        HireFlow has no campus program on file for {company.name}. Check {company.name}&rsquo;s official careers page for current fresher and campus openings.
                       </p>
                       <button
                         type="button"

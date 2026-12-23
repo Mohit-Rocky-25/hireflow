@@ -112,9 +112,9 @@ export function CompanyScreen(p: CompanyScreenProps) {
 
       {p.mode === 'fresher' && p.programs.length > 0 && (
         <>
-          <div className="hm-list" style={{ marginTop: 12 }}>
+          {p.programs.some((x) => x.eligibility.minCgpa !== null) && <div className="hm-list" style={{ marginTop: 12 }}>
             <Row icon={SlidersHorizontal} onClick={() => setAbout(true)} title="Check who can apply" sub={`${branch}, CGPA ${p.facts.cgpa}, ${p.facts.backlogs === 0 ? 'no backlogs' : `${p.facts.backlogs}${p.facts.backlogs > 1 ? ' or more' : ''} backlog${p.facts.backlogs > 1 ? 's' : ''}`}`} />
-          </div>
+          </div>}
           <h2 className="hm-h2" style={{ margin: '24px 0 12px' }}>Campus programs</h2>
           <ul className="hm-list">
             {p.programs.map((prog, i) => (
@@ -180,7 +180,7 @@ export function CompanyScreen(p: CompanyScreenProps) {
       </BottomSheet>
 
       <BottomSheet open={about} onClose={() => setAbout(false)} title="Check who can apply">
-        <p className="hm-note">Compared with the cut-offs on each campus program.</p>
+        <p className="hm-note">Compared with the cut-offs the company states on its own page.</p>
         <Pick label="Branch" values={BRANCHES} value={p.facts.branch} onChange={(branchId) => p.setFacts({ ...p.facts, branch: branchId })} />
         <Pick label="CGPA" values={CGPAS.map((c) => [c, `${c} or more`] as [number, string])} value={p.facts.cgpa} onChange={(cgpa) => p.setFacts({ ...p.facts, cgpa })} />
         <Pick label="Active backlogs" values={BACKLOGS} value={p.facts.backlogs} onChange={(backlogs) => p.setFacts({ ...p.facts, backlogs })} />

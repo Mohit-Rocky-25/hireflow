@@ -1,64 +1,57 @@
 // ============================================================
 // HireFlow — Campus & Fresher Program Loader and Harmonizer (Stage 2)
-// Binds 60 official national campus recruitment programs to IT services & MNCs
-// Sourced from recorded official company portals & university JAFs (fresherPrograms.ts)
+// Adds each company's campus program to its roles. Pay, cut-offs and rounds appear only when the
+// company's own page states them (careers-core/derive/shownPrograms).
 // Zero client-side network egress: consumes typed in-memory static datasets
 // ============================================================
 
-import { PLATFORM_FRESHER_PROGRAMS } from '../../careers-core/data/fresherPrograms';
+import { SHOWN_PROGRAMS, officialCheckFor } from '../../careers-core/derive/shownPrograms';
 import { resolveCompanyId } from '../../careers-core/registry/aliasRegistry';
 import type { FresherProgram } from '../../careers-core/schema/types';
 import type { Company, Role } from '../../pages/demo/talentLensEngine';
 
 /**
- * Converts an official FresherProgram record into TalentLens Role format
+ * Converts a FresherProgram record into TalentLens Role format
  */
 export function convertFresherProgramToRole(prog: FresherProgram, companyName: string): Role {
-  const ctcStr = prog.compensation?.fixedMinLPA
-    ? `₹${prog.compensation.fixedMinLPA}${prog.compensation.fixedMaxLPA && prog.compensation.fixedMaxLPA !== prog.compensation.fixedMinLPA ? ` - ₹${prog.compensation.fixedMaxLPA}` : ''} LPA`
-    : 'Competitive Campus Band';
-
-  const stages = prog.selectionProcess.map((s) => s.stage).join(' -> ');
-  const testInfo = prog.testOrPortal ? ` Assessment via ${prog.testOrPortal}.` : '';
-
-  const desc = `${prog.programName} — Official national campus recruitment track for ${companyName}.${testInfo} Package: ${ctcStr}. Selection: ${stages}.`;
-
-  const responsibilities = prog.selectionProcess.map(
-    (s) => `${s.stage} (${s.type}): Evaluates ${s.topics.join(', ')} (${s.durationMin} mins, ${s.difficulty} difficulty)`
-  );
-
+  const check = officialCheckFor(prog.id);
+  const { fixedMinLPA: low, fixedMaxLPA: high } = prog.compensation;
+  // Always a value: with none, other code would fall back to the company's average pay.
+  const pay = low ? `₹${low}${high && high !== low ? ` - ₹${high}` : ''} LPA` : 'Not confirmed';
+  // The engine scores this text, so it says nothing that reads as a skill ("hiring" is one).
+  const desc = check
+    ? `A fresher role at ${companyName}, described on its own page.`
+    : `A fresher role at ${companyName}. HireFlow has not confirmed its pay, cut-offs or rounds, so check ${companyName}'s own page.`;
+  const { minCgpa, backlogPolicy, gapYearPolicy, graduationYears } = prog.eligibility;
   const requiredQualifications = [
-    prog.eligibility.notes || 'Graduation with minimum 60% / 6.0 CGPA throughout 10th, 12th, and Degree without active backlogs.',
-    `Eligible Degrees: ${prog.eligibility.degrees.join(', ')}`,
-    `Eligible Branches: ${prog.eligibility.branchCodes.join(', ')}`,
-    `Backlog Policy: ${prog.eligibility.backlogPolicy}`,
-    `Gap Year Policy: ${prog.eligibility.gapYearPolicy}`,
-  ];
+    minCgpa ? `Minimum ${minCgpa} CGPA or equivalent` : '',
+    backlogPolicy ?? '',
+    gapYearPolicy ?? '',
+    graduationYears.length ? `Graduating in ${graduationYears.join(', ')}` : '',
+  ].filter(Boolean);
 
   const competencies = Object.keys(prog.competencyProfile || {});
 
   return {
     title: `${prog.roleTitle} (${prog.programName})`,
-    level: `Fresher / Campus (${prog.entry?.companyLevelCode || 'L1'})`,
+    level: 'Fresher / Campus',
     desc,
-    location:
-      (prog.locations && prog.locations.length > 0 ? prog.locations.slice(0, 4).join(', ') : 'Pan-India') +
-      ' (Offices & Client Locations)',
+    location: 'India',
     employmentType: 'Full-time (Campus Intake)',
-    experienceLevel: 'Fresher (0 YoE / 2026-2027 Batch)',
-    compensation: ctcStr,
-    aboutRole: `Official campus recruitment track for ${companyName}. ${prog.training?.notes || ''}`,
-    responsibilities,
+    experienceLevel: 'Fresher',
+    compensation: pay,
+    aboutRole: desc,
+    responsibilities: prog.skillTopics ?? [],
     requiredQualifications,
     requiredSkills: competencies.map((s) => s.toUpperCase()),
     toolsAndTech: competencies,
     competencies,
     reqLevel: prog.competencyProfile as any,
-    source: `Official ${companyName} Campus Recruitment Program (2026-27)`,
-    sourceUrl: (prog as any).provenance?.sources?.[0]?.url ?? null,
-    lastVerified: '2026-10-20',
-    confidence: 'high',
-    status: 'verified',
+    source: `${companyName} careers page`,
+    sourceUrl: check?.url ?? prog.provenance.sources[0]?.url ?? null,
+    lastVerified: check?.checkedOn,
+    confidence: check ? 'high' : 'low',
+    status: check ? 'verified' : 'unverified',
     isCampusProgram: true,
     dataStatus: 'campus_program',
     programId: prog.id,
@@ -66,20 +59,20 @@ export function convertFresherProgramToRole(prog: FresherProgram, companyName: s
 }
 
 /**
- * Returns all verified campus roles for a company
+ * Returns the campus roles for a company
  */
 export function getCampusRolesForCompany(companyId: string, companyName: string): Role[] {
   const canonicalId = resolveCompanyId(companyId);
-  const matchingPrograms = PLATFORM_FRESHER_PROGRAMS.filter((p) => p.companyId === canonicalId);
+  const matchingPrograms = SHOWN_PROGRAMS.filter((p) => p.companyId === canonicalId);
   return matchingPrograms.map((p) => convertFresherProgramToRole(p, companyName));
 }
 
 /**
- * Enriches an existing company with its official national campus recruitment programs
+ * Enriches an existing company with its campus programs
  */
 export function enrichCompanyWithCampusPrograms(company: Company): Company {
   const canonicalId = resolveCompanyId(company.id);
-  const matchingPrograms = PLATFORM_FRESHER_PROGRAMS.filter((p) => p.companyId === canonicalId);
+  const matchingPrograms = SHOWN_PROGRAMS.filter((p) => p.companyId === canonicalId);
 
   if (!matchingPrograms || matchingPrograms.length === 0) {
     return company;
@@ -92,7 +85,7 @@ export function enrichCompanyWithCampusPrograms(company: Company): Company {
     (r) => !campusRoles.some((cr) => cr.title.toLowerCase() === r.title.toLowerCase())
   );
 
-  // Trust is per role: each campus role links its own official source. The company keeps its status.
+  // Trust is per role: each campus role links its own source. The company keeps its status.
   return {
     ...company,
     campusProgramsCount: matchingPrograms.length,
@@ -105,9 +98,9 @@ export function enrichCompanyWithCampusPrograms(company: Company): Company {
  * Summary stats for campus program binding
  */
 export function getCampusProgramSummaryStats() {
-  const uniqueCompanyIds = new Set(PLATFORM_FRESHER_PROGRAMS.map((p) => p.companyId));
+  const uniqueCompanyIds = new Set(SHOWN_PROGRAMS.map((p) => p.companyId));
   return {
-    totalPrograms: PLATFORM_FRESHER_PROGRAMS.length,
+    totalPrograms: SHOWN_PROGRAMS.length,
     totalCompanies: uniqueCompanyIds.size,
   };
 }
