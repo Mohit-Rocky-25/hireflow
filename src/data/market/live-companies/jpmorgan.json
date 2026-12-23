@@ -7,8 +7,8 @@
   "sector": "Banking / Tech",
   "headquarters": "New York (India: Hyderabad)",
   "website": "https://careers.jpmorgan.com/",
-  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
-  "liveRoleCount": 6,
+  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
+  "liveRoleCount": 5,
   "status": "verified",
   "confidence": "high",
   "roles": [
@@ -182,46 +182,6 @@
       ],
       "facts": {
         "yearsMin": 10,
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "orc-jpmc-210800627",
-      "title": "Software Engineer II - Java, Spring, React, AWS",
-      "level": "Mid-Level",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "Software Engineering",
-      "sourceUrl": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210800627",
-      "firstSeen": "2026-12-22T11:47:54.674Z",
-      "contentHash": "d6214bcc89d5949ec46a7336b8c23d8f95b4036f768a988bd0344b491fb71876",
-      "competencies": [
-        "java",
-        "aws",
-        "kubernetes",
-        "databases",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Java",
-        "Spring Boot",
-        "AWS",
-        "API Gateway",
-        "System Design",
-        "CI/CD Pipelines",
-        "Root Cause Analysis & Debugging",
-        "Jira & Agile"
-      ],
-      "preferredSkills": [
-        "Microservices",
-        "Kubernetes",
-        "Elastic Container Service",
-        "Terraform",
-        "PostgreSQL"
-      ],
-      "facts": {
-        "yearsMin": 2,
         "employment": "Full time"
       }
     }

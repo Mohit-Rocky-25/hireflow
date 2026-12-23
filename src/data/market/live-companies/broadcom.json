@@ -7,10 +7,84 @@
   "sector": "Semiconductors & Software",
   "headquarters": "Palo Alto, USA",
   "website": "https://www.broadcom.com",
-  "lastSyncedAt": "1970-01-01T00:00:00.000Z",
-  "liveRoleCount": 0,
+  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
+  "liveRoleCount": 3,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
-  "roles": []
+  "roles": [
+    {
+      "id": "wd-broadcom-R028411",
+      "title": "Solutions Engineer Management (India, Bangalore, Remote)",
+      "level": "Unspecified",
+      "location": "Bengaluru, India",
+      "workplaceType": "remote",
+      "sourceUrl": "https://broadcom.wd1.myworkdayjobs.com/External_Career/job/India-Bangalore-Remote-Location/Solutions-Engineer-Management--India--Bangalore--Remote-_R028411",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "f38fa7f2d5c21414b7389fe07c36163897e3dc421b014643b60dea255ac95e53",
+      "competencies": [
+        "java",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Web Security & OWASP",
+        "CI/CD Pipelines",
+        "Spring Boot"
+      ],
+      "facts": {
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-broadcom-R028379-6",
+      "title": "R&D Engineer SW Quality",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://broadcom.wd1.myworkdayjobs.com/External_Career/job/IND-Bangalore-Electronic-City---S1/R-D-Engineer-SW-Quality_R028379-6",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "6cd4db367495aa17b735ad38134cbca10fc4d71ddcdcaeb41232f44ef8b65ec3",
+      "competencies": [
+        "ml",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Networking Protocols",
+        "CI/CD Pipelines",
+        "Git",
+        "Computer Vision",
+        "Jira"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "yearsMax": 12,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-broadcom-R028204-2",
+      "title": "PCIe Verification Engineer",
+      "level": "Senior",
+      "location": "Pune, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://broadcom.wd1.myworkdayjobs.com/External_Career/job/IND-Pune-EON-Kharadi-Infrastructure/PCIe-Verification-Engineer_R028204-2",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "07c7e92451bfd0bdaa531e3294dd10325a1ba161ab60d6849b28194a70aacd87",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Object-Oriented Programming"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "employment": "Full time"
+      }
+    }
+  ]
 }

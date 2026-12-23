@@ -7,8 +7,8 @@
   "sector": "Data Protection",
   "headquarters": "Tinton Falls, USA",
   "website": "https://www.commvault.com",
-  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
-  "liveRoleCount": 6,
+  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
+  "liveRoleCount": 5,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -179,39 +179,6 @@
       "facts": {
         "yearsMin": 8,
         "degree": "Bachelor’s degree"
-      }
-    },
-    {
-      "id": "gh-5253729008",
-      "title": "Senior Software Security Architect",
-      "level": "Staff",
-      "location": "Bangalore, India",
-      "workplaceType": "unspecified",
-      "department": "Info Security",
-      "sourceUrl": "https://job-boards.greenhouse.io/commvault/jobs/5253729008",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "78f433edb8b40ff630a4d5a3120e81f39f2ef47f42c882d0f96f74a4d2bc02db",
-      "competencies": [
-        "aws",
-        "ml",
-        "devops",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Cybersecurity",
-        "Object-Oriented Design",
-        "Generative AI",
-        "DevSecOps"
-      ],
-      "preferredSkills": [
-        "AWS",
-        "Azure",
-        "GCP",
-        "CI/CD Pipelines"
-      ],
-      "facts": {
-        "yearsMin": 5
       }
     }
   ]

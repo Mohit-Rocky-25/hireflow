@@ -7,10 +7,129 @@
   "sector": "Open Source Software",
   "headquarters": "Raleigh, USA",
   "website": "https://www.redhat.com",
-  "lastSyncedAt": "1970-01-01T00:00:00.000Z",
-  "liveRoleCount": 0,
+  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
+  "liveRoleCount": 3,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
-  "roles": []
+  "roles": [
+    {
+      "id": "wd-redhat-R-061138",
+      "title": "Apprentice – Associate Data Scientist (AI & Data)",
+      "level": "Intern",
+      "location": "Pune, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://redhat.wd5.myworkdayjobs.com/Jobs/job/Pune---Tower-6/Apprentice---Associate-Data-Scientist--AI---Data-_R-061138",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "883f9937a611f4305232c106ac7eff08a14f33efda59dd5b1a56f840cd258628",
+      "competencies": [
+        "python",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Linux",
+        "Ansible",
+        "Machine Learning",
+        "Algorithms",
+        "Deep Learning",
+        "Natural Language Processing",
+        "Generative AI",
+        "Statistical Analysis & A/B Testing",
+        "Python",
+        "SQL",
+        "Pandas",
+        "Scikit-Learn",
+        "PyTorch",
+        "TensorFlow",
+        "Docker"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-redhat-R-061139",
+      "title": "Apprentice - Associate Software Engineer",
+      "level": "Intern",
+      "location": "Pune, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://redhat.wd5.myworkdayjobs.com/Jobs/job/Pune---Tower-6/Apprentice---Associate-Software-Engineer_R-061139",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "a543ef971974a37159b75fb71fb198e066d941151b6cd87512f4918a826462a3",
+      "competencies": [
+        "python",
+        "golang",
+        "kubernetes",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Linux",
+        "Jenkins",
+        "Python",
+        "C++",
+        "Go",
+        "Ansible",
+        "Shell Scripting",
+        "CI/CD Pipelines",
+        "Git",
+        "Operating Systems",
+        "Technical Leadership & Mentorship"
+      ],
+      "preferredSkills": [
+        "Docker",
+        "Kubernetes"
+      ],
+      "facts": {
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-redhat-R-060236-2",
+      "title": "Senior Consultant - Platform",
+      "level": "Senior",
+      "location": "Pune, Mumbai, Delhi, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://redhat.wd5.myworkdayjobs.com/Jobs/job/New-Delhi/Senior-Consultant---Platform_R-060236-2",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "c8032eb8a5d9c71fbc99a2e8f15ac9ef3647f291384cd664986bbd26d9d87992",
+      "competencies": [
+        "python",
+        "golang",
+        "kubernetes",
+        "ml",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Ansible",
+        "Prometheus",
+        "Natural Language Processing",
+        "Machine Learning",
+        "Generative AI",
+        "Docker",
+        "OAuth2 & JWT",
+        "MLOps",
+        "Kubernetes",
+        "Python",
+        "REST APIs",
+        "Go",
+        "Helm"
+      ],
+      "preferredSkills": [
+        "Linux"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "yearsMax": 12,
+        "employment": "Full time"
+      }
+    }
+  ]
 }

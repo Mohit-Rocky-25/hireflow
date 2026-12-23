@@ -7,8 +7,8 @@
   "sector": "Data, Analytics & AI Platform",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://www.databricks.com",
-  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
-  "liveRoleCount": 35,
+  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
+  "liveRoleCount": 34,
   "status": "verified",
   "confidence": "high",
   "roles": [
@@ -100,38 +100,6 @@
         "Computer Science Fundamentals"
       ],
       "facts": {}
-    },
-    {
-      "id": "gh-8876613002",
-      "title": "Forward Deployed Engineer (FDE)",
-      "level": "Mid-Level",
-      "location": "Remote - India",
-      "workplaceType": "remote",
-      "department": "Professional Services Operations",
-      "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8876613002",
-      "firstSeen": "2026-12-13T15:45:35.834Z",
-      "contentHash": "f88c71e384d994ab7949df5089b3779fa664c0134c083778b05676cfe6128232",
-      "competencies": [
-        "java",
-        "python",
-        "typescript",
-        "ml",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "ETL Pipelines",
-        "Machine Learning",
-        "Python",
-        "Java",
-        "JavaScript",
-        "TypeScript",
-        "Snowflake",
-        "Computer Science Fundamentals"
-      ],
-      "facts": {
-        "yearsMin": 3
-      }
     },
     {
       "id": "gh-8503068002",
@@ -415,14 +383,14 @@
       }
     },
     {
-      "id": "gh-8918882002",
+      "id": "gh-8972003002",
       "title": "Senior Solutions Engineer",
       "level": "Senior",
-      "location": "Bengaluru, India",
+      "location": "Mumbai, India",
       "workplaceType": "unspecified",
       "department": "Field Engineering - Other",
-      "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8918882002",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
+      "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8972003002",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
       "contentHash": "e9f9c4f496f5a9d3dbba6aa317ca02dfad1eabf1be1c30462e0dc259d7986e70",
       "competencies": [
         "python",
@@ -450,14 +418,14 @@
       }
     },
     {
-      "id": "gh-8972003002",
+      "id": "gh-8918882002",
       "title": "Senior Solutions Engineer",
       "level": "Senior",
-      "location": "Mumbai, India",
+      "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "Field Engineering - Other",
-      "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8972003002",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8918882002",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "contentHash": "e9f9c4f496f5a9d3dbba6aa317ca02dfad1eabf1be1c30462e0dc259d7986e70",
       "competencies": [
         "python",
@@ -679,15 +647,15 @@
       }
     },
     {
-      "id": "gh-8593505002",
+      "id": "gh-8585164002",
       "title": "Specialist Solutions Architect - AI/ML",
       "level": "Staff",
-      "location": "Mumbai, India",
+      "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "Field Engineering - Other",
-      "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8593505002",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "4b8b6493a3c329bf708f97d62d7cfd90d946a7954fed6cfd42f98c3bd5e1bf0b",
+      "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8585164002",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
+      "contentHash": "60cf5e9ee4ff841807766263850b1821664e68bb2313ff5258ccea12de9c5a40",
       "competencies": [
         "aws",
         "ml",
@@ -710,15 +678,15 @@
       "facts": {}
     },
     {
-      "id": "gh-8585164002",
+      "id": "gh-8593505002",
       "title": "Specialist Solutions Architect - AI/ML",
       "level": "Staff",
-      "location": "Bengaluru, India",
+      "location": "Mumbai, India",
       "workplaceType": "unspecified",
       "department": "Field Engineering - Other",
-      "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8585164002",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "contentHash": "60cf5e9ee4ff841807766263850b1821664e68bb2313ff5258ccea12de9c5a40",
+      "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8593505002",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "contentHash": "4b8b6493a3c329bf708f97d62d7cfd90d946a7954fed6cfd42f98c3bd5e1bf0b",
       "competencies": [
         "aws",
         "ml",

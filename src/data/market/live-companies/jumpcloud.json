@@ -7,8 +7,8 @@
   "sector": "Identity & Device Management",
   "headquarters": "Louisville, USA",
   "website": "https://jumpcloud.com",
-  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
-  "liveRoleCount": 14,
+  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
+  "liveRoleCount": 12,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -223,48 +223,6 @@
       }
     },
     {
-      "id": "lever-f6cf0d3c-f5f0-4140-9b47-36849bba00eb",
-      "title": "Senior Mobile Software Engineer (Android), Identity & Security - India",
-      "level": "Senior",
-      "location": "Bangalore, India - Remote",
-      "workplaceType": "remote",
-      "team": "Software Engineering",
-      "department": "Engineering",
-      "sourceUrl": "https://jobs.lever.co/jumpcloud/f6cf0d3c-f5f0-4140-9b47-36849bba00eb",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "9c22240d5755bcf065564d2057fd760e54ef9179e6544595b98d287cd7c34621",
-      "competencies": [
-        "golang",
-        "aws",
-        "devops",
-        "security",
-        "kotlin",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Android Development",
-        "Kotlin",
-        "OAuth2 & JWT",
-        "Data Encryption & SSL/TLS",
-        "CI/CD Pipelines",
-        "Mobile App Deployment",
-        "GitHub Actions",
-        "Grafana",
-        "WebSockets",
-        "Root Cause Analysis & Debugging"
-      ],
-      "preferredSkills": [
-        "AWS",
-        "Go"
-      ],
-      "facts": {
-        "yearsMin": 8,
-        "yearsMax": 12,
-        "degree": "Bachelor’s degree",
-        "employment": "Full Time"
-      }
-    },
-    {
       "id": "lever-37d0a298-3983-4afa-9091-8de433022349",
       "title": "Senior Salesforce Developer - India",
       "level": "Senior",
@@ -406,50 +364,6 @@
       ],
       "facts": {
         "yearsMin": 8,
-        "degree": "Bachelor’s degree",
-        "employment": "Full Time"
-      }
-    },
-    {
-      "id": "lever-c8ecd304-2d2c-40a2-81d2-17f41e1d6426",
-      "title": "Software Engineer, Developer Experience - India",
-      "level": "Mid-Level",
-      "location": "Bangalore, India - Remote",
-      "workplaceType": "remote",
-      "team": "Software Engineering",
-      "department": "Engineering",
-      "sourceUrl": "https://jobs.lever.co/jumpcloud/c8ecd304-2d2c-40a2-81d2-17f41e1d6426",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "c2a80207285ad05d15a2a5f58b4351e9efb38ed79d98095b432c729b5c6dc0e0",
-      "competencies": [
-        "python",
-        "golang",
-        "typescript",
-        "aws",
-        "kubernetes",
-        "devops",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "CI/CD Pipelines",
-        "GitHub Actions",
-        "Python",
-        "TypeScript",
-        "Prometheus",
-        "Scalable Logging & Monitoring",
-        "Grafana",
-        "Distributed Tracing",
-        "Go",
-        "Jenkins",
-        "GitLab CI",
-        "Docker",
-        "Kubernetes",
-        "Helm",
-        "Continuous Delivery"
-      ],
-      "facts": {
-        "yearsMin": 4,
         "degree": "Bachelor’s degree",
         "employment": "Full Time"
       }

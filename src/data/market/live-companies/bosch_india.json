@@ -7,11 +7,49 @@
   "sector": "Automotive Software / IoT",
   "headquarters": "Bangalore",
   "website": "",
-  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
   "liveRoleCount": 36,
   "status": "verified",
   "confidence": "high",
   "roles": [
+    {
+      "id": "sr-744000168678530",
+      "title": "Software Engineer_Full_Stack",
+      "level": "Mid-Level",
+      "location": "coimbatore, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000168678530",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "9e2e8c1daf50e0c0a2a70e465b6bf60b45b0c129ee4876bdac67649d0f2c7c76",
+      "competencies": [
+        "java",
+        "python",
+        "react",
+        "typescript",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Angular",
+        "Java",
+        ".NET",
+        "Python",
+        "SQL",
+        "MongoDB",
+        "REST APIs",
+        "Technical Leadership & Mentorship",
+        "Jira",
+        "Jira & Agile"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 5,
+        "employment": "Full-time"
+      }
+    },
     {
       "id": "sr-744000168498503",
       "title": "Senior EMC Design Engineer - COB",
@@ -723,35 +761,6 @@
       ],
       "facts": {
         "degree": "Bachelor’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000167094298",
-      "title": "Devops - CI/CD Engineer",
-      "level": "Unspecified",
-      "location": "bangalore, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000167094298",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "193c179aabf984fb470d72ab9bac3e483cbd28e0d18a700687941ca1456d76cb",
-      "competencies": [
-        "aws",
-        "kubernetes",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "CI/CD Pipelines",
-        "Jenkins",
-        "GitLab CI",
-        "GitHub Actions",
-        "Azure",
-        "Docker",
-        "Kubernetes",
-        "Terraform"
-      ],
-      "facts": {
         "employment": "Full-time"
       }
     },

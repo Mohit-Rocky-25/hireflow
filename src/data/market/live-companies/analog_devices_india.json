@@ -7,9 +7,217 @@
   "sector": "High-Performance Analog, Mixed-Signal & DSP Chips",
   "headquarters": "Bengaluru, Karnataka",
   "website": "",
-  "lastSyncedAt": "1970-01-01T00:00:00.000Z",
-  "liveRoleCount": 0,
+  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
+  "liveRoleCount": 8,
+  "noSkillIds": [
+    "wd-analogdevices-R269123",
+    "wd-analogdevices-R269663"
+  ],
   "status": "verified",
   "confidence": "high",
-  "roles": []
+  "roles": [
+    {
+      "id": "wd-analogdevices-R265644",
+      "title": "Staff Engineer, Design Verification Engineering",
+      "level": "Staff",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://analogdevices.wd1.myworkdayjobs.com/External/job/India-Bangalore-RMZ/Staff-Engineer--Design-Verification-Engineering_R265644",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "8a61ecd122eb543a414ff407078b94368210fad46cf58d850e3bcba9a2782db3",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-analogdevices-R268456",
+      "title": "Principal PM ,Engineer",
+      "level": "Principal",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://analogdevices.wd1.myworkdayjobs.com/External/job/India-Bangalore-RMZ/Principal-PM--Engineer_R268456",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "3ae513ae6d70b6249a0ed3feabc0742feba30ebaa7030494e9585d7468faf05f",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Jira"
+      ],
+      "facts": {
+        "yearsMin": 15,
+        "degree": "Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-analogdevices-R269643",
+      "title": "staff engineer",
+      "level": "Staff",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://analogdevices.wd1.myworkdayjobs.com/External/job/India-Bangalore-Brigade-Triumph/staff-engineer_R269643",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "6cf1cbc133697a4600472b0b0c6f605d4bd16ede851fe387d9c27cf6bf489acd",
+      "competencies": [
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "CI/CD Pipelines",
+        "Git"
+      ],
+      "facts": {
+        "yearsMin": 7,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-analogdevices-R266293",
+      "title": "Design Evaluation Engineer",
+      "level": "Unspecified",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://analogdevices.wd1.myworkdayjobs.com/External/job/India-Hyderabad/Design-Evaluation-Engineer_R266293",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "9553d0d9796bdb46b80e2fb673913ef4bdfe122e8dffb7dddb4be72f8af5f9af",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python"
+      ],
+      "facts": {
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-analogdevices-R269822-1",
+      "title": "Senior Engineer, Software Validation",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://analogdevices.wd1.myworkdayjobs.com/External/job/India-Bangalore-RMZ/Senior-Engineer--Software-Validation_R269822-1",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "f46e5592aef09fff501402490632217620051c1cc0dd69eeb68786c864282a7c",
+      "competencies": [
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Linux",
+        "CI/CD Pipelines",
+        "C++",
+        "Git",
+        "Jenkins"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-analogdevices-R269645",
+      "title": "Senior SW engineer",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://analogdevices.wd1.myworkdayjobs.com/External/job/India-Bangalore-Brigade-Triumph/Senior-SW-engineer_R269645",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "9fdbd3c1b60fc53d12bca89631ea9fafb750081a9833623b5125ad7df764567a",
+      "competencies": [
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "CI/CD Pipelines",
+        "Git"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "degree": "Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-analogdevices-R269682-1",
+      "title": "Senior Network Security Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://analogdevices.wd1.myworkdayjobs.com/External/job/India-Bangalore-RMZ/Senior-Network-Security-Engineer_R269682-1",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "2274d23e61597c2ffc36a6cb3b57688ca21fdd131dc292beb96d3d62dd2a86d0",
+      "competencies": [
+        "python",
+        "aws",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Networking Protocols",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Prisma",
+        "Python",
+        "Shell Scripting",
+        "Terraform"
+      ],
+      "facts": {
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-analogdevices-R267232",
+      "title": "Staff Engineer, Systems Design/Architecture Engineering",
+      "level": "Staff",
+      "location": "Bengaluru, Gandhinagar, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://analogdevices.wd1.myworkdayjobs.com/External/job/India-Bangalore-Nova/Staff-Engineer--Systems-Design-Architecture-Engineering_R267232",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "3e090f2addbc673c742911355fc4afc66ad6bf2476a3360e993aaebe3a220866",
+      "competencies": [
+        "python",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "CI/CD Pipelines",
+        "C",
+        "C++",
+        "Linux",
+        "Python",
+        "Git",
+        "Jenkins",
+        "GitHub Actions",
+        "Technical Leadership & Mentorship",
+        "Computer Science Fundamentals",
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    }
+  ]
 }

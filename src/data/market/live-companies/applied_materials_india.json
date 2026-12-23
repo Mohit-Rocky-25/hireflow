@@ -7,9 +7,305 @@
   "sector": "Materials Engineering & Semiconductor Equipment Systems",
   "headquarters": "Bengaluru, Karnataka",
   "website": "",
-  "lastSyncedAt": "1970-01-01T00:00:00.000Z",
-  "liveRoleCount": 0,
+  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
+  "liveRoleCount": 10,
+  "noSkillIds": [
+    "wd-amat-R2636159"
+  ],
   "status": "verified",
   "confidence": "high",
-  "roles": []
+  "roles": [
+    {
+      "id": "wd-amat-R2631414",
+      "title": "Technical Product Support (TPS) Engineer I",
+      "level": "Entry / Fresher",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://amat.wd1.myworkdayjobs.com/External/job/BangaloreIND/Technical-Product-Support--TPS--Engineer-I_R2631414",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "baa097219cdb32c57158061ba3d2e53649b6b5cbf3c2f246d1d8a0ee4472f0a0",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-amat-R2611516",
+      "title": "Java Tech Lead",
+      "level": "Lead",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://amat.wd1.myworkdayjobs.com/External/job/BangaloreIND/Java-Tech-Lead_R2611516",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "7b0f0d923436106ad57d034df180e027ede715edcb6b4a79745c0accb987a40b",
+      "competencies": [
+        "java",
+        "ml",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "Machine Learning",
+        "CI/CD Pipelines",
+        "Data Structures",
+        "Technical Leadership & Mentorship",
+        "Computer Science Fundamentals",
+        "Jira & Agile",
+        "Jira"
+      ],
+      "facts": {
+        "yearsMin": 7,
+        "yearsMax": 10,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-amat-R2519639",
+      "title": "Java Tech Lead",
+      "level": "Lead",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://amat.wd1.myworkdayjobs.com/External/job/BangaloreIND/Software-Engineer---Java_R2519639",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "7b0f0d923436106ad57d034df180e027ede715edcb6b4a79745c0accb987a40b",
+      "competencies": [
+        "java",
+        "ml",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "Machine Learning",
+        "CI/CD Pipelines",
+        "Data Structures",
+        "Technical Leadership & Mentorship",
+        "Computer Science Fundamentals",
+        "Jira & Agile",
+        "Jira"
+      ],
+      "facts": {
+        "yearsMin": 7,
+        "yearsMax": 10,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-amat-R2512706",
+      "title": "Java Tech Lead",
+      "level": "Lead",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://amat.wd1.myworkdayjobs.com/External/job/BangaloreIND/Java-Tech-Lead_R2512706",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "a6e3ada45245bf61ccec90a5926a22a4345db45226570f8518b4ddd5d6b387c0",
+      "competencies": [
+        "java",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "Distributed Systems",
+        "Technical Leadership & Mentorship",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-amat-R2412526",
+      "title": "Java Tech Lead",
+      "level": "Lead",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://amat.wd1.myworkdayjobs.com/External/job/BangaloreIND/Java-Tech-Lead_R2412526",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "ede98c8df35d9c9f78b691c0ffb2ff85b2d2d62bb8195f0204966c3d6b7efcf3",
+      "competencies": [
+        "java",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "CI/CD Pipelines",
+        "Data Structures",
+        "Technical Leadership & Mentorship",
+        "Computer Science Fundamentals",
+        "Jira & Agile",
+        "Jira"
+      ],
+      "facts": {
+        "yearsMin": 7,
+        "yearsMax": 10,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-amat-R2410017",
+      "title": "Java Tech Lead",
+      "level": "Lead",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://amat.wd1.myworkdayjobs.com/External/job/BangaloreIND/Java-Developer_R2410017",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "ede98c8df35d9c9f78b691c0ffb2ff85b2d2d62bb8195f0204966c3d6b7efcf3",
+      "competencies": [
+        "java",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "CI/CD Pipelines",
+        "Data Structures",
+        "Technical Leadership & Mentorship",
+        "Computer Science Fundamentals",
+        "Jira & Agile",
+        "Jira"
+      ],
+      "facts": {
+        "yearsMin": 7,
+        "yearsMax": 10,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-amat-R2636092",
+      "title": "Full Stack Developer",
+      "level": "Unspecified",
+      "location": "Chennai, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://amat.wd1.myworkdayjobs.com/External/job/ChennaiIND/Full-Stack-Developer_R2636092",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "3f1cefbe3ae24cc6fd98804a73e945677918d6692c3d640d61e5fc5387058da1",
+      "competencies": [
+        "python",
+        "react",
+        "typescript",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Angular",
+        "JavaScript",
+        "HTML5",
+        "CSS3",
+        "C#",
+        "Python",
+        "C++",
+        "gRPC",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-amat-R2635826",
+      "title": "C# Developer",
+      "level": "Senior",
+      "location": "Chennai, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://amat.wd1.myworkdayjobs.com/External/job/ChennaiIND/C--Developer_R2635826",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "ef575687a09f3d7e37bff82c697040b6cab4b2429ecee403733b4a8a2b37979c",
+      "competencies": [
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "C#",
+        "Machine Learning",
+        "C++",
+        ".NET",
+        "Operating Systems",
+        "Algorithms",
+        "gRPC",
+        "Root Cause Analysis & Debugging",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "yearsMax": 10,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-amat-R2635683-1",
+      "title": "Algorithm Developer",
+      "level": "Unspecified",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://amat.wd1.myworkdayjobs.com/External/job/BangaloreIND/Algorithm-Developer_R2635683-1",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "8553896859e8235398405cb10443cc03049ba1fd83e0332a274ce5477ac7dc2b",
+      "competencies": [
+        "python",
+        "aws",
+        "ml",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "C++",
+        "Natural Language Processing",
+        "ETL Pipelines",
+        "Azure",
+        "Pandas",
+        "Scikit-Learn",
+        "Git",
+        "Machine Learning",
+        "Feature Engineering",
+        "Deep Learning",
+        "PyTorch",
+        "TensorFlow",
+        "Computer Vision",
+        "Apache Spark"
+      ],
+      "preferredSkills": [
+        "MLOps"
+      ],
+      "facts": {
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-amat-R2633865",
+      "title": "Electrical Engineer",
+      "level": "Mid-Level",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://amat.wd1.myworkdayjobs.com/External/job/BangaloreIND/Electrical-Engineer_R2633865",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "77a686bb91fc8d4ed098a5a7b45d58b92e677efbd035330b91f8600f07d0e769",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Monorepo Tooling",
+        "Linux Kernel & Systems Programming"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "yearsMax": 4,
+        "employment": "Full time"
+      }
+    }
+  ]
 }

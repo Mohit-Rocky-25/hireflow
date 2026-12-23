@@ -7,7 +7,7 @@
   "sector": "Fintech SaaS",
   "headquarters": "Houston, USA",
   "website": "https://www.highradius.com",
-  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
   "liveRoleCount": 11,
   "standalone": true,
   "status": "verified",
@@ -79,15 +79,15 @@
       "facts": {}
     },
     {
-      "id": "gh-7807746003",
+      "id": "gh-7807744003",
       "title": "Forward Deployed Architect II",
       "level": "Staff",
       "location": "Hyderabad, Telangana, India",
       "workplaceType": "unspecified",
       "department": "Consulting",
-      "sourceUrl": "https://www.highradius.com/about/careers-list/?gh_jid=7807746003",
+      "sourceUrl": "https://www.highradius.com/about/careers-list/?gh_jid=7807744003",
       "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "82efdd5778d27a000f42c7acf38a0b88820deb9a20dc7fd0a4a66da346eca618",
+      "contentHash": "b1c0a3f4edabdcef73d81fc3fe0d969f0c45f3d5ccd8fdf7373211a52e203eda",
       "competencies": [
         "devops",
         "systemdesign"
@@ -102,15 +102,15 @@
       "facts": {}
     },
     {
-      "id": "gh-7807744003",
+      "id": "gh-7807746003",
       "title": "Forward Deployed Architect II",
       "level": "Staff",
       "location": "Hyderabad, Telangana, India",
       "workplaceType": "unspecified",
       "department": "Consulting",
-      "sourceUrl": "https://www.highradius.com/about/careers-list/?gh_jid=7807744003",
+      "sourceUrl": "https://www.highradius.com/about/careers-list/?gh_jid=7807746003",
       "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "b1c0a3f4edabdcef73d81fc3fe0d969f0c45f3d5ccd8fdf7373211a52e203eda",
+      "contentHash": "82efdd5778d27a000f42c7acf38a0b88820deb9a20dc7fd0a4a66da346eca618",
       "competencies": [
         "devops",
         "systemdesign"

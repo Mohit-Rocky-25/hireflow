@@ -7,8 +7,8 @@
   "sector": "Restaurant Tech",
   "headquarters": "Boston, USA",
   "website": "https://pos.toasttab.com",
-  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
-  "liveRoleCount": 5,
+  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
+  "liveRoleCount": 4,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -160,43 +160,6 @@
         "yearsMin": 6,
         "yearsMax": 9,
         "degree": "Bachelor’s degree"
-      }
-    },
-    {
-      "id": "gh-8392339",
-      "title": "Senior Software Engineer - Java Backend",
-      "level": "Senior",
-      "location": "Chennai",
-      "workplaceType": "unspecified",
-      "department": "R & D : Engineering : Supplier & Accounting",
-      "sourceUrl": "https://careers.toasttab.com/jobs?gh_jid=8392339",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "035af6427736dbdda8a6ed5d842b8fbb2429ec9172f4957b3eeab51ee7d1c1b1",
-      "competencies": [
-        "java",
-        "aws",
-        "kubernetes",
-        "databases",
-        "devops",
-        "kotlin",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Java",
-        "High Availability & Fault Tolerance",
-        "CI/CD Pipelines",
-        "Distributed Systems",
-        "Kotlin",
-        "Microservices",
-        "SQL",
-        "AWS",
-        "Docker",
-        "Kubernetes",
-        "Technical Leadership & Mentorship"
-      ],
-      "facts": {
-        "yearsMin": 6
       }
     }
   ]

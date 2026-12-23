@@ -7,8 +7,8 @@
   "sector": "Cybersecurity",
   "headquarters": "Mountain View, USA",
   "website": "https://www.sentinelone.com",
-  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
-  "liveRoleCount": 10,
+  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
+  "liveRoleCount": 9,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -22,7 +22,7 @@
       "department": "28000 Platform",
       "sourceUrl": "https://www.sentinelone.com/jobs/?gh_jid=8222076003",
       "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "b28519c7d98fca67ecb0a058c56d3fa7f5f1417ccaafe77a4d6fd48575f243ec",
+      "contentHash": "3e2c84aa5d7030302e3231e051324b50930dc1f2c03cbf2f55698ba619348259",
       "competencies": [
         "java",
         "python",
@@ -85,34 +85,6 @@
       }
     },
     {
-      "id": "gh-8006296003",
-      "title": "Senior Technical Support Engineer, Bangalore based role - Hybrid.",
-      "level": "Senior",
-      "location": "Bengaluru, Karnataka, India",
-      "workplaceType": "unspecified",
-      "department": "12200 Technical Support",
-      "sourceUrl": "https://www.sentinelone.com/jobs/?gh_jid=8006296003",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "dc8d115483ea47884b2e2ae065f61042f07c3c63ac38bb1879f887852962ef1c",
-      "competencies": [
-        "aws",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Cybersecurity",
-        "Real-Time Analytics",
-        "Linux",
-        "Site Reliability Engineering",
-        "Operating Systems",
-        "AWS",
-        "Azure",
-        "GCP",
-        "Root Cause Analysis & Debugging"
-      ],
-      "facts": {}
-    },
-    {
       "id": "gh-8035358003",
       "title": "Senior Windows Detection Engineer",
       "level": "Senior",
@@ -149,7 +121,7 @@
       "department": "28000 Platform",
       "sourceUrl": "https://www.sentinelone.com/jobs/?gh_jid=8222079003",
       "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "065465f925e892be6c33262676f7200dfe2417b5ec4e44374e2a49fbf34c52ba",
+      "contentHash": "3e97630c8a36c70e20465434eea3494e8a5dc81eeb86c421b6d9e54683c6b900",
       "competencies": [
         "python",
         "typescript",
@@ -261,46 +233,6 @@
       "facts": {}
     },
     {
-      "id": "gh-7978279003",
-      "title": "Staff Software Engineer - Marketplace",
-      "level": "Staff",
-      "location": "India",
-      "workplaceType": "unspecified",
-      "department": "27000 Data & Analytics",
-      "sourceUrl": "https://www.sentinelone.com/jobs/?gh_jid=7978279003",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "441f5931790a26b3ae10cfc2e375c26a16b955266bdc126c00bd98d801ec008a",
-      "competencies": [
-        "java",
-        "golang",
-        "aws",
-        "kubernetes",
-        "databases",
-        "devops",
-        "security",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Cybersecurity",
-        "Real-Time Analytics",
-        "Java",
-        "Prometheus",
-        "Go",
-        "Distributed Systems",
-        "Microservices",
-        "AWS",
-        "GCP",
-        "Kubernetes",
-        "Docker",
-        "PostgreSQL",
-        "Redis",
-        "Kafka",
-        "Technical Leadership & Mentorship"
-      ],
-      "facts": {}
-    },
-    {
       "id": "gh-7812629003",
       "title": "Staff Software Engineer - Marketplace",
       "level": "Staff",
@@ -337,6 +269,46 @@
         "Helm",
         "GitHub Actions",
         "System Design"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-7978279003",
+      "title": "Staff Software Engineer - Marketplace",
+      "level": "Staff",
+      "location": "India",
+      "workplaceType": "unspecified",
+      "department": "27000 Data & Analytics",
+      "sourceUrl": "https://www.sentinelone.com/jobs/?gh_jid=7978279003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "441f5931790a26b3ae10cfc2e375c26a16b955266bdc126c00bd98d801ec008a",
+      "competencies": [
+        "java",
+        "golang",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity",
+        "Real-Time Analytics",
+        "Java",
+        "Prometheus",
+        "Go",
+        "Distributed Systems",
+        "Microservices",
+        "AWS",
+        "GCP",
+        "Kubernetes",
+        "Docker",
+        "PostgreSQL",
+        "Redis",
+        "Kafka",
+        "Technical Leadership & Mentorship"
       ],
       "facts": {}
     },

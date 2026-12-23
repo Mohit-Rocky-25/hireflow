@@ -7,10 +7,132 @@
   "sector": "Enterprise SaaS",
   "headquarters": "Pleasanton, USA",
   "website": "https://www.workday.com",
-  "lastSyncedAt": "1970-01-01T00:00:00.000Z",
-  "liveRoleCount": 0,
+  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
+  "liveRoleCount": 4,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
-  "roles": []
+  "roles": [
+    {
+      "id": "wd-workday-JR-0111967",
+      "title": "Sr Associate Technical Support Engineer",
+      "level": "Senior",
+      "location": "Pune, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://workday.wd5.myworkdayjobs.com/Workday/job/INDPune/Sr-Associate-Technical-Support-Engineer_JR-0111967",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "4ffdec48151cb0d9a910600baac8dfaaa55afb8ef493ba0d2e07c4ff56471e6b",
+      "competencies": [
+        "python",
+        "aws",
+        "ml",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Grafana",
+        "AWS",
+        "GCP",
+        "SQL",
+        "Python",
+        "Shell Scripting",
+        "Azure",
+        "Prometheus",
+        "Scalable Logging & Monitoring",
+        "Operating Systems",
+        "Linux",
+        "Root Cause Analysis & Debugging",
+        "Jira"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "employment": "Full Time"
+      }
+    },
+    {
+      "id": "wd-workday-JR-0111885-1",
+      "title": "Senior DataOps Engineer",
+      "level": "Senior",
+      "location": "Pune, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://workday.wd5.myworkdayjobs.com/Workday/job/INDPune/Senior-DataOps-Engineer_JR-0111885-1",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "c081bb93c4b2a74c44b2018f285b3c26549025fd69b2dafb20581b56b4f16b70",
+      "competencies": [
+        "devops",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Continuous Delivery",
+        "Terraform",
+        "High Availability & Fault Tolerance",
+        "Grafana",
+        "Prometheus",
+        "Snowflake",
+        "Data Warehousing",
+        "GitHub Actions",
+        "Root Cause Analysis & Debugging",
+        "Jira"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "employment": "Full Time"
+      }
+    },
+    {
+      "id": "wd-workday-JR-0111307-1",
+      "title": "Machine Learning Engineer",
+      "level": "Senior",
+      "location": "Pune, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://workday.wd5.myworkdayjobs.com/Workday/job/INDPune/Machine-Learning-Engineer_JR-0111307-1",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "f413d2867295690ac0aca78e4230234d406133f59b712c5fd086f549b0f26c44",
+      "competencies": [
+        "ml",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Generative AI",
+        "Distributed Systems",
+        "LangChain",
+        "Deep Learning",
+        "Natural Language Processing"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "degree": "PhD",
+        "employment": "Full Time"
+      }
+    },
+    {
+      "id": "wd-workday-JR-0110517-1",
+      "title": "Sr. Collaboration Engineer",
+      "level": "Senior",
+      "location": "Pune, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://workday.wd5.myworkdayjobs.com/Workday/job/INDPune/Sr-Collaboration-Engineer_JR-0110517-1",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "dd49d84cba24236b861e58b1697e34ccf197d37e1ce8d0cbe4c4e6cb159a172e",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "REST APIs",
+        "Root Cause Analysis & Debugging",
+        "Jira",
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "employment": "Full Time"
+      }
+    }
+  ]
 }

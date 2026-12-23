@@ -7,11 +7,87 @@
   "sector": "Consumer Intelligence & Retail Measurement Analytics",
   "headquarters": "Bengaluru, Karnataka",
   "website": "",
-  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
-  "liveRoleCount": 25,
+  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
+  "liveRoleCount": 27,
   "status": "verified",
   "confidence": "high",
   "roles": [
+    {
+      "id": "sr-744000168679999",
+      "title": "Senior Software Test Engineer",
+      "level": "Senior",
+      "location": "Pune, MH, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000168679999",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "ca847d33802dd867e0094df437c367c1967bc4ddfe29b07b1f9dc4905afdded1",
+      "competencies": [
+        "java",
+        "python",
+        "typescript",
+        "aws",
+        "ml",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "End-to-End Testing",
+        "CI/CD Pipelines",
+        "System Design",
+        "JavaScript",
+        "TypeScript",
+        "Python",
+        "Java",
+        "HTML5",
+        "CSS3",
+        "Jenkins",
+        "GitLab CI",
+        "Azure",
+        "Git",
+        "Generative AI",
+        "Prometheus"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000168679129",
+      "title": "Senior Software Engineer - Fullstack (Java AND React)",
+      "level": "Senior",
+      "location": "Pune, MH, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000168679129",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "b8b24db21eb2803f568b12c916eeb9b6bbb738f5d0981b72d75d19ccd6bbd829",
+      "competencies": [
+        "java",
+        "react",
+        "aws",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "Big Data Technologies",
+        "React",
+        "Spring Boot",
+        "MongoDB",
+        "PostgreSQL",
+        "Snowflake",
+        "Microservices",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Data Structures",
+        "Algorithms",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "employment": "Full-time"
+      }
+    },
     {
       "id": "sr-744000168304481",
       "title": "Senior Engineer, IAM- Cloud SRE and DevSecOps",

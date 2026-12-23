@@ -7,7 +7,7 @@
   "sector": "Data Integration",
   "headquarters": "Oakland, USA",
   "website": "https://www.fivetran.com",
-  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
   "liveRoleCount": 15,
   "standalone": true,
   "status": "verified",
@@ -140,6 +140,42 @@
       }
     },
     {
+      "id": "gh-7780075003",
+      "title": "Senior Software Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, Karnataka, India, APAC",
+      "workplaceType": "unspecified",
+      "department": "Engineering Department",
+      "sourceUrl": "https://www.fivetran.com/careers/job?gh_jid=7780075003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "d5084a0854d00ccf57f0aadf53e00e00adda70c635e2e7e54fc80006522f7d59",
+      "competencies": [
+        "java",
+        "aws",
+        "kubernetes",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Data Warehousing",
+        "ETL Pipelines",
+        "Kubernetes",
+        "Java",
+        "SQL",
+        "Docker",
+        "AWS",
+        "GCP",
+        "Azure",
+        "Distributed Systems",
+        "Algorithms",
+        "Data Structures"
+      ],
+      "facts": {
+        "yearsMin": 5
+      }
+    },
+    {
       "id": "gh-8046982003",
       "title": "Senior Software Engineer",
       "level": "Senior",
@@ -208,42 +244,6 @@
         "GitHub Actions"
       ],
       "facts": {}
-    },
-    {
-      "id": "gh-7780075003",
-      "title": "Senior Software Engineer",
-      "level": "Senior",
-      "location": "Bengaluru, Karnataka, India, APAC",
-      "workplaceType": "unspecified",
-      "department": "Engineering Department",
-      "sourceUrl": "https://www.fivetran.com/careers/job?gh_jid=7780075003",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "d5084a0854d00ccf57f0aadf53e00e00adda70c635e2e7e54fc80006522f7d59",
-      "competencies": [
-        "java",
-        "aws",
-        "kubernetes",
-        "databases",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Data Warehousing",
-        "ETL Pipelines",
-        "Kubernetes",
-        "Java",
-        "SQL",
-        "Docker",
-        "AWS",
-        "GCP",
-        "Azure",
-        "Distributed Systems",
-        "Algorithms",
-        "Data Structures"
-      ],
-      "facts": {
-        "yearsMin": 5
-      }
     },
     {
       "id": "gh-8046052003",

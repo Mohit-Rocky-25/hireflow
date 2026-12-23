@@ -7,10 +7,238 @@
   "sector": "Consumer Electronics",
   "headquarters": "Lausanne, Switzerland",
   "website": "https://www.logitech.com",
-  "lastSyncedAt": "1970-01-01T00:00:00.000Z",
-  "liveRoleCount": 0,
+  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
+  "liveRoleCount": 8,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
-  "roles": []
+  "roles": [
+    {
+      "id": "wd-logitech-147519",
+      "title": "Senior Integration Engineer",
+      "level": "Senior",
+      "location": "Chennai, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://logitech.wd5.myworkdayjobs.com/Logitech/job/Chennai-India/Sr-Integration-Engineer_147519",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "d6fb22b48447a7fbe50f750dd5ac8fe4b9f2732b2d51d3dcbef0c99ef8ca7db9",
+      "competencies": [
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "CI/CD Pipelines",
+        "Jenkins",
+        "Git",
+        "Jira & Agile",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "yearsMax": 8,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-logitech-148745",
+      "title": "Firmware Engineer",
+      "level": "Entry / Fresher",
+      "location": "Chennai, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://logitech.wd5.myworkdayjobs.com/Logitech/job/Chennai-India/Firmware-Engineer_148745",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "96804bd6f51d937dea44a29884c8ad81c06e3f89a5af7f74f189ce7d9bf1c651",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "C++",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 1,
+        "yearsMax": 2,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-logitech-148759",
+      "title": "Sr. Analyst, Data Engineering",
+      "level": "Senior",
+      "location": "Chennai, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://logitech.wd5.myworkdayjobs.com/Logitech/job/Chennai-India/Sr-Analyst--Data-Engineering_148759",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "9d849f23f2f0a85b0a825ffb0c459cb0f21375fac7148b304ec394184a2f706e",
+      "competencies": [
+        "python",
+        "nodejs",
+        "react",
+        "typescript",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Data Warehousing",
+        "Data Modeling",
+        "Snowflake",
+        "DBMS",
+        "SQL",
+        "MySQL",
+        "Linux",
+        "Operating Systems",
+        "Git",
+        "Python",
+        "JavaScript",
+        "HTML5",
+        "React",
+        "Node.js"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "yearsMax": 8,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-logitech-148583",
+      "title": "Tech Lead – DAM Architecture & Operations",
+      "level": "Lead",
+      "location": "Chennai, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://logitech.wd5.myworkdayjobs.com/Logitech/job/Chennai-India/Tech-Lead---DAM-Architecture---Operations_148583",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "896a6f82673b8eb522ef7dfe9b45ea83eae3710c78b1366812c3b018bf4289c2",
+      "competencies": [
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "Data Modeling",
+        "Machine Learning",
+        "Generative AI",
+        "REST APIs",
+        "Technical Leadership & Mentorship",
+        "Jira & Agile"
+      ],
+      "preferredSkills": [
+        "Figma"
+      ],
+      "facts": {
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-logitech-148518",
+      "title": "Firmware Engineer",
+      "level": "Mid-Level",
+      "location": "Chennai, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://logitech.wd5.myworkdayjobs.com/Logitech/job/Chennai-India/Firmware-Engineer_148518",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "31b95c34d0c94860b14995674a4fcdd96362280b8bea15045c5060c90744c26d",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "C",
+        "Algorithms",
+        "Jira & Agile",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-logitech-145992",
+      "title": "EPM Tech Lead(One Stream)",
+      "level": "Lead",
+      "location": "Bengaluru, Chennai, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://logitech.wd5.myworkdayjobs.com/Logitech/job/Bangalore-India/EPM-Tech-Lead_145992",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "beca5c968ab5268eb20a7fed86f8117d8f425557a4e15ccf1434dd635c04f466",
+      "competencies": [
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Unit Testing",
+        "Integration Testing",
+        "REST APIs",
+        ".NET",
+        "C#",
+        "SQL",
+        "Snowflake",
+        "Data Warehousing",
+        "Technical Leadership & Mentorship",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "yearsMax": 9,
+        "degree": "Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-logitech-148406-1",
+      "title": "Manager, Firmware Engineering",
+      "level": "Engineering Manager",
+      "location": "Chennai, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://logitech.wd5.myworkdayjobs.com/Logitech/job/Chennai-India/Manager--Firmware-Engineering_148406-1",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "87e22ed69f5803e2949fe1de1fd9c1d0ca8be350624250ea4deaf7286931d2b6",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "C++",
+        "Git",
+        "Unit Testing",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-logitech-144985",
+      "title": "Sr. Audio DSP Machine Learning Engineer",
+      "level": "Senior",
+      "location": "Chennai, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://logitech.wd5.myworkdayjobs.com/Logitech/job/Chennai-India/Sr-Audio-ML-Engineer_144985",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "94600a7be23d59de527424181c2c0bfae5c878eea15c2a86e09e76b92f50f5ba",
+      "competencies": [
+        "python",
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Python",
+        "Deep Learning"
+      ],
+      "facts": {
+        "yearsMin": 7,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    }
+  ]
 }

@@ -7,8 +7,8 @@
   "sector": "IT Services",
   "headquarters": "Munich, Germany",
   "website": "https://www.nagarro.com",
-  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
-  "liveRoleCount": 32,
+  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
+  "liveRoleCount": 30,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -350,35 +350,6 @@
       }
     },
     {
-      "id": "sr-744000148959749",
-      "title": "Staff Engineer, ServiceNow (AI Ops & Event Management)",
-      "level": "Staff",
-      "location": "Remote, India",
-      "workplaceType": "remote",
-      "department": "Engineering",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Nagarro1/744000148959749",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "35440cef32d2b049865de8b417f145b87e27a1b3671a522654eeba7423188063",
-      "competencies": [
-        "typescript",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "JavaScript",
-        "Prometheus",
-        "Integration Testing",
-        "Root Cause Analysis & Debugging",
-        "Cross-Functional Collaboration",
-        "Technical Leadership & Mentorship"
-      ],
-      "facts": {
-        "yearsMin": 5,
-        "degree": "Bachelor’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
       "id": "sr-744000148457229",
       "title": "Associate Principal Engineer, ServiceNow(CMDB,ITOM,ITSM)",
       "level": "Principal",
@@ -420,30 +391,6 @@
         "REST APIs",
         "End-to-End Testing",
         "Root Cause Analysis & Debugging",
-        "Cross-Functional Collaboration"
-      ],
-      "facts": {
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000142820166",
-      "title": "Principal Engineer",
-      "level": "Principal",
-      "location": "Remote, India",
-      "workplaceType": "remote",
-      "department": "Engineering",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Nagarro1/744000142820166",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "607019d662b0cf31499ce1101cf8fbc9e423e0ea6cbb525926e42635977e9dd3",
-      "competencies": [
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "System Design",
-        "Object-Oriented Design",
-        "Ansible",
         "Cross-Functional Collaboration"
       ],
       "facts": {

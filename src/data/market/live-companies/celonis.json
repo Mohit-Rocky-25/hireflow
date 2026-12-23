@@ -7,8 +7,8 @@
   "sector": "Process Mining SaaS",
   "headquarters": "Munich, Germany",
   "website": "https://www.celonis.com",
-  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
-  "liveRoleCount": 19,
+  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
+  "liveRoleCount": 18,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -144,31 +144,6 @@
       }
     },
     {
-      "id": "gh-7635142003",
-      "title": "Lead Applied Value Engineer",
-      "level": "Lead",
-      "location": "Bangalore, India",
-      "workplaceType": "unspecified",
-      "department": "Value Engineering",
-      "sourceUrl": "https://job-boards.greenhouse.io/celonis/jobs/7635142003?gh_jid=7635142003",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "5b3f883052cdecbafd7cef68ec70164903b13566d1b4b400844d728e5f3024e0",
-      "competencies": [
-        "python",
-        "databases",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Grafana",
-        "Python",
-        "SQL",
-        "Cross-Functional Collaboration",
-        "Computer Science Fundamentals"
-      ],
-      "facts": {}
-    },
-    {
       "id": "gh-7635174003",
       "title": "Lead Applied Value Engineer -CMT -NAM",
       "level": "Lead",
@@ -192,32 +167,6 @@
         "Computer Science Fundamentals"
       ],
       "facts": {}
-    },
-    {
-      "id": "gh-7852906003",
-      "title": "Lead Applied Value Engineer (Hi-tech)",
-      "level": "Lead",
-      "location": "Bangalore, India",
-      "workplaceType": "unspecified",
-      "department": "Value Engineering",
-      "sourceUrl": "https://job-boards.greenhouse.io/celonis/jobs/7852906003?gh_jid=7852906003",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "17ffc6b687fd33db100cbb5fd915c6d05ac3c9bf149eda616c41716771053e9d",
-      "competencies": [
-        "python",
-        "databases",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Grafana",
-        "SQL",
-        "Python",
-        "Cross-Functional Collaboration"
-      ],
-      "facts": {
-        "yearsMin": 9
-      }
     },
     {
       "id": "gh-8037525003",
@@ -298,6 +247,31 @@
         "yearsMin": 15,
         "yearsMax": 25
       }
+    },
+    {
+      "id": "gh-7635142003",
+      "title": "Senior Applied Value Engineer",
+      "level": "Senior",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Value Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/celonis/jobs/7635142003?gh_jid=7635142003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "6b4ff04a6119a6d6321726625e6fca8da4245eed8f49e264a349584c3306be60",
+      "competencies": [
+        "python",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Grafana",
+        "Python",
+        "SQL",
+        "Cross-Functional Collaboration",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {}
     },
     {
       "id": "gh-7635158003",

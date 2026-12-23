@@ -7,8 +7,8 @@
   "sector": "FinTech & Digital Payments",
   "headquarters": "Noida, Uttar Pradesh",
   "website": "https://paytm.com",
-  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
-  "liveRoleCount": 11,
+  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
+  "liveRoleCount": 10,
   "status": "verified",
   "confidence": "high",
   "roles": [
@@ -42,28 +42,6 @@
       "facts": {
         "yearsMin": 8,
         "yearsMax": 10,
-        "employment": "Full-time Employment"
-      }
-    },
-    {
-      "id": "lever-cf8e7e47-2871-405f-8e19-aa95fa5e6996",
-      "title": "Area Collection Manager - Manager - Lending Collections (Frontend)",
-      "level": "Engineering Manager",
-      "location": "Delhi-NCR",
-      "workplaceType": "on-site",
-      "team": "Lending Collections",
-      "department": "Business",
-      "sourceUrl": "https://jobs.lever.co/paytm/cf8e7e47-2871-405f-8e19-aa95fa5e6996",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "contentHash": "1777ceedfa97dbd1c86260cd339a35659b66ff496c0e9534d71fb24d50e7aa4c",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "gRPC"
-      ],
-      "facts": {
         "employment": "Full-time Employment"
       }
     },

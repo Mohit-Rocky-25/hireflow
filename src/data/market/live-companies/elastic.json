@@ -7,7 +7,7 @@
   "sector": "Search AI & Enterprise Observability",
   "headquarters": "Bengaluru / Pune",
   "website": "https://www.elastic.co",
-  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
   "liveRoleCount": 5,
   "status": "verified",
   "confidence": "high",
@@ -119,14 +119,14 @@
       "facts": {}
     },
     {
-      "id": "gh-7621743",
+      "id": "gh-8111756",
       "title": "Senior Solutions Architect",
       "level": "Staff",
-      "location": "Delhi, India",
+      "location": "Mumbai, India",
       "workplaceType": "unspecified",
       "department": "SA - APJ - Management and Support",
-      "sourceUrl": "https://jobs.elastic.co/jobs?gh_jid=7621743&gh_jid=7621743",
-      "firstSeen": "2026-11-07T08:33:13.906Z",
+      "sourceUrl": "https://jobs.elastic.co/jobs?gh_jid=8111756&gh_jid=8111756",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "contentHash": "0b179eb74149aa60f4d7f83983d95534147a3c540e31601503af7e4419c9738e",
       "competencies": [
         "databases",
@@ -140,14 +140,14 @@
       "facts": {}
     },
     {
-      "id": "gh-8111756",
+      "id": "gh-7621743",
       "title": "Senior Solutions Architect",
       "level": "Staff",
-      "location": "Mumbai, India",
+      "location": "Delhi, India",
       "workplaceType": "unspecified",
       "department": "SA - APJ - Management and Support",
-      "sourceUrl": "https://jobs.elastic.co/jobs?gh_jid=8111756&gh_jid=8111756",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
+      "sourceUrl": "https://jobs.elastic.co/jobs?gh_jid=7621743&gh_jid=7621743",
+      "firstSeen": "2026-11-07T08:33:13.906Z",
       "contentHash": "0b179eb74149aa60f4d7f83983d95534147a3c540e31601503af7e4419c9738e",
       "competencies": [
         "databases",

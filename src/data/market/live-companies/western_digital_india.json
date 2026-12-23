@@ -7,11 +7,59 @@
   "sector": "NAND Flash Memory, SSD Firmware & Storage Hardware",
   "headquarters": "Bengaluru, Karnataka",
   "website": "",
-  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
   "liveRoleCount": 7,
   "status": "verified",
   "confidence": "high",
   "roles": [
+    {
+      "id": "sr-744000168678599",
+      "title": "Principal Engineer, Data Analytics Engineering",
+      "level": "Principal",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "department": "Information Technology",
+      "sourceUrl": "https://jobs.smartrecruiters.com/WesternDigital/744000168678599",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "3cab2389ddf0bf866a90c3f823e28ce156a7e2c9acaa1fd6f898784a8636e60f",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Grafana",
+        "Python",
+        "CI/CD Pipelines",
+        "System Design",
+        "Real-Time Analytics",
+        "Distributed Systems",
+        "Kubernetes",
+        "Continuous Delivery",
+        "Algorithms",
+        "Data Structures",
+        "Kafka",
+        "SQL",
+        "Big Data Technologies",
+        "Technical Leadership & Mentorship",
+        "Computer Science Fundamentals"
+      ],
+      "preferredSkills": [
+        "AWS",
+        "GCP",
+        "Azure",
+        "Apache Spark",
+        "Unit Testing"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
     {
       "id": "sr-744000165930383",
       "title": "Data Platform Technical Leader /Technologist, Data Analytics Engineering",
@@ -137,52 +185,6 @@
       ],
       "facts": {
         "yearsMin": 10,
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000164468970",
-      "title": "Software Engineer, Manufacturing Technologies /Senior Engineer, Software Development Engineering (Apps)",
-      "level": "Senior",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "unspecified",
-      "department": "Information Technology",
-      "sourceUrl": "https://jobs.smartrecruiters.com/WesternDigital/744000164468970",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "ac176fe1478f7783827387742502636808075bf879ec3fb1c0bfce9655e9b34e",
-      "competencies": [
-        "java",
-        "python",
-        "kubernetes",
-        "databases",
-        "devops",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "CI/CD Pipelines",
-        "Git",
-        "Docker",
-        "C++",
-        "C#",
-        "Java",
-        "Python",
-        "Object-Oriented Design",
-        "Data Structures",
-        "SQL",
-        "Computer Science Fundamentals"
-      ],
-      "preferredSkills": [
-        "Linux",
-        "Kafka",
-        "RabbitMQ",
-        "Integration Testing",
-        "Prometheus",
-        "Grafana"
-      ],
-      "facts": {
-        "yearsMin": 2,
         "degree": "Bachelor’s or Master’s degree",
         "employment": "Full-time"
       }

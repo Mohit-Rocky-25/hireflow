@@ -7,8 +7,8 @@
   "sector": "IT Services",
   "headquarters": "India",
   "website": "",
-  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
-  "liveRoleCount": 9,
+  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
+  "liveRoleCount": 10,
   "noSkillIds": [
     "orc-fa-etvl-saasfaprod1-154074"
   ],
@@ -249,6 +249,27 @@
       "facts": {
         "yearsMin": 4
       }
+    },
+    {
+      "id": "orc-fa-etvl-saasfaprod1-154961",
+      "title": "OIC Developer || 6+ Yrs || India",
+      "level": "Unspecified",
+      "location": "India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://fa-etvl-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/154961",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "826a8f41d8bf140cc189e5ff3f879a20e2f0ca7f9102393acb6668671f3c43a6",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Data Encryption & SSL/TLS",
+        "Microservices",
+        "Technical Leadership & Mentorship",
+        "Jira & Agile"
+      ],
+      "facts": {}
     }
   ]
 }

@@ -7,51 +7,12 @@
   "sector": "Telecom",
   "headquarters": "New York, USA",
   "website": "https://www.verizon.com",
-  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
-  "liveRoleCount": 8,
+  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
+  "liveRoleCount": 7,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
   "roles": [
-    {
-      "id": "wd-verizon-R-1097661",
-      "title": "DNS-GSLB Security Engineer",
-      "level": "Unspecified",
-      "location": "Bengaluru, Hyderabad, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://verizon.wd12.myworkdayjobs.com/verizon-careers/job/Hyderabad-India/DNS-GSLB-Security-Engineer_R-1097661",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "298cfa55de060de398c8cf8a580af40a186a821897f4dd3cd53e205d896557e8",
-      "competencies": [
-        "python",
-        "aws",
-        "ml",
-        "devops",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Networking Protocols",
-        "Cybersecurity",
-        "High Availability & Fault Tolerance",
-        "Grafana",
-        "Ansible",
-        "Load Balancing",
-        "Cloud Architecture",
-        "Linux",
-        "Python",
-        "Shell Scripting",
-        "AWS",
-        "Azure",
-        "GCP",
-        "CI/CD Pipelines",
-        "Machine Learning"
-      ],
-      "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "Full time"
-      }
-    },
     {
       "id": "wd-verizon-R-1103049-1",
       "title": "Engineer Network Engineering II",

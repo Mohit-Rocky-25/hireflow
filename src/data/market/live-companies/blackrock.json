@@ -7,10 +7,215 @@
   "sector": "Asset Management",
   "headquarters": "New York, USA",
   "website": "https://www.blackrock.com",
-  "lastSyncedAt": "1970-01-01T00:00:00.000Z",
-  "liveRoleCount": 0,
+  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
+  "liveRoleCount": 6,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
-  "roles": []
+  "roles": [
+    {
+      "id": "wd-blackrock-R260054",
+      "title": "Associate, Front-end Developer",
+      "level": "Mid-Level",
+      "location": "Mumbai, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://blackrock.wd1.myworkdayjobs.com/BlackRock_Professional/job/Mumbai-India/Associate--Full-Stack-Engineer_R260054",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "b4524a9dab79b6f58182040a3d0e9d725ef286f45b0363edf48353be5dcbebae",
+      "competencies": [
+        "react",
+        "typescript",
+        "aws",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Site Reliability Engineering",
+        "Cybersecurity",
+        "Linux",
+        "Angular",
+        "React",
+        "JavaScript",
+        "HTML5",
+        "CSS3",
+        "Unit Testing",
+        "Git",
+        "Microservices",
+        "Azure",
+        "Jira & Agile"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "yearsMax": 7,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-blackrock-R267635",
+      "title": "Platform Engineer (Software Engineer), Municipals, Analyst",
+      "level": "Unspecified",
+      "location": "Gurugram, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://blackrock.wd1.myworkdayjobs.com/BlackRock_Professional/job/Gurugram-India/Platform-Engineer--Software-Engineer---Municipals---Analyst_R267635",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "34ce9e883980879f386b5cb0b70a8b16dba2a38f5daa2950a5d9a4a4eb290213",
+      "competencies": [
+        "python",
+        "aws",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Algorithms",
+        "Python",
+        "Azure",
+        "CI/CD Pipelines",
+        "Continuous Delivery",
+        "Release Management",
+        "System Design",
+        "Grafana",
+        "Git",
+        "Linux",
+        "Ansible",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-blackrock-R267637",
+      "title": "Algo Engineer (Software Engineer), Municipals (PMG), Analyst",
+      "level": "Unspecified",
+      "location": "Gurugram, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://blackrock.wd1.myworkdayjobs.com/BlackRock_Professional/job/Gurugram-India/Algo-Engineer--Software-Engineer---Municipals--PMG---Analyst_R267637",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "580799621de720b8ac86213df50b8e90cfb3c01bf17b7362cb3ee00104554f28",
+      "competencies": [
+        "python",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Algorithms",
+        "Python",
+        "Git",
+        "CI/CD Pipelines"
+      ],
+      "facts": {
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-blackrock-R264460",
+      "title": "Senior Data Engineer, Data Management – Aladdin",
+      "level": "Senior",
+      "location": "Mumbai, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://blackrock.wd1.myworkdayjobs.com/BlackRock_Professional/job/Mumbai-India/VP---Senior-Data-Engineer--Python-Snowflake-Apache-Airflow-_R264460",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "d0faf4f9d2f006e4878823c5680592a4dc7d629436bda14a714843bb21fdd3fb",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "SQL",
+        "Data Warehousing",
+        "ETL Pipelines",
+        "Data Governance & Quality",
+        "End-to-End Testing",
+        "System Design",
+        "Prometheus",
+        "Data Modeling",
+        "Snowflake",
+        "Azure",
+        "AWS",
+        "GCP",
+        "Kafka",
+        "Kubernetes"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-blackrock-R266512-1",
+      "title": "Data Engineering, Director",
+      "level": "Director / Leadership",
+      "location": "Gurugram, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://blackrock.wd1.myworkdayjobs.com/BlackRock_Professional/job/Gurugram-India/Director---Index-Engineering_R266512-1",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "0532f645227bb99dcff1946bc7a306b3a28f02167b2b91afec135f0028f57b93",
+      "competencies": [
+        "python",
+        "aws",
+        "ml",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Generative AI",
+        "ETL Pipelines",
+        "Data Modeling",
+        "Feature Engineering",
+        "Prometheus",
+        "Python",
+        "SQL",
+        "AWS",
+        "Azure",
+        "GCP"
+      ],
+      "preferredSkills": [
+        "Microservices"
+      ],
+      "facts": {
+        "yearsMin": 15,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-blackrock-R266889",
+      "title": "Data Science - Aladdin Data, Director",
+      "level": "Director / Leadership",
+      "location": "Gurugram, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://blackrock.wd1.myworkdayjobs.com/BlackRock_Professional/job/Gurugram-India/Data-Science---Aladdin-Data--Director_R266889",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "1af9c41ae1e53ac39677aa04a9c9be61d248a6f5588dd809f5dca40ef79b73e3",
+      "competencies": [
+        "python",
+        "ml",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Generative AI",
+        "Statistical Analysis & A/B Testing",
+        "ETL Pipelines",
+        "System Design",
+        "Python",
+        "SQL",
+        "Natural Language Processing",
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "employment": "Full time"
+      }
+    }
+  ]
 }

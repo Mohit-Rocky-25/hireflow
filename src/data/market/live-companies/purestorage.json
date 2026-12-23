@@ -7,7 +7,7 @@
   "sector": "Data Storage",
   "headquarters": "Santa Clara, USA",
   "website": "https://www.purestorage.com",
-  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
+  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
   "liveRoleCount": 38,
   "standalone": true,
   "status": "verified",
@@ -476,6 +476,37 @@
       }
     },
     {
+      "id": "gh-8186404",
+      "title": "Member Of Technical Staff, Lead Datapath Engineer",
+      "level": "Staff",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8186404",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "fee748499ac46d096ba3d7232c5db386ffd0fb939a414b3d1d704850f2ee176d",
+      "competencies": [
+        "java",
+        "golang",
+        "kubernetes",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "High Availability & Fault Tolerance",
+        "Kubernetes",
+        "Algorithms",
+        "C++",
+        "Java",
+        "Go",
+        "Distributed Systems",
+        "Operating Systems",
+        "Linux",
+        "Docker"
+      ],
+      "facts": {}
+    },
+    {
       "id": "gh-8280658",
       "title": "Member of Technical Staff, Platform Architect",
       "level": "Staff",
@@ -738,27 +769,6 @@
       ],
       "facts": {
         "degree": "Bachelor’s degree"
-      }
-    },
-    {
-      "id": "gh-8210473",
-      "title": "Salesforce Developer",
-      "level": "Mid-Level",
-      "location": "Bangalore, India",
-      "workplaceType": "unspecified",
-      "department": "IT",
-      "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8210473",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "b0c9d576f8d72e9aae3a70ef7906874029ab3953876f96b5bb3bdad980aa551e",
-      "competencies": [
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "OAuth2 & JWT"
-      ],
-      "facts": {
-        "yearsMin": 3
       }
     },
     {

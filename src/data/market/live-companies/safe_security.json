@@ -7,58 +7,11 @@
   "sector": "Cyber Risk Quantification",
   "headquarters": "Bengaluru, India",
   "website": "",
-  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
-  "liveRoleCount": 11,
+  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
+  "liveRoleCount": 10,
   "status": "verified",
   "confidence": "high",
   "roles": [
-    {
-      "id": "lever-47ce9d2d-a8de-44d9-aa96-241987c67211",
-      "title": "Principal Engineer - AI",
-      "level": "Principal",
-      "location": "Bengaluru",
-      "workplaceType": "on-site",
-      "team": "Engineering",
-      "department": "Product and Engineering",
-      "sourceUrl": "https://jobs.lever.co/safe/47ce9d2d-a8de-44d9-aa96-241987c67211",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "de2b24788f21bd2a3ef29e2e68eb4ef642a721b06eebf50bf30af112afc6fed4",
-      "competencies": [
-        "python",
-        "typescript",
-        "aws",
-        "ml",
-        "databases",
-        "devops",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Cybersecurity",
-        "Operating Systems",
-        "Generative AI",
-        "Microservices",
-        "Prometheus",
-        "AWS",
-        "ETL Pipelines",
-        "Snowflake",
-        "LlamaIndex",
-        "Statistical Analysis & A/B Testing",
-        "Machine Learning",
-        "Python",
-        "TypeScript",
-        "LangChain",
-        "Vector Search & Embeddings"
-      ],
-      "preferredSkills": [
-        "Grafana",
-        "Security Compliance"
-      ],
-      "facts": {
-        "yearsMin": 12,
-        "employment": "Full-time"
-      }
-    },
     {
       "id": "lever-fb78afcd-5711-44d4-8533-56a6349dd528",
       "title": "SDE III - AI Platform",

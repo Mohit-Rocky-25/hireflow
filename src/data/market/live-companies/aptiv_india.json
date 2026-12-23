@@ -7,9 +7,270 @@
   "sector": "Connected Vehicle Architecture & Smart Mobility",
   "headquarters": "Bengaluru, Karnataka",
   "website": "",
-  "lastSyncedAt": "1970-01-01T00:00:00.000Z",
-  "liveRoleCount": 0,
+  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
+  "liveRoleCount": 10,
   "status": "verified",
   "confidence": "high",
-  "roles": []
+  "roles": [
+    {
+      "id": "wd-aptiv-J000706103",
+      "title": "Associate Engineer - Edge AI",
+      "level": "Entry / Fresher",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://aptiv.wd5.myworkdayjobs.com/APTIV_CAREERS/job/IND-Bangalore-India-2-SEZ---WR/Associate-Engineer---Edge-AI_J000706103",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "3905d36d121146436783fb03aa85e48bf7a5ebcd7ecdc8c535da038f9385e7bb",
+      "competencies": [
+        "python",
+        "aws",
+        "ml",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Rust",
+        "Prometheus",
+        "CI/CD Pipelines",
+        "gRPC",
+        "Machine Learning",
+        "Python",
+        "C++",
+        "Linux",
+        "Git"
+      ],
+      "preferredSkills": [
+        "PyTorch",
+        "Generative AI",
+        "AWS",
+        "GCP",
+        "Azure",
+        "GitLab CI"
+      ],
+      "facts": {
+        "yearsMin": 1,
+        "yearsMax": 3,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-aptiv-J000707413-1",
+      "title": "Associate Quality Control Engineer",
+      "level": "Entry / Fresher",
+      "location": "Chennai, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://aptiv.wd5.myworkdayjobs.com/APTIV_CAREERS/job/Chennai-India/Associate-Quality-Control-Engineer_J000707413-1",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "a024f25ec0517212ea841b2818804c79276ae26d76f7d6fad0200e608c44ed05",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Data Encryption & SSL/TLS"
+      ],
+      "facts": {
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-aptiv-J000706605",
+      "title": "Senior Engineer - Software - AUTOSAR (International Work Timings - 6 PM IST to 3 AM IST)",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://aptiv.wd5.myworkdayjobs.com/APTIV_CAREERS/job/Bangalore-India/Senior-Engineer---Software---AUTOSAR--International-Work-Timings---6-PM-IST-to-3-AM-IST-_J000706605",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "b12853931fdbebf205575efc9c6be75e6801eb953d443f5f6c7e96922437d6ae",
+      "competencies": [
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "yearsMax": 8,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-aptiv-J000706574",
+      "title": "Software Architect - AUTOSAR / ADAS (International Timings - 6 PM to 3 AM)",
+      "level": "Staff",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://aptiv.wd5.myworkdayjobs.com/APTIV_CAREERS/job/Bangalore-India/Software-Architect---AUTOSAR---ADAS--International-Timings---6-PM-to-3-AM-_J000706574",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "536f85fd92e7af0a269248ebe7768f927a5dcbcaacbd42434357252a260009b5",
+      "competencies": [
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Linux",
+        "Cybersecurity",
+        "State Management",
+        "Linux Kernel & Systems Programming",
+        "C++",
+        "Git",
+        "CI/CD Pipelines"
+      ],
+      "preferredSkills": [
+        "Microservices",
+        "Distributed Systems"
+      ],
+      "facts": {
+        "yearsMin": 14,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-aptiv-J000705088",
+      "title": "Lead Test Development Engineer",
+      "level": "Lead",
+      "location": "Chennai, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://aptiv.wd5.myworkdayjobs.com/APTIV_CAREERS/job/Chennai-India/Lead-Test-Development-Engineer_J000705088",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "649c68f68b61fb2dfa94f40c66dac645d8a7248e21989c33cdaadd2368189852",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "C++",
+        "C"
+      ],
+      "facts": {
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-aptiv-J000706648",
+      "title": "Senior Engineer - Software AUTOSAR (International Work Timings - 6 PM IST to 3 AM IST)",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://aptiv.wd5.myworkdayjobs.com/APTIV_CAREERS/job/Bangalore-India/Senior-Engineer---Software-AUTOSAR--International-Work-Timings---6-PM-IST-to-3-AM-IST-_J000706648",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "59e6d77c4a7095fc8d33ada0e5b66a4792c54bce0de37fec78afee49e593af2d",
+      "competencies": [
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "yearsMax": 8,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-aptiv-J000706566",
+      "title": "Senior Engineer - Software AUTOSAR (International Work Timings - 6 PM IST to 3 AM IST)",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://aptiv.wd5.myworkdayjobs.com/APTIV_CAREERS/job/Bangalore-India/Senior-Engineer---Software-AUTOSAR--International-Work-Timings---6-PM-IST-to-3-AM-IST-_J000706566",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "dba304e4ea00c62a96dd5228b56fb85b9258a2ffe5de2615eba5329fb2d52e14",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "C",
+        "Jira",
+        "Jira & Agile"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "yearsMax": 12,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-aptiv-J000706076-1",
+      "title": "Customer Advanced Quality Engineer",
+      "level": "Unspecified",
+      "location": "Chennai, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://aptiv.wd5.myworkdayjobs.com/APTIV_CAREERS/job/Chennai-India/Customer-Advanced-Quality-Engineer_J000706076-1",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "005b3154c6cf0360d1581bc48db0123b2169102f62fbe34e6256aeb798f92823",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Operating Systems"
+      ],
+      "facts": {
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-aptiv-J000703960",
+      "title": "Senior Engineer - NextGen OS V&V Test",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://aptiv.wd5.myworkdayjobs.com/APTIV_CAREERS/job/IND-Bangalore-India-2-SEZ---WR/Senior-Engineer---NextGen-OS-V-V-Test_J000703960",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "ec8363a0aaa39c028f82a5e6c4e36ef57f5b51759a791e45ce532add3126bee6",
+      "competencies": [
+        "python",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "CI/CD Pipelines",
+        "Python",
+        "C",
+        "C++",
+        "Jira & Agile",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-aptiv-J000705058",
+      "title": "Advance Software Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://aptiv.wd5.myworkdayjobs.com/APTIV_CAREERS/job/Bangalore-India/Advance-Software-Engineer_J000705058",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "26d8f035508676a63c80322704f854af33b456d17b176cdbd0335653a5864d0f",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "C"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "yearsMax": 8,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    }
+  ]
 }

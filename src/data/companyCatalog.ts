@@ -65,7 +65,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "gradient": "from-emerald-600 to-green-700",
     "dataStatus": "live_verified",
     "sourceUrl": "https://www.mongodb.com",
-    "openRoles": 50,
+    "openRoles": 49,
     "depth": "deep",
     "roles": [
       {
@@ -92,8 +92,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "title": "Director, Analytics",
         "level": "Manager",
         "experienceLevel": "Manager",
-        "desc": "Director, Analytics at MongoDB India, Analytics (Gurugram). The posting centres on MongoDB, Cloud Cost Optimization, Statistical Analysis & A/B Testing and Feature Engineering, plus 5 more skills.",
-        "location": "Gurugram",
+        "desc": "Director, Analytics at MongoDB India, Analytics (Bengaluru). The posting centres on MongoDB, Cloud Cost Optimization, Statistical Analysis & A/B Testing and Feature Engineering, plus 5 more skills.",
+        "location": "Bengaluru",
         "competencies": [
           "python",
           "aws",
@@ -108,8 +108,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "title": "Director, Analytics",
         "level": "Manager",
         "experienceLevel": "Manager",
-        "desc": "Director, Analytics at MongoDB India, Analytics (Bengaluru). The posting centres on MongoDB, Cloud Cost Optimization, Statistical Analysis & A/B Testing and Feature Engineering, plus 5 more skills.",
-        "location": "Bengaluru",
+        "desc": "Director, Analytics at MongoDB India, Analytics (Gurugram). The posting centres on MongoDB, Cloud Cost Optimization, Statistical Analysis & A/B Testing and Feature Engineering, plus 5 more skills.",
+        "location": "Gurugram",
         "competencies": [
           "python",
           "aws",
@@ -169,25 +169,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "requiredQualifications": [
           "6+ years of relevant experience",
           "Hands-on with MongoDB, AWS, Azure, GCP, Operating Systems and Feature Engineering"
-        ]
-      },
-      {
-        "title": "Forward Deployed Architect, Industry Solutions",
-        "level": "Lead / Staff",
-        "experienceLevel": "8+ years",
-        "desc": "Forward Deployed Architect, Industry Solutions at MongoDB India, Industry Solutions (Gurugram). The posting centres on MongoDB, PostgreSQL, SQL Server and Kubernetes, plus 5 more skills. It asks for 8+ years of experience.",
-        "location": "Gurugram",
-        "competencies": [
-          "aws",
-          "kubernetes",
-          "databases",
-          "devops",
-          "concurrency",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "8+ years of relevant experience",
-          "Hands-on with MongoDB, PostgreSQL, SQL Server, Kubernetes, Ansible and Data Modeling"
         ]
       },
       {
@@ -449,6 +430,24 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "title": "Senior Software Engineer",
         "level": "Senior",
         "experienceLevel": "6+ years",
+        "desc": "Senior Software Engineer at MongoDB India, Atlas Core Data Services (Gurugram). The posting centres on MongoDB, AWS, Azure and GCP, plus 4 more skills. It asks for 6+ years of experience.",
+        "location": "Gurugram",
+        "competencies": [
+          "java",
+          "golang",
+          "aws",
+          "databases",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "6+ years of relevant experience",
+          "Hands-on with MongoDB, AWS, Azure, GCP, Feature Engineering and Go"
+        ]
+      },
+      {
+        "title": "Senior Software Engineer",
+        "level": "Senior",
+        "experienceLevel": "6+ years",
         "desc": "Senior Software Engineer at MongoDB India, App Modernization ENG (Gurugram). The posting centres on System Design, Microservices, MongoDB and Java, plus 11 more skills. It asks for 6+ years of experience.",
         "location": "Gurugram",
         "competencies": [
@@ -462,24 +461,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "requiredQualifications": [
           "6+ years of relevant experience",
           "Hands-on with System Design, Microservices, MongoDB, Java, Spring Boot and Kafka"
-        ]
-      },
-      {
-        "title": "Senior Software Engineer",
-        "level": "Senior",
-        "experienceLevel": "6+ years",
-        "desc": "Senior Software Engineer at MongoDB India, Atlas Core Data Services (Gurugram). The posting centres on MongoDB, AWS, Azure and GCP, plus 4 more skills. It asks for 6+ years of experience.",
-        "location": "Gurugram",
-        "competencies": [
-          "java",
-          "golang",
-          "aws",
-          "databases",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "6+ years of relevant experience",
-          "Hands-on with MongoDB, AWS, Azure, GCP, Feature Engineering and Go"
         ]
       },
       {
@@ -598,26 +579,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         ]
       },
       {
-        "title": "Software Engineer 3",
-        "level": "Mid-Level",
-        "experienceLevel": "4+ years",
-        "desc": "Software Engineer 3 at MongoDB India, Core Platforms (Gurugram). The posting centres on MongoDB, High Availability & Fault Tolerance, Java and Distributed Systems, plus 3 more skills. It asks for 4+ years of experience.",
-        "location": "Gurugram",
-        "competencies": [
-          "java",
-          "python",
-          "golang",
-          "typescript",
-          "aws",
-          "kubernetes"
-        ],
-        "requiredQualifications": [
-          "4+ years of relevant experience",
-          "Hands-on with MongoDB, High Availability & Fault Tolerance, Java, Distributed Systems, Data Structures and Algorithms",
-          "Nice to have: AWS, GCP, Azure, Docker and Kubernetes"
-        ]
-      },
-      {
         "title": "Software Engineer 3- Atlas Clusters",
         "level": "Mid-Level",
         "experienceLevel": "3+ years",
@@ -633,6 +594,26 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "requiredQualifications": [
           "3+ years of relevant experience",
           "Hands-on with MongoDB, AWS, Azure, GCP, Feature Engineering and Go"
+        ]
+      },
+      {
+        "title": "Software Engineer 3, Enterprise Advanced",
+        "level": "Mid-Level",
+        "experienceLevel": "4+ years",
+        "desc": "Software Engineer 3, Enterprise Advanced at MongoDB India, Core Platforms (Gurugram). The posting centres on MongoDB, High Availability & Fault Tolerance, Java and Distributed Systems, plus 3 more skills. It asks for 4+ years of experience.",
+        "location": "Gurugram",
+        "competencies": [
+          "java",
+          "python",
+          "golang",
+          "typescript",
+          "aws",
+          "kubernetes"
+        ],
+        "requiredQualifications": [
+          "4+ years of relevant experience",
+          "Hands-on with MongoDB, High Availability & Fault Tolerance, Java, Distributed Systems, Data Structures and Algorithms",
+          "Nice to have: AWS, GCP, Azure, Docker and Kubernetes"
         ]
       },
       {
@@ -653,78 +634,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "2–5 years of relevant experience",
           "Hands-on with MongoDB, Statistical Analysis & A/B Testing, Python, TypeScript, Go and Rust",
           "Nice to have: ETL Pipelines, Next.js, FastAPI, React and Kubernetes"
-        ]
-      },
-      {
-        "title": "Solutions Architect",
-        "level": "Lead / Staff",
-        "experienceLevel": "Lead / Staff",
-        "desc": "Solutions Architect at MongoDB India, Scaled Solutions Architecture (Hyderabad). The posting centres on MongoDB, Cloud Architecture, AWS and Azure.",
-        "location": "Hyderabad",
-        "competencies": [
-          "aws",
-          "databases",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Hands-on with MongoDB, Cloud Architecture, AWS and Azure"
-        ]
-      },
-      {
-        "title": "Solutions Architect",
-        "level": "Lead / Staff",
-        "experienceLevel": "6–10 years",
-        "desc": "Solutions Architect at MongoDB India, Scaled Solutions Architecture (Mumbai). The posting centres on MongoDB, Python, Node.js and SQL, plus 11 more skills. It asks for 6–10 years of experience.",
-        "location": "Mumbai",
-        "competencies": [
-          "java",
-          "python",
-          "nodejs",
-          "aws",
-          "kubernetes",
-          "ml"
-        ],
-        "requiredQualifications": [
-          "6–10 years of relevant experience",
-          "Hands-on with MongoDB, Python, Node.js, SQL, C++ and Java"
-        ]
-      },
-      {
-        "title": "Solutions Architect",
-        "level": "Lead / Staff",
-        "experienceLevel": "6–10 years",
-        "desc": "Solutions Architect at MongoDB India, Scaled Solutions Architecture (Gurugram). The posting centres on MongoDB, Python, Node.js and SQL, plus 11 more skills. It asks for 6–10 years of experience.",
-        "location": "Gurugram",
-        "competencies": [
-          "java",
-          "python",
-          "nodejs",
-          "aws",
-          "kubernetes",
-          "ml"
-        ],
-        "requiredQualifications": [
-          "6–10 years of relevant experience",
-          "Hands-on with MongoDB, Python, Node.js, SQL, C++ and Java"
-        ]
-      },
-      {
-        "title": "Solutions Architect",
-        "level": "Lead / Staff",
-        "experienceLevel": "6–10 years",
-        "desc": "Solutions Architect at MongoDB India, Scaled Solutions Architecture (Bengaluru). The posting centres on MongoDB, Python, Node.js and SQL, plus 11 more skills. It asks for 6–10 years of experience.",
-        "location": "Bengaluru",
-        "competencies": [
-          "java",
-          "python",
-          "nodejs",
-          "aws",
-          "kubernetes",
-          "ml"
-        ],
-        "requiredQualifications": [
-          "6–10 years of relevant experience",
-          "Hands-on with MongoDB, Python, Node.js, SQL, C++ and Java"
         ]
       },
       {
@@ -768,6 +677,78 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Solutions Architect",
         "level": "Lead / Staff",
+        "experienceLevel": "6–10 years",
+        "desc": "Solutions Architect at MongoDB India, Scaled Solutions Architecture (Gurugram). The posting centres on MongoDB, Python, Node.js and SQL, plus 11 more skills. It asks for 6–10 years of experience.",
+        "location": "Gurugram",
+        "competencies": [
+          "java",
+          "python",
+          "nodejs",
+          "aws",
+          "kubernetes",
+          "ml"
+        ],
+        "requiredQualifications": [
+          "6–10 years of relevant experience",
+          "Hands-on with MongoDB, Python, Node.js, SQL, C++ and Java"
+        ]
+      },
+      {
+        "title": "Solutions Architect",
+        "level": "Lead / Staff",
+        "experienceLevel": "6–10 years",
+        "desc": "Solutions Architect at MongoDB India, Scaled Solutions Architecture (Mumbai). The posting centres on MongoDB, Python, Node.js and SQL, plus 11 more skills. It asks for 6–10 years of experience.",
+        "location": "Mumbai",
+        "competencies": [
+          "java",
+          "python",
+          "nodejs",
+          "aws",
+          "kubernetes",
+          "ml"
+        ],
+        "requiredQualifications": [
+          "6–10 years of relevant experience",
+          "Hands-on with MongoDB, Python, Node.js, SQL, C++ and Java"
+        ]
+      },
+      {
+        "title": "Solutions Architect",
+        "level": "Lead / Staff",
+        "experienceLevel": "6–10 years",
+        "desc": "Solutions Architect at MongoDB India, Scaled Solutions Architecture (Bengaluru). The posting centres on MongoDB, Python, Node.js and SQL, plus 11 more skills. It asks for 6–10 years of experience.",
+        "location": "Bengaluru",
+        "competencies": [
+          "java",
+          "python",
+          "nodejs",
+          "aws",
+          "kubernetes",
+          "ml"
+        ],
+        "requiredQualifications": [
+          "6–10 years of relevant experience",
+          "Hands-on with MongoDB, Python, Node.js, SQL, C++ and Java"
+        ]
+      },
+      {
+        "title": "Solutions Architect",
+        "level": "Lead / Staff",
+        "experienceLevel": "Lead / Staff",
+        "desc": "Solutions Architect at MongoDB India, Scaled Solutions Architecture (Hyderabad). The posting centres on MongoDB, Cloud Architecture, AWS and Azure.",
+        "location": "Hyderabad",
+        "competencies": [
+          "aws",
+          "databases",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Hands-on with MongoDB, Cloud Architecture, AWS and Azure"
+        ]
+      },
+      {
+        "title": "Solutions Architect",
+        "level": "Lead / Staff",
         "experienceLevel": "Lead / Staff",
         "desc": "Solutions Architect at MongoDB India, Scaled Solutions Architecture (Bengaluru). The posting centres on MongoDB, Cloud Architecture, AWS and Azure.",
         "location": "Bengaluru",
@@ -802,6 +783,23 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Staff Engineer",
         "level": "Lead / Staff",
+        "experienceLevel": "Lead / Staff",
+        "desc": "Staff Engineer at MongoDB India, App Modernization ENG (Gurugram). The posting centres on MongoDB, System Design, Prometheus and Continuous Delivery, plus 5 more skills.",
+        "location": "Gurugram",
+        "competencies": [
+          "aws",
+          "databases",
+          "devops",
+          "security",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Hands-on with MongoDB, System Design, Prometheus, Continuous Delivery, OAuth2 & JWT and Grafana"
+        ]
+      },
+      {
+        "title": "Staff Engineer",
+        "level": "Lead / Staff",
         "experienceLevel": "12+ years",
         "desc": "Staff Engineer at MongoDB India, Core Platforms (Gurugram). The posting centres on MongoDB, System Design, Distributed Systems and High Availability & Fault Tolerance, plus 11 more skills. It asks for 12+ years of experience.",
         "location": "Gurugram",
@@ -816,23 +814,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "requiredQualifications": [
           "12+ years of relevant experience",
           "Hands-on with MongoDB, System Design, Distributed Systems, High Availability & Fault Tolerance, Java and Data Structures"
-        ]
-      },
-      {
-        "title": "Staff Engineer",
-        "level": "Lead / Staff",
-        "experienceLevel": "Lead / Staff",
-        "desc": "Staff Engineer at MongoDB India, App Modernization ENG (Gurugram). The posting centres on MongoDB, System Design, Prometheus and Continuous Delivery, plus 5 more skills.",
-        "location": "Gurugram",
-        "competencies": [
-          "aws",
-          "databases",
-          "devops",
-          "security",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Hands-on with MongoDB, System Design, Prometheus, Continuous Delivery, OAuth2 & JWT and Grafana"
         ]
       },
       {
@@ -897,26 +878,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Technical Services Engineer",
         "level": "Senior",
-        "experienceLevel": "6+ years",
-        "desc": "Technical Services Engineer at MongoDB India, Technical Support APAC (Bengaluru). The posting centres on MongoDB, Performance & Load Testing, Linux and Networking Protocols, plus 4 more skills. It asks for 6+ years of experience.",
-        "location": "Bengaluru",
-        "competencies": [
-          "java",
-          "python",
-          "nodejs",
-          "typescript",
-          "aws",
-          "databases"
-        ],
-        "requiredQualifications": [
-          "6+ years of relevant experience",
-          "Hands-on with MongoDB, Performance & Load Testing, Linux, Networking Protocols, Data Encryption & SSL/TLS and System Design",
-          "Nice to have: Java, Python, Ruby, C and C++"
-        ]
-      },
-      {
-        "title": "Technical Services Engineer",
-        "level": "Senior",
         "experienceLevel": "5+ years",
         "desc": "Technical Services Engineer at MongoDB India, Technical Support APAC (Bengaluru). The posting centres on MongoDB, SQL, Linux and Operating Systems, plus 11 more skills. It asks for 5+ years of experience.",
         "location": "Bengaluru",
@@ -950,6 +911,26 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "requiredQualifications": [
           "5+ years of relevant experience",
           "Hands-on with MongoDB, SQL, Linux, Operating Systems, Python and Shell Scripting"
+        ]
+      },
+      {
+        "title": "Technical Services Engineer",
+        "level": "Senior",
+        "experienceLevel": "6+ years",
+        "desc": "Technical Services Engineer at MongoDB India, Technical Support APAC (Bengaluru). The posting centres on MongoDB, Performance & Load Testing, Linux and Networking Protocols, plus 4 more skills. It asks for 6+ years of experience.",
+        "location": "Bengaluru",
+        "competencies": [
+          "java",
+          "python",
+          "nodejs",
+          "typescript",
+          "aws",
+          "databases"
+        ],
+        "requiredQualifications": [
+          "6+ years of relevant experience",
+          "Hands-on with MongoDB, Performance & Load Testing, Linux, Networking Protocols, Data Encryption & SSL/TLS and System Design",
+          "Nice to have: Java, Python, Ruby, C and C++"
         ]
       },
       {
@@ -1063,8 +1044,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "title": "Senior Solutions Architect",
         "level": "Lead / Staff",
         "experienceLevel": "Lead / Staff",
-        "desc": "Senior Solutions Architect at Elastic India, SA - APJ - Management and Support (Delhi, India). The posting centres on Elasticsearch and Prometheus.",
-        "location": "Delhi, India",
+        "desc": "Senior Solutions Architect at Elastic India, SA - APJ - Management and Support (Mumbai, India). The posting centres on Elasticsearch and Prometheus.",
+        "location": "Mumbai, India",
         "competencies": [
           "databases",
           "devops",
@@ -1078,8 +1059,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "title": "Senior Solutions Architect",
         "level": "Lead / Staff",
         "experienceLevel": "Lead / Staff",
-        "desc": "Senior Solutions Architect at Elastic India, SA - APJ - Management and Support (Mumbai, India). The posting centres on Elasticsearch and Prometheus.",
-        "location": "Mumbai, India",
+        "desc": "Senior Solutions Architect at Elastic India, SA - APJ - Management and Support (Delhi, India). The posting centres on Elasticsearch and Prometheus.",
+        "location": "Delhi, India",
         "competencies": [
           "databases",
           "devops",
@@ -1274,7 +1255,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "gradient": "from-blue-600 to-teal-600",
     "dataStatus": "live_verified",
     "sourceUrl": "https://www.rubrik.com",
-    "openRoles": 20,
+    "openRoles": 21,
     "depth": "deep",
     "roles": [
       {
@@ -1314,45 +1295,19 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         ]
       },
       {
-        "title": "Senior AI Engineer - Enterprise Agentic Systems",
-        "level": "Senior",
-        "experienceLevel": "8+ years",
-        "desc": "Senior AI Engineer - Enterprise Agentic Systems at Rubrik India, Information Technology & Services (Bangalore). The posting centres on Distributed Systems, Machine Learning, CI/CD Pipelines and System Design, plus 11 more skills. It asks for 8+ years of experience and a bachelor's or master's degree.",
+        "title": "Product Management Intern",
+        "level": "Intern",
+        "experienceLevel": "Intern",
+        "desc": "Product Management Intern at Rubrik India, Product (Bangalore). The posting centres on Grafana, AWS and Cybersecurity.",
         "location": "Bangalore",
         "competencies": [
-          "python",
-          "react",
-          "typescript",
           "aws",
-          "kubernetes",
-          "ml"
+          "devops",
+          "security",
+          "systemdesign"
         ],
         "requiredQualifications": [
-          "8+ years of relevant experience",
-          "Bachelor’s or Master’s degree",
-          "Hands-on with Distributed Systems, Machine Learning, CI/CD Pipelines, System Design, High Availability & Fault Tolerance and GraphQL",
-          "Nice to have: Docker, Git, Tailwind CSS, Redux and Zustand"
-        ]
-      },
-      {
-        "title": "Senior AI Engineer - Enterprise Agentic Systems",
-        "level": "Senior",
-        "experienceLevel": "8+ years",
-        "desc": "Senior AI Engineer - Enterprise Agentic Systems at Rubrik India, Information Technology & Services (Bengaluru, India). The posting centres on Distributed Systems, Machine Learning, CI/CD Pipelines and System Design, plus 11 more skills. It asks for 8+ years of experience and a bachelor's or master's degree.",
-        "location": "Bengaluru, India",
-        "competencies": [
-          "python",
-          "react",
-          "typescript",
-          "aws",
-          "kubernetes",
-          "ml"
-        ],
-        "requiredQualifications": [
-          "8+ years of relevant experience",
-          "Bachelor’s or Master’s degree",
-          "Hands-on with Distributed Systems, Machine Learning, CI/CD Pipelines, System Design, High Availability & Fault Tolerance and GraphQL",
-          "Nice to have: Docker, Git, Tailwind CSS, Redux and Zustand"
+          "Hands-on with Grafana, AWS and Cybersecurity"
         ]
       },
       {
@@ -1382,6 +1337,48 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "8+ years",
         "desc": "Senior AI Engineer - Enterprise Agentic Systems at Rubrik India, Information Technology & Services (Bangalore, India). The posting centres on Distributed Systems, Machine Learning, CI/CD Pipelines and System Design, plus 11 more skills. It asks for 8+ years of experience and a bachelor's or master's degree.",
         "location": "Bangalore, India",
+        "competencies": [
+          "python",
+          "react",
+          "typescript",
+          "aws",
+          "kubernetes",
+          "ml"
+        ],
+        "requiredQualifications": [
+          "8+ years of relevant experience",
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Distributed Systems, Machine Learning, CI/CD Pipelines, System Design, High Availability & Fault Tolerance and GraphQL",
+          "Nice to have: Docker, Git, Tailwind CSS, Redux and Zustand"
+        ]
+      },
+      {
+        "title": "Senior AI Engineer - Enterprise Agentic Systems",
+        "level": "Senior",
+        "experienceLevel": "8+ years",
+        "desc": "Senior AI Engineer - Enterprise Agentic Systems at Rubrik India, Information Technology & Services (Bengaluru, India). The posting centres on Distributed Systems, Machine Learning, CI/CD Pipelines and System Design, plus 11 more skills. It asks for 8+ years of experience and a bachelor's or master's degree.",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "python",
+          "react",
+          "typescript",
+          "aws",
+          "kubernetes",
+          "ml"
+        ],
+        "requiredQualifications": [
+          "8+ years of relevant experience",
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Distributed Systems, Machine Learning, CI/CD Pipelines, System Design, High Availability & Fault Tolerance and GraphQL",
+          "Nice to have: Docker, Git, Tailwind CSS, Redux and Zustand"
+        ]
+      },
+      {
+        "title": "Senior AI Engineer - Enterprise Agentic Systems",
+        "level": "Senior",
+        "experienceLevel": "8+ years",
+        "desc": "Senior AI Engineer - Enterprise Agentic Systems at Rubrik India, Information Technology & Services (Bangalore). The posting centres on Distributed Systems, Machine Learning, CI/CD Pipelines and System Design, plus 11 more skills. It asks for 8+ years of experience and a bachelor's or master's degree.",
+        "location": "Bangalore",
         "competencies": [
           "python",
           "react",
@@ -1847,6 +1844,20 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Technical Support Engineer 2",
         "level": "Mid-Level",
+        "experienceLevel": "Mid-Level",
+        "desc": "Technical Support Engineer 2 at Twilio India, Customer Support (remote, open to India). The posting centres on SQL, REST APIs and Root Cause Analysis & Debugging.",
+        "location": "Remote - India",
+        "competencies": [
+          "databases",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Hands-on with SQL, REST APIs and Root Cause Analysis & Debugging"
+        ]
+      },
+      {
+        "title": "Technical Support Engineer 2",
+        "level": "Mid-Level",
         "experienceLevel": "2+ years",
         "desc": "Technical Support Engineer 2 at Twilio India, Customer Support (remote, open to India). The posting centres on JavaScript, Node.js, C# and Java, plus 6 more skills. It asks for 2+ years of experience.",
         "location": "Remote - India",
@@ -1862,20 +1873,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "2+ years of relevant experience",
           "Hands-on with JavaScript, Node.js, C#, Java, Python and React",
           "Nice to have: Serverless"
-        ]
-      },
-      {
-        "title": "Technical Support Engineer 2",
-        "level": "Mid-Level",
-        "experienceLevel": "Mid-Level",
-        "desc": "Technical Support Engineer 2 at Twilio India, Customer Support (remote, open to India). The posting centres on SQL, REST APIs and Root Cause Analysis & Debugging.",
-        "location": "Remote - India",
-        "competencies": [
-          "databases",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Hands-on with SQL, REST APIs and Root Cause Analysis & Debugging"
         ]
       },
       {
@@ -2005,24 +2002,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Manager, Engineering",
         "level": "Manager",
-        "experienceLevel": "3–5 years",
-        "desc": "Manager, Engineering at Okta India, Security Engineering (Bengaluru). The posting centres on AWS, GCP, Azure and Generative AI, plus 4 more skills. It asks for 3–5 years of experience and a bachelor's or master's degree.",
-        "location": "Bengaluru",
-        "competencies": [
-          "aws",
-          "ml",
-          "security",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "3–5 years of relevant experience",
-          "Bachelor’s or Master’s degree",
-          "Hands-on with AWS, GCP, Azure, Generative AI, Cybersecurity and High Availability & Fault Tolerance"
-        ]
-      },
-      {
-        "title": "Manager, Engineering",
-        "level": "Manager",
         "experienceLevel": "8+ years",
         "desc": "Manager, Engineering at Okta India, SW Eng - Applications (Bengaluru). The posting centres on System Design and Technical Leadership & Mentorship. It asks for 8+ years of experience.",
         "location": "Bengaluru",
@@ -2037,6 +2016,24 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "8+ years of relevant experience",
           "Hands-on with System Design and Technical Leadership & Mentorship",
           "Nice to have: Java, Go, AWS, Azure and GCP"
+        ]
+      },
+      {
+        "title": "Manager, Engineering",
+        "level": "Manager",
+        "experienceLevel": "3–5 years",
+        "desc": "Manager, Engineering at Okta India, Security Engineering (Bengaluru). The posting centres on AWS, GCP, Azure and Generative AI, plus 4 more skills. It asks for 3–5 years of experience and a bachelor's or master's degree.",
+        "location": "Bengaluru",
+        "competencies": [
+          "aws",
+          "ml",
+          "security",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "3–5 years of relevant experience",
+          "Bachelor’s or Master’s degree",
+          "Hands-on with AWS, GCP, Azure, Generative AI, Cybersecurity and High Availability & Fault Tolerance"
         ]
       },
       {
@@ -2155,25 +2152,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Principal Software Engineer",
         "level": "Lead / Staff",
-        "experienceLevel": "Lead / Staff",
-        "desc": "Principal Software Engineer at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on System Design, Prometheus, CI/CD Pipelines and Distributed Systems, plus 11 more skills. It asks for a bachelor's degree.",
-        "location": "Bengaluru, India",
-        "competencies": [
-          "nodejs",
-          "react",
-          "typescript",
-          "kubernetes",
-          "ml",
-          "databases"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s degree",
-          "Hands-on with System Design, Prometheus, CI/CD Pipelines, Distributed Systems, JavaScript and TypeScript"
-        ]
-      },
-      {
-        "title": "Principal Software Engineer",
-        "level": "Lead / Staff",
         "experienceLevel": "12+ years",
         "desc": "Principal Software Engineer at Okta India, BT Engineering Services (Bengaluru, India). The posting centres on AWS, Serverless, Prometheus and Java, plus 11 more skills. It asks for 12+ years of experience.",
         "location": "Bengaluru, India",
@@ -2208,6 +2186,25 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "12+ years of relevant experience",
           "Hands-on with OAuth2 & JWT, Java, Spring Boot, Object-Oriented Programming, Object-Oriented Design and Distributed Systems",
           "Nice to have: Machine Learning"
+        ]
+      },
+      {
+        "title": "Principal Software Engineer",
+        "level": "Lead / Staff",
+        "experienceLevel": "Lead / Staff",
+        "desc": "Principal Software Engineer at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on System Design, Prometheus, CI/CD Pipelines and Distributed Systems, plus 11 more skills. It asks for a bachelor's degree.",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "nodejs",
+          "react",
+          "typescript",
+          "kubernetes",
+          "ml",
+          "databases"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s degree",
+          "Hands-on with System Design, Prometheus, CI/CD Pipelines, Distributed Systems, JavaScript and TypeScript"
         ]
       },
       {
@@ -2375,25 +2372,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "title": "Senior Software Engineer",
         "level": "Senior",
         "experienceLevel": "4+ years",
-        "desc": "Senior Software Engineer at Okta India, SW Eng - Core Identity (Bengaluru). The posting centres on OAuth2 & JWT, System Design, Java and C#, plus 4 more skills. It asks for 4+ years of experience.",
-        "location": "Bengaluru",
-        "competencies": [
-          "java",
-          "aws",
-          "ml",
-          "security",
-          "concurrency",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "4+ years of relevant experience",
-          "Hands-on with OAuth2 & JWT, System Design, Java, C#, Distributed Systems and AWS"
-        ]
-      },
-      {
-        "title": "Senior Software Engineer",
-        "level": "Senior",
-        "experienceLevel": "4+ years",
         "desc": "Senior Software Engineer at Okta India, Developer Relations (Bengaluru, India). The posting centres on CI/CD Pipelines, JavaScript, TypeScript and Python, plus 1 more skill. It asks for 4+ years of experience and a bachelor's degree.",
         "location": "Bengaluru, India",
         "competencies": [
@@ -2429,6 +2407,25 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "Bachelor’s degree",
           "Hands-on with Distributed Systems, OAuth2 & JWT, System Design, Go, Java and Node.js",
           "Nice to have: Kafka, CI/CD Pipelines, CSS3 and Machine Learning"
+        ]
+      },
+      {
+        "title": "Senior Software Engineer",
+        "level": "Senior",
+        "experienceLevel": "4+ years",
+        "desc": "Senior Software Engineer at Okta India, SW Eng - Core Identity (Bengaluru). The posting centres on OAuth2 & JWT, System Design, Java and C#, plus 4 more skills. It asks for 4+ years of experience.",
+        "location": "Bengaluru",
+        "competencies": [
+          "java",
+          "aws",
+          "ml",
+          "security",
+          "concurrency",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "4+ years of relevant experience",
+          "Hands-on with OAuth2 & JWT, System Design, Java, C#, Distributed Systems and AWS"
         ]
       },
       {
@@ -2878,86 +2875,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Staff Software Engineer",
         "level": "Lead / Staff",
-        "experienceLevel": "5+ years",
-        "desc": "Staff Software Engineer at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on OAuth2 & JWT, Scalable Logging & Monitoring, Site Reliability Engineering and Java, plus 9 more skills. It asks for 5+ years of experience.",
-        "location": "Bengaluru, India",
-        "competencies": [
-          "java",
-          "typescript",
-          "aws",
-          "ml",
-          "security",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "5+ years of relevant experience",
-          "Hands-on with OAuth2 & JWT, Scalable Logging & Monitoring, Site Reliability Engineering, Java, Spring Boot and AWS"
-        ]
-      },
-      {
-        "title": "Staff Software Engineer",
-        "level": "Lead / Staff",
-        "experienceLevel": "5+ years",
-        "desc": "Staff Software Engineer at Okta India, CIAM Devex (Bengaluru, India). The posting centres on OAuth2 & JWT, React, Node.js and JavaScript, plus 4 more skills. It asks for 5+ years of experience.",
-        "location": "Bengaluru, India",
-        "competencies": [
-          "nodejs",
-          "react",
-          "typescript",
-          "kubernetes",
-          "ml",
-          "devops"
-        ],
-        "requiredQualifications": [
-          "5+ years of relevant experience",
-          "Hands-on with OAuth2 & JWT, React, Node.js, JavaScript, TypeScript and Kubernetes",
-          "Nice to have: Continuous Documentation and Machine Learning"
-        ]
-      },
-      {
-        "title": "Staff Software Engineer",
-        "level": "Lead / Staff",
-        "experienceLevel": "8+ years",
-        "desc": "Staff Software Engineer at Okta India, SW Eng - Infrastructure (Bengaluru). The posting centres on Ansible, Cloud Architecture, Redis and Elasticsearch, plus 11 more skills. It asks for 8+ years of experience and a bachelor's degree.",
-        "location": "Bengaluru",
-        "competencies": [
-          "java",
-          "aws",
-          "kubernetes",
-          "ml",
-          "databases",
-          "devops"
-        ],
-        "requiredQualifications": [
-          "8+ years of relevant experience",
-          "Bachelor’s degree",
-          "Hands-on with Ansible, Cloud Architecture, Redis, Elasticsearch, Docker and Terraform",
-          "Nice to have: OAuth2 & JWT, Distributed Systems, High Availability & Fault Tolerance, Kubernetes and Machine Learning"
-        ]
-      },
-      {
-        "title": "Staff Software Engineer",
-        "level": "Lead / Staff",
-        "experienceLevel": "7+ years",
-        "desc": "Staff Software Engineer at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on Site Reliability Engineering, Java, Spring Boot and Go, plus 11 more skills. It asks for 7+ years of experience and a bachelor's degree.",
-        "location": "Bengaluru, India",
-        "competencies": [
-          "java",
-          "golang",
-          "react",
-          "typescript",
-          "aws",
-          "kubernetes"
-        ],
-        "requiredQualifications": [
-          "7+ years of relevant experience",
-          "Bachelor’s degree",
-          "Hands-on with Site Reliability Engineering, Java, Spring Boot, Go, OAuth2 & JWT and gRPC"
-        ]
-      },
-      {
-        "title": "Staff Software Engineer",
-        "level": "Lead / Staff",
         "experienceLevel": "6+ years",
         "desc": "Staff Software Engineer at Okta India, SW Eng - Applications (Bengaluru). The posting centres on OAuth2 & JWT, Site Reliability Engineering, Scalable Logging & Monitoring and Java, plus 11 more skills. It asks for 6+ years of experience.",
         "location": "Bengaluru",
@@ -2997,21 +2914,20 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Staff Software Engineer",
         "level": "Lead / Staff",
-        "experienceLevel": "8+ years",
-        "desc": "Staff Software Engineer at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on OAuth2 & JWT, Machine Learning, Grafana and Feature Engineering, plus 11 more skills. It asks for 8+ years of experience.",
+        "experienceLevel": "5+ years",
+        "desc": "Staff Software Engineer at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on OAuth2 & JWT, Scalable Logging & Monitoring, Site Reliability Engineering and Java, plus 9 more skills. It asks for 5+ years of experience.",
         "location": "Bengaluru, India",
         "competencies": [
           "java",
+          "typescript",
           "aws",
-          "kubernetes",
           "ml",
-          "databases",
-          "devops"
+          "security",
+          "systemdesign"
         ],
         "requiredQualifications": [
-          "8+ years of relevant experience",
-          "Hands-on with OAuth2 & JWT, Machine Learning, Grafana, Feature Engineering, Big Data Technologies and Elasticsearch",
-          "Nice to have: AWS"
+          "5+ years of relevant experience",
+          "Hands-on with OAuth2 & JWT, Scalable Logging & Monitoring, Site Reliability Engineering, Java, Spring Boot and AWS"
         ]
       },
       {
@@ -3030,6 +2946,87 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         ],
         "requiredQualifications": [
           "Hands-on with AWS, Azure, Distributed Systems, Go, Terraform and Kubernetes"
+        ]
+      },
+      {
+        "title": "Staff Software Engineer",
+        "level": "Lead / Staff",
+        "experienceLevel": "5+ years",
+        "desc": "Staff Software Engineer at Okta India, CIAM Devex (Bengaluru, India). The posting centres on OAuth2 & JWT, React, Node.js and JavaScript, plus 4 more skills. It asks for 5+ years of experience.",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "nodejs",
+          "react",
+          "typescript",
+          "kubernetes",
+          "ml",
+          "devops"
+        ],
+        "requiredQualifications": [
+          "5+ years of relevant experience",
+          "Hands-on with OAuth2 & JWT, React, Node.js, JavaScript, TypeScript and Kubernetes",
+          "Nice to have: Continuous Documentation and Machine Learning"
+        ]
+      },
+      {
+        "title": "Staff Software Engineer",
+        "level": "Lead / Staff",
+        "experienceLevel": "7+ years",
+        "desc": "Staff Software Engineer at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on Site Reliability Engineering, Java, Spring Boot and Go, plus 11 more skills. It asks for 7+ years of experience and a bachelor's degree.",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "java",
+          "golang",
+          "react",
+          "typescript",
+          "aws",
+          "kubernetes"
+        ],
+        "requiredQualifications": [
+          "7+ years of relevant experience",
+          "Bachelor’s degree",
+          "Hands-on with Site Reliability Engineering, Java, Spring Boot, Go, OAuth2 & JWT and gRPC"
+        ]
+      },
+      {
+        "title": "Staff Software Engineer",
+        "level": "Lead / Staff",
+        "experienceLevel": "8+ years",
+        "desc": "Staff Software Engineer at Okta India, SW Eng - Infrastructure (Bengaluru). The posting centres on Ansible, Cloud Architecture, Redis and Elasticsearch, plus 11 more skills. It asks for 8+ years of experience and a bachelor's degree.",
+        "location": "Bengaluru",
+        "competencies": [
+          "java",
+          "aws",
+          "kubernetes",
+          "ml",
+          "databases",
+          "devops"
+        ],
+        "requiredQualifications": [
+          "8+ years of relevant experience",
+          "Bachelor’s degree",
+          "Hands-on with Ansible, Cloud Architecture, Redis, Elasticsearch, Docker and Terraform",
+          "Nice to have: OAuth2 & JWT, Distributed Systems, High Availability & Fault Tolerance, Kubernetes and Machine Learning"
+        ]
+      },
+      {
+        "title": "Staff Software Engineer",
+        "level": "Lead / Staff",
+        "experienceLevel": "8+ years",
+        "desc": "Staff Software Engineer at Okta India, SW Eng - Applications (Bengaluru, India). The posting centres on OAuth2 & JWT, Machine Learning, Grafana and Feature Engineering, plus 11 more skills. It asks for 8+ years of experience.",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "java",
+          "aws",
+          "kubernetes",
+          "ml",
+          "databases",
+          "devops"
+        ],
+        "requiredQualifications": [
+          "8+ years of relevant experience",
+          "Hands-on with OAuth2 & JWT, Machine Learning, Grafana, Feature Engineering, Big Data Technologies and Elasticsearch",
+          "Nice to have: AWS"
         ]
       },
       {
@@ -3228,26 +3225,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Staff Software Engineer, Security Engineering",
         "level": "Lead / Staff",
-        "experienceLevel": "5+ years",
-        "desc": "Staff Software Engineer, Security Engineering at Okta India, Security Engineering (Bengaluru). The posting centres on Distributed Systems, Java, Python and Web Security & OWASP, plus 11 more skills. It asks for 5+ years of experience.",
-        "location": "Bengaluru",
-        "competencies": [
-          "java",
-          "python",
-          "aws",
-          "kubernetes",
-          "ml",
-          "databases"
-        ],
-        "requiredQualifications": [
-          "5+ years of relevant experience",
-          "Hands-on with Distributed Systems, Java, Python, Web Security & OWASP, Data Encryption & SSL/TLS and OAuth2 & JWT",
-          "Nice to have: MySQL, Redis, Elasticsearch, Terraform and Machine Learning"
-        ]
-      },
-      {
-        "title": "Staff Software Engineer, Security Engineering",
-        "level": "Lead / Staff",
         "experienceLevel": "Lead / Staff",
         "desc": "Staff Software Engineer, Security Engineering at Okta India, Security Engineering (Bengaluru, India). The posting centres on OAuth2 & JWT, Python, Node.js and Go, plus 8 more skills. It asks for a bachelor's degree.",
         "location": "Bengaluru, India",
@@ -3266,21 +3243,23 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         ]
       },
       {
-        "title": "Staff Software Engineer - Windows",
+        "title": "Staff Software Engineer, Security Engineering",
         "level": "Lead / Staff",
-        "experienceLevel": "7+ years",
-        "desc": "Staff Software Engineer - Windows at Okta India, SW Eng - Core Identity (Bengaluru, India). The posting centres on Distributed Systems, CI/CD Pipelines, C++ and C#, plus 8 more skills. It asks for 7+ years of experience.",
-        "location": "Bengaluru, India",
+        "experienceLevel": "5+ years",
+        "desc": "Staff Software Engineer, Security Engineering at Okta India, Security Engineering (Bengaluru). The posting centres on Distributed Systems, Java, Python and Web Security & OWASP, plus 11 more skills. It asks for 5+ years of experience.",
+        "location": "Bengaluru",
         "competencies": [
+          "java",
+          "python",
+          "aws",
+          "kubernetes",
           "ml",
-          "devops",
-          "security",
-          "concurrency",
-          "systemdesign"
+          "databases"
         ],
         "requiredQualifications": [
-          "7+ years of relevant experience",
-          "Hands-on with Distributed Systems, CI/CD Pipelines, C++, C#, .NET and Linux Kernel & Systems Programming"
+          "5+ years of relevant experience",
+          "Hands-on with Distributed Systems, Java, Python, Web Security & OWASP, Data Encryption & SSL/TLS and OAuth2 & JWT",
+          "Nice to have: MySQL, Redis, Elasticsearch, Terraform and Machine Learning"
         ]
       },
       {
@@ -3300,6 +3279,24 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "8+ years of relevant experience",
           "Hands-on with OAuth2 & JWT, C#, .NET, Object-Oriented Programming, Object-Oriented Design and CI/CD Pipelines",
           "Nice to have: Linux Kernel & Systems Programming, gRPC, AWS, Cybersecurity and Machine Learning"
+        ]
+      },
+      {
+        "title": "Staff Software Engineer - Windows",
+        "level": "Lead / Staff",
+        "experienceLevel": "7+ years",
+        "desc": "Staff Software Engineer - Windows at Okta India, SW Eng - Core Identity (Bengaluru, India). The posting centres on Distributed Systems, CI/CD Pipelines, C++ and C#, plus 8 more skills. It asks for 7+ years of experience.",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "ml",
+          "devops",
+          "security",
+          "concurrency",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "7+ years of relevant experience",
+          "Hands-on with Distributed Systems, CI/CD Pipelines, C++, C#, .NET and Linux Kernel & Systems Programming"
         ]
       },
       {
@@ -3536,7 +3533,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "gradient": "from-orange-600 to-red-700",
     "dataStatus": "live_verified",
     "sourceUrl": "https://www.databricks.com",
-    "openRoles": 35,
+    "openRoles": 34,
     "depth": "deep",
     "roles": [
       {
@@ -3586,25 +3583,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         ],
         "requiredQualifications": [
           "Hands-on with Generative AI, Machine Learning, LangChain, Pandas, Scikit-Learn and PyTorch"
-        ]
-      },
-      {
-        "title": "Forward Deployed Engineer (FDE)",
-        "level": "Mid-Level",
-        "experienceLevel": "3+ years",
-        "desc": "Forward Deployed Engineer (FDE) at Databricks India, Professional Services Operations (remote, open to India). The posting centres on ETL Pipelines, Machine Learning, Python and Java, plus 4 more skills. It asks for 3+ years of experience.",
-        "location": "Remote - India",
-        "competencies": [
-          "java",
-          "python",
-          "typescript",
-          "ml",
-          "databases",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "3+ years of relevant experience",
-          "Hands-on with ETL Pipelines, Machine Learning, Python, Java, JavaScript and TypeScript"
         ]
       },
       {
@@ -3768,8 +3746,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "title": "Senior Solutions Engineer",
         "level": "Senior",
         "experienceLevel": "Senior",
-        "desc": "Senior Solutions Engineer at Databricks India, Field Engineering - Other (Bengaluru, India). The posting centres on Machine Learning, Python, SQL and AWS, plus 7 more skills. It asks for a bachelor's or master's degree.",
-        "location": "Bengaluru, India",
+        "desc": "Senior Solutions Engineer at Databricks India, Field Engineering - Other (Mumbai, India). The posting centres on Machine Learning, Python, SQL and AWS, plus 7 more skills. It asks for a bachelor's or master's degree.",
+        "location": "Mumbai, India",
         "competencies": [
           "python",
           "aws",
@@ -3787,8 +3765,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "title": "Senior Solutions Engineer",
         "level": "Senior",
         "experienceLevel": "Senior",
-        "desc": "Senior Solutions Engineer at Databricks India, Field Engineering - Other (Mumbai, India). The posting centres on Machine Learning, Python, SQL and AWS, plus 7 more skills. It asks for a bachelor's or master's degree.",
-        "location": "Mumbai, India",
+        "desc": "Senior Solutions Engineer at Databricks India, Field Engineering - Other (Bengaluru, India). The posting centres on Machine Learning, Python, SQL and AWS, plus 7 more skills. It asks for a bachelor's or master's degree.",
+        "location": "Bengaluru, India",
         "competencies": [
           "python",
           "aws",
@@ -3914,8 +3892,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "title": "Specialist Solutions Architect - AI/ML",
         "level": "Lead / Staff",
         "experienceLevel": "Lead / Staff",
-        "desc": "Specialist Solutions Architect - AI/ML at Databricks India, Field Engineering - Other (Mumbai, India). The posting centres on Machine Learning, Generative AI, MLOps and Prometheus, plus 7 more skills.",
-        "location": "Mumbai, India",
+        "desc": "Specialist Solutions Architect - AI/ML at Databricks India, Field Engineering - Other (Bengaluru, India). The posting centres on Machine Learning, Generative AI, MLOps and Prometheus, plus 7 more skills.",
+        "location": "Bengaluru, India",
         "competencies": [
           "aws",
           "ml",
@@ -3930,8 +3908,8 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "title": "Specialist Solutions Architect - AI/ML",
         "level": "Lead / Staff",
         "experienceLevel": "Lead / Staff",
-        "desc": "Specialist Solutions Architect - AI/ML at Databricks India, Field Engineering - Other (Bengaluru, India). The posting centres on Machine Learning, Generative AI, MLOps and Prometheus, plus 7 more skills.",
-        "location": "Bengaluru, India",
+        "desc": "Specialist Solutions Architect - AI/ML at Databricks India, Field Engineering - Other (Mumbai, India). The posting centres on Machine Learning, Generative AI, MLOps and Prometheus, plus 7 more skills.",
+        "location": "Mumbai, India",
         "competencies": [
           "aws",
           "ml",
@@ -4741,9 +4719,45 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "gradient": "from-cyan-600 to-blue-700",
     "dataStatus": "live_verified",
     "sourceUrl": "https://www.arista.com",
-    "openRoles": 20,
+    "openRoles": 22,
     "depth": "deep",
     "roles": [
+      {
+        "title": "Salesforce Support Engineer (Techno Functional)",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
+        "desc": "Salesforce Support Engineer (Techno Functional) at Arista Networks, Information Technology (remote, open to India). The posting centres on Site Reliability Engineering, OAuth2 & JWT, JavaScript and Grafana, plus 2 more skills. It asks for a master's degree.",
+        "location": "Bengaluru, KA, India",
+        "competencies": [
+          "typescript",
+          "devops",
+          "security",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Master’s degree",
+          "Hands-on with Site Reliability Engineering, OAuth2 & JWT, JavaScript, Grafana, Cross-Functional Collaboration and Root Cause Analysis & Debugging",
+          "Nice to have: Jira"
+        ]
+      },
+      {
+        "title": "Salesforce Support Engineer (Techno Functional)",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
+        "desc": "Salesforce Support Engineer (Techno Functional) at Arista Networks, Information Technology (Pune, MH, India). The posting centres on Site Reliability Engineering, OAuth2 & JWT, JavaScript and Grafana, plus 2 more skills. It asks for a master's degree.",
+        "location": "Pune, MH, India",
+        "competencies": [
+          "typescript",
+          "devops",
+          "security",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Master’s degree",
+          "Hands-on with Site Reliability Engineering, OAuth2 & JWT, JavaScript, Grafana, Cross-Functional Collaboration and Root Cause Analysis & Debugging",
+          "Nice to have: Jira"
+        ]
+      },
       {
         "title": "FPGA Design Engineer",
         "level": "Unspecified",
@@ -5202,6 +5216,191 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     ]
   },
   {
+    "id": "blackrock",
+    "name": "BlackRock",
+    "tier": "MNC",
+    "industry": "Asset Management",
+    "hq": "New York, USA",
+    "indiaOffices": [],
+    "logo": "B",
+    "gradient": "from-violet-600 to-purple-700",
+    "dataStatus": "live_verified",
+    "sourceUrl": "https://www.blackrock.com",
+    "openRoles": 6,
+    "depth": "deep",
+    "roles": [
+      {
+        "title": "Associate, Front-end Developer",
+        "level": "Mid-Level",
+        "experienceLevel": "4–7 years",
+        "desc": "Associate, Front-end Developer at BlackRock (Mumbai, India). The posting centres on Site Reliability Engineering, Cybersecurity, Linux and Angular, plus 9 more skills. It asks for 4–7 years of experience.",
+        "location": "Mumbai, India",
+        "competencies": [
+          "react",
+          "typescript",
+          "aws",
+          "security",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "4–7 years of relevant experience",
+          "Hands-on with Site Reliability Engineering, Cybersecurity, Linux, Angular, React and JavaScript"
+        ]
+      },
+      {
+        "title": "Platform Engineer (Software Engineer), Municipals, Analyst",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
+        "desc": "Platform Engineer (Software Engineer), Municipals, Analyst at BlackRock (Gurugram, India). The posting centres on Algorithms, Python, Azure and CI/CD Pipelines, plus 8 more skills.",
+        "location": "Gurugram, India",
+        "competencies": [
+          "python",
+          "aws",
+          "devops",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Hands-on with Algorithms, Python, Azure, CI/CD Pipelines, Continuous Delivery and Release Management"
+        ]
+      },
+      {
+        "title": "Algo Engineer (Software Engineer), Municipals (PMG), Analyst",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
+        "desc": "Algo Engineer (Software Engineer), Municipals (PMG), Analyst at BlackRock (Gurugram, India). The posting centres on Algorithms, Python, Git and CI/CD Pipelines.",
+        "location": "Gurugram, India",
+        "competencies": [
+          "python",
+          "devops",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Hands-on with Algorithms, Python, Git and CI/CD Pipelines"
+        ]
+      },
+      {
+        "title": "Senior Data Engineer, Data Management – Aladdin",
+        "level": "Senior",
+        "experienceLevel": "8+ years",
+        "desc": "Senior Data Engineer, Data Management – Aladdin at BlackRock (Mumbai, India). The posting centres on Python, SQL, Data Warehousing and ETL Pipelines, plus 11 more skills. It asks for 8+ years of experience and a bachelor's degree.",
+        "location": "Mumbai, India",
+        "competencies": [
+          "python",
+          "aws",
+          "kubernetes",
+          "ml",
+          "databases",
+          "devops"
+        ],
+        "requiredQualifications": [
+          "8+ years of relevant experience",
+          "Bachelor’s degree",
+          "Hands-on with Python, SQL, Data Warehousing, ETL Pipelines, Data Governance & Quality and End-to-End Testing"
+        ]
+      },
+      {
+        "title": "Data Engineering, Director",
+        "level": "Manager",
+        "experienceLevel": "15+ years",
+        "desc": "Data Engineering, Director at BlackRock (Gurugram, India). The posting centres on Machine Learning, Generative AI, ETL Pipelines and Data Modeling, plus 7 more skills. It asks for 15+ years of experience.",
+        "location": "Gurugram, India",
+        "competencies": [
+          "python",
+          "aws",
+          "ml",
+          "databases",
+          "devops",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "15+ years of relevant experience",
+          "Hands-on with Machine Learning, Generative AI, ETL Pipelines, Data Modeling, Feature Engineering and Prometheus",
+          "Nice to have: Microservices"
+        ]
+      },
+      {
+        "title": "Data Science - Aladdin Data, Director",
+        "level": "Manager",
+        "experienceLevel": "Manager",
+        "desc": "Data Science - Aladdin Data, Director at BlackRock (Gurugram, India). The posting centres on Machine Learning, Generative AI, Statistical Analysis & A/B Testing and ETL Pipelines, plus 5 more skills.",
+        "location": "Gurugram, India",
+        "competencies": [
+          "python",
+          "ml",
+          "databases",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Hands-on with Machine Learning, Generative AI, Statistical Analysis & A/B Testing, ETL Pipelines, System Design and Python"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "broadcom",
+    "name": "Broadcom",
+    "tier": "MNC",
+    "industry": "Semiconductors & Software",
+    "hq": "Palo Alto, USA",
+    "indiaOffices": [],
+    "logo": "B",
+    "gradient": "from-slate-700 to-zinc-900",
+    "dataStatus": "live_verified",
+    "sourceUrl": "https://www.broadcom.com",
+    "openRoles": 3,
+    "depth": "deep",
+    "roles": [
+      {
+        "title": "Solutions Engineer Management (India, Bangalore, Remote)",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
+        "desc": "Solutions Engineer Management (India, Bangalore, Remote) at Broadcom (remote, open to India). The posting centres on Web Security & OWASP, CI/CD Pipelines and Spring Boot.",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "java",
+          "devops",
+          "security",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Hands-on with Web Security & OWASP, CI/CD Pipelines and Spring Boot"
+        ]
+      },
+      {
+        "title": "R&D Engineer SW Quality",
+        "level": "Senior",
+        "experienceLevel": "6–12 years",
+        "desc": "R&D Engineer SW Quality at Broadcom (Bengaluru, India). The posting centres on Networking Protocols, CI/CD Pipelines, Git and Computer Vision, plus 1 more skill. It asks for 6–12 years of experience and a bachelor's or master's degree.",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "ml",
+          "devops",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "6–12 years of relevant experience",
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Networking Protocols, CI/CD Pipelines, Git, Computer Vision and Jira"
+        ]
+      },
+      {
+        "title": "PCIe Verification Engineer",
+        "level": "Senior",
+        "experienceLevel": "8+ years",
+        "desc": "PCIe Verification Engineer at Broadcom (Pune, India). The posting centres on Object-Oriented Programming. It asks for 8+ years of experience.",
+        "location": "Pune, India",
+        "competencies": [
+          "systemdesign",
+          "dsa"
+        ],
+        "requiredQualifications": [
+          "8+ years of relevant experience",
+          "Hands-on with Object-Oriented Programming"
+        ]
+      }
+    ]
+  },
+  {
     "id": "celonis",
     "name": "Celonis",
     "tier": "MNC",
@@ -5212,7 +5411,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "gradient": "from-slate-700 to-zinc-900",
     "dataStatus": "live_verified",
     "sourceUrl": "https://www.celonis.com",
-    "openRoles": 19,
+    "openRoles": 18,
     "depth": "deep",
     "roles": [
       {
@@ -5285,22 +5484,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         ]
       },
       {
-        "title": "Lead Applied Value Engineer",
-        "level": "Lead / Staff",
-        "experienceLevel": "Lead / Staff",
-        "desc": "Lead Applied Value Engineer at Celonis, Value Engineering (Bangalore, India). The posting centres on Grafana, Python, SQL and Cross-Functional Collaboration, plus 1 more skill.",
-        "location": "Bangalore, India",
-        "competencies": [
-          "python",
-          "databases",
-          "devops",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Hands-on with Grafana, Python, SQL, Cross-Functional Collaboration and Computer Science Fundamentals"
-        ]
-      },
-      {
         "title": "Lead Applied Value Engineer -CMT -NAM",
         "level": "Lead / Staff",
         "experienceLevel": "Lead / Staff",
@@ -5314,23 +5497,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         ],
         "requiredQualifications": [
           "Hands-on with Grafana, Python, SQL, Cross-Functional Collaboration and Computer Science Fundamentals"
-        ]
-      },
-      {
-        "title": "Lead Applied Value Engineer (Hi-tech)",
-        "level": "Lead / Staff",
-        "experienceLevel": "9+ years",
-        "desc": "Lead Applied Value Engineer (Hi-tech) at Celonis, Value Engineering (Bangalore, India). The posting centres on Grafana, SQL, Python and Cross-Functional Collaboration. It asks for 9+ years of experience.",
-        "location": "Bangalore, India",
-        "competencies": [
-          "python",
-          "databases",
-          "devops",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "9+ years of relevant experience",
-          "Hands-on with Grafana, SQL, Python and Cross-Functional Collaboration"
         ]
       },
       {
@@ -5370,6 +5536,22 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "15–25 years of relevant experience",
           "Hands-on with System Design, SQL, Python, Cloud Architecture and Cybersecurity",
           "Nice to have: ETL Pipelines, AWS, Azure and GCP"
+        ]
+      },
+      {
+        "title": "Senior Applied Value Engineer",
+        "level": "Senior",
+        "experienceLevel": "Senior",
+        "desc": "Senior Applied Value Engineer at Celonis, Value Engineering (Bangalore, India). The posting centres on Grafana, Python, SQL and Cross-Functional Collaboration, plus 1 more skill.",
+        "location": "Bangalore, India",
+        "competencies": [
+          "python",
+          "databases",
+          "devops",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Hands-on with Grafana, Python, SQL, Cross-Functional Collaboration and Computer Science Fundamentals"
         ]
       },
       {
@@ -5561,7 +5743,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "gradient": "from-blue-600 to-indigo-700",
     "dataStatus": "live_verified",
     "sourceUrl": "https://www.commvault.com",
-    "openRoles": 6,
+    "openRoles": 5,
     "depth": "deep",
     "roles": [
       {
@@ -5658,25 +5840,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "Bachelor’s degree",
           "Hands-on with Azure, CI/CD Pipelines, Prometheus, ETL Pipelines, Grafana and Site Reliability Engineering",
           "Nice to have: MLOps and Cloud Cost Optimization"
-        ]
-      },
-      {
-        "title": "Senior Software Security Architect",
-        "level": "Lead / Staff",
-        "experienceLevel": "5+ years",
-        "desc": "Senior Software Security Architect at Commvault, Info Security (Bangalore, India). The posting centres on Cybersecurity, Object-Oriented Design, Generative AI and DevSecOps. It asks for 5+ years of experience.",
-        "location": "Bangalore, India",
-        "competencies": [
-          "aws",
-          "ml",
-          "devops",
-          "security",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "5+ years of relevant experience",
-          "Hands-on with Cybersecurity, Object-Oriented Design, Generative AI and DevSecOps",
-          "Nice to have: AWS, Azure, GCP and CI/CD Pipelines"
         ]
       }
     ]
@@ -6656,6 +6819,25 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "title": "Senior Software Engineer",
         "level": "Senior",
         "experienceLevel": "5+ years",
+        "desc": "Senior Software Engineer at Fivetran, Engineering Department (Bengaluru, Karnataka, India, APAC). The posting centres on Data Warehousing, ETL Pipelines, Kubernetes and Java, plus 8 more skills. It asks for 5+ years of experience.",
+        "location": "Bengaluru, Karnataka, India, APAC",
+        "competencies": [
+          "java",
+          "aws",
+          "kubernetes",
+          "databases",
+          "concurrency",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "5+ years of relevant experience",
+          "Hands-on with Data Warehousing, ETL Pipelines, Kubernetes, Java, SQL and Docker"
+        ]
+      },
+      {
+        "title": "Senior Software Engineer",
+        "level": "Senior",
+        "experienceLevel": "5+ years",
         "desc": "Senior Software Engineer at Fivetran, Engineering Department (Bengaluru, Karnataka, India, APAC). The posting centres on Data Warehousing, ETL Pipelines, Kubernetes and Java, plus 11 more skills. It asks for 5+ years of experience.",
         "location": "Bengaluru, Karnataka, India, APAC",
         "competencies": [
@@ -6686,25 +6868,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "requiredQualifications": [
           "Hands-on with Data Warehousing, SQL, Snowflake, Prometheus, Continuous Documentation and Python",
           "Nice to have: CI/CD Pipelines and GitHub Actions"
-        ]
-      },
-      {
-        "title": "Senior Software Engineer",
-        "level": "Senior",
-        "experienceLevel": "5+ years",
-        "desc": "Senior Software Engineer at Fivetran, Engineering Department (Bengaluru, Karnataka, India, APAC). The posting centres on Data Warehousing, ETL Pipelines, Kubernetes and Java, plus 8 more skills. It asks for 5+ years of experience.",
-        "location": "Bengaluru, Karnataka, India, APAC",
-        "competencies": [
-          "java",
-          "aws",
-          "kubernetes",
-          "databases",
-          "concurrency",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "5+ years of relevant experience",
-          "Hands-on with Data Warehousing, ETL Pipelines, Kubernetes, Java, SQL and Docker"
         ]
       },
       {
@@ -8613,7 +8776,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "gradient": "from-emerald-600 to-teal-700",
     "dataStatus": "live_verified",
     "sourceUrl": "https://jumpcloud.com",
-    "openRoles": 14,
+    "openRoles": 12,
     "depth": "deep",
     "roles": [
       {
@@ -8716,27 +8879,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         ]
       },
       {
-        "title": "Senior Mobile Software Engineer (Android), Identity & Security - India",
-        "level": "Senior",
-        "experienceLevel": "8–12 years",
-        "desc": "Senior Mobile Software Engineer (Android), Identity & Security - India at JumpCloud, Software Engineering (remote, open to India). The posting centres on Android Development, Kotlin, OAuth2 & JWT and Data Encryption & SSL/TLS, plus 6 more skills. It asks for 8–12 years of experience and a bachelor's degree.",
-        "location": "Bangalore, India - Remote",
-        "competencies": [
-          "golang",
-          "aws",
-          "devops",
-          "security",
-          "kotlin",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "8–12 years of relevant experience",
-          "Bachelor’s degree",
-          "Hands-on with Android Development, Kotlin, OAuth2 & JWT, Data Encryption & SSL/TLS, CI/CD Pipelines and Mobile App Deployment",
-          "Nice to have: AWS and Go"
-        ]
-      },
-      {
         "title": "Senior Salesforce Developer - India",
         "level": "Senior",
         "experienceLevel": "5+ years",
@@ -8813,26 +8955,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         ]
       },
       {
-        "title": "Software Engineer, Developer Experience - India",
-        "level": "Mid-Level",
-        "experienceLevel": "4+ years",
-        "desc": "Software Engineer, Developer Experience - India at JumpCloud, Software Engineering (remote, open to India). The posting centres on CI/CD Pipelines, GitHub Actions, Python and TypeScript, plus 11 more skills. It asks for 4+ years of experience and a bachelor's degree.",
-        "location": "Bangalore, India - Remote",
-        "competencies": [
-          "python",
-          "golang",
-          "typescript",
-          "aws",
-          "kubernetes",
-          "devops"
-        ],
-        "requiredQualifications": [
-          "4+ years of relevant experience",
-          "Bachelor’s degree",
-          "Hands-on with CI/CD Pipelines, GitHub Actions, Python, TypeScript, Prometheus and Scalable Logging & Monitoring"
-        ]
-      },
-      {
         "title": "Staff Data Engineer , India",
         "level": "Lead / Staff",
         "experienceLevel": "Lead / Staff",
@@ -8890,6 +9012,151 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "Bachelor’s degree",
           "Hands-on with Kafka, PostgreSQL, Redis, Kubernetes, Go and Object-Oriented Design",
           "Nice to have: gRPC"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "logitech",
+    "name": "Logitech",
+    "tier": "MNC",
+    "industry": "Consumer Electronics",
+    "hq": "Lausanne, Switzerland",
+    "indiaOffices": [],
+    "logo": "L",
+    "gradient": "from-emerald-600 to-teal-700",
+    "dataStatus": "live_verified",
+    "sourceUrl": "https://www.logitech.com",
+    "openRoles": 8,
+    "depth": "deep",
+    "roles": [
+      {
+        "title": "Senior Integration Engineer",
+        "level": "Senior",
+        "experienceLevel": "6–8 years",
+        "desc": "Senior Integration Engineer at Logitech (Chennai, India). The posting centres on System Design, CI/CD Pipelines, Jenkins and Git, plus 2 more skills. It asks for 6–8 years of experience and a bachelor's degree.",
+        "location": "Chennai, India",
+        "competencies": [
+          "devops",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "6–8 years of relevant experience",
+          "Bachelor’s degree",
+          "Hands-on with System Design, CI/CD Pipelines, Jenkins, Git, Jira & Agile and Root Cause Analysis & Debugging"
+        ]
+      },
+      {
+        "title": "Firmware Engineer",
+        "level": "Entry / Fresher",
+        "experienceLevel": "1–2 years",
+        "desc": "Firmware Engineer at Logitech (Chennai, India). The posting centres on Operating Systems, C++ and Computer Science Fundamentals. It asks for 1–2 years of experience.",
+        "location": "Chennai, India",
+        "competencies": [
+          "systemdesign",
+          "dsa"
+        ],
+        "requiredQualifications": [
+          "1–2 years of relevant experience",
+          "Hands-on with Operating Systems, C++ and Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Sr. Analyst, Data Engineering",
+        "level": "Senior",
+        "experienceLevel": "6–8 years",
+        "desc": "Sr. Analyst, Data Engineering at Logitech (hybrid, Chennai, India). The posting centres on Data Warehousing, Data Modeling, Snowflake and DBMS, plus 10 more skills. It asks for 6–8 years of experience.",
+        "location": "Chennai, India",
+        "competencies": [
+          "python",
+          "nodejs",
+          "react",
+          "typescript",
+          "databases",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "6–8 years of relevant experience",
+          "Hands-on with Data Warehousing, Data Modeling, Snowflake, DBMS, SQL and MySQL"
+        ]
+      },
+      {
+        "title": "Tech Lead – DAM Architecture & Operations",
+        "level": "Lead / Staff",
+        "experienceLevel": "Lead / Staff",
+        "desc": "Tech Lead – DAM Architecture & Operations at Logitech (Chennai, India). The posting centres on Operating Systems, Data Modeling, Machine Learning and Generative AI, plus 3 more skills.",
+        "location": "Chennai, India",
+        "competencies": [
+          "ml",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Hands-on with Operating Systems, Data Modeling, Machine Learning, Generative AI, REST APIs and Technical Leadership & Mentorship",
+          "Nice to have: Figma"
+        ]
+      },
+      {
+        "title": "Firmware Engineer",
+        "level": "Mid-Level",
+        "experienceLevel": "3+ years",
+        "desc": "Firmware Engineer at Logitech (Chennai, India). The posting centres on Operating Systems, C, Algorithms and Jira & Agile, plus 1 more skill. It asks for 3+ years of experience and a bachelor's degree.",
+        "location": "Chennai, India",
+        "competencies": [
+          "systemdesign",
+          "dsa"
+        ],
+        "requiredQualifications": [
+          "3+ years of relevant experience",
+          "Bachelor’s degree",
+          "Hands-on with Operating Systems, C, Algorithms, Jira & Agile and Root Cause Analysis & Debugging"
+        ]
+      },
+      {
+        "title": "EPM Tech Lead(One Stream)",
+        "level": "Lead / Staff",
+        "experienceLevel": "6–9 years",
+        "desc": "EPM Tech Lead(One Stream) at Logitech (Bengaluru, Chennai, India). The posting centres on Unit Testing, Integration Testing, REST APIs and .NET, plus 6 more skills. It asks for 6–9 years of experience and a master's degree.",
+        "location": "Bengaluru, Chennai, India",
+        "competencies": [
+          "databases",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "6–9 years of relevant experience",
+          "Master’s degree",
+          "Hands-on with Unit Testing, Integration Testing, REST APIs, .NET, C# and SQL"
+        ]
+      },
+      {
+        "title": "Manager, Firmware Engineering",
+        "level": "Manager",
+        "experienceLevel": "8+ years",
+        "desc": "Manager, Firmware Engineering at Logitech (Chennai, India). The posting centres on C++, Git, Unit Testing and Computer Science Fundamentals. It asks for 8+ years of experience.",
+        "location": "Chennai, India",
+        "competencies": [
+          "systemdesign",
+          "dsa"
+        ],
+        "requiredQualifications": [
+          "8+ years of relevant experience",
+          "Hands-on with C++, Git, Unit Testing and Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Sr. Audio DSP Machine Learning Engineer",
+        "level": "Senior",
+        "experienceLevel": "7+ years",
+        "desc": "Sr. Audio DSP Machine Learning Engineer at Logitech (Chennai, India). The posting centres on Machine Learning, Python and Deep Learning. It asks for 7+ years of experience and a bachelor's degree.",
+        "location": "Chennai, India",
+        "competencies": [
+          "python",
+          "ml",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "7+ years of relevant experience",
+          "Bachelor’s degree",
+          "Hands-on with Machine Learning, Python and Deep Learning"
         ]
       }
     ]
@@ -8989,7 +9256,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "gradient": "from-cyan-600 to-blue-700",
     "dataStatus": "live_verified",
     "sourceUrl": "https://www.nagarro.com",
-    "openRoles": 32,
+    "openRoles": 30,
     "depth": "deep",
     "roles": [
       {
@@ -9169,23 +9436,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         ]
       },
       {
-        "title": "Staff Engineer, ServiceNow (AI Ops & Event Management)",
-        "level": "Lead / Staff",
-        "experienceLevel": "5+ years",
-        "desc": "Staff Engineer, ServiceNow (AI Ops & Event Management) at Nagarro, Engineering (remote, open to India). The posting centres on JavaScript, Prometheus, Integration Testing and Root Cause Analysis & Debugging, plus 2 more skills. It asks for 5+ years of experience and a bachelor's degree.",
-        "location": "Remote, India",
-        "competencies": [
-          "typescript",
-          "devops",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "5+ years of relevant experience",
-          "Bachelor’s degree",
-          "Hands-on with JavaScript, Prometheus, Integration Testing, Root Cause Analysis & Debugging, Cross-Functional Collaboration and Technical Leadership & Mentorship"
-        ]
-      },
-      {
         "title": "Associate Principal Engineer, ServiceNow(CMDB,ITOM,ITSM)",
         "level": "Lead / Staff",
         "experienceLevel": "9+ years",
@@ -9212,20 +9462,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         ],
         "requiredQualifications": [
           "Hands-on with REST APIs, End-to-End Testing, Root Cause Analysis & Debugging and Cross-Functional Collaboration"
-        ]
-      },
-      {
-        "title": "Principal Engineer",
-        "level": "Lead / Staff",
-        "experienceLevel": "Lead / Staff",
-        "desc": "Principal Engineer at Nagarro, Engineering (remote, open to India). The posting centres on System Design, Object-Oriented Design, Ansible and Cross-Functional Collaboration.",
-        "location": "Remote, India",
-        "competencies": [
-          "devops",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Hands-on with System Design, Object-Oriented Design, Ansible and Cross-Functional Collaboration"
         ]
       },
       {
@@ -10285,6 +10521,23 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         ]
       },
       {
+        "title": "Member Of Technical Staff, Lead Datapath Engineer",
+        "level": "Lead / Staff",
+        "experienceLevel": "Lead / Staff",
+        "desc": "Member Of Technical Staff, Lead Datapath Engineer at Everpure (Pure Storage), Engineering (Bangalore, India). The posting centres on High Availability & Fault Tolerance, Kubernetes, Algorithms and C++, plus 6 more skills.",
+        "location": "Bangalore, India",
+        "competencies": [
+          "java",
+          "golang",
+          "kubernetes",
+          "concurrency",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Hands-on with High Availability & Fault Tolerance, Kubernetes, Algorithms, C++, Java and Go"
+        ]
+      },
+      {
         "title": "Member of Technical Staff, Platform Architect",
         "level": "Lead / Staff",
         "experienceLevel": "15+ years",
@@ -10420,21 +10673,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "requiredQualifications": [
           "Bachelor’s degree",
           "Hands-on with Performance & Load Testing and Linux"
-        ]
-      },
-      {
-        "title": "Salesforce Developer",
-        "level": "Mid-Level",
-        "experienceLevel": "3+ years",
-        "desc": "Salesforce Developer at Everpure (Pure Storage), IT (Bangalore, India). The posting centres on OAuth2 & JWT. It asks for 3+ years of experience.",
-        "location": "Bangalore, India",
-        "competencies": [
-          "security",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "3+ years of relevant experience",
-          "Hands-on with OAuth2 & JWT"
         ]
       },
       {
@@ -10648,6 +10886,79 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "requiredQualifications": [
           "Bachelor’s degree",
           "Hands-on with Scalable Logging & Monitoring, Grafana, Python, Ansible, AWS and GCP"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "redhat",
+    "name": "Red Hat",
+    "tier": "MNC",
+    "industry": "Open Source Software",
+    "hq": "Raleigh, USA",
+    "indiaOffices": [],
+    "logo": "RH",
+    "gradient": "from-cyan-600 to-blue-700",
+    "dataStatus": "live_verified",
+    "sourceUrl": "https://www.redhat.com",
+    "openRoles": 3,
+    "depth": "deep",
+    "roles": [
+      {
+        "title": "Apprentice – Associate Data Scientist (AI & Data)",
+        "level": "Intern",
+        "experienceLevel": "Intern",
+        "desc": "Apprentice – Associate Data Scientist (AI & Data) at Red Hat (Pune, India). The posting centres on Linux, Ansible, Machine Learning and Algorithms, plus 11 more skills. It asks for a bachelor's degree.",
+        "location": "Pune, India",
+        "competencies": [
+          "python",
+          "kubernetes",
+          "ml",
+          "databases",
+          "devops",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s degree",
+          "Hands-on with Linux, Ansible, Machine Learning, Algorithms, Deep Learning and Natural Language Processing"
+        ]
+      },
+      {
+        "title": "Apprentice - Associate Software Engineer",
+        "level": "Intern",
+        "experienceLevel": "Intern",
+        "desc": "Apprentice - Associate Software Engineer at Red Hat (Pune, India). The posting centres on Linux, Jenkins, Python and C++, plus 7 more skills.",
+        "location": "Pune, India",
+        "competencies": [
+          "python",
+          "golang",
+          "kubernetes",
+          "devops",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Hands-on with Linux, Jenkins, Python, C++, Go and Ansible",
+          "Nice to have: Docker and Kubernetes"
+        ]
+      },
+      {
+        "title": "Senior Consultant - Platform",
+        "level": "Senior",
+        "experienceLevel": "10–12 years",
+        "desc": "Senior Consultant - Platform at Red Hat (hybrid, Pune, Mumbai, Delhi, India). The posting centres on Ansible, Prometheus, Natural Language Processing and Machine Learning, plus 9 more skills. It asks for 10–12 years of experience.",
+        "location": "Pune, Mumbai, Delhi, India",
+        "competencies": [
+          "python",
+          "golang",
+          "kubernetes",
+          "ml",
+          "devops",
+          "security"
+        ],
+        "requiredQualifications": [
+          "10–12 years of relevant experience",
+          "Hands-on with Ansible, Prometheus, Natural Language Processing, Machine Learning, Generative AI and Docker",
+          "Nice to have: Linux"
         ]
       }
     ]
@@ -11170,7 +11481,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "gradient": "from-blue-600 to-indigo-700",
     "dataStatus": "live_verified",
     "sourceUrl": "https://www.sentinelone.com",
-    "openRoles": 10,
+    "openRoles": 9,
     "depth": "deep",
     "roles": [
       {
@@ -11206,21 +11517,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "requiredQualifications": [
           "Bachelor’s degree",
           "Hands-on with Cybersecurity, Real-Time Analytics, Cloud Architecture, AWS, Azure and GCP"
-        ]
-      },
-      {
-        "title": "Senior Technical Support Engineer, Bangalore based role - Hybrid.",
-        "level": "Senior",
-        "experienceLevel": "Senior",
-        "desc": "Senior Technical Support Engineer, Bangalore based role - Hybrid. at SentinelOne, 12200 Technical Support (Bengaluru, Karnataka, India). The posting centres on Cybersecurity, Real-Time Analytics, Linux and Site Reliability Engineering, plus 5 more skills.",
-        "location": "Bengaluru, Karnataka, India",
-        "competencies": [
-          "aws",
-          "security",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Hands-on with Cybersecurity, Real-Time Analytics, Linux, Site Reliability Engineering, Operating Systems and AWS"
         ]
       },
       {
@@ -11299,24 +11595,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "title": "Staff Software Engineer - Marketplace",
         "level": "Lead / Staff",
         "experienceLevel": "Lead / Staff",
-        "desc": "Staff Software Engineer - Marketplace at SentinelOne, 27000 Data & Analytics (India). The posting centres on Cybersecurity, Real-Time Analytics, Java and Prometheus, plus 11 more skills.",
-        "location": "India",
-        "competencies": [
-          "java",
-          "golang",
-          "aws",
-          "kubernetes",
-          "databases",
-          "devops"
-        ],
-        "requiredQualifications": [
-          "Hands-on with Cybersecurity, Real-Time Analytics, Java, Prometheus, Go and Distributed Systems"
-        ]
-      },
-      {
-        "title": "Staff Software Engineer - Marketplace",
-        "level": "Lead / Staff",
-        "experienceLevel": "Lead / Staff",
         "desc": "Staff Software Engineer - Marketplace at SentinelOne, 27000 Data & Analytics (Bengaluru, Karnataka, India). The posting centres on Cybersecurity, Real-Time Analytics, Microservices and Java, plus 11 more skills.",
         "location": "Bengaluru, Karnataka, India",
         "competencies": [
@@ -11329,6 +11607,24 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         ],
         "requiredQualifications": [
           "Hands-on with Cybersecurity, Real-Time Analytics, Microservices, Java, Kotlin and Spring Boot"
+        ]
+      },
+      {
+        "title": "Staff Software Engineer - Marketplace",
+        "level": "Lead / Staff",
+        "experienceLevel": "Lead / Staff",
+        "desc": "Staff Software Engineer - Marketplace at SentinelOne, 27000 Data & Analytics (India). The posting centres on Cybersecurity, Real-Time Analytics, Java and Prometheus, plus 11 more skills.",
+        "location": "India",
+        "competencies": [
+          "java",
+          "golang",
+          "aws",
+          "kubernetes",
+          "databases",
+          "devops"
+        ],
+        "requiredQualifications": [
+          "Hands-on with Cybersecurity, Real-Time Analytics, Java, Prometheus, Go and Distributed Systems"
         ]
       },
       {
@@ -11360,7 +11656,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "gradient": "from-slate-700 to-zinc-900",
     "dataStatus": "live_verified",
     "sourceUrl": "https://www.singlestore.com",
-    "openRoles": 6,
+    "openRoles": 5,
     "depth": "deep",
     "roles": [
       {
@@ -11457,24 +11753,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "6+ years of relevant experience",
           "Hands-on with Distributed Systems, Grafana, System Design, Go and Kubernetes",
           "Nice to have: React and SQL"
-        ]
-      },
-      {
-        "title": "Support Engineer",
-        "level": "Unspecified",
-        "experienceLevel": "Unspecified",
-        "desc": "Support Engineer at SingleStore, Technical Support (India). The posting centres on Linux, SQL, MySQL and Kubernetes, plus 6 more skills.",
-        "location": "India",
-        "competencies": [
-          "python",
-          "golang",
-          "aws",
-          "kubernetes",
-          "databases",
-          "concurrency"
-        ],
-        "requiredQualifications": [
-          "Hands-on with Linux, SQL, MySQL, Kubernetes, Python and Shell Scripting"
         ]
       }
     ]
@@ -11732,7 +12010,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "gradient": "from-rose-600 to-pink-700",
     "dataStatus": "live_verified",
     "sourceUrl": "https://pos.toasttab.com",
-    "openRoles": 5,
+    "openRoles": 4,
     "depth": "deep",
     "roles": [
       {
@@ -11805,25 +12083,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "6–9 years of relevant experience",
           "Bachelor’s degree",
           "Hands-on with Java, Kotlin, AWS, Message Queuing Patterns, React and TypeScript"
-        ]
-      },
-      {
-        "title": "Senior Software Engineer - Java Backend",
-        "level": "Senior",
-        "experienceLevel": "6+ years",
-        "desc": "Senior Software Engineer - Java Backend at Toast, R & D : Engineering : Supplier & Accounting (Chennai). The posting centres on Java, High Availability & Fault Tolerance, CI/CD Pipelines and Distributed Systems, plus 7 more skills. It asks for 6+ years of experience.",
-        "location": "Chennai",
-        "competencies": [
-          "java",
-          "aws",
-          "kubernetes",
-          "databases",
-          "devops",
-          "kotlin"
-        ],
-        "requiredQualifications": [
-          "6+ years of relevant experience",
-          "Hands-on with Java, High Availability & Fault Tolerance, CI/CD Pipelines, Distributed Systems, Kotlin and Microservices"
         ]
       }
     ]
@@ -12068,28 +12327,9 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "gradient": "from-emerald-600 to-teal-700",
     "dataStatus": "live_verified",
     "sourceUrl": "https://www.verizon.com",
-    "openRoles": 8,
+    "openRoles": 7,
     "depth": "deep",
     "roles": [
-      {
-        "title": "DNS-GSLB Security Engineer",
-        "level": "Unspecified",
-        "experienceLevel": "Unspecified",
-        "desc": "DNS-GSLB Security Engineer at Verizon (Bengaluru, Hyderabad, India). The posting centres on Networking Protocols, Cybersecurity, High Availability & Fault Tolerance and Grafana, plus 11 more skills. It asks for a bachelor's degree.",
-        "location": "Bengaluru, Hyderabad, India",
-        "competencies": [
-          "python",
-          "aws",
-          "ml",
-          "devops",
-          "security",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s degree",
-          "Hands-on with Networking Protocols, Cybersecurity, High Availability & Fault Tolerance, Grafana, Ansible and Load Balancing"
-        ]
-      },
       {
         "title": "Engineer Network Engineering II",
         "level": "Mid-Level",
@@ -12290,6 +12530,88 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         ],
         "requiredQualifications": [
           "Hands-on with Microservices, Data Governance & Quality and Grafana"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "workday",
+    "name": "Workday",
+    "tier": "MNC",
+    "industry": "Enterprise SaaS",
+    "hq": "Pleasanton, USA",
+    "indiaOffices": [],
+    "logo": "W",
+    "gradient": "from-emerald-600 to-teal-700",
+    "dataStatus": "live_verified",
+    "sourceUrl": "https://www.workday.com",
+    "openRoles": 4,
+    "depth": "deep",
+    "roles": [
+      {
+        "title": "Sr Associate Technical Support Engineer",
+        "level": "Senior",
+        "experienceLevel": "3+ years",
+        "desc": "Sr Associate Technical Support Engineer at Workday (Pune, India). The posting centres on Machine Learning, Grafana, AWS and GCP, plus 10 more skills. It asks for 3+ years of experience.",
+        "location": "Pune, India",
+        "competencies": [
+          "python",
+          "aws",
+          "ml",
+          "databases",
+          "devops",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "3+ years of relevant experience",
+          "Hands-on with Machine Learning, Grafana, AWS, GCP, SQL and Python"
+        ]
+      },
+      {
+        "title": "Senior DataOps Engineer",
+        "level": "Senior",
+        "experienceLevel": "8+ years",
+        "desc": "Senior DataOps Engineer at Workday (Pune, India). The posting centres on Continuous Delivery, Terraform, High Availability & Fault Tolerance and Grafana, plus 6 more skills. It asks for 8+ years of experience.",
+        "location": "Pune, India",
+        "competencies": [
+          "devops",
+          "databases",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "8+ years of relevant experience",
+          "Hands-on with Continuous Delivery, Terraform, High Availability & Fault Tolerance, Grafana, Prometheus and Snowflake"
+        ]
+      },
+      {
+        "title": "Machine Learning Engineer",
+        "level": "Senior",
+        "experienceLevel": "5+ years",
+        "desc": "Machine Learning Engineer at Workday (Pune, India). The posting centres on Machine Learning, Generative AI, Distributed Systems and LangChain, plus 2 more skills. It asks for 5+ years of experience and a phd.",
+        "location": "Pune, India",
+        "competencies": [
+          "ml",
+          "concurrency",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "5+ years of relevant experience",
+          "PhD",
+          "Hands-on with Machine Learning, Generative AI, Distributed Systems, LangChain, Deep Learning and Natural Language Processing"
+        ]
+      },
+      {
+        "title": "Sr. Collaboration Engineer",
+        "level": "Senior",
+        "experienceLevel": "Senior",
+        "desc": "Sr. Collaboration Engineer at Workday (Pune, India). The posting centres on Python, REST APIs, Root Cause Analysis & Debugging and Jira, plus 1 more skill.",
+        "location": "Pune, India",
+        "competencies": [
+          "python",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Hands-on with Python, REST APIs, Root Cause Analysis & Debugging, Jira and Cross-Functional Collaboration"
         ]
       }
     ]
@@ -13390,7 +13712,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "dataStatus": "legacy_unaudited",
     "sourceUrl": "https://amazon.jobs/en/job_categories/software-development",
     "avgPackage": "₹42-78 LPA",
-    "openRoles": 77,
+    "openRoles": 80,
     "depth": "deep",
     "roles": [
       {
@@ -13947,6 +14269,22 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "Deep, production experience with Kubernetes, SQL, REST APIs and CI/CD",
           "Linux, networking and observability, plus experience running services in production",
           "Interest in SRE work at an e-commerce / cloud company"
+        ]
+      },
+      {
+        "title": "Data Center Security Intern, Data Center Security",
+        "level": "Intern",
+        "experienceLevel": "Intern",
+        "desc": "Data Center Security Intern, Data Center Security at Amazon, Operations, IT, & Support Engineering (Mumbai, India). The posting centres on AWS. It asks for a bachelor's degree.",
+        "compensation": "₹42-78 LPA",
+        "location": "Mumbai, India",
+        "competencies": [
+          "aws",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s degree",
+          "Hands-on with AWS"
         ]
       },
       {
@@ -15359,6 +15697,40 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "Bachelor’s degree",
           "Hands-on with System Design, Distributed Systems, Object-Oriented Design and Feature Engineering",
           "Nice to have: Technical Leadership & Mentorship"
+        ]
+      },
+      {
+        "title": "Software Development Engineer II, Books Purchase & Payments Experience",
+        "level": "Mid-Level",
+        "experienceLevel": "Mid-Level",
+        "desc": "Software Development Engineer II, Books Purchase & Payments Experience at Amazon, Software Development (Chennai, India). The posting centres on Android Development, iOS Development, Java and C++, plus 7 more skills. It asks for a bachelor's degree.",
+        "compensation": "₹42-78 LPA",
+        "location": "Chennai, India",
+        "competencies": [
+          "java",
+          "swift",
+          "kotlin",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s degree",
+          "Hands-on with Android Development, iOS Development, Java, C++, Object-Oriented Design and Feature Engineering"
+        ]
+      },
+      {
+        "title": "Software Development Engineer II, Amazon FinAuto - Travel & Events",
+        "level": "Mid-Level",
+        "experienceLevel": "Mid-Level",
+        "desc": "Software Development Engineer II, Amazon FinAuto - Travel & Events at Amazon, Software Development (Hyderabad, India). The posting centres on Machine Learning, Natural Language Processing, Generative AI and Object-Oriented Design, plus 2 more skills. It asks for a bachelor's degree.",
+        "compensation": "₹42-78 LPA",
+        "location": "Hyderabad, India",
+        "competencies": [
+          "ml",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s degree",
+          "Hands-on with Machine Learning, Natural Language Processing, Generative AI, Object-Oriented Design, Feature Engineering and Technical Leadership & Mentorship"
         ]
       },
       {
@@ -21202,7 +21574,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "dataStatus": "legacy_unaudited",
     "sourceUrl": "https://careers.jpmorgan.com/",
     "avgPackage": "₹25-55 LPA",
-    "openRoles": 6,
+    "openRoles": 5,
     "depth": "deep",
     "roles": [
       {
@@ -21826,27 +22198,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "10+ years of relevant experience",
           "Hands-on with OAuth2 & JWT, Data Governance & Quality, CI/CD Pipelines, SQL, Continuous Documentation and Feature Engineering",
           "Nice to have: Kafka, Apache Spark, Big Data Technologies and Terraform"
-        ]
-      },
-      {
-        "title": "Software Engineer II - Java, Spring, React, AWS",
-        "level": "Mid-Level",
-        "experienceLevel": "2+ years",
-        "desc": "Software Engineer II - Java, Spring, React, AWS at J.P. Morgan, Software Engineering (Bengaluru, India). The posting centres on Java, Spring Boot, AWS and API Gateway, plus 4 more skills. It asks for 2+ years of experience.",
-        "compensation": "₹25-55 LPA",
-        "location": "Bengaluru, India",
-        "competencies": [
-          "java",
-          "aws",
-          "kubernetes",
-          "databases",
-          "devops",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "2+ years of relevant experience",
-          "Hands-on with Java, Spring Boot, AWS, API Gateway, System Design and CI/CD Pipelines",
-          "Nice to have: Microservices, Kubernetes, Elastic Container Service, Terraform and PostgreSQL"
         ]
       },
       {
@@ -35047,7 +35398,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹28-60 LPA",
-    "openRoles": 23,
+    "openRoles": 34,
     "depth": "deep",
     "roles": [
       {
@@ -35331,26 +35682,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "PhD",
           "Hands-on with Machine Learning, System Design, Prometheus, Python, REST APIs and Git",
           "Nice to have: Natural Language Processing and PyTorch"
-        ]
-      },
-      {
-        "title": "Software Engineering LMTS - Backend Distributed Systems",
-        "level": "Senior",
-        "experienceLevel": "10+ years",
-        "desc": "Software Engineering LMTS - Backend Distributed Systems at Salesforce (India) (Bengaluru, Hyderabad, India). The posting centres on Distributed Systems, System Design, Object-Oriented Programming and Java, plus 11 more skills. It asks for 10+ years of experience.",
-        "compensation": "₹28-60 LPA",
-        "location": "Bengaluru, Hyderabad, India",
-        "competencies": [
-          "java",
-          "python",
-          "golang",
-          "nodejs",
-          "aws",
-          "databases"
-        ],
-        "requiredQualifications": [
-          "10+ years of relevant experience",
-          "Hands-on with Distributed Systems, System Design, Object-Oriented Programming, Java, Python and SQL"
         ]
       },
       {
@@ -35725,6 +36056,220 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "requiredQualifications": [
           "5+ years of relevant experience",
           "Hands-on with HTML5, CSS3, JavaScript, Spring Boot, Java and Angular"
+        ]
+      },
+      {
+        "title": "Technical Support Engineer",
+        "level": "Mid-Level",
+        "experienceLevel": "3+ years",
+        "desc": "Technical Support Engineer at Salesforce (India) (Bengaluru, Hyderabad, India). The posting centres on Computer Networks, PostgreSQL, MongoDB and Redis, plus 8 more skills. It asks for 3+ years of experience.",
+        "compensation": "₹28-60 LPA",
+        "location": "Bengaluru, Hyderabad, India",
+        "competencies": [
+          "java",
+          "python",
+          "nodejs",
+          "kubernetes",
+          "databases",
+          "devops"
+        ],
+        "requiredQualifications": [
+          "3+ years of relevant experience",
+          "Hands-on with Computer Networks, PostgreSQL, MongoDB, Redis, Networking Protocols and REST APIs",
+          "Nice to have: Scalable Logging & Monitoring, Grafana, Linux, Operating Systems and Kubernetes"
+        ]
+      },
+      {
+        "title": "Software Engineering SMTS-SDET",
+        "level": "Senior",
+        "experienceLevel": "7+ years",
+        "desc": "Software Engineering SMTS-SDET at Salesforce (India) (Bengaluru, Hyderabad, India). The posting centres on Java, Operating Systems, JavaScript and Integration Testing, plus 2 more skills. It asks for 7+ years of experience.",
+        "compensation": "₹28-60 LPA",
+        "location": "Bengaluru, Hyderabad, India",
+        "competencies": [
+          "java",
+          "typescript",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "7+ years of relevant experience",
+          "Hands-on with Java, Operating Systems, JavaScript, Integration Testing, End-to-End Testing and Jira & Agile"
+        ]
+      },
+      {
+        "title": "AI/ML Technical Architect/Senior Technical Architect",
+        "level": "Lead / Staff",
+        "experienceLevel": "12+ years",
+        "desc": "AI/ML Technical Architect/Senior Technical Architect at Salesforce (India) (Bengaluru, India). The posting centres on Machine Learning, Generative AI, Web Security & OWASP and AWS, plus 11 more skills. It asks for 12+ years of experience and a bachelor's degree.",
+        "compensation": "₹28-60 LPA",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "java",
+          "python",
+          "golang",
+          "typescript",
+          "aws",
+          "ml"
+        ],
+        "requiredQualifications": [
+          "12+ years of relevant experience",
+          "Bachelor’s degree",
+          "Hands-on with Machine Learning, Generative AI, Web Security & OWASP, AWS, OAuth2 & JWT and Security Compliance"
+        ]
+      },
+      {
+        "title": "Technical Architect - Slack Exp mandatory",
+        "level": "Lead / Staff",
+        "experienceLevel": "Lead / Staff",
+        "desc": "Technical Architect - Slack Exp mandatory at Salesforce (India) (Bengaluru, India). The posting centres on OAuth2 & JWT, Azure, Node.js and Python, plus 5 more skills. It asks for a bachelor's or master's degree.",
+        "compensation": "₹28-60 LPA",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "python",
+          "nodejs",
+          "aws",
+          "devops",
+          "security",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with OAuth2 & JWT, Azure, Node.js, Python, REST APIs and CI/CD Pipelines"
+        ]
+      },
+      {
+        "title": "Solution Architect - Slack exp mandatory",
+        "level": "Lead / Staff",
+        "experienceLevel": "Lead / Staff",
+        "desc": "Solution Architect - Slack exp mandatory at Salesforce (India) (Bengaluru, India). The posting centres on Object-Oriented Design.",
+        "compensation": "₹28-60 LPA",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "systemdesign",
+          "dsa"
+        ],
+        "requiredQualifications": [
+          "Hands-on with Object-Oriented Design"
+        ]
+      },
+      {
+        "title": "Senior Technical Consultant - Revenue/Fins/Communications/Health Cloud",
+        "level": "Senior",
+        "experienceLevel": "Senior",
+        "desc": "Senior Technical Consultant - Revenue/Fins/Communications/Health Cloud at Salesforce (India) (Bengaluru, Hyderabad, Pune, India). The posting centres on Computer Science Fundamentals. It asks for a bachelor's degree.",
+        "compensation": "₹28-60 LPA",
+        "location": "Bengaluru, Hyderabad, Pune, India",
+        "competencies": [
+          "systemdesign",
+          "dsa"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s degree",
+          "Hands-on with Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Salesforce Technical Architect- Automotive Cloud",
+        "level": "Lead / Staff",
+        "experienceLevel": "Lead / Staff",
+        "desc": "Salesforce Technical Architect- Automotive Cloud at Salesforce (India) (Bengaluru, Hyderabad, India). The posting centres on ETL Pipelines, System Design, Generative AI and Object-Oriented Design, plus 6 more skills.",
+        "compensation": "₹28-60 LPA",
+        "location": "Bengaluru, Hyderabad, India",
+        "competencies": [
+          "aws",
+          "ml",
+          "security",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Hands-on with ETL Pipelines, System Design, Generative AI, Object-Oriented Design, Data Encryption & SSL/TLS and Azure"
+        ]
+      },
+      {
+        "title": "Data Cloud/Data 360 Architect (MC experience also required)",
+        "level": "Lead / Staff",
+        "experienceLevel": "9–14 years",
+        "desc": "Data Cloud/Data 360 Architect (MC experience also required) at Salesforce (India) (Bengaluru, Hyderabad, Pune, India). The posting centres on HTML5, CSS3, SQL and Generative AI, plus 6 more skills. It asks for 9–14 years of experience.",
+        "compensation": "₹28-60 LPA",
+        "location": "Bengaluru, Hyderabad, Pune, India",
+        "competencies": [
+          "ml",
+          "databases",
+          "security",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "9–14 years of relevant experience",
+          "Hands-on with HTML5, CSS3, SQL, Generative AI, Natural Language Processing and Object-Oriented Design"
+        ]
+      },
+      {
+        "title": "Salesforce Success Architect - AMER Shifts (Salesforce Exp is mandatory)",
+        "level": "Lead / Staff",
+        "experienceLevel": "8+ years",
+        "desc": "Salesforce Success Architect - AMER Shifts (Salesforce Exp is mandatory) at Salesforce (India) (Hyderabad, India). The posting centres on System Design, Ansible and GraphQL. It asks for 8+ years of experience.",
+        "compensation": "₹28-60 LPA",
+        "location": "Hyderabad, India",
+        "competencies": [
+          "devops",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "8+ years of relevant experience",
+          "Hands-on with System Design, Ansible and GraphQL"
+        ]
+      },
+      {
+        "title": "Salesforce Technical Architect (Revenue Cloud Or Salesforce CPQ)/Healthcare/FINS",
+        "level": "Lead / Staff",
+        "experienceLevel": "10+ years",
+        "desc": "Salesforce Technical Architect (Revenue Cloud Or Salesforce CPQ)/Healthcare/FINS at Salesforce (India) (Bengaluru, Hyderabad, India). The posting centres on Generative AI, Natural Language Processing, Java and HTML5, plus 2 more skills. It asks for 10+ years of experience.",
+        "compensation": "₹28-60 LPA",
+        "location": "Bengaluru, Hyderabad, India",
+        "competencies": [
+          "java",
+          "typescript",
+          "ml",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "10+ years of relevant experience",
+          "Hands-on with Generative AI, Natural Language Processing, Java, HTML5, JavaScript and Root Cause Analysis & Debugging"
+        ]
+      },
+      {
+        "title": "Senior Salesforce Technical Architect - Life Sciences",
+        "level": "Lead / Staff",
+        "experienceLevel": "14+ years",
+        "desc": "Senior Salesforce Technical Architect - Life Sciences at Salesforce (India) (Bengaluru, Hyderabad, India). The posting centres on Security Compliance, Generative AI, Natural Language Processing and Data Modeling, plus 7 more skills. It asks for 14+ years of experience.",
+        "compensation": "₹28-60 LPA",
+        "location": "Bengaluru, Hyderabad, India",
+        "competencies": [
+          "typescript",
+          "ml",
+          "devops",
+          "security",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "14+ years of relevant experience",
+          "Hands-on with Security Compliance, Generative AI, Natural Language Processing, Data Modeling, Object-Oriented Design and OAuth2 & JWT"
+        ]
+      },
+      {
+        "title": "Senior Technical Consultant - Revenue/Fins/Communications/Health Cloud",
+        "level": "Senior",
+        "experienceLevel": "Senior",
+        "desc": "Senior Technical Consultant - Revenue/Fins/Communications/Health Cloud at Salesforce (India) (Bengaluru, Hyderabad, Pune, India). The posting centres on Computer Science Fundamentals. It asks for a bachelor's degree.",
+        "compensation": "₹28-60 LPA",
+        "location": "Bengaluru, Hyderabad, Pune, India",
+        "competencies": [
+          "systemdesign",
+          "dsa"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s degree",
+          "Hands-on with Computer Science Fundamentals"
         ]
       },
       {
@@ -36579,7 +37124,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "dataStatus": "legacy_unaudited",
     "sourceUrl": "https://careers.walmart.com/",
     "avgPackage": "₹22-50 LPA",
-    "openRoles": 12,
+    "openRoles": 22,
     "depth": "deep",
     "roles": [
       {
@@ -37065,27 +37610,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         ]
       },
       {
-        "title": "STAFF, SOFTWARE ENGINEER",
-        "level": "Lead / Staff",
-        "experienceLevel": "8+ years",
-        "desc": "STAFF, SOFTWARE ENGINEER at Walmart Global Tech (Bengaluru, India). The posting centres on ETL Pipelines, Java, Python and Kubernetes, plus 11 more skills. It asks for 8+ years of experience and a bachelor's or master's degree.",
-        "compensation": "₹22-50 LPA",
-        "location": "Bengaluru, India",
-        "competencies": [
-          "java",
-          "python",
-          "golang",
-          "kubernetes",
-          "ml",
-          "devops"
-        ],
-        "requiredQualifications": [
-          "8+ years of relevant experience",
-          "Bachelor’s or Master’s degree",
-          "Hands-on with ETL Pipelines, Java, Python, Kubernetes, System Design and Generative AI"
-        ]
-      },
-      {
         "title": "DISTINGUISHED, SOFTWARE ENGINEER",
         "level": "Lead / Staff",
         "experienceLevel": "6+ years",
@@ -37210,23 +37734,249 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         ]
       },
       {
-        "title": "(IND) STAFF, SOFTWARE ENGINEER",
-        "level": "Lead / Staff",
-        "experienceLevel": "4+ years",
-        "desc": "(IND) STAFF, SOFTWARE ENGINEER at Walmart Global Tech (Bengaluru, India). The posting centres on Machine Learning, Algorithms, Python and Java, plus 2 more skills. It asks for 4+ years of experience and a bachelor's degree.",
+        "title": "(IND) SENIOR, SOFTWARE ENGINEER",
+        "level": "Senior",
+        "experienceLevel": "3+ years",
+        "desc": "(IND) SENIOR, SOFTWARE ENGINEER at Walmart Global Tech (Bengaluru, India). The posting centres on Operating Systems, C, Git and Linux, plus 4 more skills. It asks for 3+ years of experience and a bachelor's or master's degree.",
         "compensation": "₹22-50 LPA",
         "location": "Bengaluru, India",
         "competencies": [
-          "java",
-          "python",
           "ml",
+          "security",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "3+ years of relevant experience",
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Operating Systems, C, Git, Linux, C++ and Machine Learning",
+          "Nice to have: Web Accessibility"
+        ]
+      },
+      {
+        "title": "(IND) STAFF, SOFTWARE ENGINEER",
+        "level": "Lead / Staff",
+        "experienceLevel": "4+ years",
+        "desc": "(IND) STAFF, SOFTWARE ENGINEER at Walmart Global Tech (Chennai, India). The posting centres on System Design, Prometheus, Cybersecurity and Cross-Functional Collaboration. It asks for 4+ years of experience and a bachelor's degree.",
+        "compensation": "₹22-50 LPA",
+        "location": "Chennai, India",
+        "competencies": [
+          "devops",
           "security",
           "systemdesign"
         ],
         "requiredQualifications": [
           "4+ years of relevant experience",
           "Bachelor’s degree",
-          "Hands-on with Machine Learning, Algorithms, Python, Java, Cybersecurity and Technical Leadership & Mentorship"
+          "Hands-on with System Design, Prometheus, Cybersecurity and Cross-Functional Collaboration"
+        ]
+      },
+      {
+        "title": "SENIOR, DATA ENGINEER",
+        "level": "Senior",
+        "experienceLevel": "3+ years",
+        "desc": "SENIOR, DATA ENGINEER at Walmart Global Tech (Chennai, India). The posting centres on Apache Spark, Data Warehousing, Big Data Technologies and System Design, plus 11 more skills. It asks for 3+ years of experience and a bachelor's or master's degree.",
+        "compensation": "₹22-50 LPA",
+        "location": "Chennai, India",
+        "competencies": [
+          "python",
+          "databases",
+          "devops",
+          "security",
+          "concurrency",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "3+ years of relevant experience",
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Apache Spark, Data Warehousing, Big Data Technologies, System Design, Python and Object-Oriented Programming"
+        ]
+      },
+      {
+        "title": "SENIOR, SOFTWARE ENGINEER",
+        "level": "Senior",
+        "experienceLevel": "5+ years",
+        "desc": "SENIOR, SOFTWARE ENGINEER at Walmart Global Tech (Bengaluru, India). The posting centres on ETL Pipelines, Java, Python and Kubernetes, plus 11 more skills. It asks for 5+ years of experience and a bachelor's or master's degree.",
+        "compensation": "₹22-50 LPA",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "java",
+          "python",
+          "golang",
+          "kubernetes",
+          "ml",
+          "devops"
+        ],
+        "requiredQualifications": [
+          "5+ years of relevant experience",
+          "Bachelor’s or Master’s degree",
+          "Hands-on with ETL Pipelines, Java, Python, Kubernetes, System Design and Generative AI",
+          "Nice to have: Web Accessibility"
+        ]
+      },
+      {
+        "title": "(IND) Staff, Software Engineer",
+        "level": "Lead / Staff",
+        "experienceLevel": "10+ years",
+        "desc": "(IND) Staff, Software Engineer at Walmart Global Tech (Bengaluru, India). The posting centres on Microservices, Java, Spring Boot and Kafka, plus 11 more skills. It asks for 10+ years of experience and a bachelor's degree.",
+        "compensation": "₹22-50 LPA",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "java",
+          "aws",
+          "kubernetes",
+          "ml",
+          "databases",
+          "devops"
+        ],
+        "requiredQualifications": [
+          "10+ years of relevant experience",
+          "Bachelor’s degree",
+          "Hands-on with Microservices, Java, Spring Boot, Kafka, SQL and Machine Learning"
+        ]
+      },
+      {
+        "title": "STAFF, SOFTWARE ENGINEER",
+        "level": "Lead / Staff",
+        "experienceLevel": "4+ years",
+        "desc": "STAFF, SOFTWARE ENGINEER at Walmart Global Tech (Chennai, India). The posting centres on Design Systems, Machine Learning, Generative AI and Prometheus, plus 9 more skills. It asks for 4+ years of experience and a bachelor's degree.",
+        "compensation": "₹22-50 LPA",
+        "location": "Chennai, India",
+        "competencies": [
+          "java",
+          "python",
+          "aws",
+          "kubernetes",
+          "ml",
+          "devops"
+        ],
+        "requiredQualifications": [
+          "4+ years of relevant experience",
+          "Bachelor’s degree",
+          "Hands-on with Design Systems, Machine Learning, Generative AI, Prometheus, Java and Python"
+        ]
+      },
+      {
+        "title": "STAFF, SOFTWARE ENGINEER",
+        "level": "Lead / Staff",
+        "experienceLevel": "10+ years",
+        "desc": "STAFF, SOFTWARE ENGINEER at Walmart Global Tech (Chennai, India). The posting centres on Unit Testing, Java, Spring Boot and SQL, plus 6 more skills. It asks for 10+ years of experience and a bachelor's degree.",
+        "compensation": "₹22-50 LPA",
+        "location": "Chennai, India",
+        "competencies": [
+          "java",
+          "aws",
+          "databases",
+          "security",
+          "concurrency",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "10+ years of relevant experience",
+          "Bachelor’s degree",
+          "Hands-on with Unit Testing, Java, Spring Boot, SQL, Kafka and Azure"
+        ]
+      },
+      {
+        "title": "DISTINGUISHED, SOFTWARE ENGINEER",
+        "level": "Lead / Staff",
+        "experienceLevel": "6+ years",
+        "desc": "DISTINGUISHED, SOFTWARE ENGINEER at Walmart Global Tech (Bengaluru, India). The posting centres on Networking Protocols, Prometheus, State Management and Natural Language Processing, plus 4 more skills. It asks for 6+ years of experience and a bachelor's degree.",
+        "compensation": "₹22-50 LPA",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "python",
+          "golang",
+          "ml",
+          "devops",
+          "security",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "6+ years of relevant experience",
+          "Bachelor’s degree",
+          "Hands-on with Networking Protocols, Prometheus, State Management, Natural Language Processing, Python and Go",
+          "Nice to have: Generative AI, Ansible, Grafana, Cybersecurity and Web Accessibility"
+        ]
+      },
+      {
+        "title": "(IND) SENIOR, DATA SCIENTIST",
+        "level": "Senior",
+        "experienceLevel": "9+ years",
+        "desc": "(IND) SENIOR, DATA SCIENTIST at Walmart Global Tech (Bengaluru, India). The posting centres on Machine Learning, Algorithms, Python and Apache Spark, plus 9 more skills. It asks for 9+ years of experience and a bachelor's or master's degree.",
+        "compensation": "₹22-50 LPA",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "python",
+          "aws",
+          "ml",
+          "security",
+          "databases",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "9+ years of relevant experience",
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Machine Learning, Algorithms, Python, Apache Spark, Scikit-Learn and PyTorch"
+        ]
+      },
+      {
+        "title": "GROUP DIRECTOR, SOFTWARE ENGINEERING",
+        "level": "Manager",
+        "experienceLevel": "8+ years",
+        "desc": "GROUP DIRECTOR, SOFTWARE ENGINEERING at Walmart Global Tech (Bengaluru, India). The posting centres on Code Review & Quality Standards, System Design, Machine Learning and MLOps, plus 4 more skills. It asks for 8+ years of experience and a bachelor's degree.",
+        "compensation": "₹22-50 LPA",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "ml",
+          "security",
+          "concurrency",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "8+ years of relevant experience",
+          "Bachelor’s degree",
+          "Hands-on with Code Review & Quality Standards, System Design, Machine Learning, MLOps, Distributed Systems and Feature Engineering",
+          "Nice to have: Cybersecurity and Web Accessibility"
+        ]
+      },
+      {
+        "title": "STAFF, NETWORK ENGINEER",
+        "level": "Lead / Staff",
+        "experienceLevel": "4+ years",
+        "desc": "STAFF, NETWORK ENGINEER at Walmart Global Tech (Bengaluru, India). The posting centres on Networking Protocols, Prometheus, Ansible and Grafana, plus 6 more skills. It asks for 4+ years of experience and a bachelor's degree.",
+        "compensation": "₹22-50 LPA",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "python",
+          "ml",
+          "devops",
+          "security",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "4+ years of relevant experience",
+          "Bachelor’s degree",
+          "Hands-on with Networking Protocols, Prometheus, Ansible, Grafana, Python and REST APIs"
+        ]
+      },
+      {
+        "title": "Senior Network Engineer",
+        "level": "Senior",
+        "experienceLevel": "3+ years",
+        "desc": "Senior Network Engineer at Walmart Global Tech (Bengaluru, India). The posting centres on Networking Protocols, Prometheus, Grafana and Ansible, plus 6 more skills. It asks for 3+ years of experience and a bachelor's degree.",
+        "compensation": "₹22-50 LPA",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "python",
+          "ml",
+          "devops",
+          "security",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "3+ years of relevant experience",
+          "Bachelor’s degree",
+          "Hands-on with Networking Protocols, Prometheus, Grafana, Ansible, Python and REST APIs"
         ]
       },
       {
@@ -39352,6 +40102,26 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         ]
       },
       {
+        "title": "Software Engineer_Full_Stack",
+        "level": "Mid-Level",
+        "experienceLevel": "3–5 years",
+        "desc": "Software Engineer_Full_Stack at Bosch Global Software Technologies (coimbatore, India). The posting centres on HTML5, CSS3, JavaScript and Angular, plus 9 more skills. It asks for 3–5 years of experience.",
+        "compensation": "₹8-22 LPA",
+        "location": "coimbatore, India",
+        "competencies": [
+          "java",
+          "python",
+          "react",
+          "typescript",
+          "databases",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "3–5 years of relevant experience",
+          "Hands-on with HTML5, CSS3, JavaScript, Angular, Java and .NET"
+        ]
+      },
+      {
         "title": "Senior EMC Design Engineer - COB",
         "level": "Senior",
         "experienceLevel": "Senior",
@@ -39783,23 +40553,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "requiredQualifications": [
           "Bachelor’s degree",
           "Hands-on with C++, C, Python, Linux, Git and Docker"
-        ]
-      },
-      {
-        "title": "Devops - CI/CD Engineer",
-        "level": "Unspecified",
-        "experienceLevel": "Unspecified",
-        "desc": "Devops - CI/CD Engineer at Bosch Global Software Technologies (bangalore, India). The posting centres on CI/CD Pipelines, Jenkins, GitLab CI and GitHub Actions, plus 4 more skills.",
-        "compensation": "₹8-22 LPA",
-        "location": "bangalore, India",
-        "competencies": [
-          "aws",
-          "kubernetes",
-          "devops",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Hands-on with CI/CD Pipelines, Jenkins, GitLab CI, GitHub Actions, Azure and Docker"
         ]
       },
       {
@@ -47969,7 +48722,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹3.5-12 LPA",
-    "openRoles": 9,
+    "openRoles": 10,
     "depth": "deep",
     "roles": [
       {
@@ -48392,6 +49145,21 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "requiredQualifications": [
           "4+ years of relevant experience",
           "Hands-on with Java, Microservices, Spring Boot, Kafka, SQL and SQL Server"
+        ]
+      },
+      {
+        "title": "OIC Developer || 6+ Yrs || India",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
+        "desc": "OIC Developer || 6+ Yrs || India at Zensar (India). The posting centres on Data Encryption & SSL/TLS, Microservices, Technical Leadership & Mentorship and Jira & Agile.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "India",
+        "competencies": [
+          "systemdesign",
+          "dsa"
+        ],
+        "requiredQualifications": [
+          "Hands-on with Data Encryption & SSL/TLS, Microservices, Technical Leadership & Mentorship and Jira & Agile"
         ]
       }
     ]
@@ -51775,7 +52543,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹3.5-12 LPA",
-    "openRoles": 24,
+    "openRoles": 36,
     "depth": "deep",
     "roles": [
       {
@@ -52244,25 +53012,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         ]
       },
       {
-        "title": "Tech Associate, Cloud & Infra Services 5B",
-        "level": "Entry / Fresher",
-        "experienceLevel": "Entry / Fresher",
-        "desc": "Tech Associate, Cloud & Infra Services 5B at Genpact (Bengaluru, India). The posting centres on Elastic Container Service, AWS, Linux and Docker, plus 9 more skills. It asks for a bachelor's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Bengaluru, India",
-        "competencies": [
-          "aws",
-          "kubernetes",
-          "databases",
-          "devops",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s degree",
-          "Hands-on with Elastic Container Service, AWS, Linux, Docker, GCP and Terraform"
-        ]
-      },
-      {
         "title": "Tech Lead, Enterprise Applications 4C",
         "level": "Lead / Staff",
         "experienceLevel": "Lead / Staff",
@@ -52479,6 +53228,228 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "requiredQualifications": [
           "Bachelor’s or Master’s degree",
           "Hands-on with Release Management, Azure, Jira & Agile, Computer Science Fundamentals and Jira"
+        ]
+      },
+      {
+        "title": "Tech Associate, Cloud & Infra Services 5B",
+        "level": "Entry / Fresher",
+        "experienceLevel": "Entry / Fresher",
+        "desc": "Tech Associate, Cloud & Infra Services 5B at Genpact (Bengaluru, India). The posting centres on Elastic Container Service, AWS, Linux and Docker, plus 9 more skills. It asks for a bachelor's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "aws",
+          "kubernetes",
+          "databases",
+          "devops",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s degree",
+          "Hands-on with Elastic Container Service, AWS, Linux, Docker, GCP and Terraform"
+        ]
+      },
+      {
+        "title": "Sr. Engineer, Application Support 4B",
+        "level": "Senior",
+        "experienceLevel": "Senior",
+        "desc": "Sr. Engineer, Application Support 4B at Genpact (Gurugram, India). The posting centres on AWS, Kubernetes, Cloud Architecture and Root Cause Analysis & Debugging, plus 1 more skill. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Gurugram, India",
+        "competencies": [
+          "aws",
+          "kubernetes",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with AWS, Kubernetes, Cloud Architecture, Root Cause Analysis & Debugging and Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Sr. Tech Lead, Application Development 4D",
+        "level": "Lead / Staff",
+        "experienceLevel": "Lead / Staff",
+        "desc": "Sr. Tech Lead, Application Development 4D at Genpact (hybrid, Mumbai, India). The posting centres on Java, Generative AI, SQL and SQL Server, plus 3 more skills. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Mumbai, India",
+        "competencies": [
+          "java",
+          "ml",
+          "databases",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Java, Generative AI, SQL, SQL Server, MySQL and Technical Leadership & Mentorship"
+        ]
+      },
+      {
+        "title": "Tech Lead, Application Development 4C",
+        "level": "Lead / Staff",
+        "experienceLevel": "Lead / Staff",
+        "desc": "Tech Lead, Application Development 4C at Genpact (hybrid, Bengaluru, India). The posting centres on Java, Technical Leadership & Mentorship and Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "java",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Java, Technical Leadership & Mentorship and Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Sr. Engineer, Cybersecurity 4B",
+        "level": "Senior",
+        "experienceLevel": "Senior",
+        "desc": "Sr. Engineer, Cybersecurity 4B at Genpact (hybrid, Hyderabad, India). The posting centres on Cybersecurity, OAuth2 & JWT, Ansible and ETL Pipelines, plus 4 more skills. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Hyderabad, India",
+        "competencies": [
+          "aws",
+          "devops",
+          "security",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Cybersecurity, OAuth2 & JWT, Ansible, ETL Pipelines, Site Reliability Engineering and Azure"
+        ]
+      },
+      {
+        "title": "Sr. Manager - Projects and Engineering 4D",
+        "level": "Manager",
+        "experienceLevel": "Manager",
+        "desc": "Sr. Manager - Projects and Engineering 4D at Genpact (hybrid, Hyderabad, India). The posting centres on Ansible and Security Compliance. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Hyderabad, India",
+        "competencies": [
+          "devops",
+          "security",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Ansible and Security Compliance"
+        ]
+      },
+      {
+        "title": "Delivery Manager, Data Engineering 4D",
+        "level": "Manager",
+        "experienceLevel": "Manager",
+        "desc": "Delivery Manager, Data Engineering 4D at Genpact (hybrid, Bengaluru, India). The posting centres on Release Management, AWS, Azure and Site Reliability Engineering, plus 5 more skills. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "aws",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Release Management, AWS, Azure, Site Reliability Engineering, Jira & Agile and Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Sr. CloudOps Engineer 4B",
+        "level": "Senior",
+        "experienceLevel": "Senior",
+        "desc": "Sr. CloudOps Engineer 4B at Genpact (hybrid, Hyderabad, India). The posting centres on Docker, Grafana, Kubernetes and Azure, plus 2 more skills. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Hyderabad, India",
+        "competencies": [
+          "aws",
+          "kubernetes",
+          "devops",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Docker, Grafana, Kubernetes, Azure, Root Cause Analysis & Debugging and Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Lead CloudOps Engineer 4C",
+        "level": "Lead / Staff",
+        "experienceLevel": "Lead / Staff",
+        "desc": "Lead CloudOps Engineer 4C at Genpact (hybrid, Hyderabad, India). The posting centres on AWS, Azure, Linux and Terraform, plus 6 more skills. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Hyderabad, India",
+        "competencies": [
+          "aws",
+          "devops",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with AWS, Azure, Linux, Terraform, CI/CD Pipelines and Scalable Logging & Monitoring"
+        ]
+      },
+      {
+        "title": "Delivery Manager, Data Engineering 4D",
+        "level": "Manager",
+        "experienceLevel": "Manager",
+        "desc": "Delivery Manager, Data Engineering 4D at Genpact (hybrid, Bengaluru, India). The posting centres on Release Management, AWS, Azure and Site Reliability Engineering, plus 5 more skills. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "aws",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Release Management, AWS, Azure, Site Reliability Engineering, Jira & Agile and Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Sr. Engineer, Service Desk 4B",
+        "level": "Senior",
+        "experienceLevel": "Senior",
+        "desc": "Sr. Engineer, Service Desk 4B at Genpact (hybrid, Hyderabad, India). The posting centres on Site Reliability Engineering, GraphQL, Root Cause Analysis & Debugging and Jira, plus 1 more skill. It asks for a bachelor's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Hyderabad, India",
+        "competencies": [
+          "systemdesign",
+          "dsa"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s degree",
+          "Hands-on with Site Reliability Engineering, GraphQL, Root Cause Analysis & Debugging, Jira and Cross-Functional Collaboration"
+        ]
+      },
+      {
+        "title": "Engineer, Cloud & Infra Services 4A",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
+        "desc": "Engineer, Cloud & Infra Services 4A at Genpact (hybrid, Hyderabad, India). The posting centres on AWS, Azure, GCP and Cloud Architecture, plus 3 more skills. It asks for a bachelor's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Hyderabad, India",
+        "competencies": [
+          "aws",
+          "kubernetes",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s degree",
+          "Hands-on with AWS, Azure, GCP, Cloud Architecture, Linux and Kubernetes"
+        ]
+      },
+      {
+        "title": "Sr. Engineer, Cybersecurity 4B",
+        "level": "Senior",
+        "experienceLevel": "Senior",
+        "desc": "Sr. Engineer, Cybersecurity 4B at Genpact (hybrid, Hyderabad, India). The posting centres on Cybersecurity, High Availability & Fault Tolerance, Security Compliance and Azure, plus 1 more skill. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Hyderabad, India",
+        "competencies": [
+          "aws",
+          "security",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Cybersecurity, High Availability & Fault Tolerance, Security Compliance, Azure and Computer Science Fundamentals"
         ]
       }
     ]
@@ -52793,7 +53764,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹16-30 LPA",
-    "openRoles": 200,
+    "openRoles": 10,
     "depth": "deep",
     "roles": [
       {
@@ -53053,6 +54024,189 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "Deep, production experience with Kubernetes, SQL, REST APIs and CI/CD",
           "Linux, networking and observability, plus experience running services in production",
           "Interest in SRE work at a finance company"
+        ]
+      },
+      {
+        "title": "Institutional Equity Division - Senior Associate, Product Development UI Path",
+        "level": "Senior",
+        "experienceLevel": "3–6 years",
+        "desc": "Institutional Equity Division - Senior Associate, Product Development UI Path at Morgan Stanley (Bengaluru, India). The posting centres on API Gateway and Grafana. It asks for 3–6 years of experience.",
+        "compensation": "₹16-30 LPA",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "devops",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "3–6 years of relevant experience",
+          "Hands-on with API Gateway and Grafana",
+          "Nice to have: Jira & Agile"
+        ]
+      },
+      {
+        "title": "AI Concierge, Platforms, Associate, Wealth Management",
+        "level": "Mid-Level",
+        "experienceLevel": "3–5 years",
+        "desc": "AI Concierge, Platforms, Associate, Wealth Management at Morgan Stanley (Mumbai, India). The posting centres on Generative AI, Natural Language Processing, Python and SQL. It asks for 3–5 years of experience.",
+        "compensation": "₹16-30 LPA",
+        "location": "Mumbai, India",
+        "competencies": [
+          "python",
+          "ml",
+          "databases",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "3–5 years of relevant experience",
+          "Hands-on with Generative AI, Natural Language Processing, Python and SQL"
+        ]
+      },
+      {
+        "title": "Fraud Operations - Associate - Cybersecurity Operations",
+        "level": "Entry / Fresher",
+        "experienceLevel": "2+ years",
+        "desc": "Fraud Operations - Associate - Cybersecurity Operations at Morgan Stanley (Mumbai, India). The posting centres on Cybersecurity. It asks for 2+ years of experience and a master's degree.",
+        "compensation": "₹16-30 LPA",
+        "location": "Mumbai, India",
+        "competencies": [
+          "security",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "2+ years of relevant experience",
+          "Master’s degree",
+          "Hands-on with Cybersecurity"
+        ]
+      },
+      {
+        "title": "Institutional Equity Division, Senior Associate , Data Engineering Strats - US, Mumbai",
+        "level": "Senior",
+        "experienceLevel": "2–4 years",
+        "desc": "Institutional Equity Division, Senior Associate , Data Engineering Strats - US, Mumbai at Morgan Stanley (Mumbai, India). The posting centres on ETL Pipelines, Data Modeling, Data Warehousing and Snowflake, plus 8 more skills. It asks for 2–4 years of experience and a bachelor's or master's degree.",
+        "compensation": "₹16-30 LPA",
+        "location": "Mumbai, India",
+        "competencies": [
+          "java",
+          "python",
+          "react",
+          "databases",
+          "devops",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "2–4 years of relevant experience",
+          "Bachelor’s or Master’s degree",
+          "Hands-on with ETL Pipelines, Data Modeling, Data Warehousing, Snowflake, SQL and Java"
+        ]
+      },
+      {
+        "title": "Lead Java Developer - Vice President - Software Engineering",
+        "level": "Manager",
+        "experienceLevel": "6+ years",
+        "desc": "Lead Java Developer - Vice President - Software Engineering at Morgan Stanley (Mumbai, India). The posting centres on Java, Microservices, Generative AI and Object-Oriented Design, plus 1 more skill. It asks for 6+ years of experience.",
+        "compensation": "₹16-30 LPA",
+        "location": "Mumbai, India",
+        "competencies": [
+          "java",
+          "ml",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "6+ years of relevant experience",
+          "Hands-on with Java, Microservices, Generative AI, Object-Oriented Design and Spring Boot"
+        ]
+      },
+      {
+        "title": "Production Support- Director-Software Prod Management & Reliability Engineering",
+        "level": "Manager",
+        "experienceLevel": "Manager",
+        "desc": "Production Support- Director-Software Prod Management & Reliability Engineering at Morgan Stanley (Bengaluru, India). The posting centres on Linux, Python, SQL and Kafka, plus 4 more skills. It asks for a bachelor's degree.",
+        "compensation": "₹16-30 LPA",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "java",
+          "python",
+          "databases",
+          "concurrency",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s degree",
+          "Hands-on with Linux, Python, SQL, Kafka, Java and .NET"
+        ]
+      },
+      {
+        "title": "Institutional Equity Division - Manager, Business Analytics – MIS (Mumbai)",
+        "level": "Manager",
+        "experienceLevel": "Manager",
+        "desc": "Institutional Equity Division - Manager, Business Analytics – MIS (Mumbai) at Morgan Stanley (Mumbai, India). The posting centres on API Gateway, System Design, Grafana and SQL.",
+        "compensation": "₹16-30 LPA",
+        "location": "Mumbai, India",
+        "competencies": [
+          "databases",
+          "devops",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Hands-on with API Gateway, System Design, Grafana and SQL"
+        ]
+      },
+      {
+        "title": "Production Support_Associate_Software Prod Management & Reliability Engineering",
+        "level": "Senior",
+        "experienceLevel": "5+ years",
+        "desc": "Production Support_Associate_Software Prod Management & Reliability Engineering at Morgan Stanley (Mumbai, India). The posting centres on Linux, Python, SQL and Java, plus 3 more skills. It asks for 5+ years of experience and a bachelor's degree.",
+        "compensation": "₹16-30 LPA",
+        "location": "Mumbai, India",
+        "competencies": [
+          "java",
+          "python",
+          "databases",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "5+ years of relevant experience",
+          "Bachelor’s degree",
+          "Hands-on with Linux, Python, SQL, Java, .NET and C++"
+        ]
+      },
+      {
+        "title": "Institutional Securities Group Central Risk Team, Full Stack Developer, Manager, Mumbai",
+        "level": "Manager",
+        "experienceLevel": "2–5 years",
+        "desc": "Institutional Securities Group Central Risk Team, Full Stack Developer, Manager, Mumbai at Morgan Stanley (Mumbai, India). The posting centres on Grafana, System Design, Python and Pandas, plus 7 more skills. It asks for 2–5 years of experience.",
+        "compensation": "₹16-30 LPA",
+        "location": "Mumbai, India",
+        "competencies": [
+          "python",
+          "react",
+          "typescript",
+          "databases",
+          "devops",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "2–5 years of relevant experience",
+          "Hands-on with Grafana, System Design, Python, Pandas, JavaScript and React"
+        ]
+      },
+      {
+        "title": "Principal Software Engineer - Vice President - Software Engineering",
+        "level": "Lead / Staff",
+        "experienceLevel": "Lead / Staff",
+        "desc": "Principal Software Engineer - Vice President - Software Engineering at Morgan Stanley (Mumbai, India). The posting centres on Cybersecurity, Generative AI, Java and Microservices, plus 5 more skills.",
+        "compensation": "₹16-30 LPA",
+        "location": "Mumbai, India",
+        "competencies": [
+          "java",
+          "python",
+          "kubernetes",
+          "ml",
+          "devops",
+          "security"
+        ],
+        "requiredQualifications": [
+          "Hands-on with Cybersecurity, Generative AI, Java, Microservices, Python and Kafka"
         ]
       }
     ]
@@ -54465,7 +55619,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹14-32 LPA",
-    "openRoles": 11,
+    "openRoles": 10,
     "depth": "deep",
     "roles": [
       {
@@ -54725,27 +55879,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "Deep, production experience with SQL, REST APIs and CI/CD",
           "Deep experience with distributed systems and cloud architecture",
           "Clear written and spoken communication with engineers and non-engineers"
-        ]
-      },
-      {
-        "title": "Principal Engineer - AI",
-        "level": "Lead / Staff",
-        "experienceLevel": "12+ years",
-        "desc": "Principal Engineer - AI at Safe Security, Engineering (Bengaluru). The posting centres on Cybersecurity, Operating Systems, Generative AI and Microservices, plus 11 more skills. It asks for 12+ years of experience.",
-        "compensation": "₹14-32 LPA",
-        "location": "Bengaluru",
-        "competencies": [
-          "python",
-          "typescript",
-          "aws",
-          "ml",
-          "databases",
-          "devops"
-        ],
-        "requiredQualifications": [
-          "12+ years of relevant experience",
-          "Hands-on with Cybersecurity, Operating Systems, Generative AI, Microservices, Prometheus and AWS",
-          "Nice to have: Grafana and Security Compliance"
         ]
       },
       {
@@ -55499,7 +56632,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹24-55 LPA",
-    "openRoles": 180,
+    "openRoles": 10,
     "depth": "deep",
     "roles": [
       {
@@ -55759,6 +56892,214 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "Hands-on experience with AWS, Kubernetes, SQL and REST APIs",
           "Hands-on cloud networking, identity and cost management",
           "Clear written and spoken communication with engineers and non-engineers"
+        ]
+      },
+      {
+        "title": "Sr. Engineer II - Cloud",
+        "level": "Senior",
+        "experienceLevel": "Senior",
+        "desc": "Sr. Engineer II - Cloud at CrowdStrike (India) (Pune, India). The posting centres on Cybersecurity, Distributed Systems, Statistical Analysis & A/B Testing and Go, plus 11 more skills. It asks for a bachelor's degree.",
+        "compensation": "₹24-55 LPA",
+        "location": "Pune, India",
+        "competencies": [
+          "python",
+          "golang",
+          "aws",
+          "databases",
+          "devops",
+          "security"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s degree",
+          "Hands-on with Cybersecurity, Distributed Systems, Statistical Analysis & A/B Testing, Go, Microservices and PostgreSQL",
+          "Nice to have: Data Structures & Algorithms, Real-Time Analytics, Big Data Technologies and Apache Spark"
+        ]
+      },
+      {
+        "title": "Sr. Software Developer - Observability Tracing (Hybrid)",
+        "level": "Senior",
+        "experienceLevel": "8+ years",
+        "desc": "Sr. Software Developer - Observability Tracing (Hybrid) at CrowdStrike (India) (Pune, India). The posting centres on Prometheus, Cybersecurity, Distributed Systems and Statistical Analysis & A/B Testing, plus 10 more skills. It asks for 8+ years of experience.",
+        "compensation": "₹24-55 LPA",
+        "location": "Pune, India",
+        "competencies": [
+          "python",
+          "aws",
+          "kubernetes",
+          "devops",
+          "security",
+          "concurrency"
+        ],
+        "requiredQualifications": [
+          "8+ years of relevant experience",
+          "Hands-on with Prometheus, Cybersecurity, Distributed Systems, Statistical Analysis & A/B Testing, Distributed Tracing and Microservices",
+          "Nice to have: Site Reliability Engineering and Continuous Delivery"
+        ]
+      },
+      {
+        "title": "Sr. Salesforce Developer",
+        "level": "Senior",
+        "experienceLevel": "Senior",
+        "desc": "Sr. Salesforce Developer at CrowdStrike (India) (Pune, India). The posting centres on Cybersecurity, Distributed Systems, Statistical Analysis & A/B Testing and Unit Testing, plus 4 more skills.",
+        "compensation": "₹24-55 LPA",
+        "location": "Pune, India",
+        "competencies": [
+          "typescript",
+          "devops",
+          "security",
+          "concurrency",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Hands-on with Cybersecurity, Distributed Systems, Statistical Analysis & A/B Testing, Unit Testing, JavaScript and Git"
+        ]
+      },
+      {
+        "title": "Implementation Engineer - Identity Threat Detection & Response (Remote, IND)",
+        "level": "Mid-Level",
+        "experienceLevel": "2+ years",
+        "desc": "Implementation Engineer - Identity Threat Detection & Response (Remote, IND) at CrowdStrike (India) (remote, open to India). The posting centres on Cybersecurity, Distributed Systems, Statistical Analysis & A/B Testing and AWS, plus 3 more skills. It asks for 2+ years of experience.",
+        "compensation": "₹24-55 LPA",
+        "location": "Remote, India",
+        "competencies": [
+          "python",
+          "aws",
+          "security",
+          "concurrency",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "2+ years of relevant experience",
+          "Hands-on with Cybersecurity, Distributed Systems, Statistical Analysis & A/B Testing, AWS, GCP and Azure",
+          "Nice to have: Python"
+        ]
+      },
+      {
+        "title": "Engineer III - Cloud",
+        "level": "Senior",
+        "experienceLevel": "6+ years",
+        "desc": "Engineer III - Cloud at CrowdStrike (India) (Pune, India). The posting centres on Cybersecurity, Distributed Systems, Statistical Analysis & A/B Testing and Go, plus 11 more skills. It asks for 6+ years of experience and a master's degree.",
+        "compensation": "₹24-55 LPA",
+        "location": "Pune, India",
+        "competencies": [
+          "golang",
+          "aws",
+          "kubernetes",
+          "ml",
+          "databases",
+          "security"
+        ],
+        "requiredQualifications": [
+          "6+ years of relevant experience",
+          "Master’s degree",
+          "Hands-on with Cybersecurity, Distributed Systems, Statistical Analysis & A/B Testing, Go, Microservices and System Design",
+          "Nice to have: C++ and Security Compliance"
+        ]
+      },
+      {
+        "title": "Engineer III - Cloud",
+        "level": "Senior",
+        "experienceLevel": "6+ years",
+        "desc": "Engineer III - Cloud at CrowdStrike (India) (Pune, India). The posting centres on Cybersecurity, Distributed Systems, Statistical Analysis & A/B Testing and Microservices, plus 10 more skills. It asks for 6+ years of experience and a bachelor's or master's degree.",
+        "compensation": "₹24-55 LPA",
+        "location": "Pune, India",
+        "competencies": [
+          "python",
+          "golang",
+          "aws",
+          "databases",
+          "devops",
+          "security"
+        ],
+        "requiredQualifications": [
+          "6+ years of relevant experience",
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Cybersecurity, Distributed Systems, Statistical Analysis & A/B Testing, Microservices, System Design and AWS",
+          "Nice to have: Azure and GCP"
+        ]
+      },
+      {
+        "title": "Platform Professional Services Senior Consultant - NGSIEM (Remote, IND)",
+        "level": "Senior",
+        "experienceLevel": "7+ years",
+        "desc": "Platform Professional Services Senior Consultant - NGSIEM (Remote, IND) at CrowdStrike (India) (remote, open to India). The posting centres on Cybersecurity, Distributed Systems, Statistical Analysis & A/B Testing and Grafana, plus 9 more skills. It asks for 7+ years of experience.",
+        "compensation": "₹24-55 LPA",
+        "location": "Remote, India",
+        "competencies": [
+          "python",
+          "typescript",
+          "aws",
+          "devops",
+          "security",
+          "concurrency"
+        ],
+        "requiredQualifications": [
+          "7+ years of relevant experience",
+          "Hands-on with Cybersecurity, Distributed Systems, Statistical Analysis & A/B Testing, Grafana, Python and JavaScript",
+          "Nice to have: Scalable Logging & Monitoring and Postman"
+        ]
+      },
+      {
+        "title": "Full Stack Engineer III",
+        "level": "Senior",
+        "experienceLevel": "5+ years",
+        "desc": "Full Stack Engineer III at CrowdStrike (India) (Bengaluru, India). The posting centres on Cybersecurity, Distributed Systems, Statistical Analysis & A/B Testing and Machine Learning, plus 11 more skills. It asks for 5+ years of experience.",
+        "compensation": "₹24-55 LPA",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "python",
+          "golang",
+          "react",
+          "aws",
+          "kubernetes",
+          "ml"
+        ],
+        "requiredQualifications": [
+          "5+ years of relevant experience",
+          "Hands-on with Cybersecurity, Distributed Systems, Statistical Analysis & A/B Testing, Machine Learning, React and Next.js",
+          "Nice to have: Microservices, Python, SQL, Jenkins and Linux"
+        ]
+      },
+      {
+        "title": "Platform Professional Services Senior Consultant - Cloud (IND Remote)",
+        "level": "Senior",
+        "experienceLevel": "8+ years",
+        "desc": "Platform Professional Services Senior Consultant - Cloud (IND Remote) at CrowdStrike (India) (Pune, India). The posting centres on Cybersecurity, Distributed Systems, Statistical Analysis & A/B Testing and Ansible, plus 11 more skills. It asks for 8+ years of experience.",
+        "compensation": "₹24-55 LPA",
+        "location": "Pune, India",
+        "competencies": [
+          "python",
+          "aws",
+          "kubernetes",
+          "devops",
+          "security",
+          "concurrency"
+        ],
+        "requiredQualifications": [
+          "8+ years of relevant experience",
+          "Hands-on with Cybersecurity, Distributed Systems, Statistical Analysis & A/B Testing, Ansible, CI/CD Pipelines and Docker",
+          "Nice to have: EKS, Serverless and Jenkins"
+        ]
+      },
+      {
+        "title": "Engineer II - Virtualization (Shift 8AM - 5PM IST) (Remote, IND)",
+        "level": "Mid-Level",
+        "experienceLevel": "Mid-Level",
+        "desc": "Engineer II - Virtualization (Shift 8AM - 5PM IST) (Remote, IND) at CrowdStrike (India) (remote, open to India). The posting centres on Cybersecurity, Distributed Systems, Statistical Analysis & A/B Testing and Linux, plus 6 more skills. It asks for a bachelor's degree.",
+        "compensation": "₹24-55 LPA",
+        "location": "Remote, India",
+        "competencies": [
+          "python",
+          "kubernetes",
+          "devops",
+          "security",
+          "concurrency",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s degree",
+          "Hands-on with Cybersecurity, Distributed Systems, Statistical Analysis & A/B Testing, Linux, Python and Docker",
+          "Nice to have: Networking Protocols, Prometheus, Grafana, CI/CD Pipelines and GitLab CI"
         ]
       }
     ]
@@ -56503,7 +57844,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹20-48 LPA",
-    "openRoles": 48,
+    "openRoles": 47,
     "depth": "deep",
     "roles": [
       {
@@ -57082,26 +58423,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         ]
       },
       {
-        "title": "Senior Software Development Engineer",
-        "level": "Senior",
-        "experienceLevel": "5+ years",
-        "desc": "Senior Software Development Engineer at Zscaler (India), IT Data Strategy (Bangalore, IND). The posting centres on Machine Learning, Python, Object-Oriented Design and Natural Language Processing, plus 7 more skills. It asks for 5+ years of experience.",
-        "compensation": "₹20-48 LPA",
-        "location": "Bangalore, IND",
-        "competencies": [
-          "python",
-          "aws",
-          "kubernetes",
-          "ml",
-          "databases",
-          "devops"
-        ],
-        "requiredQualifications": [
-          "5+ years of relevant experience",
-          "Hands-on with Machine Learning, Python, Object-Oriented Design, Natural Language Processing, Generative AI and AWS"
-        ]
-      },
-      {
         "title": "Senior Staff Software Development Engineer",
         "level": "Lead / Staff",
         "experienceLevel": "5–8 years",
@@ -57125,6 +58446,25 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Senior Staff Software Development Engineer",
         "level": "Lead / Staff",
+        "experienceLevel": "8+ years",
+        "desc": "Senior Staff Software Development Engineer at Zscaler (India), Zero Trust Exchange (Bangalore, IND). The posting centres on Cybersecurity, C, C++ and Linux, plus 7 more skills. It asks for 8+ years of experience.",
+        "compensation": "₹20-48 LPA",
+        "location": "Bangalore, IND",
+        "competencies": [
+          "kubernetes",
+          "ml",
+          "security",
+          "concurrency",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "8+ years of relevant experience",
+          "Hands-on with Cybersecurity, C, C++, Linux, Distributed Systems and Machine Learning"
+        ]
+      },
+      {
+        "title": "Senior Staff Software Development Engineer",
+        "level": "Lead / Staff",
         "experienceLevel": "10+ years",
         "desc": "Senior Staff Software Development Engineer at Zscaler (India), Zero Trust Exchange (Bangalore, IND). The posting centres on Cloud Architecture, Machine Learning, Go and Java, plus 4 more skills. It asks for 10+ years of experience.",
         "compensation": "₹20-48 LPA",
@@ -57140,25 +58480,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "requiredQualifications": [
           "10+ years of relevant experience",
           "Hands-on with Cloud Architecture, Machine Learning, Go, Java, C++ and Rust"
-        ]
-      },
-      {
-        "title": "Senior Staff Software Development Engineer",
-        "level": "Lead / Staff",
-        "experienceLevel": "8+ years",
-        "desc": "Senior Staff Software Development Engineer at Zscaler (India), Zero Trust Exchange (Bangalore, IND). The posting centres on Cybersecurity, C, C++ and Linux, plus 7 more skills. It asks for 8+ years of experience.",
-        "compensation": "₹20-48 LPA",
-        "location": "Bangalore, IND",
-        "competencies": [
-          "kubernetes",
-          "ml",
-          "security",
-          "concurrency",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "8+ years of relevant experience",
-          "Hands-on with Cybersecurity, C, C++, Linux, Distributed Systems and Machine Learning"
         ]
       },
       {
@@ -57290,25 +58611,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
       {
         "title": "Sr. Staff Software Development Engineer",
         "level": "Lead / Staff",
-        "experienceLevel": "Lead / Staff",
-        "desc": "Sr. Staff Software Development Engineer at Zscaler (India), Zero Trust Exchange (Bangalore, IND). The posting centres on AWS, OAuth2 & JWT, Machine Learning and Java, plus 4 more skills.",
-        "compensation": "₹20-48 LPA",
-        "location": "Bangalore, IND",
-        "competencies": [
-          "java",
-          "aws",
-          "kubernetes",
-          "ml",
-          "security",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Hands-on with AWS, OAuth2 & JWT, Machine Learning, Java, Object-Oriented Programming and Spring Boot"
-        ]
-      },
-      {
-        "title": "Sr. Staff Software Development Engineer",
-        "level": "Lead / Staff",
         "experienceLevel": "5+ years",
         "desc": "Sr. Staff Software Development Engineer at Zscaler (India), Zero Trust Exchange (Bangalore, IND). The posting centres on Distributed Systems, Ansible, Machine Learning and Python, plus 5 more skills. It asks for 5+ years of experience.",
         "compensation": "₹20-48 LPA",
@@ -57343,6 +58645,25 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         ],
         "requiredQualifications": [
           "Hands-on with Microservices, Unit Testing, Docker, Kubernetes, Prometheus and Grafana"
+        ]
+      },
+      {
+        "title": "Sr. Staff Software Development Engineer",
+        "level": "Lead / Staff",
+        "experienceLevel": "Lead / Staff",
+        "desc": "Sr. Staff Software Development Engineer at Zscaler (India), Zero Trust Exchange (Bangalore, IND). The posting centres on AWS, OAuth2 & JWT, Machine Learning and Java, plus 4 more skills.",
+        "compensation": "₹20-48 LPA",
+        "location": "Bangalore, IND",
+        "competencies": [
+          "java",
+          "aws",
+          "kubernetes",
+          "ml",
+          "security",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Hands-on with AWS, OAuth2 & JWT, Machine Learning, Java, Object-Oriented Programming and Spring Boot"
         ]
       },
       {
@@ -59826,7 +61147,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "dataStatus": "sourced",
     "sourceUrl": "https://paytm.com/careers",
     "avgPackage": "₹14-38 LPA",
-    "openRoles": 11,
+    "openRoles": 10,
     "depth": "deep",
     "roles": [
       {
@@ -59923,21 +61244,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "requiredQualifications": [
           "8–10 years of relevant experience",
           "Hands-on with Grafana, SQL, Database Indexing & Query Tuning, Big Data Technologies, Python and Pandas"
-        ]
-      },
-      {
-        "title": "Area Collection Manager - Manager - Lending Collections (Frontend)",
-        "level": "Manager",
-        "experienceLevel": "Manager",
-        "desc": "Area Collection Manager - Manager - Lending Collections (Frontend) at Paytm, Lending Collections (Delhi-NCR). The posting centres on gRPC.",
-        "compensation": "₹14-38 LPA",
-        "location": "Delhi-NCR",
-        "competencies": [
-          "systemdesign",
-          "dsa"
-        ],
-        "requiredQualifications": [
-          "Hands-on with gRPC"
         ]
       },
       {
@@ -62127,7 +63433,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "openRoles": 25,
+    "openRoles": 27,
     "depth": "standard",
     "roles": [
       {
@@ -62177,6 +63483,42 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "Working knowledge of SQL & Data Extraction, Machine Learning Algorithms, Python and machine learning",
           "Strong statistics, experiment design and SQL",
           "A degree in computer science or a related field, or equivalent project work"
+        ]
+      },
+      {
+        "title": "Senior Software Test Engineer",
+        "level": "Senior",
+        "experienceLevel": "Senior",
+        "desc": "Senior Software Test Engineer at NielsenIQ India Private Limited (Pune, MH, India). The posting centres on End-to-End Testing, CI/CD Pipelines, System Design and JavaScript, plus 11 more skills.",
+        "location": "Pune, MH, India",
+        "competencies": [
+          "java",
+          "python",
+          "typescript",
+          "aws",
+          "ml",
+          "devops"
+        ],
+        "requiredQualifications": [
+          "Hands-on with End-to-End Testing, CI/CD Pipelines, System Design, JavaScript, TypeScript and Python"
+        ]
+      },
+      {
+        "title": "Senior Software Engineer - Fullstack (Java AND React)",
+        "level": "Senior",
+        "experienceLevel": "6+ years",
+        "desc": "Senior Software Engineer - Fullstack (Java AND React) at NielsenIQ India Private Limited (Pune, MH, India). The posting centres on Java, Big Data Technologies, React and Spring Boot, plus 10 more skills. It asks for 6+ years of experience.",
+        "location": "Pune, MH, India",
+        "competencies": [
+          "java",
+          "react",
+          "aws",
+          "databases",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "6+ years of relevant experience",
+          "Hands-on with Java, Big Data Technologies, React, Spring Boot, MongoDB and PostgreSQL"
         ]
       },
       {
@@ -63306,7 +64648,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "openRoles": 1,
+    "openRoles": 10,
     "depth": "standard",
     "roles": [
       {
@@ -63333,6 +64675,167 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "Working knowledge of Core Java or Python or C++, SQL & Database Fundamentals, REST APIs & Web Services and Java",
           "Strong data structures, algorithms and system design fundamentals",
           "A degree in computer science or a related field, or equivalent project work"
+        ]
+      },
+      {
+        "title": "Associate Engineer - Edge AI",
+        "level": "Entry / Fresher",
+        "experienceLevel": "1–3 years",
+        "desc": "Associate Engineer - Edge AI at Aptiv Components India Private Limited (Bengaluru, India). The posting centres on Rust, Prometheus, CI/CD Pipelines and gRPC, plus 5 more skills. It asks for 1–3 years of experience.",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "python",
+          "aws",
+          "ml",
+          "devops",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "1–3 years of relevant experience",
+          "Hands-on with Rust, Prometheus, CI/CD Pipelines, gRPC, Machine Learning and Python",
+          "Nice to have: PyTorch, Generative AI, AWS, GCP and Azure"
+        ]
+      },
+      {
+        "title": "Associate Quality Control Engineer",
+        "level": "Entry / Fresher",
+        "experienceLevel": "Entry / Fresher",
+        "desc": "Associate Quality Control Engineer at Aptiv Components India Private Limited (Chennai, India). The posting centres on Data Encryption & SSL/TLS.",
+        "location": "Chennai, India",
+        "competencies": [
+          "systemdesign",
+          "dsa"
+        ],
+        "requiredQualifications": [
+          "Hands-on with Data Encryption & SSL/TLS"
+        ]
+      },
+      {
+        "title": "Senior Engineer - Software - AUTOSAR (International Work Timings - 6 PM IST to 3 AM IST)",
+        "level": "Senior",
+        "experienceLevel": "6–8 years",
+        "desc": "Senior Engineer - Software - AUTOSAR (International Work Timings - 6 PM IST to 3 AM IST) at Aptiv Components India Private Limited (Bengaluru, India). The posting centres on Cybersecurity. It asks for 6–8 years of experience and a bachelor's or master's degree.",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "security",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "6–8 years of relevant experience",
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Cybersecurity"
+        ]
+      },
+      {
+        "title": "Software Architect - AUTOSAR / ADAS (International Timings - 6 PM to 3 AM)",
+        "level": "Lead / Staff",
+        "experienceLevel": "14+ years",
+        "desc": "Software Architect - AUTOSAR / ADAS (International Timings - 6 PM to 3 AM) at Aptiv Components India Private Limited (Bengaluru, India). The posting centres on System Design, Linux, Cybersecurity and State Management, plus 4 more skills. It asks for 14+ years of experience and a bachelor's or master's degree.",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "devops",
+          "security",
+          "concurrency",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "14+ years of relevant experience",
+          "Bachelor’s or Master’s degree",
+          "Hands-on with System Design, Linux, Cybersecurity, State Management, Linux Kernel & Systems Programming and C++",
+          "Nice to have: Microservices and Distributed Systems"
+        ]
+      },
+      {
+        "title": "Lead Test Development Engineer",
+        "level": "Lead / Staff",
+        "experienceLevel": "Lead / Staff",
+        "desc": "Lead Test Development Engineer at Aptiv Components India Private Limited (Chennai, India). The posting centres on C++ and C.",
+        "location": "Chennai, India",
+        "competencies": [
+          "systemdesign",
+          "dsa"
+        ],
+        "requiredQualifications": [
+          "Hands-on with C++ and C"
+        ]
+      },
+      {
+        "title": "Senior Engineer - Software AUTOSAR (International Work Timings - 6 PM IST to 3 AM IST)",
+        "level": "Senior",
+        "experienceLevel": "6–8 years",
+        "desc": "Senior Engineer - Software AUTOSAR (International Work Timings - 6 PM IST to 3 AM IST) at Aptiv Components India Private Limited (Bengaluru, India). The posting centres on Cybersecurity. It asks for 6–8 years of experience and a bachelor's or master's degree.",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "security",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "6–8 years of relevant experience",
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Cybersecurity"
+        ]
+      },
+      {
+        "title": "Senior Engineer - Software AUTOSAR (International Work Timings - 6 PM IST to 3 AM IST)",
+        "level": "Senior",
+        "experienceLevel": "8–12 years",
+        "desc": "Senior Engineer - Software AUTOSAR (International Work Timings - 6 PM IST to 3 AM IST) at Aptiv Components India Private Limited (Bengaluru, India). The posting centres on C, Jira and Jira & Agile. It asks for 8–12 years of experience and a bachelor's or master's degree.",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "systemdesign",
+          "dsa"
+        ],
+        "requiredQualifications": [
+          "8–12 years of relevant experience",
+          "Bachelor’s or Master’s degree",
+          "Hands-on with C, Jira and Jira & Agile"
+        ]
+      },
+      {
+        "title": "Customer Advanced Quality Engineer",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
+        "desc": "Customer Advanced Quality Engineer at Aptiv Components India Private Limited (Chennai, India). The posting centres on Operating Systems.",
+        "location": "Chennai, India",
+        "competencies": [
+          "systemdesign",
+          "dsa"
+        ],
+        "requiredQualifications": [
+          "Hands-on with Operating Systems"
+        ]
+      },
+      {
+        "title": "Senior Engineer - NextGen OS V&V Test",
+        "level": "Senior",
+        "experienceLevel": "5+ years",
+        "desc": "Senior Engineer - NextGen OS V&V Test at Aptiv Components India Private Limited (Bengaluru, India). The posting centres on Operating Systems, CI/CD Pipelines, Python and C, plus 3 more skills. It asks for 5+ years of experience and a bachelor's or master's degree.",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "python",
+          "devops",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "5+ years of relevant experience",
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Operating Systems, CI/CD Pipelines, Python, C, C++ and Jira & Agile"
+        ]
+      },
+      {
+        "title": "Advance Software Engineer",
+        "level": "Senior",
+        "experienceLevel": "5–8 years",
+        "desc": "Advance Software Engineer at Aptiv Components India Private Limited (Bengaluru, India). The posting centres on C. It asks for 5–8 years of experience and a bachelor's or master's degree.",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "systemdesign",
+          "dsa"
+        ],
+        "requiredQualifications": [
+          "5–8 years of relevant experience",
+          "Bachelor’s or Master’s degree",
+          "Hands-on with C"
         ]
       }
     ]
@@ -64534,7 +66037,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "openRoles": 2,
+    "openRoles": 10,
     "depth": "standard",
     "roles": [
       {
@@ -64583,6 +66086,170 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "Working knowledge of CI/CD Pipeline Integration and Python",
           "Good grasp of testing methods and at least one automation framework",
           "A degree in computer science or a related field, or equivalent project work"
+        ]
+      },
+      {
+        "title": "Technical Product Support (TPS) Engineer I",
+        "level": "Entry / Fresher",
+        "experienceLevel": "Entry / Fresher",
+        "desc": "Technical Product Support (TPS) Engineer I at Applied Materials India Private Limited (Bengaluru, India). The posting centres on Root Cause Analysis & Debugging.",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "systemdesign",
+          "dsa"
+        ],
+        "requiredQualifications": [
+          "Hands-on with Root Cause Analysis & Debugging"
+        ]
+      },
+      {
+        "title": "Java Tech Lead",
+        "level": "Lead / Staff",
+        "experienceLevel": "7–10 years",
+        "desc": "Java Tech Lead at Applied Materials India Private Limited (Bengaluru, India). The posting centres on Java, Machine Learning, CI/CD Pipelines and Data Structures, plus 4 more skills. It asks for 7–10 years of experience and a bachelor's degree.",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "java",
+          "ml",
+          "devops",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "7–10 years of relevant experience",
+          "Bachelor’s degree",
+          "Hands-on with Java, Machine Learning, CI/CD Pipelines, Data Structures, Technical Leadership & Mentorship and Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Java Tech Lead",
+        "level": "Lead / Staff",
+        "experienceLevel": "7–10 years",
+        "desc": "Java Tech Lead at Applied Materials India Private Limited (Bengaluru, India). The posting centres on Java, Machine Learning, CI/CD Pipelines and Data Structures, plus 4 more skills. It asks for 7–10 years of experience and a bachelor's degree.",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "java",
+          "ml",
+          "devops",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "7–10 years of relevant experience",
+          "Bachelor’s degree",
+          "Hands-on with Java, Machine Learning, CI/CD Pipelines, Data Structures, Technical Leadership & Mentorship and Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Java Tech Lead",
+        "level": "Lead / Staff",
+        "experienceLevel": "Lead / Staff",
+        "desc": "Java Tech Lead at Applied Materials India Private Limited (Bengaluru, India). The posting centres on Java, Distributed Systems, Technical Leadership & Mentorship and Computer Science Fundamentals.",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "java",
+          "concurrency",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Hands-on with Java, Distributed Systems, Technical Leadership & Mentorship and Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Java Tech Lead",
+        "level": "Lead / Staff",
+        "experienceLevel": "7–10 years",
+        "desc": "Java Tech Lead at Applied Materials India Private Limited (Bengaluru, India). The posting centres on Java, CI/CD Pipelines, Data Structures and Technical Leadership & Mentorship, plus 3 more skills. It asks for 7–10 years of experience and a bachelor's degree.",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "java",
+          "devops",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "7–10 years of relevant experience",
+          "Bachelor’s degree",
+          "Hands-on with Java, CI/CD Pipelines, Data Structures, Technical Leadership & Mentorship, Computer Science Fundamentals and Jira & Agile"
+        ]
+      },
+      {
+        "title": "Java Tech Lead",
+        "level": "Lead / Staff",
+        "experienceLevel": "7–10 years",
+        "desc": "Java Tech Lead at Applied Materials India Private Limited (Bengaluru, India). The posting centres on Java, CI/CD Pipelines, Data Structures and Technical Leadership & Mentorship, plus 3 more skills. It asks for 7–10 years of experience and a bachelor's degree.",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "java",
+          "devops",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "7–10 years of relevant experience",
+          "Bachelor’s degree",
+          "Hands-on with Java, CI/CD Pipelines, Data Structures, Technical Leadership & Mentorship, Computer Science Fundamentals and Jira & Agile"
+        ]
+      },
+      {
+        "title": "Full Stack Developer",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
+        "desc": "Full Stack Developer at Applied Materials India Private Limited (Chennai, India). The posting centres on Angular, JavaScript, HTML5 and CSS3, plus 5 more skills.",
+        "location": "Chennai, India",
+        "competencies": [
+          "python",
+          "react",
+          "typescript",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Hands-on with Angular, JavaScript, HTML5, CSS3, C# and Python"
+        ]
+      },
+      {
+        "title": "C# Developer",
+        "level": "Senior",
+        "experienceLevel": "6–10 years",
+        "desc": "C# Developer at Applied Materials India Private Limited (Chennai, India). The posting centres on C#, Machine Learning, C++ and .NET, plus 5 more skills. It asks for 6–10 years of experience and a bachelor's degree.",
+        "location": "Chennai, India",
+        "competencies": [
+          "ml",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "6–10 years of relevant experience",
+          "Bachelor’s degree",
+          "Hands-on with C#, Machine Learning, C++, .NET, Operating Systems and Algorithms"
+        ]
+      },
+      {
+        "title": "Algorithm Developer",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
+        "desc": "Algorithm Developer at Applied Materials India Private Limited (Bengaluru, India). The posting centres on Python, C++, Natural Language Processing and ETL Pipelines, plus 11 more skills.",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "python",
+          "aws",
+          "ml",
+          "databases",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Hands-on with Python, C++, Natural Language Processing, ETL Pipelines, Azure and Pandas",
+          "Nice to have: MLOps"
+        ]
+      },
+      {
+        "title": "Electrical Engineer",
+        "level": "Mid-Level",
+        "experienceLevel": "2–4 years",
+        "desc": "Electrical Engineer at Applied Materials India Private Limited (Bengaluru, India). The posting centres on Monorepo Tooling and Linux Kernel & Systems Programming. It asks for 2–4 years of experience.",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "systemdesign",
+          "dsa"
+        ],
+        "requiredQualifications": [
+          "2–4 years of relevant experience",
+          "Hands-on with Monorepo Tooling and Linux Kernel & Systems Programming"
         ]
       }
     ]
@@ -64650,6 +66317,26 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         ]
       },
       {
+        "title": "Principal Engineer, Data Analytics Engineering",
+        "level": "Lead / Staff",
+        "experienceLevel": "Lead / Staff",
+        "desc": "Principal Engineer, Data Analytics Engineering at SanDisk India Device Design Centre Private Limited, Information Technology (Bengaluru, KA, India). The posting centres on Grafana, Python, CI/CD Pipelines and System Design, plus 11 more skills. It asks for a bachelor's or master's degree.",
+        "location": "Bengaluru, KA, India",
+        "competencies": [
+          "python",
+          "aws",
+          "kubernetes",
+          "databases",
+          "devops",
+          "concurrency"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Grafana, Python, CI/CD Pipelines, System Design, Real-Time Analytics and Distributed Systems",
+          "Nice to have: AWS, GCP, Azure, Apache Spark and Unit Testing"
+        ]
+      },
+      {
         "title": "Data Platform Technical Leader /Technologist, Data Analytics Engineering",
         "level": "Unspecified",
         "experienceLevel": "Unspecified",
@@ -64707,27 +66394,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "10+ years of relevant experience",
           "Bachelor’s or Master’s degree",
           "Hands-on with Generative AI, Python, FastAPI, REST APIs, Microservices and Natural Language Processing"
-        ]
-      },
-      {
-        "title": "Software Engineer, Manufacturing Technologies /Senior Engineer, Software Development Engineering (Apps)",
-        "level": "Senior",
-        "experienceLevel": "2+ years",
-        "desc": "Software Engineer, Manufacturing Technologies /Senior Engineer, Software Development Engineering (Apps) at SanDisk India Device Design Centre Private Limited, Information Technology (Bengaluru, KA, India). The posting centres on CI/CD Pipelines, Git, Docker and C++, plus 7 more skills. It asks for 2+ years of experience and a bachelor's or master's degree.",
-        "location": "Bengaluru, KA, India",
-        "competencies": [
-          "java",
-          "python",
-          "kubernetes",
-          "databases",
-          "devops",
-          "concurrency"
-        ],
-        "requiredQualifications": [
-          "2+ years of relevant experience",
-          "Bachelor’s or Master’s degree",
-          "Hands-on with CI/CD Pipelines, Git, Docker, C++, C# and Java",
-          "Nice to have: Linux, Kafka, RabbitMQ, Integration Testing and Prometheus"
         ]
       },
       {
@@ -66213,7 +67879,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "openRoles": 2,
+    "openRoles": 8,
     "depth": "deep",
     "roles": [
       {
@@ -66256,6 +67922,134 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "requiredQualifications": [
           "Bachelor or Master degree in VLSI Design, Electronics Engineering, or allied field",
           "Strong grasp of digital design concepts, synchronous state machines, and timing constraints"
+        ]
+      },
+      {
+        "title": "Staff Engineer, Design Verification Engineering",
+        "level": "Lead / Staff",
+        "experienceLevel": "8+ years",
+        "desc": "Staff Engineer, Design Verification Engineering at Analog Devices India Product Development Private Limited (Bengaluru, India). The posting centres on Computer Science Fundamentals. It asks for 8+ years of experience and a bachelor's degree.",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "systemdesign",
+          "dsa"
+        ],
+        "requiredQualifications": [
+          "8+ years of relevant experience",
+          "Bachelor’s degree",
+          "Hands-on with Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Principal PM ,Engineer",
+        "level": "Lead / Staff",
+        "experienceLevel": "15+ years",
+        "desc": "Principal PM ,Engineer at Analog Devices India Product Development Private Limited (Bengaluru, India). The posting centres on System Design and Jira. It asks for 15+ years of experience and a master's degree.",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "systemdesign",
+          "dsa"
+        ],
+        "requiredQualifications": [
+          "15+ years of relevant experience",
+          "Master’s degree",
+          "Hands-on with System Design and Jira"
+        ]
+      },
+      {
+        "title": "staff engineer",
+        "level": "Lead / Staff",
+        "experienceLevel": "7+ years",
+        "desc": "staff engineer at Analog Devices India Product Development Private Limited (Bengaluru, India). The posting centres on CI/CD Pipelines and Git. It asks for 7+ years of experience and a bachelor's or master's degree.",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "devops",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "7+ years of relevant experience",
+          "Bachelor’s or Master’s degree",
+          "Hands-on with CI/CD Pipelines and Git"
+        ]
+      },
+      {
+        "title": "Design Evaluation Engineer",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
+        "desc": "Design Evaluation Engineer at Analog Devices India Product Development Private Limited (Hyderabad, India). The posting centres on Python.",
+        "location": "Hyderabad, India",
+        "competencies": [
+          "python",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Hands-on with Python"
+        ]
+      },
+      {
+        "title": "Senior Engineer, Software Validation",
+        "level": "Senior",
+        "experienceLevel": "4+ years",
+        "desc": "Senior Engineer, Software Validation at Analog Devices India Product Development Private Limited (Bengaluru, India). The posting centres on Linux, CI/CD Pipelines, C++ and Git, plus 1 more skill. It asks for 4+ years of experience and a bachelor's or master's degree.",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "devops",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "4+ years of relevant experience",
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Linux, CI/CD Pipelines, C++, Git and Jenkins"
+        ]
+      },
+      {
+        "title": "Senior SW engineer",
+        "level": "Senior",
+        "experienceLevel": "5+ years",
+        "desc": "Senior SW engineer at Analog Devices India Product Development Private Limited (Bengaluru, India). The posting centres on System Design, CI/CD Pipelines and Git. It asks for 5+ years of experience and a master's degree.",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "devops",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "5+ years of relevant experience",
+          "Master’s degree",
+          "Hands-on with System Design, CI/CD Pipelines and Git"
+        ]
+      },
+      {
+        "title": "Senior Network Security Engineer",
+        "level": "Senior",
+        "experienceLevel": "Senior",
+        "desc": "Senior Network Security Engineer at Analog Devices India Product Development Private Limited (Bengaluru, India). The posting centres on Networking Protocols, AWS, Azure and GCP, plus 1 more skill.",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "python",
+          "aws",
+          "devops",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Hands-on with Networking Protocols, AWS, Azure, GCP and Root Cause Analysis & Debugging",
+          "Nice to have: Prisma, Python, Shell Scripting and Terraform"
+        ]
+      },
+      {
+        "title": "Staff Engineer, Systems Design/Architecture Engineering",
+        "level": "Lead / Staff",
+        "experienceLevel": "4+ years",
+        "desc": "Staff Engineer, Systems Design/Architecture Engineering at Analog Devices India Product Development Private Limited (Bengaluru, Gandhinagar, India). The posting centres on CI/CD Pipelines, C, C++ and Linux, plus 7 more skills. It asks for 4+ years of experience and a bachelor's or master's degree.",
+        "location": "Bengaluru, Gandhinagar, India",
+        "competencies": [
+          "python",
+          "devops",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "4+ years of relevant experience",
+          "Bachelor’s or Master’s degree",
+          "Hands-on with CI/CD Pipelines, C, C++, Linux, Python and Git"
         ]
       }
     ]

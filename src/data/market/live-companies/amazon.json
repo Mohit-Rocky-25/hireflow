@@ -7,11 +7,12 @@
   "sector": "E-commerce / Cloud",
   "headquarters": "Seattle, WA",
   "website": "https://amazon.jobs/en/job_categories/software-development",
-  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
-  "liveRoleCount": 77,
-  "boardRoleCount": 657,
+  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
+  "liveRoleCount": 80,
+  "boardRoleCount": 648,
   "noSkillIds": [
     "amzn-10632566",
+    "amzn-10622218",
     "amzn-10619790",
     "amzn-10618720",
     "amzn-10615347",
@@ -39,6 +40,28 @@
   "status": "verified",
   "confidence": "high",
   "roles": [
+    {
+      "id": "amzn-10627610",
+      "title": "Data Center Security Intern, Data Center Security",
+      "level": "Intern",
+      "location": "Mumbai, India",
+      "workplaceType": "unspecified",
+      "department": "Operations, IT, & Support Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10627610/data-center-security-intern-data-center-security",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "2ebcf3a232508c69fadda8b4d6fafa10e6c2556ce5e7320cde1ff8b78685a733",
+      "competencies": [
+        "aws",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
     {
       "id": "amzn-10429234",
       "title": "IT Support Engineer I, Ops Tech Solutions Delivery",
@@ -2466,6 +2489,67 @@
         "Feature Engineering"
       ],
       "preferredSkills": [
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10565065",
+      "title": "Software Development Engineer II, Books Purchase & Payments Experience",
+      "level": "Mid-Level",
+      "location": "Chennai, India",
+      "workplaceType": "unspecified",
+      "department": "Software Development",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10565065/software-development-engineer-ii-books-purchase-payments-experience",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "b13522d01d7b38934c0ff62bc356b47c2c7f96d33c3e99057726e8dd5de45100",
+      "competencies": [
+        "java",
+        "swift",
+        "kotlin",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Android Development",
+        "iOS Development",
+        "Java",
+        "C++",
+        "Object-Oriented Design",
+        "Feature Engineering",
+        "Data Structures",
+        "Algorithms",
+        "Technical Leadership & Mentorship",
+        "Jira & Agile",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10565718",
+      "title": "Software Development Engineer II, Amazon FinAuto - Travel & Events",
+      "level": "Mid-Level",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "Software Development",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10565718/software-development-engineer-ii-amazon-finauto-travel-events",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "fd9d46e9dfda7f4f0f3d93ebeae461b14f4b3c9a3fca0dc5907414d8ec9a1e5d",
+      "competencies": [
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Natural Language Processing",
+        "Generative AI",
+        "Object-Oriented Design",
+        "Feature Engineering",
         "Technical Leadership & Mentorship"
       ],
       "facts": {

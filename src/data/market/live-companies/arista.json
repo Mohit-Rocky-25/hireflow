@@ -7,12 +7,76 @@
   "sector": "Networking",
   "headquarters": "Santa Clara, USA",
   "website": "https://www.arista.com",
-  "lastSyncedAt": "2026-12-22T11:47:54.674Z",
-  "liveRoleCount": 20,
+  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
+  "liveRoleCount": 22,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
   "roles": [
+    {
+      "id": "sr-744000168563206",
+      "title": "Salesforce Support Engineer (Techno Functional)",
+      "level": "Unspecified",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "remote",
+      "department": "Information Technology",
+      "sourceUrl": "https://jobs.smartrecruiters.com/AristaNetworks/744000168563206",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "e3e4673f0bf1c89385b1ed8998a6b059bfaeb0ed5de30d111e70660f0a244a99",
+      "competencies": [
+        "typescript",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Site Reliability Engineering",
+        "OAuth2 & JWT",
+        "JavaScript",
+        "Grafana",
+        "Cross-Functional Collaboration",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Jira"
+      ],
+      "facts": {
+        "degree": "Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000168568008",
+      "title": "Salesforce Support Engineer (Techno Functional)",
+      "level": "Unspecified",
+      "location": "Pune, MH, India",
+      "workplaceType": "unspecified",
+      "department": "Information Technology",
+      "sourceUrl": "https://jobs.smartrecruiters.com/AristaNetworks/744000168568008",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "c28efe6b01d7591bfb3984e858c812a305be5d85812589a763fd1e0f63533d3e",
+      "competencies": [
+        "typescript",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Site Reliability Engineering",
+        "OAuth2 & JWT",
+        "JavaScript",
+        "Grafana",
+        "Cross-Functional Collaboration",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Jira"
+      ],
+      "facts": {
+        "degree": "Master’s degree",
+        "employment": "Full-time"
+      }
+    },
     {
       "id": "sr-744000167379869",
       "title": "FPGA Design Engineer",
