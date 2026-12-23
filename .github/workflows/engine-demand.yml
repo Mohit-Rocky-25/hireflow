@@ -15,36 +15,76 @@ permissions:
   contents: write
 
 jobs:
-  collect:
+  quick:
     runs-on: ubuntu-latest
-    timeout-minutes: 130
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
-        group: [open, enterprise, workday-wd1, workday-wd3, workday-wd5, workday-other, muse, lists]
+        group: [open, enterprise, lists]
     steps:
       - uses: actions/checkout@v4
+        with: { ref: data/engine-demand }
       - uses: actions/setup-node@v4
         with: { node-version: 22.x, cache: npm }
       - run: npm ci
       - run: npx tsx scripts/engine-demand/collect.ts ${{ matrix.group }}
-        env: { BUDGET_MIN: '100' }
+        env: { BUDGET_MIN: '70' }
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'demand-${{ matrix.group }}', path: engine-demand-out, retention-days: 3 }
 
-  save:
-    needs: collect
+  save-quick:
+    needs: quick
     if: always()
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: { ref: data/engine-demand }
       - uses: actions/setup-node@v4
         with: { node-version: 22.x, cache: npm }
       - run: npm ci
       - uses: actions/download-artifact@v4
-        with: { path: parts, pattern: demand-* }
+        with: { path: parts, pattern: 'demand-*' }
       - run: npx tsx scripts/engine-demand/merge.ts parts engine-demand
+        env: { FRESH: '1' }
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add engine-demand
+          git diff --staged --quiet || git commit -m "data(engine): skill demand from public engineering job posts [skip ci]"
+          git push
+
+  # One request every five seconds, one employer at a time.
+  workday:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: data/engine-demand }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22.x, cache: npm }
+      - run: npm ci
+      - run: npx tsx scripts/engine-demand/collect.ts workday-slow
+        env: { BUDGET_MIN: '320', WORKDAY_GAP_MS: '5000', WORKDAY_REST_MIN: '20' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'demand-workday-slow', path: engine-demand-out, retention-days: 3 }
+
+  save-workday:
+    needs: [workday, save-quick]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: data/engine-demand }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22.x, cache: npm }
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with: { path: parts, pattern: 'demand-workday-slow' }
+      - run: npx tsx scripts/engine-demand/merge.ts parts engine-demand
+        env: { FRESH: '' }
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"

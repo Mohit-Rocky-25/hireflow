@@ -68,42 +68,24 @@ async function smartRecruiters(slug: string): Promise<Raw[]> {
   return out;
 }
 
-const MUSE_PLACES = ['Bangalore', 'Pune', 'Hyderabad', 'Chennai', 'Mumbai', 'New Delhi', 'Gurgaon', 'Noida', 'Kolkata', 'Ahmedabad', 'Coimbatore', 'Vadodara', 'Nagpur', 'Jaipur', 'Kochi', 'Indore', 'Chandigarh', 'Mysore', 'Visakhapatnam', 'Bhubaneswar', 'Navi Mumbai', 'Nashik', 'Aurangabad', 'Hosur', 'Thane', 'Faridabad'];
-/** The Muse publishes a documented public API (https://www.themuse.com/developers/api/v2). */
-async function muse() {
-  for (const city of MUSE_PLACES) {
-    let n = 0;
-    try {
-      for (let page = 1; page <= 40 && !late(); page++) {
-        const data = await getJson(`https://www.themuse.com/api/public/jobs?page=${page}&location=${encodeURIComponent(`${city}, India`)}`);
-        for (const j of data.results ?? []) {
-          const place = (j.locations ?? []).map((l: any) => l.name).find((x: string) => /india/i.test(x)) ?? `${city}, India`;
-          if (keep(j.company?.name ?? 'Unknown', 'themuse', { id: `muse-${j.id}`, title: j.name ?? '', location: place, department: (j.categories ?? []).map((c: any) => c.name).join(', '), url: j.refs?.landing_page ?? '', plain: htmlToText(j.contents ?? '') })) n++;
-        }
-        if (page >= (data.page_count ?? 1)) break;
-        await sleep(8000); // the public limit is 500 requests an hour
-      }
-      report.push({ company: `The Muse: ${city}`, kept: n });
-    } catch (e) { report.push({ company: `The Muse: ${city}`, kept: n, error: (e as Error).message }); }
-    save();
-  }
-}
-
 /** Openly licensed skill lists: O*NET (CC BY 4.0, USDOL/ETA) and ESCO (European Commission, free reuse with credit). */
 async function openLists() {
   fs.mkdirSync(`${OUT}/lists`, { recursive: true });
-  for (const f of ['software_skills', 'tools_used', 'occupation_data']) {
+  for (const f of ['software_skills', 'occupation_data']) {
     const res = await fetch(`https://www.onetcenter.org/dl_files/database/db_31_1_csv/${f}.csv`, { headers: { 'User-Agent': UA } }).catch(() => null);
     if (res?.ok) fs.writeFileSync(`${OUT}/lists/onet_${f}.csv`, await res.text());
     report.push({ company: `O*NET ${f}`, kept: res?.ok ? 1 : 0, error: res?.ok ? undefined : `HTTP ${res?.status}` });
   }
   const skills: unknown[] = [];
   try {
-    for (let offset = 0; !late(); offset++) {
-      const page = await getJson(`https://ec.europa.eu/esco/api/search?language=en&type=skill&text=&limit=100&offset=${offset}&full=true`);
+    let failed = 0;
+    for (let offset = 0; offset < 300 && failed < 6 && !late(); offset++) {
+      const page = await getJson(`https://ec.europa.eu/esco/api/search?language=en&type=skill&text=&limit=50&offset=${offset}&full=true`, 2).catch(() => null);
+      if (!page) { failed++; continue; }
+      failed = 0;
       const got = page?._embedded?.results ?? [];
       for (const s of got) skills.push({ name: s.preferredLabel?.en ?? s.title, names: s.alternativeLabel?.en ?? [], type: s._links?.hasSkillType?.[0]?.title, reuse: s._links?.hasReuseLevel?.[0]?.title, uri: s.uri });
-      if (got.length < 100) break;
+      if (got.length === 0) break;
       await sleep(400);
     }
     report.push({ company: 'ESCO', kept: skills.length });
@@ -123,7 +105,7 @@ async function boards(match: (ats: string, slug: string) => boolean) {
       const raw: Raw[] = b.ats === 'smartrecruiters'
         ? await smartRecruiters(b.slug)
         : (ENTERPRISE_ATS as readonly string[]).includes(b.ats)
-          ? await readEnterpriseBoard(b.ats as EnterpriseAts, b.slug, { wanted: (t, l) => wanted(t, l), maxDetails: b.ats === 'workday' ? 70 : 200, maxListed: 600 })
+          ? await readEnterpriseBoard(b.ats as EnterpriseAts, b.slug, { wanted: (t, l) => wanted(t, l), maxDetails: b.ats === 'workday' ? 45 : 200, maxListed: 300 })
           : await fetchRawPostings(b.ats as AtsKind, b.slug);
       let n = 0;
       for (const p of raw) { if (n >= 350) break; if (keep(b.name, b.ats, p)) n++; }
@@ -135,11 +117,10 @@ async function boards(match: (ats: string, slug: string) => boolean) {
 }
 
 const server = (slug: string) => slug.split('/')[1];
-if (group === 'muse') await muse();
-else if (group === 'lists') await openLists();
+if (group === 'lists') await openLists();
 else if (group.startsWith('workday-')) {
   const s = group.slice(8);
-  await boards((a, slug) => a === 'workday' && (s === 'other' ? !['wd1', 'wd3', 'wd5'].includes(server(slug)) : server(slug) === s));
+  await boards((a, slug) => a === 'workday' && (s === 'slow' ? true : s === 'other' ? !['wd1', 'wd3', 'wd5'].includes(server(slug)) : server(slug) === s));
 } else if (group === 'enterprise') await boards((a) => (ENTERPRISE_ATS as readonly string[]).includes(a) && a !== 'workday');
 else await boards((a) => !(ENTERPRISE_ATS as readonly string[]).includes(a));
 save();

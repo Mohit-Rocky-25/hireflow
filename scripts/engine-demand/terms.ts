@@ -46,7 +46,20 @@ export function phrasesIn(line: string): string[] {
 
 const SECTION: Record<string, Tag> = { requirements: 'required', nice: 'preferred', responsibilities: 'duty' };
 
+/** Equal-opportunity, benefits and company-news lines say nothing about the work. */
+const NOT_THE_WORK =
+  /\b(equal (?:employment )?opportunit|gender|race|religio|veteran|sexual orientation|national origin|marital|pregnan|disabilit|accommodation|applicants?|privacy|recruitment (?:agency|fraud)|insurance|perks|paid (?:time|leave)|parental|gratuity|provident|hiring process|please contact|background check|fortune \d|nyse|nasdaq|billion|headquarter|follow us|linkedin|instagram|#li)\b/i;
+const NOISE = new Set(
+  `design engineering development technical technology application applications product products data quality impact day management analytical analysis collaboration engineers engineer deep scale india partner information performance operations
+  processes process documentation ownership architecture focus cross-functional results internal problem-solving designing tools future testing implementation execution reliability projects code leadership infrastructure age systems system color
+  opportunities location interview solutions operate secure innovation mission reporting production employment life adjustment employees standards come hybrid seeking services computer science background career careers contact codes components offices
+  bachelor's bachelor’s master's master’s e.g closely adherence active although background budgets benefits broad range changes commercial concept dedicated drawings effects environments health plan plans report reports timely timelines
+  accuracy accountability align aligning functions function industry leading professional strategic strategy strategies success successful value values vision culture diverse inclusive inclusion integrity feedback issues issue complex decisions priorities requirement
+  bangalore bengaluru pune hyderabad chennai mumbai delhi gurgaon gurugram noida onsite on-site remote`.split(/\s+/),
+);
+
 export function termsOf(text: string): Record<Tag, string[]> {
+  text = text.replace(/&?#x?[0-9a-f]{2,4};?/gi, ' ').replace(/&(?:nbsp|amp);?/gi, ' ');
   const got: Record<Tag, Map<string, string>> = { required: new Map(), preferred: new Map(), duty: new Map(), other: new Map() };
   let kind = 'unknown';
   for (const raw of text.split(/\r?\n/)) {
@@ -58,9 +71,9 @@ export function termsOf(text: string): Record<Tag, string[]> {
       line = head.inline;
       if (!line) continue;
     }
-    if (kind === 'skip' || kind === 'context') continue;
+    if (kind === 'skip' || kind === 'context' || NOT_THE_WORK.test(line)) continue;
     const tag = SECTION[kind] ?? 'other';
-    for (const p of phrasesIn(line)) if (!got[tag].has(p.toLowerCase())) got[tag].set(p.toLowerCase(), p);
+    for (const p of phrasesIn(line)) if (!NOISE.has(p.toLowerCase()) && !got[tag].has(p.toLowerCase())) got[tag].set(p.toLowerCase(), p);
   }
   const list = (m: Map<string, string>) => [...m.values()].sort((a, b) => a.localeCompare(b)).slice(0, 90);
   return { required: list(got.required), preferred: list(got.preferred), duty: list(got.duty), other: list(got.other) };
