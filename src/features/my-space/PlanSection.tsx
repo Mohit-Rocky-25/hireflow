@@ -17,6 +17,7 @@ interface PlanSectionProps {
 export function planItemKindLabel(item: PlanItem): string {
   if (item.kind === 'build_brief') return 'Project (Build Brief)';
   if (item.refId.startsWith('learn:')) return 'Skill to learn';
+  if (item.refId.startsWith('oss-')) return 'Open source';
   if (item.refId.startsWith('manual-')) return 'Added by you';
   return 'Course or program (Opportunities)';
 }
@@ -24,12 +25,20 @@ export function planItemKindLabel(item: PlanItem): string {
 function planItemLink(item: PlanItem): string {
   if (item.kind === 'build_brief') return `/tools/build-briefs?brief=${encodeURIComponent(item.refId)}`;
   if (item.refId.startsWith('learn:')) return `/tools/credential-engine?q=${encodeURIComponent(item.title.replace(/^Learn /, ''))}`;
+  const repo = openSourceRepo(item);
+  if (repo) return `https://github.com/${repo}`;
   return `/tools/credential-engine?q=${encodeURIComponent(item.title)}`;
+}
+
+/** "Contribute to apache/kafka" -> apache/kafka. */
+function openSourceRepo(item: PlanItem): string | null {
+  return item.refId.startsWith('oss-') ? (/^Contribute to ([\w.-]+\/[\w.-]+)$/.exec(item.title)?.[1] ?? null) : null;
 }
 
 function planItemLinkLabel(item: PlanItem): string {
   if (item.kind === 'build_brief') return 'Open brief';
   if (item.refId.startsWith('learn:')) return 'Find a course';
+  if (openSourceRepo(item)) return 'Open on GitHub';
   return 'Open in Opportunities';
 }
 
@@ -231,6 +240,7 @@ export const PlanSection: React.FC<PlanSectionProps> = ({ planItems: propPlanIte
                             <span className="font-semibold text-sm text-[var(--ms-ink)]">{item.title}</span>
                             <Link
                               to={planItemLink(item)}
+                              {...(planItemLink(item).startsWith("https:") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                               className="text-xs font-semibold text-[var(--ms-accent-text)] hover:underline"
                             >
                               {planItemLinkLabel(item)}

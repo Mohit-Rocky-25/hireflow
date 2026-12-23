@@ -2,7 +2,7 @@
 // HireFlow Suite — Career Trajectory Integration Engine (Stage 7.4)
 // Bridges candidate scan / profile to the Career Path Hub,
 // computes market tier positioning (Tier C -> B -> A -> S),
-// identifies cross-tier gaps, and maps actionable bridge briefs.
+// and identifies cross-tier gaps. Projects come from features/suggest, for one job post and one resume.
 // ============================================================
 
 import { CandidateProfile, EvidenceLevel } from '../profile/types';
@@ -17,7 +17,6 @@ export interface CandidateTierStatus {
   readinessScore: number; // 0-100 towards next tier
   tierGaps: string[];
   keyStrengths: string[];
-  recommendedBriefIds: string[];
   summaryStatement: string;
 }
 
@@ -52,7 +51,7 @@ export function resolveCandidateTierStatus(
 /**
  * @deprecated Use `resolveCandidateTierStatus`, which returns `null` when no
  * profile exists. Kept for existing callers that expect a non-null object:
- * with no profile it now returns an EMPTY status (no invented gaps, briefs
+ * with no profile it now returns an EMPTY status (no invented gaps
  * or readiness score) instead of fabricated defaults.
  */
 export function getCandidateTierStatus(profile: CandidateProfile | null): CandidateTierStatus {
@@ -70,7 +69,6 @@ export function emptyTierStatus(): CandidateTierStatus {
     readinessScore: 0,
     tierGaps: [],
     keyStrengths: [],
-    recommendedBriefIds: [],
     summaryStatement: 'Add your resume to see positioning.',
   };
 }
@@ -123,29 +121,24 @@ function computeCandidateTierStatus(profile: CandidateProfile): CandidateTierSta
 
   // Identify specific gaps for the next tier
   const tierGaps: string[] = [];
-  const recommendedBriefIds: string[] = [];
 
   if (nextTier === 'Tier B') {
     if (!hasCoreBackend) tierGaps.push('Production Backend Language (Go / Java / Python)');
     if (!skillNames.includes('postgresql') && !skillNames.includes('sql'))
       tierGaps.push('Relational Database Schema Design (PostgreSQL / SQL)');
     if (!skillNames.includes('git')) tierGaps.push('Git Version Control & CI Workflow');
-    recommendedBriefIds.push('brief-fullstack-crm', 'brief-financial-ledger');
   } else if (nextTier === 'Tier A') {
     if (!hasDistSystems) tierGaps.push('Distributed Caching & In-Memory Stores (Redis / Memcached)');
     if (!hasCloudDevOps) tierGaps.push('Containerization & Reproducible Environments (Docker)');
     if (!hasScaleMetrics) tierGaps.push('Verbatim Scale & Latency Metrics in Resume Bullets');
-    recommendedBriefIds.push('brief-distributed-rate-limiter', 'brief-idempotent-payments');
   } else if (nextTier === 'Tier S') {
     if (!hasStrongDSA) tierGaps.push('Algorithmic Concurrency & Deep DSA Benchmarks');
     if (!skillNames.includes('kafka')) tierGaps.push('High-Throughput Event Streaming (Kafka / Partitioning)');
     if (!hasRepoLinks) tierGaps.push('Verifiable Open-Source or High-Coverage Repository Citations');
-    recommendedBriefIds.push('brief-distributed-wal', 'brief-high-throughput-cdc');
   }
 
   if (tierGaps.length === 0) {
     tierGaps.push('Technical Leadership & Architectural Decision Records (ADRs)');
-    recommendedBriefIds.push('brief-distributed-wal');
   }
 
   // Readiness calculation (0-100)
@@ -170,7 +163,6 @@ function computeCandidateTierStatus(profile: CandidateProfile): CandidateTierSta
     readinessScore,
     tierGaps,
     keyStrengths,
-    recommendedBriefIds,
     summaryStatement,
   };
 }

@@ -11,6 +11,7 @@ import { fixGapLabel } from '@/features/ats/reportLabels';
 import type { DossierModel } from './dossierModel';
 import { safePdfText } from './exportPdf';
 import { v6DocSections } from './v6Content';
+import { NEXT_STEPS_INTRO, NEXT_STEPS_TITLE, nextStepsBullets } from '@/features/suggest/doc';
 import {
   ELIGIBILITY_LABEL,
   ELIGIBILITY_STATUS_LABEL,
@@ -464,6 +465,14 @@ export async function generateAtsRoasterReport(model: DossierModel, r: AtsEngine
       if (it.evidenceOfDone.length) text(c, `Done when you can show: ${it.evidenceOfDone.join(' ')}`, { size: 8.5, color: MUTED, gap: 1 });
       if (it.resources?.length) text(c, `Free resources: ${it.resources.map((rs) => `${rs.title} (${rs.url})`).join('; ')}`, { size: 8.5, color: ACCENT, gap: 6 });
     });
+  }
+
+  const nextSteps = model.suggestions ? nextStepsBullets(model.suggestions) : [];
+  if (nextSteps.length) {
+    ensure(c, 90);
+    sub(c, NEXT_STEPS_TITLE);
+    text(c, NEXT_STEPS_INTRO, { size: 8.8, color: MUTED, gap: 2 });
+    bullets(c, nextSteps, { size: 8.8 });
   }
 
   // ---------- 7. Score details ----------

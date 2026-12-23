@@ -18,7 +18,6 @@ describe('Career Trajectory Engine (trajectory.ts)', () => {
     const res = getCandidateTierStatus(null);
     expect(res.readinessScore).toBe(0);
     expect(res.tierGaps).toEqual([]);
-    expect(res.recommendedBriefIds).toEqual([]);
     expect(res.keyStrengths).toEqual([]);
     expect(res.summaryStatement).toMatch(/Add your resume/);
   });
@@ -142,7 +141,6 @@ describe('Career Trajectory Engine (trajectory.ts)', () => {
     expect(res.currentTier).toBe('Tier A');
     expect(res.nextTier).toBe('Tier S');
     expect(res.tierGaps).toBeDefined();
-    expect(res.recommendedBriefIds.length).toBeGreaterThan(0);
   });
 
   it('guarantees pure deterministic output across consecutive calls', () => {

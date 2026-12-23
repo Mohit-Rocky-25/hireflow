@@ -4,6 +4,9 @@ import { v6HeadlineText } from './v6Content';
 import type { AuditEntry, Gap, IsoDate, JdOrigin, PlanItem, PlanKind, PlanStatus, Sha256, ToolKind, Uuid } from '@/domain/types';
 import { formatDelta } from '@/features/journal/deltaEngine';
 import { matchProjectsWithIntegrity } from '@/pages/demo/engine/projectMatcherIntegrity';
+import { ALL_PROJECT_BRIEFS, architectureAsText, type ProjectBrief } from '@/features/suite/briefs/bundleBriefs';
+import { suggestFor, type Suggestions } from '@/features/suggest/suggest';
+import { inputFromReport } from '@/features/suggest/input';
 import { buildSkillStates, extractResumeParseSummary, classifySkillKind, normalizeTier, ResumeParseSummary, SkillState } from '@/pages/demo/engine/skillStateEngine';
 import { validateReport, sanitizeReportPlaceholders } from '@/pages/demo/engine/reportValidator';
 import { generateEvidenceSafeRewrites, BulletRewrite } from '@/pages/demo/engine/bulletRewriteEngine';
@@ -37,6 +40,8 @@ export interface BreakdownItemModel {
 }
 
 export interface ProjectDropModel {
+  id?: string;
+  hoursDisplay?: string;
   title: string;
   domain: string;
   difficulty: string;
@@ -307,6 +312,8 @@ export interface DossierModel {
   atsDiagnostics: AtsDiagnosticsModel;
   talentLensIntel: TalentLensIntelModel;
   projectDrops: ProjectDropModel[];
+  /** Projects, certificates and open source for this post and resume, as on screen. */
+  suggestions?: Suggestions | null;
   learningPath: {
     stages: LearningStageModel[];
     plans: LearningPlanModel[];
@@ -1013,23 +1020,37 @@ export function buildDossierModel(i: DossierInputs): DossierModel {
     deliverables: p.deliverables,
   }));
 
-  // If no projects matched via standard matcher (e.g. non-TalentLens ATS audit) but candidate has planned build_brief items, include them
-  if (projectDrops.length === 0 && i.planItems && i.planItems.length > 0) {
-    const briefItems = i.planItems.filter((p) => p.kind === 'build_brief');
-    for (const item of briefItems) {
-      projectDrops.push({
-        title: item.title,
-        domain: 'Infrastructure & Systems',
-        difficulty: 'advanced',
-        estimatedHours: 25,
-        coveredSkills: ['Systems Programming', 'Performance Engineering'],
-        problemStatement: `Implement ${item.title} to resolve verified technical gap.`,
-        architecture: 'Production-grade component adhering to high-throughput standards.',
-        recruiterSignal: `Demonstrates targeted initiative resolving ${item.title}.`,
-        portfolioBulletFormula: `Engineered ${item.title} using production protocols.`,
-        deliverables: ['Repository code', 'Benchmarking suite', 'Documentation'],
-      });
-    }
+  // V6 reports list exactly what the screen suggests for this post and resume.
+  const suggestions = v6
+    ? suggestFor(inputFromReport(v6, { roleTitle: rawRoleTitle ?? '', jobText: jdText || '', resumeText: resumeText || '', about: isTalentLens ? tlCompany?.industry : undefined }, new Date(entry.createdAt).getFullYear()))
+    : null;
+  const dropFrom = (b: ProjectBrief, closes: string[], why: string): ProjectDropModel => ({
+    id: b.id,
+    title: b.title,
+    domain: b.domain,
+    difficulty: b.difficulty,
+    estimatedHours: b.estimatedHours,
+    hoursDisplay: `~${b.estimatedHours} hrs`,
+    coveredSkills: (b.canonicalSkills?.length ? b.canonicalSkills : b.coveredSkills).slice(0, 8),
+    closes,
+    whyThisProject: why,
+    problemStatement: b.problemStatement,
+    architecture: architectureAsText(b),
+    recruiterSignal: b.recruiterSignalList?.[0] || '',
+    portfolioBulletFormula: b.portfolioBulletFormula,
+    deliverables: (b.milestones || []).map((m) => `${m.title}: ${m.doneWhen}`),
+  });
+  const fullBrief = (id: string) => ALL_PROJECT_BRIEFS.find((b) => b.id === id);
+  if (suggestions) {
+    projectDrops = suggestions.projects.map((p) => dropFrom(fullBrief(p.brief.id) ?? p.brief, p.proves, `${p.reason}.`));
+  } else if (projectDrops.length === 0) {
+    // Older scans with no match: the projects the person planned themselves, with only what is known.
+    projectDrops = (i.planItems ?? []).filter((p) => p.kind === 'build_brief').map((item) => {
+      const brief = fullBrief(item.refId);
+      return brief
+        ? dropFrom(brief, [], 'You added this project to your plan.')
+        : { title: item.title, domain: '', difficulty: '', estimatedHours: 0, coveredSkills: [], problemStatement: 'You added this project to your plan.', architecture: '', recruiterSignal: '', portfolioBulletFormula: '', deliverables: [] };
+    });
   }
 
   // Learning Paths & Action Plans
@@ -1187,6 +1208,7 @@ export function buildDossierModel(i: DossierInputs): DossierModel {
     atsDiagnostics,
     talentLensIntel,
     projectDrops,
+    suggestions,
     learningPath: {
       stages: learningStages,
       plans: learningPlans,

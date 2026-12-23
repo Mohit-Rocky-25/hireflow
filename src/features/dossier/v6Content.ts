@@ -4,6 +4,8 @@
 // ============================================================
 
 import type { RoasterReportV6 } from '@/features/ats/v6/types';
+import type { Suggestions } from '@/features/suggest/suggest';
+import { NEXT_STEPS_INTRO, NEXT_STEPS_TITLE, nextStepsBullets } from '@/features/suggest/doc';
 import {
   ELIGIBILITY_LABEL,
   ELIGIBILITY_STATUS_LABEL,
@@ -29,7 +31,7 @@ export interface V6DocTable {
 }
 
 export interface V6DocSection {
-  id: 'fit' | 'fix_first' | 'changes' | 'requirements' | 'quality' | 'method';
+  id: 'fit' | 'fix_first' | 'changes' | 'next_steps' | 'requirements' | 'quality' | 'method';
   title: string;
   subtitle?: string;
   paragraphs: string[];
@@ -43,7 +45,7 @@ export function v6HeadlineText(v6: RoasterReportV6): string {
   return `${FIT_SCORE_NAME}: ${v6.fit.value} / 100 (range ${rangeText(v6.fit)}) · Grade ${v6.fit.grade}${prov ? ` · ${prov}` : ''}`;
 }
 
-export function v6DocSections(v6: RoasterReportV6): V6DocSection[] {
+export function v6DocSections(v6: RoasterReportV6, suggestions?: Suggestions | null): V6DocSection[] {
   const out: V6DocSection[] = [];
 
   const countsRows = TAG_ORDER.filter((t) => LEVEL_ORDER.some((l) => v6.counts[t][l] > 0)).map((t) => [
@@ -119,6 +121,9 @@ export function v6DocSections(v6: RoasterReportV6): V6DocSection[] {
     bullets: changeBullets,
   });
 
+  const nextSteps = suggestions ? nextStepsBullets(suggestions) : [];
+  if (nextSteps.length) out.push({ id: 'next_steps', title: NEXT_STEPS_TITLE, subtitle: NEXT_STEPS_INTRO, paragraphs: [], tables: [], bullets: nextSteps });
+
   out.push({
     id: 'requirements',
     title: 'Skills: requirements from the job post',
@@ -175,10 +180,10 @@ export function v6DocSections(v6: RoasterReportV6): V6DocSection[] {
 }
 
 /** Markdown for the V6 sections (used by the Markdown download and tests). */
-export function v6Markdown(v6: RoasterReportV6): string[] {
+export function v6Markdown(v6: RoasterReportV6, suggestions?: Suggestions | null): string[] {
   const esc = (v: string) => v.replace(/\|/g, '\\|').replace(/[\r\n]+/g, ' ');
   const lines: string[] = [];
-  for (const sec of v6DocSections(v6)) {
+  for (const sec of v6DocSections(v6, suggestions)) {
     lines.push(`### ${sec.title}`);
     if (sec.subtitle) lines.push(`_${sec.subtitle}_`);
     lines.push('');

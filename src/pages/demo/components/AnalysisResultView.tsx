@@ -1,3 +1,4 @@
+import { inputFromReport } from '../../../features/suggest/input';
 import React, { useState, useMemo } from 'react';
 import { ChevronUp, ChevronDown } from 'lucide-react';
 import type { Company, Role, AnalysisResult } from '../talentLensEngine';
@@ -23,6 +24,8 @@ import { Building2, CircleHelp, ListChecks, RotateCcw } from 'lucide-react';
 import { useIsPhone } from '../../../features/mobile/useIsPhone';
 import { ReportScreen } from '../../../features/mobile/screens/ReportScreen';
 import { V6FitHeader, V6FixFirst, V6QualityChecks, V6RequirementTable } from '../../../features/ats/components/v6/V6Report';
+
+const JobSuggestions = React.lazy(() => import('../../../features/suggest/JobSuggestions').then((m) => ({ default: m.JobSuggestions })));
 
 export interface AnalysisResultViewProps {
   result: AnalysisResult;
@@ -134,6 +137,11 @@ export function AnalysisResultView({
     : 'bg-black text-danger border-danger/50';
 
   const effectiveJdText = jdText || selectedRole.fullText || roleJdText(selectedRole, company.name);
+  // Projects, certificates and open source for this role and this resume.
+  const suggestInput = useMemo(
+    () => (result.v6 && !isInvalid ? inputFromReport(result.v6, { roleTitle: selectedRole.title, jobText: effectiveJdText, resumeText: resumeText || '', about: company.industry }) : null),
+    [result.v6, isInvalid, selectedRole.title, effectiveJdText, resumeText, company.industry],
+  );
   const effectiveAudit: AuditEntry = audit || {
     schemaVersion: 1,
     id: 'tl-audit-' + Date.now(),
@@ -190,7 +198,11 @@ export function AnalysisResultView({
     evidence: [],
   };
 
-  const projectsBlock = (
+  const projectsBlock = suggestInput ? (
+    <React.Suspense fallback={<p className="mb-6 text-[15px] text-silver" role="status">Finding projects…</p>}>
+      <JobSuggestions input={suggestInput} className="mb-6" />
+    </React.Suspense>
+  ) : (
       <div className="bg-[#141414] border border-charcoal rounded-xl p-5 sm:p-6 mb-6">
         <div className="flex items-center justify-between mb-4">
           <h3 className="font-bold text-white text-base sm:text-lg flex items-center gap-2 uppercase tracking-wide">

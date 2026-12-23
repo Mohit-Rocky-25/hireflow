@@ -27,11 +27,8 @@ import { SkillsTab } from '../../features/ats/components/SkillsTab';
 import { AuditTab } from '../../features/ats/components/AuditTab';
 import { LearningPathTab } from '../../features/ats/components/LearningPathTab';
 import { RealityFactorsPanel } from '../../components/common/RealityFactorsPanel';
-// The project-brief bridge pulls in the full project-briefs catalogue (about 1.7 MB); it only shows
-// after a scan, so it loads on demand.
-const JobRoleProjectBridge = React.lazy(() =>
-  import('../../features/suite/briefs/components/JobRoleProjectBridge').then((m) => ({ default: m.JobRoleProjectBridge }))
-);
+// Suggestions read the project and course catalogues; they only show after a scan, so they load on demand.
+const JobSuggestions = React.lazy(() => import('../../features/suggest/JobSuggestions').then((m) => ({ default: m.JobSuggestions })));
 import { ResumePreviewModal } from '../../components/common/ResumePreviewModal';
 import { FresherChecksPanel } from '../../components/common/FresherChecksPanel';
 import type { useAtsRoasterController } from '../../features/ats/hooks/useAtsRoasterController';
@@ -46,6 +43,8 @@ import { More } from '../../features/mobile/ui';
 import { ReportScreen } from '../../features/mobile/screens/ReportScreen';
 import { toast } from '../../components/ui/Toast';
 import type { AuditEntry } from '../../domain/types';
+import type { SuggestInput } from '../../features/suggest/suggest';
+import { inputFromReport } from '../../features/suggest/input';
 
 import { buildQuickRoastProjection, quickSummaryFromV6, deriveApplicationGuidance, buildFallbackAuditEntry } from './resumeReportModel';
 
@@ -112,6 +111,15 @@ export default function ResumeReport(props: ResumeReportProps) {
     if (!engineResult) return null;
     return buildQuickRoastProjection(engineResult);
   }, [engineResult]);
+
+  // Projects, certificates and open source for this post and this resume.
+  const suggestInput = useMemo<SuggestInput | null>(() => {
+    if (!engineResult) return null;
+    const ctx = { roleTitle: detectedRoleTitle, jobText, resumeText };
+    if (engineResult.v6) return inputFromReport(engineResult.v6, ctx);
+    // Scans saved before the V6 report have skills but no job-post rows.
+    return { ...inputFromReport({ requirements: [] }, ctx), needs: jobRoleBridgeSkills.map((s) => ({ label: s.name, skillIds: [], tag: s.isMandatory ? 'required' as const : 'preferred' as const, level: s.status === 'verified' ? 'project' as const : 'missing' as const, quote: '' })) };
+  }, [engineResult, detectedRoleTitle, jobText, resumeText, jobRoleBridgeSkills]);
 
   const applicationGuidance = useMemo<ApplicationGuidance | null>(() => {
     if (!engineResult) return null;
@@ -205,7 +213,7 @@ export default function ResumeReport(props: ResumeReportProps) {
                   }
                   projects={
                     <>
-                      <JobRoleProjectBridge skills={jobRoleBridgeSkills} roleTitle={detectedRoleTitle} linkToBriefs={false} />
+                      {suggestInput && <JobSuggestions input={suggestInput} />}
                       <More title="Courses and practice for each gap">
                         <LearningPathTab result={engineResult} />
                       </More>
@@ -606,12 +614,7 @@ export default function ResumeReport(props: ResumeReportProps) {
                     </div>
 
                     <Suspense fallback={null}>
-                    <JobRoleProjectBridge
-                      skills={jobRoleBridgeSkills}
-                      roleTitle={detectedRoleTitle}
-                      className="mt-6"
-                      linkToBriefs={false}
-                    />
+                    {suggestInput && <JobSuggestions input={suggestInput} className="mt-6" />}
                     </Suspense>
 
                     <RealityFactorsPanel className="mt-6" />
@@ -724,12 +727,7 @@ export default function ResumeReport(props: ResumeReportProps) {
 
                 {/* Target Role Skills & Project Brief Bridge */}
                 <Suspense fallback={null}>
-                <JobRoleProjectBridge
-                  skills={jobRoleBridgeSkills}
-                  roleTitle={detectedRoleTitle}
-                  className="mb-6"
-                  linkToBriefs={false}
-                />
+                {suggestInput && <JobSuggestions input={suggestInput} className="mb-6" />}
                 </Suspense>
 
                 {/* How the resume was read: AI + rules (every quote checked) or rules only */}
