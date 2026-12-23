@@ -12,8 +12,8 @@ import type { EvidenceLevel, RequirementAdvice } from './types';
 import { scanSkillMentions } from '../engine/jdSpecification';
 import { isOnlyEverydayUse } from '../engine/everydayWords';
 import { NAMED_BY_CHILD } from '../../../config/impliedSkills';
-import { EVERYDAY_NAMES } from '../../../config/everydayNames';
 import { SKILL_BY_ID } from '../knowledge/taxonomy';
+import { hasRiskyRule } from '../engine/riskyMeaning';
 import { AI_PIPELINE } from '../../../config/aiPipeline';
 
 // ---- AI evidence lock ----------------------------------------------------------------------
@@ -43,7 +43,7 @@ export function aiQuoteIsLocked(sr: SkillResult, quote: string, resumeLines: Rea
 
 /** Normalised resume lines for the lock's "is it really in the resume" check. */
 export function resumeLinesFor(sectionsText: string[]): Set<string> {
-  return new Set(sectionsText.flatMap((t) => t.split(/\r?\n/)).map(normForQuote).filter((l) => l.length > 0));
+  return new Set(sectionsText.flatMap((t) => t.split(/\r?\n/)).map((l) => normForQuote(normLine(l))).filter((l) => l.length > 0));
 }
 
 const WORK_SECTIONS = new Set(['experience', 'internship', 'internships', 'work', 'employment']);
@@ -88,6 +88,7 @@ export interface LevelResult {
   source: 'rules' | 'ai_verified';
   unsure: boolean;
   advice: RequirementAdvice[];
+  projectDepth?: number;
 }
 
 export function levelOfSection(section: string): EvidenceLevel {
@@ -99,9 +100,23 @@ export function levelOfSection(section: string): EvidenceLevel {
 
 // "Power BI learning path | In progress", "no professional Power BI deployment yet".
 const LEARNING_LINE_REGEX =
-  /\b(?:learning\s+(?:path|track|course|journey)|currently\s+(?:learning|studying)|no\s+(?:professional|hands[\s-]?on|practical|production|real[\s-]world)\b|not\s+yet\b|(?:never|not|haven['’]t|didn['’]t)\s+(?:used|worked\s+with|handled|built|deployed|tried)\b|yet\s+to\s+(?:learn|use|work))/i;
+  /\b(?:learning\s+(?:path|track|course|journey)|currently\s+(?:learning|studying)|no\s+(?:professional|hands[\s-]?on|practical|production|real[\s-]world)\b|not\s+yet\b|now\s+learning|learning\s+now|(?:do|does|did)?\s*not\s+know(?:n|s)?\b|(?:trying|started)\s+to\s+learn|\bread\b[^.]{0,24}\bbut\b[^.]{0,24}\bnot\b|\b(?:school|theory)\s+topics?\b|know\s+only\s+(?:the\s+)?names?|only\s+(?:the\s+)?names?\s+known|(?:never|not|haven['’]t|didn['’]t)\s+(?:used|worked\s+with|handled|built|deployed|tried)\b|yet\s+to\s+(?:learn|use|work))/i;
 
+const NOT_USAGE = new Map<string, boolean>();
+const NOT_USAGE_MAX = 4000;
+
+/** Asked of the same line once per skill it names, so the answer is kept. */
 export function isNotUsage(quote: string): boolean {
+  let known = NOT_USAGE.get(quote);
+  if (known === undefined) {
+    known = readsAsNotUsage(quote);
+    if (NOT_USAGE.size >= NOT_USAGE_MAX) NOT_USAGE.clear();
+    NOT_USAGE.set(quote, known);
+  }
+  return known;
+}
+
+function readsAsNotUsage(quote: string): boolean {
   if (LEARNING_LINE_REGEX.test(quote)) return true;
   const st = analyzeStatement(quote as never);
   return st.isNegated || st.negationSentiment === 'LEARNING' || st.negationSentiment === 'ASPIRATIONAL';
@@ -133,10 +148,16 @@ export interface DirectMention {
   line: string;
   /** The line only names tools (isBareSkillList): it counts as listed in any section. */
   bareList?: boolean;
+  /** Project lines: how much real work the project shows, 0 to 4 (substance.ts). */
+  depth?: number;
+  /** The line or project makes big claims and shows nothing behind them: it counts as listed. */
+  claimOnly?: boolean;
+  /** Someone else did it, or the candidate only watched: it counts as listed. */
+  byOthers?: boolean;
 }
 
 function levelOfMention(m: DirectMention): EvidenceLevel {
-  return m.bareList ? 'listed' : levelOfSection(m.section);
+  return m.bareList || m.claimOnly || m.byOthers ? 'listed' : levelOfSection(m.section);
 }
 
 function normLine(text: string): string {
@@ -148,8 +169,13 @@ function isOnlyEverydayName(skillId: string, line: string): boolean {
   const lower = line.toLowerCase();
   const names = [SKILL_BY_ID.get(skillId)?.canonical ?? '', ...(SKILL_BY_ID.get(skillId)?.aliases ?? [])].map((n) => n.toLowerCase());
   const written = names.filter((n) => n && new RegExp(`(?<![a-z0-9])${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![a-z0-9])`).test(lower));
-  if (written.length === 0 || !written.every((n) => EVERYDAY_NAMES[n])) return false;
-  return !scanSkillMentions(line, undefined, { keepBrandTails: true }).some((m) => m.skill.id === skillId);
+  if (written.length === 0) return false;
+  // "HAL ticket" and "Class X at GPS Hanamkonda" hold the letters, not the skill. An unclear name was already
+  // settled by the whole resume (indexResumeMentions), so it is not evidence by itself either.
+  // "Apex triggers" is read as Salesforce development, and it holds the name Apex.
+  return !scanSkillMentions(line, undefined, { keepBrandTails: true }).some(
+    (m) => !m.uncertain && (m.skill.id === skillId || written.some((n) => (m.alias.length > n.length || !hasRiskyRule(skillId, n)) && m.alias.toLowerCase().split(/[^a-z0-9+#.]+/).includes(n)))
+  );
 }
 
 export function levelForSkill(
@@ -183,17 +209,28 @@ export function levelForSkill(
   // The resume names the skill itself: that line decides, whatever the V5 matcher attached.
   const named = mentions.filter((m) => !isNotUsageOf(ids, m.line));
   const namedBest = named.reduce<DirectMention | null>(
-    (best, m) => (!best || RANK[levelOfMention(m)] > RANK[levelOfMention(best)] ? m : best),
+    (best, m) => {
+      const step = best ? RANK[levelOfMention(m)] - RANK[levelOfMention(best)] : 1;
+      return step > 0 || (step === 0 && (m.depth ?? 0) > (best!.depth ?? 0)) ? m : best;
+    },
     null
   );
 
   const directQuotes = isGroup ? sr.evidence : sr.evidence.filter((q) => !q.isSubstitute);
   // A tool the resume names itself is never a substitute: "k8s" at work must not hide "docker" in Skills.
   if (namedBest) {
-    const fromV5 = directQuotes.filter((q) => !isNotUsageOf(ids, q.quote) && q.sourceType !== 'AI_READ' && !(method && IMPLIED_METHODS.has(method)));
+    // The V5 matcher also knows longer names ("Apex triggers" for Apex). Its quote counts when it is one line
+    // of the resume: it can glue neighbouring lines together and then place them wrongly.
+    const fromV5 = directQuotes.filter(
+      (q) => !isNotUsageOf(ids, q.quote) && q.sourceType !== 'AI_READ' && !(method && IMPLIED_METHODS.has(method)) && (!resumeLines || resumeLines.has(normForQuote(normLine(q.quote))))
+    );
     const v5Best = fromV5.reduce<EvidenceQuote | null>((b, q) => (!b || RANK[levelOfQuote(q)] > RANK[levelOfQuote(b)] ? q : b), null);
     if (!v5Best || RANK[levelOfMention(namedBest)] >= RANK[levelOfQuote(v5Best)]) {
-      return { level: levelOfMention(namedBest), quote: namedBest.line, source: 'rules', unsure: false, advice };
+      const level = levelOfMention(namedBest);
+      if (level === 'listed' && namedBest.claimOnly) {
+        advice.push({ kind: 'implied', text: `Your ${sr.canonical} line makes a big claim but does not show how it was reached. Say what you built, how you checked it and what you measured.` });
+      }
+      return { level, quote: namedBest.line, source: 'rules', unsure: false, advice, ...(level === 'project' && namedBest.depth !== undefined ? { projectDepth: namedBest.depth } : {}) };
     }
   }
 

@@ -7,11 +7,15 @@
 import type { JdAnalysis, ParsedSection, SkillResult } from '../engine/types';
 import { tagForSkills, type TaggedLine } from '../engine/jdTagger';
 import { scanSkillMentions } from '../engine/jdSpecification';
+import { settleUncertain } from '../engine/riskyMeaning';
 import { isBareSkillList, isNotUsageOf, levelForSkill, levelOfSection, resumeLinesFor, type DirectMention } from './levels';
 import { PROFESSIONAL_SKILL_IDS } from '../knowledge/taxonomy/professionalSkills';
+import { kindOfSection, projectTexts, readResumeLines, type LineKind } from './lineContext';
+import { doneByOthers, readProject } from './substance';
 import { databaseRow } from './databases';
 import { misspelledMentions } from './spelling';
 import { NAMED_BY_CHILD } from '../../../config/impliedSkills';
+import { SHOWN_BY } from '../knowledge/taxonomy/engineeringPack';
 import { SKILL_BY_ID } from '../knowledge/taxonomy';
 import type { EvidenceLevel, RequirementRow, ScoredTag } from './types';
 
@@ -49,22 +53,39 @@ export function fixFor(level: EvidenceLevel, tag: ScoredTag, label: string): str
   }
 }
 
+const PLACE_OF: Record<LineKind, string> = { work: 'experience', project: 'projects', listed: 'skills' };
+
 /** Every resume line that names a taxonomy skill directly, keyed by skill id. */
 export function indexResumeMentions(sections: ParsedSection[]): Map<string, DirectMention[]> {
   const out = new Map<string, DirectMention[]>();
-  for (const sec of sections) {
-    for (const raw of (sec.content || '').split(/\r?\n/)) {
-      const line = raw.replace(/^[\s\-*•▪●◦]+/, '').trim();
-      if (line.length < 2) continue;
-      const found = scanSkillMentions(line, undefined, { keepBrandTails: true });
-      const bareList = isBareSkillList(line, found);
-      for (const m of found) {
-        const list = out.get(m.skill.id) ?? [];
-        if (!list.some((x) => x.line === line)) list.push({ section: sec.type, line, ...(bareList ? { bareList: true } : {}) });
-        out.set(m.skill.id, list);
+  const unclear = new Map<string, DirectMention[]>();
+  const lines = readResumeLines(sections);
+  const projects = new Map([...projectTexts(lines)].map(([block, text]) => [block, readProject(text)]));
+  for (const { line, section, kind, block } of lines) {
+    const found = scanSkillMentions(line, undefined, { keepBrandTails: true });
+    const bareList = isBareSkillList(line, found);
+    // The line's own reading wins over the heading above it.
+    const place = kind === kindOfSection(section) ? section : PLACE_OF[kind];
+    const project = block === undefined ? undefined : projects.get(block);
+    const claimOnly = Boolean(project?.claimOnly(line)) && !bareList;
+    for (const m of found) {
+      const into = m.uncertain ? unclear : out;
+      const list = into.get(m.skill.id) ?? [];
+      if (!list.some((x) => x.line === line)) {
+        list.push({
+          section: place,
+          line,
+          ...(bareList ? { bareList: true } : {}),
+          ...(project ? { depth: project.level } : {}),
+          ...(claimOnly ? { claimOnly: true } : {}),
+          ...(kind !== 'listed' && doneByOthers(line, m.start, m.end) ? { byOthers: true } : {}),
+        });
       }
+      into.set(m.skill.id, list);
     }
   }
+  // "SCR" alone could be two things: it counts when the resume names other skills of that branch.
+  for (const id of settleUncertain(unclear.keys(), out.keys())) out.set(id, [...(out.get(id) ?? []), ...unclear.get(id)!]);
   return out;
 }
 
@@ -87,7 +108,7 @@ export function resumeSkillProfile(mentionIndex: Map<string, DirectMention[]>, c
     for (const m of mentions) if (m.bareList) bareLines.add(m.line);
     const used = mentions.filter((m) => !isNotUsageOf(new Set([skillId]), m.line));
     if (used.length === 0) continue;
-    if (used.some((m) => !m.bareList && levelOfSection(m.section) !== 'listed')) evidenced++;
+    if (used.some((m) => !m.bareList && !m.claimOnly && levelOfSection(m.section) !== 'listed')) evidenced++;
     else listedOnly++;
   }
   return { evidenced, listedOnly, bareLines };
@@ -121,6 +142,8 @@ export function buildRequirementRows(
 ): RequirementRow[] {
   const mentionIndex = indexResumeMentions(sections);
   const { bareLines } = resumeSkillProfile(mentionIndex);
+  // A line that was read as a list, a bare claim or someone else's work is no better when the V5 matcher quotes it.
+  for (const list of mentionIndex.values()) for (const m of list) if (m.claimOnly || m.byOthers || levelOfSection(m.section) === 'listed') bareLines.add(m.line);
   const resumeLines = sections.length > 0 ? resumeLinesFor(sections.map((x) => x.content || '')) : null;
   const sourceById = new Map<string, JdAnalysis['requiredSkills'][number]>();
   for (const r of jd.requiredSkills) {
@@ -156,6 +179,15 @@ export function buildRequirementRows(
     // A resume names SQL or DBMS through a named child ("MySQL"): D1, the only implied match that counts.
     const namedIds = ids.flatMap((id) => [id, ...(NAMED_BY_CHILD[id] ?? [])]);
     const mentions = namedIds.flatMap((id) => mentionIndex.get(id) ?? []);
+    // Work done in a specific tool or method shows the wider skill (a plate analysed in Abaqus is FEA).
+    // Only use counts here: a tool that is merely listed says nothing about the wider skill.
+    for (const id of ids) {
+      for (const child of SHOWN_BY.get(id) ?? []) {
+        for (const m of mentionIndex.get(child) ?? []) {
+          if (!m.bareList && !m.claimOnly && !m.byOthers && levelOfSection(m.section) !== 'listed' && !isNotUsageOf(new Set([child]), m.line)) mentions.push(m);
+        }
+      }
+    }
     const lv = levelForSkill(sr, mentions, bareLines, resumeLines);
     // "Kuberenetes", "Recruitement": named, with a slip any reader sees through.
     if (lv.level === 'missing') {
@@ -186,6 +218,7 @@ export function buildRequirementRows(
       level: lv.level,
       resumeQuote: lv.quote,
       source: lv.source,
+      ...(lv.projectDepth !== undefined ? { projectDepth: lv.projectDepth } : {}),
       unsure: lv.unsure || ids.every((id) => NOT_SCORED_SKILLS.has(id)),
       advice: lv.advice,
       fix: ids.every((id) => NOT_SCORED_SKILLS.has(id)) ? NOT_SCORED_FIX : fixFor(lv.level, tag, label),
@@ -207,7 +240,7 @@ export function buildRequirementRows(
     const g = groups.find((g) => g.tag === r.tag && g.jdQuote === r.jdQuote && g.skillIds.includes(r.skillIds[0]));
     if (!g) return true;
     if (RANKS[r.level] > RANKS[g.level]) {
-      Object.assign(g, { level: r.level, resumeQuote: r.resumeQuote, source: r.source, unsure: r.unsure, label: r.label, fix: fixFor(r.level, g.tag, r.label) });
+      Object.assign(g, { level: r.level, projectDepth: r.projectDepth, resumeQuote: r.resumeQuote, source: r.source, unsure: r.unsure, label: r.label, fix: fixFor(r.level, g.tag, r.label) });
     }
     return false;
   });
@@ -221,7 +254,7 @@ export function buildRequirementRows(
     if (!twin) {
       kept.push(r);
     } else if (RANKS[r.level] > RANKS[twin.level]) {
-      Object.assign(twin, { level: r.level, resumeQuote: r.resumeQuote, source: r.source, unsure: r.unsure, advice: r.advice, fix: fixFor(r.level, twin.tag, twin.label) });
+      Object.assign(twin, { level: r.level, projectDepth: r.projectDepth, resumeQuote: r.resumeQuote, source: r.source, unsure: r.unsure, advice: r.advice, fix: fixFor(r.level, twin.tag, twin.label) });
     }
   }
   return kept.sort((a, b) => tagOrder[a.tag] - tagOrder[b.tag]);

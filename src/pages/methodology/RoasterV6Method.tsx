@@ -35,7 +35,7 @@ const WORKED: RequirementRow[] = [
 
 export function RoasterV6Method() {
   const p = V6_PARAMS;
-  const credit: Record<EvidenceLevel, number> = { work: 1, project: p.thetaProject, listed: p.thetaListed, missing: 0, contradicted: 0 };
+  const credit: Record<EvidenceLevel, number | string> = { work: 1, project: `${p.thetaProjectThin} to ${p.thetaProjectDeep}`, listed: p.thetaListed, missing: 0, contradicted: 0 };
   const worked = fitWithRange(WORKED)!;
   const workedFit = fitFromLevels(WORKED)!;
   const weights: Record<ScoredTag, number> = { required: 1 - p.wPreferred - p.wDuties, preferred: p.wPreferred, duties: p.wDuties };
@@ -111,7 +111,7 @@ export function RoasterV6Method() {
         <p className="text-xs text-foreground leading-relaxed">
           {p.calibrated
             ? 'The level credits, group weights and grade cut-offs were fitted to decisions by human screeners on a labelled set.'
-            : `The seven values above (project ${p.thetaProject}, listed ${p.thetaListed}, Preferred ${p.wPreferred}, Duties ${p.wDuties}, grade cut-offs ${p.cutA}/${p.cutB}/${p.cutC}) are starting values. They will be fitted to decisions by human screeners on a labelled set of resume and job pairs; until then every report is marked provisional.`}
+            : `The values above (project ${p.thetaProjectThin} to ${p.thetaProjectDeep}, listed ${p.thetaListed}, Preferred ${p.wPreferred}, Duties ${p.wDuties}, grade cut-offs ${p.cutA}/${p.cutB}/${p.cutC}) are starting values. They will be fitted to decisions by human screeners on a labelled set of resume and job pairs; until then every report is marked provisional.`}
         </p>
         <p className="text-[11px] text-silver">
           Scans saved before 11 Dec 2026 keep the V5 score they were given. TalentLens still uses the V5 pillar specification described below.

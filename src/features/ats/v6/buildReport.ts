@@ -13,6 +13,7 @@ import { buildRequirementRows, indexResumeMentions, resumeSkillProfile } from '.
 import { countedListedRows, countLevels, fitFromLevels, fitWithRange, gradeFor, listedAllowanceFor, type ListedCap } from './score';
 import { stepLevel } from './levels';
 import { findUnrecognizedTerms, unreadRequiredItems, unreadShare, type UnrecognizedTerm } from './unrecognized';
+import { projectTexts, readResumeLines } from './lineContext';
 import { qualityChecks, qualityScore } from './quality';
 import { readableSections } from './spelling';
 import { applyAiReading } from './aiRows';
@@ -259,7 +260,7 @@ export function buildRoasterReportV6(given: BuildReportInput): RoasterReportV6 {
   if (unrecognized.length > 0 && rows.length > 0) {
     const low = fitFromLevels(
       [
-        ...scoredRows.map((r) => ({ tag: r.tag, level: r.unsure ? stepLevel(r.level, -1) : r.level })),
+        ...scoredRows.map((r) => ({ tag: r.tag, projectDepth: r.projectDepth, level: r.unsure ? stepLevel(r.level, -1) : r.level })),
         ...unrecognized.map((u) => ({ tag: u.tag, level: u.inResume ? ('listed' as const) : ('missing' as const) })),
       ],
       p,
@@ -275,6 +276,7 @@ export function buildRoasterReportV6(given: BuildReportInput): RoasterReportV6 {
     parseQuality: input.parseQuality,
     isFresher: input.isFresher,
     measuredRatio: input.audit.metricsRatio,
+    projects: [...projectTexts(readResumeLines((input.sections ?? []).filter((s) => s.type !== 'achievements'))).values()],
     rows: scoredRows,
     resumeText: input.resumeText,
   });

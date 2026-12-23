@@ -97,11 +97,11 @@ export function fitMethodLines(): string[] {
   const pct = (n: number) => `${Math.round(n * 100)}%`;
   return [
     'Each skill the job post asks for gets one evidence level, read from your resume and backed by a quoted line.',
-    `Credit per level: used at work 1, used in a project ${p.thetaProject}, only listed ${p.thetaListed}, missing or "not used" 0.`,
+    `Credit per level: used at work 1, used in a project ${p.thetaProjectThin} to ${p.thetaProjectDeep} depending on how much real work the project shows, only listed ${p.thetaListed}, missing or "not used" 0.`,
     `Fit score = weighted average credit: Required ${pct(1 - p.wPreferred - p.wDuties)}, Preferred ${pct(p.wPreferred)}, Duties ${pct(p.wDuties)}. A group the post does not have is left out.`,
     `Grade: A from ${p.cutA}, B from ${p.cutB}, C from ${p.cutC}, otherwise D. Failing a stated eligibility condition makes it D.`,
     'The range shows the score if every row marked "unsure" were one level lower or higher.',
-    'Resume quality score is separate: the average of eight checks on contact details, headings, layout, length and bullets. It never changes the Fit score.',
+    'Resume quality score is separate: the average of checks on contact details, headings, layout, length, bullets and projects. It never changes the Fit score.',
   ];
 }
 
@@ -113,7 +113,8 @@ export const QUALITY_FIX: Record<import('./types').QualityCheck['id'], { action:
   layout: { action: 'Use one column, no tables or text boxes, and export a text-based PDF.', examplesLabel: 'Example' },
   length: { action: 'Trim or expand to the suggested length; cut lines that do not support this job.', examplesLabel: 'Example' },
   action_verbs: { action: 'Start each of these with what you did: Built, Designed, Reduced, Led.', examplesLabel: 'Starts weakly' },
-  measured_results: { action: 'Add a number you actually measured: time saved, users, records, % change. Skip it if you did not measure one.', examplesLabel: 'No number yet' },
+  measured_results: { action: 'Give a number you measured, and say what it was before and how you checked it. A percentage on its own earns nothing; skip it if you did not measure one.', examplesLabel: 'No shown result yet' },
+  project_substance: { action: 'For each project say what the problem was, what you did yourself, how you checked it and what still does not work.', examplesLabel: 'Says the least' },
   skills_used: { action: 'Move these skills into a work or project bullet that shows where you used them.', examplesLabel: 'Only in your skills list' },
   boilerplate: { action: 'Delete these blocks; recruiters skip them and they push your projects down the page.', examplesLabel: 'Blocks to cut' },
 };

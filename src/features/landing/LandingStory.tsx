@@ -270,8 +270,8 @@ function SampleReport({ v }: { v: Variant }) {
   const s = STYLE[v];
   const rows: Array<{ skill: string; status: 'good' | 'mid' | 'bad'; label: string; quote?: string; next?: { text: string; to: string } }> = [
     { skill: 'Python · Required', status: 'good', label: 'Used at work', quote: 'Built a model in Python that flagged customers likely to stop ordering' },
-    { skill: 'Tableau or Power BI · Required', status: 'mid', label: 'Only listed', next: { text: 'Add one bullet that uses it', to: '/tools/build-briefs?q=Tableau' } },
-    { skill: 'A/B testing · Required', status: 'bad', label: 'Missing', next: { text: 'Prove it with a project', to: '/tools/build-briefs?q=A%2FB%20testing' } },
+    { skill: 'A/B testing · Required', status: 'good', label: 'Used at work', quote: 'Ran a two-week split test of two checkout page versions on 18,000 visitors' },
+    { skill: 'Tableau or Power BI · Required', status: 'mid', label: 'Used in a project', quote: 'Campus Fest Ticketing Dashboard', next: { text: 'Name the tool in this bullet', to: '/tools/build-briefs?q=Tableau' } },
   ];
   const chip = (st: 'good' | 'mid' | 'bad') => (st === 'good' ? s.paperGood : st === 'mid' ? s.paperMid : s.paperBad);
   return (
@@ -315,8 +315,8 @@ function SampleReport({ v }: { v: Variant }) {
                   <div className={`mt-0.5 text-[12.5px] ${s.paperBody}`}>Kavya M. · fresher · B.Tech CSE</div>
                 </div>
                 <div className="text-right shrink-0">
-                  <div className={`text-[40px] leading-none font-bold tabular-nums ${s.paperInk}`}><CountUp value={41} from={0} duration={1.8} /></div>
-                  <div className={`text-[11.5px] ${s.paperBody}`}>Fit score of 100 · Grade C</div>
+                  <div className={`text-[40px] leading-none font-bold tabular-nums ${s.paperInk}`}><CountUp value={84} from={0} duration={1.8} /></div>
+                  <div className={`text-[11.5px] ${s.paperBody}`}>Fit score of 100 · Grade A</div>
                 </div>
               </div>
               <Stagger as="ul" className={`divide-y divide-charcoal`} gap={0.18}>
@@ -346,7 +346,7 @@ function SampleReport({ v }: { v: Variant }) {
                   </p>
                   <p className={`mt-1.5 text-[13.5px] font-medium ${s.paperInk}`}>
                     After: Made a live dashboard of ticket sales by day and channel for the fest committee of 40 volunteers{' '}
-                    <span className={s.paperAccent}>[using which tool?]</span>, <span className={s.paperAccent}>[result: e.g. cut manual effort by [X%], only if measured]</span>
+                    <span className={s.paperAccent}>[using which tool?]</span>, <span className={s.paperAccent}>[result: e.g. cut manual effort from [before] to [after], only if measured]</span>
                   </p>
                   <p className={`mt-1.5 text-[12px] ${s.paperBody}`}>The brackets are yours to fill in truthfully, or delete.</p>
                 </StaggerItem>
