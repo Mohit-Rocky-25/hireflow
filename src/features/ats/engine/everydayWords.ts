@@ -26,11 +26,23 @@ function isSoftwareSubject(skillId: string, clause: string, start: number, end: 
   return false;
 }
 
+/**
+ * "Made an app in React to show weather", "used React to build": the tool, although "to" follows it.
+ * "React to incidents" and "able to react quickly" are the verb.
+ */
+function namesReactTheTool(clause: string, start: number, end: number): boolean {
+  const before = clause.slice(0, start);
+  if (/\b(?:in|using|with|via|through|from|us(?:e|es|ed)|learn(?:ed|t|ing)?|chose|adopted|integrat(?:ed|ing)|appl(?:ied|ying)|leverag(?:ed|ing)|utili[sz](?:ed|ing))\s+$/i.test(before)) return true;
+  // The end of a list of tools: "HTML, CSS and React to build pages".
+  return clause.slice(start, end) === 'React' && /(?:,|\/|\+|&|\band)\s*$/i.test(before) && /\b(?:html5?|css3?|javascript|typescript|node(?:\.?js)?|next(?:\.?js)?|redux|tailwind|bootstrap|express|mongodb|firebase|vite|java|python)\b/i.test(before);
+}
+
 /** Everyday English or a company name that happens to spell a skill: "React quickly to issues", "Apex Auto Parts". */
 export function isEverydayUse(skillId: string, clause: string, start: number, end: number): boolean {
   const after = clause.slice(end);
   if (isSoftwareSubject(skillId, clause, start, end)) return true;
   if (skillId === 'react') {
+    if (namesReactTheTool(clause, start, end)) return false;
     return /^\s+(?:to|quickly|fast|calmly|swiftly|promptly|well|positively|immediately|appropriately|under\s+pressure)\b/i.test(after);
   }
   if (/^(?:salesforce_)?apex(?:_|$)/.test(skillId)) {
