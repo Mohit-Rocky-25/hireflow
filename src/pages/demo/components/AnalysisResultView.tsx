@@ -18,6 +18,8 @@ import { CompanyLogo } from '../../../components/common/CompanyLogo';
 import { WhyThisScoreDrawer, StaleVersionBanner } from '../../../components/scoring';
 import { useTalentLensStore } from '../useTalentLensStore';
 import type { AuditEntry } from '@/domain/types';
+import { useAuthStore } from '@/features/auth/useAuthStore';
+import { reportPrivacyText } from '../privacyText';
 import { ExportDossierButton } from '@/features/dossier/ExportDossierButton';
 import { slug } from '@/domain/ids';
 import { Building2, CircleHelp, ListChecks, RotateCcw } from 'lucide-react';
@@ -57,6 +59,7 @@ export function AnalysisResultView({
   onAiReading,
 }: AnalysisResultViewProps) {
   const phone = useIsPhone();
+  const savedToAccount = useAuthStore((a) => a.status === 'authenticated' && !a.isDemo);
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [isWhyScoreOpen, setIsWhyScoreOpen] = useState(false);
 
@@ -522,12 +525,12 @@ export function AnalysisResultView({
         </div>
       )}
 
-      {/* Local In-Browser Processing Guarantee Banner */}
+      {/* What happened to the resume in this scan */}
       <div className="mb-4 p-3.5 rounded-lg bg-[#0e0e10] border border-charcoal/80 flex items-center justify-between gap-3 text-xs font-mono text-silver">
         <div className="flex items-center gap-2.5">
           <span className="w-2 h-2 rounded-full bg-volt shrink-0 shadow-[0_0_6px_rgba(212,255,0,0.5)]" />
           <span>
-            <strong className="text-white">Local Evaluation:</strong> Your resume is parsed and evaluated entirely inside your browser. No personal resume data or audit results are sent to remote servers.
+            <strong className="text-white">Your privacy:</strong> {reportPrivacyText(result.v6?.readMode === 'rules_plus_ai', savedToAccount)}
           </span>
         </div>
         <span className="text-[11px] text-silver/60 shrink-0 hidden sm:inline">Canonical Spec v{result.trace?.specVersion || '4.1.0'}</span>

@@ -3,6 +3,7 @@
 // Step 2 & Step 3: Browse roles, select a role, inspect action panel,
 // and score fit with the V6 engine (same evidence rules as the Roaster)
 // ============================================================
+import { PRIVACY_STAT } from './privacyText';
 import { useScrollToResult } from '../../lib/useScrollToResult';
 import React, { useState, useEffect, useMemo } from 'react';
 import { requireSignIn } from '../../features/auth/signInGate';
@@ -826,12 +827,7 @@ export function CompanyRolesPage() {
               label: 'Role Listings',
               sub: 'Representative career tracks based on public job postings',
             },
-            {
-              tag: 'Privacy',
-              value: 'Local',
-              label: 'In-Browser Evaluation',
-              sub: 'All analysis runs locally in your browser — no resume data leaves your device',
-            },
+            PRIVACY_STAT,
             {
               tag: 'Scoring',
               value: 'Local',

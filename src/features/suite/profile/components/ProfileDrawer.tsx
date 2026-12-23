@@ -366,7 +366,7 @@ export function ProfileDrawer() {
 
           <div className="flex items-center justify-center gap-1.5 text-[11px] text-silver text-center pt-2 border-t border-charcoal">
             <ShieldCheck className="w-3.5 h-3.5 text-volt stroke-[1.5px]" />
-            <span>Privacy guaranteed: Stored only on this device in your browser.</span>
+            <span>This copy is kept in this browser tab and is cleared when you close it.</span>
           </div>
         </div>
       </div>
