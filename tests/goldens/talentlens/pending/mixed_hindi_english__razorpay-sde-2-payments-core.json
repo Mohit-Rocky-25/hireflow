@@ -1,7 +1,7 @@
 {
   "resumeId": "mixed_hindi_english",
   "roleId": "razorpay-sde-2-payments-core",
-  "score": 33,
+  "score": 29,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -52,16 +52,16 @@
         "Node.js",
         "Databases & SQL"
       ],
-      "beforeScore": 33,
-      "afterScore": 50,
-      "delta": 17
+      "beforeScore": 29,
+      "afterScore": 56,
+      "delta": 27
     },
     {
       "skills": [
         "Application Security"
       ],
-      "beforeScore": 50,
-      "afterScore": 50,
+      "beforeScore": 56,
+      "afterScore": 56,
       "delta": 0
     }
   ],

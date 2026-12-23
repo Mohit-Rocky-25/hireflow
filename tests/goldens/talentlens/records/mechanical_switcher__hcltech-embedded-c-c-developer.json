@@ -1,7 +1,7 @@
 {
   "resumeId": "mechanical_switcher",
   "roleId": "hcltech-embedded-c-c-developer",
-  "score": 21,
+  "score": 18,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -46,8 +46,8 @@
       "skills": [
         "System Design"
       ],
-      "beforeScore": 21,
-      "afterScore": 31,
+      "beforeScore": 18,
+      "afterScore": 28,
       "delta": 10
     }
   ],

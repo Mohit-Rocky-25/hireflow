@@ -1,7 +1,7 @@
 {
   "resumeId": "mechanical_switcher",
   "roleId": "gitlab-staff-software-engineer-security-foundations",
-  "score": 19,
+  "score": 15,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -40,8 +40,8 @@
       "skills": [
         "System Design"
       ],
-      "beforeScore": 19,
-      "afterScore": 19,
+      "beforeScore": 15,
+      "afterScore": 15,
       "delta": 0
     }
   ],

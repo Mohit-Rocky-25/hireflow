@@ -1,7 +1,7 @@
 {
   "resumeId": "mern_student",
   "roleId": "walmart_global_tech-data-engineer",
-  "score": 29,
+  "score": 27,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -60,16 +60,16 @@
       "skills": [
         "Python"
       ],
-      "beforeScore": 29,
-      "afterScore": 36,
+      "beforeScore": 27,
+      "afterScore": 34,
       "delta": 7
     },
     {
       "skills": [
         "System Design"
       ],
-      "beforeScore": 36,
-      "afterScore": 43,
+      "beforeScore": 34,
+      "afterScore": 41,
       "delta": 7
     }
   ],

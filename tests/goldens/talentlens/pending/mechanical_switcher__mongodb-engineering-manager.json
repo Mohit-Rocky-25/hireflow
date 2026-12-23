@@ -1,7 +1,7 @@
 {
   "resumeId": "mechanical_switcher",
   "roleId": "mongodb-engineering-manager",
-  "score": 8,
+  "score": 7,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -66,25 +66,25 @@
       "skills": [
         "System Design"
       ],
-      "beforeScore": 8,
-      "afterScore": 8,
+      "beforeScore": 7,
+      "afterScore": 7,
       "delta": 0
     },
     {
       "skills": [
         "Go"
       ],
-      "beforeScore": 8,
-      "afterScore": 12,
+      "beforeScore": 7,
+      "afterScore": 11,
       "delta": 4
     },
     {
       "skills": [
         "Java"
       ],
-      "beforeScore": 12,
-      "afterScore": 16,
-      "delta": 4
+      "beforeScore": 11,
+      "afterScore": 14,
+      "delta": 3
     }
   ],
   "first3Rewrites": [

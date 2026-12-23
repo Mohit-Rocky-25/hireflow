@@ -1,7 +1,7 @@
 {
   "resumeId": "bootcamp_grad",
   "roleId": "mongodb-senior-software-engineer",
-  "score": 18,
+  "score": 17,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -80,24 +80,24 @@
         "Databases & SQL",
         "Concurrency"
       ],
-      "beforeScore": 18,
-      "afterScore": 21,
-      "delta": 3
+      "beforeScore": 17,
+      "afterScore": 19,
+      "delta": 2
     },
     {
       "skills": [
         "AWS"
       ],
-      "beforeScore": 21,
-      "afterScore": 21,
+      "beforeScore": 19,
+      "afterScore": 19,
       "delta": 0
     },
     {
       "skills": [
         "DevOps & CI/CD"
       ],
-      "beforeScore": 21,
-      "afterScore": 21,
+      "beforeScore": 19,
+      "afterScore": 19,
       "delta": 0
     }
   ],

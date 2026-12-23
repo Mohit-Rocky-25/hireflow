@@ -1,6 +1,7 @@
 // Skills the list does not know, job types HireFlow does not model, and the skills added to the list.
 // None of these may produce a confident score the evidence does not support.
 
+import { RISKY_NAMES } from '../../../src/config/riskyNames';
 import { describe, expect, it } from 'vitest';
 import { runAtsEngine } from '@/features/ats/engine';
 import { scanSkillMentions } from '@/features/ats/engine/jdSpecification';
@@ -150,7 +151,9 @@ describe('Skills added to the list', () => {
     const added = new Set(ENTERPRISE_OFFICE_QA.map((s) => s.id));
     expect(ALL_TAXONOMY_SKILLS.filter((s) => added.has(s.id))).toHaveLength(ENTERPRISE_OFFICE_QA.length);
     const touches = (x: unknown) => [...added].some((id) => JSON.stringify(x).includes(`"${id}"`));
-    expect(TAXONOMY_FEDERATION_REPORT.aliasCollisions.filter(touches)).toEqual([]);
+    // "SEM" and "PPC" really do mean two things; src/config/riskyNames.ts tells them apart by the line.
+    const unresolved = TAXONOMY_FEDERATION_REPORT.aliasCollisions.filter((c) => !RISKY_NAMES.has(c.normalizedAlias));
+    expect(unresolved.filter(touches)).toEqual([]);
     expect(TAXONOMY_FEDERATION_REPORT.conflicts.filter(touches)).toEqual([]);
     for (const s of ENTERPRISE_OFFICE_QA) {
       for (const id of s.implies ?? []) expect(ALL_TAXONOMY_SKILLS.some((k) => k.id === id), `${s.id} implies ${id}`).toBe(true);

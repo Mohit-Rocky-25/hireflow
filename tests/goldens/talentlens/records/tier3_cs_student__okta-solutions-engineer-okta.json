@@ -1,7 +1,7 @@
 {
   "resumeId": "tier3_cs_student",
   "roleId": "okta-solutions-engineer-okta",
-  "score": 41,
+  "score": 37,
   "band": "Developing",
   "perSkill": [
     {
@@ -52,16 +52,16 @@
         "AWS",
         "Machine Learning"
       ],
-      "beforeScore": 41,
-      "afterScore": 49,
-      "delta": 8
+      "beforeScore": 37,
+      "afterScore": 46,
+      "delta": 9
     },
     {
       "skills": [
         "Application Security"
       ],
-      "beforeScore": 49,
-      "afterScore": 49,
+      "beforeScore": 46,
+      "afterScore": 46,
       "delta": 0
     }
   ],

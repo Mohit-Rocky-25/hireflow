@@ -98,23 +98,23 @@
         "TypeScript"
       ],
       "beforeScore": 10,
-      "afterScore": 13,
-      "delta": 3
+      "afterScore": 12,
+      "delta": 2
     },
     {
       "skills": [
         "AWS"
       ],
-      "beforeScore": 13,
-      "afterScore": 13,
+      "beforeScore": 12,
+      "afterScore": 12,
       "delta": 0
     },
     {
       "skills": [
         "DevOps & CI/CD"
       ],
-      "beforeScore": 13,
-      "afterScore": 13,
+      "beforeScore": 12,
+      "afterScore": 12,
       "delta": 0
     }
   ],

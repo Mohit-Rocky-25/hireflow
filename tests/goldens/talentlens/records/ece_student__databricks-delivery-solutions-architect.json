@@ -1,7 +1,7 @@
 {
   "resumeId": "ece_student",
   "roleId": "databricks-delivery-solutions-architect",
-  "score": 62,
+  "score": 52,
   "band": "Moderate",
   "perSkill": [
     {
@@ -53,16 +53,16 @@
         "Python",
         "Databases & SQL"
       ],
-      "beforeScore": 62,
-      "afterScore": 62,
+      "beforeScore": 52,
+      "afterScore": 52,
       "delta": 0
     },
     {
       "skills": [
         "System Design"
       ],
-      "beforeScore": 62,
-      "afterScore": 62,
+      "beforeScore": 52,
+      "afterScore": 52,
       "delta": 0
     }
   ],

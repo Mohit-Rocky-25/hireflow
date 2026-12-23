@@ -1,7 +1,7 @@
 {
   "resumeId": "frontend_only",
   "roleId": "google-software-engineer-l3",
-  "score": 6,
+  "score": 4,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -57,24 +57,24 @@
       "skills": [
         "DSA"
       ],
-      "beforeScore": 6,
-      "afterScore": 22,
-      "delta": 16
+      "beforeScore": 4,
+      "afterScore": 19,
+      "delta": 15
     },
     {
       "skills": [
         "Python"
       ],
-      "beforeScore": 22,
-      "afterScore": 22,
+      "beforeScore": 19,
+      "afterScore": 19,
       "delta": 0
     },
     {
       "skills": [
         "Java"
       ],
-      "beforeScore": 22,
-      "afterScore": 22,
+      "beforeScore": 19,
+      "afterScore": 19,
       "delta": 0
     }
   ],

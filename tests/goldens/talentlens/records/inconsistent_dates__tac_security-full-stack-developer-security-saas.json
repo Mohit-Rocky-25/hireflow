@@ -54,16 +54,16 @@
         "Node.js"
       ],
       "beforeScore": 10,
-      "afterScore": 17,
-      "delta": 7
+      "afterScore": 23,
+      "delta": 13
     },
     {
       "skills": [
         "React"
       ],
-      "beforeScore": 17,
-      "afterScore": 20,
-      "delta": 3
+      "beforeScore": 23,
+      "afterScore": 29,
+      "delta": 6
     }
   ],
   "first3Rewrites": [

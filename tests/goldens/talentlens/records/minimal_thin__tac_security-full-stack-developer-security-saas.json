@@ -1,7 +1,7 @@
 {
   "resumeId": "minimal_thin",
   "roleId": "tac_security-full-stack-developer-security-saas",
-  "score": 15,
+  "score": 12,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -53,16 +53,16 @@
         "TypeScript",
         "Node.js"
       ],
-      "beforeScore": 15,
-      "afterScore": 18,
+      "beforeScore": 12,
+      "afterScore": 15,
       "delta": 3
     },
     {
       "skills": [
         "React"
       ],
-      "beforeScore": 18,
-      "afterScore": 18,
+      "beforeScore": 15,
+      "afterScore": 15,
       "delta": 0
     }
   ],

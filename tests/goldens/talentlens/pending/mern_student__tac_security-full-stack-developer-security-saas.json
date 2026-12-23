@@ -1,7 +1,7 @@
 {
   "resumeId": "mern_student",
   "roleId": "tac_security-full-stack-developer-security-saas",
-  "score": 25,
+  "score": 23,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -48,8 +48,8 @@
         "TypeScript",
         "Node.js"
       ],
-      "beforeScore": 25,
-      "afterScore": 25,
+      "beforeScore": 23,
+      "afterScore": 23,
       "delta": 0
     }
   ],
