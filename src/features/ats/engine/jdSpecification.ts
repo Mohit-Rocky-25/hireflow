@@ -9,7 +9,12 @@ import { ALL_TAXONOMY_SKILLS, SKILL_BY_ID, verifyAmbiguityGuard } from '../knowl
 import { EVERYDAY_NAMES } from '../../../config/everydayNames';
 import { PROFESSIONAL_SKILL_IDS } from '../knowledge/taxonomy/professionalSkills';
 import { PRACTICE_PHRASES } from '../../../config/practicePhrases';
+import { ENGINEERING_PHRASES } from '../../../config/engineeringPhrases';
+
+const ALL_PHRASES = [...PRACTICE_PHRASES.map((p) => ({ ...p, wide: false })), ...ENGINEERING_PHRASES.map((p) => ({ ...p, wide: true }))];
 import { isEverydayUse } from './everydayWords';
+import { namedAsTool } from './toolGrammar';
+import { dropRiskyNames, dropSoftwareSense, hasRiskyRule } from './riskyMeaning';
 import type { TaxonomySkill } from '../knowledge/taxonomy/types';
 
 /** Where a JD line sits. `skip` sections never produce requirements. */
@@ -176,6 +181,8 @@ export interface SkillMention {
   start: number;
   end: number;
   ambiguousAccepted: boolean;
+  /** The line does not say which meaning of a short name is meant (riskyMeaning.ts). */
+  uncertain?: boolean;
 }
 
 function escapeRegex(str: string): string {
@@ -261,20 +268,72 @@ function isWholeItem(clause: string, start: number, end: number): boolean {
 
 /** Drops names that are only ordinary words in this line ("Fluent in English", "shipping containers"). */
 function dropEverydayNames(raw: SkillMention[], clause: string): SkillMention[] {
-  const plain = (m: SkillMention) => EVERYDAY_NAMES[clause.slice(m.start, m.end).toLowerCase()];
+  const plain = (m: SkillMention) =>
+    hasRiskyRule(m.skill.id, clause.slice(m.start, m.end)) ? undefined : EVERYDAY_NAMES[clause.slice(m.start, m.end).toLowerCase()];
   if (!raw.some(plain)) return raw;
-  const neighbour = raw.some((m) => !plain(m) && !PROFESSIONAL_SKILL_IDS.has(m.skill.id) && !m.skill.ambiguous && m.skill.id !== 'communication_skills');
-  return raw.filter((m) => {
-    const rule = plain(m);
-    if (!rule) return true;
-    if (rule.never?.test(clause)) return false;
-    if (rule.exact && clause.slice(m.start, m.end) === rule.exact) return true;
+  const toolItems = new Set(raw.filter((m) => plain(m)?.tool && isWholeItem(clause, m.start, m.end)).map((m) => m.skill.id));
+  /** Proved by its own wording, whatever else the line names. */
+  const proven = (m: SkillMention): boolean => {
+    const rule = plain(m)!;
+    const name = clause.slice(m.start, m.end);
+    if (rule.exact && name === rule.exact) return true;
     if (rule.hint.test(clause)) return true;
-    const item = isWholeItem(clause, m.start, m.end);
-    // A bullet or list entry that is just the name is a skill entry; so is a line with real tools in it.
-    const alone = clause.replace(/^[\s\-*•▪●◦]+/, '').trim().length === m.end - m.start;
-    return alone || (neighbour && (item || rule.neighbour === true));
+    if (rule.tool && namedAsTool(clause, m.start, m.end, { person: rule.person })) return true;
+    // "moved the service to Flask": a capital inside a sentence.
+    if (rule.cased && /^[A-Z]/.test(name) && /[a-z0-9,/&(]\s*$/.test(clause.slice(0, m.start))) return true;
+    // "Flutter 3", "Prometheus (CNCF)", "Jest and Detox": the entry starts with the product.
+    return rule.cased === true && /^[A-Z]/.test(name) && /^[\s\-*\u2022]*$/.test(clause.slice(0, m.start)) && /^\s*(?:v?\d[\w.]*\s*(?:$|[,(/])|\(|\/|(?:and|or|&)\s+[A-Z])/.test(clause.slice(m.end));
+  };
+  const reading = raw.map((m) => ({ m, rule: plain(m), ok: !plain(m) || (!plain(m)!.never?.test(clause) && proven(m)) }));
+  // Another real tool in the line, or a list that is all such names ("Flask, Postman, Jest").
+  const neighbour =
+    toolItems.size >= 2 ||
+    reading.some(({ m, ok }) => ok && !PROFESSIONAL_SKILL_IDS.has(m.skill.id) && !m.skill.ambiguous && m.skill.id !== 'communication_skills');
+  return reading
+    .filter(({ m, rule, ok }) => {
+      if (ok) return true;
+      if (rule!.never?.test(clause)) return false;
+      const item = isWholeItem(clause, m.start, m.end);
+      // A bullet or list entry that is just the name is a skill entry; so is a line with real tools in it.
+      const alone = clause.replace(/^[\s\-*•▪●◦]+/, '').trim().length === m.end - m.start;
+      return alone || (neighbour && (item || rule!.neighbour === true));
+    })
+    .map(({ m }) => m);
+}
+
+/**
+ * Short names of guarded skills that are also ordinary words, letters or people's names. Every other name of
+ * those skills ("CorelDRAW", "Unreal Engine", "HLOOKUP") can only mean the tool and needs no other proof.
+ */
+const COMMON_SHORT_NAMES: ReadonlySet<string> = new Set([
+  'c', 'c11', 'go', 'r', 'rust', 'swift', 'excel', 'room', 'chef', 'puppet', 'cucumber', 'bdd', 'confluence', 'sentry', 'unity',
+  'hive', 'impala', 'maven', 'illustrator', 'spl', 'smart forms', 'search processing language', 'ant build', 'pivot table', 'pivot tables',
+]);
+/** "Linux" and its variants belong to the plain Linux skill; administration needs its own words. */
+const ALWAYS_GUARDED: ReadonlySet<string> = new Set(['linux_sysadmin']);
+const isDistinctiveName = (m: SkillMention) =>
+  !ALWAYS_GUARDED.has(m.skill.id) && !COMMON_SHORT_NAMES.has(m.alias.toLowerCase());
+
+/** Alias positions by the first letters of the name, so a line is checked against the few names it could hold. */
+const START_LETTERS = 3;
+const ALIASES_BY_START: ReadonlyMap<string, readonly number[]> = (() => {
+  const out = new Map<string, number[]>();
+  ALIAS_INDEX.forEach(({ probe }, i) => {
+    const key = probe.slice(0, START_LETTERS);
+    out.set(key, [...(out.get(key) ?? []), i]);
   });
+  return out;
+})();
+const SHORT_STARTS = [...ALIASES_BY_START.keys()].filter((k) => k.length < START_LETTERS);
+
+function aliasesStartingIn(lower: string): number[] {
+  const seen = new Set<string>();
+  const out: number[] = [];
+  for (let i = 0; i + START_LETTERS <= lower.length; i++) seen.add(lower.slice(i, i + START_LETTERS));
+  for (const key of seen) out.push(...(ALIASES_BY_START.get(key) ?? []));
+  for (const key of SHORT_STARTS) if (lower.includes(key)) out.push(...ALIASES_BY_START.get(key)!);
+  // The original order decides ties, so it is kept.
+  return out.sort((a, b) => a - b);
 }
 
 const SCAN_CACHE = new Map<string, SkillMention[]>();
@@ -304,7 +363,8 @@ function scanClause(
 ): SkillMention[] {
   let raw: SkillMention[] = [];
   const lower = clause.toLowerCase();
-  for (const { skill, alias, re, probe } of ALIAS_INDEX) {
+  for (const at of aliasesStartingIn(lower)) {
+    const { skill, alias, re, probe } = ALIAS_INDEX[at];
     if (!lower.includes(probe)) continue;
     re.lastIndex = 0;
     let m: RegExpExecArray | null;
@@ -315,22 +375,28 @@ function scanClause(
       if (m[0].length === 0) re.lastIndex++;
     }
   }
-  raw = dropEverydayNames(raw, clause);
+  raw = dropRiskyNames(dropEverydayNames(raw, clause), clause);
   for (const m of clause.matchAll(STACK_NAME)) {
     for (const id of STACKS[(m[1] ?? m[2]).toUpperCase()] ?? []) {
       const skill = SKILL_BY_ID.get(id);
       if (skill) raw.push({ skill, alias: m[0], start: m.index!, end: m.index! + m[0].length, ambiguousAccepted: true });
     }
   }
-  for (const { id, re } of PRACTICE_PHRASES) {
+  const wideMentions = new Set<SkillMention>();
+  for (const { id, re, wide } of ALL_PHRASES) {
     const skill = SKILL_BY_ID.get(id);
     if (!skill) continue;
     for (const m of clause.matchAll(re)) {
       const same = raw.find((x) => x.skill.id === id && x.start === m.index && x.end === m.index! + m[0].length);
       if (same) same.ambiguousAccepted = true;
-      else raw.push({ skill, alias: m[0], start: m.index!, end: m.index! + m[0].length, ambiguousAccepted: true });
+      else {
+        const mention: SkillMention = { skill, alias: m[0], start: m.index!, end: m.index! + m[0].length, ambiguousAccepted: true };
+        raw.push(mention);
+        if (wide) wideMentions.add(mention);
+      }
     }
   }
+  raw = dropSoftwareSense(raw, clause);
   // Longest-span containment pruning. A brand followed by a generic noun keeps the brand
   // ("Redis caching" -> Redis, "AWS Lambda" -> AWS); a distinct product does not ("React Native", "PL/SQL").
   const GENERIC_TAIL = /^\s+(?:caching|cache|database|db|cluster|clusters|queue|queues|streams?|streaming|apis?|server|servers|services?|deployment|deployments|development|programming|scripting|lambda|functions?|storage|pipelines?|ecosystem|stack|platform|sdk)\b/i;
@@ -340,6 +406,8 @@ function scanClause(
         (b) =>
           b !== a &&
           b.skill.id !== a.skill.id &&
+          // "Modelled the bracket in SolidWorks" shows CAD modelling and still names SolidWorks.
+          !wideMentions.has(b) &&
           b.start <= a.start &&
           b.end >= a.end &&
           b.end - b.start > a.end - a.start &&
@@ -424,13 +492,15 @@ function scanClause(
   const bySkill = new Map<string, SkillMention>();
   for (const m of spanDeduped.sort((x, y) => x.start - y.start)) {
     const first = bySkill.get(m.skill.id);
-    if (!first || (m.ambiguousAccepted && !first.ambiguousAccepted)) bySkill.set(m.skill.id, m);
+    // "Room Database" says more than the "Room" inside it.
+    const fullerName = first !== undefined && first.start === m.start && m.end > first.end && isDistinctiveName(m) && !isDistinctiveName(first);
+    if (!first || (m.ambiguousAccepted && !first.ambiguousAccepted) || (fullerName && !first.ambiguousAccepted)) bySkill.set(m.skill.id, m);
   }
   const candidates = Array.from(bySkill.values()).sort((x, y) => x.start - y.start);
 
   // A stack name or a practice phrase carries its own proof; only a bare name needs the guard.
   const passesGuards = (m: SkillMention) =>
-    (m.ambiguousAccepted || verifyAmbiguityGuard(m.skill, clause)) && (!validate || validate(m.alias, clause, m.skill.id));
+    (m.ambiguousAccepted || isDistinctiveName(m) || verifyAmbiguityGuard(m.skill, clause)) && (!validate || validate(m.alias, clause, m.skill.id));
 
   const accepted: SkillMention[] = [];
   const deferred: SkillMention[] = [];
@@ -465,7 +535,7 @@ function scanClause(
     // A list item that is only the skill name ("- Rust", "Go.") is the skill.
     const bareListItem =
       /^[\s\-*•▪●\d.)]*$/.test(clause.slice(0, m.start)) && /^[\s.,;:]*$/.test(clause.slice(m.end));
-    if (coordinatedWithKnown || prepositional || verbOrNoun || bareListItem) {
+    if (coordinatedWithKnown || prepositional || verbOrNoun || bareListItem || namedAsTool(clause, m.start, m.end)) {
       accepted.push({ ...m, ambiguousAccepted: true });
     }
   }
@@ -528,7 +598,29 @@ export function groupMentionsByDisjunction(clause: string, allMentions: SkillMen
   let run: SkillMention[] = [mentions[0]];
   let runHasOr = false;
   let runHasAnd = false;
+  // "SSIS, SQL, RESTful/SOAP APIs": a tight slash joins its two neighbours, not the whole comma list.
+  let slashAfter = new Set<SkillMention>();
+  let commaAfter = new Set<SkillMention>();
   const flush = () => {
+    if (run.length > 2 && slashAfter.size > 0 && commaAfter.size > 0 && slashAfter.size + commaAfter.size === run.length - 1) {
+      const parts: SkillMention[][] = [[run[0]]];
+      for (let k = 1; k < run.length; k++) {
+        if (slashAfter.has(run[k - 1])) parts[parts.length - 1].push(run[k]);
+        else parts.push([run[k]]);
+      }
+      const intro = clause.slice(Math.max(0, run[0].start - 30), run[0].start);
+      if (!anyOfIntro.test(intro)) {
+        for (const part of parts) {
+          const both = part.length === 2 && CONJUNCTIVE_SLASH_PAIRS.has(part.map((m) => m.skill.id).sort().join('|'));
+          if (both) part.forEach((m) => groups.push([m]));
+          else {
+            groups.push(part);
+            if (part.length > 1) part.forEach((m) => hostsInOrGroups.add(m));
+          }
+        }
+        return;
+      }
+    }
     const introText = clause.slice(Math.max(0, run[0].start - 30), run[0].start);
     const isOrRun = run.length > 1 && (runHasOr || anyOfIntro.test(introText)) && !runHasAnd;
     if (isOrRun) {
@@ -554,11 +646,15 @@ export function groupMentionsByDisjunction(clause: string, allMentions: SkillMen
     const isComma = gapNorm === ',' || gapNorm === '';
     if (isOr || isAnd || isComma) {
       run.push(cur);
+      if (gapNorm === '/') slashAfter.add(prev);
+      if (gapNorm === ',') commaAfter.add(prev);
       if (isOr) runHasOr = true;
       if (isAnd) runHasAnd = true;
     } else {
       flush();
       run = [cur];
+      slashAfter = new Set();
+      commaAfter = new Set();
       runHasOr = false;
       runHasAnd = false;
     }

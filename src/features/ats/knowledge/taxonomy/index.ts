@@ -17,6 +17,7 @@ import { PRODUCT_BUSINESS_DESIGN } from './productBusinessDesign';
 import { ENTERPRISE_OFFICE_QA } from './enterpriseOfficeQa';
 import { ENGINEERING_PRACTICES } from './engineeringPractices';
 import { HARDWARE_SKILLS, PROFESSIONAL_SKILLS } from './professionalSkills';
+import { ENGINEERING_SKILLS, withoutPackNames } from './engineeringPack';
 import { DOMAIN_COMPETENCIES } from '../ontology/competencies';
 import { CompetencyNode } from '../ontology/types';
 import legacySkillsJson from '../skills.json';
@@ -490,10 +491,11 @@ export const TAXONOMY_REGISTRY: TaxonomySkill[] = [
   ...ENGINEERING_PRACTICES,
   ...HARDWARE_SKILLS,
   ...PROFESSIONAL_SKILLS,
+  ...ENGINEERING_SKILLS,
   ...ONTOLOGY_AS_TAXONOMY,
 ];
 
-const TAXONOMY_SOURCE_ENTRIES: TaxonomySourceEntry[] = [
+const OLDER_SOURCE_ENTRIES: TaxonomySourceEntry[] = [
   ...SOFTWARE_LANGUAGES.map(skill => ({ source: 'taxonomy' as const, sourceName: 'softwareLanguages', skill })),
   ...FRONTEND_WEB.map(skill => ({ source: 'taxonomy' as const, sourceName: 'frontendWeb', skill })),
   ...BACKEND_FRAMEWORKS.map(skill => ({ source: 'taxonomy' as const, sourceName: 'backendFrameworks', skill })),
@@ -523,6 +525,15 @@ const TAXONOMY_SOURCE_ENTRIES: TaxonomySourceEntry[] = [
         } satisfies TaxonomySkill,
       }))
     : []),
+];
+
+const TAXONOMY_SOURCE_ENTRIES: TaxonomySourceEntry[] = [
+  ...OLDER_SOURCE_ENTRIES.map((e) => ({ ...e, skill: withoutPackNames(e.skill) })),
+  // Where the pack only adds names to an older skill, the older entry keeps its category and weight.
+  ...ENGINEERING_SKILLS.map((skill) => {
+    const older = OLDER_SOURCE_ENTRIES.find((o) => o.skill.id === skill.id)?.skill;
+    return { source: 'taxonomy' as const, sourceName: 'zEngineeringPack', skill: older ? { ...skill, category: older.category, weight: older.weight } : skill };
+  }),
 ];
 
 const FEDERATED = federateTaxonomySources(TAXONOMY_SOURCE_ENTRIES);

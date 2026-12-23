@@ -78,7 +78,8 @@ export function rulesOnlyReport(reason?: string): EvidencePipelineReport {
 export type ReqSkill = { id: string; canonical: string; category: string; span: string; example: boolean };
 
 export function skillIdsFor(requirement: string, _jdQuote: string): ReqSkill[] {
-  const pick = scanSkillMentions(requirement);
+  // "Concise technical documentation" is a soft skill, not the report writing of a test or site engineer.
+  const pick = scanSkillMentions(requirement).filter((m) => m.skill.id !== 'technical_reporting');
   // Tools given as examples of a practice: inside ( ) or [ ] brackets, or after "such as / e.g. / like / including".
   const exampleFrom = (() => {
     const idx = [requirement.indexOf('('), requirement.indexOf('['), requirement.search(/\b(?:such as|e\.g\.|eg|like|including|for example)\b/i)].filter((i) => i >= 0);

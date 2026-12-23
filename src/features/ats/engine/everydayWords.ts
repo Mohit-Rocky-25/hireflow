@@ -32,7 +32,7 @@ function isSoftwareSubject(skillId: string, clause: string, start: number, end: 
  */
 function namesReactTheTool(clause: string, start: number, end: number): boolean {
   const before = clause.slice(0, start);
-  if (/\b(?:in|using|with|via|through|from|us(?:e|es|ed)|learn(?:ed|t|ing)?|chose|adopted|integrat(?:ed|ing)|appl(?:ied|ying)|leverag(?:ed|ing)|utili[sz](?:ed|ing))\s+$/i.test(before)) return true;
+  if (/\b(?:in|using|with|via|through|from|know(?:s|ing)?|us(?:e|es|ed)|learn(?:ed|t|ing)?|chose|adopted|integrat(?:ed|ing)|appl(?:ied|ying)|leverag(?:ed|ing)|utili[sz](?:ed|ing))\s+$/i.test(before)) return true;
   // The end of a list of tools: "HTML, CSS and React to build pages".
   return clause.slice(start, end) === 'React' && /(?:,|\/|\+|&|\band)\s*$/i.test(before) && /\b(?:html5?|css3?|javascript|typescript|node(?:\.?js)?|next(?:\.?js)?|redux|tailwind|bootstrap|express|mongodb|firebase|vite|java|python)\b/i.test(before);
 }

@@ -10,6 +10,8 @@ import { resolveCompetency } from '../knowledge/ontology';
 import rolesData from '../knowledge/roles.json';
 import { JdAnalysis, JdRequirement, InferredRecommendation } from './types';
 import { preprocessJdText } from './jdPreprocess';
+import { settleUncertain } from './riskyMeaning';
+import { ENGINEERING_SKILL_IDS, isPhysicalEngineering } from '../knowledge/taxonomy/engineeringPack';
 import { PROFESSIONAL_SKILL_IDS } from '../knowledge/taxonomy/professionalSkills';
 import {
   LogicalExpression,
@@ -235,11 +237,30 @@ function exampleListSpans(clause: string): Array<{ start: number; end: number }>
 /** Tools of office, accounts, design and site jobs: naming them does not make a post a software post. */
 const BUSINESS_TOOLS: ReadonlySet<string> = new Set(['ms_excel', 'ms_office', 'google_sheets', 'tally_accounting', 'gst_tds_compliance', 'sap_erp', 'crm_platforms', 'canva', 'adobe_creative', 'financial_modeling', 'communication_skills', 'stakeholder_communication', 'autocad', 'staad_pro', 'revit_bim', 'social_media_marketing', 'seo_growth', 'paid_ads', 'web_analytics', 'video_editing']);
 
-function keepProfessionalSkills<T extends { skillId: string; orAlternatives?: string[] }>(skills: T[]): T[] {
+/** "Degree in industrial engineering, embedded systems or a related field": subjects of study, not skills to show. */
+function isDegreeSubject(clause: string, m: { start: number; skill: { id: string } }): boolean {
+  if (!ENGINEERING_SKILL_IDS.has(m.skill.id)) return false;
+  const before = clause.slice(0, m.start);
+  const degree = /\b(?:degree|bachelor'?s?|master'?s?|ph\.?\s?d|b\.?\s?tech|m\.?\s?tech|b\.?\s?e\.?|b\.?\s?sc|m\.?\s?sc|diploma|graduates?)\b(?![^]*\b(?:degree|bachelor'?s?|master'?s?|diploma)\b)/i.exec(before);
+  if (!degree) return /^[^.;]{0,60}\bdegree\b/i.test(clause.slice(m.start)) && !/\b(?:with|and|plus)\b/i.test(clause.slice(m.start).split(/\bdegree\b/i)[0]);
+  return !/\b(?:with|experience|knowledge|skills?|who|having|must|plus|proficien\w*|years?)\b|[.;]/i.test(before.slice(degree.index + degree[0].length));
+}
+
+const PHYSICAL_ENOUGH = 2;
+const ENGINEERING_TRADES: ReadonlySet<string> = new Set([
+  'quality_control', 'safety_compliance', 'lean_operations', 'civil_site', 'quantity_estimation', 'structural_design', 'surveying',
+  'electrical_design', 'electrical_maintenance', 'mechanical_maintenance', 'manufacturing_production', 'hvac', 'food_safety', 'auditing',
+]);
+
+function keepProfessionalSkills<T extends { skillId: string; orAlternatives?: string[] }>(all: T[]): T[] {
+  // Writing the test or site report is part of an engineer's job; "clear documentation" in a code post is a soft skill.
+  const skills = all.filter((s) => s.skillId !== 'technical_reporting' || all.filter((x) => x !== s && isPhysicalEngineering(x.skillId)).length >= PHYSICAL_ENOUGH);
   const professional = skills.filter((s) => PROFESSIONAL_SKILL_IDS.has(s.skillId));
   const technical = skills.filter((s) => !PROFESSIONAL_SKILL_IDS.has(s.skillId) && !BUSINESS_TOOLS.has(s.skillId)).length;
   if (professional.length === 0 || technical < TECHNICAL_ENOUGH || professional.length > technical) return skills;
-  return skills.filter((s) => !PROFESSIONAL_SKILL_IDS.has(s.skillId));
+  // In a plant, a site office or a test lab, "quality inspection" and "surveying" are the job itself.
+  const ownTrade = skills.filter((s) => isPhysicalEngineering(s.skillId)).length >= PHYSICAL_ENOUGH;
+  return skills.filter((s) => !PROFESSIONAL_SKILL_IDS.has(s.skillId) || (ownTrade && ENGINEERING_TRADES.has(s.skillId)));
 }
 
 export function analyzeJobDescription(
@@ -458,6 +479,8 @@ function mapLevelToken(raw: string): 'entry' | 'mid' | 'senior' | 'lead' | undef
   const excludedRequirements: NonNullable<JdAnalysis['excludedRequirements']> = [];
   const unmappedRequirements: NonNullable<JdAnalysis['unmappedRequirements']> = [];
   const specification: NonNullable<JdAnalysis['specification']> = [];
+  const clearIds = new Set<string>();
+  const unclearIds = new Set<string>();
   let currentSection: JdSectionKind = 'unknown';
 
   const upsertOrGroup = (
@@ -731,8 +754,16 @@ function mapLevelToken(raw: string): 'entry' | 'mid' | 'senior' | 'lead' | undef
         // A tool named as the thing attackers abuse ("suspicious PowerShell activity", "malicious
         // Python packages", "PowerShell-based attacks") is a threat to detect, not a skill to have.
         const mentions = scanSkillMentions(clauseForScan, validateJdAlias).filter(
-          (m) => !isThreatIndicatorMention(clauseForScan, m.start, m.end) && !isColleagueMention(clauseForScan, m.start, m.end)
+          (m) =>
+            !isThreatIndicatorMention(clauseForScan, m.start, m.end) &&
+            !isColleagueMention(clauseForScan, m.start, m.end) &&
+            !isDegreeSubject(clauseForScan, m) &&
+            // "Automotive (ADAS) and aero engineering services.": what the company does, before the post asks for anything.
+            !(lineIdx > 0 && currentSection === 'unknown' && firstContentHeading > lineIdx && !isBulletLine && ENGINEERING_SKILL_IDS.has(m.skill.id) && !INTRO_ASKS.test(line)) &&
+            // A certificate is an eligibility line, shown as such, not a skill a bullet can prove.
+            m.skill.id !== 'security_certifications'
         );
+        for (const m of mentions) (m.uncertain ? unclearIds : clearIds).add(m.skill.id);
         if (mentions.length === 0) {
           const words = clause.replace(LIST_MARKER_REGEX, '').trim().split(/\s+/).filter(Boolean);
           // Years clauses are carried by the seniority requirement, not left unmapped.
@@ -843,6 +874,11 @@ function mapLevelToken(raw: string): 'entry' | 'mid' | 'senior' | 'lead' | undef
     }
   }
 
+  // A short name with several meanings ("Mentor", "Tooling") counts when the post names other skills of its branch.
+  const unclearOnly = [...unclearIds].filter((id) => !clearIds.has(id));
+  const settled = settleUncertain(unclearOnly, clearIds);
+  for (const id of unclearOnly) if (!settled.has(id) && !requirementsMap.get(id)?.orGroupId) requirementsMap.delete(id);
+
   const rawSkills = Array.from(requirementsMap.values());
   const standaloneSkillIds = new Set(
     rawSkills.filter(r => !r.orGroupId).map(r => r.skillId)
@@ -873,6 +909,11 @@ function mapLevelToken(raw: string): 'entry' | 'mid' | 'senior' | 'lead' | undef
   // incident response and write postmortems" must not be reported as a missing SIEM skill.
   const SECURITY_WORDING = /\b(?:security|soc|siem|threat|phishing|malware|cyber|vulnerab\w*|edr|xdr|forensic\w*|sentinel|splunk|qradar|intrusion|attack)\b/i;
   if (!SECURITY_WORDING.test(jdText)) {
+    const forensic = rawSkills.findIndex((r) => r.skillId === 'digital_forensics' && /incident\s+response/i.test(r.sourceSentence || ''));
+    if (forensic >= 0) {
+      if (rawSkills.some((r) => r.skillId === 'site_reliability_engineering' || r.skillId === 'siem_soc')) rawSkills.splice(forensic, 1);
+      else rawSkills[forensic] = { ...rawSkills[forensic], skillId: 'site_reliability_engineering', canonical: 'Site Reliability Engineering (SRE)', category: 'cloud_devops' };
+    }
     const idx = rawSkills.findIndex((r) => r.skillId === 'siem_soc' && /incident\s+response/i.test(r.sourceSentence || ''));
     if (idx >= 0) {
       if (rawSkills.some((r) => r.skillId === 'site_reliability_engineering')) {

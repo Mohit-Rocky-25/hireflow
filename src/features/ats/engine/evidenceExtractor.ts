@@ -32,6 +32,8 @@ const SKILLS_LEARNING_ONLY_REGEX =
   /^\s*(?:i\s+am\s+|i'm\s+)?(?:currently\s+|now\s+|presently\s+)?(?:learning|studying)\s+(?!\s*,)|\b(?:currently|now|presently)\s+(?:learning|studying)\b|\b(?:planning|looking|seeking|hoping|wanting|want)\s+to\s+learn\b|\bbeginner\s+in\b/i;
 import { resolveCompetency, ONTOLOGY_BY_ID } from '../knowledge/ontology';
 import { SKILL_BY_ID, IMPLIES_MAP } from '../knowledge/taxonomy';
+// The V5 ledger is kept for comparison and stays on the skill list it was locked with; V6 reads every skill itself.
+import { ENGINEERING_SKILL_IDS } from '../knowledge/taxonomy/engineeringPack';
 import { isTrainingRole } from './trainingRoleUtils';
 import { scanSkillMentions } from './jdSpecification';
 
@@ -95,7 +97,7 @@ function identifyCompetenciesWithSpans(text: string): {
 
   // 2. Search against extended taxonomy registry
   for (const entry of SKILL_BY_ID.values()) {
-    if (foundIds.has(entry.id) || READ_BY_V6_ONLY.has(entry.id)) continue;
+    if (foundIds.has(entry.id) || READ_BY_V6_ONLY.has(entry.id) || ENGINEERING_SKILL_IDS.has(entry.id)) continue;
     const candidateTerms = [entry.canonical, ...(entry.aliases || [])];
     for (const term of candidateTerms) {
       if (term.length < 2) continue;

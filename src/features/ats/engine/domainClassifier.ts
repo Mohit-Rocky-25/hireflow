@@ -101,6 +101,9 @@ const DOMAIN_RULES: DomainRule[] = [
   },
 ];
 
+/** One known skill in a job type HireFlow does not model is not enough to judge the post by. */
+const SKILLS_TO_JUDGE_A_DOMAIN = 2;
+
 export function classifyJdStateAndDomain(
   jdText: string,
   jdAnalysis: JdAnalysis,
@@ -154,7 +157,7 @@ export function classifyJdStateAndDomain(
     jdState = 'no_jd';
   } else if (totalSkills === 0 && hasEduOrCerts && matchedRule?.tier !== 'unsupported') {
     jdState = 'edu_cert_only';
-  } else if (matchedRule?.tier === 'unsupported' && totalSkills === 0) {
+  } else if (matchedRule?.tier === 'unsupported' && totalSkills < SKILLS_TO_JUDGE_A_DOMAIN) {
     jdState = 'unsupported_domain';
   } else if (words < 12 && totalSkills === 0 && !hasEduOrCerts) {
     jdState = 'insufficient_context';
