@@ -378,7 +378,6 @@ async function main() {
   }
   md.push(`**Links:** ${urls.length} checked, ${counts.ok} working, ${counts.broken} broken, ${counts.blocked} blocked our checker (not necessarily broken), ${counts.error} timed out or errored.`);
   md.push(`**Official pages watched:** ${watch.size}. ${firstRun ? 'First run: saved today\'s dated text as the baseline, so changes show from tomorrow.' : `${changed.length} changed their dates since the last check.`} ${thin} have no readable dates (pages built by scripts, or no dates published).`);
-  if (!CAMPUS_FACTS_VERIFIED) md.push('**Campus program sources:** skipped while that data is marked not verified (the site does not link them).');
   md.push(`**Gemini:** ${keyStatus}.`);
   md.push(`**Date proposals:** ${aiOn ? `${proposals.length} passed the checks${rejected.length ? `, ${rejected.length} rejected` : ''}.` : 'none (Gemini is not available).'}`, '');
   if (confirmedBroken.length) {
