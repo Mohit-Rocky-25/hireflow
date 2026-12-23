@@ -1,7 +1,7 @@
 {
   "resumeId": "ml_student",
   "roleId": "coinbase-senior-machine-learning-engineer",
-  "score": 23,
+  "score": 21,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -44,22 +44,30 @@
     "bulletsCount": 5,
     "skillsDetectedCount": 2
   },
-  "projectsShown": [],
+  "projectsShown": [
+    {
+      "id": "brief-dataset-manifest-cli",
+      "closes": [
+        "AWS"
+      ],
+      "relevance": 0.26
+    }
+  ],
   "scorePathSteps": [
     {
       "skills": [
         "AWS"
       ],
-      "beforeScore": 23,
-      "afterScore": 28,
-      "delta": 5
+      "beforeScore": 21,
+      "afterScore": 24,
+      "delta": 3
     },
     {
       "skills": [
         "Application Security"
       ],
-      "beforeScore": 28,
-      "afterScore": 28,
+      "beforeScore": 24,
+      "afterScore": 24,
       "delta": 0
     }
   ],

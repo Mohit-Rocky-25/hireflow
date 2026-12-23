@@ -1,7 +1,7 @@
 {
   "resumeId": "minimal_thin",
   "roleId": "mongodb-senior-software-engineer",
-  "score": 12,
+  "score": 13,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -86,33 +86,33 @@
         "Databases & SQL",
         "Concurrency"
       ],
-      "beforeScore": 12,
-      "afterScore": 14,
-      "delta": 2
+      "beforeScore": 13,
+      "afterScore": 16,
+      "delta": 3
     },
     {
       "skills": [
         "React",
         "TypeScript"
       ],
-      "beforeScore": 14,
+      "beforeScore": 16,
       "afterScore": 16,
-      "delta": 2
+      "delta": 0
     },
     {
       "skills": [
         "AWS"
       ],
       "beforeScore": 16,
-      "afterScore": 18,
-      "delta": 2
+      "afterScore": 16,
+      "delta": 0
     },
     {
       "skills": [
         "DevOps & CI/CD"
       ],
-      "beforeScore": 18,
-      "afterScore": 18,
+      "beforeScore": 16,
+      "afterScore": 16,
       "delta": 0
     }
   ],

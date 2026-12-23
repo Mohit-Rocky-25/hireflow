@@ -1,7 +1,7 @@
 {
   "resumeId": "tier1_cs_student",
   "roleId": "coinbase-senior-machine-learning-engineer",
-  "score": 21,
+  "score": 19,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -46,38 +46,32 @@
   },
   "projectsShown": [
     {
-      "id": "brief-fraud-detection-ml",
+      "id": "brief-airflow-retrain-dag",
       "closes": [
         "Python",
+        "AWS",
         "Machine Learning"
       ],
-      "relevance": 0.43
+      "relevance": 0.7
     }
   ],
   "scorePathSteps": [
     {
       "skills": [
         "Python",
+        "AWS",
         "Machine Learning"
       ],
-      "beforeScore": 21,
-      "afterScore": 26,
-      "delta": 5
-    },
-    {
-      "skills": [
-        "AWS"
-      ],
-      "beforeScore": 26,
-      "afterScore": 26,
-      "delta": 0
+      "beforeScore": 19,
+      "afterScore": 23,
+      "delta": 4
     },
     {
       "skills": [
         "Application Security"
       ],
-      "beforeScore": 26,
-      "afterScore": 26,
+      "beforeScore": 23,
+      "afterScore": 23,
       "delta": 0
     }
   ],

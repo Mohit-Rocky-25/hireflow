@@ -1,7 +1,7 @@
 {
   "resumeId": "frontend_only",
   "roleId": "gitlab-staff-software-engineer-security-foundations",
-  "score": 7,
+  "score": 0,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -45,17 +45,17 @@
       "skills": [
         "Databases & SQL"
       ],
-      "beforeScore": 7,
-      "afterScore": 14,
-      "delta": 7
+      "beforeScore": 0,
+      "afterScore": 4,
+      "delta": 4
     },
     {
       "skills": [
         "System Design"
       ],
-      "beforeScore": 14,
-      "afterScore": 21,
-      "delta": 7
+      "beforeScore": 4,
+      "afterScore": 8,
+      "delta": 4
     }
   ],
   "first3Rewrites": [

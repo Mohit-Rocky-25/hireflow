@@ -1,8 +1,8 @@
 {
   "resumeId": "very_long",
   "roleId": "mongodb-senior-software-engineer",
-  "score": 31,
-  "band": "Not Ready",
+  "score": 36,
+  "band": "Developing",
   "perSkill": [
     {
       "id": "java",
@@ -78,25 +78,25 @@
         "TypeScript",
         "Concurrency"
       ],
-      "beforeScore": 31,
-      "afterScore": 33,
-      "delta": 2
+      "beforeScore": 36,
+      "afterScore": 36,
+      "delta": 0
     },
     {
       "skills": [
         "React"
       ],
-      "beforeScore": 33,
-      "afterScore": 36,
-      "delta": 3
+      "beforeScore": 36,
+      "afterScore": 38,
+      "delta": 2
     },
     {
       "skills": [
         "AWS"
       ],
-      "beforeScore": 36,
+      "beforeScore": 38,
       "afterScore": 38,
-      "delta": 2
+      "delta": 0
     },
     {
       "skills": [

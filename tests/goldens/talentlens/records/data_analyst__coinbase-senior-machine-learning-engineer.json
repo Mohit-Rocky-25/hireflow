@@ -1,7 +1,7 @@
 {
   "resumeId": "data_analyst",
   "roleId": "coinbase-senior-machine-learning-engineer",
-  "score": 12,
+  "score": 11,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -44,30 +44,32 @@
     "bulletsCount": 4,
     "skillsDetectedCount": 1
   },
-  "projectsShown": [],
+  "projectsShown": [
+    {
+      "id": "brief-airflow-retrain-dag",
+      "closes": [
+        "AWS",
+        "Machine Learning"
+      ],
+      "relevance": 0.42
+    }
+  ],
   "scorePathSteps": [
     {
       "skills": [
-        "AWS"
-      ],
-      "beforeScore": 12,
-      "afterScore": 17,
-      "delta": 5
-    },
-    {
-      "skills": [
+        "AWS",
         "Machine Learning"
       ],
-      "beforeScore": 17,
-      "afterScore": 21,
-      "delta": 4
+      "beforeScore": 11,
+      "afterScore": 19,
+      "delta": 8
     },
     {
       "skills": [
         "Application Security"
       ],
-      "beforeScore": 21,
-      "afterScore": 21,
+      "beforeScore": 19,
+      "afterScore": 19,
       "delta": 0
     }
   ],

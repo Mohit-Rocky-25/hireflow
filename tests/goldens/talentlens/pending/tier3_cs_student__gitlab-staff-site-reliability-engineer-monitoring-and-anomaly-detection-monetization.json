@@ -1,7 +1,7 @@
 {
   "resumeId": "tier3_cs_student",
   "roleId": "gitlab-staff-site-reliability-engineer-monitoring-and-anomaly-detection-monetization",
-  "score": 10,
+  "score": 4,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -58,24 +58,24 @@
         "Python",
         "DevOps & CI/CD"
       ],
-      "beforeScore": 10,
-      "afterScore": 10,
+      "beforeScore": 4,
+      "afterScore": 4,
       "delta": 0
     },
     {
       "skills": [
         "Machine Learning"
       ],
-      "beforeScore": 10,
-      "afterScore": 14,
-      "delta": 4
+      "beforeScore": 4,
+      "afterScore": 7,
+      "delta": 3
     },
     {
       "skills": [
         "Concurrency"
       ],
-      "beforeScore": 14,
-      "afterScore": 14,
+      "beforeScore": 7,
+      "afterScore": 7,
       "delta": 0
     }
   ],

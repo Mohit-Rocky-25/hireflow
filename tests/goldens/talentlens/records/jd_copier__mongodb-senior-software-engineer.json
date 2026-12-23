@@ -1,7 +1,7 @@
 {
   "resumeId": "jd_copier",
   "roleId": "mongodb-senior-software-engineer",
-  "score": 25,
+  "score": 29,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -88,33 +88,33 @@
         "Databases & SQL",
         "Concurrency"
       ],
-      "beforeScore": 25,
-      "afterScore": 31,
-      "delta": 6
+      "beforeScore": 29,
+      "afterScore": 36,
+      "delta": 7
     },
     {
       "skills": [
         "React",
         "TypeScript"
       ],
-      "beforeScore": 31,
-      "afterScore": 44,
-      "delta": 13
+      "beforeScore": 36,
+      "afterScore": 43,
+      "delta": 7
     },
     {
       "skills": [
         "AWS"
       ],
-      "beforeScore": 44,
-      "afterScore": 50,
-      "delta": 6
+      "beforeScore": 43,
+      "afterScore": 43,
+      "delta": 0
     },
     {
       "skills": [
         "DevOps & CI/CD"
       ],
-      "beforeScore": 50,
-      "afterScore": 50,
+      "beforeScore": 43,
+      "afterScore": 43,
       "delta": 0
     }
   ],

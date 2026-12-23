@@ -1,7 +1,7 @@
 {
   "resumeId": "skills_only",
   "roleId": "mongodb-engineering-manager",
-  "score": 7,
+  "score": 8,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -58,8 +58,8 @@
         "Go",
         "Databases & SQL"
       ],
-      "beforeScore": 7,
-      "afterScore": 7,
+      "beforeScore": 8,
+      "afterScore": 8,
       "delta": 0
     }
   ],

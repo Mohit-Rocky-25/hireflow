@@ -1,7 +1,7 @@
 {
   "resumeId": "tier3_cs_student",
   "roleId": "okta-solutions-engineer-okta",
-  "score": 40,
+  "score": 41,
   "band": "Developing",
   "perSkill": [
     {
@@ -36,30 +36,32 @@
     "bulletsCount": 10,
     "skillsDetectedCount": 1
   },
-  "projectsShown": [],
+  "projectsShown": [
+    {
+      "id": "brief-airflow-retrain-dag",
+      "closes": [
+        "AWS",
+        "Machine Learning"
+      ],
+      "relevance": 0.21
+    }
+  ],
   "scorePathSteps": [
     {
       "skills": [
-        "AWS"
-      ],
-      "beforeScore": 40,
-      "afterScore": 44,
-      "delta": 4
-    },
-    {
-      "skills": [
+        "AWS",
         "Machine Learning"
       ],
-      "beforeScore": 44,
-      "afterScore": 48,
-      "delta": 4
+      "beforeScore": 41,
+      "afterScore": 49,
+      "delta": 8
     },
     {
       "skills": [
         "Application Security"
       ],
-      "beforeScore": 48,
-      "afterScore": 48,
+      "beforeScore": 49,
+      "afterScore": 49,
       "delta": 0
     }
   ],

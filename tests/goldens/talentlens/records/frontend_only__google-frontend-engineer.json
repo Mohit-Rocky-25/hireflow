@@ -1,8 +1,8 @@
 {
   "resumeId": "frontend_only",
   "roleId": "google-frontend-engineer",
-  "score": 34,
-  "band": "Not Ready",
+  "score": 40,
+  "band": "Developing",
   "perSkill": [
     {
       "id": "react",
@@ -59,16 +59,16 @@
       "skills": [
         "DSA"
       ],
-      "beforeScore": 34,
-      "afterScore": 38,
+      "beforeScore": 40,
+      "afterScore": 44,
       "delta": 4
     },
     {
       "skills": [
         "System Design"
       ],
-      "beforeScore": 38,
-      "afterScore": 42,
+      "beforeScore": 44,
+      "afterScore": 48,
       "delta": 4
     }
   ],

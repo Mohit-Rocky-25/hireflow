@@ -1,7 +1,7 @@
 {
   "resumeId": "keyword_stuffed_3",
   "roleId": "google-frontend-engineer",
-  "score": 16,
+  "score": 8,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -50,9 +50,9 @@
       "skills": [
         "TypeScript"
       ],
-      "beforeScore": 16,
-      "afterScore": 25,
-      "delta": 9
+      "beforeScore": 8,
+      "afterScore": 16,
+      "delta": 8
     }
   ],
   "first3Rewrites": [

@@ -1,7 +1,7 @@
 {
   "resumeId": "keyword_stuffed_3",
   "roleId": "tac_security-full-stack-developer-security-saas",
-  "score": 15,
+  "score": 7,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -46,8 +46,8 @@
         "TypeScript",
         "Node.js"
       ],
-      "beforeScore": 15,
-      "afterScore": 29,
+      "beforeScore": 7,
+      "afterScore": 21,
       "delta": 14
     }
   ],

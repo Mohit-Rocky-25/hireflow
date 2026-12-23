@@ -1,7 +1,7 @@
 {
   "resumeId": "competitive_programmer",
   "roleId": "databricks-delivery-solutions-architect",
-  "score": 14,
+  "score": 23,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -53,16 +53,16 @@
         "Python",
         "Databases & SQL"
       ],
-      "beforeScore": 14,
-      "afterScore": 14,
+      "beforeScore": 23,
+      "afterScore": 23,
       "delta": 0
     },
     {
       "skills": [
         "System Design"
       ],
-      "beforeScore": 14,
-      "afterScore": 14,
+      "beforeScore": 23,
+      "afterScore": 23,
       "delta": 0
     }
   ],

@@ -1,7 +1,7 @@
 {
   "resumeId": "data_analyst",
   "roleId": "gitlab-staff-software-engineer-security-foundations",
-  "score": 7,
+  "score": 9,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -40,9 +40,9 @@
       "skills": [
         "System Design"
       ],
-      "beforeScore": 7,
-      "afterScore": 14,
-      "delta": 7
+      "beforeScore": 9,
+      "afterScore": 9,
+      "delta": 0
     }
   ],
   "first3Rewrites": [

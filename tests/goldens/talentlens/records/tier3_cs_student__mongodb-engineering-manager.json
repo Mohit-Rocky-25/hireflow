@@ -1,7 +1,7 @@
 {
   "resumeId": "tier3_cs_student",
   "roleId": "mongodb-engineering-manager",
-  "score": 21,
+  "score": 19,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -67,16 +67,16 @@
         "Go",
         "AWS"
       ],
-      "beforeScore": 21,
-      "afterScore": 28,
-      "delta": 7
+      "beforeScore": 19,
+      "afterScore": 27,
+      "delta": 8
     },
     {
       "skills": [
         "System Design"
       ],
-      "beforeScore": 28,
-      "afterScore": 28,
+      "beforeScore": 27,
+      "afterScore": 27,
       "delta": 0
     }
   ],

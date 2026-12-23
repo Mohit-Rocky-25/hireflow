@@ -1,7 +1,7 @@
 {
   "resumeId": "data_analyst",
   "roleId": "mongodb-engineering-manager",
-  "score": 10,
+  "score": 11,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -67,16 +67,16 @@
         "Go",
         "AWS"
       ],
-      "beforeScore": 10,
-      "afterScore": 17,
-      "delta": 7
+      "beforeScore": 11,
+      "afterScore": 19,
+      "delta": 8
     },
     {
       "skills": [
         "Java"
       ],
-      "beforeScore": 17,
-      "afterScore": 21,
+      "beforeScore": 19,
+      "afterScore": 23,
       "delta": 4
     }
   ],

@@ -1,7 +1,7 @@
 {
   "resumeId": "inconsistent_dates",
   "roleId": "mongodb-engineering-manager",
-  "score": 10,
+  "score": 11,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -60,9 +60,9 @@
         "Go",
         "AWS"
       ],
-      "beforeScore": 10,
-      "afterScore": 17,
-      "delta": 7
+      "beforeScore": 11,
+      "afterScore": 19,
+      "delta": 8
     }
   ],
   "first3Rewrites": [

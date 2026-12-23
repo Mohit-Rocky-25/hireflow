@@ -1,7 +1,7 @@
 {
   "resumeId": "very_long",
   "roleId": "databricks-delivery-solutions-architect",
-  "score": 20,
+  "score": 33,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -46,9 +46,9 @@
       "skills": [
         "Python"
       ],
-      "beforeScore": 20,
-      "afterScore": 27,
-      "delta": 7
+      "beforeScore": 33,
+      "afterScore": 45,
+      "delta": 12
     }
   ],
   "first3Rewrites": [

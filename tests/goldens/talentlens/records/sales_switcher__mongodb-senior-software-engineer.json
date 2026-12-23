@@ -1,7 +1,7 @@
 {
   "resumeId": "sales_switcher",
   "roleId": "mongodb-senior-software-engineer",
-  "score": 27,
+  "score": 31,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -79,25 +79,25 @@
         "TypeScript",
         "Concurrency"
       ],
-      "beforeScore": 27,
-      "afterScore": 29,
-      "delta": 2
+      "beforeScore": 31,
+      "afterScore": 31,
+      "delta": 0
     },
     {
       "skills": [
         "React"
       ],
-      "beforeScore": 29,
-      "afterScore": 32,
+      "beforeScore": 31,
+      "afterScore": 34,
       "delta": 3
     },
     {
       "skills": [
         "AWS"
       ],
-      "beforeScore": 32,
+      "beforeScore": 34,
       "afterScore": 34,
-      "delta": 2
+      "delta": 0
     },
     {
       "skills": [

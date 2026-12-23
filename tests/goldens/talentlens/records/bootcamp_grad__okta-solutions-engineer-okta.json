@@ -1,7 +1,7 @@
 {
   "resumeId": "bootcamp_grad",
   "roleId": "okta-solutions-engineer-okta",
-  "score": 29,
+  "score": 33,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -40,16 +40,17 @@
   },
   "projectsShown": [
     {
-      "id": "brief-credit-risk-model",
+      "id": "brief-airflow-retrain-dag",
       "closes": [
+        "AWS",
         "Machine Learning"
       ],
-      "relevance": 0.26
+      "relevance": 0.3
     },
     {
-      "id": "brief-fuse-virtual-filesystem",
+      "id": "brief-work-stealing-pool",
       "closes": [
-        "AWS"
+        "System Design"
       ],
       "relevance": 0.26
     }
@@ -57,19 +58,20 @@
   "scorePathSteps": [
     {
       "skills": [
+        "AWS",
         "Machine Learning"
       ],
-      "beforeScore": 29,
-      "afterScore": 33,
-      "delta": 4
+      "beforeScore": 33,
+      "afterScore": 41,
+      "delta": 8
     },
     {
       "skills": [
-        "AWS"
+        "System Design"
       ],
-      "beforeScore": 33,
-      "afterScore": 37,
-      "delta": 4
+      "beforeScore": 41,
+      "afterScore": 41,
+      "delta": 0
     }
   ],
   "first3Rewrites": [

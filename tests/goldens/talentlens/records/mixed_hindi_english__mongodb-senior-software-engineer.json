@@ -1,7 +1,7 @@
 {
   "resumeId": "mixed_hindi_english",
   "roleId": "mongodb-senior-software-engineer",
-  "score": 12,
+  "score": 14,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -86,33 +86,33 @@
         "TypeScript",
         "Databases & SQL"
       ],
-      "beforeScore": 12,
-      "afterScore": 25,
-      "delta": 13
+      "beforeScore": 14,
+      "afterScore": 21,
+      "delta": 7
     },
     {
       "skills": [
         "Concurrency",
         "System Design"
       ],
-      "beforeScore": 25,
-      "afterScore": 31,
-      "delta": 6
+      "beforeScore": 21,
+      "afterScore": 29,
+      "delta": 8
     },
     {
       "skills": [
         "AWS"
       ],
-      "beforeScore": 31,
-      "afterScore": 37,
-      "delta": 6
+      "beforeScore": 29,
+      "afterScore": 29,
+      "delta": 0
     },
     {
       "skills": [
         "DevOps & CI/CD"
       ],
-      "beforeScore": 37,
-      "afterScore": 37,
+      "beforeScore": 29,
+      "afterScore": 29,
       "delta": 0
     }
   ],

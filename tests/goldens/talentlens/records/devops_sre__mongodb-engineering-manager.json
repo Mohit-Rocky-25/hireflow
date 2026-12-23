@@ -1,7 +1,7 @@
 {
   "resumeId": "devops_sre",
   "roleId": "mongodb-engineering-manager",
-  "score": 10,
+  "score": 11,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -67,17 +67,17 @@
         "Go",
         "Databases & SQL"
       ],
-      "beforeScore": 10,
-      "afterScore": 14,
+      "beforeScore": 11,
+      "afterScore": 15,
       "delta": 4
     },
     {
       "skills": [
         "Java"
       ],
-      "beforeScore": 14,
-      "afterScore": 17,
-      "delta": 3
+      "beforeScore": 15,
+      "afterScore": 19,
+      "delta": 4
     }
   ],
   "first3Rewrites": [

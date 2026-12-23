@@ -1,7 +1,7 @@
 {
   "resumeId": "inconsistent_dates",
   "roleId": "mongodb-senior-software-engineer",
-  "score": 19,
+  "score": 21,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -78,32 +78,32 @@
         "TypeScript",
         "Concurrency"
       ],
-      "beforeScore": 19,
+      "beforeScore": 21,
       "afterScore": 21,
-      "delta": 2
+      "delta": 0
     },
     {
       "skills": [
         "React"
       ],
       "beforeScore": 21,
-      "afterScore": 23,
-      "delta": 2
+      "afterScore": 24,
+      "delta": 3
     },
     {
       "skills": [
         "AWS"
       ],
-      "beforeScore": 23,
-      "afterScore": 25,
-      "delta": 2
+      "beforeScore": 24,
+      "afterScore": 24,
+      "delta": 0
     },
     {
       "skills": [
         "DevOps & CI/CD"
       ],
-      "beforeScore": 25,
-      "afterScore": 25,
+      "beforeScore": 24,
+      "afterScore": 24,
       "delta": 0
     }
   ],

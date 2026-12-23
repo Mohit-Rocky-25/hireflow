@@ -1,7 +1,7 @@
 {
   "resumeId": "keyword_stuffed_1",
   "roleId": "tcs-systems-engineer-fresher",
-  "score": 18,
+  "score": 9,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -50,9 +50,9 @@
       "skills": [
         "DSA"
       ],
-      "beforeScore": 18,
+      "beforeScore": 9,
       "afterScore": 36,
-      "delta": 18
+      "delta": 27
     }
   ],
   "first3Rewrites": [

@@ -32,24 +32,24 @@
   },
   "projectsShown": [
     {
-      "id": "brief-database-engine",
-      "closes": [
-        "Databases & SQL"
-      ],
-      "relevance": 0.42
-    },
-    {
       "id": "brief-work-stealing-pool",
       "closes": [
         "System Design"
       ],
       "relevance": 0.42
+    },
+    {
+      "id": "brief-ab-experimentation",
+      "closes": [
+        "Databases & SQL"
+      ],
+      "relevance": 0.21
     }
   ],
   "scorePathSteps": [
     {
       "skills": [
-        "Databases & SQL"
+        "System Design"
       ],
       "beforeScore": 5,
       "afterScore": 10,
@@ -57,7 +57,7 @@
     },
     {
       "skills": [
-        "System Design"
+        "Databases & SQL"
       ],
       "beforeScore": 10,
       "afterScore": 15,

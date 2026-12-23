@@ -1,7 +1,7 @@
 {
   "resumeId": "jd_copier",
   "roleId": "mongodb-engineering-manager",
-  "score": 20,
+  "score": 22,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -67,25 +67,25 @@
         "Go",
         "Databases & SQL"
       ],
-      "beforeScore": 20,
-      "afterScore": 20,
+      "beforeScore": 22,
+      "afterScore": 22,
       "delta": 0
     },
     {
       "skills": [
         "Java"
       ],
-      "beforeScore": 20,
-      "afterScore": 20,
+      "beforeScore": 22,
+      "afterScore": 22,
       "delta": 0
     },
     {
       "skills": [
         "AWS"
       ],
-      "beforeScore": 20,
-      "afterScore": 30,
-      "delta": 10
+      "beforeScore": 22,
+      "afterScore": 33,
+      "delta": 11
     }
   ],
   "first3Rewrites": [

@@ -1,7 +1,7 @@
 {
   "resumeId": "mern_student",
   "roleId": "okta-solutions-engineer-okta",
-  "score": 37,
+  "score": 42,
   "band": "Developing",
   "perSkill": [
     {
@@ -59,24 +59,24 @@
       "skills": [
         "Machine Learning"
       ],
-      "beforeScore": 37,
-      "afterScore": 41,
+      "beforeScore": 42,
+      "afterScore": 46,
       "delta": 4
     },
     {
       "skills": [
         "System Design"
       ],
-      "beforeScore": 41,
-      "afterScore": 45,
-      "delta": 4
+      "beforeScore": 46,
+      "afterScore": 46,
+      "delta": 0
     },
     {
       "skills": [
         "Application Security"
       ],
-      "beforeScore": 45,
-      "afterScore": 45,
+      "beforeScore": 46,
+      "afterScore": 46,
       "delta": 0
     }
   ],

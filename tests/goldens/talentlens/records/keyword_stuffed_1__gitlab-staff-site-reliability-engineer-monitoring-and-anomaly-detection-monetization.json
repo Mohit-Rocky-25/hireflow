@@ -1,7 +1,7 @@
 {
   "resumeId": "keyword_stuffed_1",
   "roleId": "gitlab-staff-site-reliability-engineer-monitoring-and-anomaly-detection-monetization",
-  "score": 7,
+  "score": 4,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -58,9 +58,9 @@
         "Machine Learning",
         "Concurrency"
       ],
-      "beforeScore": 7,
+      "beforeScore": 4,
       "afterScore": 15,
-      "delta": 8
+      "delta": 11
     }
   ],
   "first3Rewrites": [

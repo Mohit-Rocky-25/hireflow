@@ -58,23 +58,23 @@
         "Machine Learning"
       ],
       "beforeScore": 4,
-      "afterScore": 12,
-      "delta": 8
+      "afterScore": 14,
+      "delta": 10
     },
     {
       "skills": [
         "System Design"
       ],
-      "beforeScore": 12,
-      "afterScore": 21,
-      "delta": 9
+      "beforeScore": 14,
+      "afterScore": 14,
+      "delta": 0
     },
     {
       "skills": [
         "Application Security"
       ],
-      "beforeScore": 21,
-      "afterScore": 21,
+      "beforeScore": 14,
+      "afterScore": 14,
       "delta": 0
     }
   ],
