@@ -57,7 +57,7 @@ export function BriefMethodPage() {
         <header className="border-b border-charcoal pb-8 space-y-4">
           <Link
             to="/tools/build-briefs"
-            className="inline-flex items-center gap-2 text-xs font-bold text-silver hover:text-white transition-colors"
+            className="max-md:hidden inline-flex items-center gap-2 text-xs font-bold text-silver hover:text-white transition-colors"
           >
             <ArrowLeft className="h-3.5 w-3.5" /> Back to Build Briefs
           </Link>

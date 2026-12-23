@@ -90,10 +90,12 @@ export function Choice<T extends string | number>({
 
 export function Stat({ label, value, note, tone = 'white' }: { label: string; value: React.ReactNode; note?: React.ReactNode; tone?: 'white' | 'volt' | 'sky' }) {
   const color = tone === 'volt' ? 'text-volt' : tone === 'sky' ? 'text-sky' : 'text-white';
+  // "₹35 LPA – ₹44 LPA (crowdsourced estimate)": the bracket is a caveat, so phones print it smaller.
+  const caveat = typeof value === 'string' ? /^(.*?)( \(.+\))$/.exec(value) : null;
   return (
     <div className="rounded-2xl border border-charcoal bg-near-black p-5 sm:p-6">
       <p className="text-[13px] text-silver">{label}</p>
-      <p className={`mt-2 font-serif text-[30px] leading-none sm:text-[34px] ${color}`}>{value}</p>
+      <p className={`mt-2 font-serif text-[30px] leading-none sm:text-[34px] ${color}`}>{caveat ? <>{caveat[1]}<span className="hm-paynote">{caveat[2]}</span></> : value}</p>
       {note && <p className="mt-2.5 text-[13px] leading-snug text-silver">{note}</p>}
     </div>
   );

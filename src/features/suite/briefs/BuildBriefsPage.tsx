@@ -11,6 +11,7 @@ import { readSkillQuery } from '../skillQuery';
 import { briefsForSkill } from './briefSkillMatch';
 import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import { PhoneHead } from '../../mobile/PhoneHead';
 import { PublicNavbar } from '../../../components/common/PublicNavbar';
 import { ArrowRight, Search, X, ShieldCheck } from 'lucide-react';
 import {
@@ -223,7 +224,11 @@ export function BuildBriefsPage() {
       <PublicNavbar />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16 space-y-8 animate-fade-in">
         {/* Header */}
-        <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-charcoal pb-6">
+        <PhoneHead title="Projects to build" lead={`${BRIEF_LIST.length} projects in ${tracksWithCounts.length} areas. Each has steps, checks and real sources, and runs on free tools.`}>
+          <Link className="hm-chip" to="/my-space/plan">My plan</Link>
+          <Link className="hm-chip" to="/tools/build-briefs/method">How we check them</Link>
+        </PhoneHead>
+        <header className="max-md:hidden flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-charcoal pb-6">
           <div className="space-y-2">
             <div className="flex items-center gap-2 text-xs text-silver">
               <Link to="/tools" className="hover:text-white transition-colors">Tools</Link>
@@ -311,7 +316,7 @@ export function BuildBriefsPage() {
           <p className="text-xs font-bold uppercase tracking-wider text-silver">
             Pick a track for its Foundation → Core → Signature path
           </p>
-          <div className="flex flex-wrap gap-2">
+          <div className="hm-scrollrow flex flex-wrap gap-2">
             <button
               type="button"
               onClick={() => setSelectedTrack('all')}
@@ -348,11 +353,11 @@ export function BuildBriefsPage() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search title, real-world system, skill or stack..."
+              placeholder="Search projects or skills"
               className="w-full h-10 pl-9 pr-3 text-xs rounded bg-black border border-charcoal text-white placeholder-silver/60 focus:outline-none focus:border-white/60 font-medium"
             />
           </div>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="hm-scrollrow flex flex-wrap items-center gap-2">
             <select
               aria-label="Sort briefs"
               value={sortBy}

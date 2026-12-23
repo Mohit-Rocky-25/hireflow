@@ -777,7 +777,7 @@ export function CertificationsTab({
                   <span className="text-[10px] uppercase font-bold text-silver/70 block mb-0.5">Fee / Student Aid</span>
                   <span className="font-bold text-success-text truncate block flex items-center gap-1" title={priceDisplay}>
                     <IndianRupee className="w-3 h-3 shrink-0" />
-                    <span className="truncate">{priceDisplay}</span>
+                    <span className="truncate max-md:whitespace-normal">{priceDisplay}</span>
                   </span>
                 </div>
                 <div>

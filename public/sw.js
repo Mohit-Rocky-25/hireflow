@@ -14,6 +14,7 @@ const PRECACHE_ASSETS = [
   '/index.html',
   '/manifest.webmanifest',
   '/favicon.svg',
+  '/icons/icon-192.png',
   '/icons/icon-192.svg',
   '/icons/icon-512.svg',
   '/icons/icon-maskable.svg'
@@ -79,8 +80,9 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Never intercept or cache authenticated or cookie-credentialed requests
-  if (request.credentials === 'include') {
+  // Never intercept or cache authenticated or cookie-credentialed requests. Opening a page is always
+  // marked "include" by the browser; it is let through to the offline fallback below, which stores nothing.
+  if (request.credentials === 'include' && request.mode !== 'navigate') {
     return;
   }
   if (request.headers && typeof request.headers.has === 'function' && request.headers.has('authorization')) {
@@ -124,8 +126,9 @@ self.addEventListener('fetch', (event) => {
 
   // Static assets (scripts, styles, images, fonts):
   // Stale-While-Revalidate: return cache immediately if available, update cache in background
+  // The files are named by their content, so a "Vary: Origin" header must not hide the saved copy.
   event.respondWith(
-    caches.match(request).then((cachedResponse) => {
+    caches.match(request, { ignoreVary: true }).then((cachedResponse) => {
       const fetchPromise = fetch(request)
         .then((networkResponse) => {
           if (networkResponse && networkResponse.status === 200 && networkResponse.type === 'basic') {

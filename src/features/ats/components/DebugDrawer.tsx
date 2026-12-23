@@ -26,7 +26,7 @@ export const DebugDrawer: React.FC<Props> = ({ result }) => {
   };
 
   return (
-    <div className="fixed bottom-0 right-4 z-50 max-w-2xl w-full pointer-events-none flex flex-col items-end print:hidden">
+    <div className="max-md:hidden fixed bottom-0 right-4 z-50 max-w-2xl w-full pointer-events-none flex flex-col items-end print:hidden">
       {/* Toggle Button */}
       {!isOpen && (
         <button

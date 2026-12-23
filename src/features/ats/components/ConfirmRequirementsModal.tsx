@@ -135,7 +135,7 @@ export const ConfirmRequirementsModal: React.FC<ConfirmRequirementsModalProps> =
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xs animate-fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xs animate-fade-in" role="dialog" aria-modal="true" aria-label="Confirm what this job requires">
       <div className="relative w-full max-w-2xl bg-near-black border border-charcoal rounded-lg shadow-level-4 max-h-[90vh] flex flex-col overflow-hidden">
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b border-charcoal bg-black">
@@ -170,13 +170,13 @@ export const ConfirmRequirementsModal: React.FC<ConfirmRequirementsModalProps> =
                 No must-have requirements extracted. Add one below.
               </p>
             ) : (
-              <div className="grid gap-2">
+              <div className="grid grid-cols-[minmax(0,1fr)] gap-2">
                 {mustHaves.map((item) => (
                   <div
                     key={item.text}
-                    className="flex flex-col sm:flex-row sm:items-center justify-between p-3 rounded bg-black border border-charcoal hover:border-sky/50 transition-colors gap-2"
+                    className="flex flex-row items-center justify-between min-w-0 p-3 rounded bg-black border border-charcoal hover:border-sky/50 transition-colors gap-2"
                   >
-                    <div className="space-y-0.5">
+                    <div className="space-y-0.5 min-w-0">
                       <div className="flex items-center gap-2">
                         <span className="text-sm font-bold text-white">
                           {item.text}
@@ -198,13 +198,16 @@ export const ConfirmRequirementsModal: React.FC<ConfirmRequirementsModalProps> =
                         onClick={() => handleFlip(item, 'must')}
                         className="inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded bg-near-black hover:bg-hover-gray border border-charcoal text-silver hover:text-white transition-colors uppercase tracking-[1px]"
                         title="Move to Nice-to-Have"
+                        aria-label={`Move ${item.text} to nice-to-have`}
                       >
-                        <span>Move to nice-to-have</span>
+                        <span className="max-md:hidden">Move to nice-to-have</span>
+                        <span className="md:hidden">Optional</span>
                       </button>
                       <button
                         onClick={() => handleDelete(item.text, 'must')}
                         className="p-1.5 rounded text-silver hover:text-danger hover:bg-black transition-colors"
                         title="Remove requirement"
+                        aria-label={`Remove ${item.text}`}
                       >
                         <Trash2 className="w-3.5 h-3.5 stroke-[1.5px]" />
                       </button>
@@ -231,13 +234,13 @@ export const ConfirmRequirementsModal: React.FC<ConfirmRequirementsModalProps> =
                 No preferred skills found.
               </p>
             ) : (
-              <div className="grid gap-2">
+              <div className="grid grid-cols-[minmax(0,1fr)] gap-2">
                 {niceToHaves.map((item) => (
                   <div
                     key={item.text}
-                    className="flex flex-col sm:flex-row sm:items-center justify-between p-3 rounded bg-black border border-charcoal hover:border-sky/50 transition-colors gap-2"
+                    className="flex flex-row items-center justify-between min-w-0 p-3 rounded bg-black border border-charcoal hover:border-sky/50 transition-colors gap-2"
                   >
-                    <div className="space-y-0.5">
+                    <div className="space-y-0.5 min-w-0">
                       <div className="flex items-center gap-2">
                         <span className="text-sm font-bold text-white">
                           {item.text}
@@ -259,13 +262,16 @@ export const ConfirmRequirementsModal: React.FC<ConfirmRequirementsModalProps> =
                         onClick={() => handleFlip(item, 'nice')}
                         className="inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded bg-near-black hover:bg-hover-gray border border-charcoal text-silver hover:text-white transition-colors uppercase tracking-[1px]"
                         title="Move to Must-Have"
+                        aria-label={`Move ${item.text} to must-have`}
                       >
-                        <span>Move to must-have</span>
+                        <span className="max-md:hidden">Move to must-have</span>
+                        <span className="md:hidden">Required</span>
                       </button>
                       <button
                         onClick={() => handleDelete(item.text, 'nice')}
                         className="p-1.5 rounded text-silver hover:text-danger hover:bg-black transition-colors"
                         title="Remove requirement"
+                        aria-label={`Remove ${item.text}`}
                       >
                         <Trash2 className="w-3.5 h-3.5 stroke-[1.5px]" />
                       </button>
@@ -290,7 +296,7 @@ export const ConfirmRequirementsModal: React.FC<ConfirmRequirementsModalProps> =
                 </div>
               </div>
 
-              <div className="grid gap-2">
+              <div className="grid grid-cols-[minmax(0,1fr)] gap-2">
                 {unrecognized.map((item) => (
                   <div
                     key={item.id}
@@ -330,13 +336,13 @@ export const ConfirmRequirementsModal: React.FC<ConfirmRequirementsModalProps> =
           )}
 
           {/* Add Custom Requirement */}
-          <form onSubmit={handleAddCustom} className="pt-2 border-t border-charcoal flex items-center gap-2">
+          <form onSubmit={handleAddCustom} className="pt-2 border-t border-charcoal flex max-md:flex-wrap items-center gap-2">
             <input
               type="text"
               value={newSkillText}
               onChange={(e) => setNewSkillText(e.target.value)}
-              placeholder="Add another requirement (e.g. Docker, GraphQL, System Design)..."
-              className="flex-1 px-3 py-2 text-xs rounded bg-black border border-charcoal focus:outline-none focus:border-volt text-white placeholder:text-silver"
+              placeholder="Add another requirement, e.g. Docker"
+              className="flex-1 max-md:basis-full px-3 py-2 text-xs rounded bg-black border border-charcoal focus:outline-none focus:border-volt text-white placeholder:text-silver"
             />
             <select
               value={newSkillType}
@@ -364,8 +370,9 @@ export const ConfirmRequirementsModal: React.FC<ConfirmRequirementsModalProps> =
             Cancel
           </button>
           <button
+            data-main
             onClick={handleSubmit}
-            className="px-5 py-2.5 text-[14px] font-bold rounded-lg bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 hover:bg-hover-gray transition-colors"
+            className="px-5 py-2.5 text-[14px] font-bold rounded-lg bg-black !text-white max-md:!text-[#12120e] border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 hover:bg-hover-gray transition-colors"
           >
             Run the check ({mustHaves.length} must-haves)
           </button>

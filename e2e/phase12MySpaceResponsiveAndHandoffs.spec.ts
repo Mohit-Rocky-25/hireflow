@@ -54,12 +54,19 @@ test.describe('Phase 12 — My Space Responsive Layouts, Filtering, Continuation
       fullPage: true,
     });
 
-    // Mobile navigation drawer: sections and tools, then a section switch
+    // Phone: the app's bottom bar, and My Space's own tabs switch sections
+    await expect(page.locator('.hm-nav')).toBeVisible();
+    await page.getByRole('navigation', { name: 'My Space navigation' }).getByRole('link', { name: /Scans/ }).click();
+    await expect(page.getByRole('heading', { name: /Scans & Audits/i })).toBeVisible();
+
+    // Tablet: the menu with sections and tools, then a section switch
+    await page.setViewportSize({ width: 768, height: 1024 });
     await page.getByRole('button', { name: /Open workspace navigation/i }).click();
     const drawer = page.getByRole('dialog', { name: /Workspace navigation drawer/i });
     await expect(drawer.getByRole('link', { name: /Build Briefs/i })).toBeVisible();
-    await drawer.getByRole('button', { name: /^Scans$/ }).click();
-    await expect(page.getByRole('heading', { name: /Scans & Audits/i })).toBeVisible();
+    await drawer.getByRole('button', { name: /^Library$/ }).click();
+    await expect(page.getByText(/Role-Tailored Resumes & Version Tree/i)).toBeVisible();
+    await page.setViewportSize({ width: 390, height: 844 });
 
     // Verify Profile shows honest Demo disclosure (never Cloud synced)
     await page.goto('/my-space/profile');
@@ -69,6 +76,8 @@ test.describe('Phase 12 — My Space Responsive Layouts, Filtering, Continuation
     // Verify the ATS handoff from My Space Overview (Tailor was removed)
     await page.goto('/my-space');
     await expect(page.getByRole('button', { name: /Tailor My Resume/i })).toHaveCount(0);
+    // The tablet and desktop top bar has the button; phones use the Check tab.
+    await page.setViewportSize({ width: 768, height: 1024 });
     await page.getByRole('link', { name: /Run ATS Scan/i }).first().click();
     await page.waitForURL('**/tools/resume-checker**');
 

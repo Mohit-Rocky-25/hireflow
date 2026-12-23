@@ -4,7 +4,9 @@
 // Private `user-documents` Storage, and one-time authorized legacy browser import.
 // ============================================================
 
+import { useIsPhone } from '../../features/mobile/useIsPhone';
 import React, { useEffect, useState } from 'react';
+import { PhoneHead } from '../../features/mobile/PhoneHead';
 import { PublicNavbar } from '../../components/common/PublicNavbar';
 import { ConfirmDialog } from '../../components/common/ConfirmDialog';
 import { Tag } from '../../components/common/Tag';
@@ -50,6 +52,7 @@ function formatBytes(bytes: number): string {
 }
 
 export function YourDataPage() {
+  const isPhone = useIsPhone();
   const { status, userId, displayName, email, provider, isDemo } = useAuthStore();
   const { phase, lastSyncedAt, error: cloudError } = useCloudSyncStore();
   const documents = useCloudDocumentsStore((s) => s.documents);
@@ -199,10 +202,11 @@ export function YourDataPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#09090b] text-white pb-20">
+    <div className="min-h-screen bg-black text-white pb-20">
       <PublicNavbar />
 
-      <header className="max-w-5xl mx-auto px-4 pt-6 pb-4">
+      <div className="md:hidden px-4"><PhoneHead title="Your data" lead="See what is saved, export it, or delete all of it." /></div>
+      <header className="max-md:hidden max-w-5xl mx-auto px-4 pt-6 pb-4">
         <h1 className="text-2xl font-mono font-bold tracking-tight text-white flex items-center gap-2 uppercase">
           <Database className="h-6 w-6 text-volt" />
           <span>Your Data &amp; Cloud Storage</span>
@@ -220,13 +224,15 @@ export function YourDataPage() {
               <div className="flex items-center gap-2">
                 <Cloud className="h-5 w-5 text-volt" />
                 <h2 className="text-sm font-mono font-bold uppercase tracking-wider text-white">
-                  {isSignedIn ? 'Authenticated Cloud Account' : 'Guest Session (Transient In-Memory)'}
+                  {isSignedIn ? 'Authenticated Cloud Account' : isPhone ? 'Not signed in' : 'Guest Session (Transient In-Memory)'}
                 </h2>
               </div>
               <p className="text-xs font-mono text-silver">
                 {isSignedIn
                   ? `Signed in as ${email || displayName || userId} (${provider?.toUpperCase() || 'GOOGLE'}). Protected by Supabase RLS.`
-                  : 'Zero durable browser storage is written in Guest mode. Sign in with Google to save work permanently in Postgres.'}
+                  : isPhone
+                    ? 'Your work is cleared when you close or reload the page. Sign in to keep it.'
+                    : 'Zero durable browser storage is written in Guest mode. Sign in with Google to save work permanently in Postgres.'}
               </p>
             </div>
             <div className="flex items-center gap-2">

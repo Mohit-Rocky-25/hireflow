@@ -43,6 +43,8 @@ import { buildZeroPiiReportPayload } from '../../scoring/core/reportPayload';
 import { SYNTHETIC_FIXTURES, SyntheticFixture } from '../../scoring/__fixtures__/syntheticFixtures';
 import provenanceData from '../../data/provenance.generated.json';
 import { useFeedbackStore } from '../../store/feedbackStore';
+import { Link } from 'react-router-dom';
+import { PhoneHead } from '../../features/mobile/PhoneHead';
 import { PublicNavbar } from '../../components/common/PublicNavbar';
 import { copyDiagnosticPayload, generateDiagnosticPayload } from '../../lib/diagnostics/reportWrongResult';
 import { ScoreTrace, PillarTraceItem } from '../../scoring/core/types';
@@ -259,7 +261,8 @@ export function MethodologyPage() {
       <div className="max-w-6xl mx-auto space-y-12">
 
         {/* Title Header */}
-        <div className="border-b border-charcoal pb-8">
+        <PhoneHead title="How scoring works" lead="The same resume and job always give the same score. Every rule is on this page." />
+        <div className="max-md:hidden border-b border-charcoal pb-8">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-volt/10 text-volt text-xs font-mono font-semibold uppercase tracking-wider mb-4 border border-volt/20">
             <Scale className="h-3.5 w-3.5" />
             <span>Deterministic Scoring Specification &bull; Open Provenance</span>
@@ -1129,12 +1132,9 @@ export function MethodologyPage() {
             <Info className="h-4 w-4 text-volt" />
             <span>Specifications documented in <code className="text-foreground font-mono">docs/scoring-spec.md</code></span>
           </div>
-          <a
-            href="/"
-            className="text-volt hover:underline font-mono text-xs font-medium"
-          >
+          <Link to="/" className="max-md:hidden text-volt hover:underline font-mono text-xs font-medium">
             &larr; Return to Candidate Dashboard
-          </a>
+          </Link>
         </div>
       </div>
     </div>

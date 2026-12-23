@@ -18,6 +18,7 @@ import {
   TrendingUp,
   SlidersHorizontal,
 } from 'lucide-react';
+import { PhoneHead } from '../../mobile/PhoneHead';
 import { PublicNavbar } from '../../../components/common/PublicNavbar';
 import { CertificationsTab } from './components/CertificationsTab';
 import { EventsTab } from './components/EventsTab';
@@ -94,7 +95,11 @@ export function CredentialOpportunityEnginePage() {
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-12 space-y-8 animate-fade-in relative">
 
         {/* Refined Executive Hero Section */}
-        <div className="border border-charcoal bg-surface rounded p-6 sm:p-8 shadow-xs relative overflow-hidden">
+        <PhoneHead title="Courses and programs" lead={`${totalCount} certifications, contests and fellowships, each linked to the organiser's own page.`}>
+          <button type="button" className="hm-chip" onClick={() => setIsDirectoryOpen(true)}>Browse all {totalCount}</button>
+          <button type="button" className="hm-chip" onClick={() => setActiveTab('opportunity_plan')}>My roadmap{savedCount > 0 ? ` (${savedCount})` : ''}</button>
+        </PhoneHead>
+        <div className="max-md:hidden border border-charcoal bg-surface rounded p-6 sm:p-8 shadow-xs relative overflow-hidden">
           <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 relative">
             <div className="space-y-3 max-w-3xl">
               <div className="flex flex-wrap items-center gap-2">

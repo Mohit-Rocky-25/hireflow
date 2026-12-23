@@ -6,6 +6,7 @@
 import { CAMPUS_FACTS_NOTE, CAMPUS_FACTS_VERIFIED, STATUTORY_RULES_NOTE, STATUTORY_RULES_VERIFIED } from '../dataStatus';
 import { UnverifiedBanner } from '../components/UnverifiedBanner';
 import React, { useState } from 'react';
+import { PhoneHead } from '../../features/mobile/PhoneHead';
 import { PublicNavbar } from '../../components/common/PublicNavbar';
 import { Link } from 'react-router-dom';
 import { PATHWAYS_MANIFEST } from '../facts/manifest.generated';
@@ -22,14 +23,15 @@ export const AboutDataPage: React.FC = () => {
   return (
     <div className="min-h-screen pt-[76px] md:pt-[88px] bg-black text-foreground flex flex-col justify-between font-sans">
       <PublicNavbar />
-      <main className="max-w-4xl mx-auto w-full p-4 sm:p-6 space-y-6">
+      <main className="max-w-4xl mx-auto w-full p-4 max-md:pt-0 sm:p-6 space-y-6">
+        <PhoneHead title="About this data" lead="Where campus and pay facts come from, and how HireFlow uses them." />
         {!CAMPUS_FACTS_VERIFIED && <UnverifiedBanner note={CAMPUS_FACTS_NOTE} />}
         {!STATUTORY_RULES_VERIFIED && <UnverifiedBanner note={STATUTORY_RULES_NOTE} />}
         {/* Navigation & Header */}
         <div className="flex items-center justify-between border-b border-charcoal pb-4">
           <Link
             to="/tools/pathways"
-            className="text-xs font-mono text-silver hover:text-white transition-colors"
+            className="max-md:hidden text-xs font-mono text-silver hover:text-white transition-colors"
           >
             Back to Radar
           </Link>
@@ -41,7 +43,7 @@ export const AboutDataPage: React.FC = () => {
           </button>
         </div>
 
-        <div>
+        <div className="max-md:hidden">
           <div className="flex items-center gap-2">
             <span className="px-2.5 py-1 rounded text-xs font-mono font-bold bg-hover-gray text-foreground uppercase tracking-wider">
               Provenance Ledger

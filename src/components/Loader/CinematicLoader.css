@@ -91,3 +91,19 @@
   .hf-loader__glow, .hf-loader__fill { animation: none; }
   .hf-loader__tile, .hf-loader__stem, .hf-loader__bar, .hf-loader__word, .hf-loader__tag { animation: none; opacity: 1; transform: none; clip-path: none; stroke-dashoffset: 0; }
 }
+
+/* Phones: like opening an Android app. The icon is already in place from the first paint, so it
+   never moves or redraws: a glow blooms behind it, the name rises at the foot, and it opens out. */
+@media (max-width: 767px) {
+  .hf-loader { background: #0e0e0b; }
+  .hf-loader__glow { width: 360px; height: 360px; animation: hf-bloom 700ms cubic-bezier(0.2, 0, 0, 1) both; }
+  .hf-loader__tile, .hf-loader__stem, .hf-loader__bar { animation: none; stroke-dashoffset: 0; }
+  .hf-loader__word { position: absolute; bottom: calc(env(safe-area-inset-bottom, 0px) + 56px); margin: 0; font-size: 24px; clip-path: none; animation: hf-rise 420ms cubic-bezier(0.2, 0, 0, 1) 60ms both; }
+  .hf-loader__tag, .hf-loader__track, .hf-loader__skip { display: none; }
+  .hf-loader.is-leaving .hf-loader__mark { transform: scale(1.14); transition: transform 280ms cubic-bezier(0.2, 0, 0, 1); }
+}
+@keyframes hf-bloom { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
+@keyframes hf-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+  .hf-loader__glow, .hf-loader__word { animation: none; }
+}

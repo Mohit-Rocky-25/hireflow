@@ -9,6 +9,7 @@
 //   6. Honest resume bullet with blanks
 //   7. Safety note & provenance footer
 // ============================================================
+import { useIsPhone } from '../../../mobile/useIsPhone';
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
@@ -42,6 +43,7 @@ export function BriefDetailModal({
   const [copiedBullet, setCopiedBullet] = useState(false);
   const [copiedFull, setCopiedFull] = useState(false);
   const [active, setActive] = useState<string>('worth');
+  const isPhone = useIsPhone();
   const bodyRef = useRef<HTMLDivElement>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
   const hours = getBriefHoursRange(brief);
@@ -517,7 +519,7 @@ export function BriefDetailModal({
             role="dialog"
             aria-modal="true"
             aria-labelledby={`brief-title-${brief.id}`}
-            initial={{ opacity: 0, y: 40, scale: 0.985 }}
+            initial={isPhone ? { y: '100%' } : { opacity: 0, y: 40, scale: 0.985 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.35, ease: EASE }}
             className="relative flex h-[92vh] w-full max-w-[1000px] flex-col overflow-hidden rounded-t-2xl border border-charcoal bg-black shadow-2xl focus:outline-none sm:h-[min(86vh,880px)] sm:rounded-2xl"

@@ -6,6 +6,7 @@
 
 import React, { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { PhoneHead } from '../../features/mobile/PhoneHead';
 import { PublicNavbar } from '../../components/common/PublicNavbar';
 import { ConfirmDialog } from '../../components/common/ConfirmDialog';
 import { Metric } from '../../components/common/Metric';
@@ -82,7 +83,8 @@ export function SavedJdLibraryPage() {
     <div className="min-h-screen bg-black text-white pt-24 pb-16">
       <PublicNavbar />
 
-      <header className="max-w-5xl mx-auto px-4 pt-4 pb-4 text-center sm:text-left">
+      <div className="md:hidden px-4"><PhoneHead title="Saved jobs" lead="Job posts you kept, and the skills they share." /></div>
+      <header className="max-md:hidden max-w-5xl mx-auto px-4 pt-4 pb-4 text-center sm:text-left">
         <h1 className="text-2xl font-mono font-bold tracking-tight text-white flex items-center gap-2 uppercase">
           <Briefcase className="h-6 w-6 text-volt" />
           <span>Saved Job Description Library</span>
@@ -95,7 +97,7 @@ export function SavedJdLibraryPage() {
       <main className="max-w-5xl mx-auto px-4 pt-6 space-y-8">
         {/* Cross-JD Demand Aggregation Section */}
         <div className="rounded border border-charcoal bg-surface p-6 space-y-4">
-          <div className="flex items-center justify-between border-b border-charcoal pb-3">
+          <div className="flex max-md:flex-col max-md:items-start max-md:gap-1 items-center justify-between border-b border-charcoal pb-3">
             <div className="flex items-center gap-2">
               <TrendingUp className="h-5 w-5 text-volt" />
               <h2 className="text-sm font-mono font-semibold text-white uppercase tracking-wider">

@@ -5,6 +5,7 @@
  */
 
 import React, { useState, useMemo } from 'react';
+import { PhoneHead } from '../../features/mobile/PhoneHead';
 import { PublicNavbar } from '../../components/common/PublicNavbar';
 import { ConfirmDialog } from '../../components/common/ConfirmDialog';
 import { Tag } from '../../components/common/Tag';
@@ -74,7 +75,8 @@ export function ScanHistoryPage() {
     <div className="min-h-screen bg-black text-white pt-24 pb-16">
       <PublicNavbar />
 
-      <header className="max-w-5xl mx-auto px-4 pt-4 pb-4 text-center sm:text-left">
+      <div className="md:hidden px-4"><PhoneHead title="Scan history" lead="Every check you ran, and how your score moved." /></div>
+      <header className="max-md:hidden max-w-5xl mx-auto px-4 pt-4 pb-4 text-center sm:text-left">
         <h1 className="text-2xl font-mono font-bold tracking-tight text-white flex items-center gap-2 uppercase">
           <History className="h-6 w-6 text-volt" />
           <span>Scan History & Progression</span>

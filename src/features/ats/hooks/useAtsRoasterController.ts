@@ -31,6 +31,28 @@ export const STAGED_MESSAGES = [
   'Preparing your evidence-backed report...',
 ];
 
+/**
+ * The Resume Checker's last inputs and report, so leaving for another page and coming back does not lose
+ * them. Memory only: never written to storage, gone when the tab closes, and cleared on sign-out.
+ */
+interface CheckerMemory {
+  resumeText: string;
+  resumeFileName: string | null;
+  jobText: string;
+  jobFileName: string | null;
+  engineResult: AtsEngineResult | null;
+  latestSnapshot: AuthoritativeReportSnapshot | null;
+  latestAuditEntry: AuditEntry | null;
+  confirmedRequirements: ConfirmedRequirement[] | null;
+}
+let memory: CheckerMemory | null = null;
+export function clearCheckerMemory(): void {
+  memory = null;
+}
+useAuthStatusStore.subscribe((now, before) => {
+  if (before.status === 'authenticated' && now.status !== 'authenticated') clearCheckerMemory();
+});
+
 export function useAtsRoasterController() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -66,6 +88,7 @@ export function useAtsRoasterController() {
 
   const [resumeText, setResumeTextState] = useState<string>(() => {
     // Only the user's own stored resume is carried over; never the sample resume (audit C-01).
+    if (memory?.resumeText) return memory.resumeText;
     if (initialStoredResume) return initialStoredResume;
     return '';
   });
@@ -73,8 +96,10 @@ export function useAtsRoasterController() {
     setResumeTextState(val);
   };
 
+  // A job handed over by another page wins over the one remembered from the last visit.
+  const jobHandedOver = Boolean(initialResolvedJob.text || queryCompanyId || queryRoleTitle || queryProgramId);
   const [jobText, setJobText] = useState<string>(() => {
-    return initialResolvedJob.text;
+    return jobHandedOver ? initialResolvedJob.text : memory?.jobText ?? '';
   });
 
   const detectedTargetCompany = useMemo(() => {
@@ -85,12 +110,13 @@ export function useAtsRoasterController() {
   }, [queryCompanyId, jobText]);
 
   const [resumeFileName, setResumeFileName] = useState<string | null>(() => {
+    if (memory?.resumeText) return memory.resumeFileName;
     if (initialStoredResume) return initialStoredFileName || 'TalentLens resume';
     return null;
   });
 
   const [jobFileName, setJobFileName] = useState<string | null>(() => {
-    return initialResolvedJob.fileName;
+    return jobHandedOver ? initialResolvedJob.fileName : memory?.jobFileName ?? null;
   });
 
   const [resumeSource, setResumeSource] = useState<WordLimitSource>(() => {
@@ -150,14 +176,15 @@ export function useAtsRoasterController() {
   };
   const [stagedStageIndex, setStagedStageIndex] = useState(0);
   const [isFileExtracting, setIsFileExtracting] = useState(false);
-  const [engineResult, setEngineResult] = useState<AtsEngineResult | null>(null);
-  const [latestSnapshot, setLatestSnapshot] = useState<AuthoritativeReportSnapshot | null>(null);
-  const [latestAuditEntry, setLatestAuditEntry] = useState<AuditEntry | null>(null);
+  const reopened = searchParams.get('view') === 'report' && !jobHandedOver ? memory : null;
+  const [engineResult, setEngineResult] = useState<AtsEngineResult | null>(() => reopened?.engineResult ?? null);
+  const [latestSnapshot, setLatestSnapshot] = useState<AuthoritativeReportSnapshot | null>(() => reopened?.latestSnapshot ?? null);
+  const [latestAuditEntry, setLatestAuditEntry] = useState<AuditEntry | null>(() => reopened?.latestAuditEntry ?? null);
   const [shadowNormalizedReport, setShadowNormalizedReport] = useState<NormalizedCompetencyReport | null>(null);
   const [activeTab, setActiveTab] = useState<ReportTabId>('overview');
   const [presentationMode, setPresentationMode] = useState<'deep' | 'quick'>('deep');
   const [isConfirmModalOpen, setIsConfirmModalOpen] = useState(false);
-  const [confirmedRequirements, setConfirmedRequirements] = useState<ConfirmedRequirement[] | null>(null);
+  const [confirmedRequirements, setConfirmedRequirements] = useState<ConfirmedRequirement[] | null>(() => reopened?.confirmedRequirements ?? null);
   const [parsedJdData, setParsedJdData] = useState<ModalParsedJdPreview | null>(null);
   const [selectedResumeMeta, setSelectedResumeMeta] = useState<{
     workspaceId: string | null;
@@ -168,6 +195,10 @@ export function useAtsRoasterController() {
     versionId: null,
     label: 'Custom Resume',
   });
+
+  useEffect(() => {
+    memory = { resumeText, resumeFileName, jobText, jobFileName, engineResult, latestSnapshot, latestAuditEntry, confirmedRequirements };
+  }, [resumeText, resumeFileName, jobText, jobFileName, engineResult, latestSnapshot, latestAuditEntry, confirmedRequirements]);
 
   const jobRoleBridgeSkills = useMemo(() => {
     // V6 scans: the post's own Required rows, and "verified" means shown in work or a project.

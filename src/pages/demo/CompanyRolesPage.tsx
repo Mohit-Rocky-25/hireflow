@@ -35,6 +35,10 @@ import { CompanyLogo } from '../../components/common/CompanyLogo';
 import { DataProvenanceModal } from '../../components/common/DataProvenanceModal';
 import { ReportErrorModal } from '../../components/common/ReportErrorModal';
 
+import { useIsPhone } from '../../features/mobile/useIsPhone';
+import { useAppBar } from '../../features/mobile/useAppBar';
+import { CompanyScreen } from '../../features/mobile/screens/CompanyScreen';
+
 setCompaniesResolver(() => COMPANIES);
 
 export function CompanyRolesPage() {
@@ -42,6 +46,7 @@ export function CompanyRolesPage() {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const { activeResume } = useProfileStore();
+  const phone = useIsPhone();
 
   // Shared store
   const {
@@ -335,7 +340,8 @@ export function CompanyRolesPage() {
   };
 
   const handleBackToRoles = () => {
-    setSearchParams({});
+    // Replaces the report's entry, so the browser's Back does not reopen the report just left.
+    setSearchParams({}, { replace: true });
     setStep(2);
   };
 
@@ -348,6 +354,8 @@ export function CompanyRolesPage() {
     resetToNewResume();
     navigate('/demo?step=1');
   };
+
+  useAppBar(company?.name);
 
   // Step 1 comes first: companies and roles open only once a resume has been added.
   if (!resumeText.trim()) {
@@ -376,6 +384,56 @@ export function CompanyRolesPage() {
             </Link>
           </div>
         </div>
+      </div>
+    );
+  }
+
+  if (phone && !(isAnalysisView && result && selectedRole)) {
+    return (
+      <CompanyScreen
+        company={company}
+        programs={filteredPrograms}
+        fresherRoles={fresherRoles}
+        roles={filteredRoles}
+        mode={roleMode}
+        setMode={setRoleMode}
+        search={roleSearch}
+        setSearch={setRoleSearch}
+        facts={{ branch: candidateBranch, cgpa: candidateCgpa, backlogs: candidateBacklogs }}
+        setFacts={(f) => {
+          setCandidateBranch(f.branch);
+          setCandidateCgpa(f.cgpa);
+          setCandidateBacklogs(f.backlogs);
+        }}
+        candidateFacts={candidateFacts}
+        resumeText={resumeText}
+        activeResume={activeResume}
+        analyzing={analyzing}
+        error={analysisError}
+        onSelectRole={selectRole}
+        onEvaluateRole={(r) => handleRunAnalysis(r)}
+        onEvaluateProgram={(prog) => handleRunAnalysis(programAsRole(prog))}
+      />
+    );
+  }
+
+  if (phone && result && selectedRole) {
+    return (
+      <div ref={resultTopRef} className="hm-screen">
+        <React.Suspense fallback={<div role="status" className="hm-lead">Preparing your report…</div>}>
+          <AnalysisResultSection
+            result={result}
+            selectedRole={selectedRole}
+            company={company}
+            audit={latestTlAuditEntry}
+            resumeText={resumeText}
+            onBackToRoles={handleBackToRoles}
+            onChangeCompany={handleChangeCompany}
+            onNewResume={handleNewResume}
+            onAiReading={(reading) => void handleAiReading(reading)}
+            onRetest={(text, fileName) => handleRunAnalysis(selectedRole, { text, fileName })}
+          />
+        </React.Suspense>
       </div>
     );
   }

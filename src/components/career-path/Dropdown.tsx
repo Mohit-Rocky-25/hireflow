@@ -357,8 +357,8 @@ export function Dropdown({
       onKeyDown={handleKeyDown}
       className={
         isMobile
-          ? 'fixed inset-x-0 bottom-0 max-h-[85vh] rounded-t-2xl z-[99999] bg-[#0F172A] border-t border-border-default shadow-2xl flex flex-col overflow-hidden animate-slide-up'
-          : 'bg-[#0F172A] border border-border-default rounded-xl shadow-2xl overflow-hidden flex flex-col divide-y divide-neutral-800 animate-fade-in'
+          ? 'fixed inset-x-0 bottom-0 max-h-[85vh] rounded-t-2xl z-[99999] bg-near-black border-t border-border-default shadow-2xl flex flex-col overflow-hidden animate-slide-up'
+          : 'bg-near-black border border-border-default rounded-xl shadow-2xl overflow-hidden flex flex-col divide-y divide-neutral-800 animate-fade-in'
       }
       style={isMobile ? undefined : panelStyle}
     >
@@ -383,7 +383,7 @@ export function Dropdown({
 
       {/* Sticky Search Input when searchable */}
       {searchable && (
-        <div className="p-3 bg-[#0F172A] sticky top-0 z-20 border-b border-charcoal shrink-0">
+        <div className="p-3 bg-near-black sticky top-0 z-20 border-b border-charcoal shrink-0">
           <div className="relative flex items-center">
             <Search className="w-4 h-4 text-silver absolute left-3.5 pointer-events-none" />
             <input

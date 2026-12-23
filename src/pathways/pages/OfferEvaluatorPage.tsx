@@ -6,6 +6,7 @@
 import { CAMPUS_FACTS_NOTE, CAMPUS_FACTS_VERIFIED, STATUTORY_RULES_NOTE, STATUTORY_RULES_VERIFIED } from '../dataStatus';
 import { UnverifiedBanner } from '../components/UnverifiedBanner';
 import React, { useState, useMemo } from 'react';
+import { PhoneHead } from '../../features/mobile/PhoneHead';
 import { PublicNavbar } from '../../components/common/PublicNavbar';
 import { useSearchParams, Link } from 'react-router-dom';
 import { Check, X } from 'lucide-react';
@@ -116,10 +117,13 @@ export const OfferEvaluatorPage: React.FC = () => {
   return (
     <div className="min-h-screen pt-[76px] md:pt-[88px] bg-black text-foreground flex flex-col font-sans">
       <PublicNavbar />
-      <main className="flex-1 max-w-4xl w-full mx-auto p-4 sm:p-6 space-y-6">
+      <main className="flex-1 max-w-4xl w-full mx-auto p-4 max-md:pt-0 sm:p-6 space-y-6">
+        <PhoneHead title="Offer calculator" lead="Take-home pay from any CTC, with FY 2026-27 rules. It stays in this browser.">
+          <button type="button" className="hm-chip" onClick={() => setShowCompareModal(true)}>Compare 2 offers</button>
+        </PhoneHead>
         {!STATUTORY_RULES_VERIFIED && <UnverifiedBanner note={STATUTORY_RULES_NOTE} />}
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-charcoal pb-4">
+        <div className="max-md:hidden flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-charcoal pb-4">
           <div>
             <div className="flex items-center gap-2">
               <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-volt/10 text-volt border border-volt/30 uppercase">
@@ -155,7 +159,8 @@ export const OfferEvaluatorPage: React.FC = () => {
         <div className="bg-near-black/60 border border-charcoal rounded-xl p-5 space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-xs font-mono uppercase tracking-wider text-silver font-semibold">
-              Step 1: 3-Input Fast Estimate (Budget 3)
+              <span className="max-md:hidden">Step 1: 3-Input Fast Estimate (Budget 3)</span>
+              <span className="md:hidden">Quick estimate</span>
             </h2>
             <span className="text-[11px] font-mono text-silver">Live Simulation</span>
           </div>
@@ -447,7 +452,7 @@ export const OfferEvaluatorPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto max-md:max-h-[420px] max-md:overflow-y-auto">
             <table className="w-full text-left text-xs font-mono">
               <thead className="bg-black border-b border-charcoal text-silver">
                 <tr>

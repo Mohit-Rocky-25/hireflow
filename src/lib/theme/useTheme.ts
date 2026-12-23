@@ -24,7 +24,7 @@ export function applyThemeAndDesign(_mode: Mode, _design: Design = 'neon-volt'):
   // Neon Volt is dark only; a design saved by an older version (spruce, slush) is ignored.
   document.documentElement.setAttribute('data-theme', 'dark');
   document.documentElement.setAttribute('data-design', 'neon-volt');
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#090907');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#0e0e0b');
   return 'dark';
 }
 

@@ -6,6 +6,7 @@
 import { CAMPUS_FACTS_NOTE, CAMPUS_FACTS_VERIFIED, STATUTORY_RULES_NOTE, STATUTORY_RULES_VERIFIED } from '../dataStatus';
 import { UnverifiedBanner } from '../components/UnverifiedBanner';
 import React, { useState, useMemo } from 'react';
+import { PhoneHead } from '../../features/mobile/PhoneHead';
 import { PublicNavbar } from '../../components/common/PublicNavbar';
 import { useSearchParams, Link } from 'react-router-dom';
 import { Check, AlertTriangle, X } from 'lucide-react';
@@ -83,12 +84,18 @@ export const ActionPlanPage: React.FC = () => {
   return (
     <div className="min-h-screen pt-[76px] md:pt-[88px] bg-black text-foreground flex flex-col font-sans">
       <PublicNavbar />
+      <div className="md:hidden px-4">
+        <PhoneHead title="Action plan" lead="Week by week for one campus program, from its own stages. It stays in this browser.">
+          <button type="button" className="hm-chip" onClick={handleCopyPlan}>{copiedStatus ? 'Copied' : 'Copy plan'}</button>
+          <button type="button" className="hm-chip" onClick={() => setShowAssumptionsModal(true)}>What it assumes</button>
+        </PhoneHead>
+      </div>
       <ProfileBudgetBar />
 
       <main className="flex-1 max-w-4xl w-full mx-auto p-4 sm:p-6 space-y-6">
         {!CAMPUS_FACTS_VERIFIED && <UnverifiedBanner note={CAMPUS_FACTS_NOTE} />}
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-charcoal pb-4">
+        <div className="max-md:hidden flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-charcoal pb-4">
           <div>
             <div className="flex items-center gap-2">
               <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-success-text/10 text-success-text border border-success-text/30 uppercase">

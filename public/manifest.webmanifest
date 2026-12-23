@@ -1,15 +1,38 @@
 {
+  "id": "/",
   "name": "HireFlow",
   "short_name": "HireFlow",
-  "description": "Privacy-first, client-side career toolkit for Indian engineering freshers",
+  "description": "Check your resume against any job post, see how you fit real roles, and plan your career.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "theme_color": "#020617",
-  "background_color": "#020617",
-  "categories": ["productivity", "utilities", "education"],
+  "theme_color": "#0e0e0b",
+  "background_color": "#0e0e0b",
+  "categories": [
+    "productivity",
+    "utilities",
+    "education"
+  ],
   "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
     {
       "src": "/icons/icon-192.svg",
       "sizes": "192x192",
@@ -27,6 +50,42 @@
       "sizes": "512x512",
       "type": "image/svg+xml",
       "purpose": "maskable"
+    }
+  ],
+  "lang": "en-IN",
+  "shortcuts": [
+    {
+      "name": "Check my resume",
+      "url": "/tools/resume-checker",
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Companies",
+      "url": "/demo",
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Career path",
+      "url": "/tools/career-path",
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
   ]
 }
