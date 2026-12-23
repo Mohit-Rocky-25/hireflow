@@ -9,6 +9,7 @@ import { tagForSkills, type TaggedLine } from '../engine/jdTagger';
 import { scanSkillMentions } from '../engine/jdSpecification';
 import { isBareSkillList, isNotUsageOf, levelForSkill, levelOfSection, resumeLinesFor, type DirectMention } from './levels';
 import { PROFESSIONAL_SKILL_IDS } from '../knowledge/taxonomy/professionalSkills';
+import { databaseRow } from './databases';
 import { misspelledMentions } from './spelling';
 import { NAMED_BY_CHILD } from '../../../config/impliedSkills';
 import { SKILL_BY_ID } from '../knowledge/taxonomy';
@@ -190,6 +191,13 @@ export function buildRequirementRows(
       fix: ids.every((id) => NOT_SCORED_SKILLS.has(id)) ? NOT_SCORED_FIX : fixFor(lv.level, tag, label),
       ...(ids.every((id) => NOT_SCORED_SKILLS.has(id)) ? { notScored: true } : {}),
     });
+  }
+
+  const databases = databaseRow(rows, lines, sections, mentionIndex, fixFor);
+  if (databases) {
+    // Mass campus post: as for DBMS, the CS degree in Education is listed evidence.
+    const degree = jd.jdKind === 'mass_campus' && databases.level === 'missing' ? campusDegreeLine(sections) : null;
+    rows.push(degree ? { ...databases, level: 'listed', resumeQuote: degree, unsure: true, fix: fixFor('listed', databases.tag, databases.label) } : databases);
   }
 
   // A single skill written inside an OR group on the same line is part of that group, not a second row.
