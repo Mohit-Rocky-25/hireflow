@@ -35636,7 +35636,7 @@
               "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
               "Too brief (5 words; 12–28 recommended) — expand on the architectural context and result"
             ],
-            "suggestedRewrite": "Submitted college assignment in Python, [result you measured: what it was before, what it is now, and how you checked it].",
+            "suggestedRewrite": "Submitted college assignment in Python, [result you measured: from [before] to [after], or [N] users or items, and how you checked it].",
             "rewritePlaceholders": [
               "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
               "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
@@ -37414,12 +37414,12 @@
             "score": 10,
             "weakness": "Says what you did but not what changed. Add a result you measured, if you have one.",
             "suggestedVerb": "Submitted",
-            "templateRewrite": "Submitted college assignment in Python, [result you measured: what it was before, what it is now, and how you checked it].",
+            "templateRewrite": "Submitted college assignment in Python, [result you measured: from [before] to [after], or [N] users or items, and how you checked it].",
             "placeholders": [
               "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
               "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
             ],
-            "structuredRewrite": "Submitted college assignment in Python, [result you measured: what it was before, what it is now, and how you checked it]",
+            "structuredRewrite": "Submitted college assignment in Python, [result you measured: from [before] to [after], or [N] users or items, and how you checked it]",
             "issues": [
               "Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help."
             ],
@@ -38889,12 +38889,12 @@
               "score": 10,
               "weakness": "Says what you did but not what changed. Add a result you measured, if you have one.",
               "suggestedVerb": "Submitted",
-              "templateRewrite": "Submitted college assignment in Python, [result you measured: what it was before, what it is now, and how you checked it].",
+              "templateRewrite": "Submitted college assignment in Python, [result you measured: from [before] to [after], or [N] users or items, and how you checked it].",
               "placeholders": [
                 "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
                 "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
               ],
-              "structuredRewrite": "Submitted college assignment in Python, [result you measured: what it was before, what it is now, and how you checked it]",
+              "structuredRewrite": "Submitted college assignment in Python, [result you measured: from [before] to [after], or [N] users or items, and how you checked it]",
               "issues": [
                 "Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help."
               ],
@@ -43477,7 +43477,7 @@
               "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
               "Too brief (7 words; 12–28 recommended) — expand on the architectural context and result"
             ],
-            "suggestedRewrite": "Handled database connections and worked on forms, [result you measured: what it was before, what it is now, and how you checked it].",
+            "suggestedRewrite": "Handled database connections and worked on forms, [result you measured: from [before] to [after], or [N] users or items, and how you checked it].",
             "rewritePlaceholders": [
               "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
               "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
@@ -45272,12 +45272,12 @@
             "score": 0,
             "weakness": "\"worked on\" in the middle hides your own part, and there is no measured result.",
             "suggestedVerb": "Handled",
-            "templateRewrite": "Handled database connections and worked on forms, [result you measured: what it was before, what it is now, and how you checked it].",
+            "templateRewrite": "Handled database connections and worked on forms, [result you measured: from [before] to [after], or [N] users or items, and how you checked it].",
             "placeholders": [
               "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
               "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
             ],
-            "structuredRewrite": "[Built / Fixed / Analysed: pick what is true] database connections and worked on forms [using which tool? e.g. Java / Java OR Go OR C++ / SQL, only if used here], [result you measured: what it was before, what it is now, and how you checked it]",
+            "structuredRewrite": "[Built / Fixed / Analysed: pick what is true] database connections and worked on forms [using which tool? e.g. Java / Java OR Go OR C++ / SQL, only if used here], [result you measured: from [before] to [after], or [N] users or items, and how you checked it]",
             "issues": [
               "Opens with \"handled\", which hides what you did.",
               "Names no tool or method from the job description, so it adds no keyword match.",
@@ -46798,12 +46798,12 @@
               "score": 0,
               "weakness": "\"worked on\" in the middle hides your own part, and there is no measured result.",
               "suggestedVerb": "Handled",
-              "templateRewrite": "Handled database connections and worked on forms, [result you measured: what it was before, what it is now, and how you checked it].",
+              "templateRewrite": "Handled database connections and worked on forms, [result you measured: from [before] to [after], or [N] users or items, and how you checked it].",
               "placeholders": [
                 "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
                 "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
               ],
-              "structuredRewrite": "[Built / Fixed / Analysed: pick what is true] database connections and worked on forms [using which tool? e.g. Java / Java OR Go OR C++ / SQL, only if used here], [result you measured: what it was before, what it is now, and how you checked it]",
+              "structuredRewrite": "[Built / Fixed / Analysed: pick what is true] database connections and worked on forms [using which tool? e.g. Java / Java OR Go OR C++ / SQL, only if used here], [result you measured: from [before] to [after], or [N] users or items, and how you checked it]",
               "issues": [
                 "Opens with \"handled\", which hides what you did.",
                 "Names no tool or method from the job description, so it adds no keyword match.",
@@ -54500,7 +54500,7 @@
               "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
               "Too brief (11 words; 12–28 recommended) — expand on the architectural context and result"
             ],
-            "suggestedRewrite": "Created real-time collaborative workspace utilizing CRDTs for conflict-free multi-user text editing, [result you measured: what it was before, what it is now, and how you checked it].",
+            "suggestedRewrite": "Created real-time collaborative workspace utilizing CRDTs for conflict-free multi-user text editing, [result you measured: from [before] to [after], or [N] users or items, and how you checked it].",
             "rewritePlaceholders": [
               "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
               "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
@@ -54519,7 +54519,7 @@
               "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
               "Too brief (11 words; 12–28 recommended) — expand on the architectural context and result"
             ],
-            "suggestedRewrite": "Implemented optimistic updates, presence awareness, and database connection pooling with PgBouncer, [result you measured: what it was before, what it is now, and how you checked it].",
+            "suggestedRewrite": "Implemented optimistic updates, presence awareness, and database connection pooling with PgBouncer, [result you measured: from [before] to [after], or [N] users or items, and how you checked it].",
             "rewritePlaceholders": [
               "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
               "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
@@ -55693,12 +55693,12 @@
             "score": 40,
             "weakness": "Says what you did but not what changed. Add a result you measured, if you have one.",
             "suggestedVerb": "Created",
-            "templateRewrite": "Created real-time collaborative workspace utilizing CRDTs for conflict-free multi-user text editing, [result you measured: what it was before, what it is now, and how you checked it].",
+            "templateRewrite": "Created real-time collaborative workspace utilizing CRDTs for conflict-free multi-user text editing, [result you measured: from [before] to [after], or [N] users or items, and how you checked it].",
             "placeholders": [
               "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
               "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
             ],
-            "structuredRewrite": "Created real-time collaborative workspace using CRDTs for conflict-free multi-user text editing, [result you measured: what it was before, what it is now, and how you checked it]",
+            "structuredRewrite": "Created real-time collaborative workspace using CRDTs for conflict-free multi-user text editing, [result you measured: from [before] to [after], or [N] users or items, and how you checked it]",
             "issues": [
               "Contains filler words (\"successfully\", \"utilized\", \"various\") that add length, not meaning.",
               "Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help."
@@ -55711,12 +55711,12 @@
             "score": 40,
             "weakness": "Says what you did but not what changed. Add a result you measured, if you have one.",
             "suggestedVerb": "Implemented",
-            "templateRewrite": "Implemented optimistic updates, presence awareness, and database connection pooling with PgBouncer, [result you measured: what it was before, what it is now, and how you checked it].",
+            "templateRewrite": "Implemented optimistic updates, presence awareness, and database connection pooling with PgBouncer, [result you measured: from [before] to [after], or [N] users or items, and how you checked it].",
             "placeholders": [
               "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
               "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
             ],
-            "structuredRewrite": "Implemented optimistic updates, presence awareness, and database connection pooling with PgBouncer [using which tool? e.g. Java / Redis / Java OR Go OR C++, only if used here], [result you measured: what it was before, what it is now, and how you checked it]",
+            "structuredRewrite": "Implemented optimistic updates, presence awareness, and database connection pooling with PgBouncer [using which tool? e.g. Java / Redis / Java OR Go OR C++, only if used here], [result you measured: from [before] to [after], or [N] users or items, and how you checked it]",
             "issues": [
               "Names no tool or method from the job description, so it adds no keyword match.",
               "Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help."
@@ -56786,12 +56786,12 @@
               "score": 40,
               "weakness": "Says what you did but not what changed. Add a result you measured, if you have one.",
               "suggestedVerb": "Created",
-              "templateRewrite": "Created real-time collaborative workspace utilizing CRDTs for conflict-free multi-user text editing, [result you measured: what it was before, what it is now, and how you checked it].",
+              "templateRewrite": "Created real-time collaborative workspace utilizing CRDTs for conflict-free multi-user text editing, [result you measured: from [before] to [after], or [N] users or items, and how you checked it].",
               "placeholders": [
                 "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
                 "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
               ],
-              "structuredRewrite": "Created real-time collaborative workspace using CRDTs for conflict-free multi-user text editing, [result you measured: what it was before, what it is now, and how you checked it]",
+              "structuredRewrite": "Created real-time collaborative workspace using CRDTs for conflict-free multi-user text editing, [result you measured: from [before] to [after], or [N] users or items, and how you checked it]",
               "issues": [
                 "Contains filler words (\"successfully\", \"utilized\", \"various\") that add length, not meaning.",
                 "Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help."
@@ -56804,12 +56804,12 @@
               "score": 40,
               "weakness": "Says what you did but not what changed. Add a result you measured, if you have one.",
               "suggestedVerb": "Implemented",
-              "templateRewrite": "Implemented optimistic updates, presence awareness, and database connection pooling with PgBouncer, [result you measured: what it was before, what it is now, and how you checked it].",
+              "templateRewrite": "Implemented optimistic updates, presence awareness, and database connection pooling with PgBouncer, [result you measured: from [before] to [after], or [N] users or items, and how you checked it].",
               "placeholders": [
                 "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
                 "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
               ],
-              "structuredRewrite": "Implemented optimistic updates, presence awareness, and database connection pooling with PgBouncer [using which tool? e.g. Java / Redis / Java OR Go OR C++, only if used here], [result you measured: what it was before, what it is now, and how you checked it]",
+              "structuredRewrite": "Implemented optimistic updates, presence awareness, and database connection pooling with PgBouncer [using which tool? e.g. Java / Redis / Java OR Go OR C++, only if used here], [result you measured: from [before] to [after], or [N] users or items, and how you checked it]",
               "issues": [
                 "Names no tool or method from the job description, so it adds no keyword match.",
                 "Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help."

@@ -167,7 +167,7 @@ const DOMAIN_CATEGORIES: Array<[RegExp, string[]]> = [
   [/\b(android|ios|mobile|app)\b/i, ['mobile', 'frontend', 'languages']],
 ];
 
-const DEFAULT_RESULT_PROMPT = '[result you measured: what it was before, what it is now, and how you checked it]';
+const DEFAULT_RESULT_PROMPT = '[result you measured: from [before] to [after], or [N] users or items, and how you checked it]';
 
 function escapeRe(s: string): string {
   return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
