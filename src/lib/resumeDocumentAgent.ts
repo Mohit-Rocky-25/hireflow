@@ -40,6 +40,15 @@ export interface DocumentAnalysisReport {
   diagnostics: string[];
 }
 
+const DEGREE_OR_JOB =
+  /\b(?:b\.?\s?tech|b\.?\s?e\b|m\.?\s?tech|b\.?\s?sc|m\.?\s?sc|bca|mca|mba|diploma|iti|polytechnic|engineering|final\s+year|passed\s+out|cse|ece|eee|(?:civil|mechanical|electrical)\s+(?:20\d{2}|engineer\w*)|intern(?:ship)?|trainee|apprentice|operator|technician|fitter|engineer|developer|analyst)\b/i;
+
+/** A resume opens with its owner: the email sits in the first lines, and it is not a letter to someone. */
+function opensWithContact(text: string): boolean {
+  const top = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean).slice(0, 5);
+  return top.some((l) => /@[\w-]+\.\w/.test(l)) && !top.some((l) => /^(?:dear|hi|hello|to|from|subject|re)\b\s*[:,]?/i.test(l));
+}
+
 /**
  * Standard resume primary section regexes.
  * Requires section to be anchored near start of line or standalone heading.
@@ -298,7 +307,9 @@ export function readAndClassifyDocument(text: string, fileName?: string): Docume
     (sectionsFound.length >= 1 && (hasChronologicalDates || contactSignals.hasEmail || actionVerbCount >= 2)) ||
     // Rich professional profile summary with 4+ unique career competencies and action verbs
     (uniqueCareerTokens.size >= 4 && (actionVerbCount >= 2 || hasChronologicalDates || contactSignals.hasEmail)) ||
-    (actionVerbCount >= 3 && uniqueCareerTokens.size >= 5 && wordCount >= 35)
+    (actionVerbCount >= 3 && uniqueCareerTokens.size >= 5 && wordCount >= 35) ||
+    // No headings at all, but a person's own page: a name with an email, a degree or a job, and nothing that says otherwise
+    (!detectedAntiPattern && contactSignals.hasEmail && opensWithContact(clean) && DEGREE_OR_JOB.test(clean))
   ) {
     isValidResume = true;
     documentType = 'resume';

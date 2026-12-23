@@ -7,6 +7,7 @@
 // ============================================================
 
 import { ALL_TAXONOMY_SKILLS } from '../knowledge/taxonomy';
+import { repairGlyphs } from './glyphRepair';
 
 const LONG_LINE = 320;
 
@@ -133,7 +134,7 @@ function breakLongJobLine(line: string): string {
 }
 
 function shared(raw: string): string {
-  return decodeEntities(decodeMojibake(raw)).replace(/\r\n?/g, '\n');
+  return repairGlyphs(decodeEntities(decodeMojibake(raw)).replace(/\r\n?/g, '\n'));
 }
 
 /** "QualificationsNow let's talk", "...decisions Benefits": a heading stuck to the start or end of a line. */
