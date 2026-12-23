@@ -82,6 +82,9 @@ export function newLines(previous: string[] | undefined, current: string[], this
 
 // ── Link health ──────────────────────────────────────────────
 
+/** No answer at all, or an error on the server's side: worth asking again before calling a link broken. */
+export const mayPass = (status: number | undefined): boolean => status === undefined || status >= 500;
+
 export type LinkState = 'ok' | 'broken' | 'blocked' | 'error';
 
 export interface FetchOutcome {

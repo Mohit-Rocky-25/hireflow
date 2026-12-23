@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  mayPass,
   classifyLink,
   dateAppearsIn,
   dateLines,
@@ -75,6 +76,11 @@ describe('date-line noise (seen in the 17 Dec run)', () => {
 });
 
 describe('link health', () => {
+  it('asks again only when a link may still be fine: no answer or a server error', () => {
+    expect([undefined, 500, 502, 503, 504].map(mayPass)).toEqual([true, true, true, true, true]);
+    expect([200, 301, 401, 403, 404, 410, 429].map(mayPass)).toEqual([false, false, false, false, false, false, false]);
+  });
+
   it('only calls a link broken when the page or domain is gone', () => {
     expect(classifyLink({ status: 200 })).toBe('ok');
     expect(classifyLink({ status: 301 })).toBe('ok');
