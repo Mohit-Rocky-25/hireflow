@@ -20,7 +20,8 @@ describe('phone app: which tab a page belongs to', () => {
     expect(tabFor('/demo/company/tcs')).toBe('companies');
     expect(tabFor('/tools/career-path/role-ladders')).toBe('career');
     expect(tabFor('/tools/build-briefs')).toBe('career');
-    expect(tabFor('/tools/pathways/program/tcs-ninja')).toBe('career');
+    expect(tabFor('/tools/offer-calculator')).toBe('career');
+    expect(tabFor('/tools/cgpa-calculator')).toBe('career');
     expect(tabFor('/my-space/scans')).toBe('you');
     expect(tabFor('/privacy')).toBe('you');
     expect(tabFor('/no-such-page')).toBeNull();
@@ -51,15 +52,15 @@ describe('phone app: the back arrow', () => {
     expect(upFrom('/demo/company/tcs', '')).toBe('/demo');
     expect(upFrom('/demo/company/tcs', '?view=analysis')).toBe('/demo/company/tcs');
     expect(upFrom('/tools/career-path/role-ladders', '')).toBe('/tools/career-path');
-    expect(upFrom('/tools/pathways', '')).toBe('/tools/career-path');
-    expect(upFrom('/tools/pathways/program/tcs-ninja', '')).toBe('/tools/pathways');
+    expect(upFrom('/tools/offer-calculator', '')).toBe('/tools/career-path');
+    expect(upFrom('/tools/offer-calculator/rules', '')).toBe('/tools/offer-calculator');
     expect(upFrom('/my-space/scans', '')).toBe('/my-space');
     expect(upFrom('/my-space', '')).toBe('/you');
     expect(upFrom('/terms', '')).toBe('/you');
   });
 
   it('every step up ends at a tab', () => {
-    for (const start of ['/demo/company/tcs', '/tools/pathways/program/x', '/tools/build-briefs/method', '/my-space/scans', '/tools', '/methodology']) {
+    for (const start of ['/demo/company/tcs', '/tools/offer-calculator/rules', '/tools/build-briefs/method', '/my-space/scans', '/tools', '/methodology']) {
       let p = start;
       for (let i = 0; i < 6 && !isTabRoot(p); i++) p = upFrom(p, '');
       expect(isTabRoot(p)).toBe(true);

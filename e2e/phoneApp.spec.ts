@@ -15,9 +15,9 @@ test('the opening page has no Back; a page opened directly goes up, not out', as
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   await expect(back(page)).toHaveCount(0);
 
-  await page.goto('/tools/pathways/offers');
+  await page.goto('/tools/offer-calculator/rules');
   await back(page).click();
-  await expect(page).toHaveURL(/\/tools\/pathways$/);
+  await expect(page).toHaveURL(/\/tools\/offer-calculator$/);
   await back(page).click();
   await expect(page).toHaveURL(/\/tools\/career-path$/);
   await expect(back(page)).toHaveCount(0);
@@ -65,7 +65,7 @@ test('no page is wider than a small phone, and none logs an error', async ({ pag
     '/', '/tools', '/tools/resume-checker', '/demo', '/demo?step=2', '/demo/company/flipkart', '/tools/career-path',
     '/tools/career-path/dream-job-roadmap', '/tools/career-path/company-levels', '/tools/career-path/role-ladders',
     '/tools/career-path/company-ladders', '/tools/career-path/switch-paths', '/tools/build-briefs', '/tools/credential-engine',
-    '/tools/pathways', '/tools/pathways/plan', '/tools/pathways/offers', '/data', '/privacy', '/history', '/jd-library',
+    '/tools/offer-calculator', '/tools/offer-calculator/rules', '/tools/cgpa-calculator', '/tools/career-path/dream-job-roadmap?for=campus', '/data', '/privacy', '/history', '/jd-library',
     '/methodology', '/login', '/you',
   ]) {
     await page.goto(path);
@@ -74,4 +74,14 @@ test('no page is wider than a small phone, and none logs an error', async ({ pag
     expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBeLessThanOrEqual(360);
   }
   expect(errors).toEqual([]);
+});
+
+test('old campus program links still open a page', async ({ page }) => {
+  for (const [from, to] of [
+    ['/tools/pathways', /\/tools\/career-path$/], ['/pathways', /\/tools\/career-path$/], ['/tools/pathways/program/tcs-ninja', /\/tools\/career-path$/],
+    ['/tools/pathways/plan', /\/tools\/career-path$/], ['/tools/pathways/offers', /\/tools\/offer-calculator$/], ['/tools/pathways/about-data', /\/tools\/offer-calculator\/rules$/],
+  ] as Array<[string, RegExp]>) {
+    await page.goto(from);
+    await expect(page, from).toHaveURL(to);
+  }
 });

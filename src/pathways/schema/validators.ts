@@ -3,7 +3,7 @@
 // Enforces Constitution Rules B3, B4 (H2, H3, H8) and Data Contracts
 // ============================================================
 
-import type { EvidenceRef, RuleRow, StudentProfile, OfferInput } from './types';
+import type { EvidenceRef, RuleRow, OfferInput } from './types';
 
 export const ALLOWED_PROGRAM_FIELDS = new Set([
   'officialName',
@@ -117,32 +117,6 @@ export function validateEvidenceRef(row: Partial<EvidenceRef>): ValidationIssue[
 
   if (row.extractedBy !== 'ai' && row.extractedBy !== 'human') {
     issues.push({ field: 'extractedBy', rule: 'H3', message: 'extractedBy must be "ai" or "human"' });
-  }
-
-  return issues;
-}
-
-export function validateStudentProfile(p: Partial<StudentProfile>): ValidationIssue[] {
-  const issues: ValidationIssue[] = [];
-
-  if (!p.branch || typeof p.branch !== 'string') {
-    issues.push({ field: 'branch', rule: 'E8', message: 'Branch is required' });
-  }
-  if (!p.batchYear || typeof p.batchYear !== 'number' || p.batchYear < 2020 || p.batchYear > 2035) {
-    issues.push({ field: 'batchYear', rule: 'E8', message: 'Batch year must be a realistic graduation year' });
-  }
-  if (p.cgpa === undefined || typeof p.cgpa !== 'number' || p.cgpa < 0 || p.cgpa > (p.cgpaScale || 10)) {
-    issues.push({ field: 'cgpa', rule: 'E8', message: `CGPA must be between 0 and scale (${p.cgpaScale || 10})` });
-  }
-
-  if (p.percent10 !== undefined && p.percent10 !== null && (p.percent10 < 0 || p.percent10 > 100)) {
-    issues.push({ field: 'percent10', rule: 'UPGRADE', message: '10th percentage must be between 0 and 100' });
-  }
-  if (p.percent12 !== undefined && p.percent12 !== null && (p.percent12 < 0 || p.percent12 > 100)) {
-    issues.push({ field: 'percent12', rule: 'UPGRADE', message: '12th percentage must be between 0 and 100' });
-  }
-  if (p.percentAggregate !== undefined && p.percentAggregate !== null && (p.percentAggregate < 0 || p.percentAggregate > 100)) {
-    issues.push({ field: 'percentAggregate', rule: 'UPGRADE', message: 'Aggregate percentage must be between 0 and 100' });
   }
 
   return issues;

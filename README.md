@@ -43,7 +43,7 @@ HireFlow takes the opposite position:
 |---|---|---|
 | **ATS Resume Roaster** | `/tools/resume-checker` | Fit score (0–100) with an A–D grade and a score range, a separate resume-quality score, eligibility checks, requirement-by-requirement evidence quoted from your resume, a ranked "Fix first" list and grounded rewrites. Export to PDF, DOCX or Markdown. |
 | **TalentLens** | `/demo`, `/demo/company/:slug` | Your resume scored against 2,173 roles at 231 employers (live job-board openings, campus programs and representative role profiles) with the same V6 engine as the Roaster. |
-| **Pathways** | `/tools/pathways` | 20 campus hiring programs: eligibility checks and rounds. The program figures are not yet verified on official pages and are labelled so on the site (see `src/pathways/dataStatus.ts`). |
+| **Calculators** | `/tools/offer-calculator`, `/tools/cgpa-calculator` | Estimated take-home pay from any CTC, and the average needed to reach a CGPA cut-off. |
 | **Career Path** | `/tools/career-path/*` | Company levels, role ladders, switch paths and a dream-job roadmap; pay figures are labelled by how well they are sourced. |
 | **Build Briefs** | `/tools/build-briefs` | 164 portfolio project briefs, filterable by skill and matched to the gaps in your resume. |
 | **Opportunities** | `/tools/credential-engine` | Certifications, hackathons, fellowships and programs with official links; closed windows are hidden by default. |
@@ -123,7 +123,8 @@ src/
   features/auth/      Google sign-in, guest allowance, sign-in gates
   features/…          landing, my-space, career-path, suite (briefs, credentials), dossier exports
   pages/              Route pages (TalentLens under pages/demo, tools, legal, methodology)
-  pathways/           Campus programs: facts, eligibility engine, pages
+  pathways/           Offer calculator: tax and pay rules, engine, pages
+  features/suggest/   Projects, certificates and open source picked for one job post and one resume
   server/             Server-side AI router, provider fallback, quotas, Supabase user check
   sync/               Supabase gateway and cloud sync
   data/               Catalogues and generated metadata

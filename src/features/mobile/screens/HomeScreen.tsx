@@ -4,7 +4,6 @@ import React, { Suspense, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowUp, Building2, FileText, GraduationCap, Hammer, Paperclip, Route as RouteIcon } from 'lucide-react';
 import { PLATFORM_DATA_META, formatCount } from '../../../data/meta';
-import { PATHWAYS_MANIFEST } from '../../../pathways/facts/manifest.generated';
 import { LANDING_TOP_COMPANIES } from '../../../data/landingCompanies';
 import { DataProvenanceModal } from '../../../components/common/DataProvenanceModal';
 import { prefetchMainTools } from '../../../lib/perf/prefetchTools';
@@ -137,7 +136,7 @@ export function HomeScreen() {
           <Row to="/demo" icon={Building2} title="See where you fit" sub={`${ROLES} roles at ${EMPLOYERS} employers`} />
           <Row to="/tools/career-path/dream-job-roadmap" icon={RouteIcon} title="Plan the way to a dream job" sub="Steps, levels and pay in INR" />
           <Row to="/tools/build-briefs" icon={Hammer} title="Prove a skill with a project" sub={`${PLATFORM_DATA_META.catalogCounts.buildBriefs} projects with steps and checks`} />
-          <Row to="/tools/pathways" icon={GraduationCap} title="Campus programs" sub={`${PATHWAYS_MANIFEST.totalPrograms} programs with eligibility rules`} />
+          <Row to="/tools/credential-engine" icon={GraduationCap} title="Courses and programs" sub={`${PLATFORM_DATA_META.catalogCounts.opportunities} certifications, contests and fellowships`} />
         </div>
       </section>
 

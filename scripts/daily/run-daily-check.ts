@@ -20,7 +20,6 @@ import { ALL_OPPORTUNITIES } from '../../src/features/suite/credentials/data/opp
 import { PLATFORM_FRESHER_PROGRAMS } from '../../src/careers-core/data/fresherPrograms';
 import { computeOpportunityWindows } from '../../src/features/suite/credentials/engine/timelineEngine';
 import { DEFAULT_GEMINI_MODEL } from '../../src/server/ai/providers';
-import { CAMPUS_FACTS_VERIFIED } from '../../src/pathways/dataStatus';
 import {
   dateLines,
   fingerprint,
@@ -36,7 +35,6 @@ import {
 const ROOT = process.cwd();
 const LINK_HEALTH_FILE = path.join(ROOT, 'src/data/linkHealth.generated.json');
 const SNAPSHOT_FILE = path.join(ROOT, 'data/daily/page-snapshots.json');
-const LEDGER_DIR = path.join(ROOT, 'docs/pathways/ledger');
 const REPORT_FILE = path.join(ROOT, 'daily-report.md');
 const PROPOSALS_FILE = path.join(ROOT, 'date-proposals.json');
 
@@ -95,15 +93,6 @@ for (const o of ALL_OPPORTUNITIES) {
 for (const p of PLATFORM_FRESHER_PROGRAMS) {
   for (const src of p.provenance?.sources ?? []) addLink(src.url, `Company campus program: ${p.programName}`);
 }
-// Campus program sources are known not to be real pages (see src/pathways/dataStatus.ts) and the
-// site no longer links them, so they are only checked again once that data is rebuilt.
-if (CAMPUS_FACTS_VERIFIED && fs.existsSync(LEDGER_DIR)) {
-  for (const f of fs.readdirSync(LEDGER_DIR).filter((x) => x.endsWith('.json'))) {
-    const rows = readJson<Array<{ url?: string; subjectId?: string }>>(path.join(LEDGER_DIR, f), []);
-    for (const r of rows) addLink(r.url, `Campus program: ${r.subjectId ?? f.replace('.json', '')}`);
-  }
-}
-
 const BRIEFS_PATH = path.join(ROOT, 'src/data/suite/project-briefs.json');
 const BRIEFS_ONLY = process.argv.includes('--briefs-only');
 const briefLinkOwners = new Map<string, Set<string>>();

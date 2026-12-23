@@ -4,20 +4,19 @@ import fs from 'node:fs';
 import path from 'node:path';
 import React from 'react';
 import { renderToString } from 'react-dom/server';
-import { CAMPUS_FACTS_VERIFIED, STATUTORY_RULES_VERIFIED, isEvidenceVerified } from '../../src/pathways/dataStatus';
+import { confirmationFor, STATUTORY_RULES_VERIFIED, isEvidenceVerified } from '../../src/pathways/dataStatus';
 import { EvidenceChip } from '../../src/pathways/components/EvidenceChip';
-import { PATHWAYS_PROGRAMS } from '../../src/pathways/facts/programs.generated';
+import { PATHWAYS_STATUTORY_RULES } from '../../src/pathways/facts/rules.generated';
 
 const ROOT = path.resolve(__dirname, '../..');
 const seededIds = (file: string) =>
   [...fs.readFileSync(path.join(ROOT, 'scripts/pathways', file), 'utf8').matchAll(/subjectId: '([^']+)'/g)].map((m) => m[1]);
 
 describe('Pathways data status', () => {
-  it('campus facts cannot be marked verified while any program still comes from a seed script', () => {
-    const seeded = new Set([...seededIds('seed-pilot-data.mjs'), ...seededIds('seed-scale-data.mjs')]);
-    const stillSeeded = PATHWAYS_PROGRAMS.filter((p) => seeded.has(p.id)).map((p) => p.id);
-    if (CAMPUS_FACTS_VERIFIED) expect(stillSeeded).toEqual([]);
-    else expect(stillSeeded.length).toBeGreaterThan(0);
+  it('the unconfirmed campus programs are gone and no other subject counts as verified', () => {
+    expect(fs.existsSync(path.join(ROOT, 'src/pathways/facts/programs.generated.ts'))).toBe(false);
+    expect(fs.readdirSync(path.join(ROOT, 'docs/pathways/ledger')).filter((f) => !f.startsWith('govt-'))).toEqual([]);
+    expect(isEvidenceVerified('tcs-ninja')).toBe(false);
   });
 
   it('statutory rules cannot be marked verified while they come from the seed script', () => {
@@ -26,14 +25,11 @@ describe('Pathways data status', () => {
   });
 
   it('an unverified fact shows "Not verified" and never its seeded snippet or link', () => {
-    const p = PATHWAYS_PROGRAMS[0];
-    const ev = p.evidence['officialName'];
-    expect(isEvidenceVerified(ev.subjectId)).toBe(CAMPUS_FACTS_VERIFIED);
+    const ev = PATHWAYS_STATUTORY_RULES.find((r) => confirmationFor(r.rowId)?.status !== 'confirmed')!;
+    expect(isEvidenceVerified(ev.subjectId, ev.rowId)).toBe(false);
     const html = renderToString(<EvidenceChip evidence={ev} />);
-    if (!CAMPUS_FACTS_VERIFIED) {
-      expect(html).toContain('Not verified');
-      expect(html).not.toContain(ev.url);
-      expect(html).not.toMatch(/Sourced|Primary Source/);
-    }
+    expect(html).toContain('Not verified');
+    expect(html).not.toContain(ev.url);
+    expect(html).not.toMatch(/Sourced|Primary Source/);
   });
 });

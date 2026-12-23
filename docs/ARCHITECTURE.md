@@ -25,7 +25,8 @@ reads text with AI (optional) and stores data for signed-in users.
 | `src/features/auth/` | Google sign-in, guest allowance (`src/config/guestAccess.ts`), sign-in gates |
 | `src/features/landing/`, `my-space/`, `career-path/`, `suite/`, `dossier/` | Landing page, saved work, career tools, briefs and opportunities, PDF/DOCX/Markdown exports |
 | `src/pages/` | Route pages; TalentLens lives under `pages/demo/` |
-| `src/pathways/` | Campus programs: generated facts, eligibility and readiness engines, pages |
+| `src/pathways/` | Offer calculator: tax and pay rules, engine, pages |
+| `src/features/suggest/` | Projects, certificates and open source for one job post and one resume; reads the V6 requirements, never changes a score |
 | `src/careers-core/` | Company and role catalogue schema, registry and derivations |
 | `src/server/` | AI provider router, quotas, Supabase user verification (imported by `api/`) |
 | `src/sync/` | Supabase gateway, cloud sync, account erasure |

@@ -18,8 +18,8 @@ export function ToolsScreen() {
         <Row to="/tools/career-path/dream-job-roadmap" icon={RouteIcon} title="Dream job roadmap" sub="The steps from here to there" />
         <Row to="/tools/career-path/company-levels" icon={ChartNoAxesColumnIncreasing} title="Levels and pay" sub="Company by company, in INR" />
         <Row to="/tools/career-path/switch-paths" icon={ArrowLeftRight} title="Switch roles" sub="What carries over and what to add" />
-        <Row to="/tools/pathways" icon={GraduationCap} title="Campus programs" sub="Who can apply, rounds and dates" />
-        <Row to="/tools/pathways/offers" icon={Calculator} title="Offer calculator" sub="Take-home pay from any CTC" />
+        <Row to="/tools/cgpa-calculator" icon={GraduationCap} title="CGPA calculator" sub="What you need to average from here" />
+        <Row to="/tools/offer-calculator" icon={Calculator} title="Offer calculator" sub="Take-home pay from any CTC" />
         <Row to="/tools/build-briefs" icon={Hammer} title="Projects to build" sub={`${K.buildBriefs} projects that prove a skill`} />
         <Row to="/tools/credential-engine" icon={Award} title="Courses and programs" sub={`${K.opportunities} certifications, contests and fellowships`} />
       </div>
