@@ -1,7 +1,7 @@
 {
   "resumeId": "devops_sre",
   "roleId": "okta-solutions-engineer-okta",
-  "score": 11,
+  "score": 12,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -41,43 +41,30 @@
   },
   "projectsShown": [
     {
-      "id": "brief-credit-risk-model",
+      "id": "brief-airflow-retrain-dag",
       "closes": [
+        "AWS",
         "Machine Learning"
       ],
-      "relevance": 0.42
-    },
-    {
-      "id": "brief-fuse-virtual-filesystem",
-      "closes": [
-        "AWS"
-      ],
-      "relevance": 0.42
+      "relevance": 0.5
     }
   ],
   "scorePathSteps": [
     {
       "skills": [
+        "AWS",
         "Machine Learning"
       ],
-      "beforeScore": 11,
-      "afterScore": 15,
-      "delta": 4
-    },
-    {
-      "skills": [
-        "AWS"
-      ],
-      "beforeScore": 15,
-      "afterScore": 15,
-      "delta": 0
+      "beforeScore": 12,
+      "afterScore": 17,
+      "delta": 5
     },
     {
       "skills": [
         "Application Security"
       ],
-      "beforeScore": 15,
-      "afterScore": 15,
+      "beforeScore": 17,
+      "afterScore": 17,
       "delta": 0
     }
   ],

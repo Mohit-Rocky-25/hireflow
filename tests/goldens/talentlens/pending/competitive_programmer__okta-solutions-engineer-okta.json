@@ -36,8 +36,27 @@
     "bulletsCount": 4,
     "skillsDetectedCount": 0
   },
-  "projectsShown": [],
-  "scorePathSteps": [],
+  "projectsShown": [
+    {
+      "id": "brief-airflow-retrain-dag",
+      "closes": [
+        "AWS",
+        "Machine Learning"
+      ],
+      "relevance": 0.21
+    }
+  ],
+  "scorePathSteps": [
+    {
+      "skills": [
+        "AWS",
+        "Machine Learning"
+      ],
+      "beforeScore": 0,
+      "afterScore": 4,
+      "delta": 4
+    }
+  ],
   "first3Rewrites": [
     {
       "input": "Algorithms & Data Structures: Segment Trees, Fenwick Trees, Graph Algorithms (Dijkstra, Tarjan, Max Flow), Dynamic Programming, Number Theory, Binary Search, Computational Geometry",

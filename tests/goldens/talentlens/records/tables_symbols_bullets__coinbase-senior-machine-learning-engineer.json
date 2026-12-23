@@ -46,38 +46,32 @@
   },
   "projectsShown": [
     {
-      "id": "brief-fraud-detection-ml",
+      "id": "brief-airflow-retrain-dag",
       "closes": [
         "Python",
+        "AWS",
         "Machine Learning"
       ],
-      "relevance": 0.43
+      "relevance": 0.7
     }
   ],
   "scorePathSteps": [
     {
       "skills": [
         "Python",
+        "AWS",
         "Machine Learning"
       ],
       "beforeScore": 4,
-      "afterScore": 9,
-      "delta": 5
-    },
-    {
-      "skills": [
-        "AWS"
-      ],
-      "beforeScore": 9,
-      "afterScore": 9,
-      "delta": 0
+      "afterScore": 8,
+      "delta": 4
     },
     {
       "skills": [
         "Application Security"
       ],
-      "beforeScore": 9,
-      "afterScore": 9,
+      "beforeScore": 8,
+      "afterScore": 8,
       "delta": 0
     }
   ],

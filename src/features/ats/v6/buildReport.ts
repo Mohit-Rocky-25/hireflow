@@ -225,7 +225,7 @@ export function buildRoasterReportV6(given: BuildReportInput): RoasterReportV6 {
     indexResumeMentions(input.sections ?? []),
     input.skillResults.some((r) => PROFESSIONAL_SKILL_IDS.has(r.skillId))
   );
-  const allowance = listedAllowanceFor(profile.evidenced, p);
+  const allowance = listedAllowanceFor(profile.evidenced, p, profile.listedOnly);
   const lines = tagJdLines(input.jd.specification);
   const ruleRows = buildRequirementRows(input.skillResults, input.jd, lines, input.sections);
   const rows = input.aiExtraction
@@ -247,7 +247,7 @@ export function buildRoasterReportV6(given: BuildReportInput): RoasterReportV6 {
     if (r.level !== 'listed' || counted.has(i)) return;
     uncounted++;
     r.listedUncounted = true;
-    r.fix = `Only listed, and past the ${allowance} listed-only skills that count for this resume. Add one work or project bullet that shows where you used ${r.label}.`;
+    r.fix = `Only listed, and past the ${allowance} listed-only skill${allowance === 1 ? '' : 's'} that count${allowance === 1 ? 's' : ''} for this resume. Add one work or project bullet that shows where you used ${r.label}.`;
   });
   const listedCap: ListedCap = { evidenced: profile.evidenced, listedOnly: profile.listedOnly, allowance, uncounted };
   const unrecognized = findUnrecognizedTerms(lines, rows, input.resumeText);
@@ -286,7 +286,9 @@ export function buildRoasterReportV6(given: BuildReportInput): RoasterReportV6 {
   if (listedCap.uncounted > 0) {
     limits.push(
       `Your resume names ${listedCap.listedOnly} skills only in lists and shows ${listedCap.evidenced} in work or project lines, ` +
-        `so only ${allowance} listed-only skills count here (${p.listedAllowanceBase}, plus ${p.listedAllowancePerEvidenced} for each skill a bullet shows). ` +
+        (allowance === p.stuffedListAllowance
+          ? `so only one listed-only skill counts here until a bullet shows some of them. `
+          : `so only ${allowance} listed-only skills count here (${p.listedAllowanceBase}, plus ${p.listedAllowancePerEvidenced} for each skill a bullet shows). `) +
         `${listedCap.uncounted} more count once a bullet shows where you used them.`
     );
   }

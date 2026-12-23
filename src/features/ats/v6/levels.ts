@@ -57,6 +57,12 @@ const RANK: Record<EvidenceLevel, number> = { work: 4, project: 3, listed: 2, mi
  */
 const BARE_LIST_FILLER = new Set(['used', 'using', 'use', 'with', 'and', 'or', 'for', 'in', 'on', 'the', 'a', 'an', 'of', 'projects', 'project', 'my', 'etc']);
 export const BARE_LIST_MIN_SKILLS = 3;
+/**
+ * "Built application using Java, Python, SQL, Docker, React, PostgreSQL, Spring Boot": this many tools and
+ * nothing said about what was built is a list too. Shorter lines keep the benefit of the doubt.
+ */
+const TOOL_DUMP_MIN_SKILLS = 7;
+const TOOL_DUMP_FILLER = new Set(['built', 'build', 'developed', 'created', 'made', 'worked', 'application', 'applications', 'app', 'apps', 'software', 'various', 'technologies', 'tools']);
 
 export function isBareSkillList(line: string, spans: Array<{ start: number; end: number }>): boolean {
   if (spans.length < BARE_LIST_MIN_SKILLS) return false;
@@ -72,7 +78,8 @@ export function isBareSkillList(line: string, spans: Array<{ start: number; end:
     .toLowerCase()
     .split(/[^a-z0-9+#]+/)
     .filter((w) => w.length > 0 && !/^\d+$/.test(w));
-  return words.every((w) => BARE_LIST_FILLER.has(w));
+  const dump = spans.length >= TOOL_DUMP_MIN_SKILLS;
+  return words.every((w) => BARE_LIST_FILLER.has(w) || (dump && TOOL_DUMP_FILLER.has(w)));
 }
 
 export interface LevelResult {

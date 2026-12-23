@@ -1,6 +1,6 @@
 // ============================================================
 // ATS Resume Roaster V6 — the only scoring parameters.
-// 9 named values. The starting values are provisional; calibration against human screeners
+// 11 named values. The starting values are provisional; calibration against human screeners
 // (scripts/v6/fit-params.ts) replaces them and bumps modelVersion to 6.1.0-calibrated.
 // ============================================================
 
@@ -18,6 +18,12 @@ export interface V6Params {
    */
   listedAllowanceBase: number;
   listedAllowancePerEvidenced: number;
+  /**
+   * Keyword stuffing (owner decision, 23 Dec 2026): a resume that lists at least stuffedListMin skills and
+   * shows none of them in a work or project line gets stuffedListAllowance instead of listedAllowanceBase.
+   */
+  stuffedListMin: number;
+  stuffedListAllowance: number;
   /** Weight of Preferred rows. Required gets 1 - wPreferred - wDuties. */
   wPreferred: number;
   /** Weight of Duties rows. */
@@ -35,6 +41,8 @@ export const V6_PARAMS: Readonly<V6Params> = Object.freeze({
   thetaListed: 0.35,
   listedAllowanceBase: 2,
   listedAllowancePerEvidenced: 2,
+  stuffedListMin: 30,
+  stuffedListAllowance: 1,
   wPreferred: 0.2,
   wDuties: 0.1,
   cutA: 75,

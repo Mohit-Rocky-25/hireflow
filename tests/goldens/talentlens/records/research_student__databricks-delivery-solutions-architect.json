@@ -1,7 +1,7 @@
 {
   "resumeId": "research_student",
   "roleId": "databricks-delivery-solutions-architect",
-  "score": 15,
+  "score": 25,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -35,7 +35,7 @@
   },
   "projectsShown": [
     {
-      "id": "brief-database-engine",
+      "id": "brief-event-driven-saas",
       "closes": [
         "Databases & SQL"
       ],
@@ -47,9 +47,9 @@
       "skills": [
         "Databases & SQL"
       ],
-      "beforeScore": 15,
-      "afterScore": 22,
-      "delta": 7
+      "beforeScore": 25,
+      "afterScore": 37,
+      "delta": 12
     }
   ],
   "first3Rewrites": [

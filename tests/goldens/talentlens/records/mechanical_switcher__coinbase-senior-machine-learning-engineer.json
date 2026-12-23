@@ -1,7 +1,7 @@
 {
   "resumeId": "mechanical_switcher",
   "roleId": "coinbase-senior-machine-learning-engineer",
-  "score": 22,
+  "score": 19,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -59,16 +59,16 @@
       "skills": [
         "Machine Learning"
       ],
-      "beforeScore": 22,
-      "afterScore": 26,
+      "beforeScore": 19,
+      "afterScore": 23,
       "delta": 4
     },
     {
       "skills": [
         "Application Security"
       ],
-      "beforeScore": 26,
-      "afterScore": 26,
+      "beforeScore": 23,
+      "afterScore": 23,
       "delta": 0
     }
   ],

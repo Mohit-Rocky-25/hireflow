@@ -1,7 +1,7 @@
 {
   "resumeId": "keyword_stuffed_1",
   "roleId": "mongodb-senior-software-engineer",
-  "score": 4,
+  "score": 3,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -83,17 +83,17 @@
         "TypeScript",
         "Concurrency"
       ],
-      "beforeScore": 4,
-      "afterScore": 13,
-      "delta": 9
+      "beforeScore": 3,
+      "afterScore": 15,
+      "delta": 12
     },
     {
       "skills": [
         "System Design"
       ],
-      "beforeScore": 13,
-      "afterScore": 27,
-      "delta": 14
+      "beforeScore": 15,
+      "afterScore": 28,
+      "delta": 13
     }
   ],
   "first3Rewrites": [

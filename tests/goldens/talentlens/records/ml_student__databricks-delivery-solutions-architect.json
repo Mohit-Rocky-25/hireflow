@@ -1,8 +1,8 @@
 {
   "resumeId": "ml_student",
   "roleId": "databricks-delivery-solutions-architect",
-  "score": 22,
-  "band": "Not Ready",
+  "score": 37,
+  "band": "Developing",
   "perSkill": [
     {
       "id": "python",
@@ -34,7 +34,7 @@
   },
   "projectsShown": [
     {
-      "id": "brief-database-engine",
+      "id": "brief-event-driven-saas",
       "closes": [
         "Databases & SQL"
       ],
@@ -53,17 +53,17 @@
       "skills": [
         "Databases & SQL"
       ],
-      "beforeScore": 22,
-      "afterScore": 22,
+      "beforeScore": 37,
+      "afterScore": 37,
       "delta": 0
     },
     {
       "skills": [
         "System Design"
       ],
-      "beforeScore": 22,
-      "afterScore": 29,
-      "delta": 7
+      "beforeScore": 37,
+      "afterScore": 37,
+      "delta": 0
     }
   ],
   "first3Rewrites": [

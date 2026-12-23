@@ -1,7 +1,7 @@
 {
   "resumeId": "devops_sre",
   "roleId": "gitlab-staff-software-engineer-security-foundations",
-  "score": 20,
+  "score": 0,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -40,9 +40,9 @@
       "skills": [
         "Databases & SQL"
       ],
-      "beforeScore": 20,
-      "afterScore": 27,
-      "delta": 7
+      "beforeScore": 0,
+      "afterScore": 4,
+      "delta": 4
     }
   ],
   "first3Rewrites": [

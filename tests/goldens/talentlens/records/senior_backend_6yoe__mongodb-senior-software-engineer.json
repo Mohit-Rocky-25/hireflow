@@ -1,7 +1,7 @@
 {
   "resumeId": "senior_backend_6yoe",
   "roleId": "mongodb-senior-software-engineer",
-  "score": 66,
+  "score": 65,
   "band": "Moderate",
   "perSkill": [
     {
@@ -87,16 +87,16 @@
         "TypeScript",
         "Concurrency"
       ],
-      "beforeScore": 66,
-      "afterScore": 66,
+      "beforeScore": 65,
+      "afterScore": 65,
       "delta": 0
     },
     {
       "skills": [
         "React"
       ],
-      "beforeScore": 66,
-      "afterScore": 66,
+      "beforeScore": 65,
+      "afterScore": 65,
       "delta": 0
     }
   ],

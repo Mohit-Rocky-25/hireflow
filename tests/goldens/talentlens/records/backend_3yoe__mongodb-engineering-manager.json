@@ -1,7 +1,7 @@
 {
   "resumeId": "backend_3yoe",
   "roleId": "mongodb-engineering-manager",
-  "score": 24,
+  "score": 22,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -61,9 +61,9 @@
       "skills": [
         "Go"
       ],
-      "beforeScore": 24,
-      "afterScore": 27,
-      "delta": 3
+      "beforeScore": 22,
+      "afterScore": 26,
+      "delta": 4
     }
   ],
   "first3Rewrites": [

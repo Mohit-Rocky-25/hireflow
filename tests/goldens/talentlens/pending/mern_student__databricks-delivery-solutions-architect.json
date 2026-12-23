@@ -1,7 +1,7 @@
 {
   "resumeId": "mern_student",
   "roleId": "databricks-delivery-solutions-architect",
-  "score": 7,
+  "score": 12,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -53,17 +53,17 @@
       "skills": [
         "System Design"
       ],
-      "beforeScore": 7,
-      "afterScore": 14,
-      "delta": 7
+      "beforeScore": 12,
+      "afterScore": 12,
+      "delta": 0
     },
     {
       "skills": [
         "Python"
       ],
-      "beforeScore": 14,
-      "afterScore": 21,
-      "delta": 7
+      "beforeScore": 12,
+      "afterScore": 23,
+      "delta": 11
     }
   ],
   "first3Rewrites": [

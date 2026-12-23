@@ -1,7 +1,7 @@
 {
   "resumeId": "devops_sre",
   "roleId": "databricks-delivery-solutions-architect",
-  "score": 20,
+  "score": 33,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -35,7 +35,7 @@
   },
   "projectsShown": [
     {
-      "id": "brief-database-engine",
+      "id": "brief-event-driven-saas",
       "closes": [
         "Databases & SQL"
       ],
@@ -47,9 +47,9 @@
       "skills": [
         "Databases & SQL"
       ],
-      "beforeScore": 20,
-      "afterScore": 27,
-      "delta": 7
+      "beforeScore": 33,
+      "afterScore": 45,
+      "delta": 12
     }
   ],
   "first3Rewrites": [

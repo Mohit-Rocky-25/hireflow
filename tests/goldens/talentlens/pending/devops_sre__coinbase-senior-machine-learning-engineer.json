@@ -1,7 +1,7 @@
 {
   "resumeId": "devops_sre",
   "roleId": "coinbase-senior-machine-learning-engineer",
-  "score": 25,
+  "score": 22,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -48,43 +48,30 @@
   },
   "projectsShown": [
     {
-      "id": "brief-fraud-detection-ml",
+      "id": "brief-airflow-retrain-dag",
       "closes": [
+        "AWS",
         "Machine Learning"
       ],
-      "relevance": 0.42
-    },
-    {
-      "id": "brief-kubernetes-operator",
-      "closes": [
-        "AWS"
-      ],
-      "relevance": 0.21
+      "relevance": 1
     }
   ],
   "scorePathSteps": [
     {
       "skills": [
+        "AWS",
         "Machine Learning"
       ],
-      "beforeScore": 25,
-      "afterScore": 29,
+      "beforeScore": 22,
+      "afterScore": 26,
       "delta": 4
-    },
-    {
-      "skills": [
-        "AWS"
-      ],
-      "beforeScore": 29,
-      "afterScore": 29,
-      "delta": 0
     },
     {
       "skills": [
         "Application Security"
       ],
-      "beforeScore": 29,
-      "afterScore": 29,
+      "beforeScore": 26,
+      "afterScore": 26,
       "delta": 0
     }
   ],

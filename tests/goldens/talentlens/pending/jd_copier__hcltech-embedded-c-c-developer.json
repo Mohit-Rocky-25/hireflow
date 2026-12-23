@@ -34,11 +34,11 @@
   },
   "projectsShown": [
     {
-      "id": "brief-database-engine",
+      "id": "brief-ab-experimentation",
       "closes": [
         "Databases & SQL"
       ],
-      "relevance": 1
+      "relevance": 0.5
     }
   ],
   "scorePathSteps": [

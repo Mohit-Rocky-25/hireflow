@@ -4,6 +4,7 @@
 // Clicking a company navigates to /demo/company/:companySlug
 // Token-driven, flat, high-contrast dark system
 // ============================================================
+import { PRIVACY_STAT } from './privacyText';
 import React, { useRef, useCallback, useEffect } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { Check, RefreshCw, Trash2 } from "lucide-react";
@@ -827,12 +828,7 @@ Include:
               label: "Role Listings",
               sub: "Representative career tracks based on public job postings",
             },
-            {
-              tag: "Privacy",
-              value: "Local",
-              label: "In-Browser Evaluation",
-              sub: "All analysis runs locally in your browser — no resume data leaves your device",
-            },
+            PRIVACY_STAT,
             {
               tag: "Scoring",
               value: "Local",

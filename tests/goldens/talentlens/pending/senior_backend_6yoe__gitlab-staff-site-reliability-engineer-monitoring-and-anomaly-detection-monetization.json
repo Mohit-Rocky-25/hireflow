@@ -1,8 +1,8 @@
 {
   "resumeId": "senior_backend_6yoe",
   "roleId": "gitlab-staff-site-reliability-engineer-monitoring-and-anomaly-detection-monetization",
-  "score": 37,
-  "band": "Developing",
+  "score": 34,
+  "band": "Not Ready",
   "perSkill": [
     {
       "id": "python",
@@ -68,16 +68,16 @@
         "Machine Learning",
         "Concurrency"
       ],
-      "beforeScore": 37,
-      "afterScore": 41,
-      "delta": 4
+      "beforeScore": 34,
+      "afterScore": 37,
+      "delta": 3
     },
     {
       "skills": [
         "DevOps & CI/CD"
       ],
-      "beforeScore": 41,
-      "afterScore": 41,
+      "beforeScore": 37,
+      "afterScore": 37,
       "delta": 0
     }
   ],

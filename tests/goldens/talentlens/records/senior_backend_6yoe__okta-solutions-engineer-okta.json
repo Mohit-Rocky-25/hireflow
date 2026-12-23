@@ -1,7 +1,7 @@
 {
   "resumeId": "senior_backend_6yoe",
   "roleId": "okta-solutions-engineer-okta",
-  "score": 15,
+  "score": 12,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -60,16 +60,16 @@
       "skills": [
         "Machine Learning"
       ],
-      "beforeScore": 15,
-      "afterScore": 19,
-      "delta": 4
+      "beforeScore": 12,
+      "afterScore": 17,
+      "delta": 5
     },
     {
       "skills": [
         "Application Security"
       ],
-      "beforeScore": 19,
-      "afterScore": 19,
+      "beforeScore": 17,
+      "afterScore": 17,
       "delta": 0
     }
   ],

@@ -1,7 +1,7 @@
 {
   "resumeId": "frontend_only",
   "roleId": "gitlab-staff-site-reliability-engineer-monitoring-and-anomaly-detection-monetization",
-  "score": 4,
+  "score": 0,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -58,25 +58,9 @@
         "Python",
         "DevOps & CI/CD"
       ],
-      "beforeScore": 4,
-      "afterScore": 7,
-      "delta": 3
-    },
-    {
-      "skills": [
-        "Machine Learning"
-      ],
-      "beforeScore": 7,
-      "afterScore": 10,
-      "delta": 3
-    },
-    {
-      "skills": [
-        "Concurrency"
-      ],
-      "beforeScore": 10,
-      "afterScore": 10,
-      "delta": 0
+      "beforeScore": 0,
+      "afterScore": 4,
+      "delta": 4
     }
   ],
   "first3Rewrites": [

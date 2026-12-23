@@ -1,7 +1,7 @@
 {
   "resumeId": "tables_symbols_bullets",
   "roleId": "databricks-delivery-solutions-architect",
-  "score": 14,
+  "score": 23,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -46,8 +46,8 @@
       "skills": [
         "Python"
       ],
-      "beforeScore": 14,
-      "afterScore": 14,
+      "beforeScore": 23,
+      "afterScore": 23,
       "delta": 0
     }
   ],

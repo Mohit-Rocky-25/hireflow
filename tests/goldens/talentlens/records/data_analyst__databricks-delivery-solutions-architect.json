@@ -1,8 +1,8 @@
 {
   "resumeId": "data_analyst",
   "roleId": "databricks-delivery-solutions-architect",
-  "score": 40,
-  "band": "Developing",
+  "score": 67,
+  "band": "Moderate",
   "perSkill": [
     {
       "id": "python",
@@ -47,9 +47,9 @@
       "skills": [
         "System Design"
       ],
-      "beforeScore": 40,
-      "afterScore": 47,
-      "delta": 7
+      "beforeScore": 67,
+      "afterScore": 67,
+      "delta": 0
     }
   ],
   "first3Rewrites": [

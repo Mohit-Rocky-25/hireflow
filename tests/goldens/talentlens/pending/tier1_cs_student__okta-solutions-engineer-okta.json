@@ -1,7 +1,7 @@
 {
   "resumeId": "tier1_cs_student",
   "roleId": "okta-solutions-engineer-okta",
-  "score": 26,
+  "score": 25,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -40,43 +40,30 @@
   },
   "projectsShown": [
     {
-      "id": "brief-credit-risk-model",
+      "id": "brief-airflow-retrain-dag",
       "closes": [
+        "AWS",
         "Machine Learning"
       ],
-      "relevance": 0.26
-    },
-    {
-      "id": "brief-fuse-virtual-filesystem",
-      "closes": [
-        "AWS"
-      ],
-      "relevance": 0.26
+      "relevance": 0.3
     }
   ],
   "scorePathSteps": [
     {
       "skills": [
+        "AWS",
         "Machine Learning"
       ],
-      "beforeScore": 26,
-      "afterScore": 30,
+      "beforeScore": 25,
+      "afterScore": 29,
       "delta": 4
-    },
-    {
-      "skills": [
-        "AWS"
-      ],
-      "beforeScore": 30,
-      "afterScore": 30,
-      "delta": 0
     },
     {
       "skills": [
         "Application Security"
       ],
-      "beforeScore": 30,
-      "afterScore": 30,
+      "beforeScore": 29,
+      "afterScore": 29,
       "delta": 0
     }
   ],

@@ -92,7 +92,7 @@ export function PrivacyDisclaimer() {
                   <h3 id="privacy-dialog-title" className="font-semibold text-text text-base">
                     Privacy & Client-Side Storage
                   </h3>
-                  <p className="text-[11px] text-text-muted">100% In-Browser · Zero Remote Data Egress</p>
+                  <p className="text-[11px] text-text-muted">Scored in your browser. AI reading is your choice.</p>
                 </div>
               </div>
               <button
@@ -139,8 +139,8 @@ export function PrivacyDisclaimer() {
                 <div className="flex items-start gap-2.5">
                   <EyeOff className="w-4 h-4 text-success-text shrink-0 mt-0.5" />
                   <div>
-                    <strong className="text-text block font-medium">Local-Only Processing (P-1, P-2)</strong>
-                    Your resumes, extracted facts, and target job descriptions are parsed entirely in-browser on your device. We do not transmit your documents to external analytics, advertising trackers, or cloud models.
+                    <strong className="text-text block font-medium">Where your resume is read</strong>
+                    Your resume is parsed and scored in your browser. When AI reading is on, its text and the job post go to a free AI service, after your name, email, phone and links are removed. We never send your documents to analytics or advertising trackers.
                   </div>
                 </div>
 

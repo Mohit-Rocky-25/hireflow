@@ -40,35 +40,22 @@
   },
   "projectsShown": [
     {
-      "id": "brief-credit-risk-model",
+      "id": "brief-airflow-retrain-dag",
       "closes": [
+        "AWS",
         "Machine Learning"
       ],
-      "relevance": 0.26
-    },
-    {
-      "id": "brief-fuse-virtual-filesystem",
-      "closes": [
-        "AWS"
-      ],
-      "relevance": 0.26
+      "relevance": 0.3
     }
   ],
   "scorePathSteps": [
     {
       "skills": [
+        "AWS",
         "Machine Learning"
       ],
       "beforeScore": 0,
       "afterScore": 4,
-      "delta": 4
-    },
-    {
-      "skills": [
-        "AWS"
-      ],
-      "beforeScore": 4,
-      "afterScore": 8,
       "delta": 4
     }
   ],

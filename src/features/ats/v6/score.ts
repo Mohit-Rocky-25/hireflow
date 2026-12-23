@@ -35,7 +35,8 @@ export interface ListedCap {
 }
 
 /** How many listed-only requirement rows may earn credit (see V6Params.listedAllowanceBase). */
-export function listedAllowanceFor(evidenced: number, p: V6Params = V6_PARAMS): number {
+export function listedAllowanceFor(evidenced: number, p: V6Params = V6_PARAMS, listedOnly = 0): number {
+  if (evidenced === 0 && listedOnly >= p.stuffedListMin) return p.stuffedListAllowance;
   return p.listedAllowanceBase + p.listedAllowancePerEvidenced * evidenced;
 }
 

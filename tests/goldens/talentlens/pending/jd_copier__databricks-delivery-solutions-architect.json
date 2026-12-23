@@ -1,7 +1,7 @@
 {
   "resumeId": "jd_copier",
   "roleId": "databricks-delivery-solutions-architect",
-  "score": 20,
+  "score": 33,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -48,9 +48,9 @@
         "Python",
         "Databases & SQL"
       ],
-      "beforeScore": 20,
-      "afterScore": 60,
-      "delta": 40
+      "beforeScore": 33,
+      "afterScore": 100,
+      "delta": 67
     }
   ],
   "first3Rewrites": [

@@ -902,7 +902,7 @@
     ],
     "suggestedTargets": [
       "Added latency: p99 overhead under 5 ms at 2,000 requests/s with small payloads, gateway and upstreams on the same 4-core laptop. Measure: k6 or hey through the gateway minus the same test direct.",
-      "Unhealthy upstream removed within about 3 s with a 1 s check interval and a 3-failure threshold. Measure: timestamp of stopping the container versus the last request the gateway tried to send to it (gateway log).",
+      "Unhealthy upstream removed within about 3 s with a 1-second check interval and a 3-failure threshold. Measure: timestamp of stopping the container versus the last request the gateway tried to send to it (gateway log).",
       "Hot reload: 0 failed requests in a 10,000-request test with routes changing every second. Measure: k6 error count."
     ],
     "stretchGoals": [
@@ -2101,7 +2101,7 @@
       }
     ],
     "suggestedTargets": [
-      "Rollback time: within one analysis interval (for example 30 s) plus about 10 s after the error threshold is breached, on a local kind cluster with a 5 s scrape interval. Measure: timestamps of the breach and of the weight returning to 0.",
+      "Rollback time: within one analysis interval (for example 30 s) plus about 10 s after the error threshold is breached, on a local kind cluster with a 5-second scrape interval. Measure: timestamps of the breach and of the weight returning to 0.",
       "Traffic split accuracy: canary share within ±5 percentage points of the target at 1,000 requests per step. Measure: count responses by version header."
     ],
     "stretchGoals": [
@@ -16741,7 +16741,7 @@
     ],
     "suggestedTargets": [
       "Overhead: added p95 latency under 1-2 ms at 2,000-5,000 requests/s with backends on the same laptop. Measure: k6 through the proxy minus direct, 60 s each.",
-      "Failure removal: crashed backend removed within about 3 probe intervals plus one timeout (under 7 s with a 2 s interval and 1 s timeout). Measure: timestamps of the kill and of the last request routed to it.",
+      "Failure removal: crashed backend removed within about 3 probe intervals plus one timeout (under 7 s with a 2-second interval and 1-second timeout). Measure: timestamps of the kill and of the last request routed to it.",
       "Balance: least-connections keeps active connections per backend within about 10-15% of each other under mixed fast and slow requests. Measure: the active-connections gauge sampled every second."
     ],
     "stretchGoals": [
@@ -52615,7 +52615,7 @@
     ],
     "suggestedTargets": [
       "Propagation: weight change applied by Envoy within 1 s of the API call locally. Measure: timestamps of API call and first request on new weights.",
-      "Rollback: within 15-30 s of fault injection with a 5 s scrape interval and 10 s analysis window. Measure: injection time versus weight reset time.",
+      "Rollback: within 15-30 s of fault injection with a 5-second scrape interval and 10-second analysis window. Measure: injection time versus weight reset time.",
       "Decision data: a minimum of a few hundred canary requests (for example 300) per analysis window before promoting. Measure: request count in each analysis."
     ],
     "stretchGoals": [

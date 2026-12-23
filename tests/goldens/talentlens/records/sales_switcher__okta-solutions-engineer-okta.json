@@ -1,7 +1,7 @@
 {
   "resumeId": "sales_switcher",
   "roleId": "okta-solutions-engineer-okta",
-  "score": 11,
+  "score": 12,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -36,30 +36,32 @@
     "bulletsCount": 5,
     "skillsDetectedCount": 0
   },
-  "projectsShown": [],
+  "projectsShown": [
+    {
+      "id": "brief-airflow-retrain-dag",
+      "closes": [
+        "AWS",
+        "Machine Learning"
+      ],
+      "relevance": 0.21
+    }
+  ],
   "scorePathSteps": [
     {
       "skills": [
-        "AWS"
-      ],
-      "beforeScore": 11,
-      "afterScore": 15,
-      "delta": 4
-    },
-    {
-      "skills": [
+        "AWS",
         "Machine Learning"
       ],
-      "beforeScore": 15,
-      "afterScore": 19,
-      "delta": 4
+      "beforeScore": 12,
+      "afterScore": 21,
+      "delta": 9
     },
     {
       "skills": [
         "Application Security"
       ],
-      "beforeScore": 19,
-      "afterScore": 19,
+      "beforeScore": 21,
+      "afterScore": 21,
       "delta": 0
     }
   ],

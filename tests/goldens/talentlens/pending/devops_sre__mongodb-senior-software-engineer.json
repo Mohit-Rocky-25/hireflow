@@ -1,7 +1,7 @@
 {
   "resumeId": "devops_sre",
   "roleId": "mongodb-senior-software-engineer",
-  "score": 12,
+  "score": 7,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -89,8 +89,8 @@
         "Databases & SQL",
         "Concurrency"
       ],
-      "beforeScore": 12,
-      "afterScore": 17,
+      "beforeScore": 7,
+      "afterScore": 12,
       "delta": 5
     },
     {
@@ -98,9 +98,9 @@
         "React",
         "TypeScript"
       ],
-      "beforeScore": 17,
-      "afterScore": 21,
-      "delta": 4
+      "beforeScore": 12,
+      "afterScore": 15,
+      "delta": 3
     }
   ],
   "first3Rewrites": [

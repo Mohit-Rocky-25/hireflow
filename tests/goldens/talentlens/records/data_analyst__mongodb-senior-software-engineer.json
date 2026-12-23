@@ -1,7 +1,7 @@
 {
   "resumeId": "data_analyst",
   "roleId": "mongodb-senior-software-engineer",
-  "score": 8,
+  "score": 10,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -78,40 +78,40 @@
         "TypeScript",
         "Concurrency"
       ],
-      "beforeScore": 8,
-      "afterScore": 11,
-      "delta": 3
+      "beforeScore": 10,
+      "afterScore": 10,
+      "delta": 0
     },
     {
       "skills": [
         "Java"
       ],
-      "beforeScore": 11,
-      "afterScore": 13,
+      "beforeScore": 10,
+      "afterScore": 12,
       "delta": 2
     },
     {
       "skills": [
         "React"
       ],
-      "beforeScore": 13,
+      "beforeScore": 12,
       "afterScore": 15,
-      "delta": 2
+      "delta": 3
     },
     {
       "skills": [
         "AWS"
       ],
       "beforeScore": 15,
-      "afterScore": 17,
-      "delta": 2
+      "afterScore": 15,
+      "delta": 0
     },
     {
       "skills": [
         "DevOps & CI/CD"
       ],
-      "beforeScore": 17,
-      "afterScore": 17,
+      "beforeScore": 15,
+      "afterScore": 15,
       "delta": 0
     }
   ],

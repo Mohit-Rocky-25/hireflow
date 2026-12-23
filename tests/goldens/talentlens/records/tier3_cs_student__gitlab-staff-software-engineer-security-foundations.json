@@ -1,7 +1,7 @@
 {
   "resumeId": "tier3_cs_student",
   "roleId": "gitlab-staff-software-engineer-security-foundations",
-  "score": 21,
+  "score": 9,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -40,8 +40,8 @@
       "skills": [
         "System Design"
       ],
-      "beforeScore": 21,
-      "afterScore": 21,
+      "beforeScore": 9,
+      "afterScore": 9,
       "delta": 0
     }
   ],

@@ -1,7 +1,7 @@
 {
   "resumeId": "ml_student",
   "roleId": "mongodb-senior-software-engineer",
-  "score": 2,
+  "score": 3,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -86,8 +86,8 @@
         "Databases & SQL",
         "Concurrency"
       ],
-      "beforeScore": 2,
-      "afterScore": 4,
+      "beforeScore": 3,
+      "afterScore": 5,
       "delta": 2
     },
     {
@@ -95,24 +95,24 @@
         "React",
         "TypeScript"
       ],
-      "beforeScore": 4,
-      "afterScore": 9,
-      "delta": 5
+      "beforeScore": 5,
+      "afterScore": 7,
+      "delta": 2
     },
     {
       "skills": [
         "AWS"
       ],
-      "beforeScore": 9,
-      "afterScore": 11,
-      "delta": 2
+      "beforeScore": 7,
+      "afterScore": 7,
+      "delta": 0
     },
     {
       "skills": [
         "DevOps & CI/CD"
       ],
-      "beforeScore": 11,
-      "afterScore": 11,
+      "beforeScore": 7,
+      "afterScore": 7,
       "delta": 0
     }
   ],
