@@ -43,7 +43,9 @@
         "AI/ML Applications",
         "GenAI & LLM Engineering",
         "Generative AI & LLMOps",
-        "Machine Learning"
+        "Machine Learning",
+        "MLOps",
+        "Computer Vision"
       ]
     },
     {
@@ -63,7 +65,8 @@
         "Cloud Native & Containers",
         "Cloud Infrastructure & Kubernetes",
         "Cloud Native & DevOps Engineering",
-        "Cloud, DevOps & Platform"
+        "Cloud, DevOps & Platform",
+        "SRE & Observability"
       ]
     },
     {
@@ -92,6 +95,20 @@
         "Computer Science Fundamentals",
         "Algorithms & Applied Math",
         "CS Fundamentals & Algorithms"
+      ]
+    },
+    {
+      "id": "quality_engineering",
+      "name": "Quality Engineering & Test Automation",
+      "aliases": [
+        "QA / SDET & Test Automation"
+      ]
+    },
+    {
+      "id": "database_internals",
+      "name": "Database Internals",
+      "aliases": [
+        "Database Internals"
       ]
     },
     {
@@ -129,7 +146,8 @@
         "distributed_systems",
         "systems",
         "fintech",
-        "cs_fundamentals"
+        "cs_fundamentals",
+        "database_internals"
       ],
       "compatibleProjectDomains": [
         "Distributed Systems",
@@ -167,7 +185,8 @@
       "roleFamily": "data",
       "compatibleDomainIds": [
         "data_engineering",
-        "distributed_systems"
+        "distributed_systems",
+        "database_internals"
       ],
       "compatibleProjectDomains": [
         "Data Engineering",
@@ -214,6 +233,7 @@
     {
       "roleFamily": "qa",
       "compatibleDomainIds": [
+        "quality_engineering",
         "fullstack_web",
         "devops_cloud",
         "cs_fundamentals"
