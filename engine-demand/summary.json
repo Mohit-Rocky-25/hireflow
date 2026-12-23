@@ -1,25 +1,26 @@
 {
- "made": "2026-12-23T12:01:10.745Z",
- "posts": 2389,
- "repeats_removed": 514,
+ "made": "2026-12-23T13:16:24.260Z",
+ "posts": 2541,
+ "repeats_removed": 19,
  "by_source": {
   "smartrecruiters": 1063,
   "greenhouse": 657,
   "amazon": 269,
   "lever": 195,
   "oracle": 163,
+  "workday": 152,
   "ashby": 42
  },
  "by_level": {
-  "Senior": 642,
-  "Unspecified": 405,
-  "Mid-Level": 346,
-  "Engineering Manager": 319,
-  "Staff": 315,
-  "Principal": 139,
-  "Lead": 113,
-  "Entry / Fresher": 96,
-  "Intern": 14
+  "Senior": 689,
+  "Unspecified": 429,
+  "Staff": 356,
+  "Mid-Level": 354,
+  "Engineering Manager": 333,
+  "Principal": 150,
+  "Lead": 116,
+  "Entry / Fresher": 98,
+  "Intern": 16
  },
  "by_company": {
   "AECOM": 284,
@@ -33,12 +34,15 @@
   "Everpure (Pure Storage)": 49,
   "MongoDB India": 47,
   "HighLevel": 44,
+  "Genpact": 44,
   "Paytm": 41,
   "Sutherland": 38,
+  "Walmart Global Tech": 38,
   "Emerson Process Management (India) Private Limited": 37,
   "Databricks India": 36,
   "Wabtec": 36,
   "Nagarro": 31,
+  "Salesforce (India)": 31,
   "Sarvam AI": 30,
   "Rubrik India": 28,
   "Experian": 28,
@@ -51,6 +55,7 @@
   "InMobi": 17,
   "Fivetran": 17,
   "GitLab India": 17,
+  "Postman": 17,
   "Honeywell Technology Solutions Lab Private Limited": 16,
   "Arista Networks": 16,
   "Zensar": 15,
@@ -67,12 +72,14 @@
   "Texas Instruments (India) Private Limited": 12,
   "KPMG": 12,
   "Cummins": 12,
+  "Verizon": 12,
   "JumpCloud": 11,
   "J.P. Morgan": 11,
   "Wise": 11,
   "Couchbase": 10,
   "Mindtickle": 10,
   "Safe Security": 10,
+  "Expedia Group": 10,
   "Tower Research Capital": 9,
   "IMC Trading": 9,
   "SentinelOne": 9,
@@ -978,6 +985,1014 @@
    "slug": "yugabyte",
    "read": 21,
    "kept": 3
+  },
+  {
+   "company": "Vanderlande",
+   "system": "workday",
+   "slug": "vanderlande/wd3/careers",
+   "kept": 0,
+   "error": "HTTP 429"
+  },
+  {
+   "company": "Micron Technology Operations India LLP",
+   "system": "workday",
+   "slug": "micron/wd1/External",
+   "kept": 0,
+   "error": "HTTP 429"
+  },
+  {
+   "company": "NXP India Private Limited",
+   "system": "workday",
+   "slug": "nxp/wd3/careers",
+   "kept": 0,
+   "error": "HTTP 429"
+  },
+  {
+   "company": "Analog Devices India Product Development Private Limited",
+   "system": "workday",
+   "slug": "analogdevices/wd1/External",
+   "kept": 0,
+   "error": "HTTP 429"
+  },
+  {
+   "company": "Cadence",
+   "system": "workday",
+   "slug": "cadence/wd1/External_Careers",
+   "kept": 0,
+   "error": "HTTP 429"
+  },
+  {
+   "company": "Intel India",
+   "system": "workday",
+   "slug": "intel/wd1/External",
+   "kept": 0,
+   "error": "skipped: Workday wd1 asked us to slow down today"
+  },
+  {
+   "company": "KLA",
+   "system": "workday",
+   "slug": "kla/wd1/Search",
+   "kept": 0,
+   "error": "skipped: Workday wd1 asked us to slow down today"
+  },
+  {
+   "company": "Samsung R&D",
+   "system": "workday",
+   "slug": "sec/wd3/Samsung_Careers",
+   "kept": 0,
+   "error": "HTTP 429"
+  },
+  {
+   "company": "Marvell",
+   "system": "workday",
+   "slug": "marvell/wd1/MarvellCareers",
+   "kept": 0,
+   "error": "skipped: Workday wd1 asked us to slow down today"
+  },
+  {
+   "company": "GlobalFoundries",
+   "system": "workday",
+   "slug": "globalfoundries/wd1/External",
+   "kept": 0,
+   "error": "skipped: Workday wd1 asked us to slow down today"
+  },
+  {
+   "company": "Microchip",
+   "system": "workday",
+   "slug": "microchiphr/wd5/External",
+   "kept": 0,
+   "error": "HTTP 429"
+  },
+  {
+   "company": "onsemi",
+   "system": "workday",
+   "slug": "onsemi/wd1/onsemi_careers",
+   "kept": 0,
+   "error": "skipped: Workday wd1 asked us to slow down today"
+  },
+  {
+   "company": "Broadcom",
+   "system": "workday",
+   "slug": "broadcom/wd1/External_Career",
+   "kept": 0,
+   "error": "skipped: Workday wd1 asked us to slow down today"
+  },
+  {
+   "company": "GE Vernova",
+   "system": "workday",
+   "slug": "gevernova/wd5/Vernova_ExternalSite",
+   "kept": 0,
+   "error": "HTTP 429"
+  },
+  {
+   "company": "GE Aerospace",
+   "system": "workday",
+   "slug": "geaerospace/wd5/GE_ExternalSite",
+   "kept": 0,
+   "error": "HTTP 429"
+  },
+  {
+   "company": "GE HealthCare",
+   "system": "workday",
+   "slug": "gehc/wd5/GEHC_ExternalSite",
+   "kept": 0,
+   "error": "skipped: Workday wd5 asked us to slow down today"
+  },
+  {
+   "company": "Caterpillar",
+   "system": "workday",
+   "slug": "cat/wd5/CaterpillarCareers",
+   "kept": 0,
+   "error": "skipped: Workday wd5 asked us to slow down today"
+  },
+  {
+   "company": "Airbus",
+   "system": "workday",
+   "slug": "ag/wd3/Airbus",
+   "kept": 0,
+   "error": "skipped: Workday wd3 asked us to slow down today"
+  },
+  {
+   "company": "Boeing",
+   "system": "workday",
+   "slug": "boeing/wd1/EXTERNAL_CAREERS",
+   "kept": 0,
+   "error": "skipped: Workday wd1 asked us to slow down today"
+  },
+  {
+   "company": "RTX",
+   "system": "workday",
+   "slug": "globalhr/wd5/REC_RTX_Ext_Gateway",
+   "kept": 0,
+   "error": "skipped: Workday wd5 asked us to slow down today"
+  },
+  {
+   "company": "Shell",
+   "system": "workday",
+   "slug": "shell/wd3/ShellCareers",
+   "kept": 0,
+   "error": "skipped: Workday wd3 asked us to slow down today"
+  },
+  {
+   "company": "Baker Hughes",
+   "system": "workday",
+   "slug": "bakerhughes/wd5/BakerHughes",
+   "kept": 0,
+   "error": "skipped: Workday wd5 asked us to slow down today"
+  },
+  {
+   "company": "KBR",
+   "system": "workday",
+   "slug": "kbr/wd5/KBR_Careers",
+   "kept": 0,
+   "error": "skipped: Workday wd5 asked us to slow down today"
+  },
+  {
+   "company": "Johnson Controls",
+   "system": "workday",
+   "slug": "jci/wd5/JCI",
+   "kept": 0,
+   "error": "skipped: Workday wd5 asked us to slow down today"
+  },
+  {
+   "company": "Carrier",
+   "system": "workday",
+   "slug": "carrier/wd5/jobs",
+   "kept": 0,
+   "error": "skipped: Workday wd5 asked us to slow down today"
+  },
+  {
+   "company": "Otis",
+   "system": "workday",
+   "slug": "otis/wd5/REC_Ext_Gateway",
+   "kept": 0,
+   "error": "skipped: Workday wd5 asked us to slow down today"
+  },
+  {
+   "company": "Trane",
+   "system": "workday",
+   "slug": "tranetechnologies/wd5/TraneTechnologies",
+   "kept": 0,
+   "error": "skipped: Workday wd5 asked us to slow down today"
+  },
+  {
+   "company": "Aptiv Components India Private Limited",
+   "system": "workday",
+   "slug": "aptiv/wd5/APTIV_CAREERS",
+   "kept": 0,
+   "error": "skipped: Workday wd5 asked us to slow down today"
+  },
+  {
+   "company": "BorgWarner",
+   "system": "workday",
+   "slug": "borgwarner/wd5/BorgWarner_Careers",
+   "kept": 0,
+   "error": "skipped: Workday wd5 asked us to slow down today"
+  },
+  {
+   "company": "Magna",
+   "system": "workday",
+   "slug": "magna/wd3/Magna",
+   "kept": 0,
+   "error": "skipped: Workday wd3 asked us to slow down today"
+  },
+  {
+   "company": "Valeo India Private Limited",
+   "system": "workday",
+   "slug": "valeo/wd3/valeo_jobs",
+   "kept": 0,
+   "error": "skipped: Workday wd3 asked us to slow down today"
+  },
+  {
+   "company": "Philips",
+   "system": "workday",
+   "slug": "philips/wd3/jobs-and-careers",
+   "kept": 0,
+   "error": "skipped: Workday wd3 asked us to slow down today"
+  },
+  {
+   "company": "Medtronic",
+   "system": "workday",
+   "slug": "medtronic/wd1/MedtronicCareers",
+   "kept": 0,
+   "error": "skipped: Workday wd1 asked us to slow down today"
+  },
+  {
+   "company": "Stryker",
+   "system": "workday",
+   "slug": "stryker/wd1/StrykerCareers",
+   "kept": 0,
+   "error": "skipped: Workday wd1 asked us to slow down today"
+  },
+  {
+   "company": "Abbott",
+   "system": "workday",
+   "slug": "abbott/wd5/abbottcareers",
+   "kept": 0,
+   "error": "skipped: Workday wd5 asked us to slow down today"
+  },
+  {
+   "company": "Thermo Fisher",
+   "system": "workday",
+   "slug": "thermofisher/wd5/ThermoFisherCareers",
+   "kept": 0,
+   "error": "skipped: Workday wd5 asked us to slow down today"
+  },
+  {
+   "company": "Pfizer",
+   "system": "workday",
+   "slug": "pfizer/wd1/PfizerCareers",
+   "kept": 0,
+   "error": "skipped: Workday wd1 asked us to slow down today"
+  },
+  {
+   "company": "AstraZeneca",
+   "system": "workday",
+   "slug": "astrazeneca/wd3/Careers",
+   "kept": 0,
+   "error": "skipped: Workday wd3 asked us to slow down today"
+  },
+  {
+   "company": "Novartis",
+   "system": "workday",
+   "slug": "novartis/wd3/Novartis_Careers",
+   "kept": 0,
+   "error": "skipped: Workday wd3 asked us to slow down today"
+  },
+  {
+   "company": "Sanofi",
+   "system": "workday",
+   "slug": "sanofi/wd3/SanofiCareers",
+   "kept": 0,
+   "error": "skipped: Workday wd3 asked us to slow down today"
+  },
+  {
+   "company": "GSK",
+   "system": "workday",
+   "slug": "gsk/wd5/GSKCareers",
+   "kept": 0,
+   "error": "skipped: Workday wd5 asked us to slow down today"
+  },
+  {
+   "company": "Amgen",
+   "system": "workday",
+   "slug": "amgen/wd1/Careers",
+   "kept": 0,
+   "error": "skipped: Workday wd1 asked us to slow down today"
+  },
+  {
+   "company": "Dow",
+   "system": "workday",
+   "slug": "dow/wd1/ExternalCareers",
+   "kept": 0,
+   "error": "skipped: Workday wd1 asked us to slow down today"
+  },
+  {
+   "company": "Linde",
+   "system": "workday",
+   "slug": "linde/wd3/linde",
+   "kept": 0,
+   "error": "skipped: Workday wd3 asked us to slow down today"
+  },
+  {
+   "company": "Air Liquide",
+   "system": "workday",
+   "slug": "airliquidehr/wd3/AirLiquideExternalCareer",
+   "kept": 0,
+   "error": "skipped: Workday wd3 asked us to slow down today"
+  },
+  {
+   "company": "Hitachi",
+   "system": "workday",
+   "slug": "hitachi/wd1/hitachi",
+   "kept": 0,
+   "error": "skipped: Workday wd1 asked us to slow down today"
+  },
+  {
+   "company": "Hexagon",
+   "system": "workday",
+   "slug": "hexagon/wd3/Hexagon",
+   "kept": 0,
+   "error": "skipped: Workday wd3 asked us to slow down today"
+  },
+  {
+   "company": "Wood",
+   "system": "workday",
+   "slug": "woodplc/wd3/Careers",
+   "kept": 0,
+   "error": "skipped: Workday wd3 asked us to slow down today"
+  },
+  {
+   "company": "Mott MacDonald",
+   "system": "workday",
+   "slug": "mottmac/wd3/External",
+   "kept": 0,
+   "error": "skipped: Workday wd3 asked us to slow down today"
+  },
+  {
+   "company": "WSP",
+   "system": "workday",
+   "slug": "wsp/wd3/WSP_Careers",
+   "kept": 0,
+   "error": "skipped: Workday wd3 asked us to slow down today"
+  },
+  {
+   "company": "Ramboll",
+   "system": "workday",
+   "slug": "ramboll/wd3/Ramboll_Careers",
+   "kept": 0,
+   "error": "skipped: Workday wd3 asked us to slow down today"
+  },
+  {
+   "company": "CNH",
+   "system": "workday",
+   "slug": "cnhind/wd1/CNH_Industrial",
+   "kept": 0,
+   "error": "skipped: Workday wd1 asked us to slow down today"
+  },
+  {
+   "company": "Xylem",
+   "system": "workday",
+   "slug": "xylem/wd5/xylem-careers",
+   "kept": 0,
+   "error": "skipped: Workday wd5 asked us to slow down today"
+  },
+  {
+   "company": "Rockwell Automation India Private Limited",
+   "system": "workday",
+   "slug": "rockwellautomation/wd1/External_Rockwell_Automation",
+   "kept": 0,
+   "error": "skipped: Workday wd1 asked us to slow down today"
+  },
+  {
+   "company": "3M",
+   "system": "workday",
+   "slug": "3m/wd1/Search",
+   "kept": 0,
+   "error": "skipped: Workday wd1 asked us to slow down today"
+  },
+  {
+   "company": "Corning",
+   "system": "workday",
+   "slug": "corning/wd5/External",
+   "kept": 0,
+   "error": "skipped: Workday wd5 asked us to slow down today"
+  },
+  {
+   "company": "Timken",
+   "system": "workday",
+   "slug": "timken/wd1/Timken",
+   "kept": 0,
+   "error": "skipped: Workday wd1 asked us to slow down today"
+  },
+  {
+   "company": "Flowserve",
+   "system": "workday",
+   "slug": "flowserve/wd1/Flowserve",
+   "kept": 0,
+   "error": "skipped: Workday wd1 asked us to slow down today"
+  },
+  {
+   "company": "Emerson",
+   "system": "workday",
+   "slug": "emerson/wd5/Emerson",
+   "kept": 0,
+   "error": "skipped: Workday wd5 asked us to slow down today"
+  },
+  {
+   "company": "Danfoss Industries Private Limited",
+   "system": "workday",
+   "slug": "danfoss/wd3/Danfoss",
+   "kept": 0,
+   "error": "skipped: Workday wd3 asked us to slow down today"
+  },
+  {
+   "company": "Cummins",
+   "system": "workday",
+   "slug": "cummins/wd5/Cummins",
+   "kept": 0,
+   "error": "skipped: Workday wd5 asked us to slow down today"
+  },
+  {
+   "company": "Applied Materials India Private Limited",
+   "system": "workday",
+   "slug": "amat/wd1/External",
+   "kept": 0,
+   "error": "skipped: Workday wd1 asked us to slow down today"
+  },
+  {
+   "company": "BlackRock",
+   "system": "workday",
+   "slug": "blackrock/wd1/BlackRock_Professional",
+   "kept": 0,
+   "error": "skipped: Workday wd1 asked us to slow down today"
+  },
+  {
+   "company": "Citi",
+   "system": "workday",
+   "slug": "citi/wd5/2",
+   "kept": 0,
+   "error": "skipped: Workday wd5 asked us to slow down today"
+  },
+  {
+   "company": "CrowdStrike (India)",
+   "system": "workday",
+   "slug": "crowdstrike/wd5/crowdstrikecareers",
+   "kept": 0,
+   "error": "skipped: Workday wd5 asked us to slow down today"
+  },
+  {
+   "company": "DXC Technology",
+   "system": "workday",
+   "slug": "dxctechnology/wd1/DXCJobs",
+   "kept": 0,
+   "error": "skipped: Workday wd1 asked us to slow down today"
+  },
+  {
+   "company": "Expedia Group",
+   "system": "workday",
+   "slug": "expedia/wd108/search",
+   "read": 10,
+   "kept": 10
+  },
+  {
+   "company": "FICO",
+   "system": "workday",
+   "slug": "fico/wd1/External",
+   "kept": 0,
+   "error": "skipped: Workday wd1 asked us to slow down today"
+  },
+  {
+   "company": "FIL India Business and Research Services Private Limited",
+   "system": "workday",
+   "slug": "fil/wd3/001",
+   "kept": 0,
+   "error": "skipped: Workday wd3 asked us to slow down today"
+  },
+  {
+   "company": "Fractal Analytics Private Limited",
+   "system": "workday",
+   "slug": "fractal/wd1/Careers",
+   "kept": 0,
+   "error": "skipped: Workday wd1 asked us to slow down today"
+  },
+  {
+   "company": "Genpact",
+   "system": "workday",
+   "slug": "genpact/wd108/External_Careers",
+   "read": 45,
+   "kept": 45
+  },
+  {
+   "company": "HP",
+   "system": "workday",
+   "slug": "hp/wd5/ExternalCareerSite",
+   "kept": 0,
+   "error": "skipped: Workday wd5 asked us to slow down today"
+  },
+  {
+   "company": "Hewlett Packard Enterprise",
+   "system": "workday",
+   "slug": "hpe/wd5/Jobsathpe",
+   "kept": 0,
+   "error": "skipped: Workday wd5 asked us to slow down today"
+  },
+  {
+   "company": "Logitech",
+   "system": "workday",
+   "slug": "logitech/wd5/Logitech",
+   "kept": 0,
+   "error": "skipped: Workday wd5 asked us to slow down today"
+  },
+  {
+   "company": "Mastercard India",
+   "system": "workday",
+   "slug": "mastercard/wd1/CorporateCareers",
+   "kept": 0,
+   "error": "skipped: Workday wd1 asked us to slow down today"
+  },
+  {
+   "company": "Morgan Stanley",
+   "system": "workday",
+   "slug": "ms/wd5/External",
+   "kept": 0,
+   "error": "skipped: Workday wd5 asked us to slow down today"
+  },
+  {
+   "company": "Northern Trust India Operating Services Private Limited",
+   "system": "workday",
+   "slug": "ntrs/wd1/northerntrust",
+   "kept": 0,
+   "error": "skipped: Workday wd1 asked us to slow down today"
+  },
+  {
+   "company": "PayPal (India)",
+   "system": "workday",
+   "slug": "paypal/wd1/jobs",
+   "kept": 0,
+   "error": "skipped: Workday wd1 asked us to slow down today"
+  },
+  {
+   "company": "Postman",
+   "system": "workday",
+   "slug": "postman/wd108/careers",
+   "read": 17,
+   "kept": 17
+  },
+  {
+   "company": "Red Hat",
+   "system": "workday",
+   "slug": "redhat/wd5/Jobs",
+   "kept": 0,
+   "error": "skipped: Workday wd5 asked us to slow down today"
+  },
+  {
+   "company": "Salesforce (India)",
+   "system": "workday",
+   "slug": "salesforce/wd12/External_Career_Site",
+   "read": 45,
+   "kept": 45
+  },
+  {
+   "company": "Snap",
+   "system": "workday",
+   "slug": "snapchat/wd1/snap",
+   "kept": 0,
+   "error": "skipped: Workday wd1 asked us to slow down today"
+  },
+  {
+   "company": "State Street Corporate Services Mumbai Private Limited",
+   "system": "workday",
+   "slug": "statestreet/wd1/Global",
+   "kept": 0,
+   "error": "skipped: Workday wd1 asked us to slow down today"
+  },
+  {
+   "company": "Verizon",
+   "system": "workday",
+   "slug": "verizon/wd12/verizon-careers",
+   "read": 12,
+   "kept": 12
+  },
+  {
+   "company": "Walmart Global Tech",
+   "system": "workday",
+   "slug": "walmart/wd504/WalmartExternal",
+   "read": 42,
+   "kept": 42
+  },
+  {
+   "company": "Wells Fargo",
+   "system": "workday",
+   "slug": "wf/wd1/WellsFargoJobs",
+   "kept": 0,
+   "error": "skipped: Workday wd1 asked us to slow down today"
+  },
+  {
+   "company": "Workday",
+   "system": "workday",
+   "slug": "workday/wd5/Workday",
+   "kept": 0,
+   "error": "skipped: Workday wd5 asked us to slow down today"
+  },
+  {
+   "company": "Adobe",
+   "system": "workday",
+   "slug": "adobe/wd5/external_experienced",
+   "kept": 0,
+   "error": "skipped: Workday wd5 asked us to slow down today"
+  },
+  {
+   "company": "NVIDIA (India)",
+   "system": "workday",
+   "slug": "nvidia/wd5/NVIDIAExternalCareerSite",
+   "kept": 0,
+   "error": "skipped: Workday wd5 asked us to slow down today"
+  },
+  {
+   "company": "Target India",
+   "system": "workday",
+   "slug": "target/wd5/targetcareers",
+   "kept": 0,
+   "error": "skipped: Workday wd5 asked us to slow down today"
+  },
+  {
+   "company": "Cisco",
+   "system": "workday",
+   "slug": "cisco/wd5/Cisco_Careers",
+   "kept": 0,
+   "error": "skipped: Workday wd5 asked us to slow down today"
+  },
+  {
+   "company": "Barclays",
+   "system": "workday",
+   "slug": "barclays/wd3/External_Career_Site_Barclays",
+   "kept": 0,
+   "error": "skipped: Workday wd3 asked us to slow down today"
+  },
+  {
+   "company": "Accenture",
+   "system": "workday",
+   "slug": "accenture/wd103/AccentureCareers",
+   "kept": 0,
+   "error": "HTTP 429"
+  },
+  {
+   "company": "Accenture",
+   "system": "workday",
+   "slug": "accenture/wd3/AccentureCareers",
+   "kept": 0,
+   "error": "skipped: Workday wd3 asked us to slow down today"
+  },
+  {
+   "company": "PwC",
+   "system": "workday",
+   "slug": "pwc/wd3/Global_Experienced_Careers",
+   "kept": 0,
+   "error": "skipped: Workday wd3 asked us to slow down today"
+  },
+  {
+   "company": "PwC",
+   "system": "workday",
+   "slug": "pwc/wd3/Global_Campus_Careers",
+   "kept": 0,
+   "error": "skipped: Workday wd3 asked us to slow down today"
+  },
+  {
+   "company": "Harman Connected Services Corporation India Private Limited",
+   "system": "workday",
+   "slug": "harman/wd3/HARMAN",
+   "kept": 0,
+   "error": "skipped: Workday wd3 asked us to slow down today"
+  },
+  {
+   "company": "NatWest Group India Private Limited",
+   "system": "workday",
+   "slug": "rbs/wd3/RBS",
+   "kept": 0,
+   "error": "skipped: Workday wd3 asked us to slow down today"
+  },
+  {
+   "company": "Standard Chartered Global Business Services Private Limited",
+   "system": "workday",
+   "slug": "standardchartered/wd3/careers",
+   "kept": 0,
+   "error": "skipped: Workday wd3 asked us to slow down today"
+  },
+  {
+   "company": "Macquarie Global Services Private Limited",
+   "system": "workday",
+   "slug": "mq/wd3/CareersatMQ",
+   "kept": 0,
+   "error": "skipped: Workday wd3 asked us to slow down today"
+  },
+  {
+   "company": "Alstom Transport India Limited",
+   "system": "workday",
+   "slug": "alstom/wd3/External",
+   "kept": 0,
+   "error": "skipped: Workday wd3 asked us to slow down today"
+  },
+  {
+   "company": "ABB India Limited",
+   "system": "workday",
+   "slug": "abb/wd3/External_Career_Page",
+   "kept": 0,
+   "error": "skipped: Workday wd3 asked us to slow down today"
+  },
+  {
+   "company": "Siemens Healthcare Private Limited",
+   "system": "workday",
+   "slug": "onehealthineers/wd3/SHSJB",
+   "kept": 0,
+   "error": "skipped: Workday wd3 asked us to slow down today"
+  },
+  {
+   "company": "STMicroelectronics Private Limited",
+   "system": "workday",
+   "slug": "stmicroelectronics/wd3/External",
+   "kept": 0,
+   "error": "skipped: Workday wd3 asked us to slow down today"
+  },
+  {
+   "company": "ZF India Private Limited",
+   "system": "workday",
+   "slug": "zf/wd3/External",
+   "kept": 0,
+   "error": "skipped: Workday wd3 asked us to slow down today"
+  },
+  {
+   "company": "Thomson Reuters",
+   "system": "workday",
+   "slug": "thomsonreuters/wd5/External_Career_Site",
+   "kept": 0,
+   "error": "skipped: Workday wd5 asked us to slow down today"
+  },
+  {
+   "company": "Nasdaq",
+   "system": "workday",
+   "slug": "nasdaq/wd1/Global_External_Site",
+   "kept": 0,
+   "error": "skipped: Workday wd1 asked us to slow down today"
+  },
+  {
+   "company": "Trimble",
+   "system": "workday",
+   "slug": "trimble/wd1/TrimbleCareers",
+   "kept": 0,
+   "error": "skipped: Workday wd1 asked us to slow down today"
+  },
+  {
+   "company": "Equinix",
+   "system": "workday",
+   "slug": "equinix/wd1/External",
+   "kept": 0,
+   "error": "skipped: Workday wd1 asked us to slow down today"
+  },
+  {
+   "company": "Kyndryl",
+   "system": "workday",
+   "slug": "kyndryl/wd5/KyndrylProfessionalCareers",
+   "kept": 0,
+   "error": "skipped: Workday wd5 asked us to slow down today"
+  },
+  {
+   "company": "Comcast",
+   "system": "workday",
+   "slug": "comcast/wd5/Comcast_Careers",
+   "kept": 0,
+   "error": "skipped: Workday wd5 asked us to slow down today"
+  },
+  {
+   "company": "Warner Bros. Discovery",
+   "system": "workday",
+   "slug": "warnerbros/wd5/global",
+   "kept": 0,
+   "error": "skipped: Workday wd5 asked us to slow down today"
+  },
+  {
+   "company": "The Walt Disney Company",
+   "system": "workday",
+   "slug": "disney/wd5/disneycareer",
+   "kept": 0,
+   "error": "skipped: Workday wd5 asked us to slow down today"
+  },
+  {
+   "company": "Unisys",
+   "system": "workday",
+   "slug": "unisys/wd5/External",
+   "kept": 0,
+   "error": "skipped: Workday wd5 asked us to slow down today"
+  },
+  {
+   "company": "FIS",
+   "system": "workday",
+   "slug": "fis/wd5/SearchJobs",
+   "kept": 0,
+   "error": "skipped: Workday wd5 asked us to slow down today"
+  },
+  {
+   "company": "Fiserv",
+   "system": "workday",
+   "slug": "fiserv/wd5/EXT",
+   "kept": 0,
+   "error": "skipped: Workday wd5 asked us to slow down today"
+  },
+  {
+   "company": "Broadridge",
+   "system": "workday",
+   "slug": "broadridge/wd5/Careers",
+   "kept": 0,
+   "error": "skipped: Workday wd5 asked us to slow down today"
+  },
+  {
+   "company": "athenahealth",
+   "system": "workday",
+   "slug": "athenahealth/wd1/External",
+   "kept": 0,
+   "error": "skipped: Workday wd1 asked us to slow down today"
+  },
+  {
+   "company": "Eli Lilly",
+   "system": "workday",
+   "slug": "lilly/wd5/LLY",
+   "kept": 0,
+   "error": "skipped: Workday wd5 asked us to slow down today"
+  },
+  {
+   "company": "Gartner",
+   "system": "workday",
+   "slug": "gartner/wd5/EXT",
+   "kept": 0,
+   "error": "skipped: Workday wd5 asked us to slow down today"
+  },
+  {
+   "company": "PTC",
+   "system": "workday",
+   "slug": "ptc/wd1/PTC",
+   "kept": 0,
+   "error": "skipped: Workday wd1 asked us to slow down today"
+  },
+  {
+   "company": "Sprinklr",
+   "system": "workday",
+   "slug": "sprinklr/wd1/careers",
+   "kept": 0,
+   "error": "skipped: Workday wd1 asked us to slow down today"
+  },
+  {
+   "company": "Avalara",
+   "system": "workday",
+   "slug": "avalara/wd1/Avalara",
+   "kept": 0,
+   "error": "skipped: Workday wd1 asked us to slow down today"
+  },
+  {
+   "company": "Blackbaud",
+   "system": "workday",
+   "slug": "blackbaud/wd1/ExternalCareers",
+   "kept": 0,
+   "error": "skipped: Workday wd1 asked us to slow down today"
+  },
+  {
+   "company": "NetApp",
+   "system": "workday",
+   "slug": "netapp/wd1/careers",
+   "kept": 0,
+   "error": "skipped: Workday wd1 asked us to slow down today"
+  },
+  {
+   "company": "Ciena",
+   "system": "workday",
+   "slug": "ciena/wd5/Careers",
+   "kept": 0,
+   "error": "skipped: Workday wd5 asked us to slow down today"
+  },
+  {
+   "company": "Keysight",
+   "system": "workday",
+   "slug": "keysight/wd1/External",
+   "kept": 0,
+   "error": "skipped: Workday wd1 asked us to slow down today"
+  },
+  {
+   "company": "Synchrony",
+   "system": "workday",
+   "slug": "synchronyfinancial/wd5/careers",
+   "kept": 0,
+   "error": "skipped: Workday wd5 asked us to slow down today"
+  },
+  {
+   "company": "Ameriprise",
+   "system": "workday",
+   "slug": "ameriprise/wd5/Ameriprise",
+   "kept": 0,
+   "error": "skipped: Workday wd5 asked us to slow down today"
+  },
+  {
+   "company": "Allstate",
+   "system": "workday",
+   "slug": "allstate/wd5/allstate_careers",
+   "kept": 0,
+   "error": "skipped: Workday wd5 asked us to slow down today"
+  },
+  {
+   "company": "MetLife",
+   "system": "workday",
+   "slug": "metlife/wd5/External",
+   "kept": 0,
+   "error": "skipped: Workday wd5 asked us to slow down today"
+  },
+  {
+   "company": "Lowe's",
+   "system": "workday",
+   "slug": "lowes/wd5/LWS_External_CS",
+   "kept": 0,
+   "error": "skipped: Workday wd5 asked us to slow down today"
+  },
+  {
+   "company": "Baxter",
+   "system": "workday",
+   "slug": "baxter/wd1/baxter",
+   "kept": 0,
+   "error": "skipped: Workday wd1 asked us to slow down today"
+  },
+  {
+   "company": "Bristol Myers Squibb",
+   "system": "workday",
+   "slug": "bristolmyerssquibb/wd5/BMS",
+   "kept": 0,
+   "error": "skipped: Workday wd5 asked us to slow down today"
+  },
+  {
+   "company": "IQVIA",
+   "system": "workday",
+   "slug": "iqvia/wd1/IQVIA",
+   "kept": 0,
+   "error": "skipped: Workday wd1 asked us to slow down today"
+  },
+  {
+   "company": "Rakuten",
+   "system": "workday",
+   "slug": "rakuten/wd1/RakutenInc",
+   "kept": 0,
+   "error": "skipped: Workday wd1 asked us to slow down today"
+  },
+  {
+   "company": "Motorola Solutions",
+   "system": "workday",
+   "slug": "motorolasolutions/wd5/Careers",
+   "kept": 0,
+   "error": "skipped: Workday wd5 asked us to slow down today"
+  },
+  {
+   "company": "Quantiphi Analytics Solutions Private Limited",
+   "system": "workday",
+   "slug": "quantiphi/wd1/Careers_at_Quantiphi",
+   "kept": 0,
+   "error": "skipped: Workday wd1 asked us to slow down today"
+  },
+  {
+   "company": "Visa India",
+   "system": "workday",
+   "slug": "visa/wd5/Visa",
+   "kept": 0,
+   "error": "skipped: Workday wd5 asked us to slow down today"
+  },
+  {
+   "company": "Ericsson",
+   "system": "workday",
+   "slug": "ericsson/wd3/External",
+   "kept": 0,
+   "error": "skipped: Workday wd3 asked us to slow down today"
+  },
+  {
+   "company": "BrowserStack",
+   "system": "workday",
+   "slug": "browserstack/wd3/External",
+   "kept": 0,
+   "error": "skipped: Workday wd3 asked us to slow down today"
+  },
+  {
+   "company": "Maersk",
+   "system": "workday",
+   "slug": "maersk/wd3/Maersk_Careers",
+   "kept": 0,
+   "error": "skipped: Workday wd3 asked us to slow down today"
+  },
+  {
+   "company": "London Stock Exchange Group",
+   "system": "workday",
+   "slug": "lseg/wd3/Careers",
+   "kept": 0,
+   "error": "skipped: Workday wd3 asked us to slow down today"
+  },
+  {
+   "company": "Deutsche Bank",
+   "system": "workday",
+   "slug": "db/wd3/DBWebsite",
+   "kept": 0,
+   "error": "skipped: Workday wd3 asked us to slow down today"
   }
  ]
 }
