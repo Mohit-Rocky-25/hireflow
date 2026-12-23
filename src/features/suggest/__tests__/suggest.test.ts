@@ -49,6 +49,13 @@ describe('suggestions follow the job post', () => {
     }
   });
 
+  it('knows a software job by its skills when the title does not say so, and only then', () => {
+    const it_ = { ...backend(MERN), roleTitle: 'Systems Engineer (Fresher)', jobText: 'Systems Engineer (Fresher)\nRequired:\nJava\nDSA\nSQL\nCommunication', needs: [need('Java', ['java']), need('DSA', ['dsa'], 'listed'), need('SQL', ['sql'], 'listed'), need('Communication Skills', ['communication_skills'])] };
+    expect(suggestFor(it_).projects).toHaveLength(3);
+    const sales = { ...it_, roleTitle: 'Licensing Coordinator', jobText: 'Licensing Coordinator\nTrack contracts\nExcel\nSQL reports', needs: [need('SQL', ['sql']), need('Communication Skills', ['communication_skills']), need('Contract Management', ['contract_management']), need('Budgeting', ['budgeting'])] };
+    expect(suggestFor(sales).projects).toEqual([]);
+  });
+
   it('does not read the Hypothesis testing library as statistics', () => {
     const post = { ...dataPost(ANALYST), roleTitle: 'Data Analyst', jobText: 'Data Analyst\nRun A/B tests\nRequirements\nPython\nStatistics', needs: [need('A/B Testing', ['ab_testing', 'statistics', 'statistical_analysis', 'hypothesis_testing']), need('Python', ['python'], 'listed')] };
     const all = suggestFor(post);

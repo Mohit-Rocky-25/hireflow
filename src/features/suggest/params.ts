@@ -26,6 +26,8 @@ export const SUGGEST_PARAMS = {
   minSharedWordsOtherFields: 0.09,
   minCertificate: 0.14,
   minOpenSource: 0.2,
+  /** Two open source projects come from different areas when the second scores at least this share of the best left. */
+  otherAreaShare: 0.8,
   projects: 3,
   certificates: 2,
   openSource: 2,
@@ -34,8 +36,9 @@ export const SUGGEST_PARAMS = {
 /** Job titles and the project tracks and certificate fields that belong to them. The first match counts. */
 export const ROLE_FIELDS: ReadonlyArray<{ re: RegExp; tracks: readonly string[]; fields: readonly string[] }> = [
   { re: /\b(?:sdet|qa|quality (?:assurance|engineer|analyst)|test(?:ing|er)?|in test|automation test)\b/i, tracks: ['qa-sdet'], fields: ['Quality Engineering', 'Software Development'] },
-  { re: /\b(?:security|cyber|soc|penetration|infosec|iam|identity)\b/i, tracks: ['security-cryptography'], fields: ['Cybersecurity'] },
+  { re: /\b(?:\w*security|cyber\w*|soc|penetration|infosec|iam|identity)\b/i, tracks: ['security-cryptography'], fields: ['Cybersecurity'] },
   { re: /\b(?:sre|site reliab\w*|observability|production engineer)\b/i, tracks: ['sre-observability', 'cloud-devops'], fields: ['Cloud and DevOps'] },
+  { re: /\b(?:help ?desk|service desk|(?:it|technical|desktop) support|system(?:s)? admin\w*|network (?:engineer|admin\w*)|linux)\b/i, tracks: ['cloud-devops', 'sre-observability'], fields: ['Cloud and DevOps', 'Cybersecurity'] },
   { re: /\b(?:devops|cloud|platform engineer|infrastructure|infra|kubernetes|release engineer)\b/i, tracks: ['cloud-devops', 'sre-observability'], fields: ['Cloud and DevOps'] },
   { re: /\b(?:mlops|ml platform|ai platform|inference)\b/i, tracks: ['mlops', 'genai-llm', 'machine-learning'], fields: ['AI and Machine Learning', 'Cloud and DevOps'] },
   { re: /\b(?:gen ?ai|llm|generative|applied ai|ai (?:engineer|architect|builder)|prompt)\b/i, tracks: ['genai-llm', 'mlops', 'machine-learning'], fields: ['AI and Machine Learning'] },
@@ -52,6 +55,15 @@ export const ROLE_FIELDS: ReadonlyArray<{ re: RegExp; tracks: readonly string[];
   { re: /\b(?:embedded|firmware|kernel|compiler|systems? (?:programmer|software)|graphics|driver)\b/i, tracks: ['systems-performance', 'cs-fundamentals'], fields: ['Electronics and Embedded Systems', 'Software Development'] },
   { re: /\b(?:back[- ]?end|java|python|golang|go|node|\.net|dotnet|api|software|sde|developer|programmer|member of technical staff)\b/i, tracks: ['backend-distributed', 'database-internals', 'systems-performance', 'fintech-payments'], fields: ['Software Development', 'Cloud and DevOps'] },
 ];
+
+/**
+ * For a title the list above does not know ("Systems Engineer", "Graduate Engineer Trainee"): the field
+ * its skills point to, as a title that is on the list. Other software work counts as "Software Engineer".
+ */
+export const FIELD_BY_KIND: Readonly<Record<string, string>> = {
+  data_ml: 'Data Engineer', cloud_devops: 'Cloud Engineer', security: 'Security Engineer', frontend: 'Frontend Developer', mobile: 'Mobile Developer', embedded: 'Embedded Engineer',
+};
+export const SOFTWARE_KINDS: ReadonlySet<string> = new Set([...Object.keys(FIELD_BY_KIND), 'languages', 'backend', 'databases']);
 
 /** Skills nearly every post and every project name: they say little about which project fits. */
 export const COMMON_SKILLS: ReadonlySet<string> = new Set([

@@ -15,7 +15,7 @@ import { ALL_OPPORTUNITIES } from '../suite/credentials/data/opportunitiesData';
 import type { OpportunityRecord } from '../suite/credentials/types';
 import openSourceData from '../../data/suite/open-source-projects.json';
 import briefSteps from '../../data/suite/project-briefs.steps.json';
-import { CERTIFICATE_SKILLS, COMMON_SKILLS, LANGUAGE_IDS, PROOF_BY_KIND, ROLE_FIELDS, SAME_KIND, SUGGEST_PARAMS as P } from './params';
+import { CERTIFICATE_SKILLS, COMMON_SKILLS, FIELD_BY_KIND, LANGUAGE_IDS, PROOF_BY_KIND, ROLE_FIELDS, SAME_KIND, SOFTWARE_KINDS, SUGGEST_PARAMS as P } from './params';
 import { canon, careerStage, covers, industryOf, skillKind, skillName, skillsOf, stableNumber, wordsOf, workText, type CareerStage } from './jobText';
 
 export interface SuggestNeed {
@@ -141,6 +141,25 @@ interface Reading {
   role: (typeof ROLE_FIELDS)[number] | null;
 }
 
+/** Taught in every computer science degree and asked for in fresher software posts. */
+const CS_BASICS = new Set(['dsa', 'oop', 'operating_systems', 'dbms_fundamentals']);
+const fieldOf = (title: string) => ROLE_FIELDS.find((f) => f.re.test(title)) ?? null;
+
+/** The field of a job: by its title, or, when the title says little, by the skills the post asks for. */
+function fieldFor(title: string, needs: Need[]): Reading['role'] {
+  const byTitle = fieldOf(title);
+  if (byTitle) return byTitle;
+  // "Communication" is asked for everywhere, so it does not count for or against software work.
+  const asked = needs.filter((n) => n.ids.length > 0 && !n.ids.every((id) => id === 'communication_skills'));
+  const kinds = asked.map((n) => (n.ids.some((id) => CS_BASICS.has(id)) ? 'languages' : n.ids.map(skillKind).find((k) => SOFTWARE_KINDS.has(k))));
+  const software = kinds.filter((k): k is string => !!k);
+  // Tools alone (SQL, a cloud) also appear in sales and office posts: some programming must be asked for.
+  const codes = kinds.some((k) => k === 'languages' || k === 'frontend' || k === 'mobile') || kinds.filter((k) => k === 'backend').length > 1;
+  if (software.length < 2 || !codes || software.length < asked.length * 0.6) return null;
+  const main = Object.keys(FIELD_BY_KIND).find((k) => software.filter((x) => x === k).length > software.length / 2);
+  return fieldOf(main ? FIELD_BY_KIND[main] : 'Software Engineer');
+}
+
 const isShown = (l: EvidenceLevel) => l === 'work' || l === 'project';
 
 function read(input: SuggestInput): Reading {
@@ -168,7 +187,7 @@ function read(input: SuggestInput): Reading {
     stage: careerStage(input.resumeText, input.year),
     industry: industryOf(`${input.roleTitle}\n${work}`, input.about),
     person: input.resumeText.toLowerCase().replace(/\s+/g, ' ').trim(),
-    role: ROLE_FIELDS.find((f) => f.re.test(input.roleTitle)) ?? null,
+    role: fieldFor(input.roleTitle, needs),
   };
 }
 
@@ -460,7 +479,7 @@ function pickOpenSource(r: Reading): SuggestedOpenSource[] {
     const equal = pool.filter((x) => x.score >= best - P.tieWindow).sort((a, b) => stableNumber(r.person + a.o.p.id) - stableNumber(r.person + b.o.p.id));
     const s = equal[0];
     pool.splice(pool.indexOf(s), 1);
-    if (areas.has(s.o.p.area) && pool.some((x) => !areas.has(x.o.p.area) && x.score > s.score * 0.8)) continue;
+    if (areas.has(s.o.p.area) && pool.some((x) => !areas.has(x.o.p.area) && x.score > s.score * P.otherAreaShare)) continue;
     areas.add(s.o.p.area);
     const asks = uniq([...s.hits].sort((a, b) => b.need.weight - a.need.weight).filter((h, _i, xs) => xs.length < 3 || !h.need.ids.some((id) => LANGUAGE_IDS.has(id))).map((h) => h.need.label));
     const youKnow = s.know.map(skillName);
