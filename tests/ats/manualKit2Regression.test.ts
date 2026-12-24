@@ -4,6 +4,8 @@ import { describe, expect, it } from 'vitest';
 import { runAtsEngine } from '../../src/features/ats/engine';
 import { analyzeJobDescription } from '../../src/features/ats/engine/jdAnalyzer';
 import { extractMetricsFromText } from '../../src/features/ats/engine/metricExtractor';
+import { readBullet } from '../../src/features/ats/v6/bulletProof';
+import { rewriteWeakLines, withAnswer } from '../../src/features/ats/v6/rewrites';
 
 // Locks in the defects found with the second manual kit (fixtures/manual-test-kit-2).
 const KIT = path.resolve(__dirname, '../../fixtures/manual-test-kit-2');
@@ -39,9 +41,15 @@ describe('Manual test kit 2 regressions', () => {
     expect(skill(r, 'room_db')?.status).toBe('verified');
     const rating = extractMetricsFromText('Play Store rating went from 3.9 to 4.6 over two releases.');
     expect(rating[0]?.polarity).toBe('POSITIVE');
-    // Outcome-first bullets get a lead-in placeholder, never a verb glued onto "Crash rate"
-    const crash = r.learningPath.rewrites.find((w) => w.originalBullet.startsWith('Crash rate'));
-    expect(crash?.templateRewrite.startsWith('[What you did] → Crash rate')).toBe(true);
+    // It names the fix, the tool and the before and after, so it is left alone; a bare result asks for the action,
+    // and never gets a verb glued onto "Crash rate".
+    const full = 'Crash rate dropped from 2.1% to 0.4% after fixing lifecycle leaks found through Firebase Crashlytics.';
+    expect(readBullet(full).clear).toBe(true);
+    expect(r.learningPath.rewrites.some((w) => w.originalBullet.startsWith('Crash rate'))).toBe(false);
+    const [bare] = rewriteWeakLines(['Crash rate dropped from 2.1% to 0.4%'], { jdText: 'Android Developer', skillResults: [] });
+    expect(bare.structuredRewrite).toBe('Crash rate dropped from 2.1% to 0.4%');
+    expect(bare.question).toMatch(/^What did you do yourself/);
+    expect(withAnswer(bare.structuredRewrite!, bare.questionLead!, 'Fixed two memory leaks')).toBe('Fixed two memory leaks; crash rate dropped from 2.1% to 0.4%');
   });
 
   it('PM: role title is not Backend; "SQL and dashboards in Metabase or Looker" keeps SQL required', () => {

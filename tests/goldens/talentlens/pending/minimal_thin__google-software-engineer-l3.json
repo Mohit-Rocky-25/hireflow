@@ -1,7 +1,7 @@
 {
   "resumeId": "minimal_thin",
   "roleId": "google-software-engineer-l3",
-  "score": 8,
+  "score": 9,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -57,22 +57,22 @@
       "skills": [
         "DSA"
       ],
-      "beforeScore": 8,
-      "afterScore": 15,
-      "delta": 7
+      "beforeScore": 9,
+      "afterScore": 18,
+      "delta": 9
     },
     {
       "skills": [
         "Python"
       ],
-      "beforeScore": 15,
-      "afterScore": 15,
+      "beforeScore": 18,
+      "afterScore": 18,
       "delta": 0
     },
     {
       "skills": [],
-      "beforeScore": 15,
-      "afterScore": 15,
+      "beforeScore": 18,
+      "afterScore": 18,
       "delta": 0
     }
   ],

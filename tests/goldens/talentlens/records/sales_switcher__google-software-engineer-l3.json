@@ -60,15 +60,15 @@
         "DSA"
       ],
       "beforeScore": 66,
-      "afterScore": 73,
-      "delta": 7
+      "afterScore": 74,
+      "delta": 8
     },
     {
       "skills": [
         "Python"
       ],
-      "beforeScore": 73,
-      "afterScore": 73,
+      "beforeScore": 74,
+      "afterScore": 74,
       "delta": 0
     }
   ],

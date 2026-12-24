@@ -60,15 +60,15 @@
         "DSA"
       ],
       "beforeScore": 26,
-      "afterScore": 34,
-      "delta": 8
+      "afterScore": 35,
+      "delta": 9
     },
     {
       "skills": [
         "Java"
       ],
-      "beforeScore": 34,
-      "afterScore": 34,
+      "beforeScore": 35,
+      "afterScore": 35,
       "delta": 0
     }
   ],

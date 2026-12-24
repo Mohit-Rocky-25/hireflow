@@ -1,0 +1,1011 @@
+[
+ {
+  "id": "civil_site",
+  "group": "core",
+  "title": "Site Engineer",
+  "org": "Sri Constructions",
+  "degree": "B.Tech Civil Engineering",
+  "skills": [
+   "AutoCAD",
+   "Bar bending schedule",
+   "Concrete testing",
+   "Quantity surveying"
+  ],
+  "lines": [
+   "Supervised column and slab casting for a five storey building",
+   "Prepared bar bending schedule and checked bars against the drawings",
+   "Did concrete testing with cubes at 7 and 28 days",
+   "Did quantity surveying and billing for two blocks",
+   "Revised site plans in AutoCAD"
+  ],
+  "training": "Undergone 45 days industrial training at NCC Limited on quantity surveying, concrete testing and bar bending schedule",
+  "field": "site supervision"
+ },
+ {
+  "id": "structural",
+  "group": "core",
+  "title": "Structural Design Engineer",
+  "org": "Vastu Consultants",
+  "degree": "B.Tech Civil Engineering",
+  "skills": [
+   "STAAD.Pro",
+   "ETABS",
+   "RCC design",
+   "AutoCAD"
+  ],
+  "lines": [
+   "Modelled a G+4 frame in ETABS and compared column loads by hand",
+   "Checked a roof truss in STAAD.Pro as per IS 800",
+   "Did RCC design of beams and footings as per IS 456",
+   "Issued drawings in AutoCAD after two rounds of comments"
+  ],
+  "training": "Completed 6 weeks training at a structural consultancy office, did RCC design of beams and checked a frame in STAAD.Pro",
+  "field": "structural design"
+ },
+ {
+  "id": "mechanical_design",
+  "group": "core",
+  "title": "Design Engineer",
+  "org": "Bharat Forge",
+  "degree": "B.Tech Mechanical Engineering",
+  "skills": [
+   "SolidWorks",
+   "GD&T",
+   "Finite element analysis",
+   "AutoCAD"
+  ],
+  "lines": [
+   "Modelled a welding fixture in SolidWorks and released its drawings",
+   "Added GD&T to 12 shaft drawings after the tool room asked for it",
+   "Ran finite element analysis of a bracket in ANSYS and checked the stress by hand",
+   "Updated old drawings in AutoCAD"
+  ],
+  "training": "Completed 4 weeks inplant training at BHEL, drew a fixture in SolidWorks and read GD&T drawings with the tool room",
+  "field": "mechanical design"
+ },
+ {
+  "id": "production",
+  "group": "core",
+  "title": "Production Engineer",
+  "org": "Rane Brake Linings",
+  "degree": "B.Tech Mechanical Engineering",
+  "skills": [
+   "CNC machining",
+   "Lean manufacturing",
+   "Production planning",
+   "Quality control"
+  ],
+  "lines": [
+   "Set up CNC machining for two shaft parts",
+   "Did production planning for the night shift with three operators",
+   "Checked parts at the quality control table with a height gauge",
+   "Rearranged a press line with lean manufacturing ideas and cut walking"
+  ],
+  "training": "Undergone one month training at an auto parts factory with CNC machining and quality control teams, checked 40 parts with a gauge",
+  "field": "manufacturing"
+ },
+ {
+  "id": "maintenance",
+  "group": "core",
+  "title": "Maintenance Engineer",
+  "org": "Ultratech Cement",
+  "degree": "Diploma in Mechanical Engineering",
+  "skills": [
+   "Preventive maintenance",
+   "Pumps",
+   "Bearings",
+   "Root cause analysis"
+  ],
+  "lines": [
+   "Did preventive maintenance of 14 pumps every month",
+   "Changed bearings of a fan and aligned the shaft",
+   "Wrote root cause analysis for a gearbox that failed twice",
+   "Kept the spares register for pumps"
+  ],
+  "training": "Completed 30 days training at a cement plant, helped in preventive maintenance of pumps and changed bearings",
+  "field": "plant maintenance"
+ },
+ {
+  "id": "hvac",
+  "group": "core",
+  "title": "HVAC Engineer",
+  "org": "Blue Star",
+  "degree": "B.Tech Mechanical Engineering",
+  "skills": [
+   "HVAC design",
+   "Heat load calculation",
+   "Duct design",
+   "AutoCAD"
+  ],
+  "lines": [
+   "Did heat load calculation for a 12,000 sq ft office",
+   "Did duct design for two floors and marked it in AutoCAD",
+   "Made the HVAC design basis note for a clinic",
+   "Checked air flow at 30 grilles after installation"
+  ],
+  "training": "Completed 6 weeks training at an HVAC contractor, did heat load calculation and duct design for a small office",
+  "field": "HVAC projects"
+ },
+ {
+  "id": "automobile",
+  "group": "core",
+  "title": "Vehicle Test Engineer",
+  "org": "Mahindra",
+  "degree": "B.Tech Automobile Engineering",
+  "skills": [
+   "Vehicle testing",
+   "Engine testing",
+   "CATIA",
+   "Durability testing"
+  ],
+  "lines": [
+   "Did vehicle testing on the brake track and logged stopping distance",
+   "Ran engine testing on a dynamometer for 40 hours",
+   "Drew a sensor bracket in CATIA",
+   "Followed durability testing of a door hinge for 50,000 cycles"
+  ],
+  "training": "Undergone 4 weeks training at a car service plant, did engine testing and noted vehicle testing results",
+  "field": "vehicle testing"
+ },
+ {
+  "id": "electrical_power",
+  "group": "core",
+  "title": "Electrical Engineer",
+  "org": "KEC International",
+  "degree": "B.Tech Electrical and Electronics Engineering",
+  "skills": [
+   "Switchgear",
+   "PLC",
+   "Transformer testing",
+   "AutoCAD Electrical"
+  ],
+  "lines": [
+   "Commissioned 33 kV switchgear at a substation",
+   "Wired PLC panels and tested each relay",
+   "Did transformer testing with ratio and insulation checks",
+   "Drew single line diagrams in AutoCAD Electrical"
+  ],
+  "training": "Underwent 30 days training at APTRANSCO 132 kV substation, did transformer testing and checked switchgear",
+  "field": "substation projects"
+ },
+ {
+  "id": "electrical_design",
+  "group": "core",
+  "title": "Electrical Design Engineer",
+  "org": "Techno Consultants",
+  "degree": "B.Tech Electrical Engineering",
+  "skills": [
+   "Cable sizing",
+   "Load calculation",
+   "ETAP",
+   "Earthing design"
+  ],
+  "lines": [
+   "Did load calculation for a hospital block",
+   "Did cable sizing for 60 feeders and checked voltage drop",
+   "Ran a short circuit study in ETAP",
+   "Did earthing design for an 11 kV yard"
+  ],
+  "training": "Completed 6 weeks training at an electrical consultant office, did cable sizing and load calculation for a school",
+  "field": "electrical design"
+ },
+ {
+  "id": "electronics",
+  "group": "core",
+  "title": "Hardware Engineer",
+  "org": "Centum Electronics",
+  "degree": "B.Tech Electronics and Communication Engineering",
+  "skills": [
+   "PCB design",
+   "Oscilloscope",
+   "Embedded C",
+   "SPI"
+  ],
+  "lines": [
+   "Did PCB design of a sensor board in KiCad",
+   "Found ringing on SPI lines with an oscilloscope",
+   "Wrote Embedded C for the temperature channel",
+   "Tested 25 boards and logged the faults"
+  ],
+  "training": "Completed 4 weeks training at BEL, did PCB design of a small board and tested it with an oscilloscope",
+  "field": "hardware design"
+ },
+ {
+  "id": "embedded",
+  "group": "core",
+  "title": "Embedded Engineer",
+  "org": "Bosch",
+  "degree": "B.Tech Electronics and Communication Engineering",
+  "skills": [
+   "Embedded C",
+   "FreeRTOS",
+   "CAN",
+   "STM32"
+  ],
+  "lines": [
+   "Wrote Embedded C drivers for an STM32 board",
+   "Moved the main loop to FreeRTOS tasks",
+   "Read CAN frames of a scooter controller",
+   "Measured current draw in sleep mode"
+  ],
+  "training": "Did 45 days training at an electronics company, wrote Embedded C for STM32 and read CAN frames",
+  "field": "embedded systems"
+ },
+ {
+  "id": "vlsi",
+  "group": "core",
+  "title": "Design Verification Engineer",
+  "org": "Wipro VLSI",
+  "degree": "B.Tech Electronics and Communication Engineering",
+  "skills": [
+   "SystemVerilog",
+   "UVM",
+   "Functional verification",
+   "AMBA"
+  ],
+  "lines": [
+   "Wrote UVM agents in SystemVerilog for an AMBA AXI block",
+   "Closed functional verification with 96% coverage",
+   "Debugged 14 RTL failures with waveforms",
+   "Ran nightly regressions and sorted the failures"
+  ],
+  "training": "Did 3 months internship at a chip design company, wrote SystemVerilog tests and a small UVM environment",
+  "field": "ASIC verification"
+ },
+ {
+  "id": "instrumentation",
+  "group": "core",
+  "title": "Instrumentation Engineer",
+  "org": "Yokogawa",
+  "degree": "B.Tech Instrumentation Engineering",
+  "skills": [
+   "Calibration",
+   "PLC",
+   "SCADA",
+   "Control valves"
+  ],
+  "lines": [
+   "Did calibration of 60 pressure transmitters",
+   "Made SCADA screens for a tank farm",
+   "Tuned loops of two control valves",
+   "Changed PLC logic for a pump trip"
+  ],
+  "training": "Completed 30 days training at a refinery, did calibration of pressure transmitters and checked control valves",
+  "field": "instrumentation"
+ },
+ {
+  "id": "chemical",
+  "group": "core",
+  "title": "Process Engineer",
+  "org": "Aurobindo Pharma",
+  "degree": "B.Tech Chemical Engineering",
+  "skills": [
+   "Aspen Plus",
+   "Distillation",
+   "Process safety",
+   "Heat exchangers"
+  ],
+  "lines": [
+   "Simulated a distillation column in Aspen Plus and compared it with plant data",
+   "Cleaned and re-rated two heat exchangers",
+   "Took part in process safety HAZOP for a solvent line",
+   "Logged batch temperatures each shift"
+  ],
+  "training": "Undergone one month training at Coromandel Fertilizers, logged distillation column readings and did process safety checks",
+  "field": "process engineering"
+ },
+ {
+  "id": "aerospace",
+  "group": "core",
+  "title": "Aerospace Design Engineer",
+  "org": "HAL",
+  "degree": "B.Tech Aerospace Engineering",
+  "skills": [
+   "CATIA",
+   "CFD",
+   "Aerodynamics",
+   "Finite element analysis"
+  ],
+  "lines": [
+   "Drew a wing rib in CATIA",
+   "Ran CFD of an aerofoil in ANSYS Fluent and compared lift with published data",
+   "Did aerodynamics sizing of a small drone",
+   "Checked a bracket with finite element analysis"
+  ],
+  "training": "Completed 4 weeks training at HAL, drew ribs in CATIA and did aerodynamics calculations for a small wing",
+  "field": "aircraft structures"
+ },
+ {
+  "id": "production_industrial",
+  "group": "core",
+  "title": "Industrial Engineer",
+  "org": "Godrej",
+  "degree": "B.Tech Industrial and Production Engineering",
+  "skills": [
+   "Time study",
+   "Six Sigma",
+   "Inventory management",
+   "Lean manufacturing"
+  ],
+  "lines": [
+   "Did time study of 18 packing steps",
+   "Ran a Six Sigma project on label errors",
+   "Did inventory management for 200 fasteners",
+   "Used lean manufacturing to remove one table"
+  ],
+  "training": "Undergone 30 days training at a furniture factory, did time study of packing and inventory management of bolts",
+  "field": "industrial engineering"
+ },
+ {
+  "id": "metallurgy",
+  "group": "core",
+  "title": "Metallurgist",
+  "org": "Jindal Steel",
+  "degree": "B.Tech Metallurgical Engineering",
+  "skills": [
+   "Heat treatment",
+   "Metallography",
+   "Hardness testing",
+   "Welding"
+  ],
+  "lines": [
+   "Ran heat treatment of gear blanks",
+   "Did metallography of 30 samples",
+   "Did hardness testing on the Rockwell scale for each batch",
+   "Checked welding coupons for cracks"
+  ],
+  "training": "Completed one month training at a steel plant, did metallography and hardness testing of samples",
+  "field": "heat treatment"
+ },
+ {
+  "id": "mining",
+  "group": "core",
+  "title": "Mining Engineer",
+  "org": "Singareni Collieries",
+  "degree": "B.Tech Mining Engineering",
+  "skills": [
+   "Drilling and blasting",
+   "Mine surveying",
+   "Mine safety",
+   "Surpac"
+  ],
+  "lines": [
+   "Planned drilling and blasting of 8 benches",
+   "Did mine surveying with a total station",
+   "Held mine safety talks before each shift",
+   "Updated the pit model in Surpac"
+  ],
+  "training": "Undergone 45 days vocational training at Singareni Collieries, did mine surveying and checked drilling and blasting patterns",
+  "field": "opencast mining"
+ },
+ {
+  "id": "petroleum",
+  "group": "core",
+  "title": "Drilling Engineer",
+  "org": "ONGC",
+  "degree": "B.Tech Petroleum Engineering",
+  "skills": [
+   "Drilling engineering",
+   "Mud logging",
+   "Well control",
+   "Reservoir engineering"
+  ],
+  "lines": [
+   "Wrote the drilling engineering plan for a 1,200 m well",
+   "Did mud logging on night shift",
+   "Took part in well control drills each week",
+   "Did reservoir engineering volumes by hand"
+  ],
+  "training": "Completed 4 weeks training at ONGC, did mud logging and noted well control drills",
+  "field": "drilling operations"
+ },
+ {
+  "id": "biotech",
+  "group": "core",
+  "title": "Bioprocess Engineer",
+  "org": "Biocon",
+  "degree": "B.Tech Biotechnology",
+  "skills": [
+   "Fermentation",
+   "Cell culture",
+   "HPLC",
+   "GMP"
+  ],
+  "lines": [
+   "Ran fermentation in a 5 litre vessel",
+   "Did cell culture of CHO cells for three months",
+   "Ran HPLC for each batch",
+   "Filled GMP batch records"
+  ],
+  "training": "Completed 2 months training at a vaccine plant, did cell culture and HPLC runs",
+  "field": "fermentation"
+ },
+ {
+  "id": "biomedical",
+  "group": "core",
+  "title": "Biomedical Engineer",
+  "org": "Apollo Hospitals",
+  "degree": "B.Tech Biomedical Engineering",
+  "skills": [
+   "Medical devices",
+   "Calibration",
+   "Preventive maintenance",
+   "ECG"
+  ],
+  "lines": [
+   "Did preventive maintenance of 40 medical devices",
+   "Did calibration of infusion pumps",
+   "Repaired ECG leads in three wards",
+   "Kept the service log"
+  ],
+  "training": "Undergone 30 days training at a hospital, did calibration of infusion pumps and checked ECG machines",
+  "field": "hospital equipment"
+ },
+ {
+  "id": "food",
+  "group": "core",
+  "title": "Food Technologist",
+  "org": "Britannia",
+  "degree": "B.Tech Food Technology",
+  "skills": [
+   "HACCP",
+   "FSSAI",
+   "Quality control",
+   "Sensory evaluation"
+  ],
+  "lines": [
+   "Wrote the HACCP plan for a biscuit line",
+   "Did quality control of flour lots",
+   "Ran sensory evaluation with 20 people",
+   "Prepared FSSAI label checks"
+  ],
+  "training": "Completed 30 days training at a dairy plant, did quality control tests and helped with HACCP records",
+  "field": "food processing"
+ },
+ {
+  "id": "textile",
+  "group": "core",
+  "title": "Textile Engineer",
+  "org": "Arvind Mills",
+  "degree": "B.Tech Textile Technology",
+  "skills": [
+   "Spinning",
+   "Weaving",
+   "Fabric testing",
+   "Quality control"
+  ],
+  "lines": [
+   "Ran the spinning section for one shift",
+   "Set loom speed for weaving two fabrics",
+   "Did fabric testing for tear strength",
+   "Did quality control of 60 rolls"
+  ],
+  "training": "Undergone one month training at a spinning mill, did fabric testing and noted weaving faults",
+  "field": "textile production"
+ },
+ {
+  "id": "agri",
+  "group": "core",
+  "title": "Agricultural Engineer",
+  "org": "Jain Irrigation",
+  "degree": "B.Tech Agricultural Engineering",
+  "skills": [
+   "Drip irrigation",
+   "Soil testing",
+   "Surveying",
+   "AutoCAD"
+  ],
+  "lines": [
+   "Designed drip irrigation for 6 acres",
+   "Did soil testing for 40 farmers",
+   "Did surveying of a canal with a level",
+   "Drew pipe layouts in AutoCAD"
+  ],
+  "training": "Completed 30 days training at an irrigation company, did soil testing and laid drip irrigation",
+  "field": "irrigation"
+ },
+ {
+  "id": "environmental",
+  "group": "core",
+  "title": "Environmental Engineer",
+  "org": "Thermax",
+  "degree": "B.Tech Environmental Engineering",
+  "skills": [
+   "Wastewater treatment",
+   "Water quality testing",
+   "Air quality monitoring",
+   "Environmental impact assessment"
+  ],
+  "lines": [
+   "Ran a 200 KLD wastewater treatment plant",
+   "Did water quality testing for BOD and COD each week",
+   "Did air quality monitoring at four stations",
+   "Wrote two chapters of an environmental impact assessment"
+  ],
+  "training": "Undergone 30 days training at a sewage plant, did water quality testing and noted wastewater treatment readings",
+  "field": "wastewater treatment"
+ },
+ {
+  "id": "robotics",
+  "group": "core",
+  "title": "Automation Engineer",
+  "org": "ABB",
+  "degree": "B.Tech Robotics and Automation",
+  "skills": [
+   "ROS",
+   "PLC",
+   "Robot programming",
+   "Python"
+  ],
+  "lines": [
+   "Did robot programming of a pick and place cell",
+   "Changed PLC logic for the guard door",
+   "Wrote a ROS node in Python for a line follower",
+   "Logged cycle time of the cell"
+  ],
+  "training": "Completed 6 weeks training at an automation company, did robot programming and changed PLC logic",
+  "field": "industrial automation"
+ },
+ {
+  "id": "architecture",
+  "group": "core",
+  "title": "Architect",
+  "org": "Studio Mosaic",
+  "degree": "B.Arch",
+  "skills": [
+   "Revit",
+   "SketchUp",
+   "Working drawings",
+   "AutoCAD"
+  ],
+  "lines": [
+   "Made working drawings for a school",
+   "Modelled a house in Revit",
+   "Did street views in SketchUp",
+   "Corrected door schedules in AutoCAD"
+  ],
+  "training": "Completed 4 months practical training at an architect office, made working drawings and a Revit model",
+  "field": "residential projects"
+ },
+ {
+  "id": "software_backend",
+  "group": "software",
+  "title": "Software Engineer",
+  "org": "Infosys",
+  "degree": "B.Tech Computer Science",
+  "skills": [
+   "Java",
+   "Spring Boot",
+   "SQL",
+   "REST APIs"
+  ],
+  "lines": [
+   "Built REST APIs in Java and Spring Boot for order status",
+   "Wrote SQL reports for the finance team",
+   "Fixed 30 support tickets",
+   "Reviewed code of two juniors"
+  ],
+  "training": "Did 2 months internship at Zoho, built REST APIs in Java and wrote SQL queries",
+  "field": "software development"
+ },
+ {
+  "id": "software_frontend",
+  "group": "software",
+  "title": "Frontend Developer",
+  "org": "Freshworks",
+  "degree": "B.Tech Information Technology",
+  "skills": [
+   "React",
+   "TypeScript",
+   "CSS",
+   "Unit testing"
+  ],
+  "lines": [
+   "Built the billing page in React and TypeScript",
+   "Rewrote old CSS for small phones",
+   "Added unit testing with Jest for 20 components",
+   "Fixed keyboard focus on forms"
+  ],
+  "training": "Did 2 months internship at a startup, built pages in React and fixed CSS on phones",
+  "field": "frontend development"
+ },
+ {
+  "id": "data_analyst",
+  "group": "software",
+  "title": "Data Analyst",
+  "org": "Swiggy",
+  "degree": "B.Sc Statistics",
+  "skills": [
+   "SQL",
+   "Power BI",
+   "Excel",
+   "Python"
+  ],
+  "lines": [
+   "Wrote SQL for the weekly refund report",
+   "Made a Power BI page for city managers",
+   "Cleaned 40,000 rows in Python",
+   "Checked totals against Excel"
+  ],
+  "training": "Did 3 months internship at a retail company, wrote SQL and made Power BI pages",
+  "field": "data analysis"
+ },
+ {
+  "id": "ml",
+  "group": "software",
+  "title": "Machine Learning Engineer",
+  "org": "Fractal",
+  "degree": "B.Tech Artificial Intelligence",
+  "skills": [
+   "Python",
+   "PyTorch",
+   "Machine learning",
+   "NLP"
+  ],
+  "lines": [
+   "Trained a PyTorch model for leaf disease photos",
+   "Built an NLP step in Python that tags complaints",
+   "Compared two machine learning models on held out data",
+   "Wrote the labelling guide"
+  ],
+  "training": "Did 3 months internship at an AI company, trained PyTorch models and cleaned data in Python",
+  "field": "machine learning"
+ },
+ {
+  "id": "devops",
+  "group": "software",
+  "title": "DevOps Engineer",
+  "org": "Mindtree",
+  "degree": "B.Tech Computer Science",
+  "skills": [
+   "Docker",
+   "Kubernetes",
+   "AWS",
+   "CI/CD"
+  ],
+  "lines": [
+   "Packed 9 services in Docker",
+   "Moved two services to Kubernetes",
+   "Built the CI/CD pipeline in GitHub Actions",
+   "Cut unused AWS disks"
+  ],
+  "training": "Did 2 months internship at a cloud company, packed services in Docker and wrote a CI/CD pipeline",
+  "field": "cloud operations"
+ },
+ {
+  "id": "security",
+  "group": "software",
+  "title": "SOC Analyst",
+  "org": "Tata Communications",
+  "degree": "B.Tech Information Technology",
+  "skills": [
+   "SIEM",
+   "Incident response",
+   "Wireshark",
+   "Vulnerability management"
+  ],
+  "lines": [
+   "Sorted 60 SIEM alerts a day in Splunk",
+   "Wrote incident response notes for two phishing cases",
+   "Read captures in Wireshark",
+   "Tracked vulnerability management for 200 servers"
+  ],
+  "training": "Did 2 months internship at a security company, sorted SIEM alerts and read captures in Wireshark",
+  "field": "security operations"
+ },
+ {
+  "id": "testing_qa",
+  "group": "software",
+  "title": "QA Engineer",
+  "org": "Cognizant",
+  "degree": "B.Tech Computer Science",
+  "skills": [
+   "Selenium",
+   "Manual testing",
+   "API testing",
+   "JIRA"
+  ],
+  "lines": [
+   "Did manual testing of a loan app",
+   "Automated 45 checks in Selenium",
+   "Did API testing with Postman",
+   "Logged bugs in JIRA"
+  ],
+  "training": "Did 2 months internship at a software company, did manual testing and automated checks in Selenium",
+  "field": "software testing"
+ },
+ {
+  "id": "it_support",
+  "group": "software",
+  "title": "IT Support Engineer",
+  "org": "HCL",
+  "degree": "BCA",
+  "skills": [
+   "Windows Server",
+   "Active Directory",
+   "Networking",
+   "Troubleshooting"
+  ],
+  "lines": [
+   "Reset accounts in Active Directory",
+   "Did troubleshooting for 25 laptops a week",
+   "Patched Windows Server monthly",
+   "Fixed networking faults in two offices"
+  ],
+  "training": "Did 2 months internship at an IT services company, did troubleshooting of laptops and made accounts in Active Directory",
+  "field": "IT support"
+ },
+ {
+  "id": "accounts",
+  "group": "commerce",
+  "title": "Accountant",
+  "org": "Rao and Associates",
+  "degree": "B.Com",
+  "skills": [
+   "Tally",
+   "GST",
+   "Bank reconciliation",
+   "Excel"
+  ],
+  "lines": [
+   "Filed GST returns for 14 clients",
+   "Did bank reconciliation every month",
+   "Passed entries in Tally",
+   "Made ageing sheets in Excel"
+  ],
+  "training": "Articled assistant at Rao and Associates for 1 year, did GST returns, bank reconciliation and Tally entries",
+  "field": "accounting"
+ },
+ {
+  "id": "banking",
+  "group": "commerce",
+  "title": "Credit Officer",
+  "org": "Bajaj Finserv",
+  "degree": "MBA Finance",
+  "skills": [
+   "Credit analysis",
+   "Financial analysis",
+   "Excel",
+   "KYC"
+  ],
+  "lines": [
+   "Did credit analysis of 20 shop loans a month",
+   "Checked KYC papers",
+   "Did financial analysis of balance sheets",
+   "Kept the sanction sheet in Excel"
+  ],
+  "training": "Did 2 months internship at a bank branch, checked KYC papers and did credit analysis of small loans",
+  "field": "lending"
+ },
+ {
+  "id": "sales",
+  "group": "commerce",
+  "title": "Sales Executive",
+  "org": "Asian Paints",
+  "degree": "BBA",
+  "skills": [
+   "Sales",
+   "CRM",
+   "Negotiation",
+   "Lead generation"
+  ],
+  "lines": [
+   "Met 12 dealers a day and closed paint orders in sales",
+   "Updated the CRM every evening",
+   "Did negotiation on credit days with dealers",
+   "Did lead generation at two trade fairs"
+  ],
+  "training": "Did 2 months internship at a paint company, did lead generation and updated the CRM",
+  "field": "dealer sales"
+ },
+ {
+  "id": "marketing",
+  "group": "commerce",
+  "title": "Digital Marketing Executive",
+  "org": "Mamaearth",
+  "degree": "BBA",
+  "skills": [
+   "SEO",
+   "Google Analytics",
+   "Social media marketing",
+   "Content writing"
+  ],
+  "lines": [
+   "Did SEO for 30 product pages",
+   "Ran social media marketing for a launch",
+   "Read Google Analytics each Monday",
+   "Did content writing for 12 blogs"
+  ],
+  "training": "Did 3 months internship at an agency, did SEO and social media marketing for two brands",
+  "field": "digital marketing"
+ },
+ {
+  "id": "hr",
+  "group": "commerce",
+  "title": "HR Executive",
+  "org": "TeamLease",
+  "degree": "MBA HR",
+  "skills": [
+   "Recruitment",
+   "Payroll",
+   "Onboarding",
+   "Excel"
+  ],
+  "lines": [
+   "Did recruitment of 40 drivers",
+   "Ran payroll for 120 people",
+   "Did onboarding every Monday",
+   "Kept leave records in Excel"
+  ],
+  "training": "Did 2 months internship at a staffing company, did recruitment calls and onboarding",
+  "field": "recruitment"
+ },
+ {
+  "id": "supply_chain",
+  "group": "commerce",
+  "title": "Logistics Executive",
+  "org": "Delhivery",
+  "degree": "BBA Logistics",
+  "skills": [
+   "Logistics",
+   "Inventory management",
+   "Supply chain",
+   "Excel"
+  ],
+  "lines": [
+   "Planned logistics for 30 vans",
+   "Did inventory management of packing stock",
+   "Tracked supply chain delays with vendors",
+   "Made the daily load sheet in Excel"
+  ],
+  "training": "Undergone 45 days training at a warehouse, did inventory management and planned logistics routes",
+  "field": "warehouse operations"
+ },
+ {
+  "id": "nursing",
+  "group": "care",
+  "title": "Staff Nurse",
+  "org": "Apollo Hospitals",
+  "degree": "B.Sc Nursing",
+  "skills": [
+   "Patient care",
+   "Medication administration",
+   "Infection control",
+   "Patient assessment"
+  ],
+  "lines": [
+   "Gave patient care to 8 beds a shift",
+   "Did medication administration under the five rights",
+   "Did patient assessment at handover",
+   "Followed infection control in the ICU"
+  ],
+  "training": "Clinical posting of 6 months at Gandhi Hospital, gave patient care and did medication administration",
+  "field": "critical care"
+ },
+ {
+  "id": "pharmacist",
+  "group": "care",
+  "title": "Pharmacist",
+  "org": "MedPlus",
+  "degree": "B.Pharm",
+  "skills": [
+   "Dispensing",
+   "Patient counselling",
+   "Inventory management",
+   "Prescription review"
+  ],
+  "lines": [
+   "Did dispensing of 90 prescriptions a day",
+   "Did patient counselling on inhalers",
+   "Did prescription review for wrong doses",
+   "Did inventory management of near expiry stock"
+  ],
+  "training": "Hospital training for 150 hours at Apollo, did prescription review and patient counselling",
+  "field": "hospital pharmacy"
+ },
+ {
+  "id": "pharma_qc",
+  "group": "care",
+  "title": "QC Analyst",
+  "org": "Dr Reddys",
+  "degree": "M.Pharm",
+  "skills": [
+   "HPLC",
+   "GMP",
+   "Dissolution testing",
+   "Documentation"
+  ],
+  "lines": [
+   "Ran HPLC for 12 batches a week",
+   "Did dissolution testing of tablets",
+   "Kept GMP documentation for each test",
+   "Checked standards every morning"
+  ],
+  "training": "Undergone one month training at a tablet plant, ran HPLC and kept GMP documentation",
+  "field": "quality control"
+ },
+ {
+  "id": "lab_tech",
+  "group": "care",
+  "title": "Lab Technician",
+  "org": "Thyrocare",
+  "degree": "DMLT",
+  "skills": [
+   "Phlebotomy",
+   "Haematology",
+   "Biochemistry",
+   "Sample collection"
+  ],
+  "lines": [
+   "Did phlebotomy for 60 patients a day",
+   "Ran haematology counts",
+   "Ran biochemistry panels",
+   "Did sample collection at homes"
+  ],
+  "training": "Hospital training for 6 months at a district hospital, did phlebotomy and haematology counts",
+  "field": "clinical laboratory"
+ },
+ {
+  "id": "teaching",
+  "group": "care",
+  "title": "Mathematics Teacher",
+  "org": "Delhi Public School",
+  "degree": "B.Ed",
+  "skills": [
+   "Lesson planning",
+   "Classroom management",
+   "Student assessment",
+   "Mathematics"
+  ],
+  "lines": [
+   "Did lesson planning for class 8 mathematics",
+   "Handled classroom management for 42 students",
+   "Did student assessment every fortnight",
+   "Ran a doubt hour after school"
+  ],
+  "training": "Teaching practice of 4 months at a government school, did lesson planning and student assessment",
+  "field": "school teaching"
+ },
+ {
+  "id": "hotel",
+  "group": "care",
+  "title": "Front Office Associate",
+  "org": "Taj Hotels",
+  "degree": "BHM",
+  "skills": [
+   "Guest relations",
+   "Front office",
+   "Reservations",
+   "Customer service"
+  ],
+  "lines": [
+   "Did check in at the front office for 70 rooms",
+   "Handled reservations on the phone",
+   "Solved guest relations complaints",
+   "Gave customer service at night"
+  ],
+  "training": "Undergone 4 months industrial training at a hotel, worked at the front office and handled reservations",
+  "field": "hotel operations"
+ },
+ {
+  "id": "graphic",
+  "group": "care",
+  "title": "Graphic Designer",
+  "org": "Ogilvy",
+  "degree": "B.Des",
+  "skills": [
+   "Photoshop",
+   "Illustrator",
+   "Branding",
+   "Typography"
+  ],
+  "lines": [
+   "Made 40 festival posts in Photoshop",
+   "Drew icons in Illustrator",
+   "Did branding for a tea shop",
+   "Set typography for a menu"
+  ],
+  "training": "Did 2 months internship at a design studio, made posts in Photoshop and icons in Illustrator",
+  "field": "graphic design"
+ }
+]

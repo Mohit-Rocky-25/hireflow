@@ -1,7 +1,7 @@
 {
   "resumeId": "bootcamp_grad",
   "roleId": "google-frontend-engineer",
-  "score": 26,
+  "score": 30,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -52,8 +52,8 @@
       "skills": [
         "TypeScript"
       ],
-      "beforeScore": 26,
-      "afterScore": 26,
+      "beforeScore": 30,
+      "afterScore": 30,
       "delta": 0
     }
   ],

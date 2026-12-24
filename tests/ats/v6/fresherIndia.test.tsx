@@ -7,7 +7,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { runAtsEngine } from '../../../src/features/ats/engine';
 import type { RoasterReportV6, RequirementRow } from '../../../src/features/ats/v6/types';
-import { fitWithRange } from '../../../src/features/ats/v6/score';
+import { fitWithRange, paramsForRole } from '../../../src/features/ats/v6/score';
+import { V6_PARAMS } from '../../../src/features/ats/v6/params';
 import { findUnrecognizedTerms } from '../../../src/features/ats/v6/unrecognized';
 
 const DIR = path.resolve(__dirname, '../../../src/features/ats/__tests__/fixtures/fresher-india');
@@ -110,7 +111,7 @@ describe('Indian fresher regression suite', () => {
     expect(row.unsure).toBe(true);
     expect(row.notScored).toBe(true);
     const withoutRow = { ...rep, requirements: rep.requirements.filter((r) => r !== row) };
-    expect(fitWithRange(withoutRow.requirements.filter((r) => !r.notScored))!.value).toBe(rep.fit.value);
+    expect(fitWithRange(withoutRow.requirements.filter((r) => !r.notScored), paramsForRole(V6_PARAMS, Boolean(rep.fresherRole)))!.value).toBe(rep.fit.value);
   });
 
   it('reads a Graduate Engineer Trainee post as a mass campus post', () => {

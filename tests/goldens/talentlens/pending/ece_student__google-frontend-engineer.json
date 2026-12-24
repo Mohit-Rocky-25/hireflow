@@ -1,7 +1,7 @@
 {
   "resumeId": "ece_student",
   "roleId": "google-frontend-engineer",
-  "score": 20,
+  "score": 22,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -52,8 +52,8 @@
         "React",
         "TypeScript"
       ],
-      "beforeScore": 20,
-      "afterScore": 28,
+      "beforeScore": 22,
+      "afterScore": 30,
       "delta": 8
     }
   ],

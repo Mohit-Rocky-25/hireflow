@@ -1,8 +1,8 @@
 {
   "resumeId": "tier1_cs_student",
   "roleId": "tcs-systems-engineer-fresher",
-  "score": 84,
-  "band": "Ready",
+  "score": 85,
+  "band": "Exceptional",
   "perSkill": [
     {
       "id": "java",
@@ -53,8 +53,8 @@
       "skills": [
         "DSA"
       ],
-      "beforeScore": 84,
-      "afterScore": 84,
+      "beforeScore": 85,
+      "afterScore": 85,
       "delta": 0
     }
   ],

@@ -1,7 +1,7 @@
 {
   "resumeId": "tables_symbols_bullets",
   "roleId": "google-frontend-engineer",
-  "score": 11,
+  "score": 13,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -54,9 +54,9 @@
         "React",
         "TypeScript"
       ],
-      "beforeScore": 11,
-      "afterScore": 24,
-      "delta": 13
+      "beforeScore": 13,
+      "afterScore": 25,
+      "delta": 12
     }
   ],
   "first3Rewrites": [
