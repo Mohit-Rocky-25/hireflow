@@ -10,12 +10,22 @@ import { V6_PARAMS, type V6Params } from './params';
 import { stepLevel } from './levels';
 import type { EvidenceLevel, Grade, RequirementRow, ScoredTag, ScoreWithRange } from './types';
 
-export function levelCredit(level: EvidenceLevel, p: V6Params = V6_PARAMS): number {
+/** A project read at this level or above earns the full project credit; at or below the lower one, the least. */
+const DEEP_FROM = 2.75;
+const THIN_TO = 0.75;
+
+function projectCredit(depth: number | undefined, p: V6Params): number {
+  if (depth === undefined) return p.thetaProject;
+  const share = Math.max(0, Math.min(1, (depth - THIN_TO) / (DEEP_FROM - THIN_TO)));
+  return p.thetaProjectThin + share * (p.thetaProjectDeep - p.thetaProjectThin);
+}
+
+export function levelCredit(level: EvidenceLevel, p: V6Params = V6_PARAMS, projectDepth?: number): number {
   switch (level) {
     case 'work':
       return 1;
     case 'project':
-      return p.thetaProject;
+      return projectCredit(projectDepth, p);
     case 'listed':
       return p.thetaListed;
     default:
@@ -40,7 +50,7 @@ export function listedAllowanceFor(evidenced: number, p: V6Params = V6_PARAMS, l
   return p.listedAllowanceBase + p.listedAllowancePerEvidenced * evidenced;
 }
 
-type LevelRow = Pick<RequirementRow, 'tag'> & { level: EvidenceLevel };
+type LevelRow = Pick<RequirementRow, 'tag' | 'projectDepth'> & { level: EvidenceLevel };
 
 /**
  * Indexes of the listed rows that earn credit: the `allowance` rows worth most to the Fit score
@@ -71,7 +81,7 @@ export function fitFromLevels(
 ): number | null {
   const w = tagWeights(p);
   const counted = Number.isFinite(listedAllowance) ? countedListedRows(rows, listedAllowance, p) : null;
-  const credit = (r: LevelRow, i: number) => (r.level === 'listed' && counted && !counted.has(i) ? 0 : levelCredit(r.level, p));
+  const credit = (r: LevelRow, i: number) => (r.level === 'listed' && counted && !counted.has(i) ? 0 : levelCredit(r.level, p, r.projectDepth));
   let num = 0;
   let den = 0;
   for (const tag of ['required', 'preferred', 'duties'] as ScoredTag[]) {
@@ -96,8 +106,8 @@ export function gradeFor(fit: number, notEligible: boolean, p: V6Params = V6_PAR
 export function fitWithRange(rows: RequirementRow[], p: V6Params = V6_PARAMS, listedAllowance: number = Infinity): ScoreWithRange | null {
   const value = fitFromLevels(rows, p, listedAllowance);
   if (value === null) return null;
-  const low = fitFromLevels(rows.map((r) => ({ tag: r.tag, level: r.unsure ? stepLevel(r.level, -1) : r.level })), p, listedAllowance) ?? value;
-  const high = fitFromLevels(rows.map((r) => ({ tag: r.tag, level: r.unsure ? stepLevel(r.level, 1) : r.level })), p, listedAllowance) ?? value;
+  const low = fitFromLevels(rows.map((r) => ({ tag: r.tag, projectDepth: r.projectDepth, level: r.unsure ? stepLevel(r.level, -1) : r.level })), p, listedAllowance) ?? value;
+  const high = fitFromLevels(rows.map((r) => ({ tag: r.tag, projectDepth: r.projectDepth, level: r.unsure ? stepLevel(r.level, 1) : r.level })), p, listedAllowance) ?? value;
   return { value, low: Math.min(low, value), high: Math.max(high, value) };
 }
 
@@ -110,7 +120,7 @@ export function countLevels(rows: RequirementRow[]): Record<ScoredTag, Record<Ev
 
 /** Per-group share of credit (0-100) and the group's share of the Fit score, for breakdown displays. */
 export function groupScores(
-  rows: Array<Pick<RequirementRow, 'tag'> & { level: EvidenceLevel }>,
+  rows: LevelRow[],
   p: V6Params = V6_PARAMS
 ): Array<{ tag: ScoredTag; score: number; weight: number; rows: number }> {
   const w = tagWeights(p);
@@ -118,7 +128,7 @@ export function groupScores(
   const den = present.reduce((s, t) => s + w[t], 0);
   return present.map((tag) => {
     const group = rows.filter((r) => r.tag === tag);
-    const avg = group.reduce((s, r) => s + levelCredit(r.level, p), 0) / group.length;
+    const avg = group.reduce((s, r) => s + levelCredit(r.level, p, r.projectDepth), 0) / group.length;
     return { tag, score: Math.round(avg * 100), weight: den > 0 ? w[tag] / den : 0, rows: group.length };
   });
 }

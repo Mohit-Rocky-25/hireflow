@@ -1,7 +1,7 @@
 {
   "resumeId": "ece_student",
   "roleId": "gitlab-staff-site-reliability-engineer-monitoring-and-anomaly-detection-monetization",
-  "score": 8,
+  "score": 6,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -58,24 +58,24 @@
         "Python",
         "DevOps & CI/CD"
       ],
-      "beforeScore": 8,
-      "afterScore": 8,
+      "beforeScore": 6,
+      "afterScore": 6,
       "delta": 0
     },
     {
       "skills": [
         "Machine Learning"
       ],
-      "beforeScore": 8,
-      "afterScore": 11,
-      "delta": 3
+      "beforeScore": 6,
+      "afterScore": 10,
+      "delta": 4
     },
     {
       "skills": [
         "Concurrency"
       ],
-      "beforeScore": 11,
-      "afterScore": 11,
+      "beforeScore": 10,
+      "afterScore": 10,
       "delta": 0
     }
   ],

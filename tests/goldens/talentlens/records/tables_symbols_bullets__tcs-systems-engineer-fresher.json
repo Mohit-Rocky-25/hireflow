@@ -1,7 +1,7 @@
 {
   "resumeId": "tables_symbols_bullets",
   "roleId": "tcs-systems-engineer-fresher",
-  "score": 18,
+  "score": 24,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -53,9 +53,9 @@
       "skills": [
         "DSA"
       ],
-      "beforeScore": 18,
-      "afterScore": 18,
-      "delta": 0
+      "beforeScore": 24,
+      "afterScore": 39,
+      "delta": 15
     }
   ],
   "first3Rewrites": [

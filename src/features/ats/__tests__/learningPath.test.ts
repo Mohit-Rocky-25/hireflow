@@ -177,7 +177,7 @@ describe('Stage 5 — Prerequisite-Ordered Learning Path & Bullet Rewrites', () 
         expect(rw.suggestedVerb.length).toBeGreaterThan(2);
         expect(rw.templateRewrite.startsWith(rw.suggestedVerb)).toBe(true);
         // Must contain template placeholders like [X%] or [N]
-        expect(rw.templateRewrite).toMatch(/\[X%\]/);
+        expect(rw.templateRewrite).toMatch(/\[(?:X%|before)\]/);
         expect(rw.templateRewrite).toMatch(/\[N\]/);
         // Must have placeholders guidance
         expect(rw.placeholders.length).toBeGreaterThanOrEqual(1);

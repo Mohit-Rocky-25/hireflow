@@ -1,7 +1,7 @@
 {
   "resumeId": "typos_special_chars",
   "roleId": "mongodb-senior-software-engineer",
-  "score": 0,
+  "score": 3,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -86,18 +86,34 @@
         "Databases & SQL",
         "Concurrency"
       ],
-      "beforeScore": 0,
-      "afterScore": 4,
-      "delta": 4
+      "beforeScore": 3,
+      "afterScore": 17,
+      "delta": 14
     },
     {
       "skills": [
         "React",
         "TypeScript"
       ],
-      "beforeScore": 4,
-      "afterScore": 8,
-      "delta": 4
+      "beforeScore": 17,
+      "afterScore": 24,
+      "delta": 7
+    },
+    {
+      "skills": [
+        "AWS"
+      ],
+      "beforeScore": 24,
+      "afterScore": 24,
+      "delta": 0
+    },
+    {
+      "skills": [
+        "DevOps & CI/CD"
+      ],
+      "beforeScore": 24,
+      "afterScore": 24,
+      "delta": 0
     }
   ],
   "first3Rewrites": [

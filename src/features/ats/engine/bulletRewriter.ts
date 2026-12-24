@@ -9,6 +9,7 @@ import skillsData from '../knowledge/skills.json';
 import type { SkillResult } from './types';
 import { isStrongVerb } from './bulletAnalyzer';
 import { scanSkillMentions } from './jdSpecification';
+import { showsResult } from '../v6/substance';
 
 export interface KeywordSwap {
   from: string;
@@ -137,23 +138,23 @@ const FILLERS: Array<[RegExp, string]> = [
 
 const RESULT_PROMPTS: Array<[RegExp, string]> = [
   [/\b(alerts?|incidents?|(?:support|it|jira|helpdesk|service|security)\s+tickets?|tickets?\s+(?:resolved|closed|triaged)|investigat\w*|triage\w*|phishing|malware|vulnerabilit\w*|detections?|soc|siem|threats?|escalat\w*|analytic\s+rules?)\b/i,
-    '[result: e.g. handled [N] alerts or cases, or cut triage or response time by [X%], only if measured]'],
+    '[result: e.g. handled [N] alerts or cases, or cut triage or response time from [before] to [after], only if measured]'],
   [/\b(accuracy|f1|precision|recall|model|classifier|prediction|ml|machine learning|nlp|llm)\b/i,
     '[result: e.g. reached [X%] accuracy on [N] test samples, only if measured]'],
   [/\b(tests?|testing|qa|coverage|bugs?|defects?)\b/i,
     '[result: e.g. raised coverage to [X%] or caught [N] bugs before release, only if measured]'],
   [/\b(api|apis|endpoints?|backend|server|microservices?|cache|caching|chatbot|bot)\b/i,
-    '[result: e.g. cut response time by [X%] or served [N] requests, only if measured]'],
+    '[result: e.g. cut response time from [before] to [after] or served [N] requests, only if measured]'],
   [/\b(deploy\w*|ci\/cd|pipeline|docker|kubernetes|aws|gcp|azure|infra\w*|build)\b/i,
-    '[result: e.g. cut build or deploy time by [X%] or ran [N] services, only if measured]'],
+    '[result: e.g. cut build or deploy time from [before] to [after] or ran [N] services, only if measured]'],
   [/\b(data|datasets?|etl|dashboard|report|analysis|excel|power bi|tableau|records|rows|sql|quer(?:y|ies))\b/i,
-    '[result: e.g. processed [N] records or cut manual effort by [X%], only if measured]'],
+    '[result: e.g. processed [N] records or cut manual effort from [before] to [after], only if measured]'],
   [/\b(ui|frontend|front-end|react|page|screens?|website|app|android|ios|components?|layouts?|compose|flutter|tracking)\b/i,
-    '[result: e.g. reached [N] users or cut load time by [X%], only if measured]'],
+    '[result: e.g. reached [N] users or cut load time from [before] to [after], only if measured]'],
   [/\b(led|managed|mentor\w*|coached|members|event|club|workshop|students|volunteers)\b/i,
-    '[result: e.g. led [N] people or grew turnout by [X%], only if true]'],
+    '[result: e.g. led [N] people or grew turnout from [before] to [after], only if true]'],
   [/\b(sales|revenue|clients?|customers?|leads|campaign|marketing)\b/i,
-    '[result: e.g. brought in [N] leads or grew conversions by [X%], only if measured]'],
+    '[result: e.g. brought in [N] leads or grew conversions from [before] to [after], only if measured]'],
 ];
 /** Skill categories that plausibly belong in a bullet about this kind of work. */
 const DOMAIN_CATEGORIES: Array<[RegExp, string[]]> = [
@@ -166,7 +167,7 @@ const DOMAIN_CATEGORIES: Array<[RegExp, string[]]> = [
   [/\b(android|ios|mobile|app)\b/i, ['mobile', 'frontend', 'languages']],
 ];
 
-const DEFAULT_RESULT_PROMPT = '[result you measured: e.g. [X%] faster, cheaper or fewer errors, or [N] users or items]';
+const DEFAULT_RESULT_PROMPT = '[result you measured: from [before] to [after], or [N] users or items, and how you checked it]';
 
 function escapeRe(s: string): string {
   return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -387,9 +388,10 @@ export function buildStructuredRewrite(
   if (toolHints.length > 0) body += ` [using which tool? e.g. ${toolHints.join(' / ')}, only if used here]`;
 
   let resultPrompt: string | undefined;
-  if (!opts.hasMetric) {
+  // "Compared 5 brackets with the simulation; the largest gap was 11%" is a result already.
+  if (!opts.hasMetric && !showsResult(text)) {
     resultPrompt = pickResultPrompt(text);
-    issues.push('No measured result. Recruiters skim for numbers.');
+    issues.push('Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help.');
     body = `${body}, ${resultPrompt}`;
   }
 
@@ -443,7 +445,7 @@ export const UNDERPERFORMING_BULLET_SCORE = 60;
 export function bulletNeedsRewrite(b: { rawText: string; score: number; hasWeakPhrase?: boolean; hasMetric?: boolean }): boolean {
   if (!b.rawText || b.rawText.trim().length <= 15) return false;
   if (!(b.score < UNDERPERFORMING_BULLET_SCORE)) return false;
-  return Boolean(b.hasWeakPhrase) || bulletHidesAction(b.rawText) || !b.hasMetric;
+  return Boolean(b.hasWeakPhrase) || bulletHidesAction(b.rawText) || (!b.hasMetric && !showsResult(b.rawText));
 }
 
 export function bulletHidesAction(rawText: string): boolean {

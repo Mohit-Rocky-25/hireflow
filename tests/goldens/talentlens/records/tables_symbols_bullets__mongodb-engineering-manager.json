@@ -1,7 +1,7 @@
 {
   "resumeId": "tables_symbols_bullets",
   "roleId": "mongodb-engineering-manager",
-  "score": 4,
+  "score": 7,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -61,9 +61,9 @@
         "Go",
         "AWS"
       ],
-      "beforeScore": 4,
-      "afterScore": 8,
-      "delta": 4
+      "beforeScore": 7,
+      "afterScore": 20,
+      "delta": 13
     }
   ],
   "first3Rewrites": [

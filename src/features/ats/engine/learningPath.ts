@@ -3,6 +3,7 @@
 // Strict rule: Zero days, dates, deadlines or time estimates.
 // ============================================================
 
+import { showsResult } from '../v6/substance';
 import prerequisitesData from '../knowledge/prerequisites.json';
 import skillsData from '../knowledge/skills.json';
 import actionVerbsData from '../knowledge/action-verbs.json';
@@ -287,7 +288,7 @@ export function generateLearningPath(params: GenerateLearningPathParams): Learni
       if (bullet.hasWeakPhrase && !startsWeak && startsWithVerb) {
         // A weak phrase in the middle ("...; participated in a rotating schedule") does not hide the opener.
         suggestedVerb = original.split(/\s+/)[0];
-        weakness = bullet.hasMetric
+        weakness = bullet.hasMetric || showsResult(original)
           ? `"${bullet.weakPhrase}" in the middle hides your own part of that work. Say what you did there.`
           : `"${bullet.weakPhrase}" in the middle hides your own part, and there is no measured result.`;
       } else if (bullet.hasWeakPhrase) {
@@ -313,10 +314,10 @@ export function generateLearningPath(params: GenerateLearningPathParams): Learni
         suggestedVerb = original.split(/\s+/)[0];
         weakness = 'Says what you did but not what changed. Add a result you measured, if you have one.';
       }
-      const templateRewrite = bullet.hasMetric
-        ? `${rewritten} [optional: add scale only if measured, e.g. [N] users or [X%]].`
+      const templateRewrite = bullet.hasMetric || showsResult(original)
+        ? `${rewritten} [optional: add scale only if measured, e.g. [N] users, or [before] to [after]].`
         : `${rewritten}, ${pickResultPrompt(original)}.`;
-      const structured = buildStructuredRewrite(original, { hasMetric: bullet.hasMetric, skillResults: params.skillResults });
+      const structured = buildStructuredRewrite(original, { hasMetric: bullet.hasMetric || showsResult(original), skillResults: params.skillResults });
       // Never show a "rewrite" that says the same thing as the original.
       if (normaliseBullet(structured.structuredRewrite) === normaliseBullet(original)) return null;
 

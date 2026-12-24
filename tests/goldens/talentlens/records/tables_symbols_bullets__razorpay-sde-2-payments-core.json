@@ -1,7 +1,7 @@
 {
   "resumeId": "tables_symbols_bullets",
   "roleId": "razorpay-sde-2-payments-core",
-  "score": 12,
+  "score": 18,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -54,9 +54,9 @@
         "Node.js",
         "Application Security"
       ],
-      "beforeScore": 12,
-      "afterScore": 12,
-      "delta": 0
+      "beforeScore": 18,
+      "afterScore": 21,
+      "delta": 3
     }
   ],
   "first3Rewrites": [

@@ -1,7 +1,7 @@
 {
   "resumeId": "mechanical_switcher",
   "roleId": "databricks-delivery-solutions-architect",
-  "score": 58,
+  "score": 53,
   "band": "Moderate",
   "perSkill": [
     {
@@ -46,8 +46,8 @@
       "skills": [
         "System Design"
       ],
-      "beforeScore": 58,
-      "afterScore": 58,
+      "beforeScore": 53,
+      "afterScore": 53,
       "delta": 0
     }
   ],

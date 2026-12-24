@@ -36,6 +36,8 @@ export interface RequirementRow {
   /** Display names of every option in an OR group, in post order; absent for a single skill. */
   options?: string[];
   level: EvidenceLevel;
+  /** Project rows: how much real work the project shows, 0 to 4. Absent when it could not be read. */
+  projectDepth?: number;
   /** Verbatim resume line backing the level; null when missing. */
   resumeQuote: string | null;
   source: 'rules' | 'ai_verified';
@@ -67,6 +69,7 @@ export interface QualityCheck {
     | 'length'
     | 'action_verbs'
     | 'measured_results'
+    | 'project_substance'
     | 'skills_used'
     | 'boilerplate';
   label: string;

@@ -162,16 +162,17 @@ describe('V6 numbers are the same on screen, in saved scans and in downloads', (
 describe('landing page sample report', () => {
   it('matches real V6 output for eval pair 07 (rules only)', () => {
     const v6 = v6For('07');
-    expect(v6.fit.value).toBe(41);
-    expect(v6.fit.grade).toBe('C');
-    expect(v6.summary).toMatch(/^Shows 4 of 6 Required items/);
+    // 41 until the engine learned everyday wording: "split test", "wrote queries against the orders database".
+    expect(v6.fit.value).toBe(84);
+    expect(v6.fit.grade).toBe('A');
+    expect(v6.summary).toMatch(/^Shows 6 of 6 Required items/);
     const level = (id: string) => v6.requirements.find((r) => r.skillIds.includes(id))?.level;
     expect(level('python')).toBe('work');
-    expect(level('a_b_testing')).toBe('missing');
-    expect(v6.requirements.find((r) => r.skillIds.includes('tableau') || r.skillIds.includes('power_bi'))?.level).toBe('listed');
+    expect(level('a_b_testing')).toBe('work');
+    expect(v6.requirements.find((r) => r.skillIds.includes('tableau') || r.skillIds.includes('power_bi'))?.level).toBe('project');
     const landing = fs.readFileSync(path.resolve(__dirname, '../../../src/features/landing/LandingStory.tsx'), 'utf8');
-    expect(landing).toContain('<CountUp value={41}');
-    expect(landing).toContain('Grade C');
+    expect(landing).toContain('<CountUp value={84}');
+    expect(landing).toContain('Grade A');
   });
 });
 

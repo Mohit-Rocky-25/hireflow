@@ -1,7 +1,7 @@
 {
   "resumeId": "mern_student",
   "roleId": "mongodb-engineering-manager",
-  "score": 17,
+  "score": 14,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -66,25 +66,25 @@
       "skills": [
         "System Design"
       ],
-      "beforeScore": 17,
-      "afterScore": 17,
+      "beforeScore": 14,
+      "afterScore": 14,
       "delta": 0
     },
     {
       "skills": [
         "Go"
       ],
-      "beforeScore": 17,
-      "afterScore": 21,
+      "beforeScore": 14,
+      "afterScore": 18,
       "delta": 4
     },
     {
       "skills": [
         "Java"
       ],
-      "beforeScore": 21,
-      "afterScore": 24,
-      "delta": 3
+      "beforeScore": 18,
+      "afterScore": 22,
+      "delta": 4
     }
   ],
   "first3Rewrites": [

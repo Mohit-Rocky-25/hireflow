@@ -18,5 +18,8 @@ export const PRACTICE_PHRASES: ReadonlyArray<{ id: string; re: RegExp }> = [
   { id: 'sales', re: /\b(?:exceed|met|achiev|surpass)\w*\s+(?:\w+\s+|\d+%?\s+){0,4}(?:sales\s+)?(?:targets?|quotas?)\b(?=.*\b(?:sales|revenue|quota|clients?|accounts?|customers?)\b)/gi },
   { id: 'patient_care', re: /\b(?:car(?:ed|ing)\s+for|treat(?:ed|ing)|attend(?:ed|ing)(?:\s+to)?)\s+(?:\w+\s+|\d+\+?\s+){0,4}patients\b/gi },
   { id: 'cloud_cost_optimization', re: /\bcost\s+(?:optimi[sz]ation|reduction|control)\s+(?:on|in|of|for)\s+(?:aws|azure|gcp|cloud)\b|\b(?:aws|azure|gcp|cloud)\s+(?:bills?|costs?|spend(?:ing)?)\b/gi },
+  // "Next" and "Spring" alone are the frameworks only beside their own ecosystem or when something is made with them.
+  { id: 'next_js', re: /(?<=\b(?:built|made|developed|created|coded|wrote)\b[^.;]{0,80}\b(?:in|using|with)\s)Next(?=\s+(?:to|for|and|with)\b|\s*[,.;)]|\s*$)|(?<=\b(?:React(?:\.?js)?|TypeScript|Node(?:\.?js)?|Tailwind(?:\s+CSS)?)\s*(?:,|\/|&|\band)\s*)Next(?=\s*(?:[,/&)]|$|and\b))/g },
+  { id: 'spring_framework', re: /(?<=\b(?:used|using)\s|\b(?:built|made|developed|created|coded|wrote)\b[^.;]{0,80}\b(?:in|with)\s|\b(?:experience|knowledge|proficien\w*|expertise|familiarity|exposure)\s(?:in|with|of|to)\s)Spring(?=\s+(?:to|for|and|with)\b|\s*[,.;)]|\s*$)|(?<=\b(?:Java(?:\s\d+)?|Hibernate|JPA|J2EE|Core\sJava)\s*(?:,|\/|&|\band)\s*)Spring(?=\s*(?:[,/&).]|$|and\b))|(?<=^[\s\-*•]*)Spring(?=\s*(?:$|,\s*(?:Java|Hibernate|JPA|Maven|JUnit)|\/\s*Hibernate|(?:and|&)\s*Hibernate))/g },
   { id: 'r', re: /(?<=\b(?:little|basic|some|in|using|with)\s)R(?=\s*(?:[.,;]|$|programming|scripts?|studio))/g },
 ];

@@ -84,16 +84,16 @@
         "Concurrency"
       ],
       "beforeScore": 3,
-      "afterScore": 15,
-      "delta": 12
+      "afterScore": 20,
+      "delta": 17
     },
     {
       "skills": [
         "System Design"
       ],
-      "beforeScore": 15,
-      "afterScore": 28,
-      "delta": 13
+      "beforeScore": 20,
+      "afterScore": 27,
+      "delta": 7
     }
   ],
   "first3Rewrites": [

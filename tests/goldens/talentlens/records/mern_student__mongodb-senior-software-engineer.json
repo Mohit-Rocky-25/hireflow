@@ -1,7 +1,7 @@
 {
   "resumeId": "mern_student",
   "roleId": "mongodb-senior-software-engineer",
-  "score": 16,
+  "score": 14,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -80,24 +80,24 @@
         "TypeScript",
         "Concurrency"
       ],
-      "beforeScore": 16,
-      "afterScore": 16,
+      "beforeScore": 14,
+      "afterScore": 14,
       "delta": 0
     },
     {
       "skills": [
         "Java"
       ],
-      "beforeScore": 16,
-      "afterScore": 18,
-      "delta": 2
+      "beforeScore": 14,
+      "afterScore": 17,
+      "delta": 3
     },
     {
       "skills": [
         "DevOps & CI/CD"
       ],
-      "beforeScore": 18,
-      "afterScore": 18,
+      "beforeScore": 17,
+      "afterScore": 17,
       "delta": 0
     }
   ],

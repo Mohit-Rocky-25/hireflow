@@ -1,7 +1,7 @@
 {
   "resumeId": "ece_student",
   "roleId": "coinbase-senior-machine-learning-engineer",
-  "score": 8,
+  "score": 14,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -60,16 +60,16 @@
         "AWS",
         "Machine Learning"
       ],
-      "beforeScore": 8,
-      "afterScore": 16,
-      "delta": 8
+      "beforeScore": 14,
+      "afterScore": 21,
+      "delta": 7
     },
     {
       "skills": [
         "Application Security"
       ],
-      "beforeScore": 16,
-      "afterScore": 16,
+      "beforeScore": 21,
+      "afterScore": 21,
       "delta": 0
     }
   ],

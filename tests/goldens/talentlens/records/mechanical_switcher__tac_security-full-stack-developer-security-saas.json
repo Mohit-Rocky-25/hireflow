@@ -1,7 +1,7 @@
 {
   "resumeId": "mechanical_switcher",
   "roleId": "tac_security-full-stack-developer-security-saas",
-  "score": 29,
+  "score": 24,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -48,8 +48,8 @@
         "TypeScript",
         "Node.js"
       ],
-      "beforeScore": 29,
-      "afterScore": 33,
+      "beforeScore": 24,
+      "afterScore": 28,
       "delta": 4
     }
   ],

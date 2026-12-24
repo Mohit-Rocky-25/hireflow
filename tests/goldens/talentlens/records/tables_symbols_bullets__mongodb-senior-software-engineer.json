@@ -1,7 +1,7 @@
 {
   "resumeId": "tables_symbols_bullets",
   "roleId": "mongodb-senior-software-engineer",
-  "score": 5,
+  "score": 21,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -87,25 +87,25 @@
         "TypeScript",
         "Concurrency"
       ],
-      "beforeScore": 5,
-      "afterScore": 5,
+      "beforeScore": 21,
+      "afterScore": 21,
       "delta": 0
     },
     {
       "skills": [
         "React"
       ],
-      "beforeScore": 5,
-      "afterScore": 5,
-      "delta": 0
+      "beforeScore": 21,
+      "afterScore": 23,
+      "delta": 2
     },
     {
       "skills": [
         "AWS"
       ],
-      "beforeScore": 5,
-      "afterScore": 5,
-      "delta": 0
+      "beforeScore": 23,
+      "afterScore": 24,
+      "delta": 1
     }
   ],
   "first3Rewrites": [

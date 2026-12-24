@@ -87,23 +87,23 @@
         "React"
       ],
       "beforeScore": 36,
-      "afterScore": 38,
-      "delta": 2
+      "afterScore": 40,
+      "delta": 4
     },
     {
       "skills": [
         "AWS"
       ],
-      "beforeScore": 38,
-      "afterScore": 38,
-      "delta": 0
+      "beforeScore": 40,
+      "afterScore": 41,
+      "delta": 1
     },
     {
       "skills": [
         "DevOps & CI/CD"
       ],
-      "beforeScore": 38,
-      "afterScore": 38,
+      "beforeScore": 41,
+      "afterScore": 41,
       "delta": 0
     }
   ],

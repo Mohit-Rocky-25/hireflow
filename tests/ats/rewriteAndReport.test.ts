@@ -15,7 +15,7 @@ describe('Deterministic bullet rewriter', () => {
     const r = buildStructuredRewrite('Responsible for developing REST APIs for the college fest app using Postgres.', { hasMetric: false, skillResults: jdSkills });
     expect(r.structuredRewrite.startsWith('Developed REST APIs for the college fest app using PostgreSQL')).toBe(true);
     expect(r.keywordSwaps).toEqual([{ from: 'Postgres', to: 'PostgreSQL' }]);
-    expect(r.structuredRewrite).toMatch(/\[X%\]/);
+    expect(r.structuredRewrite).toMatch(/\[(?:X%|before)\]/);
   });
 
   it('never claims sole ownership for assisted work unless marked "only if true"', () => {

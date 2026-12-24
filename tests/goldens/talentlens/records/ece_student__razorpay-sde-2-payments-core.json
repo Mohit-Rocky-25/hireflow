@@ -1,7 +1,7 @@
 {
   "resumeId": "ece_student",
   "roleId": "razorpay-sde-2-payments-core",
-  "score": 31,
+  "score": 23,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -52,16 +52,16 @@
         "Node.js",
         "Databases & SQL"
       ],
-      "beforeScore": 31,
-      "afterScore": 31,
-      "delta": 0
+      "beforeScore": 23,
+      "afterScore": 27,
+      "delta": 4
     },
     {
       "skills": [
         "Application Security"
       ],
-      "beforeScore": 31,
-      "afterScore": 31,
+      "beforeScore": 27,
+      "afterScore": 27,
       "delta": 0
     }
   ],

@@ -1,7 +1,7 @@
 {
   "resumeId": "minimal_thin",
   "roleId": "google-frontend-engineer",
-  "score": 16,
+  "score": 13,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -52,8 +52,8 @@
         "React",
         "TypeScript"
       ],
-      "beforeScore": 16,
-      "afterScore": 20,
+      "beforeScore": 13,
+      "afterScore": 17,
       "delta": 4
     }
   ],

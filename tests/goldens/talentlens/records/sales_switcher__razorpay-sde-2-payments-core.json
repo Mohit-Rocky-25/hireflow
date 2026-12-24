@@ -1,8 +1,8 @@
 {
   "resumeId": "sales_switcher",
   "roleId": "razorpay-sde-2-payments-core",
-  "score": 33,
-  "band": "Not Ready",
+  "score": 42,
+  "band": "Developing",
   "perSkill": [
     {
       "id": "nodejs",
@@ -54,9 +54,9 @@
         "Node.js",
         "Application Security"
       ],
-      "beforeScore": 33,
-      "afterScore": 39,
-      "delta": 6
+      "beforeScore": 42,
+      "afterScore": 47,
+      "delta": 5
     }
   ],
   "first3Rewrites": [

@@ -1,0 +1,222 @@
+// ============================================================
+// ATS Resume Roaster V6 — what each resume line is.
+// Headings alone cannot say this: a third of plain student resumes have none, others write "What I did
+// at Nagpal Cycle Parts" or put a project under Education. Each line is read in its place: under a job,
+// under a project, or as a plain list. Sections the resume names clearly keep their meaning.
+// ============================================================
+
+import type { ParsedSection } from '../engine/types';
+
+export type LineKind = 'work' | 'project' | 'listed';
+
+export interface ReadLine {
+  line: string;
+  /** The section it was found in. */
+  section: string;
+  kind: LineKind;
+  /** Project lines only: the lines of one project share a number. */
+  block?: number;
+}
+
+const WORK_TYPES = new Set(['experience', 'internship', 'internships', 'work', 'employment']);
+const PROJECT_TYPES = new Set(['projects', 'project', 'achievements', 'research', 'publications']);
+
+export function kindOfSection(section: string): LineKind {
+  const s = (section || '').toLowerCase();
+  return WORK_TYPES.has(s) ? 'work' : PROJECT_TYPES.has(s) ? 'project' : 'listed';
+}
+
+const LABEL_END = String.raw`(?=\s*(?:[:|]|\s[-\u2013\u2014]\s|$|\(|\d+\s*[:.)-]))`;
+/** "Tools: ...", "Skills", "Subjects done: ...", "Hobby: ...": what follows is a list, not work. */
+const LIST_LABEL = new RegExp(
+  String.raw`^(?:(?:my|key|other|extra|basic|technical|computer|software|programming|known|main|paper|course\s+and)\s+){0,3}(?:skills?(?:\s+(?:list|set))?|tools?|softwares?|languages?|technolog(?:y|ies)|computer|technical|stack|subjects?(?:\s+(?:done|studied|liked))?|interests?|hobb(?:y|ies)|certificates?(?:\s+and\s+\w+)?|certifications?|courses?|coursework|licen[cs]es?|activit(?:y|ies)|sports?|extra|other(?:\s+(?:things?|information))?|additional|personal|declaration|strengths?|education|stud(?:y|ies)|qualifications?|(?:things|tools|software)\s+i\s+(?:can\s+)?(?:use|know)|(?:what|why|how)\s+i\s+(?!did|made|built|do\b|have\s+(?:done|built|made))[^:|]{0,40}|career\s+(?:aim|goal|objective)|objective|aim|looking\s+for|applying\s+for|notes?\s+(?:for|to)\s+[^:|]{0,24})` + LABEL_END,
+  'i'
+);
+/** "Final year project:", "Mini project - ...", "Sem 5 mini project:", "M.Tech thesis", "What I built at college". */
+const PROJECT_LABEL = new RegExp(
+  String.raw`^(?:(?:my|main|mini|major|minor|small|side|own|self|personal|course|college|academic|training|degree|diploma|summer|group|team|lab|semester|final|last|third|second|first|previous|other|[1-8](?:st|nd|rd|th)|year|sem(?:ester)?\s*\d|b\.?\s?tech|b\.?\s?e\.?|b\.?\s?sc|m\.?\s?tech|m\.?\s?sc|m\.?\s?e\.?|mca|bca|polytechnic)[\s-]+){0,5}(?:projects?(?:\s+(?:work|for\s+\w+|in\s+\w+(?:\s+\w+)?|of\s+\w+(?:\s+\w+)?))?|thesis|dissertation|own\s+work(?:\s+[^:|]{0,24})?|(?:what|things|stuff)\s+i(?:'ve|\s+have)?\s+(?:built|made)(?:\s+[^:|]{0,24})?)` + LABEL_END,
+  'i'
+);
+const YEAR_LABEL = /^(?:final|last|third|second|first|pre[\s-]?final|[1-8](?:st|nd|rd|th))[\s-](?:year|sem(?:ester)?)\s*[:|-]\s*\S/i;
+/** "Internship | Metro rail depot", "Industrial training:", "Present job", "What I did at ...". */
+const WORK_LABEL = new RegExp(
+  String.raw`^(?:(?:my|present|current|previous|earlier|last|first|summer|winter|industrial|implant|in[\s-]?plant|vocational|field|site|practical|paid|part[\s-]?time|other|\d+[\s-](?:weeks?|months?))[\s-]+){0,3}(?:internships?|training|traineeship|apprentice(?:ship)?|jobs?(?:\s+before)?|work(?:ing)?(?:\s+experience)?|experience|employment|freelanc(?:e|ing)|before\s+this|earlier|what\s+i\s+(?:did|do|have\s+done)(?:\s+(?:at|in|for)\s+[^:|]{0,60})?|where\s+i\s+work(?:ed)?)` + LABEL_END,
+  'i'
+);
+
+const JOB_TITLE =
+  /\b(?:engineer|developer|programmer|analyst|manager|consultant|administrator|architect|designer|draughtsman|draftsman|scientist|chemist|tester|intern|trainee|apprentice|associate|assistant|executive|officer|lead(?:er)?|specialist|technician|mechanic|fitter|welder|electrician|machinist|turner|operator|supervisor|foreman|surveyor|inspector|planner|coordinator|clerk|researcher|fellow|teacher|tutor|helper|contractor|in[\s-]charge|guide|driver|derrickman|roustabout|welder|coder|freelancer|support)\b/i;
+const SPAN_OF_TIME =
+  /(?:\b(?:19|20)\d{2}|'\d{2})\s*(?:[-\u2013\u2014]|to|till)\s*(?:[a-z]{3,9}\.?\s*)?(?:(?:19|20)\d{2}|'\d{2}|present|current|now|date|today|ongoing)\b|\b(?:since|from)\s+(?:[a-z]{3,9}\.?\s+)?(?:19|20)\d{2}\b|\b(?:\d+(?:\.\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|twelve)\s*\+?\s*(?:years?|yrs?|months?|weeks?)\b/i;
+const DEGREE =
+  /\b(?:b\.?\s?tech|b\.?\s?e\b|m\.?\s?tech|bachelor|master\s+of|b\.?\s?sc|m\.?\s?sc|bca|mca|mba|b\.?\s?com|diploma|cgpa|sgpa|hsc|ssc|class\s+(?:10|12|x|xii)|10th|12th|percent(?:age)?\s+in|board)\b/i;
+/** Wants, plans and introductions say nothing about what was done. */
+const NOT_DONE =
+  /^(?:looking|seeking|searching|want|wanting|hoping|interested|passionate|ready|willing|open|available|objective|to\s+(?:work|get|obtain|join|become|secure))\b|\b(?:seeking|looking\s+for|i\s+(?:want|wish|hope|like\s+to|would\s+like|am\s+(?:looking|seeking|ready|interested|passionate)|can\s+(?:independently\s+|also\s+)?(?:build|handle|work|design|develop|implement|set|join|do|read|manage|lead)))\b|\b(?:member|secretary|president|volunteer)\s+of\b|\buser\s+group\b|\bweak\s+points?\b/i;
+
+const PLAIN_VERBS =
+  'built|made|wrote|drew|ran|found|led|took|kept|set|cut|gave|did|got|put|cast|taught|sent|held|broke|brought|chose|grew|swept|shot|bent|read|went|saw|sold|bought|fed|laid|won|wound|spun';
+const NOT_VERBS = 'embedded|advanced|applied|based|certified|limited|distributed|integrated|automated|unmanned|reinforced|prestressed|need|speed|feed|seed|shed|weed|related|united|interested|experienced|skilled|dedicated|motivated|detailed|hundred|coloured|finned|armoured|indeed|breed|exceed|proceed|succeed|expected|required|preferred|aided';
+const PAST_ACTION = new RegExp(String.raw`\b(?:(?!(?:${NOT_VERBS})\b)[a-z]{2,}ed|${PLAIN_VERBS})\b`, 'i');
+const PRESENT_ACTION =
+  /^(?:own|run|write|make|check|test|prepare|maintain|design|draw|program|read|take|do|keep|handle|update|install|repair|operate|calibrate|measure|inspect|monitor|build|review|plan|lead|link|release|set|train|teach|support|prove|issue|track|log|sample|tune|debug|develop|deploy|manage|daily|weekly)\b/i;
+const FIRST_PERSON = /\b(?:i|we)\s+(?:also\s+|now\s+|then\s+|only\s+|first\s+|mostly\s+|am\s+|have\s+|had\s+|was\s+)?[a-z]{2,}/i;
+/** Exam results, awards and finished courses are written with verbs too. */
+const RESULT_LINE = /^(?:completed|finished|passed|scored|secured|ranked|qualified|awarded|certified|graduated|attended|participated|selected|cleared|won|elected)\b/i;
+const MIN_ACTION_WORDS = 5;
+
+/** The line says something was done: "Traced a panel drawing", "I check fit up of nozzle and shell". */
+export function saysWhatWasDone(line: string): boolean {
+  if (line.split(/\s+/).length < MIN_ACTION_WORDS || NOT_DONE.test(line) || RESULT_LINE.test(line)) return false;
+  return PAST_ACTION.test(line) || PRESENT_ACTION.test(line) || FIRST_PERSON.test(line);
+}
+
+/** "I know C, Python", "Knows MS Excel", "Embedded C | 90%": a claim to know, not a use. */
+const KNOWS = /^(?:i\s+)?(?:also\s+)?(?:knows?|can\s+use|familiar\s+with|good\s+(?:at|in|with)|aware\s+of)\b/i;
+const RATING = /^[|\s]*[^|]{2,30}[|:\s-]+\d{1,3}\s?%\s*\|?$/;
+/** "I take measurement every 15 day": a routine is a job, whatever stands above it. */
+const ROUTINE = /\b(?:every|each)\s+(?:\w+\s+)?(?:day|week|month|shift|morning|evening|night|hour|batch)\b|\b(?:daily|weekly|monthly)\b|\bcompany\s+project\b/i;
+/** "Lab analyst 4 years in pharma QC", even on the line that also gives the degree. */
+const TITLE_WITH_TIME = new RegExp(String.raw`${JOB_TITLE.source.slice(0, -2)}s?\b[^.\n]{0,45}?\b\d+(?:\.\d+)?\s*\+?\s*(?:years?|yrs?|months?|weeks?)\b|\b(?:worked|working)\s+(?:for\s+)?\d+\s+(?:years?|months?|weeks?)\b|\b\d+\s+(?:years?|months?)\s+(?:as|in)\s+an?\b`, 'i');
+const ORGANISATION = /\b(?:company|firm|plant|factory|unit|works|workshop|mill|yard|depot|laboratory|lab|hospital|services|industries|agency|shop)\b/i;
+const MONTHS_SPAN = /\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s*(?:\d{4})?\s*(?:[-\u2013\u2014]|to|till)\s*(?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*|present|now)\b/i;
+
+/** "MATLAB, Proteus, Excel" or "ARM | RTOS | CAN": short pieces and no verb. */
+function looksLikeList(line: string): boolean {
+  // "Installation and administration of Windows Server, DNS, DHCP, Linux" is work written as a noun.
+  if (/\b(?:installation|configuration|administration|maintenance|testing|development|implementation|support|commissioning|calibration|preparation|operation)\s+(?:of|for)\b|^(?:working|worked|using|hands[\s-]on)\b/i.test(line)) return false;
+  const body = line.replace(/^[^:|]{1,30}[:|]/, '');
+  const parts = body.split(/[,|;/*\u2022]/).map((p) => p.trim()).filter(Boolean);
+  if (parts.length === 2 && body.split(/\s+/).length <= 5) return true;
+  if (parts.length < 3) return false;
+  const words = body.split(/\s+/).length;
+  return words / parts.length <= 3 && !FIRST_PERSON.test(body);
+}
+
+/** An all-capitals line of its own opens a new part of the page. */
+const isShortHeading = (raw: string, line: string) =>
+  line.length <= 60 && line.split(/\s+/).length <= 9 && !/[.,;]$/.test(line) && !/^\s*[-*\u2022]/.test(raw) && /^[A-Z][A-Z0-9\s&/'(),.:-]+$/.test(line);
+
+const PLACE_OF_WORK = /\b(?:weeks?|months?|plant|factory|substation|site|workshop|depot|company|industry|training|works?|mill|refinery|laborator(?:y|ies))\b/i;
+
+/** Inside a job, "Project: Billing portal" is part of that job; only a student's own project is not. */
+const STUDENT_PROJECT = /^(?:my\s+)?(?:final|college|academic|course|degree|diploma|mini|semester|sem\b|b\.?\s?(?:tech|e|sc)\b|m\.?\s?(?:tech|e|sc)\b|mca|bca|thesis|dissertation|personal|own)/i;
+
+/** Under a project or a job, "Tools: Java" is its stack; "Interests: ..." and "Software: ..." are the resume's own lists. */
+const STACK_LABEL = /^(?:(?:my|key|used|development|working|operating)\s+)?(?:tools?|technolog(?:y|ies)|(?:tech(?:nology)?\s+)?stack|environment|languages?)\b/i;
+
+export function readResumeLines(sections: ParsedSection[]): ReadLine[] {
+  const out: ReadLine[] = [];
+  let looseWork = false;
+  for (const sec of sections) {
+    const named = kindOfSection(sec.type);
+    const trusted = WORK_TYPES.has(sec.type) || PROJECT_TYPES.has(sec.type);
+    const isSkills = sec.type === 'skills';
+    const isSummary = sec.type === 'summary';
+    const loose = sec.type === 'header' || sec.type === 'unknown';
+    let now: LineKind = named;
+    /** What the block so far has been about, in a section that does not say. */
+    let run: LineKind = 'listed';
+    for (const raw of (sec.content || '').split(/\r?\n/)) {
+      const numbered = /^\s*(?:\(?\d{1,2}[.)]|[-*\u2022])\s/.test(raw);
+      const line = raw.replace(/^[\s\-*\u2022\u25aa\u25cf\u25e6+>#^~.]+(?=[^\s])/, '').trim();
+      if (line.length < 2) continue;
+      const push = (kind: LineKind) => out.push({ line, section: sec.type, kind });
+      const alone = !/[:|]\s*\S/.test(line);
+
+      if (KNOWS.test(line) || RATING.test(line)) { push('listed'); continue; }
+      if (LIST_LABEL.test(line)) {
+        if (trusted && !alone) { push(STACK_LABEL.test(line) ? now : 'listed'); continue; }
+        // "Hobby: pen plotter with stepper motors, first it lost steps, slower start fixed it".
+        if (!alone && !isSkills && saysWhatWasDone(line.replace(/^[^:|]*[:|]\s*/, ''))) { push('project'); continue; }
+        if (alone) now = 'listed';
+        run = 'listed';
+        push('listed');
+        continue;
+      }
+      if (PROJECT_LABEL.test(line) || (!trusted && YEAR_LABEL.test(line))) {
+        if (named === 'work' && !STUDENT_PROJECT.test(line)) { push(now); continue; }
+        now = 'project';
+        push('project');
+        continue;
+      }
+      if (WORK_LABEL.test(line)) {
+        if (sec.type === 'projects' && !alone) { push(now); continue; }
+        now = 'work';
+        looseWork ||= loose;
+        push('work');
+        continue;
+      }
+      // A job written under Projects: "Design services company, Mangaluru, June to July 2026".
+      if (sec.type === 'projects' && line.length < 110 && (MONTHS_SPAN.test(line) || TITLE_WITH_TIME.test(line)) && (ORGANISATION.test(line) || JOB_TITLE.test(line)) && !/\bprojects?\b/i.test(line)) {
+        now = MONTHS_SPAN.test(line) && !saysWhatWasDone(line) ? 'work' : now;
+        push('work');
+        continue;
+      }
+      // Tools listed under a job or a project with nothing said about them are still only a list.
+      if (trusted) { push(!STACK_LABEL.test(line) && !/^[A-Z][^|:,]{2,60}\s*[|:]/.test(line) && looksLikeList(line) && line.split(/[,|]/).length >= 4 && !saysWhatWasDone(line) ? 'listed' : now); continue; }
+
+      const student = /\bstudent\b|\bfresher\b/i.test(line);
+      const jobLine =
+        !isSkills && !isSummary && !NOT_DONE.test(line) && !student &&
+        ((TITLE_WITH_TIME.test(line) && !/\bcourse\b/i.test(line)) || (JOB_TITLE.test(line) && SPAN_OF_TIME.test(line) && !DEGREE.test(line)) || (ORGANISATION.test(line) && MONTHS_SPAN.test(line)));
+      if (jobLine) {
+        now = 'work';
+        looseWork ||= loose;
+        push('work');
+        continue;
+      }
+      if (isShortHeading(raw, line)) {
+        now = named;
+        run = 'listed';
+        push('listed');
+        continue;
+      }
+      if (DEGREE.test(line) && !saysWhatWasDone(line.replace(/^[^,:]*[,:]/, ''))) { push('listed'); continue; }
+      if (NOT_DONE.test(line) || looksLikeList(line)) { push('listed'); continue; }
+      if (ROUTINE.test(line) && !isSkills && saysWhatWasDone(line)) { run = 'work'; push('work'); continue; }
+      if (now !== 'listed') { push(now); continue; }
+      if (isSkills) { push('listed'); continue; }
+      const done = isSummary || sec.type === 'header' ? PAST_ACTION.test(line) && saysWhatWasDone(line) : saysWhatWasDone(line);
+      if (done) {
+        run = (loose && looseWork) || (PLACE_OF_WORK.test(line) && SPAN_OF_TIME.test(line)) ? 'work' : 'project';
+        push(run);
+        continue;
+      }
+      // "1. Tank level network. Three LoRa nodes on our street, pressure sensors, deep sleep at 21 uA."
+      const words = line.split(/\s+/).length;
+      if (loose && numbered && words >= 10) run = looseWork ? 'work' : 'project';
+      push(words >= 5 ? run : 'listed');
+    }
+  }
+  return numberProjects(out);
+}
+
+const MAX_TITLE_WORDS = 14;
+
+/** Groups project lines: a short line that reports nothing done, after lines that do, opens the next project. */
+function numberProjects(lines: ReadLine[]): ReadLine[] {
+  let block = 0;
+  let prev: ReadLine | null = null;
+  let reported = false;
+  for (const l of lines) {
+    if (l.kind === 'project') {
+      const title = l.line.split(/\s+/).length <= MAX_TITLE_WORDS && !saysWhatWasDone(l.line);
+      if (!prev || prev.kind !== 'project' || prev.section !== l.section || PROJECT_LABEL.test(l.line) || (title && reported)) {
+        block++;
+        reported = false;
+      }
+      if (!title) reported = true;
+      l.block = block;
+    }
+    prev = l;
+  }
+  return lines;
+}
+
+/** Each project of the resume with all its lines. */
+export function projectTexts(lines: ReadLine[]): Map<number, string> {
+  const out = new Map<number, string>();
+  for (const l of lines) if (l.block !== undefined) out.set(l.block, out.has(l.block) ? `${out.get(l.block)}\n${l.line}` : l.line);
+  return out;
+}

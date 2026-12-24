@@ -7483,7 +7483,7 @@
               "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
               "Too brief (11 words; 12–28 recommended) — expand on the architectural context and result"
             ],
-            "suggestedRewrite": "Built automated reconciliation pipeline verifying end-of-day balances across payment gateway webhooks, [result: e.g. cut build or deploy time by [X%] or ran [N] services, only if measured].",
+            "suggestedRewrite": "Built automated reconciliation pipeline verifying end-of-day balances across payment gateway webhooks, [result: e.g. cut build or deploy time from [before] to [after] or ran [N] services, only if measured].",
             "rewritePlaceholders": [
               "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
               "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
@@ -7501,7 +7501,7 @@
             "issues": [
               "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)"
             ],
-            "suggestedRewrite": "Implemented leader election, log replication, and heartbeat fault-detection protocol adhering to Raft specification, [result: e.g. handled [N] alerts or cases, or cut triage or response time by [X%], only if measured].",
+            "suggestedRewrite": "Implemented leader election, log replication, and heartbeat fault-detection protocol adhering to Raft specification, [result: e.g. handled [N] alerts or cases, or cut triage or response time from [before] to [after], only if measured].",
             "rewritePlaceholders": [
               "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
               "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
@@ -7548,7 +7548,7 @@
             "issues": [
               "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)"
             ],
-            "suggestedRewrite": "Developed client-side ATS scoring engine performing deterministic regex parsing and skill extraction, [result: e.g. brought in [N] leads or grew conversions by [X%], only if measured].",
+            "suggestedRewrite": "Developed client-side ATS scoring engine performing deterministic regex parsing and skill extraction, [result: e.g. brought in [N] leads or grew conversions from [before] to [after], only if measured].",
             "rewritePlaceholders": [
               "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
               "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
@@ -7566,7 +7566,7 @@
             "issues": [
               "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)"
             ],
-            "suggestedRewrite": "Engineered multi-column PDF layout boundary detection to preserve reading order of candidate metadata, [result: e.g. handled [N] alerts or cases, or cut triage or response time by [X%], only if measured].",
+            "suggestedRewrite": "Engineered multi-column PDF layout boundary detection to preserve reading order of candidate metadata, [result: e.g. handled [N] alerts or cases, or cut triage or response time from [before] to [after], only if measured].",
             "rewritePlaceholders": [
               "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
               "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
@@ -7584,7 +7584,7 @@
             "issues": [
               "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)"
             ],
-            "suggestedRewrite": "Automated client-side performance audits achieving 100/100 Lighthouse score with zero external telemetry, [result: e.g. brought in [N] leads or grew conversions by [X%], only if measured].",
+            "suggestedRewrite": "Automated client-side performance audits achieving 100/100 Lighthouse score with zero external telemetry, [result: e.g. brought in [N] leads or grew conversions from [before] to [after], only if measured].",
             "rewritePlaceholders": [
               "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
               "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
@@ -8002,7 +8002,7 @@
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
             "fitStatus": "Potential fit with evidence gaps · Grade C · Required shown 6/9",
-            "score": 42
+            "score": 41
           }
         ],
         "strongestEvidence": [
@@ -8762,15 +8762,15 @@
             "score": 40,
             "weakness": "Says what you did but not what changed. Add a result you measured, if you have one.",
             "suggestedVerb": "Built",
-            "templateRewrite": "Built automated reconciliation pipeline verifying end-of-day balances across payment gateway webhooks, [result: e.g. cut build or deploy time by [X%] or ran [N] services, only if measured].",
+            "templateRewrite": "Built automated reconciliation pipeline verifying end-of-day balances across payment gateway webhooks, [result: e.g. cut build or deploy time from [before] to [after] or ran [N] services, only if measured].",
             "placeholders": [
               "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
               "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
             ],
-            "structuredRewrite": "Built automated reconciliation pipeline verifying end-of-day balances across payment gateway webhooks, [result: e.g. cut build or deploy time by [X%] or ran [N] services, only if measured]",
+            "structuredRewrite": "Built automated reconciliation pipeline verifying end-of-day balances across payment gateway webhooks, [result: e.g. cut build or deploy time from [before] to [after] or ran [N] services, only if measured]",
             "issues": [
               "Names no tool or method from the job description, so it adds no keyword match.",
-              "No measured result. Recruiters skim for numbers."
+              "Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help."
             ],
             "keywordSwaps": [],
             "toolHints": []
@@ -8780,15 +8780,15 @@
             "score": 45,
             "weakness": "Says what you did but not what changed. Add a result you measured, if you have one.",
             "suggestedVerb": "Implemented",
-            "templateRewrite": "Implemented leader election, log replication, and heartbeat fault-detection protocol adhering to Raft specification, [result: e.g. handled [N] alerts or cases, or cut triage or response time by [X%], only if measured].",
+            "templateRewrite": "Implemented leader election, log replication, and heartbeat fault-detection protocol adhering to Raft specification, [result: e.g. handled [N] alerts or cases, or cut triage or response time from [before] to [after], only if measured].",
             "placeholders": [
               "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
               "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
             ],
-            "structuredRewrite": "Implemented leader election, log replication, and heartbeat fault-detection protocol adhering to Raft specification, [result: e.g. handled [N] alerts or cases, or cut triage or response time by [X%], only if measured]",
+            "structuredRewrite": "Implemented leader election, log replication, and heartbeat fault-detection protocol adhering to Raft specification, [result: e.g. handled [N] alerts or cases, or cut triage or response time from [before] to [after], only if measured]",
             "issues": [
               "Names no tool or method from the job description, so it adds no keyword match.",
-              "No measured result. Recruiters skim for numbers."
+              "Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help."
             ],
             "keywordSwaps": [],
             "toolHints": []
@@ -8805,7 +8805,7 @@
             ],
             "structuredRewrite": "Containerized deployment using Docker and wrote end-to-end chaos testing harnesses simulating network partitions, [result: e.g. raised coverage to [X%] or caught [N] bugs before release, only if measured]",
             "issues": [
-              "No measured result. Recruiters skim for numbers."
+              "Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help."
             ],
             "keywordSwaps": [],
             "toolHints": []
@@ -8815,14 +8815,14 @@
             "score": 45,
             "weakness": "Says what you did but not what changed. Add a result you measured, if you have one.",
             "suggestedVerb": "Developed",
-            "templateRewrite": "Developed client-side ATS scoring engine performing deterministic regex parsing and skill extraction, [result: e.g. brought in [N] leads or grew conversions by [X%], only if measured].",
+            "templateRewrite": "Developed client-side ATS scoring engine performing deterministic regex parsing and skill extraction, [result: e.g. brought in [N] leads or grew conversions from [before] to [after], only if measured].",
             "placeholders": [
               "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
               "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
             ],
-            "structuredRewrite": "Developed client-side ATS scoring engine performing deterministic regex parsing and skill extraction, [result: e.g. brought in [N] leads or grew conversions by [X%], only if measured]",
+            "structuredRewrite": "Developed client-side ATS scoring engine performing deterministic regex parsing and skill extraction, [result: e.g. brought in [N] leads or grew conversions from [before] to [after], only if measured]",
             "issues": [
-              "No measured result. Recruiters skim for numbers."
+              "Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help."
             ],
             "keywordSwaps": [],
             "toolHints": []
@@ -8832,15 +8832,15 @@
             "score": 45,
             "weakness": "Says what you did but not what changed. Add a result you measured, if you have one.",
             "suggestedVerb": "Engineered",
-            "templateRewrite": "Engineered multi-column PDF layout boundary detection to preserve reading order of candidate metadata, [result: e.g. handled [N] alerts or cases, or cut triage or response time by [X%], only if measured].",
+            "templateRewrite": "Engineered multi-column PDF layout boundary detection to preserve reading order of candidate metadata, [result: e.g. handled [N] alerts or cases, or cut triage or response time from [before] to [after], only if measured].",
             "placeholders": [
               "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
               "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
             ],
-            "structuredRewrite": "Engineered multi-column PDF layout boundary detection to preserve reading order of candidate metadata, [result: e.g. handled [N] alerts or cases, or cut triage or response time by [X%], only if measured]",
+            "structuredRewrite": "Engineered multi-column PDF layout boundary detection to preserve reading order of candidate metadata, [result: e.g. handled [N] alerts or cases, or cut triage or response time from [before] to [after], only if measured]",
             "issues": [
               "Names no tool or method from the job description, so it adds no keyword match.",
-              "No measured result. Recruiters skim for numbers."
+              "Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help."
             ],
             "keywordSwaps": [],
             "toolHints": []
@@ -8850,14 +8850,14 @@
             "score": 45,
             "weakness": "Says what you did but not what changed. Add a result you measured, if you have one.",
             "suggestedVerb": "Automated",
-            "templateRewrite": "Automated client-side performance audits achieving 100/100 Lighthouse score with zero external telemetry, [result: e.g. brought in [N] leads or grew conversions by [X%], only if measured].",
+            "templateRewrite": "Automated client-side performance audits achieving 100/100 Lighthouse score with zero external telemetry, [result: e.g. brought in [N] leads or grew conversions from [before] to [after], only if measured].",
             "placeholders": [
               "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
               "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
             ],
-            "structuredRewrite": "Automated client-side performance audits achieving 100/100 Lighthouse score with zero external telemetry, [result: e.g. brought in [N] leads or grew conversions by [X%], only if measured]",
+            "structuredRewrite": "Automated client-side performance audits achieving 100/100 Lighthouse score with zero external telemetry, [result: e.g. brought in [N] leads or grew conversions from [before] to [after], only if measured]",
             "issues": [
-              "No measured result. Recruiters skim for numbers."
+              "Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help."
             ],
             "keywordSwaps": [],
             "toolHints": []
@@ -8868,9 +8868,9 @@
         "modelVersion": "6.0.0-start",
         "calibrated": false,
         "fit": {
-          "value": 42,
-          "low": 42,
-          "high": 45,
+          "value": 41,
+          "low": 41,
+          "high": 44,
           "grade": "C",
           "notEligible": false,
           "withheld": false,
@@ -8878,9 +8878,9 @@
         },
         "guidance": "Significant gaps to address",
         "quality": {
-          "value": 87,
-          "low": 87,
-          "high": 87
+          "value": 80,
+          "low": 80,
+          "high": 80
         },
         "counts": {
           "required": {
@@ -9025,6 +9025,7 @@
             "level": "project",
             "resumeQuote": "Containerized deployment using Docker and wrote end-to-end chaos testing harnesses simulating network partitions.",
             "source": "rules",
+            "projectDepth": 1.1232846212305594,
             "unsure": false,
             "advice": [],
             "fix": null
@@ -9129,11 +9130,21 @@
             "id": "measured_results",
             "label": "Bullets with a measured result",
             "kind": "ratio",
-            "score": 0.3333333333333333,
-            "detail": "3 of 9 bullets.",
+            "score": 0.2222222222222222,
+            "detail": "2 of 9 bullets. 1 more gives a number that does not say what was measured or how.",
             "examples": [
-              "Built automated reconciliation pipeline verifying end-of-day balances across payment gateway webhooks.",
-              "Implemented leader election, log replication, and heartbeat fault-detection protocol adhering to Raft specification."
+              "Reduced PostgreSQL query latency by 38% through composite indexing and query plan restructuring.",
+              "Built automated reconciliation pipeline verifying end-of-day balances across payment gateway webhooks."
+            ]
+          },
+          {
+            "id": "project_substance",
+            "label": "Projects that show real work",
+            "kind": "ratio",
+            "score": 0.281856740967112,
+            "detail": "0 of 3 projects say what the problem was, what you did and how you checked it. Weakest one: the resume does not show how it was checked. Say what you compared it with, or how many times you tested it.",
+            "examples": [
+              "Automated client-side performance audits achieving 100/100 Lighthouse score with zero external telemetry."
             ]
           },
           {
@@ -9876,15 +9887,15 @@
               "score": 40,
               "weakness": "Says what you did but not what changed. Add a result you measured, if you have one.",
               "suggestedVerb": "Built",
-              "templateRewrite": "Built automated reconciliation pipeline verifying end-of-day balances across payment gateway webhooks, [result: e.g. cut build or deploy time by [X%] or ran [N] services, only if measured].",
+              "templateRewrite": "Built automated reconciliation pipeline verifying end-of-day balances across payment gateway webhooks, [result: e.g. cut build or deploy time from [before] to [after] or ran [N] services, only if measured].",
               "placeholders": [
                 "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
                 "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
               ],
-              "structuredRewrite": "Built automated reconciliation pipeline verifying end-of-day balances across payment gateway webhooks, [result: e.g. cut build or deploy time by [X%] or ran [N] services, only if measured]",
+              "structuredRewrite": "Built automated reconciliation pipeline verifying end-of-day balances across payment gateway webhooks, [result: e.g. cut build or deploy time from [before] to [after] or ran [N] services, only if measured]",
               "issues": [
                 "Names no tool or method from the job description, so it adds no keyword match.",
-                "No measured result. Recruiters skim for numbers."
+                "Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help."
               ],
               "keywordSwaps": [],
               "toolHints": []
@@ -9894,15 +9905,15 @@
               "score": 45,
               "weakness": "Says what you did but not what changed. Add a result you measured, if you have one.",
               "suggestedVerb": "Implemented",
-              "templateRewrite": "Implemented leader election, log replication, and heartbeat fault-detection protocol adhering to Raft specification, [result: e.g. handled [N] alerts or cases, or cut triage or response time by [X%], only if measured].",
+              "templateRewrite": "Implemented leader election, log replication, and heartbeat fault-detection protocol adhering to Raft specification, [result: e.g. handled [N] alerts or cases, or cut triage or response time from [before] to [after], only if measured].",
               "placeholders": [
                 "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
                 "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
               ],
-              "structuredRewrite": "Implemented leader election, log replication, and heartbeat fault-detection protocol adhering to Raft specification, [result: e.g. handled [N] alerts or cases, or cut triage or response time by [X%], only if measured]",
+              "structuredRewrite": "Implemented leader election, log replication, and heartbeat fault-detection protocol adhering to Raft specification, [result: e.g. handled [N] alerts or cases, or cut triage or response time from [before] to [after], only if measured]",
               "issues": [
                 "Names no tool or method from the job description, so it adds no keyword match.",
-                "No measured result. Recruiters skim for numbers."
+                "Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help."
               ],
               "keywordSwaps": [],
               "toolHints": []
@@ -9919,7 +9930,7 @@
               ],
               "structuredRewrite": "Containerized deployment using Docker and wrote end-to-end chaos testing harnesses simulating network partitions, [result: e.g. raised coverage to [X%] or caught [N] bugs before release, only if measured]",
               "issues": [
-                "No measured result. Recruiters skim for numbers."
+                "Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help."
               ],
               "keywordSwaps": [],
               "toolHints": []
@@ -9929,14 +9940,14 @@
               "score": 45,
               "weakness": "Says what you did but not what changed. Add a result you measured, if you have one.",
               "suggestedVerb": "Developed",
-              "templateRewrite": "Developed client-side ATS scoring engine performing deterministic regex parsing and skill extraction, [result: e.g. brought in [N] leads or grew conversions by [X%], only if measured].",
+              "templateRewrite": "Developed client-side ATS scoring engine performing deterministic regex parsing and skill extraction, [result: e.g. brought in [N] leads or grew conversions from [before] to [after], only if measured].",
               "placeholders": [
                 "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
                 "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
               ],
-              "structuredRewrite": "Developed client-side ATS scoring engine performing deterministic regex parsing and skill extraction, [result: e.g. brought in [N] leads or grew conversions by [X%], only if measured]",
+              "structuredRewrite": "Developed client-side ATS scoring engine performing deterministic regex parsing and skill extraction, [result: e.g. brought in [N] leads or grew conversions from [before] to [after], only if measured]",
               "issues": [
-                "No measured result. Recruiters skim for numbers."
+                "Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help."
               ],
               "keywordSwaps": [],
               "toolHints": []
@@ -9946,15 +9957,15 @@
               "score": 45,
               "weakness": "Says what you did but not what changed. Add a result you measured, if you have one.",
               "suggestedVerb": "Engineered",
-              "templateRewrite": "Engineered multi-column PDF layout boundary detection to preserve reading order of candidate metadata, [result: e.g. handled [N] alerts or cases, or cut triage or response time by [X%], only if measured].",
+              "templateRewrite": "Engineered multi-column PDF layout boundary detection to preserve reading order of candidate metadata, [result: e.g. handled [N] alerts or cases, or cut triage or response time from [before] to [after], only if measured].",
               "placeholders": [
                 "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
                 "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
               ],
-              "structuredRewrite": "Engineered multi-column PDF layout boundary detection to preserve reading order of candidate metadata, [result: e.g. handled [N] alerts or cases, or cut triage or response time by [X%], only if measured]",
+              "structuredRewrite": "Engineered multi-column PDF layout boundary detection to preserve reading order of candidate metadata, [result: e.g. handled [N] alerts or cases, or cut triage or response time from [before] to [after], only if measured]",
               "issues": [
                 "Names no tool or method from the job description, so it adds no keyword match.",
-                "No measured result. Recruiters skim for numbers."
+                "Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help."
               ],
               "keywordSwaps": [],
               "toolHints": []
@@ -9964,14 +9975,14 @@
               "score": 45,
               "weakness": "Says what you did but not what changed. Add a result you measured, if you have one.",
               "suggestedVerb": "Automated",
-              "templateRewrite": "Automated client-side performance audits achieving 100/100 Lighthouse score with zero external telemetry, [result: e.g. brought in [N] leads or grew conversions by [X%], only if measured].",
+              "templateRewrite": "Automated client-side performance audits achieving 100/100 Lighthouse score with zero external telemetry, [result: e.g. brought in [N] leads or grew conversions from [before] to [after], only if measured].",
               "placeholders": [
                 "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
                 "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
               ],
-              "structuredRewrite": "Automated client-side performance audits achieving 100/100 Lighthouse score with zero external telemetry, [result: e.g. brought in [N] leads or grew conversions by [X%], only if measured]",
+              "structuredRewrite": "Automated client-side performance audits achieving 100/100 Lighthouse score with zero external telemetry, [result: e.g. brought in [N] leads or grew conversions from [before] to [after], only if measured]",
               "issues": [
-                "No measured result. Recruiters skim for numbers."
+                "Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help."
               ],
               "keywordSwaps": [],
               "toolHints": []
@@ -9986,9 +9997,9 @@
         "jdUnsectioned": false,
         "unrecognized": [],
         "listedCap": {
-          "evidenced": 13,
+          "evidenced": 14,
           "listedOnly": 11,
-          "allowance": 28,
+          "allowance": 30,
           "uncounted": 0
         },
         "limits": [
@@ -18217,7 +18228,7 @@
               "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
               "Too brief (11 words; 12–28 recommended) — expand on the architectural context and result"
             ],
-            "suggestedRewrite": "Built automated reconciliation pipeline verifying end-of-day balances across payment gateway webhooks, [result: e.g. cut build or deploy time by [X%] or ran [N] services, only if measured].",
+            "suggestedRewrite": "Built automated reconciliation pipeline verifying end-of-day balances across payment gateway webhooks, [result: e.g. cut build or deploy time from [before] to [after] or ran [N] services, only if measured].",
             "rewritePlaceholders": [
               "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
               "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
@@ -18235,7 +18246,7 @@
             "issues": [
               "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)"
             ],
-            "suggestedRewrite": "Implemented leader election, log replication, and heartbeat fault-detection protocol adhering to Raft specification, [result: e.g. handled [N] alerts or cases, or cut triage or response time by [X%], only if measured].",
+            "suggestedRewrite": "Implemented leader election, log replication, and heartbeat fault-detection protocol adhering to Raft specification, [result: e.g. handled [N] alerts or cases, or cut triage or response time from [before] to [after], only if measured].",
             "rewritePlaceholders": [
               "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
               "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
@@ -18282,7 +18293,7 @@
             "issues": [
               "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)"
             ],
-            "suggestedRewrite": "Developed client-side ATS scoring engine performing deterministic regex parsing and skill extraction, [result: e.g. brought in [N] leads or grew conversions by [X%], only if measured].",
+            "suggestedRewrite": "Developed client-side ATS scoring engine performing deterministic regex parsing and skill extraction, [result: e.g. brought in [N] leads or grew conversions from [before] to [after], only if measured].",
             "rewritePlaceholders": [
               "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
               "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
@@ -18300,7 +18311,7 @@
             "issues": [
               "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)"
             ],
-            "suggestedRewrite": "Engineered multi-column PDF layout boundary detection to preserve reading order of candidate metadata, [result: e.g. handled [N] alerts or cases, or cut triage or response time by [X%], only if measured].",
+            "suggestedRewrite": "Engineered multi-column PDF layout boundary detection to preserve reading order of candidate metadata, [result: e.g. handled [N] alerts or cases, or cut triage or response time from [before] to [after], only if measured].",
             "rewritePlaceholders": [
               "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
               "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
@@ -18318,7 +18329,7 @@
             "issues": [
               "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)"
             ],
-            "suggestedRewrite": "Automated client-side performance audits achieving 100/100 Lighthouse score with zero external telemetry, [result: e.g. brought in [N] leads or grew conversions by [X%], only if measured].",
+            "suggestedRewrite": "Automated client-side performance audits achieving 100/100 Lighthouse score with zero external telemetry, [result: e.g. brought in [N] leads or grew conversions from [before] to [after], only if measured].",
             "rewritePlaceholders": [
               "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
               "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
@@ -18943,7 +18954,7 @@
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
             "fitStatus": "Low current fit · Grade D · Required shown 5/10",
-            "score": 32
+            "score": 27
           }
         ],
         "strongestEvidence": [
@@ -20217,15 +20228,15 @@
             "score": 40,
             "weakness": "Says what you did but not what changed. Add a result you measured, if you have one.",
             "suggestedVerb": "Built",
-            "templateRewrite": "Built automated reconciliation pipeline verifying end-of-day balances across payment gateway webhooks, [result: e.g. cut build or deploy time by [X%] or ran [N] services, only if measured].",
+            "templateRewrite": "Built automated reconciliation pipeline verifying end-of-day balances across payment gateway webhooks, [result: e.g. cut build or deploy time from [before] to [after] or ran [N] services, only if measured].",
             "placeholders": [
               "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
               "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
             ],
-            "structuredRewrite": "Built automated reconciliation pipeline verifying end-of-day balances across payment gateway webhooks, [result: e.g. cut build or deploy time by [X%] or ran [N] services, only if measured]",
+            "structuredRewrite": "Built automated reconciliation pipeline verifying end-of-day balances across payment gateway webhooks, [result: e.g. cut build or deploy time from [before] to [after] or ran [N] services, only if measured]",
             "issues": [
               "Names no tool or method from the job description, so it adds no keyword match.",
-              "No measured result. Recruiters skim for numbers."
+              "Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help."
             ],
             "keywordSwaps": [],
             "toolHints": []
@@ -20235,15 +20246,15 @@
             "score": 45,
             "weakness": "Says what you did but not what changed. Add a result you measured, if you have one.",
             "suggestedVerb": "Implemented",
-            "templateRewrite": "Implemented leader election, log replication, and heartbeat fault-detection protocol adhering to Raft specification, [result: e.g. handled [N] alerts or cases, or cut triage or response time by [X%], only if measured].",
+            "templateRewrite": "Implemented leader election, log replication, and heartbeat fault-detection protocol adhering to Raft specification, [result: e.g. handled [N] alerts or cases, or cut triage or response time from [before] to [after], only if measured].",
             "placeholders": [
               "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
               "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
             ],
-            "structuredRewrite": "Implemented leader election, log replication, and heartbeat fault-detection protocol adhering to Raft specification, [result: e.g. handled [N] alerts or cases, or cut triage or response time by [X%], only if measured]",
+            "structuredRewrite": "Implemented leader election, log replication, and heartbeat fault-detection protocol adhering to Raft specification, [result: e.g. handled [N] alerts or cases, or cut triage or response time from [before] to [after], only if measured]",
             "issues": [
               "Names no tool or method from the job description, so it adds no keyword match.",
-              "No measured result. Recruiters skim for numbers."
+              "Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help."
             ],
             "keywordSwaps": [],
             "toolHints": []
@@ -20261,7 +20272,7 @@
             "structuredRewrite": "Containerized deployment using Docker and wrote end-to-end chaos testing harnesses simulating network partitions [using which tool? e.g. TypeScript / JavaScript / CSS3, only if used here], [result: e.g. raised coverage to [X%] or caught [N] bugs before release, only if measured]",
             "issues": [
               "Names no tool or method from the job description, so it adds no keyword match.",
-              "No measured result. Recruiters skim for numbers."
+              "Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help."
             ],
             "keywordSwaps": [],
             "toolHints": [
@@ -20275,14 +20286,14 @@
             "score": 45,
             "weakness": "Says what you did but not what changed. Add a result you measured, if you have one.",
             "suggestedVerb": "Developed",
-            "templateRewrite": "Developed client-side ATS scoring engine performing deterministic regex parsing and skill extraction, [result: e.g. brought in [N] leads or grew conversions by [X%], only if measured].",
+            "templateRewrite": "Developed client-side ATS scoring engine performing deterministic regex parsing and skill extraction, [result: e.g. brought in [N] leads or grew conversions from [before] to [after], only if measured].",
             "placeholders": [
               "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
               "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
             ],
-            "structuredRewrite": "Developed client-side ATS scoring engine performing deterministic regex parsing and skill extraction, [result: e.g. brought in [N] leads or grew conversions by [X%], only if measured]",
+            "structuredRewrite": "Developed client-side ATS scoring engine performing deterministic regex parsing and skill extraction, [result: e.g. brought in [N] leads or grew conversions from [before] to [after], only if measured]",
             "issues": [
-              "No measured result. Recruiters skim for numbers."
+              "Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help."
             ],
             "keywordSwaps": [],
             "toolHints": []
@@ -20292,15 +20303,15 @@
             "score": 45,
             "weakness": "Says what you did but not what changed. Add a result you measured, if you have one.",
             "suggestedVerb": "Engineered",
-            "templateRewrite": "Engineered multi-column PDF layout boundary detection to preserve reading order of candidate metadata, [result: e.g. handled [N] alerts or cases, or cut triage or response time by [X%], only if measured].",
+            "templateRewrite": "Engineered multi-column PDF layout boundary detection to preserve reading order of candidate metadata, [result: e.g. handled [N] alerts or cases, or cut triage or response time from [before] to [after], only if measured].",
             "placeholders": [
               "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
               "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
             ],
-            "structuredRewrite": "Engineered multi-column PDF layout boundary detection to preserve reading order of candidate metadata, [result: e.g. handled [N] alerts or cases, or cut triage or response time by [X%], only if measured]",
+            "structuredRewrite": "Engineered multi-column PDF layout boundary detection to preserve reading order of candidate metadata, [result: e.g. handled [N] alerts or cases, or cut triage or response time from [before] to [after], only if measured]",
             "issues": [
               "Names no tool or method from the job description, so it adds no keyword match.",
-              "No measured result. Recruiters skim for numbers."
+              "Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help."
             ],
             "keywordSwaps": [],
             "toolHints": []
@@ -20310,15 +20321,15 @@
             "score": 45,
             "weakness": "Says what you did but not what changed. Add a result you measured, if you have one.",
             "suggestedVerb": "Automated",
-            "templateRewrite": "Automated client-side performance audits achieving 100/100 Lighthouse score with zero external telemetry, [result: e.g. brought in [N] leads or grew conversions by [X%], only if measured].",
+            "templateRewrite": "Automated client-side performance audits achieving 100/100 Lighthouse score with zero external telemetry, [result: e.g. brought in [N] leads or grew conversions from [before] to [after], only if measured].",
             "placeholders": [
               "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
               "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
             ],
-            "structuredRewrite": "Automated client-side performance audits achieving 100/100 Web Vitals score with zero external telemetry, [result: e.g. brought in [N] leads or grew conversions by [X%], only if measured]",
+            "structuredRewrite": "Automated client-side performance audits achieving 100/100 Web Vitals score with zero external telemetry, [result: e.g. brought in [N] leads or grew conversions from [before] to [after], only if measured]",
             "issues": [
               "Uses different wording from the job description (\"Lighthouse\" → \"Web Vitals\"). ATS keyword matching is literal.",
-              "No measured result. Recruiters skim for numbers."
+              "Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help."
             ],
             "keywordSwaps": [
               {
@@ -20334,9 +20345,9 @@
         "modelVersion": "6.0.0-start",
         "calibrated": false,
         "fit": {
-          "value": 32,
-          "low": 26,
-          "high": 38,
+          "value": 27,
+          "low": 24,
+          "high": 34,
           "grade": "D",
           "notEligible": true,
           "withheld": false,
@@ -20344,9 +20355,9 @@
         },
         "guidance": "Significant gaps to address",
         "quality": {
-          "value": 91,
-          "low": 91,
-          "high": 91
+          "value": 83,
+          "low": 83,
+          "high": 83
         },
         "counts": {
           "required": {
@@ -20392,6 +20403,7 @@
             "level": "project",
             "resumeQuote": "HireFlow Resume Analyzer | TypeScript, React 19, Tailwind CSS",
             "source": "rules",
+            "projectDepth": 1.0285442084136562,
             "unsure": false,
             "advice": [],
             "fix": null
@@ -20407,6 +20419,7 @@
             "level": "project",
             "resumeQuote": "HireFlow Resume Analyzer | TypeScript, React 19, Tailwind CSS",
             "source": "rules",
+            "projectDepth": 1.0285442084136562,
             "unsure": false,
             "advice": [],
             "fix": null
@@ -20422,6 +20435,7 @@
             "level": "project",
             "resumeQuote": "HireFlow Resume Analyzer | TypeScript, React 19, Tailwind CSS",
             "source": "rules",
+            "projectDepth": 1.0285442084136562,
             "unsure": false,
             "advice": [],
             "fix": null
@@ -20437,6 +20451,7 @@
             "level": "project",
             "resumeQuote": "Automated client-side performance audits achieving 100/100 Lighthouse score with zero external telemetry.",
             "source": "rules",
+            "projectDepth": 0.502203274800906,
             "unsure": false,
             "advice": [],
             "fix": null
@@ -20602,6 +20617,7 @@
             "level": "project",
             "resumeQuote": "Automated client-side performance audits achieving 100/100 Lighthouse score with zero external telemetry.",
             "source": "rules",
+            "projectDepth": 0.502203274800906,
             "unsure": false,
             "advice": [],
             "fix": null
@@ -20660,11 +20676,21 @@
             "id": "measured_results",
             "label": "Bullets with a measured result",
             "kind": "ratio",
-            "score": 0.3333333333333333,
-            "detail": "3 of 9 bullets.",
+            "score": 0.2222222222222222,
+            "detail": "2 of 9 bullets. 1 more gives a number that does not say what was measured or how.",
             "examples": [
-              "Built automated reconciliation pipeline verifying end-of-day balances across payment gateway webhooks.",
-              "Implemented leader election, log replication, and heartbeat fault-detection protocol adhering to Raft specification."
+              "Reduced PostgreSQL query latency by 38% through composite indexing and query plan restructuring.",
+              "Built automated reconciliation pipeline verifying end-of-day balances across payment gateway webhooks."
+            ]
+          },
+          {
+            "id": "project_substance",
+            "label": "Projects that show real work",
+            "kind": "ratio",
+            "score": 0.281856740967112,
+            "detail": "0 of 3 projects say what the problem was, what you did and how you checked it. Weakest one: the resume does not show how it was checked. Say what you compared it with, or how many times you tested it.",
+            "examples": [
+              "Automated client-side performance audits achieving 100/100 Lighthouse score with zero external telemetry."
             ]
           },
           {
@@ -21917,15 +21943,15 @@
               "score": 40,
               "weakness": "Says what you did but not what changed. Add a result you measured, if you have one.",
               "suggestedVerb": "Built",
-              "templateRewrite": "Built automated reconciliation pipeline verifying end-of-day balances across payment gateway webhooks, [result: e.g. cut build or deploy time by [X%] or ran [N] services, only if measured].",
+              "templateRewrite": "Built automated reconciliation pipeline verifying end-of-day balances across payment gateway webhooks, [result: e.g. cut build or deploy time from [before] to [after] or ran [N] services, only if measured].",
               "placeholders": [
                 "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
                 "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
               ],
-              "structuredRewrite": "Built automated reconciliation pipeline verifying end-of-day balances across payment gateway webhooks, [result: e.g. cut build or deploy time by [X%] or ran [N] services, only if measured]",
+              "structuredRewrite": "Built automated reconciliation pipeline verifying end-of-day balances across payment gateway webhooks, [result: e.g. cut build or deploy time from [before] to [after] or ran [N] services, only if measured]",
               "issues": [
                 "Names no tool or method from the job description, so it adds no keyword match.",
-                "No measured result. Recruiters skim for numbers."
+                "Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help."
               ],
               "keywordSwaps": [],
               "toolHints": []
@@ -21935,15 +21961,15 @@
               "score": 45,
               "weakness": "Says what you did but not what changed. Add a result you measured, if you have one.",
               "suggestedVerb": "Implemented",
-              "templateRewrite": "Implemented leader election, log replication, and heartbeat fault-detection protocol adhering to Raft specification, [result: e.g. handled [N] alerts or cases, or cut triage or response time by [X%], only if measured].",
+              "templateRewrite": "Implemented leader election, log replication, and heartbeat fault-detection protocol adhering to Raft specification, [result: e.g. handled [N] alerts or cases, or cut triage or response time from [before] to [after], only if measured].",
               "placeholders": [
                 "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
                 "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
               ],
-              "structuredRewrite": "Implemented leader election, log replication, and heartbeat fault-detection protocol adhering to Raft specification, [result: e.g. handled [N] alerts or cases, or cut triage or response time by [X%], only if measured]",
+              "structuredRewrite": "Implemented leader election, log replication, and heartbeat fault-detection protocol adhering to Raft specification, [result: e.g. handled [N] alerts or cases, or cut triage or response time from [before] to [after], only if measured]",
               "issues": [
                 "Names no tool or method from the job description, so it adds no keyword match.",
-                "No measured result. Recruiters skim for numbers."
+                "Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help."
               ],
               "keywordSwaps": [],
               "toolHints": []
@@ -21961,7 +21987,7 @@
               "structuredRewrite": "Containerized deployment using Docker and wrote end-to-end chaos testing harnesses simulating network partitions [using which tool? e.g. TypeScript / JavaScript / CSS3, only if used here], [result: e.g. raised coverage to [X%] or caught [N] bugs before release, only if measured]",
               "issues": [
                 "Names no tool or method from the job description, so it adds no keyword match.",
-                "No measured result. Recruiters skim for numbers."
+                "Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help."
               ],
               "keywordSwaps": [],
               "toolHints": [
@@ -21975,14 +22001,14 @@
               "score": 45,
               "weakness": "Says what you did but not what changed. Add a result you measured, if you have one.",
               "suggestedVerb": "Developed",
-              "templateRewrite": "Developed client-side ATS scoring engine performing deterministic regex parsing and skill extraction, [result: e.g. brought in [N] leads or grew conversions by [X%], only if measured].",
+              "templateRewrite": "Developed client-side ATS scoring engine performing deterministic regex parsing and skill extraction, [result: e.g. brought in [N] leads or grew conversions from [before] to [after], only if measured].",
               "placeholders": [
                 "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
                 "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
               ],
-              "structuredRewrite": "Developed client-side ATS scoring engine performing deterministic regex parsing and skill extraction, [result: e.g. brought in [N] leads or grew conversions by [X%], only if measured]",
+              "structuredRewrite": "Developed client-side ATS scoring engine performing deterministic regex parsing and skill extraction, [result: e.g. brought in [N] leads or grew conversions from [before] to [after], only if measured]",
               "issues": [
-                "No measured result. Recruiters skim for numbers."
+                "Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help."
               ],
               "keywordSwaps": [],
               "toolHints": []
@@ -21992,15 +22018,15 @@
               "score": 45,
               "weakness": "Says what you did but not what changed. Add a result you measured, if you have one.",
               "suggestedVerb": "Engineered",
-              "templateRewrite": "Engineered multi-column PDF layout boundary detection to preserve reading order of candidate metadata, [result: e.g. handled [N] alerts or cases, or cut triage or response time by [X%], only if measured].",
+              "templateRewrite": "Engineered multi-column PDF layout boundary detection to preserve reading order of candidate metadata, [result: e.g. handled [N] alerts or cases, or cut triage or response time from [before] to [after], only if measured].",
               "placeholders": [
                 "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
                 "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
               ],
-              "structuredRewrite": "Engineered multi-column PDF layout boundary detection to preserve reading order of candidate metadata, [result: e.g. handled [N] alerts or cases, or cut triage or response time by [X%], only if measured]",
+              "structuredRewrite": "Engineered multi-column PDF layout boundary detection to preserve reading order of candidate metadata, [result: e.g. handled [N] alerts or cases, or cut triage or response time from [before] to [after], only if measured]",
               "issues": [
                 "Names no tool or method from the job description, so it adds no keyword match.",
-                "No measured result. Recruiters skim for numbers."
+                "Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help."
               ],
               "keywordSwaps": [],
               "toolHints": []
@@ -22010,15 +22036,15 @@
               "score": 45,
               "weakness": "Says what you did but not what changed. Add a result you measured, if you have one.",
               "suggestedVerb": "Automated",
-              "templateRewrite": "Automated client-side performance audits achieving 100/100 Lighthouse score with zero external telemetry, [result: e.g. brought in [N] leads or grew conversions by [X%], only if measured].",
+              "templateRewrite": "Automated client-side performance audits achieving 100/100 Lighthouse score with zero external telemetry, [result: e.g. brought in [N] leads or grew conversions from [before] to [after], only if measured].",
               "placeholders": [
                 "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
                 "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
               ],
-              "structuredRewrite": "Automated client-side performance audits achieving 100/100 Web Vitals score with zero external telemetry, [result: e.g. brought in [N] leads or grew conversions by [X%], only if measured]",
+              "structuredRewrite": "Automated client-side performance audits achieving 100/100 Web Vitals score with zero external telemetry, [result: e.g. brought in [N] leads or grew conversions from [before] to [after], only if measured]",
               "issues": [
                 "Uses different wording from the job description (\"Lighthouse\" → \"Web Vitals\"). ATS keyword matching is literal.",
-                "No measured result. Recruiters skim for numbers."
+                "Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help."
               ],
               "keywordSwaps": [
                 {
@@ -22036,24 +22062,16 @@
           "linesTagged": 15
         },
         "jdUnsectioned": false,
-        "unrecognized": [
-          {
-            "term": "DOM",
-            "tag": "required",
-            "jdQuote": "- Deep knowledge of CSS, Tailwind CSS, DOM APIs, and responsive layout.",
-            "inResume": false
-          }
-        ],
+        "unrecognized": [],
         "listedCap": {
-          "evidenced": 13,
+          "evidenced": 14,
           "listedOnly": 11,
-          "allowance": 28,
+          "allowance": 30,
           "uncounted": 0
         },
         "limits": [
           "Provisional score: its values have not yet been checked against human screeners.",
           "Rows marked \"unsure\" could be one level higher or lower; the range shows that.",
-          "This post asks for a skill HireFlow cannot score yet: DOM. It is not in your resume, so the low end of the range counts it as missing.",
           "Real screening is done by people; this report shows what your resume makes easy or hard for them to see."
         ]
       },
@@ -35598,7 +35616,7 @@
               "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
               "Too brief (8 words; 12–28 recommended) — expand on the architectural context and result"
             ],
-            "suggestedRewrite": "Created a calculator website using HTML and CSS, [result: e.g. reached [N] users or cut load time by [X%], only if measured].",
+            "suggestedRewrite": "Created a calculator website using HTML and CSS, [result: e.g. reached [N] users or cut load time from [before] to [after], only if measured].",
             "rewritePlaceholders": [
               "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
               "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
@@ -35618,7 +35636,7 @@
               "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
               "Too brief (5 words; 12–28 recommended) — expand on the architectural context and result"
             ],
-            "suggestedRewrite": "Submitted college assignment in Python, [result you measured: e.g. [X%] faster, cheaper or fewer errors, or [N] users or items].",
+            "suggestedRewrite": "Submitted college assignment in Python, [result you measured: from [before] to [after], or [N] users or items, and how you checked it].",
             "rewritePlaceholders": [
               "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
               "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
@@ -35639,7 +35657,7 @@
               "Too brief (6 words; 12–28 recommended) — expand on the architectural context and result",
               "Keyword dump detected: multiple tools listed without an engineering action or outcome"
             ],
-            "suggestedRewrite": "Attended 2-day workshop on Cloud Computing, [result: e.g. led [N] people or grew turnout by [X%], only if true].",
+            "suggestedRewrite": "Attended 2-day workshop on Cloud Computing, [result: e.g. led [N] people or grew turnout from [before] to [after], only if true].",
             "rewritePlaceholders": [
               "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
               "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
@@ -37378,15 +37396,15 @@
             "score": 0,
             "weakness": "Says what you did but not what changed. Add a result you measured, if you have one.",
             "suggestedVerb": "Attended",
-            "templateRewrite": "Attended 2-day workshop on Cloud Computing, [result: e.g. led [N] people or grew turnout by [X%], only if true].",
+            "templateRewrite": "Attended 2-day workshop on Cloud Computing, [result: e.g. led [N] people or grew turnout from [before] to [after], only if true].",
             "placeholders": [
               "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
               "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
             ],
-            "structuredRewrite": "Attended 2-day workshop on Cloud Computing, [result: e.g. led [N] people or grew turnout by [X%], only if true]",
+            "structuredRewrite": "Attended 2-day workshop on Cloud Computing, [result: e.g. led [N] people or grew turnout from [before] to [after], only if true]",
             "issues": [
               "Names no tool or method from the job description, so it adds no keyword match.",
-              "No measured result. Recruiters skim for numbers."
+              "Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help."
             ],
             "keywordSwaps": [],
             "toolHints": []
@@ -37396,14 +37414,14 @@
             "score": 10,
             "weakness": "Says what you did but not what changed. Add a result you measured, if you have one.",
             "suggestedVerb": "Submitted",
-            "templateRewrite": "Submitted college assignment in Python, [result you measured: e.g. [X%] faster, cheaper or fewer errors, or [N] users or items].",
+            "templateRewrite": "Submitted college assignment in Python, [result you measured: from [before] to [after], or [N] users or items, and how you checked it].",
             "placeholders": [
               "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
               "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
             ],
-            "structuredRewrite": "Submitted college assignment in Python, [result you measured: e.g. [X%] faster, cheaper or fewer errors, or [N] users or items]",
+            "structuredRewrite": "Submitted college assignment in Python, [result you measured: from [before] to [after], or [N] users or items, and how you checked it]",
             "issues": [
-              "No measured result. Recruiters skim for numbers."
+              "Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help."
             ],
             "keywordSwaps": [],
             "toolHints": []
@@ -37413,15 +37431,15 @@
             "score": 40,
             "weakness": "Says what you did but not what changed. Add a result you measured, if you have one.",
             "suggestedVerb": "Created",
-            "templateRewrite": "Created a calculator website using HTML and CSS, [result: e.g. reached [N] users or cut load time by [X%], only if measured].",
+            "templateRewrite": "Created a calculator website using HTML and CSS, [result: e.g. reached [N] users or cut load time from [before] to [after], only if measured].",
             "placeholders": [
               "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
               "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
             ],
-            "structuredRewrite": "Created a calculator website using HTML and CSS [using which tool? e.g. Java / Java OR Go OR C++ / SQL, only if used here], [result: e.g. reached [N] users or cut load time by [X%], only if measured]",
+            "structuredRewrite": "Created a calculator website using HTML and CSS [using which tool? e.g. Java / Java OR Go OR C++ / SQL, only if used here], [result: e.g. reached [N] users or cut load time from [before] to [after], only if measured]",
             "issues": [
               "Names no tool or method from the job description, so it adds no keyword match.",
-              "No measured result. Recruiters skim for numbers."
+              "Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help."
             ],
             "keywordSwaps": [],
             "toolHints": [
@@ -37446,9 +37464,9 @@
         },
         "guidance": "Significant gaps to address",
         "quality": {
-          "value": 56,
-          "low": 56,
-          "high": 56
+          "value": 52,
+          "low": 52,
+          "high": 52
         },
         "counts": {
           "required": {
@@ -37702,6 +37720,16 @@
             "examples": [
               "Created a calculator website using HTML and CSS.",
               "Submitted college assignment in Python."
+            ]
+          },
+          {
+            "id": "project_substance",
+            "label": "Projects that show real work",
+            "kind": "ratio",
+            "score": 0.24870554575919224,
+            "detail": "0 of 2 projects say what the problem was, what you did and how you checked it. Weakest one: the resume does not show how it was checked. Say what you compared it with, or how many times you tested it.",
+            "examples": [
+              "Created a calculator website using HTML and CSS."
             ]
           },
           {
@@ -38843,15 +38871,15 @@
               "score": 0,
               "weakness": "Says what you did but not what changed. Add a result you measured, if you have one.",
               "suggestedVerb": "Attended",
-              "templateRewrite": "Attended 2-day workshop on Cloud Computing, [result: e.g. led [N] people or grew turnout by [X%], only if true].",
+              "templateRewrite": "Attended 2-day workshop on Cloud Computing, [result: e.g. led [N] people or grew turnout from [before] to [after], only if true].",
               "placeholders": [
                 "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
                 "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
               ],
-              "structuredRewrite": "Attended 2-day workshop on Cloud Computing, [result: e.g. led [N] people or grew turnout by [X%], only if true]",
+              "structuredRewrite": "Attended 2-day workshop on Cloud Computing, [result: e.g. led [N] people or grew turnout from [before] to [after], only if true]",
               "issues": [
                 "Names no tool or method from the job description, so it adds no keyword match.",
-                "No measured result. Recruiters skim for numbers."
+                "Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help."
               ],
               "keywordSwaps": [],
               "toolHints": []
@@ -38861,14 +38889,14 @@
               "score": 10,
               "weakness": "Says what you did but not what changed. Add a result you measured, if you have one.",
               "suggestedVerb": "Submitted",
-              "templateRewrite": "Submitted college assignment in Python, [result you measured: e.g. [X%] faster, cheaper or fewer errors, or [N] users or items].",
+              "templateRewrite": "Submitted college assignment in Python, [result you measured: from [before] to [after], or [N] users or items, and how you checked it].",
               "placeholders": [
                 "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
                 "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
               ],
-              "structuredRewrite": "Submitted college assignment in Python, [result you measured: e.g. [X%] faster, cheaper or fewer errors, or [N] users or items]",
+              "structuredRewrite": "Submitted college assignment in Python, [result you measured: from [before] to [after], or [N] users or items, and how you checked it]",
               "issues": [
-                "No measured result. Recruiters skim for numbers."
+                "Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help."
               ],
               "keywordSwaps": [],
               "toolHints": []
@@ -38878,15 +38906,15 @@
               "score": 40,
               "weakness": "Says what you did but not what changed. Add a result you measured, if you have one.",
               "suggestedVerb": "Created",
-              "templateRewrite": "Created a calculator website using HTML and CSS, [result: e.g. reached [N] users or cut load time by [X%], only if measured].",
+              "templateRewrite": "Created a calculator website using HTML and CSS, [result: e.g. reached [N] users or cut load time from [before] to [after], only if measured].",
               "placeholders": [
                 "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
                 "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
               ],
-              "structuredRewrite": "Created a calculator website using HTML and CSS [using which tool? e.g. Java / Java OR Go OR C++ / SQL, only if used here], [result: e.g. reached [N] users or cut load time by [X%], only if measured]",
+              "structuredRewrite": "Created a calculator website using HTML and CSS [using which tool? e.g. Java / Java OR Go OR C++ / SQL, only if used here], [result: e.g. reached [N] users or cut load time from [before] to [after], only if measured]",
               "issues": [
                 "Names no tool or method from the job description, so it adds no keyword match.",
-                "No measured result. Recruiters skim for numbers."
+                "Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help."
               ],
               "keywordSwaps": [],
               "toolHints": [
@@ -43427,7 +43455,7 @@
               "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
               "Too brief (9 words; 12–28 recommended) — expand on the architectural context and result"
             ],
-            "suggestedRewrite": "Delivered doing the frontend part of the website, [result: e.g. reached [N] users or cut load time by [X%], only if measured].",
+            "suggestedRewrite": "Delivered doing the frontend part of the website, [result: e.g. reached [N] users or cut load time from [before] to [after], only if measured].",
             "rewritePlaceholders": [
               "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
               "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
@@ -43449,7 +43477,7 @@
               "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
               "Too brief (7 words; 12–28 recommended) — expand on the architectural context and result"
             ],
-            "suggestedRewrite": "Handled database connections and worked on forms, [result you measured: e.g. [X%] faster, cheaper or fewer errors, or [N] users or items].",
+            "suggestedRewrite": "Handled database connections and worked on forms, [result you measured: from [before] to [after], or [N] users or items, and how you checked it].",
             "rewritePlaceholders": [
               "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
               "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
@@ -43491,7 +43519,7 @@
               "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
               "Keyword dump detected: multiple tools listed without an engineering action or outcome"
             ],
-            "suggestedRewrite": "Delivered the UI and made pages using HTML, CSS and JS, [result: e.g. reached [N] users or cut load time by [X%], only if measured].",
+            "suggestedRewrite": "Delivered the UI and made pages using HTML, CSS and JS, [result: e.g. reached [N] users or cut load time from [before] to [after], only if measured].",
             "rewritePlaceholders": [
               "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
               "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
@@ -43511,7 +43539,7 @@
               "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
               "Too brief (5 words; 12–28 recommended) — expand on the architectural context and result"
             ],
-            "suggestedRewrite": "Helped in connecting backend APIs [say which part you did yourself], [result: e.g. cut response time by [X%] or served [N] requests, only if measured].",
+            "suggestedRewrite": "Helped in connecting backend APIs [say which part you did yourself], [result: e.g. cut response time from [before] to [after] or served [N] requests, only if measured].",
             "rewritePlaceholders": [
               "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
               "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
@@ -45244,16 +45272,16 @@
             "score": 0,
             "weakness": "\"worked on\" in the middle hides your own part, and there is no measured result.",
             "suggestedVerb": "Handled",
-            "templateRewrite": "Handled database connections and worked on forms, [result you measured: e.g. [X%] faster, cheaper or fewer errors, or [N] users or items].",
+            "templateRewrite": "Handled database connections and worked on forms, [result you measured: from [before] to [after], or [N] users or items, and how you checked it].",
             "placeholders": [
               "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
               "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
             ],
-            "structuredRewrite": "[Built / Fixed / Analysed: pick what is true] database connections and worked on forms [using which tool? e.g. Java / Java OR Go OR C++ / SQL, only if used here], [result you measured: e.g. [X%] faster, cheaper or fewer errors, or [N] users or items]",
+            "structuredRewrite": "[Built / Fixed / Analysed: pick what is true] database connections and worked on forms [using which tool? e.g. Java / Java OR Go OR C++ / SQL, only if used here], [result you measured: from [before] to [after], or [N] users or items, and how you checked it]",
             "issues": [
               "Opens with \"handled\", which hides what you did.",
               "Names no tool or method from the job description, so it adds no keyword match.",
-              "No measured result. Recruiters skim for numbers."
+              "Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help."
             ],
             "keywordSwaps": [],
             "toolHints": [
@@ -45267,16 +45295,16 @@
             "score": 0,
             "weakness": "Starts with \"worked on\", which hides what you did. Lead with your own action.",
             "suggestedVerb": "Delivered",
-            "templateRewrite": "Delivered the UI and made pages using HTML, CSS and JS, [result: e.g. reached [N] users or cut load time by [X%], only if measured].",
+            "templateRewrite": "Delivered the UI and made pages using HTML, CSS and JS, [result: e.g. reached [N] users or cut load time from [before] to [after], only if measured].",
             "placeholders": [
               "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
               "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
             ],
-            "structuredRewrite": "Built the UI and made pages using HTML, CSS and JS [using which tool? e.g. Java / Java OR Go OR C++ / SQL, only if used here], [result: e.g. reached [N] users or cut load time by [X%], only if measured]",
+            "structuredRewrite": "Built the UI and made pages using HTML, CSS and JS [using which tool? e.g. Java / Java OR Go OR C++ / SQL, only if used here], [result: e.g. reached [N] users or cut load time from [before] to [after], only if measured]",
             "issues": [
               "Opens with \"worked on\", which hides what you did.",
               "Names no tool or method from the job description, so it adds no keyword match.",
-              "No measured result. Recruiters skim for numbers."
+              "Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help."
             ],
             "keywordSwaps": [],
             "toolHints": [
@@ -45290,16 +45318,16 @@
             "score": 5,
             "weakness": "Starts with \"responsible for\", which hides what you did. Lead with your own action.",
             "suggestedVerb": "Delivered",
-            "templateRewrite": "Delivered doing the frontend part of the website, [result: e.g. reached [N] users or cut load time by [X%], only if measured].",
+            "templateRewrite": "Delivered doing the frontend part of the website, [result: e.g. reached [N] users or cut load time from [before] to [after], only if measured].",
             "placeholders": [
               "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
               "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
             ],
-            "structuredRewrite": "Built doing the frontend part of the website [using which tool? e.g. Java / Java OR Go OR C++ / SQL, only if used here], [result: e.g. reached [N] users or cut load time by [X%], only if measured]",
+            "structuredRewrite": "Built doing the frontend part of the website [using which tool? e.g. Java / Java OR Go OR C++ / SQL, only if used here], [result: e.g. reached [N] users or cut load time from [before] to [after], only if measured]",
             "issues": [
               "Opens with \"responsible for\", which hides what you did.",
               "Names no tool or method from the job description, so it adds no keyword match.",
-              "No measured result. Recruiters skim for numbers."
+              "Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help."
             ],
             "keywordSwaps": [],
             "toolHints": [
@@ -45313,17 +45341,17 @@
             "score": 10,
             "weakness": "\"Helped\" hides your own part. Say what you did yourself.",
             "suggestedVerb": "Helped",
-            "templateRewrite": "Helped in connecting backend APIs [say which part you did yourself], [result: e.g. cut response time by [X%] or served [N] requests, only if measured].",
+            "templateRewrite": "Helped in connecting backend APIs [say which part you did yourself], [result: e.g. cut response time from [before] to [after] or served [N] requests, only if measured].",
             "placeholders": [
               "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
               "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
             ],
-            "structuredRewrite": "Contributed to connecting backend APIs [using which tool? e.g. Java / Java OR Go OR C++ / SQL, only if used here], [result: e.g. cut response time by [X%] or served [N] requests, only if measured]",
-            "rewriteIfTrue": "Developed [the part you did yourself] of connecting backend APIs [using which tool? e.g. Java / Java OR Go OR C++ / SQL, only if used here], [result: e.g. cut response time by [X%] or served [N] requests, only if measured]",
+            "structuredRewrite": "Contributed to connecting backend APIs [using which tool? e.g. Java / Java OR Go OR C++ / SQL, only if used here], [result: e.g. cut response time from [before] to [after] or served [N] requests, only if measured]",
+            "rewriteIfTrue": "Developed [the part you did yourself] of connecting backend APIs [using which tool? e.g. Java / Java OR Go OR C++ / SQL, only if used here], [result: e.g. cut response time from [before] to [after] or served [N] requests, only if measured]",
             "issues": [
               "Opens with \"helped\", which hides what you did.",
               "Names no tool or method from the job description, so it adds no keyword match.",
-              "No measured result. Recruiters skim for numbers."
+              "Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help."
             ],
             "keywordSwaps": [],
             "toolHints": [
@@ -45347,7 +45375,7 @@
             "issues": [
               "Opens with \"assisted\", which hides what you did.",
               "Names no tool or method from the job description, so it adds no keyword match.",
-              "No measured result. Recruiters skim for numbers."
+              "Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help."
             ],
             "keywordSwaps": [],
             "toolHints": [
@@ -45372,9 +45400,9 @@
         },
         "guidance": "Significant gaps to address",
         "quality": {
-          "value": 53,
-          "low": 53,
-          "high": 53
+          "value": 52,
+          "low": 52,
+          "high": 52
         },
         "counts": {
           "required": {
@@ -45625,6 +45653,16 @@
             "examples": [
               "Responsible for doing the frontend part of the website.",
               "Handled database connections and worked on forms."
+            ]
+          },
+          {
+            "id": "project_substance",
+            "label": "Projects that show real work",
+            "kind": "ratio",
+            "score": 0.40715967162830996,
+            "detail": "0 of 2 projects say what the problem was, what you did and how you checked it. Weakest one: the resume does not show how it was checked. Say what you compared it with, or how many times you tested it.",
+            "examples": [
+              "Online Food Delivery Clone"
             ]
           },
           {
@@ -46760,16 +46798,16 @@
               "score": 0,
               "weakness": "\"worked on\" in the middle hides your own part, and there is no measured result.",
               "suggestedVerb": "Handled",
-              "templateRewrite": "Handled database connections and worked on forms, [result you measured: e.g. [X%] faster, cheaper or fewer errors, or [N] users or items].",
+              "templateRewrite": "Handled database connections and worked on forms, [result you measured: from [before] to [after], or [N] users or items, and how you checked it].",
               "placeholders": [
                 "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
                 "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
               ],
-              "structuredRewrite": "[Built / Fixed / Analysed: pick what is true] database connections and worked on forms [using which tool? e.g. Java / Java OR Go OR C++ / SQL, only if used here], [result you measured: e.g. [X%] faster, cheaper or fewer errors, or [N] users or items]",
+              "structuredRewrite": "[Built / Fixed / Analysed: pick what is true] database connections and worked on forms [using which tool? e.g. Java / Java OR Go OR C++ / SQL, only if used here], [result you measured: from [before] to [after], or [N] users or items, and how you checked it]",
               "issues": [
                 "Opens with \"handled\", which hides what you did.",
                 "Names no tool or method from the job description, so it adds no keyword match.",
-                "No measured result. Recruiters skim for numbers."
+                "Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help."
               ],
               "keywordSwaps": [],
               "toolHints": [
@@ -46783,16 +46821,16 @@
               "score": 0,
               "weakness": "Starts with \"worked on\", which hides what you did. Lead with your own action.",
               "suggestedVerb": "Delivered",
-              "templateRewrite": "Delivered the UI and made pages using HTML, CSS and JS, [result: e.g. reached [N] users or cut load time by [X%], only if measured].",
+              "templateRewrite": "Delivered the UI and made pages using HTML, CSS and JS, [result: e.g. reached [N] users or cut load time from [before] to [after], only if measured].",
               "placeholders": [
                 "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
                 "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
               ],
-              "structuredRewrite": "Built the UI and made pages using HTML, CSS and JS [using which tool? e.g. Java / Java OR Go OR C++ / SQL, only if used here], [result: e.g. reached [N] users or cut load time by [X%], only if measured]",
+              "structuredRewrite": "Built the UI and made pages using HTML, CSS and JS [using which tool? e.g. Java / Java OR Go OR C++ / SQL, only if used here], [result: e.g. reached [N] users or cut load time from [before] to [after], only if measured]",
               "issues": [
                 "Opens with \"worked on\", which hides what you did.",
                 "Names no tool or method from the job description, so it adds no keyword match.",
-                "No measured result. Recruiters skim for numbers."
+                "Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help."
               ],
               "keywordSwaps": [],
               "toolHints": [
@@ -46806,16 +46844,16 @@
               "score": 5,
               "weakness": "Starts with \"responsible for\", which hides what you did. Lead with your own action.",
               "suggestedVerb": "Delivered",
-              "templateRewrite": "Delivered doing the frontend part of the website, [result: e.g. reached [N] users or cut load time by [X%], only if measured].",
+              "templateRewrite": "Delivered doing the frontend part of the website, [result: e.g. reached [N] users or cut load time from [before] to [after], only if measured].",
               "placeholders": [
                 "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
                 "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
               ],
-              "structuredRewrite": "Built doing the frontend part of the website [using which tool? e.g. Java / Java OR Go OR C++ / SQL, only if used here], [result: e.g. reached [N] users or cut load time by [X%], only if measured]",
+              "structuredRewrite": "Built doing the frontend part of the website [using which tool? e.g. Java / Java OR Go OR C++ / SQL, only if used here], [result: e.g. reached [N] users or cut load time from [before] to [after], only if measured]",
               "issues": [
                 "Opens with \"responsible for\", which hides what you did.",
                 "Names no tool or method from the job description, so it adds no keyword match.",
-                "No measured result. Recruiters skim for numbers."
+                "Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help."
               ],
               "keywordSwaps": [],
               "toolHints": [
@@ -46829,17 +46867,17 @@
               "score": 10,
               "weakness": "\"Helped\" hides your own part. Say what you did yourself.",
               "suggestedVerb": "Helped",
-              "templateRewrite": "Helped in connecting backend APIs [say which part you did yourself], [result: e.g. cut response time by [X%] or served [N] requests, only if measured].",
+              "templateRewrite": "Helped in connecting backend APIs [say which part you did yourself], [result: e.g. cut response time from [before] to [after] or served [N] requests, only if measured].",
               "placeholders": [
                 "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
                 "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
               ],
-              "structuredRewrite": "Contributed to connecting backend APIs [using which tool? e.g. Java / Java OR Go OR C++ / SQL, only if used here], [result: e.g. cut response time by [X%] or served [N] requests, only if measured]",
-              "rewriteIfTrue": "Developed [the part you did yourself] of connecting backend APIs [using which tool? e.g. Java / Java OR Go OR C++ / SQL, only if used here], [result: e.g. cut response time by [X%] or served [N] requests, only if measured]",
+              "structuredRewrite": "Contributed to connecting backend APIs [using which tool? e.g. Java / Java OR Go OR C++ / SQL, only if used here], [result: e.g. cut response time from [before] to [after] or served [N] requests, only if measured]",
+              "rewriteIfTrue": "Developed [the part you did yourself] of connecting backend APIs [using which tool? e.g. Java / Java OR Go OR C++ / SQL, only if used here], [result: e.g. cut response time from [before] to [after] or served [N] requests, only if measured]",
               "issues": [
                 "Opens with \"helped\", which hides what you did.",
                 "Names no tool or method from the job description, so it adds no keyword match.",
-                "No measured result. Recruiters skim for numbers."
+                "Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help."
               ],
               "keywordSwaps": [],
               "toolHints": [
@@ -46863,7 +46901,7 @@
               "issues": [
                 "Opens with \"assisted\", which hides what you did.",
                 "Names no tool or method from the job description, so it adds no keyword match.",
-                "No measured result. Recruiters skim for numbers."
+                "Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help."
               ],
               "keywordSwaps": [],
               "toolHints": [
@@ -54414,7 +54452,7 @@
             "issues": [
               "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)"
             ],
-            "suggestedRewrite": "Built in-memory distributed cache cluster with MurmurHash3 consistent hashing and virtual node partitioning, [result: e.g. cut response time by [X%] or served [N] requests, only if measured].",
+            "suggestedRewrite": "Built in-memory distributed cache cluster with MurmurHash3 consistent hashing and virtual node partitioning, [result: e.g. cut response time from [before] to [after] or served [N] requests, only if measured].",
             "rewritePlaceholders": [
               "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
               "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
@@ -54443,7 +54481,7 @@
             "issues": [
               "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)"
             ],
-            "suggestedRewrite": "Wrote comprehensive benchmark harness and integrated GitHub Actions CI pipeline with automated race detection, [result: e.g. handled [N] alerts or cases, or cut triage or response time by [X%], only if measured].",
+            "suggestedRewrite": "Wrote comprehensive benchmark harness and integrated GitHub Actions CI pipeline with automated race detection, [result: e.g. handled [N] alerts or cases, or cut triage or response time from [before] to [after], only if measured].",
             "rewritePlaceholders": [
               "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
               "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
@@ -54462,7 +54500,7 @@
               "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
               "Too brief (11 words; 12–28 recommended) — expand on the architectural context and result"
             ],
-            "suggestedRewrite": "Created real-time collaborative workspace utilizing CRDTs for conflict-free multi-user text editing, [result you measured: e.g. [X%] faster, cheaper or fewer errors, or [N] users or items].",
+            "suggestedRewrite": "Created real-time collaborative workspace utilizing CRDTs for conflict-free multi-user text editing, [result you measured: from [before] to [after], or [N] users or items, and how you checked it].",
             "rewritePlaceholders": [
               "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
               "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
@@ -54481,7 +54519,7 @@
               "Missing measurable outcome or quantifiable scale metric (%, numbers, latency, users)",
               "Too brief (11 words; 12–28 recommended) — expand on the architectural context and result"
             ],
-            "suggestedRewrite": "Implemented optimistic updates, presence awareness, and database connection pooling with PgBouncer, [result you measured: e.g. [X%] faster, cheaper or fewer errors, or [N] users or items].",
+            "suggestedRewrite": "Implemented optimistic updates, presence awareness, and database connection pooling with PgBouncer, [result you measured: from [before] to [after], or [N] users or items, and how you checked it].",
             "rewritePlaceholders": [
               "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
               "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
@@ -54901,7 +54939,7 @@
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
             "fitStatus": "Potential fit with evidence gaps · Grade C · Required shown 7/9",
-            "score": 45
+            "score": 44
           }
         ],
         "strongestEvidence": [
@@ -55655,15 +55693,15 @@
             "score": 40,
             "weakness": "Says what you did but not what changed. Add a result you measured, if you have one.",
             "suggestedVerb": "Created",
-            "templateRewrite": "Created real-time collaborative workspace utilizing CRDTs for conflict-free multi-user text editing, [result you measured: e.g. [X%] faster, cheaper or fewer errors, or [N] users or items].",
+            "templateRewrite": "Created real-time collaborative workspace utilizing CRDTs for conflict-free multi-user text editing, [result you measured: from [before] to [after], or [N] users or items, and how you checked it].",
             "placeholders": [
               "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
               "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
             ],
-            "structuredRewrite": "Created real-time collaborative workspace using CRDTs for conflict-free multi-user text editing, [result you measured: e.g. [X%] faster, cheaper or fewer errors, or [N] users or items]",
+            "structuredRewrite": "Created real-time collaborative workspace using CRDTs for conflict-free multi-user text editing, [result you measured: from [before] to [after], or [N] users or items, and how you checked it]",
             "issues": [
               "Contains filler words (\"successfully\", \"utilized\", \"various\") that add length, not meaning.",
-              "No measured result. Recruiters skim for numbers."
+              "Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help."
             ],
             "keywordSwaps": [],
             "toolHints": []
@@ -55673,15 +55711,15 @@
             "score": 40,
             "weakness": "Says what you did but not what changed. Add a result you measured, if you have one.",
             "suggestedVerb": "Implemented",
-            "templateRewrite": "Implemented optimistic updates, presence awareness, and database connection pooling with PgBouncer, [result you measured: e.g. [X%] faster, cheaper or fewer errors, or [N] users or items].",
+            "templateRewrite": "Implemented optimistic updates, presence awareness, and database connection pooling with PgBouncer, [result you measured: from [before] to [after], or [N] users or items, and how you checked it].",
             "placeholders": [
               "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
               "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
             ],
-            "structuredRewrite": "Implemented optimistic updates, presence awareness, and database connection pooling with PgBouncer [using which tool? e.g. Java / Redis / Java OR Go OR C++, only if used here], [result you measured: e.g. [X%] faster, cheaper or fewer errors, or [N] users or items]",
+            "structuredRewrite": "Implemented optimistic updates, presence awareness, and database connection pooling with PgBouncer [using which tool? e.g. Java / Redis / Java OR Go OR C++, only if used here], [result you measured: from [before] to [after], or [N] users or items, and how you checked it]",
             "issues": [
               "Names no tool or method from the job description, so it adds no keyword match.",
-              "No measured result. Recruiters skim for numbers."
+              "Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help."
             ],
             "keywordSwaps": [],
             "toolHints": [
@@ -55695,15 +55733,15 @@
             "score": 45,
             "weakness": "Says what you did but not what changed. Add a result you measured, if you have one.",
             "suggestedVerb": "Built",
-            "templateRewrite": "Built in-memory distributed cache cluster with MurmurHash3 consistent hashing and virtual node partitioning, [result: e.g. cut response time by [X%] or served [N] requests, only if measured].",
+            "templateRewrite": "Built in-memory distributed cache cluster with MurmurHash3 consistent hashing and virtual node partitioning, [result: e.g. cut response time from [before] to [after] or served [N] requests, only if measured].",
             "placeholders": [
               "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
               "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
             ],
-            "structuredRewrite": "Built in-memory distributed cache cluster with MurmurHash3 consistent hashing and virtual node partitioning [using which tool? e.g. Java / Redis / Java OR Go OR C++, only if used here], [result: e.g. cut response time by [X%] or served [N] requests, only if measured]",
+            "structuredRewrite": "Built in-memory distributed cache cluster with MurmurHash3 consistent hashing and virtual node partitioning [using which tool? e.g. Java / Redis / Java OR Go OR C++, only if used here], [result: e.g. cut response time from [before] to [after] or served [N] requests, only if measured]",
             "issues": [
               "Names no tool or method from the job description, so it adds no keyword match.",
-              "No measured result. Recruiters skim for numbers."
+              "Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help."
             ],
             "keywordSwaps": [],
             "toolHints": [
@@ -55717,15 +55755,15 @@
             "score": 45,
             "weakness": "Says what you did but not what changed. Add a result you measured, if you have one.",
             "suggestedVerb": "Wrote",
-            "templateRewrite": "Wrote comprehensive benchmark harness and integrated GitHub Actions CI pipeline with automated race detection, [result: e.g. handled [N] alerts or cases, or cut triage or response time by [X%], only if measured].",
+            "templateRewrite": "Wrote comprehensive benchmark harness and integrated GitHub Actions CI pipeline with automated race detection, [result: e.g. handled [N] alerts or cases, or cut triage or response time from [before] to [after], only if measured].",
             "placeholders": [
               "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
               "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
             ],
-            "structuredRewrite": "Wrote comprehensive benchmark harness and integrated GitHub Actions CI pipeline with automated race detection, [result: e.g. handled [N] alerts or cases, or cut triage or response time by [X%], only if measured]",
+            "structuredRewrite": "Wrote comprehensive benchmark harness and integrated GitHub Actions CI pipeline with automated race detection, [result: e.g. handled [N] alerts or cases, or cut triage or response time from [before] to [after], only if measured]",
             "issues": [
               "Names no tool or method from the job description, so it adds no keyword match.",
-              "No measured result. Recruiters skim for numbers."
+              "Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help."
             ],
             "keywordSwaps": [],
             "toolHints": []
@@ -55736,9 +55774,9 @@
         "modelVersion": "6.0.0-start",
         "calibrated": false,
         "fit": {
-          "value": 45,
-          "low": 45,
-          "high": 49,
+          "value": 44,
+          "low": 40,
+          "high": 52,
           "grade": "C",
           "notEligible": false,
           "withheld": false,
@@ -55746,9 +55784,9 @@
         },
         "guidance": "Significant gaps to address",
         "quality": {
-          "value": 88,
-          "low": 88,
-          "high": 88
+          "value": 81,
+          "low": 81,
+          "high": 81
         },
         "counts": {
           "required": {
@@ -55863,6 +55901,7 @@
             "level": "project",
             "resumeQuote": "Full-Stack Realtime Collab Tool | TypeScript, Next.js 15, WebSockets, PostgreSQL, Tailwind",
             "source": "rules",
+            "projectDepth": 0.7445031971968719,
             "unsure": false,
             "advice": [],
             "fix": null
@@ -55906,9 +55945,9 @@
             ],
             "label": "Linux",
             "level": "listed",
-            "resumeQuote": "Systems & Cloud: Docker, Kubernetes, Linux Internals, AWS (ECS, S3, RDS), Git",
+            "resumeQuote": "- Systems & Cloud: Docker, Kubernetes, Linux Internals, AWS (ECS, S3, RDS), Git",
             "source": "rules",
-            "unsure": false,
+            "unsure": true,
             "advice": [],
             "fix": "Only listed. Add one work or project bullet that shows where you used Linux."
           },
@@ -55997,11 +56036,21 @@
             "id": "measured_results",
             "label": "Bullets with a measured result",
             "kind": "ratio",
-            "score": 0.5,
-            "detail": "4 of 8 bullets.",
+            "score": 0.375,
+            "detail": "3 of 8 bullets. 1 more gives a number that does not say what was measured or how.",
             "examples": [
-              "Built in-memory distributed cache cluster with MurmurHash3 consistent hashing and virtual node partitioning.",
-              "Wrote comprehensive benchmark harness and integrated GitHub Actions CI pipeline with automated race detection."
+              "Architected restaurant menu cache eviction pipeline with Redis Pub/Sub, dropping stale cache reads by 92%.",
+              "Built in-memory distributed cache cluster with MurmurHash3 consistent hashing and virtual node partitioning."
+            ]
+          },
+          {
+            "id": "project_substance",
+            "label": "Projects that show real work",
+            "kind": "ratio",
+            "score": 0.2811783626991631,
+            "detail": "0 of 2 projects say what the problem was, what you did and how you checked it. Weakest one: the resume does not show how it was checked. Say what you compared it with, or how many times you tested it.",
+            "examples": [
+              "Full-Stack Realtime Collab Tool | TypeScript, Next.js 15, WebSockets, PostgreSQL, Tailwind"
             ]
           },
           {
@@ -56737,15 +56786,15 @@
               "score": 40,
               "weakness": "Says what you did but not what changed. Add a result you measured, if you have one.",
               "suggestedVerb": "Created",
-              "templateRewrite": "Created real-time collaborative workspace utilizing CRDTs for conflict-free multi-user text editing, [result you measured: e.g. [X%] faster, cheaper or fewer errors, or [N] users or items].",
+              "templateRewrite": "Created real-time collaborative workspace utilizing CRDTs for conflict-free multi-user text editing, [result you measured: from [before] to [after], or [N] users or items, and how you checked it].",
               "placeholders": [
                 "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
                 "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
               ],
-              "structuredRewrite": "Created real-time collaborative workspace using CRDTs for conflict-free multi-user text editing, [result you measured: e.g. [X%] faster, cheaper or fewer errors, or [N] users or items]",
+              "structuredRewrite": "Created real-time collaborative workspace using CRDTs for conflict-free multi-user text editing, [result you measured: from [before] to [after], or [N] users or items, and how you checked it]",
               "issues": [
                 "Contains filler words (\"successfully\", \"utilized\", \"various\") that add length, not meaning.",
-                "No measured result. Recruiters skim for numbers."
+                "Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help."
               ],
               "keywordSwaps": [],
               "toolHints": []
@@ -56755,15 +56804,15 @@
               "score": 40,
               "weakness": "Says what you did but not what changed. Add a result you measured, if you have one.",
               "suggestedVerb": "Implemented",
-              "templateRewrite": "Implemented optimistic updates, presence awareness, and database connection pooling with PgBouncer, [result you measured: e.g. [X%] faster, cheaper or fewer errors, or [N] users or items].",
+              "templateRewrite": "Implemented optimistic updates, presence awareness, and database connection pooling with PgBouncer, [result you measured: from [before] to [after], or [N] users or items, and how you checked it].",
               "placeholders": [
                 "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
                 "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
               ],
-              "structuredRewrite": "Implemented optimistic updates, presence awareness, and database connection pooling with PgBouncer [using which tool? e.g. Java / Redis / Java OR Go OR C++, only if used here], [result you measured: e.g. [X%] faster, cheaper or fewer errors, or [N] users or items]",
+              "structuredRewrite": "Implemented optimistic updates, presence awareness, and database connection pooling with PgBouncer [using which tool? e.g. Java / Redis / Java OR Go OR C++, only if used here], [result you measured: from [before] to [after], or [N] users or items, and how you checked it]",
               "issues": [
                 "Names no tool or method from the job description, so it adds no keyword match.",
-                "No measured result. Recruiters skim for numbers."
+                "Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help."
               ],
               "keywordSwaps": [],
               "toolHints": [
@@ -56777,15 +56826,15 @@
               "score": 45,
               "weakness": "Says what you did but not what changed. Add a result you measured, if you have one.",
               "suggestedVerb": "Built",
-              "templateRewrite": "Built in-memory distributed cache cluster with MurmurHash3 consistent hashing and virtual node partitioning, [result: e.g. cut response time by [X%] or served [N] requests, only if measured].",
+              "templateRewrite": "Built in-memory distributed cache cluster with MurmurHash3 consistent hashing and virtual node partitioning, [result: e.g. cut response time from [before] to [after] or served [N] requests, only if measured].",
               "placeholders": [
                 "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
                 "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
               ],
-              "structuredRewrite": "Built in-memory distributed cache cluster with MurmurHash3 consistent hashing and virtual node partitioning [using which tool? e.g. Java / Redis / Java OR Go OR C++, only if used here], [result: e.g. cut response time by [X%] or served [N] requests, only if measured]",
+              "structuredRewrite": "Built in-memory distributed cache cluster with MurmurHash3 consistent hashing and virtual node partitioning [using which tool? e.g. Java / Redis / Java OR Go OR C++, only if used here], [result: e.g. cut response time from [before] to [after] or served [N] requests, only if measured]",
               "issues": [
                 "Names no tool or method from the job description, so it adds no keyword match.",
-                "No measured result. Recruiters skim for numbers."
+                "Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help."
               ],
               "keywordSwaps": [],
               "toolHints": [
@@ -56799,15 +56848,15 @@
               "score": 45,
               "weakness": "Says what you did but not what changed. Add a result you measured, if you have one.",
               "suggestedVerb": "Wrote",
-              "templateRewrite": "Wrote comprehensive benchmark harness and integrated GitHub Actions CI pipeline with automated race detection, [result: e.g. handled [N] alerts or cases, or cut triage or response time by [X%], only if measured].",
+              "templateRewrite": "Wrote comprehensive benchmark harness and integrated GitHub Actions CI pipeline with automated race detection, [result: e.g. handled [N] alerts or cases, or cut triage or response time from [before] to [after], only if measured].",
               "placeholders": [
                 "[X%] — Replace with measured speedup, capacity gain, or error rate drop (only if directly observed)",
                 "[N] — Replace with true count of endpoints, database rows, or users (only if directly observed)"
               ],
-              "structuredRewrite": "Wrote comprehensive benchmark harness and integrated GitHub Actions CI pipeline with automated race detection, [result: e.g. handled [N] alerts or cases, or cut triage or response time by [X%], only if measured]",
+              "structuredRewrite": "Wrote comprehensive benchmark harness and integrated GitHub Actions CI pipeline with automated race detection, [result: e.g. handled [N] alerts or cases, or cut triage or response time from [before] to [after], only if measured]",
               "issues": [
                 "Names no tool or method from the job description, so it adds no keyword match.",
-                "No measured result. Recruiters skim for numbers."
+                "Does not show a result. Say what changed and how you know; a percentage with nothing behind it does not help."
               ],
               "keywordSwaps": [],
               "toolHints": []
@@ -56822,9 +56871,9 @@
         "jdUnsectioned": false,
         "unrecognized": [],
         "listedCap": {
-          "evidenced": 11,
+          "evidenced": 12,
           "listedOnly": 14,
-          "allowance": 24,
+          "allowance": 26,
           "uncounted": 0
         },
         "limits": [

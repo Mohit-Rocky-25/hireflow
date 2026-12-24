@@ -1,6 +1,6 @@
 // ============================================================
 // ATS Resume Roaster V6 — the only scoring parameters.
-// 11 named values. The starting values are provisional; calibration against human screeners
+// 15 named values. The starting values are provisional; calibration against human screeners
 // (scripts/v6/fit-params.ts) replaces them and bumps modelVersion to 6.1.0-calibrated.
 // ============================================================
 
@@ -9,6 +9,13 @@ export interface V6Params {
   calibrated: boolean;
   /** Credit for a requirement shown in a project bullet (work = 1, listed-only = thetaListed, missing = 0). */
   thetaProject: number;
+  /**
+   * Project depth (owner request, 23 Dec 2026): a project that shows a real problem, own work, a check and
+   * a result earns up to thetaProjectDeep; one that only follows a lab sheet earns down to thetaProjectThin.
+   * thetaProject is the credit when the depth is unknown and sits between the two.
+   */
+  thetaProjectThin: number;
+  thetaProjectDeep: number;
   /** Credit for a requirement that appears only in Skills / Summary / Certifications. */
   thetaListed: number;
   /**
@@ -38,6 +45,8 @@ export const V6_PARAMS: Readonly<V6Params> = Object.freeze({
   modelVersion: '6.0.0-start',
   calibrated: false,
   thetaProject: 0.75,
+  thetaProjectThin: 0.6,
+  thetaProjectDeep: 0.9,
   thetaListed: 0.35,
   listedAllowanceBase: 2,
   listedAllowancePerEvidenced: 2,

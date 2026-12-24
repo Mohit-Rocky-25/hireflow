@@ -1,7 +1,7 @@
 {
   "resumeId": "keyword_stuffed_2",
   "roleId": "mongodb-senior-software-engineer",
-  "score": 8,
+  "score": 9,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -86,34 +86,34 @@
         "Databases & SQL",
         "Concurrency"
       ],
-      "beforeScore": 8,
-      "afterScore": 19,
-      "delta": 11
+      "beforeScore": 9,
+      "afterScore": 17,
+      "delta": 8
     },
     {
       "skills": [
         "React",
         "TypeScript"
       ],
-      "beforeScore": 19,
-      "afterScore": 24,
+      "beforeScore": 17,
+      "afterScore": 22,
       "delta": 5
     },
     {
       "skills": [
         "AWS"
       ],
-      "beforeScore": 24,
-      "afterScore": 24,
-      "delta": 0
+      "beforeScore": 22,
+      "afterScore": 23,
+      "delta": 1
     },
     {
       "skills": [
         "DevOps & CI/CD"
       ],
-      "beforeScore": 24,
+      "beforeScore": 23,
       "afterScore": 24,
-      "delta": 0
+      "delta": 1
     }
   ],
   "first3Rewrites": [

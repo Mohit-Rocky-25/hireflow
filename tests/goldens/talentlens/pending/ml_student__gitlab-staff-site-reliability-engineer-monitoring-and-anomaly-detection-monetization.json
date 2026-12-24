@@ -1,7 +1,7 @@
 {
   "resumeId": "ml_student",
   "roleId": "gitlab-staff-site-reliability-engineer-monitoring-and-anomaly-detection-monetization",
-  "score": 11,
+  "score": 13,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -60,8 +60,8 @@
         "DevOps & CI/CD",
         "Concurrency"
       ],
-      "beforeScore": 11,
-      "afterScore": 11,
+      "beforeScore": 13,
+      "afterScore": 13,
       "delta": 0
     }
   ],
