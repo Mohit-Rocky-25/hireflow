@@ -18,7 +18,9 @@ export type Block =
   | { k: 'list'; items: string[]; ordered?: boolean; tone?: Tone }
   | { k: 'table'; head: string[]; widths: number[]; rows: Cell[][] }
   | { k: 'stats'; items: Array<{ label: string; value: string; sub?: string; tone?: Tone }> }
-  | { k: 'rule' };
+  | { k: 'rule' }
+  /** Things that belong together: one line to improve, one project, one learning item. */
+  | { k: 'card'; blocks: Block[] };
 
 export interface DocSection {
   id: string;
@@ -33,5 +35,15 @@ export interface RoasterDocument {
   target: string;
   generated: string;
   engine: string;
+  /** What the first page leads with. */
+  cover: {
+    score: string;
+    outOf: string;
+    tone: Tone;
+    facts: string[];
+    verdict: string;
+    summary: string;
+    next: string;
+  };
   sections: DocSection[];
 }

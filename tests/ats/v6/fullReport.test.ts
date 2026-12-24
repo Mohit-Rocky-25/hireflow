@@ -9,6 +9,7 @@ import { roasterMarkdown } from '@/features/dossier/roasterDoc/text';
 import { suggestFor } from '@/features/suggest/suggest';
 import { inputFromReport } from '@/features/suggest/input';
 import { DEFAULT_FACTORS } from '@/components/common/realityFactors';
+import { FONT_FILES, type PdfFontFiles } from '@/features/dossier/roasterDoc/fonts';
 
 const resume = fs.readFileSync('tests/fixtures/full-report/weak-resume.txt', 'utf8');
 const job = fs.readFileSync('tests/fixtures/full-report/backend-post.txt', 'utf8');
@@ -46,8 +47,14 @@ describe('full Resume Roaster download', () => {
     for (const q of r.v6.questions ?? []) expect(md).not.toContain(q.text);
   });
 
-  it('lays out as a readable PDF', async () => {
-    const pdf = await PDFDocument.load(await renderRoasterPdf(doc));
+  it('lays out as a PDF in the site fonts, and still works without them', async () => {
+    const files = Object.fromEntries(Object.entries(FONT_FILES).map(([k, v]) => [k, new Uint8Array(fs.readFileSync(`node_modules/${v}`))])) as unknown as PdfFontFiles;
+    const bytes = await renderRoasterPdf(doc, files);
+    const pdf = await PDFDocument.load(bytes);
     expect(pdf.getPageCount()).toBeGreaterThan(5);
-  });
+    const plain = await renderRoasterPdf(doc, null);
+    expect((await PDFDocument.load(plain)).getPageCount()).toBeGreaterThan(5);
+    // The embedded typefaces make the file larger than the built-in Helvetica one.
+    expect(bytes.length).toBeGreaterThan(plain.length + 30_000);
+  }, 60_000);
 });

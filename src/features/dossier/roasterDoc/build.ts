@@ -74,6 +74,7 @@ const h = (text: string): Block => ({ k: 'h', text });
 const label = (text: string): Block => ({ k: 'label', text });
 const list = (items: string[], ordered = false): Block[] => (items.length ? [{ k: 'list', items, ordered }] : []);
 const quote = (text: string): Block => ({ k: 'quote', text });
+const card = (...blocks: Block[]): Block => ({ k: 'card', blocks: blocks.filter((b) => b.k !== 'rule') });
 const cell = (t: string, tone?: Tone, bold?: boolean): Cell => ({ t, tone, bold });
 /** A quoted post or resume line without the list mark it had in the text. */
 const q = (t: string) => `"${t.trim().replace(/^[-•*]\s+/, '')}"`;
@@ -90,8 +91,7 @@ export function rewriteBlocks(rw: WeakBulletRewrite): Block[] {
   if (base !== rw.originalBullet) out.push(label('New line, your words only'), p(base, { bold: true }));
   if (!rw.question && rw.rewriteIfTrue) out.push(p(`Stronger, only if you did this yourself: ${rw.rewriteIfTrue}`));
   if (rw.keywordSwaps?.length) out.push(p(`The post says ${rw.keywordSwaps.map((k) => `${k.to} (you wrote ${k.from})`).join(', ')}.`, { tone: 'muted' }));
-  out.push({ k: 'rule' });
-  return out;
+  return [card(...out)];
 }
 
 function fitSection(r: RoasterDocInput['result'], role: string): DocSection {
@@ -219,9 +219,9 @@ function fixFirstSection(v6: RoasterReportV6, site: string): DocSection | null {
     intro: 'In order of what helps most; no points promised',
     blocks: v6.fixFirst.flatMap((f, i) => {
       const row = f.rowId ? v6.requirements.find((r) => r.id === f.rowId) : undefined;
-      const out: Block[] = [p(`#${i + 1} · ${FIX_RULE_LABEL[f.rule]}`, { tone: 'accent', bold: true }), p(f.text)];
+      const out: Block[] = [label(`${i + 1} · ${FIX_RULE_LABEL[f.rule]}`), p(f.text)];
       if (row && needsProof(row.level) && !row.notScored) out.push(p(`Project Brief for ${row.label}: ${site}/tools/build-briefs?skill=${encodeURIComponent(row.label)}`, { tone: 'muted' }));
-      return out;
+      return [card(...out)];
     }),
   };
 }
@@ -234,22 +234,23 @@ function nextSection(s: Suggestions | null | undefined, hasNeeds: boolean, site:
     blocks.push(h('Build one project'));
     for (const pr of s.projects) {
       const hrs = getBriefHoursRange(pr.brief);
-      blocks.push(p(pr.reason, { tone: 'accent' }), p(pr.brief.title, { bold: true, big: true }));
-      blocks.push(p(`${LEVEL_NAME[pr.brief.difficulty] ?? pr.brief.difficulty}, about ${hrs.min} to ${hrs.max} hours`, { tone: 'muted' }));
+      const one: Block[] = [label(pr.reason), p(pr.brief.title, { bold: true, big: true })];
+      const push = (...b: Block[]) => one.push(...b);
+      push(p(`${LEVEL_NAME[pr.brief.difficulty] ?? pr.brief.difficulty}, about ${hrs.min} to ${hrs.max} hours`, { tone: 'muted' }));
       const about = pr.brief.summary || pr.brief.problemStatement;
-      if (about) blocks.push(p(about));
-      if (pr.proves.length) blocks.push(p(`Lets you show: ${pr.proves.join(', ')}`));
-      if (pr.builds.length) blocks.push(p(`Uses what your resume already shows: ${pr.builds.join(', ')}`));
+      if (about) push(p(about));
+      if (pr.proves.length) push(p(`Lets you show: ${pr.proves.join(', ')}`));
+      if (pr.builds.length) push(p(`Uses what your resume already shows: ${pr.builds.join(', ')}`));
       if (pr.answers.length || pr.shape.length) {
-        blocks.push(label('How to shape it for this job'));
-        if (pr.answers.length) blocks.push(p('It answers these lines of the post', { tone: 'muted' }), ...pr.answers.map((a) => quote(a.quote)));
-        blocks.push(...list(pr.shape));
+        push(label('How to shape it for this job'));
+        if (pr.answers.length) push(p('It answers these lines of the post', { tone: 'muted' }), ...pr.answers.map((a) => quote(a.quote)));
+        push(...list(pr.shape));
       }
-      blocks.push(p(`Full plan: ${site}/tools/build-briefs?skill=${encodeURIComponent(pr.proves[0] ?? pr.brief.title)}`, { tone: 'muted' }), { k: 'rule' });
+      push(p(`Full plan: ${site}/tools/build-briefs?skill=${encodeURIComponent(pr.proves[0] ?? pr.brief.title)}`, { tone: 'muted' }));
+      blocks.push(card(...one));
     }
     if (s.ownProject) {
-      blocks.push(p(s.projects.length ? 'Or make your own from this post' : 'Our project library does not cover this kind of work, so make your own from this post', { tone: 'accent' }));
-      blocks.push(p(s.ownProject.title, { bold: true, big: true }), ...list(s.ownProject.steps, true));
+      blocks.push(card(label(s.projects.length ? 'Or make your own from this post' : 'Our project library does not cover this kind of work, so make your own from this post'), p(s.ownProject.title, { bold: true, big: true }), ...list(s.ownProject.steps, true)));
     }
     if (s.moreProjects.length) {
       blocks.push(label('Other projects you can pick instead'));
@@ -262,22 +263,33 @@ function nextSection(s: Suggestions | null | undefined, hasNeeds: boolean, site:
   if (s.certificates.length) {
     blocks.push(h('Certificates worth taking'));
     for (const { record: c, reason } of s.certificates) {
-      blocks.push(p(reason, { tone: 'accent' }), p(c.name, { bold: true }));
-      blocks.push(p(`${c.organizer}${c.costInr || c.cost ? `, ${c.costInr || c.cost}` : ''}${c.verificationStatus === 'verified' ? '' : '. Check the current fee and dates on the official page'}`, { tone: 'muted' }));
-      blocks.push(p(`Official page: ${c.officialUrl}`, { tone: 'muted' }));
+      blocks.push(card(
+        label(reason),
+        p(c.name, { bold: true }),
+        p(`${c.organizer}${c.costInr || c.cost ? `, ${c.costInr || c.cost}` : ''}${c.verificationStatus === 'verified' ? '' : '. Check the current fee and dates on the official page'}`, { tone: 'muted' }),
+        p(`Official page: ${c.officialUrl}`, { tone: 'muted' })
+      ));
     }
   }
   if (s.openSource.length || s.program) {
     blocks.push(h('Contribute to open source'));
     for (const { project: o, reason } of s.openSource) {
-      blocks.push(p(reason, { tone: 'accent' }), p(o.repo, { bold: true }), p(`${o.what}.`));
-      blocks.push(p(`Last change ${day(o.lastCommit)}. Checked ${day(o.checkedOn)}.`, { tone: 'muted' }));
-      blocks.push(p(`How to contribute: ${o.guideUrl}`, { tone: 'muted' }), p(`See the code: ${o.url}`, { tone: 'muted' }));
+      blocks.push(card(
+        label(reason),
+        p(o.repo, { bold: true }),
+        p(`${o.what}.`),
+        p(`Last change ${day(o.lastCommit)}. Checked ${day(o.checkedOn)}.`, { tone: 'muted' }),
+        p(`How to contribute: ${o.guideUrl}`, { tone: 'muted' }),
+        p(`See the code: ${o.url}`, { tone: 'muted' })
+      ));
     }
     if (s.program) {
-      blocks.push(p(s.program.reason, { tone: 'accent' }), p(s.program.record.name, { bold: true }));
-      if (s.program.record.typicalWindow) blocks.push(p(s.program.record.typicalWindow, { tone: 'muted' }));
-      blocks.push(p(`Official page: ${s.program.record.officialUrl}`, { tone: 'muted' }));
+      blocks.push(card(
+        label(s.program.reason),
+        p(s.program.record.name, { bold: true }),
+        ...(s.program.record.typicalWindow ? [p(s.program.record.typicalWindow, { tone: 'muted' })] : []),
+        p(`Official page: ${s.program.record.officialUrl}`, { tone: 'muted' })
+      ));
     }
   }
   if (!blocks.length) {
@@ -328,10 +340,11 @@ function overviewSection(v6: RoasterReportV6): DocSection {
   if (skillChanges.length) {
     blocks.push(label(`Show what the post asks for (${skillChanges.length})`));
     for (const r of skillChanges) {
+      const one: Block[] = [];
       const example = r.skillIds.map((id) => exampleFor.get(id)).find(Boolean) ?? skillLine(r.label);
-      blocks.push(p(`${r.label} · ${TAG_LABEL[r.tag]} · ${levelText(r)}`, { bold: true }));
-      if (r.level === 'listed' && r.resumeQuote) blocks.push(p(`Your resume only says: "${r.resumeQuote}"`, { tone: 'muted', italic: true }));
-      blocks.push(p(
+      one.push(p(`${r.label} · ${TAG_LABEL[r.tag]} · ${levelText(r)}`, { bold: true }));
+      if (r.level === 'listed' && r.resumeQuote) one.push(p(`Your resume only says: "${r.resumeQuote}"`, { tone: 'muted', italic: true }));
+      one.push(p(
         r.level === 'listed'
           ? `Add one bullet under a job or project where you used ${r.label}: what you did, where, and what came of it.`
           : r.level === 'contradicted'
@@ -340,22 +353,27 @@ function overviewSection(v6: RoasterReportV6): DocSection {
               ? r.advice[0].text
               : `${r.label} was not found in your resume. If you have used it, add a bullet; if not, build proof first.`
       ));
-      if (example && r.level === 'listed') blocks.push(p(`Line to adapt: ${example}`, { tone: 'muted' }));
-      if (example && (r.level === 'missing' || r.level === 'contradicted')) blocks.push(p(`Resume line once it is true: ${example}`, { tone: 'muted' }));
+      if (example && r.level === 'listed') one.push(p(`Line to adapt: ${example}`, { tone: 'muted' }));
+      if (example && (r.level === 'missing' || r.level === 'contradicted')) one.push(p(`Resume line once it is true: ${example}`, { tone: 'muted' }));
+      blocks.push(card(...one));
     }
   }
   if (formatFixes.length) {
     blocks.push(label('Fix the format'));
     for (const c of formatFixes) {
-      blocks.push(p(`${c.label}: ${c.detail}`, { bold: true }), p(QUALITY_FIX[c.id].action));
-      if (c.examples.length) blocks.push(p(c.id === 'skills_used' ? `${QUALITY_FIX[c.id].examplesLabel}: ${c.examples.join(', ')}` : c.examples.map((e) => `${QUALITY_FIX[c.id].examplesLabel}: "${e}"`).join(' '), { tone: 'muted' }));
+      const one: Block[] = [];
+      one.push(p(`${c.label}: ${c.detail}`, { bold: true }), p(QUALITY_FIX[c.id].action));
+      if (c.examples.length) one.push(p(c.id === 'skills_used' ? `${QUALITY_FIX[c.id].examplesLabel}: ${c.examples.join(', ')}` : c.examples.map((e) => `${QUALITY_FIX[c.id].examplesLabel}: "${e}"`).join(' '), { tone: 'muted' }));
+      blocks.push(card(...one));
     }
   }
   if (toState.length) {
     blocks.push(label('State these clearly'));
     for (const e of toState) {
-      blocks.push(p(e.headline ?? `${ELIGIBILITY_LABEL[e.kind]}: ${ELIGIBILITY_STATUS_LABEL[e.status]}`, { bold: true }), p(`The post says: ${q(e.jdQuote)}`, { tone: 'muted' }));
-      if (e.note) blocks.push(p(e.note));
+      const one: Block[] = [];
+      one.push(p(e.headline ?? `${ELIGIBILITY_LABEL[e.kind]}: ${ELIGIBILITY_STATUS_LABEL[e.status]}`, { bold: true }), p(`The post says: ${q(e.jdQuote)}`, { tone: 'muted' }));
+      if (e.note) one.push(p(e.note));
+      blocks.push(card(...one));
     }
   }
   const tags = TAG_ORDER.filter((t) => LEVEL_ORDER.some((l) => v6.counts[t][l] > 0));
@@ -390,7 +408,6 @@ function skillsSection(r: RoasterDocInput['result'], site: string): DocSection {
           row.confirmed ? 'Confirmed by you.' : '',
           ...row.advice.map((a) => `${a.kind === 'implied' ? 'Implied: ' : 'Transferable: '}${a.text}`),
           row.fix ?? '',
-          needsProof(row.level) && !row.notScored ? `Project Brief: ${site}/tools/build-briefs?skill=${encodeURIComponent(row.label)}` : '',
         ].filter(Boolean);
         const any = row.skillIds.length > 1 ? ` (any one of ${row.options ? row.options.filter((o) => !/^or_/.test(o)).join(', ') : row.skillIds.length})` : '';
         return [
@@ -402,6 +419,7 @@ function skillsSection(r: RoasterDocInput['result'], site: string): DocSection {
         ];
       }),
     });
+    if (v6.requirements.some((x) => needsProof(x.level) && !x.notScored)) blocks.push(p(`A Project Brief shows how to build proof for any skill not yet shown: ${site}/tools/build-briefs?skill=<skill name>`, { tone: 'muted' }));
   }
 
   const skills = r.skillResults;
@@ -448,11 +466,11 @@ function skillsSection(r: RoasterDocInput['result'], site: string): DocSection {
         const t = tagOf.get(s.skillId);
         const key = skillStatusKey(s);
         return [
-          cell([`${s.canonical}${s.isSubstituteMatch && s.satisfiedByCanonical ? ` (satisfied via ${s.satisfiedByCanonical})` : ''}`, s.category.replace('_', ' '), s.matchResult?.explanation ?? ''].filter(Boolean).join(' · '), undefined, true),
+          cell(`${s.canonical}${s.isSubstituteMatch && s.satisfiedByCanonical ? ` (satisfied via ${s.satisfiedByCanonical})` : ''}`, undefined, true),
           cell(t ? TAG_LABEL[t] : 'Not scored', t === 'required' ? 'accent' : 'muted'),
           cell(SKILL_STATUS_TEXT[key].replace('↔ ', ''), key === 'missing' || key === 'not_demonstrated' || key === 'contradicted' ? 'bad' : key === 'satisfied' || key === 'proven' || key === 'strongly_supported' ? 'good' : 'warn'),
           cell(`${s.proficiency}/5`),
-          cell(evidence, 'muted'),
+          cell([s.category.replace('_', ' '), s.matchResult?.explanation ?? '', evidence].filter(Boolean).join(' · '), 'muted'),
         ];
       }),
     });
@@ -512,7 +530,7 @@ function auditSection(r: RoasterDocInput['result']): DocSection {
     k: 'table',
     head: ['Channel', 'Found in your resume'],
     widths: [0.35, 0.65],
-    rows: ([['Candidate Name', ci.name], ['Email Address', ci.email], ['Phone Number', ci.phone], ['LinkedIn Profile', ci.linkedin], ['GitHub Profile', ci.github], ['Portfolio Link', ci.portfolio]] as Array<[string, string | null | undefined]>).map(([k, v]) => [cell(k), v ? cell(v, 'good') : cell('Missing', 'bad')]),
+    rows: ([['Candidate Name', ci.name], ['Email Address', ci.email], ['Phone Number', ci.phone], ['LinkedIn Profile', ci.linkedin], ['GitHub Profile', ci.github], ['Portfolio Link', ci.portfolio]] as Array<[string, string | null | undefined]>).map(([k, v]) => [cell(k), v ? cell(v) : cell('Missing', 'bad')]),
   });
   const standard: Array<[string, string]> = [['experience', 'Work Experience'], ['projects', 'Projects & Engineering Artifacts'], ['education', 'Education & Academics'], ['skills', 'Technical Skills'], ['summary', 'Summary / Profile']];
   blocks.push(h('Standard Section Check (heuristic)'), {
@@ -548,18 +566,20 @@ function learningSection(r: RoasterDocInput['result'], planItems: PlanItem[]): D
     ['Alternative Pathways', plan.notClosableGaps],
   ];
   for (const [name, gaps] of windows) {
-    blocks.push(label(`${name} (${gaps.length})`));
+    blocks.push(h(`${name} (${gaps.length})`));
     if (!gaps.length) blocks.push(p('No outstanding gaps identified for this time window.', { tone: 'muted' }));
     for (const g of gaps) {
-      blocks.push(p(`${g.title} · ${g.closability}`, { bold: true }), p(g.evidenceHeadline, { tone: 'muted' }), p(`Recommended Action: ${g.suggestedAction}`));
+      const one: Block[] = [];
+      one.push(p(`${g.title} · ${g.closability}`, { bold: true }), p(g.evidenceHeadline, { tone: 'muted' }), p(`Recommended Action: ${g.suggestedAction}`));
       const d = g.curriculumDomainId ? getCurriculumDomainById(g.curriculumDomainId) : undefined;
       if (d) {
-        blocks.push(p(`Estimated timeline: ${d.effortHours.at5HoursPerWeek} at 5 h a week, ${d.effortHours.at10HoursPerWeek} at 10 h, ${d.effortHours.at20HoursPerWeek} at 20 h.`, { tone: 'muted' }));
-        blocks.push(p('Deliverable Checkpoints:', { bold: true }), ...list(d.checkpoints.map((c) => `${c.milestone.split(':')[0]}: ${c.description}`)));
-        if (d.resources.length) blocks.push(p(`Official Guides: ${d.resources.map((x) => `${x.title}${x.url ? ` (${x.url})` : ''}`).join('; ')}`, { tone: 'muted' }));
+        one.push(p(`Estimated timeline: ${d.effortHours.at5HoursPerWeek} at 5 h a week, ${d.effortHours.at10HoursPerWeek} at 10 h, ${d.effortHours.at20HoursPerWeek} at 20 h.`, { tone: 'muted' }));
+        one.push(p('Deliverable Checkpoints:', { bold: true }), ...list(d.checkpoints.map((c) => `${c.milestone.split(':')[0]}: ${c.description}`)));
+        if (d.resources.length) one.push(p(`Official Guides: ${d.resources.map((x) => `${x.title}${x.url ? ` (${x.url})` : ''}`).join('; ')}`, { tone: 'muted' }));
       }
-      if (g.alternativesForNonClosable?.length) blocks.push(p('Realistic Strategy (Bypassing Pure Resume Screening):', { bold: true, tone: 'warn' }), ...list(g.alternativesForNonClosable));
-      if (g.bulletTemplate) blocks.push(p(`Resume Template: ${g.bulletTemplate}`, { tone: 'muted', italic: true }));
+      if (g.alternativesForNonClosable?.length) one.push(p('Realistic Strategy (Bypassing Pure Resume Screening):', { bold: true, tone: 'warn' }), ...list(g.alternativesForNonClosable));
+      if (g.bulletTemplate) one.push(p(`Resume Template: ${g.bulletTemplate}`, { tone: 'muted', italic: true }));
+      blocks.push(card(...one));
     }
   }
 
@@ -569,17 +589,18 @@ function learningSection(r: RoasterDocInput['result'], planItems: PlanItem[]): D
   blocks.push(p(`Acquisition Progress: ${doneCount} of ${lp.totalSkillsToAcquire} Mastered (${lp.items.length ? Math.round((doneCount / lp.items.length) * 100) : 100}%)`, { bold: true }));
   for (const st of learningStages(lp)) {
     if (!st.items.length) continue;
-    blocks.push(label(`${st.title} · ${plural(st.items.length, 'skill')}`), p(st.desc, { tone: 'muted' }));
+    blocks.push(h(`${st.title} · ${plural(st.items.length, 'skill')}`), p(st.desc, { tone: 'muted' }));
     for (const it of st.items) {
-      blocks.push(p(`${it.stageOrder}. ${it.canonical}${done(it.skillId) ? ' (learned)' : ''} · ${importanceText(it.required)} · ${learnStatusText(it.status)}`, { bold: true, big: true }));
-      blocks.push(p(it.whyItMatters));
-      blocks.push(p(`Why this order: ${it.orderRationale}${it.effort ? ` Effort: ${it.effort}.` : ''}`, { tone: 'muted' }));
-      if (it.topics?.length) blocks.push(p('What to learn, in order', { bold: true }), ...list(it.topics, true));
-      if (it.resources?.length) blocks.push(p('Free resources', { bold: true }), ...list(it.resources.map((x) => `${x.title}: ${x.url}`)));
-      if (it.steps.length) blocks.push(p('Plan', { bold: true }), ...list(it.steps.map((x) => `Step ${x.stepNumber}: ${x.title}. ${x.action}`)));
-      blocks.push(p('Resume line once it is true', { bold: true }), p(it.exampleBullet, { italic: true }), p(EXAMPLE_LINE_NOTE, { tone: 'muted' }));
-      if (it.evidenceOfDone.length) blocks.push(p('Done when you can show', { bold: true }), ...list(it.evidenceOfDone));
-      blocks.push({ k: 'rule' });
+      const one: Block[] = [];
+      one.push(p(`${it.stageOrder}. ${it.canonical}${done(it.skillId) ? ' (learned)' : ''} · ${importanceText(it.required)} · ${learnStatusText(it.status)}`, { bold: true, big: true }));
+      one.push(p(it.whyItMatters));
+      one.push(p(`Why this order: ${it.orderRationale}${it.effort ? ` Effort: ${it.effort}.` : ''}`, { tone: 'muted' }));
+      if (it.topics?.length) one.push(p('What to learn, in order', { bold: true }), ...list(it.topics, true));
+      if (it.resources?.length) one.push(p('Free resources', { bold: true }), ...list(it.resources.map((x) => `${x.title}: ${x.url}`)));
+      if (it.steps.length) one.push(p('Plan', { bold: true }), ...list(it.steps.map((x) => `Step ${x.stepNumber}: ${x.title}. ${x.action}`)));
+      one.push(p('Resume line once it is true', { bold: true }), p(it.exampleBullet, { italic: true }), p(EXAMPLE_LINE_NOTE, { tone: 'muted' }));
+      if (it.evidenceOfDone.length) one.push(p('Done when you can show', { bold: true }), ...list(it.evidenceOfDone));
+      blocks.push(card(...one));
     }
   }
   if (lp.rewrites.length) blocks.push(p(`The ${plural(lp.rewrites.length, 'line')} to make clearer are under Overview, "Make these lines clearer".`, { tone: 'muted' }));
@@ -649,6 +670,19 @@ export function buildRoasterDocument(i: RoasterDocInput): RoasterDocument {
     target: `${role}${i.company ? ` at ${i.company}` : ''}`,
     generated: i.generatedAt.slice(0, 10),
     engine: r.engineVersion ? `${r.engineVersion}${r.v6 ? `+v${r.v6.modelVersion}` : ''}` : `v${r.v6.modelVersion}`,
+    cover: {
+      score: fitWithheld(r.v6) ? NOT_SCORED : String(r.v6.fit.value),
+      outOf: fitWithheld(r.v6) ? '' : '/ 100',
+      tone: fitWithheld(r.v6) ? 'muted' : r.v6.fit.value >= 55 ? 'good' : r.v6.fit.value >= 35 ? 'warn' : 'bad',
+      facts: [
+        ...(fitWithheld(r.v6) ? [] : [`Grade ${r.v6.fit.grade}`, `Range ${rangeText(r.v6.fit)}`]),
+        `${QUALITY_SCORE_NAME} ${r.v6.quality.value} / 100`,
+        ...(provisionalText(r.v6) ? [provisionalText(r.v6)!] : []),
+      ],
+      verdict: gradeLabel(r.v6),
+      summary: r.v6.summary,
+      next: deriveApplicationGuidance(r),
+    },
     sections,
   };
 }

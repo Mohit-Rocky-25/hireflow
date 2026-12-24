@@ -669,8 +669,8 @@ export async function exportDossier(options: ExportDossierOptions): Promise<void
       planItems,
     });
     if (format === 'pdf') {
-      const { renderRoasterPdf } = await import('./roasterDoc/pdf');
-      triggerDownload(new Blob([(await renderRoasterPdf(d)) as BlobPart], { type: 'application/pdf' }), `${baseName}.pdf`);
+      const [{ renderRoasterPdf }, { loadPdfFonts }] = await Promise.all([import('./roasterDoc/pdf'), import('./roasterDoc/fonts')]);
+      triggerDownload(new Blob([(await renderRoasterPdf(d, await loadPdfFonts())) as BlobPart], { type: 'application/pdf' }), `${baseName}.pdf`);
     } else if (format === 'docx') {
       const { roasterDocx } = await import('./roasterDoc/text');
       triggerDownload(await roasterDocx(d), `${baseName}.docx`);
