@@ -74,6 +74,15 @@ const WHICH: Record<string, string> = {
   sales_marketing: 'which campaign, product or region',
   finance: 'which account, report or client',
 };
+const WHICH_HINT: Record<string, string> = {
+  software: 'the order search API',
+  data: 'the weekly sales forecast',
+  security: 'the login alert rules',
+  infrastructure: 'the build server',
+  business: 'returns at the Pune store',
+  sales_marketing: 'the Diwali email campaign',
+  finance: 'the vendor payments report',
+};
 const CHANGED_HINT: Record<string, string> = {
   software: 'adding an index to the orders query',
   data: 'removing duplicate rows before training',
@@ -171,7 +180,7 @@ export function draftFor({ base, proof, field, order, sectorHint }: DraftInput):
   if (proof.bareNumber) {
     const num = (STRONG_NUMBER.exec(body) ?? NUMBER.exec(body))?.[0].trim().replace(/^(?:by|to|of|from)\s+/i, '') ?? '';
     const at = body.search(/\s(?:by|to)\s+~?\d/i);
-    const which: DraftSlot = { part: 'scope', ask: `${upper(WHICH[sector] ?? 'which part of the work')} ${num ? `does the ${num} refer to` : 'was it'}?`, lead: MEASURE_WORD.test(obj) && at >= 0 ? 'of' : 'for', label: WHICH[sector] ?? 'which part of the work', hint: field.parts.scope.hint };
+    const which: DraftSlot = { part: 'scope', ask: `${upper(WHICH[sector] ?? 'which part of the work')} ${num ? `does the ${num} refer to` : 'was it'}?`, lead: MEASURE_WORD.test(obj) && at >= 0 ? 'of' : 'for', label: WHICH[sector] ?? 'which part of the work', hint: WHICH_HINT[sector] ?? field.parts.scope.hint };
     if (at >= 0) parts.push(body.slice(0, at), ' ', add(which), body.slice(at));
     else parts.push(body, ' ', add(which));
     const measured = xyz

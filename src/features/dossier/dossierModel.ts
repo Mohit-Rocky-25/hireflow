@@ -13,6 +13,7 @@ import { generateEvidenceSafeRewrites, BulletRewrite } from '@/pages/demo/engine
 import { runAtsEngine } from '@/features/ats/engine';
 import { CANONICAL_SCORING_SPEC } from '@/scoring/spec/canonicalSpec';
 import { runMarketIntelligenceEngine, formatCompetencyName, generateImprovementPlan } from '@/pages/demo/talentLensEngine';
+import { tidyPlans } from './tidyPlans';
 import { findCompanyBySlug } from '@/pages/demo/talentLensData';
 
 export interface CompanyHiringContextModel {
@@ -465,7 +466,7 @@ export function executiveSummary(
   } else if (kind === 'ats_roast') {
     out.push(`ATS Roaster Audit: Evaluated across 5 weighted pillars, itemized penalty deductions, and formatting parse safety.`);
   }
-  if (m.headline.guidance) {
+  if (m.headline.guidance && kind !== 'talentlens') {
     const rawConf = m.headline.confidence;
     const confLabel =
       typeof rawConf === 'number'
@@ -486,7 +487,7 @@ export function executiveSummary(
   }
   if (m.gaps.resolved.length > 0) out.push(`${m.gaps.resolved.length} previously reported gap${m.gaps.resolved.length === 1 ? ' was' : 's were'} resolved.`);
   const sev3 = m.gaps.open.filter((g) => g.severity === 3).length;
-  out.push(m.gaps.open.length === 0 ? 'No open gaps were detected.' : `${m.gaps.open.length} gap${m.gaps.open.length === 1 ? ' remains' : 's remain'} open${sev3 > 0 ? `, ${sev3} of high severity` : ''}.`);
+  if (!(kind === 'talentlens' && m.gaps.open.length === 0)) out.push(m.gaps.open.length === 0 ? 'No open gaps were detected.' : `${m.gaps.open.length} gap${m.gaps.open.length === 1 ? ' remains' : 's remain'} open${sev3 > 0 ? `, ${sev3} of high severity` : ''}.`);
   return out;
 }
 
@@ -868,7 +869,7 @@ export function buildDossierModel(i: DossierInputs): DossierModel {
         status: f.status,
         finding: f.finding,
         evidence: f.evidence || [],
-        marketContext: f.marketContext || '',
+        marketContext: f.marketContext && String(f.finding || '').includes(f.marketContext) ? '' : f.marketContext || '',
       })),
     };
   } else if (resumeText) {
@@ -894,7 +895,8 @@ export function buildDossierModel(i: DossierInputs): DossierModel {
           status: f.status,
           finding: f.finding,
           evidence: f.evidence,
-          marketContext: f.marketContext,
+          // The finding already ends with the market standard; it is not said again.
+          marketContext: f.marketContext && f.finding.includes(f.marketContext) ? '' : f.marketContext,
         })),
       };
     } catch {
@@ -1120,6 +1122,10 @@ export function buildDossierModel(i: DossierInputs): DossierModel {
       });
     }
   }
+
+  const plans = tidyPlans(learningPlans);
+  learningPlans.length = 0;
+  learningPlans.push(...plans);
 
   // 3-Stage Learning Roadmap
   learningStages.push({

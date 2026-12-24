@@ -81,7 +81,8 @@ export const LearningPathTab: React.FC<LearningPathTabProps> = ({ result }) => {
   return (
     <div className="space-y-8 animate-fade-in">
       {/* Stage 5 Actionability Plan */}
-      <ActionabilityPlanPanel plan={actionabilityPlan} hideScoreGain={Boolean(result.v6)} />
+      {/* For V6 reports the same gaps are the learning items below, so the time-window plan is not shown twice. */}
+      {!result.v6 && <ActionabilityPlanPanel plan={actionabilityPlan} hideScoreGain={false} />}
 
       {/* Overview & Progress Card */}
       <div className="bg-near-black rounded-lg p-6 border border-charcoal shadow-level-1">
@@ -253,8 +254,9 @@ export const LearningPathTab: React.FC<LearningPathTabProps> = ({ result }) => {
                         {/* 3 Concrete Steps */}
                         <div className="space-y-2">
                           <p className="text-xs font-bold text-white uppercase tracking-[1.4px]">Plan</p>
-                          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                            {item.steps.map((st) => (
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            {/* "Learn" repeats the topics above and "Add it to your resume" the line below, so neither is shown twice. */}
+                            {item.steps.filter((st) => !(st.title === 'Learn' && (item.topics?.length ?? 0) > 0) && st.title !== 'Add it to your resume').map((st) => (
                               <div key={st.stepNumber} className="p-3.5 rounded bg-near-black border border-charcoal text-xs space-y-1">
                                 <span className="font-bold text-volt uppercase tracking-[1px]">Step {st.stepNumber}: {st.title}</span>
                                 <p className="text-silver leading-relaxed">{st.action}</p>
@@ -313,8 +315,8 @@ export const LearningPathTab: React.FC<LearningPathTabProps> = ({ result }) => {
         );
       })}
 
-      {/* Resume Rewrites Section */}
-      <ResumeRewritesSection rewrites={learningPath.rewrites} />
+      {/* Resume Rewrites Section: V6 reports show the lines under Overview, so they are not repeated here. */}
+      {!result.v6 && <ResumeRewritesSection rewrites={learningPath.rewrites} />}
     </div>
   );
 };

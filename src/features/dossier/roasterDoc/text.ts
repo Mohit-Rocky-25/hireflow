@@ -4,7 +4,7 @@ import type { Block, RoasterDocument } from './types';
 const esc = (v: string) => v.replace(/\|/g, '\\|').replace(/[\r\n]+/g, ' ');
 
 export function roasterMarkdown(d: RoasterDocument): string {
-  const out: string[] = [`# ${d.title}: ${d.candidate}`, '', `- **Target**: ${d.target}`, `- **Generated**: ${d.generated}`, `- **Engine**: ${d.engine}`, ''];
+  const out: string[] = [`# ${d.title}: ${d.candidate}`, '', `- **Target**: ${d.target}`, `- **Generated**: ${d.generated}`, `- **Engine**: ${d.engine}`, '', `**${d.cover.score}${d.cover.outOf ? ` ${d.cover.outOf}` : ''}** · ${d.cover.facts.join(' · ')}`, '', `**${d.cover.verdict}**`, '', d.cover.summary, '', `_${d.cover.next}_`, ''];
   d.sections.forEach((s, i) => {
     out.push(`## ${i + 1}. ${s.title}`, '');
     if (s.intro) out.push(`_${s.intro}_`, '');

@@ -1,5 +1,6 @@
 // ============================================================
-// ATS Resume Roaster: the whole report as a document, in the order the screen shows it.
+// ATS Resume Roaster: the whole report as a document. Each finding has one home (owner request, 24 Dec 2026):
+// the score once, every line to improve once, every skill once, every format fix once. Other places point to it.
 // Every number, label and sentence comes from the engine result and the same helpers the screen uses;
 // nothing is scored or invented here. Buttons, toggles and the Yes / No quick check stay on the screen.
 // ============================================================
@@ -20,9 +21,7 @@ import {
   NOT_SCORED,
   QUALITY_FIX,
   QUALITY_SCORE_NAME,
-  TAG_HINT,
   TAG_LABEL,
-  TAG_ORDER,
   fitMethodLines,
   fitWithheld,
   gradeLabel,
@@ -34,14 +33,11 @@ import {
 import { skillLine } from '@/features/ats/v6/skillLine';
 import { roasterNotices } from '@/features/ats/components/v6/notices';
 import { AI_PRIORITY_LABEL, AI_STATUS_LABEL, aiPrivacyLine, aiReadIntro, aiRowsOf } from '@/features/ats/components/aiEvidenceText';
-import { claimSupportLabel, findMatchingCitation, formatMetaToken, noEvidenceText, skillStatusKey, SKILL_STATUS_TEXT } from '@/features/ats/components/skillStatus';
 import { EXAMPLE_LINE_NOTE, LEARNING_TITLE, importanceText, learnStatusText, learningIntro, learningStages } from '@/features/ats/components/learningStages';
 import { channelGuidance, currentRealityFactors, FACTOR_TEXT, GUIDANCE_SHOWN, REALITY_INTRO, REALITY_TITLE, type RealityFactorsState } from '@/components/common/realityFactors';
 import { auditFresherText } from '@/lib/ats/fresherAuditor';
-import { generateActionabilityPlan } from '@/data/curriculum/actionabilityEngine';
-import { getCurriculumDomainById } from '@/data/curriculum/curriculumData';
 import { getBriefHoursRange } from '@/features/suite/briefs/briefCore';
-import { buildQuickRoastProjection, deriveApplicationGuidance, quickSummaryFromV6 } from '@/pages/tools/resumeReportModel';
+import { deriveApplicationGuidance } from '@/pages/tools/resumeReportModel';
 import type { Block, Cell, DocSection, RoasterDocument, Tone } from './types';
 
 export interface RoasterDocInput {
@@ -81,15 +77,16 @@ const cell = (t: string, tone?: Tone, bold?: boolean): Cell => ({ t, tone, bold 
 const q = (t: string) => `"${t.trim().replace(/^[-•*]\s+/, '')}"`;
 
 /** One line to improve, as the card on the screen shows it, with the example the input box shows. */
-export function rewriteBlocks(rw: WeakBulletRewrite): Block[] {
+export function rewriteBlocks(rw: WeakBulletRewrite, o: { saidIssues?: Set<string>; saidHints?: Set<string> } = {}): Block[] {
   const base = rw.structuredRewrite || rw.templateRewrite;
-  const issues = (rw.issues?.length ? rw.issues : [rw.weakness]).filter(Boolean).slice(0, 2);
+  // An issue or an example already given above this card is not given again.
+  const fresh = (set: Set<string> | undefined, t: string) => !set || (set.has(t) ? false : (set.add(t), true));
+  const issues = (rw.issues?.length ? rw.issues : [rw.weakness]).filter(Boolean).slice(0, 2).filter((t) => fresh(o.saidIssues, t));
   const out: Block[] = [label('Your line'), quote(rw.originalBullet), ...list(issues)];
   if (rw.draft && rw.draft.slots.length) {
     // The same draft and boxes the screen shows, written out for paper.
     out.push(label('The shape it can take'), p(fillDraft(rw.draft, [], 'show'), { bold: true }));
-    out.push(...list(rw.draft.slots.map((x) => `${x.ask} For example: ${x.hint}.`)));
-    out.push(p('Fill each blank with what you did; leave out any you did not do.', { tone: 'muted' }));
+    out.push(...list(rw.draft.slots.map((x) => (fresh(o.saidHints, x.hint) ? `${x.ask} For example: ${x.hint}.` : x.ask))));
   } else {
     if (rw.question) {
       out.push(p(rw.question, { bold: true }));
@@ -122,13 +119,11 @@ function fitSection(r: RoasterDocInput['result'], role: string): DocSection {
       { label: QUALITY_SCORE_NAME, value: `${v6.quality.value} / 100`, sub: 'Format and bullets, scored separately' },
     ],
   });
-  blocks.push(label('How well this resume shows what the post asks for'));
   if (role) blocks.push(p(`Target role: ${role}`, { tone: 'muted' }));
-  blocks.push(p(gradeLabel(v6), { bold: true, big: true }), p(v6.summary));
   if (v6.eligibility.length) {
     blocks.push(h('Eligibility the post states'));
-    blocks.push(...list(v6.eligibility.map((e) => e.headline ?? `${ELIGIBILITY_LABEL[e.kind]}: ${ELIGIBILITY_STATUS_LABEL[e.status]}`)));
-    for (const e of v6.eligibility.filter((x) => x.kind === 'years' && x.status !== 'pass')) if (e.note) blocks.push(p(e.note));
+    // One line per condition: the headline, and the note where there is one.
+    blocks.push(...list(v6.eligibility.map(eligibilityLine)));
     blocks.push({
       k: 'table',
       head: ['Condition', 'The post says', 'Your resume says', 'Result'],
@@ -136,44 +131,14 @@ function fitSection(r: RoasterDocInput['result'], role: string): DocSection {
       rows: v6.eligibility.map((e) => [
         cell(ELIGIBILITY_LABEL[e.kind], undefined, true),
         cell(q(e.jdQuote)),
-        cell(e.resumeQuote ? q(e.resumeQuote) : e.kind === 'years' ? 'See the note above' : 'Not stated', 'muted'),
+        cell(e.resumeQuote ? q(e.resumeQuote) : e.kind === 'years' ? 'See above' : 'Not stated', 'muted'),
         cell(ELIGIBILITY_STATUS_LABEL[e.status], e.status === 'pass' ? 'good' : e.status === 'check' ? 'warn' : 'bad'),
       ]),
     });
   }
   if (v6.fit.notEligible) blocks.push(p('Your resume does not meet a condition the post states, so the grade is D. If the resume is wrong about this, fix it there first.', { tone: 'bad' }));
-  blocks.push(h('How the Fit score works'), ...list(fitMethodLines()));
   if (v6.limits.length) blocks.push(label('Limits of this report'), ...list(v6.limits));
   return { id: 'fit', title: FIT_SCORE_NAME, blocks };
-}
-
-function summarySection(r: RoasterDocInput['result'], audit?: AuditEntry | null): DocSection {
-  const v6 = r.v6;
-  const qs = quickSummaryFromV6(v6, { status: 'unknown', failedRules: [] } as never);
-  const blocks: Block[] = [
-    p(`${qs.verdict} · ${FIT_SCORE_NAME} ${fitWithheld(v6) ? NOT_SCORED : `${v6.fit.value} / 100 · Grade ${v6.fit.grade}`}`, { bold: true }),
-    p(qs.verdictReason),
-    p(`Skills to work on: ${qs.effortSplit.wording} only listed, ${qs.effortSplit.learn} not on your resume`),
-    p(`Next recommendation: ${qs.nextStep}`),
-    p(`Target: ${r.bestFitTier} (${r.seniorityFit.level} Level) · ${deriveApplicationGuidance(r)}`, { tone: 'accent', bold: true }),
-  ];
-  if (audit?.delta) blocks.push(p(`${audit.delta.overallDeltaPts >= 0 ? '+' : ''}${audit.delta.overallDeltaPts} since your earlier scan: ${audit.delta.resolvedGapIds.length} gaps resolved, ${audit.delta.newGapIds.length} new.`, { tone: 'muted' }));
-  else if (audit?.gaps?.length) blocks.push(p(`Baseline scan: ${plural(audit.gaps.length, 'thing')} to improve.`, { tone: 'muted' }));
-  if (qs.topFixes.length) {
-    blocks.push(h('Top High-Impact Fixes'), p('Ranked by priority', { tone: 'muted' }));
-    blocks.push({
-      k: 'table',
-      head: ['Skill', 'What to do', 'Where it stands', 'Group'],
-      widths: [0.3, 0.2, 0.3, 0.2],
-      rows: qs.topFixes.map((f) => [
-        cell(f.skillName, undefined, true),
-        cell(f.gapClass === 'wording' ? 'Show it' : 'Add or learn', 'accent'),
-        cell(f.gapClass === 'wording' ? 'Needs a work or project line' : 'Not on your resume'),
-        cell(f.required === 'must' ? 'Required' : 'Nice to have', 'muted'),
-      ]),
-    });
-  }
-  return { id: 'summary', title: 'Summary', blocks };
 }
 
 function realitySection(factors: RealityFactorsState): DocSection {
@@ -188,35 +153,6 @@ function realitySection(factors: RealityFactorsState): DocSection {
       p(ticked.length ? `Based on what you ticked: ${ticked.map((k) => FACTOR_TEXT[k].label).join(', ')}.` : 'Nothing ticked yet. On the screen, Customize lets you tick the channels open to you for advice that fits you.', { tone: 'muted' }),
     ],
   };
-}
-
-function fresherSection(resumeText: string): DocSection | null {
-  if (!resumeText.trim()) return null;
-  const a = auditFresherText(resumeText);
-  const blocks: Block[] = [
-    h('Parser-Friendliness Heuristics (Text-Extracted)'),
-    p('Layout Honesty Note: Text-only scanning can inspect word density and heading markers, but cannot physically confirm multi-column layout or text-box coordinates. Manual Check: Open your PDF file directly and ensure single-column layout, zero floating text boxes, and that text can be highlighted and copied cleanly with your cursor.'),
-  ];
-  if (a.omittableItemsFound.length) {
-    blocks.push(h(`Space-Saving Opportunities: Traditional Details Detected (${a.omittableItemsFound.length})`));
-    blocks.push(p('The following traditional conventions consume vertical space without providing engineering evaluation points:', { tone: 'muted' }));
-    blocks.push(...list(a.checks.filter((c) => c.category === 'indian_specific').map((c) => `${c.title.replace('Optional to Remove: ', '')}: ${c.suggestedAction}`)));
-  } else {
-    blocks.push(p('Clean layout: No outdated campus declaration blocks or extraneous personal details detected.', { tone: 'good' }));
-  }
-  blocks.push(h('Project Artifacts & Live Links'));
-  if (a.liveLinksDetected.length) {
-    blocks.push(p('Detected live links in document text (advisory verification):', { tone: 'muted' }));
-    blocks.push(...list(a.liveLinksDetected.map((l) => `${l.url} (${l.note})`)));
-  } else {
-    blocks.push(p('No GitHub profile or live project link detected. For students and freshers, linking to an active GitHub profile is the single strongest signal of genuine coding initiative.'));
-  }
-  if (a.distinctiveSuggestions.length) {
-    blocks.push(h('Elevating Starter Projects into Standout Portfolio Items'));
-    blocks.push(p('Common starter projects were identified. You are not penalized, but adding these production signals will elevate them above standard tutorial clones:', { tone: 'muted' }));
-    blocks.push(...list(a.distinctiveSuggestions));
-  }
-  return { id: 'fresher', title: 'Fresher & Student Quality Checks', intro: 'Indian campus conventions, space-saving recommendations, and project elevation tips.', blocks };
 }
 
 function fixFirstSection(v6: RoasterReportV6, site: string): DocSection | null {
@@ -251,7 +187,7 @@ function nextSection(s: Suggestions | null | undefined, hasNeeds: boolean, site:
       if (pr.builds.length) push(p(`Uses what your resume already shows: ${pr.builds.join(', ')}`));
       if (pr.answers.length || pr.shape.length) {
         push(label('How to shape it for this job'));
-        if (pr.answers.length) push(p('It answers these lines of the post', { tone: 'muted' }), ...pr.answers.map((a) => quote(a.quote)));
+        if (pr.answers.length) push(label('It answers these lines of the post'), ...pr.answers.map((a) => quote(a.quote)));
         push(...list(pr.shape));
       }
       push(p(`Full plan: ${site}/tools/build-briefs?skill=${encodeURIComponent(pr.proves[0] ?? pr.brief.title)}`, { tone: 'muted' }));
@@ -325,315 +261,181 @@ function readingSection(r: RoasterDocInput['result']): DocSection {
   return { id: 'reading', title: 'How we read your resume', blocks };
 }
 
-function overviewSection(v6: RoasterReportV6): DocSection {
-  const rewrites = [...(v6.learning.rewrites ?? [])].sort((a, b) => a.score - b.score);
-  const exampleFor = new Map(v6.learning.items.map((i) => [i.skillId, i.exampleBullet] as const));
-  const tagRank = { required: 0, preferred: 1, duties: 2 } as const;
-  const levelRank = { contradicted: 0, missing: 1, listed: 2, project: 3, work: 4 } as const;
-  const skillChanges = v6.requirements
-    .filter((r) => r.level === 'missing' || r.level === 'listed' || r.level === 'contradicted' || r.advice.length > 0)
-    .sort((a, b) => tagRank[a.tag] - tagRank[b.tag] || levelRank[a.level] - levelRank[b.level]);
-  const formatFixes = v6.qualityChecks.filter((c) => c.score < 1).sort((a, b) => a.score - b.score);
-  const toState = v6.eligibility.filter((e) => e.status !== 'pass');
-  const blocks: Block[] = [
-    h('What to change in your resume'),
-    p(`${plural(rewrites.length, 'line')} to improve · ${plural(skillChanges.length, 'skill')} to show · ${formatFixes.length} format fix${formatFixes.length === 1 ? '' : 'es'}`, { tone: 'muted' }),
-  ];
-  if (!rewrites.length && !skillChanges.length && !formatFixes.length && !toState.length) blocks.push(p('Nothing to change for this post: every item it asks for is shown in a work or project bullet.'));
-  if (rewrites.length) {
-    blocks.push(label(`Make these lines clearer (${rewrites.length})`));
-    blocks.push(p('Answer one question about each line. Only your own words are used, and lines that already say enough are left alone. A percentage is never needed; write only what is true.', { tone: 'muted' }));
-    for (const rw of rewrites) blocks.push(...rewriteBlocks(rw));
-  }
-  if (skillChanges.length) {
-    blocks.push(label(`Show what the post asks for (${skillChanges.length})`));
-    for (const r of skillChanges) {
-      const one: Block[] = [];
-      const example = r.skillIds.map((id) => exampleFor.get(id)).find(Boolean) ?? skillLine(r.label);
-      one.push(p(`${r.label} · ${TAG_LABEL[r.tag]} · ${levelText(r)}`, { bold: true }));
-      if (r.level === 'listed' && r.resumeQuote) one.push(p(`Your resume only says: "${r.resumeQuote}"`, { tone: 'muted', italic: true }));
-      one.push(p(
-        r.level === 'listed'
-          ? `Add one bullet under a job or project where you used ${r.label}: what you did, where, and what came of it.`
-          : r.level === 'contradicted'
-            ? `Your resume says you have not used ${r.label} yet. Do not claim it until you have built something with it.`
-            : r.advice[0]
-              ? r.advice[0].text
-              : `${r.label} was not found in your resume. If you have used it, add a bullet; if not, build proof first.`
-      ));
-      if (example && r.level === 'listed') one.push(p(`Line to adapt: ${example}`, { tone: 'muted' }));
-      if (example && (r.level === 'missing' || r.level === 'contradicted')) one.push(p(`Resume line once it is true: ${example}`, { tone: 'muted' }));
-      blocks.push(card(...one));
-    }
-  }
-  if (formatFixes.length) {
-    blocks.push(label('Fix the format'));
-    for (const c of formatFixes) {
-      const one: Block[] = [];
-      one.push(p(`${c.label}: ${c.detail}`, { bold: true }), p(QUALITY_FIX[c.id].action));
-      if (c.examples.length) one.push(p(c.id === 'skills_used' ? `${QUALITY_FIX[c.id].examplesLabel}: ${c.examples.join(', ')}` : c.examples.map((e) => `${QUALITY_FIX[c.id].examplesLabel}: "${e}"`).join(' '), { tone: 'muted' }));
-      blocks.push(card(...one));
-    }
-  }
-  if (toState.length) {
-    blocks.push(label('State these clearly'));
-    for (const e of toState) {
-      const one: Block[] = [];
-      one.push(p(e.headline ?? `${ELIGIBILITY_LABEL[e.kind]}: ${ELIGIBILITY_STATUS_LABEL[e.status]}`, { bold: true }), p(`The post says: ${q(e.jdQuote)}`, { tone: 'muted' }));
-      if (e.note) one.push(p(e.note));
-      blocks.push(card(...one));
-    }
-  }
-  const tags = TAG_ORDER.filter((t) => LEVEL_ORDER.some((l) => v6.counts[t][l] > 0));
-  blocks.push(h('What the post asks for, and what your resume shows'));
-  if (!tags.length) blocks.push(p('No skills were found in this job post, so there is nothing to score against.'));
-  else {
-    blocks.push({
-      k: 'table',
-      head: ['Group', ...LEVEL_ORDER.map((l) => LEVEL_LABEL[l])],
-      widths: [0.3, ...LEVEL_ORDER.map(() => 0.14)],
-      rows: tags.map((t) => [cell(`${TAG_LABEL[t]}: ${TAG_HINT[t]}`, undefined, true), ...LEVEL_ORDER.map((l) => cell(String(v6.counts[t][l])))]),
-    });
-    blocks.push(p(LEVEL_ORDER.map((l) => `${LEVEL_LABEL[l]}: ${LEVEL_HINT[l]}`).join(' '), { tone: 'muted' }));
-  }
-  blocks.push(p(`Read the job post as ${v6.readMode === 'rules_plus_ai' ? 'rules plus AI reading (every AI quote checked against your resume)' : 'rules only'}.${v6.jdUnsectioned ? ' The post had no section headings, so every skill was treated as Required.' : ''}`, { tone: 'muted' }));
-  return { id: 'overview', title: 'Overview', blocks };
+function linesSection(v6: RoasterReportV6): DocSection | null {
+  const rewrites = [...(v6.learning.rewrites ?? [])].sort((a, b) => a.score - b.score || (a.issues?.[0] ?? '').localeCompare(b.issues?.[0] ?? ''));
+  if (!rewrites.length) return null;
+  return {
+    id: 'lines',
+    title: `Lines to make clearer (${rewrites.length})`,
+    intro: 'Weakest first. Each draft keeps your words and leaves a blank for what the line does not say yet. Fill only what is true; a percentage is never needed.',
+    blocks: ((said) => rewrites.flatMap((rw) => rewriteBlocks(rw, said)))({ saidIssues: new Set<string>(), saidHints: new Set<string>() }),
+  };
+}
+
+/** What a requirement needs from the person, in a few words. The longer "how" lives in Learning or in the line examples. */
+function todoFor(r: RoasterReportV6['requirements'][number]): string {
+  if (r.notScored) return 'Not counted in Fit.';
+  if (r.level === 'work' || r.level === 'project') return 'Shown. Nothing to do.';
+  if (r.level === 'listed') return 'Add a work or project line where you used it.';
+  if (r.level === 'contradicted') return 'Your resume says you have not used it yet. Do not claim it.';
+  return r.advice[0]?.text ?? 'Not on your resume. If you have used it, add a line; if not, see Learning.';
+}
+/** The person's own words where they gave them; the plain fix otherwise. */
+function eligibilityLine(e: RoasterReportV6['eligibility'][number]): string {
+  return e.note && e.status !== 'pass' ? e.note : e.headline ?? `${ELIGIBILITY_LABEL[e.kind]}: ${ELIGIBILITY_STATUS_LABEL[e.status]}`;
 }
 
 function skillsSection(r: RoasterDocInput['result'], site: string): DocSection {
   const v6 = r.v6;
-  const blocks: Block[] = [h(`Requirements from the job post (${v6.requirements.length})`)];
-  if (!v6.requirements.length) blocks.push(p('No skills were found in this part of the post.'));
+  const tagRank = { required: 0, preferred: 1, duties: 2 } as const;
+  const levelRank = { contradicted: 0, missing: 1, listed: 2, project: 3, work: 4 } as const;
+  const rows = [...v6.requirements].sort((a, b) => tagRank[a.tag] - tagRank[b.tag] || levelRank[a.level] - levelRank[b.level]);
+  const blocks: Block[] = [];
+  if (!rows.length) blocks.push(p('No skills were found in this job post, so there is nothing to score against.'));
   else {
     blocks.push({
       k: 'table',
-      head: ['Skill', 'Evidence', 'The post says', 'Your resume', 'What to do'],
-      widths: [0.17, 0.13, 0.24, 0.24, 0.22],
-      rows: v6.requirements.map((row) => {
+      head: ['Skill', 'Evidence', 'Your resume', 'What to do'],
+      widths: [0.2, 0.15, 0.33, 0.32],
+      rows: rows.map((row) => {
         const notes = [
-          row.notScored ? 'Not counted in Fit.' : '',
           row.source === 'ai_verified' && (row.aiRequirement || row.resumeQuote) ? 'Read by AI.' : '',
           row.confirmed ? 'Confirmed by you.' : '',
-          ...row.advice.map((a) => `${a.kind === 'implied' ? 'Implied: ' : 'Transferable: '}${a.text}`),
-          row.fix ?? '',
+          ...row.advice.slice(row.level === 'missing' ? 1 : 0).map((a) => `${a.kind === 'implied' ? 'Implied: ' : 'Transferable: '}${a.text}`),
+          needsProof(row.level) ? '' : row.fix ?? '',
         ].filter(Boolean);
         const any = row.skillIds.length > 1 ? ` (any one of ${row.options ? row.options.filter((o) => !/^or_/.test(o)).join(', ') : row.skillIds.length})` : '';
         return [
           cell(`${row.label}${any} · ${TAG_LABEL[row.tag]}`, undefined, true),
           cell(levelText(row), levelTone(row.level)),
-          cell(q(row.jdQuote), 'muted'),
           cell(row.resumeQuote ? q(row.resumeQuote) : '—'),
-          cell(notes.join(' ') || '—'),
+          cell([todoFor(row), ...notes].join(' ')),
         ];
       }),
     });
-    if (v6.requirements.some((x) => needsProof(x.level) && !x.notScored)) blocks.push(p(`A Project Brief shows how to build proof for any skill not yet shown: ${site}/tools/build-briefs?skill=<skill name>`, { tone: 'muted' }));
+    blocks.push(p(LEVEL_ORDER.map((l) => `${LEVEL_LABEL[l]}: ${LEVEL_HINT[l]}`).join(' '), { tone: 'muted' }));
+    // Lines to adapt, only for skills the resume lists but never shows. Missing skills get theirs in Learning.
+    const exampleFor = new Map(v6.learning.items.map((i) => [i.skillId, i.exampleBullet] as const));
+    const listed = rows.filter((x) => x.level === 'listed' && !x.notScored);
+    if (listed.length) {
+      blocks.push(label('A line to adapt for each skill you list but never show'));
+      blocks.push(...list(listed.map((x) => `${x.label}: ${x.skillIds.map((id) => exampleFor.get(id)).find(Boolean) ?? skillLine(x.label)}`)));
+      blocks.push(p(EXAMPLE_LINE_NOTE, { tone: 'muted' }));
+    }
+    if (rows.some((x) => needsProof(x.level) && !x.notScored)) blocks.push(p(`A Project Brief shows how to build proof for any skill not yet shown: ${site}/tools/build-briefs?skill=<skill name>`, { tone: 'muted' }));
   }
-
-  const skills = r.skillResults;
-  const tagOf = new Map(v6.requirements.flatMap((x) => x.skillIds.map((id) => [id, x.tag] as const)));
-  blocks.push(h('Every skill the engine checked'));
-  blocks.push({
-    k: 'stats',
-    items: [
-      { label: 'Requirements', value: String(skills.length), sub: 'Total job skills' },
-      { label: 'Evidence in Bullets', value: String(skills.filter((s) => s.status === 'verified').length), sub: 'Verified in experience text', tone: 'good' },
-      { label: 'Skills List Only', value: String(skills.filter((s) => s.status === 'weak').length), sub: 'Mentioned without context', tone: 'warn' },
-      { label: 'Missing Skills', value: String(skills.filter((s) => s.status === 'missing').length), sub: 'Not detected in resume', tone: 'bad' },
-    ],
-  });
-  if (skills.length) {
-    blocks.push({
-      k: 'table',
-      head: ['Skill', 'Importance', 'Status', 'Proficiency', 'Verbatim resume evidence'],
-      widths: [0.22, 0.12, 0.13, 0.12, 0.41],
-      rows: skills.map((s) => {
-        const ev = s.evidence[0];
-        let evidence: string;
-        if (!ev) {
-          const cs = s.claimSupport ? claimSupportLabel(s.claimSupport).label : '';
-          evidence = [cs, s.substituteSkillName ? `Closest: ${s.substituteSkillName}` : '', noEvidenceText(s)].filter(Boolean).join(' · ');
-        } else {
-          const cit = findMatchingCitation(ev, s.validatedCitations);
-          const claim = cit?.claimSupport ?? s.claimSupport;
-          const meta = [
-            formatMetaToken(cit?.sourceType ?? ev.sourceType ?? s.provenance) && `Source: ${formatMetaToken(cit?.sourceType ?? ev.sourceType ?? s.provenance)}`,
-            formatMetaToken(cit?.environmentMaturity ?? ev.environmentMaturity) && `Env: ${formatMetaToken(cit?.environmentMaturity ?? ev.environmentMaturity)}`,
-            formatMetaToken(cit?.candidateContribution ?? ev.candidateContribution ?? s.attribution) && `Role: ${formatMetaToken(cit?.candidateContribution ?? ev.candidateContribution ?? s.attribution)}`,
-          ].filter(Boolean);
-          evidence = [
-            `[${ev.section}]: "${ev.quote}"`,
-            cit ? cit.validationStatus.replace(/_/g, ' ') : '',
-            claim ? claimSupportLabel(claim).label : '',
-            meta.join(' · '),
-            cit?.limitations?.length ? `Limitation: ${cit.limitations.join(' ')}` : '',
-            s.matchResult?.branchResults?.length ? `Compound branches: ${s.matchResult.branchResults.map((b) => `${b.expression} ${b.satisfied ? 'satisfied' : 'incomplete'}`).join('; ')}` : '',
-            s.evidence.length > 1 ? `+${s.evidence.length - 1} additional citation(s) in resume` : '',
-          ].filter(Boolean).join(' · ');
-        }
-        const t = tagOf.get(s.skillId);
-        const key = skillStatusKey(s);
-        return [
-          cell(`${s.canonical}${s.isSubstituteMatch && s.satisfiedByCanonical ? ` (satisfied via ${s.satisfiedByCanonical})` : ''}`, undefined, true),
-          cell(t ? TAG_LABEL[t] : 'Not scored', t === 'required' ? 'accent' : 'muted'),
-          cell(SKILL_STATUS_TEXT[key].replace('↔ ', ''), key === 'missing' || key === 'not_demonstrated' || key === 'contradicted' ? 'bad' : key === 'satisfied' || key === 'proven' || key === 'strongly_supported' ? 'good' : 'warn'),
-          cell(`${s.proficiency}/5`),
-          cell([s.category.replace('_', ' '), s.matchResult?.explanation ?? '', evidence].filter(Boolean).join(' · '), 'muted'),
-        ];
-      }),
-    });
-  }
+  blocks.push(p(`Read the job post as ${v6.readMode === 'rules_plus_ai' ? 'rules plus AI reading (every AI quote checked against your resume)' : 'rules only'}.${v6.jdUnsectioned ? ' The post had no section headings, so every skill was treated as Required.' : ''}`, { tone: 'muted' }));
   const recs = r.jobAnalysis?.inferredRecommendations ?? [];
   if (recs.length) blocks.push(label(`Role-typical, not stated in this JD (${recs.length}) · Not counted in the Fit score`), ...list(recs.map((x) => `${x.canonical} (${x.sourceRole}): ${x.reason}`)));
-  return { id: 'skills', title: 'Skills', blocks };
+  return { id: 'skills', title: `Skills the post asks for (${rows.length})`, blocks };
 }
 
-function auditSection(r: RoasterDocInput['result']): DocSection {
+/** Format, layout and the document itself: the quality checks once, then only what they do not already say. */
+function formatSection(r: RoasterDocInput['result'], resumeText: string): DocSection {
   const v6 = r.v6;
+  const rewritten = new Set((v6.learning.rewrites ?? []).map((x) => x.originalBullet.trim()));
   const a = r.audit;
   const blocks: Block[] = [
-    h(`${QUALITY_SCORE_NAME}: ${v6.quality.value} / 100`),
-    p(`${v6.qualityChecks.length} checks; what your lines say counts most. It does not change the Fit score.`, { tone: 'muted' }),
+    p(`${QUALITY_SCORE_NAME} ${v6.quality.value} / 100, from ${v6.qualityChecks.length} checks. What your lines say counts most. It does not change the Fit score.`, { tone: 'muted' }),
     {
       k: 'table',
       head: ['Check', 'Result', 'Detail and what to do'],
       widths: [0.25, 0.1, 0.65],
-      rows: v6.qualityChecks.map((c) => {
+      rows: [...v6.qualityChecks].sort((x, y) => x.score - y.score).map((c) => {
         const res = c.kind === 'pass_fail' ? (c.score >= 1 ? 'Pass' : 'Fix') : `${Math.round(c.score * 100)}%`;
         const fix = QUALITY_FIX[c.id];
-        const examples = c.score < 1 ? (c.id === 'skills_used' ? (c.examples.length ? [`${fix.examplesLabel}: ${c.examples.join(', ')}`] : []) : c.examples.slice(0, 2).map((e) => `${fix.examplesLabel}: "${e}"`)) : [];
+        // Lines shown in full under "Lines to make clearer" are not quoted again here.
+        const own = c.examples.filter((e) => !rewritten.has(e.trim()));
+        const examples = c.score < 1 ? (c.id === 'skills_used' ? (c.examples.length ? [`${fix.examplesLabel}: ${c.examples.join(', ')}`] : []) : own.slice(0, 2).map((e) => `${fix.examplesLabel}: "${e}"`)) : [];
         return [cell(c.label, undefined, true), cell(res, c.score >= 1 ? 'good' : c.score >= 0.6 ? 'warn' : 'bad'), cell([c.detail, c.score < 1 ? fix.action : '', ...examples].filter(Boolean).join(' '))];
       }),
     },
-    h('What the ATS Parsed From Your Document'),
-    p('Exact structural counts extracted by the deterministic document reader.', { tone: 'muted' }),
-    {
-      k: 'stats',
-      items: [
-        { label: 'Total Word Count', value: String(a.wordCount), sub: 'Recommended: 250 - 1,200' },
-        { label: 'Experience Roles', value: String(a.experienceEntriesCount), sub: 'Parsed job tenures' },
-        { label: 'Projects Detected', value: String(a.projectsCount), sub: 'Independent systems' },
-        { label: 'Achievement Bullets', value: String(a.bulletsCount), sub: `${(a.metricsRatio * 100).toFixed(0)}% with credited impact metrics` },
-      ],
-    },
   ];
-  const sm = r.seniorityMatchResult;
-  if (sm) {
-    blocks.push(h(`Seniority & Tenure Analysis: ${sm.status.replace(/_/g, ' ')}`));
-    blocks.push(p(`Required: ${sm.formattedRequired} | Demonstrated: ${sm.formattedDemonstrated}`, { tone: 'muted' }), p(sm.explanation));
-    blocks.push({
-      k: 'table',
-      head: ['Full-Time Prof.', 'Internships', 'Contract / Free.', 'Shortfall / Surplus'],
-      widths: [0.25, 0.25, 0.25, 0.25],
-      rows: [[
-        cell(`${sm.tenureBreakdown.totalProfessionalMonths} months`),
-        cell(`${sm.tenureBreakdown.internshipMonths} months`),
-        cell(`${sm.tenureBreakdown.contractMonths} months`),
-        sm.shortfallMonths > 0 ? cell(`-${sm.formattedShortfall}`, 'bad') : cell(`+${sm.formattedSurplus}`, 'good'),
-      ]],
-    });
+  if (resumeText.trim()) {
+    const f = auditFresherText(resumeText);
+    if (f.omittableItemsFound.length) blocks.push(label('Details that take space and add nothing'), ...list(f.checks.filter((c) => c.category === 'indian_specific').map((c) => `${c.title.replace('Optional to Remove: ', '')}: ${c.suggestedAction}`)));
+    blocks.push(label('Project links'), f.liveLinksDetected.length ? list(f.liveLinksDetected.map((l) => `${l.url} (${l.note})`))[0] : p('No GitHub profile or live project link found. For students and freshers, a link to code you wrote is the strongest single signal.'));
+    if (f.distinctiveSuggestions.length) blocks.push(label('Starter projects, and how to make them stand out'), ...list(f.distinctiveSuggestions));
   }
   const ci = a.contactInfo;
-  blocks.push(h('Recruiter Contact Channels'), {
-    k: 'table',
-    head: ['Channel', 'Found in your resume'],
-    widths: [0.35, 0.65],
-    rows: ([['Candidate Name', ci.name], ['Email Address', ci.email], ['Phone Number', ci.phone], ['LinkedIn Profile', ci.linkedin], ['GitHub Profile', ci.github], ['Portfolio Link', ci.portfolio]] as Array<[string, string | null | undefined]>).map(([k, v]) => [cell(k), v ? cell(v) : cell('Missing', 'bad')]),
-  });
-  const standard: Array<[string, string]> = [['experience', 'Work Experience'], ['projects', 'Projects & Engineering Artifacts'], ['education', 'Education & Academics'], ['skills', 'Technical Skills'], ['summary', 'Summary / Profile']];
-  blocks.push(h('Standard Section Check (heuristic)'), {
-    k: 'table',
-    head: ['Section', 'Result'],
-    widths: [0.6, 0.4],
-    rows: standard.map(([id, name]) => [cell(name), a.sectionsFound.includes(id) ? cell('Header Detected', 'good') : cell('Missing Header', 'warn')]),
-  });
+  const missing = ([['Name', ci.name], ['Email', ci.email], ['Phone', ci.phone], ['LinkedIn', ci.linkedin], ['GitHub', ci.github], ['Portfolio', ci.portfolio]] as Array<[string, string | null | undefined]>).filter(([, v]) => !v).map(([k]) => k);
+  const standard: Array<[string, string]> = [['experience', 'Work experience'], ['projects', 'Projects'], ['education', 'Education'], ['skills', 'Skills'], ['summary', 'Summary']];
+  const noHeader = standard.filter(([id]) => !a.sectionsFound.includes(id)).map(([, n]) => n);
+  blocks.push(label('What the reader found in the file'), p(`${a.wordCount} words · ${plural(a.experienceEntriesCount, 'job')} · ${plural(a.projectsCount, 'project')} · ${plural(a.bulletsCount, 'bullet')}.${missing.length ? ` Contact details not found: ${missing.join(', ')}.` : ' All contact details found.'}${noHeader.length ? ` Section headings not found (heuristic): ${noHeader.join(', ')}.` : ''}`));
+  blocks.push(p('Text alone cannot show columns or text boxes. Open your PDF and check it is one column and that the text can be selected and copied.', { tone: 'muted' }));
+  // Years are told once, under the Fit score; the breakdown is only here when the post states no years.
+  const sm = r.seniorityMatchResult;
+  if (sm && !v6.eligibility.some((e) => e.kind === 'years')) {
+    blocks.push(label(`Experience: ${sm.status.replace(/_/g, ' ')}`), p(`${sm.explanation} Full time ${sm.tenureBreakdown.totalProfessionalMonths} months, internships ${sm.tenureBreakdown.internshipMonths} months, contract ${sm.tenureBreakdown.contractMonths} months.`));
+  }
   const claims = r.claimIntegrity?.findings ?? [];
-  if (claims.length) blocks.push(h('Claims an interviewer may question'), ...list(claims.map((f) => `[${f.severity}] "${f.quote}" - ${f.message}`)));
-  return { id: 'audit', title: 'Resume Audit', blocks };
+  if (claims.length) blocks.push(label('Claims an interviewer may question'), ...list(claims.map((f) => `[${f.severity}] "${f.quote}" - ${f.message}`)));
+  return { id: 'format', title: 'Format and the file', blocks };
 }
 
 function learningSection(r: RoasterDocInput['result'], planItems: PlanItem[]): DocSection {
   const lp = r.learningPath;
-  const plan = generateActionabilityPlan({
-    baseScore: r.score,
-    skillResults: r.skillResults,
-    penalties: r.penalties,
-    fixFirst: r.fixFirst,
-    candidateYears: r.seniorityFit?.candidateYears ?? 1,
-    requiredYears: r.seniorityFit?.requiredYears ?? 2,
-    targetTier: r.bestFitTier,
-  });
-  const blocks: Block[] = [
-    h('Actionability & Evidence-Building Plans'),
-    p('Grounded roadmaps ranked by impact-per-effort. Never claims a gap is "closed"; shows what builds verifiable proof.', { tone: 'muted' }),
-  ];
-  const windows: Array<[string, typeof plan.sevenDayPlan]> = [
-    ['7-Day Quick Wins', plan.sevenDayPlan],
-    ['30-Day Proof Projects', plan.thirtyDayPlan],
-    ['12-Week Roadmap', plan.twelveWeekRoadmap],
-    ['Alternative Pathways', plan.notClosableGaps],
-  ];
-  for (const [name, gaps] of windows) {
-    blocks.push(h(`${name} (${gaps.length})`));
-    if (!gaps.length) blocks.push(p('No outstanding gaps identified for this time window.', { tone: 'muted' }));
-    for (const g of gaps) {
-      const one: Block[] = [];
-      one.push(p(`${g.title} · ${g.closability}`, { bold: true }), p(g.evidenceHeadline, { tone: 'muted' }), p(`Recommended Action: ${g.suggestedAction}`));
-      const d = g.curriculumDomainId ? getCurriculumDomainById(g.curriculumDomainId) : undefined;
-      if (d) {
-        one.push(p(`Estimated timeline: ${d.effortHours.at5HoursPerWeek} at 5 h a week, ${d.effortHours.at10HoursPerWeek} at 10 h, ${d.effortHours.at20HoursPerWeek} at 20 h.`, { tone: 'muted' }));
-        one.push(p('Deliverable Checkpoints:', { bold: true }), ...list(d.checkpoints.map((c) => `${c.milestone.split(':')[0]}: ${c.description}`)));
-        if (d.resources.length) one.push(p(`Official Guides: ${d.resources.map((x) => `${x.title}${x.url ? ` (${x.url})` : ''}`).join('; ')}`, { tone: 'muted' }));
-      }
-      if (g.alternativesForNonClosable?.length) one.push(p('Realistic Strategy (Bypassing Pure Resume Screening):', { bold: true, tone: 'warn' }), ...list(g.alternativesForNonClosable));
-      if (g.bulletTemplate) one.push(p(`Resume Template: ${g.bulletTemplate}`, { tone: 'muted', italic: true }));
-      blocks.push(card(...one));
-    }
-  }
+  const blocks: Block[] = [];
 
   const done = (id: string) => planItems.some((x) => x.kind === 'credential' && x.refId === `learn:${id}` && x.status === 'done');
   const doneCount = lp.items.filter((i) => done(i.skillId)).length;
-  blocks.push(h(LEARNING_TITLE), p(learningIntro(true), { tone: 'muted' }));
+  blocks.push(p(learningIntro(true), { tone: 'muted' }), p(EXAMPLE_LINE_NOTE, { tone: 'muted' }));
   blocks.push(p(`Acquisition Progress: ${doneCount} of ${lp.totalSkillsToAcquire} Mastered (${lp.items.length ? Math.round((doneCount / lp.items.length) * 100) : 100}%)`, { bold: true }));
-  for (const st of learningStages(lp)) {
-    if (!st.items.length) continue;
+  // Text every skill shares (a generic plan, the same "done when") is said once above the skills, not in each card.
+  const stages = learningStages(lp).filter((st) => st.items.length);
+  const items = stages.flatMap((st) => st.items);
+  const stepText = (x: (typeof items)[number]['steps'][number]) => `${x.title}: ${x.action}`;
+  const why = (it: (typeof items)[number]) => `Why this order: ${it.orderRationale}`;
+  // "Step 3: Add Docker to your resume" and "Step 3: Add Git to your resume" are one step.
+  const esc = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const general = (it: (typeof items)[number], t: string) => t.replace(new RegExp(`\\b${esc(it.canonical)}\\b`, 'gi'), 'the skill');
+  const count = new Map<string, number>();
+  for (const it of items) for (const t of new Set([...(it.topics ?? []), ...it.steps.map(stepText), ...it.evidenceOfDone, why(it)].map((x) => general(it, x)))) count.set(t, (count.get(t) ?? 0) + 1);
+  const sharedKey = (t: string) => (count.get(t) ?? 0) >= 3;
+  const common = (pick: (it: (typeof items)[number]) => string[]) => [...new Set(items.flatMap((it) => pick(it).map((x) => general(it, x))))].filter(sharedKey);
+  const commonSteps = common((it) => it.steps.filter((x) => x.title !== 'Add it to your resume' && !(x.title === 'Learn' && (it.topics?.length ?? 0) > 0)).map(stepText));
+  const commonTopics = common((it) => it.topics ?? []);
+  const commonDone = common((it) => it.evidenceOfDone);
+  const commonWhy = common((it) => [why(it)]);
+  if (commonSteps.length || commonTopics.length || commonDone.length || commonWhy.length) {
+    const one: Block[] = [label('The same for every skill below')];
+    if (commonWhy.length) one.push(...commonWhy.map((t) => p(t, { tone: 'muted' })));
+    if (commonTopics.length) one.push(p(`Learn, in order: ${commonTopics.join('; ')}.`));
+    if (commonSteps.length) one.push(p(`Plan: ${commonSteps.join(' ')}`));
+    if (commonDone.length) one.push(p(`Done when you can show: ${commonDone.join('; ')}.`, { tone: 'muted' }));
+    blocks.push(card(...one));
+  }
+  const firstSaid = new Map<string, string>();
+  for (const st of stages) {
     blocks.push(h(`${st.title} · ${plural(st.items.length, 'skill')}`), p(st.desc, { tone: 'muted' }));
     for (const it of st.items) {
+      const shared = (t: string) => sharedKey(general(it, t));
+      // Text another skill above already gave is pointed to, not repeated.
+      const sameAs = (kind: string, t: string): string => {
+        const key = `${kind}:${general(it, t)}`;
+        const first = firstSaid.get(key);
+        if (first) return `same as ${first}`;
+        firstSaid.set(key, it.canonical);
+        return t;
+      };
+      const own = (xs: string[]) => xs.filter((t) => !shared(t));
+      const topics = own(it.topics ?? []);
+      const steps = own(it.steps.filter((x) => !(x.title === 'Learn' && (it.topics?.length ?? 0) > 0) && x.title !== 'Add it to your resume').map(stepText));
+      const doneWhen = own(it.evidenceOfDone);
       const one: Block[] = [];
-      one.push(p(`${it.stageOrder}. ${it.canonical}${done(it.skillId) ? ' (learned)' : ''} · ${importanceText(it.required)} · ${learnStatusText(it.status)}`, { bold: true, big: true }));
-      one.push(p(it.whyItMatters));
-      one.push(p(`Why this order: ${it.orderRationale}${it.effort ? ` Effort: ${it.effort}.` : ''}`, { tone: 'muted' }));
-      if (it.topics?.length) one.push(p('What to learn, in order', { bold: true }), ...list(it.topics, true));
-      if (it.resources?.length) one.push(p('Free resources', { bold: true }), ...list(it.resources.map((x) => `${x.title}: ${x.url}`)));
-      if (it.steps.length) one.push(p('Plan', { bold: true }), ...list(it.steps.map((x) => `Step ${x.stepNumber}: ${x.title}. ${x.action}`)));
-      one.push(p('Resume line once it is true', { bold: true }), p(it.exampleBullet, { italic: true }), p(EXAMPLE_LINE_NOTE, { tone: 'muted' }));
-      if (it.evidenceOfDone.length) one.push(p('Done when you can show', { bold: true }), ...list(it.evidenceOfDone));
+      // Compact on paper: each list reads as one line, so a skill takes a few lines, not a page.
+      one.push(p(`${it.stageOrder}. ${it.canonical}${done(it.skillId) ? ' (learned)' : ''} · ${importanceText(it.required)} · ${learnStatusText(it.status)}${it.effort ? ` · Effort: ${it.effort}` : ''}`, { bold: true }));
+      const whyText = shared(why(it)) ? '' : sameAs('why', why(it));
+      one.push(p(`${it.whyItMatters}${whyText && !whyText.startsWith('same as') ? ` ${whyText}` : ''}`));
+      if (topics.length) one.push(p(`Learn, in order: ${sameAs('topics', topics.join('; '))}.`));
+      if (it.resources?.length) one.push(p(`Free: ${sameAs('free', it.resources.slice(0, 2).map((x) => `${x.title} (${x.url})`).join('; '))}`, { tone: 'muted' }));
+      if (steps.length) one.push(p(`Plan: ${sameAs('plan', steps.join(' '))}`));
+      one.push(p(`Line once it is true: ${it.exampleBullet}`, { italic: true }));
+      if (doneWhen.length) one.push(p(`Done when you can show: ${sameAs('done', doneWhen.join('; '))}.`, { tone: 'muted' }));
       blocks.push(card(...one));
     }
   }
-  if (lp.rewrites.length) blocks.push(p(`The ${plural(lp.rewrites.length, 'line')} to make clearer are under Overview, "Make these lines clearer".`, { tone: 'muted' }));
-  return { id: 'learning', title: 'Learning', blocks };
-}
-
-function quickRoastSection(r: RoasterDocInput['result']): DocSection {
-  const qr = buildQuickRoastProjection(r);
-  return {
-    id: 'quick',
-    title: 'Quick Roast view',
-    intro: 'The short version of this report, as the Quick Roast view shows it.',
-    blocks: [
-      p(qr.oneLineVerdict, { bold: true }),
-      p(fitWithheld(r.v6)
-        ? `No number is shown, because it would not be fair.${provisionalText(r.v6) ? ` · ${provisionalText(r.v6)}` : ''}`
-        : `Fit score range ${rangeText(r.v6.fit)} · Grade: ${r.v6.fit.grade}${provisionalText(r.v6) ? ` · ${provisionalText(r.v6)}` : ''} · Guidance: ${deriveApplicationGuidance(r)}`, { tone: 'muted' }),
-      h('Key Verified Strengths (Up to 3)'),
-      ...(qr.strengths.length ? list(qr.strengths.map((s) => `${s.title}${s.evidenceQuote ? `: "${s.evidenceQuote}"` : ''}`)) : [p('No strong verified strengths detected.', { tone: 'muted' })]),
-      h('Top Priority Gaps (Up to 3)'),
-      ...(qr.gaps.length ? list(qr.gaps.map((g) => `${g.title} (gap type: ${g.gapType.replace(/_/g, ' ')})`)) : [p('No critical skill gaps found.', { tone: 'muted' })]),
-      h('Top Prioritized Action Items'),
-      ...list(qr.prioritizedActions.map((a) => `${a.title}: ${a.action}`), true),
-    ],
-  };
+  return { id: 'learning', title: LEARNING_TITLE, blocks };
 }
 
 function aboutSection(i: RoasterDocInput): DocSection {
@@ -644,6 +446,8 @@ function aboutSection(i: RoasterDocInput): DocSection {
     title: 'About this report',
     blocks: [
       p(`Resume: ${i.resumeLabel || 'Scanned resume'}, ${words(i.resumeText)} words. Job post: ${words(i.jobText)} words.`),
+      label('How the Fit score works'),
+      ...list(fitMethodLines()),
       p(ai
         ? `Evidence source: AI reading (${r.evidencePipeline?.model}) plus HireFlow's rule engine. Each quote the AI gave was checked word for word against your resume before it counted. The score itself is computed by HireFlow's fixed rules, not written by the AI.`
         : "Evidence source: HireFlow's rule engine only (no AI reading for this scan). The same inputs always give the same result."),
@@ -653,26 +457,59 @@ function aboutSection(i: RoasterDocInput): DocSection {
   };
 }
 
+const REPEAT_WORDS = 6;
+const sentKey = (t: string) => t.toLowerCase().replace(/[^a-z0-9%]+/g, ' ').trim();
+/**
+ * The last guard against repeats: a sentence of six words or more is said once in the whole document. Cards keep
+ * their own text, since each is about one line or one skill; tables are left whole.
+ */
+export function dropRepeats(sections: DocSection[], cover: RoasterDocument['cover']): DocSection[] {
+  const seen = new Set<string>([cover.summary, cover.verdict, cover.next].map(sentKey));
+  const once = (text: string): string =>
+    text
+      .split(/(?<=[.!?])\s+(?=[A-Z"])/)
+      .filter((x) => {
+        const k = sentKey(x);
+        if (k.split(' ').length < REPEAT_WORDS) return true;
+        if (seen.has(k)) return false;
+        seen.add(k);
+        return true;
+      })
+      .join(' ');
+  return sections.map((sec) => {
+    const blocks: Block[] = [];
+    for (const b of sec.blocks) {
+      if (b.k === 'p') {
+        const text = once(b.text);
+        if (text.trim()) blocks.push({ ...b, text });
+      } else if (b.k === 'list') {
+        const items = b.items.map(once).filter((x) => x.trim());
+        if (items.length) blocks.push({ ...b, items });
+      } else blocks.push(b);
+    }
+    // A heading or label with nothing under it before the next one says nothing.
+    const kept = blocks.filter((b, n) => !((b.k === 'h' || b.k === 'label') && (n === blocks.length - 1 || blocks[n + 1].k === 'h' || (b.k === 'label' && blocks[n + 1].k === 'label'))));
+    return { ...sec, blocks: kept };
+  }).filter((sec) => sec.blocks.length > 0);
+}
+
 export function buildRoasterDocument(i: RoasterDocInput): RoasterDocument {
   const r = i.result;
   const site = i.site ?? (typeof location !== 'undefined' && /^https?:/.test(location.origin) ? location.origin : SITE);
   const role = i.roleTitle || r.targetRoleTitle || r.jobAnalysis?.roleTitle || 'Target role';
   const sections = [
     fitSection(r, role),
-    summarySection(r, i.audit),
-    realitySection(i.factors ?? currentRealityFactors()),
-    fresherSection(i.resumeText),
     fixFirstSection(r.v6, site),
+    linesSection(r.v6),
+    skillsSection(r, site),
+    formatSection(r, i.resumeText),
+    learningSection(r, i.planItems ?? []),
     nextSection(i.suggestions, r.v6.requirements.some((x) => !x.notScored), site),
     readingSection(r),
-    overviewSection(r.v6),
-    skillsSection(r, site),
-    auditSection(r),
-    learningSection(r, i.planItems ?? []),
-    quickRoastSection(r),
+    realitySection(i.factors ?? currentRealityFactors()),
     aboutSection(i),
   ].filter((s): s is DocSection => Boolean(s));
-  return {
+  const doc: RoasterDocument = {
     title: 'ATS Resume Report',
     candidate: i.candidate,
     target: `${role}${i.company ? ` at ${i.company}` : ''}`,
@@ -693,4 +530,5 @@ export function buildRoasterDocument(i: RoasterDocInput): RoasterDocument {
     },
     sections,
   };
+  return { ...doc, sections: dropRepeats(doc.sections, doc.cover) };
 }
