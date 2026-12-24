@@ -28,6 +28,7 @@ and get a ranked plan for what to fix, build and learn next. Every verdict point
 - [Engineering](#engineering)
 - [Getting started](#getting-started)
 - [Quality gates](#quality-gates)
+- [TalentLens Verification](#talentlens-verification)
 - [Repository layout](#repository-layout)
 - [Documentation](#documentation)
 - [Limits and roadmap](#limits-and-roadmap)
@@ -232,6 +233,12 @@ server key the `VITE_` prefix. Every AI setting is described in [`docs/AI_PIPELI
 Every push and pull request to `main` runs type checks, data validation, the production build and the full test suite. A
 second workflow runs the TalentLens suite on `main` and on pull requests that affect scoring or data. Golden records change
 only after review, with `npm run golden:update -- --approve-diff "<reason>"`.
+
+## TalentLens Verification
+
+`npm run verify:talentlens` runs the whole TalentLens suite and saves its output, with a SHA-256 hash, in
+`.verify/last-run.txt`. `npm run verify:all` runs the type check, lint, tests, that suite and `golden:check` in order.
+Baseline metrics are kept in `scripts/baselines/verifyBaseline.json`.
 
 ## Repository layout
 
