@@ -42,7 +42,27 @@ export interface AiProviderSpec {
   modelGuard?: RegExp;
   /** Extra headers some providers ask apps to send (never secrets). */
   extraHeaders?: Record<string, string>;
+  /** Models whose free limits differ from the provider's defaults (the first match applies). */
+  modelLimits?: readonly ModelLimits[];
 }
+
+export interface ModelLimits {
+  match: RegExp;
+  rpm: number;
+  rpd: number;
+  readingsPerDay: number;
+  maxRequestTokens: number;
+}
+
+/**
+ * Gemma 4 on the Gemini API (free tier, read in AI Studio on 24 Dec 2026): 30 requests a minute and 14,400 a
+ * day per project, but only 16,000 input tokens a minute. One resume + job post reading is about 5,500 tokens,
+ * so a key gets about two readings a minute from each Gemma model. They come after the Flash Lite models and
+ * take over when those are busy or used up for the day. Counted as 1,000 readings a day each, not the
+ * 2,880 that two a minute would allow, because people do not scan evenly through the day.
+ */
+export const GEMMA_MODELS = ['gemma-4-31b-it', 'gemma-4-26b-a4b-it'] as const;
+const GEMMA_LIMITS: ModelLimits = { match: /^gemma-/, rpm: 2, rpd: 14_400, readingsPerDay: 1_000, maxRequestTokens: 15_000 };
 
 /** Gemini's default model when GEMINI_MODEL is unset or unsafe. */
 export const DEFAULT_GEMINI_MODEL = 'gemini-3.5-flash-lite';
@@ -55,12 +75,13 @@ export const BUILT_IN_PROVIDERS: readonly AiProviderSpec[] = [
     kind: 'gemini',
     baseUrl: 'https://generativelanguage.googleapis.com/v1beta/models',
     // Each model has its own free quota, so the second one doubles what a key can do.
-    defaultModels: [DEFAULT_GEMINI_MODEL, 'gemini-3.1-flash-lite'],
+    defaultModels: [DEFAULT_GEMINI_MODEL, 'gemini-3.1-flash-lite', ...GEMMA_MODELS],
     defaultRpm: 15,
     defaultRpd: 0,
     readingsPerDay: 500,
     maxRequestTokens: 250_000,
     dailyResetTimeZone: 'America/Los_Angeles',
+    modelLimits: [GEMMA_LIMITS],
   },
   {
     id: 'groq',

@@ -22,6 +22,9 @@ export interface AiSlot {
   keyFingerprint: string;
   rpm: number;
   rpd: number;
+  /** What this slot adds to the daily limits, and the longest request it takes (model limits applied). */
+  readingsPerDay: number;
+  maxRequestTokens: number;
 }
 
 export interface AiPipelineConfig {
@@ -195,17 +198,24 @@ export function readAiPipelineConfig(env: AiEnv): AiPipelineConfig {
     }
     const rpm = int(env, `${spec.envPrefix}_RPM`, spec.defaultRpm, 0, 10_000);
     const rpd = int(env, `${spec.envPrefix}_RPD`, spec.defaultRpd, 0, 10_000_000);
+    const ownRpd = text(env, `${spec.envPrefix}_RPD`) !== '' && rpd > 0;
     for (const model of models) {
+      // A model with tighter free limits keeps them even when the provider-wide numbers are raised.
+      const lim = spec.modelLimits?.find((m) => m.match.test(model));
+      const slotRpm = lim ? (rpm > 0 ? Math.min(rpm, lim.rpm) : lim.rpm) : rpm;
+      const slotRpd = lim ? (rpd > 0 ? Math.min(rpd, lim.rpd) : lim.rpd) : rpd;
+      const readings = lim ? (ownRpd ? Math.min(rpd, lim.readingsPerDay) : lim.readingsPerDay) : ownRpd ? rpd : spec.readingsPerDay;
+      const maxTokens = lim ? Math.min(spec.maxRequestTokens, lim.maxRequestTokens) : spec.maxRequestTokens;
       for (const key of keys) {
         const fp = keyFingerprint(key);
-        slots.push({ id: `${spec.id}:${model}:${fp || 'local'}`, provider: spec, model, key, keyFingerprint: fp, rpm, rpd });
+        slots.push({ id: `${spec.id}:${model}:${fp || 'local'}`, provider: spec, model, key, keyFingerprint: fp, rpm: slotRpm, rpd: slotRpd, readingsPerDay: readings, maxRequestTokens: maxTokens });
       }
     }
   }
 
   // What the free tiers can give in a day. A per-day limit the owner sets for a provider is trusted over the estimate.
   const { siteShare, siteMin, personShare, personMin, personMax } = AI_PIPELINE.dailyLimits;
-  const capacity = slots.reduce((n, s) => n + (text(env, `${s.provider.envPrefix}_RPD`) !== '' && s.rpd > 0 ? s.rpd : s.provider.readingsPerDay), 0);
+  const capacity = slots.reduce((n, s) => n + s.readingsPerDay, 0);
   const site = Math.max(siteMin, Math.floor(capacity * siteShare));
   const person = Math.min(personMax, Math.max(personMin, Math.floor(site * personShare)));
 

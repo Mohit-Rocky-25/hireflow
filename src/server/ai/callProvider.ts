@@ -103,8 +103,9 @@ async function post(url: string, headers: Record<string, string>, body: unknown,
 
 function geminiText(data: unknown): string {
   const candidates = (data as { candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }> })?.candidates;
-  const parts = candidates?.[0]?.content?.parts || [];
-  return parts.map((p) => (typeof p?.text === 'string' ? p.text : '')).join('');
+  const parts = (candidates?.[0]?.content?.parts || []) as Array<{ text?: string; thought?: boolean }>;
+  // Thinking models may send their reasoning as separate parts; only the answer is read.
+  return parts.map((p) => (typeof p?.text === 'string' && !p.thought ? p.text : '')).join('');
 }
 
 function chatText(data: unknown): string {
@@ -121,6 +122,20 @@ function geminiBody(prompt: string, schema: unknown, legacy: boolean) {
     ? { temperature: 0, responseMimeType: 'application/json', responseSchema: schema }
     : { temperature: 0, responseFormat: { text: { mimeType: 'application/json', schema } } };
   return { contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig };
+}
+
+/** Gemma on the Gemini API: the schema goes in the prompt; JSON output is asked for first, plain text after. */
+const isGemma = (slot: AiSlot) => slot.provider.kind === 'gemini' && /^gemma-/i.test(slot.model);
+function gemmaBody(prompt: string, schema: unknown, plain: boolean, maxTokens: number) {
+  const generationConfig: Record<string, unknown> = { temperature: 0, maxOutputTokens: maxTokens };
+  if (!plain) generationConfig.responseMimeType = 'application/json';
+  return { contents: [{ role: 'user', parts: [{ text: `${schemaInstruction(schema)}\n\n${prompt}` }] }], generationConfig };
+}
+
+function requestBody(slot: AiSlot, prompt: string, schema: unknown, retry: boolean, maxTokens: number) {
+  if (isGemma(slot)) return gemmaBody(prompt, schema, retry, maxTokens);
+  if (slot.provider.kind === 'gemini') return geminiBody(prompt, schema, retry);
+  return chatBody(slot, prompt, schema, retry, maxTokens);
 }
 
 /** The OpenAI-compatible APIs get the schema as text: JSON mode guarantees JSON, not this shape. */
@@ -167,13 +182,13 @@ export async function callSlot(slot: AiSlot, prompt: string, opts: CallOptions):
   let res: Response;
   let body = '';
   try {
-    res = await post(url, headers, isGemini ? geminiBody(prompt, opts.responseSchema, false) : chatBody(slot, prompt, opts.responseSchema, false, maxTokens), opts);
+    res = await post(url, headers, requestBody(slot, prompt, opts.responseSchema, false, maxTokens), opts);
     if (res.status === 400 || res.status === 422) {
       body = await bodyText(res);
       const first = classifyFailure(slot, res, body, opts.now());
       if (first.kind !== 'bad_request') return first;
       // Older Gemini models want the legacy JSON fields; some OpenAI-compatible models reject JSON mode.
-      res = await post(url, headers, isGemini ? geminiBody(prompt, opts.responseSchema, true) : chatBody(slot, prompt, opts.responseSchema, true, maxTokens), opts);
+      res = await post(url, headers, requestBody(slot, prompt, opts.responseSchema, true, maxTokens), opts);
       body = '';
     }
   } catch (err) {

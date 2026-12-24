@@ -100,8 +100,8 @@ export async function routeAiRequest<T>(config: AiPipelineConfig, opts: RouteOpt
       if (!skipGroups.has(group)) sawRateLimit += 1;
       continue;
     }
-    // Free tiers with small token limits (Groq's 8K per minute) cannot take a long resume + JD.
-    const room = slot.provider.maxRequestTokens - promptTokens;
+    // Free tiers with small token limits (Groq's 8K, Gemma's 16K per minute) cannot take a long resume + JD.
+    const room = slot.maxRequestTokens - promptTokens;
     if (room < MIN_OUTPUT_ROOM) {
       skipGroups.add(group);
       trail.push(trailLine(slot, 'skipped, prompt too long for this free tier'));

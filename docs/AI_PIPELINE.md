@@ -82,7 +82,7 @@ from other providers.
 
 | Provider | Variables | Default model(s) | Free limits (approx.) | Notes |
 | --- | --- | --- | --- | --- |
-| Google Gemini | `GEMINI_API_KEY(S)`, `GEMINI_MODEL(S)` | `gemini-3.5-flash-lite`, then `gemini-3.1-flash-lite` | ~15 requests/min and ~500/day for each model, per project | Native JSON schema output. Free tier may use content to improve Google products. |
+| Google Gemini | `GEMINI_API_KEY(S)`, `GEMINI_MODEL(S)` | `gemini-3.5-flash-lite`, then `gemini-3.1-flash-lite`, then `gemma-4-31b-it` and `gemma-4-26b-a4b-it` | Flash Lite: 15 requests/min and 500/day for each model, per project. Gemma 4: 30 requests/min and 14,400/day, but 16K input tokens/min, so about 2 readings a minute (AI Studio, 24 Dec 2026) | Native JSON schema output for Flash Lite; Gemma gets the schema in the prompt. Gemma uses the same keys and takes over when Flash Lite is busy or used up. Free tier may use content to improve Google products. |
 | Groq | `GROQ_API_KEY(S)`, `GROQ_MODELS` | `openai/gpt-oss-120b`, `qwen/qwen3.8-27b`, `openai/gpt-oss-20b` | 10 requests/min, 100/day, 8K tokens/min, 200K tokens/day for each model, per org (cut in December 2026) | Very fast; long resume + JD pairs skip it (token limit). |
 | Cerebras | `CEREBRAS_API_KEY(S)`, `CEREBRAS_MODELS` | `qwen-3.8-27b`, `gpt-oss-120b` | Free trial; per-model limits per org | Large context. |
 | Mistral | `MISTRAL_API_KEY(S)`, `MISTRAL_MODELS` | `mistral-small-latest` | ~1 request/s, large monthly token budget | Free "Experiment" plan may use requests for training. |
@@ -128,10 +128,10 @@ Shared state (optional, Upstash Redis free tier: 500K commands/month, no card):
   site gets 90% of what the keys can give (never under 400) and one person gets 5% of that (40 to
   100). A number here is used as it is, so an old number keeps the limits low after keys are added.
 
-What one key counts for: Gemini 1,000 readings a day (two models x 500), Groq 105 (three models x
+What one key counts for: Gemini 3,000 readings a day (two Flash Lite models x 500, plus two Gemma models counted at 1,000 each, less than their 2,880 at two a minute because people do not scan evenly through the day), Groq 105 (three models x
 35, from the 200K tokens a day), OpenRouter 45 per named model. Cerebras and Mistral publish no
-daily request figure, so they add nothing unless `<P>_RPD` is set. Examples: 1 Gemini key = 900
-for the site and 45 a person; 3 Gemini keys + 1 Groq key = 2,794 and 100.
+daily request figure, so they add nothing unless `<P>_RPD` is set. Examples: 1 Gemini key = 2,700
+for the site and 100 a person; 3 Gemini keys + 1 Groq key = 8,194 and 100.
 
 The server cannot tell when two keys share a project, so keys of one project are counted twice.
 Nothing breaks: the provider refuses, the router moves on, and at the end the rules do the scan.
