@@ -1,0 +1,46 @@
+RAHUL SAMPLE
+Hyderabad, India | coolrahul123@example.com | 90000 00000
+Date of Birth: 12/05/2002 | Marital Status: Single | Father's Name: Suresh Sample
+
+CAREER OBJECTIVE
+To work in a reputed organisation where I can utilise my skills and grow along with the company. I am a hardworking, passionate and result oriented team player.
+
+SKILLS
+Java, Python, React, Node.js, Docker, Kubernetes, AWS, MongoDB, SQL, Machine Learning, Git, MS Office, Communication, Leadership
+
+WORK EXPERIENCE
+Junior Software Developer, Demo Tech Solutions, Hyderabad
+Aug 2024 - Present
+- Responsible for backend development and other tasks assigned by the manager
+- Worked on various APIs using Node.js
+- Improved performance by 40%
+- Helped the team in testing and bug fixing
+- Handled MongoDB work
+- Involved in deployement of the application on AWS
+
+Web Development Intern, Example Softwares, Hyderabad
+Jan 2024 - Jun 2024
+- Made website using React
+- Was part of daily meetings and gave support to seniors
+- Increased user satisfaction by 95%
+- Built a leave request form in React for 60 office staff, tested it on three phones and fixed the date picker bug before release
+
+PROJECTS
+E-Commerce Website
+- Developed an e-commerce website with many features using latest technologies
+- Successfully completed the project with great team work
+
+Crop Prediction using Machine Learning
+- Achieved 99% accuracy
+
+EDUCATION
+B.Tech in Computer Science, Sample Institute of Technology, 2020 - 2024, CGPA 6.9
+
+HOBBIES
+Cricket, listening to music, travelling
+
+LANGUAGES
+English, Hindi, Telugu
+
+DECLARATION
+I hereby declare that the above information is true to the best of my knowledge.

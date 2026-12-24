@@ -15,8 +15,7 @@ import {
   ChevronDown,
   ChevronUp,
 } from 'lucide-react';
-import { auditFresherResume, FresherAuditResult } from '../../lib/ats/fresherAuditor';
-import { ParsedResume } from '../../lib/ats/types';
+import { auditFresherText, FresherAuditResult } from '../../lib/ats/fresherAuditor';
 
 interface FresherChecksPanelProps {
   resumeText: string;
@@ -28,36 +27,7 @@ export function FresherChecksPanel({ resumeText, className = '' }: FresherChecks
 
   if (!resumeText || !resumeText.trim()) return null;
 
-  // Synthesize lightweight parsed resume for audit
-  const words = resumeText.split(/\s+/).filter(Boolean);
-  const wordCount = words.length;
-  const estimatedPages = Math.max(1, Math.ceil(wordCount / 450));
-
-  const parsedResumeMock: ParsedResume = {
-    rawText: resumeText,
-    contact: {
-      email: resumeText.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/)?.[0],
-      phone: resumeText.match(/(?:\+?\d{1,3}[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}/)?.[0],
-      links: resumeText.match(/https?:\/\/[^\s)]+|github\.com\/[^\s)]+/gi) || [],
-    },
-    sections: {
-      projects: resumeText.toLowerCase().includes('project') ? ['Project 1', 'Project 2'] : [],
-      skills: resumeText.toLowerCase().includes('skill') ? ['Skill 1'] : [],
-      rawSections: {
-        skills: resumeText.toLowerCase().includes('skill') ? 'skills' : '',
-        education: resumeText.toLowerCase().includes('education') ? 'education' : '',
-        projects: resumeText.toLowerCase().includes('project') ? 'projects' : '',
-      },
-    },
-    skillsExtracted: [],
-    bullets: [],
-    totalYearsEstimate: 1, // Assumed fresher
-    wordCount,
-    estimatedPages,
-    careerLevel: 'student',
-  };
-
-  const auditResult: FresherAuditResult = auditFresherResume(parsedResumeMock);
+  const auditResult: FresherAuditResult = auditFresherText(resumeText);
 
   return (
     <div className={`bg-near-black border border-charcoal rounded-lg p-4 sm:p-5 shadow-level-1 ${className}`}>

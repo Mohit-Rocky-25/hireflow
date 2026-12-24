@@ -1,0 +1,25 @@
+Backend Developer
+Example Payments, Hyderabad (Hybrid)
+
+About the role
+You will build and run the services behind our payments app.
+
+Responsibilities
+- Design and build REST APIs in Node.js and TypeScript
+- Write and tune PostgreSQL queries
+- Write unit tests and review code
+- Deploy services with Docker and watch them in production
+
+Requirements
+- 3+ years of experience in backend development
+- Strong Node.js and TypeScript
+- PostgreSQL and SQL query tuning
+- Experience building REST APIs
+- Docker and CI/CD pipelines
+- Unit testing with Jest
+- Git
+
+Nice to have
+- Redis
+- Kafka
+- AWS

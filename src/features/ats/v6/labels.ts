@@ -135,3 +135,19 @@ export const QUALITY_FIX: Record<import('./types').QualityCheck['id'], { action:
   skills_used: { action: 'Move these skills into a work or project bullet that shows where you used them.', examplesLabel: 'Only in your skills list' },
   boilerplate: { action: 'Delete these blocks; recruiters skip them and they push your projects down the page.', examplesLabel: 'Blocks to cut' },
 };
+
+/** Required items shown at any level above missing, out of all Required items. */
+export function requiredShown(report: RoasterReportV6): { shown: number; total: number } {
+  const c = report.counts.required;
+  const total = LEVEL_ORDER.reduce((n, l) => n + c[l], 0);
+  return { shown: c.work + c.project + c.listed, total };
+}
+
+/** The chip on each "Fix first" item. */
+export const FIX_RULE_LABEL: Record<RoasterReportV6['fixFirst'][number]['rule'], string> = {
+  eligibility_check: 'State it',
+  name_it: 'Name it',
+  use_it: 'Show it in a bullet',
+  build_it: 'Build proof',
+  quality: 'Resume quality',
+};

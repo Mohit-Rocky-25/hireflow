@@ -269,3 +269,37 @@ export function auditFresherResume(resume: ParsedResume): FresherAuditResult {
     liveLinksDetected,
   };
 }
+
+/** The fresher checks from the resume text alone, as the report panel and the download show them. */
+export function auditFresherText(resumeText: string): FresherAuditResult {
+  // A light parsed resume from the text lightweight parsed resume for audit
+  const words = resumeText.split(/\s+/).filter(Boolean);
+  const wordCount = words.length;
+  const estimatedPages = Math.max(1, Math.ceil(wordCount / 450));
+
+  const parsed: ParsedResume = {
+    rawText: resumeText,
+    contact: {
+      email: resumeText.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/)?.[0],
+      phone: resumeText.match(/(?:\+?\d{1,3}[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}/)?.[0],
+      links: resumeText.match(/https?:\/\/[^\s)]+|github\.com\/[^\s)]+/gi) || [],
+    },
+    sections: {
+      projects: resumeText.toLowerCase().includes('project') ? ['Project 1', 'Project 2'] : [],
+      skills: resumeText.toLowerCase().includes('skill') ? ['Skill 1'] : [],
+      rawSections: {
+        skills: resumeText.toLowerCase().includes('skill') ? 'skills' : '',
+        education: resumeText.toLowerCase().includes('education') ? 'education' : '',
+        projects: resumeText.toLowerCase().includes('project') ? 'projects' : '',
+      },
+    },
+    skillsExtracted: [],
+    bullets: [],
+    totalYearsEstimate: 1, // Assumed fresher
+    wordCount,
+    estimatedPages,
+    careerLevel: 'student',
+  };
+
+  return auditFresherResume(parsed);
+}

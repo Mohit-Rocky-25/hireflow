@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import type { AuditEntry } from '@/domain/types';
+import type { AtsEngineResult } from '@/features/ats/engine/types';
 // The exporters pull in the report model, the company and project catalogues and the PDF/DOCX libraries,
 // so they are loaded on click rather than with every page that shows this button.
 import type { DossierFormat } from './exportDossier';
@@ -9,6 +10,8 @@ interface ExportDossierButtonProps {
   audit: AuditEntry;
   resumeText?: string;
   jdText?: string;
+  /** The result on the screen, so the download matches it exactly. */
+  engineResult?: AtsEngineResult | null;
   highlighted?: boolean;
   label?: string;
   className?: string;
@@ -18,6 +21,7 @@ export const ExportDossierButton: React.FC<ExportDossierButtonProps> = ({
   audit,
   resumeText,
   jdText,
+  engineResult,
   highlighted = false,
   label = 'Download Complete Report',
   className = '',
@@ -49,6 +53,7 @@ export const ExportDossierButton: React.FC<ExportDossierButtonProps> = ({
         resumeText,
         jdText,
         format,
+        engineResult,
       });
       setLastFormat(format.toUpperCase());
       setTimeout(() => setLastFormat(null), 3000);

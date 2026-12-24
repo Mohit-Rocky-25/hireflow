@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { AtsEngineResult } from '../engine/types';
 import { ResumeRewritesSection } from './ResumeRewritesSection';
+import { EXAMPLE_LINE_NOTE, LEARNING_TITLE, importanceText, learnStatusText, learningIntro, learningStages } from './learningStages';
 import { generateActionabilityPlan } from '../../../data/curriculum/actionabilityEngine';
 import { ActionabilityPlanPanel } from '../../../components/common/ActionabilityPlanPanel';
 import { addToPlan, removeFromPlan, useMySpaceStore } from '../../my-space/useMySpaceStore';
@@ -75,11 +76,7 @@ export const LearningPathTab: React.FC<LearningPathTabProps> = ({ result }) => {
     ? Math.round((completedCount / learningPath.items.length) * 100)
     : 100;
 
-  const stages = [
-    { title: 'Stage 1: Foundation', items: learningPath.byStage.foundation, desc: 'Prerequisite fundamentals that unlock subsequent competencies.' },
-    { title: 'Stage 2: Core Role Skills', items: learningPath.byStage.core, desc: 'Primary mandatory competencies targeted by hiring managers.' },
-    { title: 'Stage 3: Differentiators', items: learningPath.byStage.differentiators, desc: 'Advanced architecture & cloud capabilities that elevate ranking.' },
-  ];
+  const stages = learningStages(learningPath);
 
   return (
     <div className="space-y-8 animate-fade-in">
@@ -92,12 +89,10 @@ export const LearningPathTab: React.FC<LearningPathTabProps> = ({ result }) => {
           <div>
             <div className="flex items-center gap-2">
               <Layers className="w-5 h-5 text-volt stroke-[1.5px]" />
-              <h3 className="text-lg font-bold text-white uppercase tracking-tight">Prerequisite-Ordered Learning Path</h3>
+              <h3 className="text-lg font-bold text-white uppercase tracking-tight">{LEARNING_TITLE}</h3>
             </div>
             <p className="text-xs text-silver mt-1">
-              {result.v6
-                ? 'Ordered by prerequisites, then by the job post: Required gaps first, then Preferred, then Duties.'
-                : 'Topological progression ordered by prerequisite dependencies and recruiter scoring weight.'}
+              {learningIntro(Boolean(result.v6))}
             </p>
           </div>
 
@@ -186,14 +181,14 @@ export const LearningPathTab: React.FC<LearningPathTabProps> = ({ result }) => {
                               {item.canonical}
                             </span>
                             <span className="text-[10px] font-semibold uppercase tracking-[1px] px-2 py-0.5 rounded bg-black text-silver border border-charcoal">
-                              {item.required === 'must' ? 'Must-Have' : 'Differentiator'}
+                              {importanceText(item.required)}
                             </span>
                             <span className={`text-[10px] font-semibold uppercase tracking-[1px] px-2 py-0.5 rounded ${
                               item.status === 'missing'
                                 ? 'bg-black text-danger border border-danger/60'
                                 : 'bg-black text-pale-yellow border border-pale-yellow/60'
                             }`}>
-                              {item.status === 'missing' ? 'Not found' : 'Weak Evidence'}
+                              {learnStatusText(item.status)}
                             </span>
                           </div>
                           <p className="text-xs text-silver truncate mt-0.5">
@@ -290,7 +285,7 @@ export const LearningPathTab: React.FC<LearningPathTabProps> = ({ result }) => {
                             {item.exampleBullet}
                           </div>
                           <p className="text-[11px] text-silver">
-                            Use this only after you have done the work. Fill every [bracket] with real details.
+                            {EXAMPLE_LINE_NOTE}
                           </p>
                         </div>
 

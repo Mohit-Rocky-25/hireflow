@@ -200,7 +200,7 @@ export default function ResumeReport(props: ResumeReportProps) {
                   onAnswer={handleAnswerUse}
                   notices={<RoasterNotices result={engineResult} variant="classic" />}
                   change={delta ? `${delta > 0 ? '+' : ''}${delta} since your last scan` : null}
-                  download={<ExportDossierButton audit={effectiveAudit} resumeText={resumeText} jdText={jobText} highlighted label="Download report" className="hm-download" />}
+                  download={<ExportDossierButton audit={effectiveAudit} resumeText={resumeText} jdText={jobText} engineResult={engineResult} highlighted label="Download report" className="hm-download" />}
                   skills={
                     <>
                       <V6RequirementTable report={v6} variant="classic" onAnswer={handleAnswerUse} />
@@ -278,7 +278,16 @@ export default function ResumeReport(props: ResumeReportProps) {
 
           return (
           <div ref={reportTopRef} className="space-y-8 animate-fade-in">
-            {/* Quick Summary Card Pinned at the Top */}
+            {/* The Fit score opens the report: score, range, grade, what is shown, quality and eligibility. */}
+            {v6 && (
+              <div ref={headerRef as React.RefObject<HTMLDivElement>} tabIndex={-1} className="outline-none">
+                <V6FitHeader report={v6} variant="classic" targetRole={engineResult.targetRoleTitle || engineResult.jobAnalysis?.roleTitle}>
+                  <RoasterNotices result={engineResult} variant="classic" />
+                </V6FitHeader>
+              </div>
+            )}
+
+            {/* Quick Summary Card */}
             {quickSummary && (
               <QuickSummaryCard
                 summary={quickSummary}
@@ -391,7 +400,7 @@ export default function ResumeReport(props: ResumeReportProps) {
                 <ExportDossierButton
                   audit={effectiveAudit}
                   resumeText={resumeText}
-                  jdText={jobText}
+                  jdText={jobText} engineResult={engineResult}
                   highlighted={true}
                   label="Download ATS Roast Report"
                 />
@@ -529,7 +538,7 @@ export default function ResumeReport(props: ResumeReportProps) {
                         <ExportDossierButton
                           audit={effectiveAudit}
                           resumeText={resumeText}
-                          jdText={jobText}
+                          jdText={jobText} engineResult={engineResult}
                           highlighted={true}
                           label="Download ATS Roast Report"
                         />
@@ -671,7 +680,7 @@ export default function ResumeReport(props: ResumeReportProps) {
                         <ExportDossierButton
                           audit={effectiveAudit}
                           resumeText={resumeText}
-                          jdText={jobText}
+                          jdText={jobText} engineResult={engineResult}
                           highlighted={true}
                           label="Download ATS Roast Report"
                         />
@@ -701,16 +710,8 @@ export default function ResumeReport(props: ResumeReportProps) {
                   </div>
                 )}
 
-                {/* Layout Section A: Score Header */}
-                {v6 ? (
-                  <div ref={headerRef as React.RefObject<HTMLDivElement>} tabIndex={-1} className="outline-none">
-                    <V6FitHeader report={v6} variant="classic" targetRole={engineResult.targetRoleTitle || engineResult.jobAnalysis?.roleTitle}>
-                      <RoasterNotices result={engineResult} variant="classic" />
-                    </V6FitHeader>
-                  </div>
-                ) : (
-                  <ScoreHeader result={engineResult} headerRef={headerRef} />
-                )}
+                {/* Layout Section A: Score Header (V6 shows it at the top of the report) */}
+                {!v6 && <ScoreHeader result={engineResult} headerRef={headerRef} />}
 
                 {v6 && <V6Questions report={v6} variant="classic" onAnswer={handleAnswerUse} />}
 

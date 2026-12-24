@@ -7,11 +7,11 @@
 
 import React from 'react';
 import { Sparkles, ShieldCheck, AlertTriangle } from 'lucide-react';
-import type { MatchStatus, RequirementPriority } from '@/lib/ai/extractionContract';
+import type { MatchStatus } from '@/lib/ai/extractionContract';
 import type { EvidencePipelineReport } from '@/features/ats/engine/aiEvidenceMerge';
 import type { RequirementRow } from '@/features/ats/v6/types';
 import { levelText } from '@/features/ats/v6/labels';
-import { aiProviderLabel, aiReadingSource } from '@/lib/ai/providerLabels';
+import { AI_STATUS_LABEL as STATUS_LABEL, AI_PRIORITY_LABEL as PRIORITY_LABEL, aiPrivacyLine, aiReadIntro, aiRowsOf } from './aiEvidenceText';
 
 export interface AiEvidencePanelProps {
   /** The scored requirement rows, to show exactly what the AI reading changed. */
@@ -24,20 +24,6 @@ export interface AiEvidencePanelProps {
   /** Kept for callers; there is one design. */
   variant?: 'classic';
 }
-
-const STATUS_LABEL: Record<MatchStatus, string> = {
-  demonstrated: 'Shown in your work',
-  mentioned: 'Listed only',
-  missing: 'Not found',
-};
-
-const PRIORITY_LABEL: Record<RequirementPriority, string> = {
-  must: 'Must-have',
-  nice: 'Preferred',
-  context: 'Background only',
-};
-
-const PRIORITY_ORDER: Record<RequirementPriority, number> = { must: 0, nice: 1, context: 2 };
 
 interface Styles {
   card: string;
@@ -77,14 +63,7 @@ const STYLES: Record<'classic', Styles> = {
 export const AiEvidencePanel: React.FC<AiEvidencePanelProps> = ({ report, rows = [], useAiReading, onToggleAiReading, onRescan }) => {
   const s = STYLES.classic;
   const usedAi = report?.mode === 'ai+rules';
-  const softSet = new Set((report?.softSkills || []).map((x) => x.requirement));
-  // What the AI changed in the Fit score, read from the scored rows themselves.
-  const reworded = rows.filter((r) => r.source === 'ai_verified' && !r.aiRequirement && r.resumeQuote);
-  const readByAi = rows.filter((r) => r.aiRequirement);
-  const scoredLabels = new Set(readByAi.map((r) => r.label.toLowerCase()));
-  const other = [...(report?.otherRequirements || [])]
-    .filter((o) => o.priority !== 'context' && !softSet.has(o.requirement) && !scoredLabels.has(o.requirement.toLowerCase()))
-    .sort((a, b) => PRIORITY_ORDER[a.priority] - PRIORITY_ORDER[b.priority]);
+  const { reworded, readByAi, other } = aiRowsOf(report, rows);
 
   return (
     <section className={s.card} aria-labelledby="ai-evidence-title" data-testid="ai-evidence-panel">
@@ -94,16 +73,10 @@ export const AiEvidencePanel: React.FC<AiEvidencePanelProps> = ({ report, rows =
             <Sparkles className="w-4 h-4" aria-hidden="true" />
             How we read your resume
           </h3>
-          <p className={s.body}>
-            {usedAi
-              ? `AI (${aiReadingSource(report?.provider, report?.model)}) read your whole resume against every line of the job description, so differently worded experience counts. Every quote it gave was checked word for word against your resume before it touched the score; the rule engine's own evidence is never removed.`
-              : report?.reason
-                ? `Rule engine only for this scan: ${report.reason}`
-                : 'Rule engine only for this scan.'}
-          </p>
+          <p className={s.body}>{aiReadIntro(report)}</p>
           <p className={`${s.muted} flex items-center gap-1`}>
             <ShieldCheck className="w-3 h-3" aria-hidden="true" />
-            Your name, email, phone and links are removed before any text is sent to {usedAi ? aiProviderLabel(report?.provider) : 'the AI service'}.
+            {aiPrivacyLine(report)}
           </p>
         </div>
         <label className={`${s.chip} inline-flex items-center gap-2 cursor-pointer select-none`}>
