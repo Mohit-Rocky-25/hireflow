@@ -8027,8 +8027,8 @@
         "mainRisk": "Missing evidence for core mandatory skill: Microservices Architecture",
         "threeNextActions": [
           "Your resume suggests Caching Strategies but never names it. Name it in the bullet where you used it.",
-          "Only listed. Add one work or project bullet that shows where you used Redis.",
-          "Only listed. Add one work or project bullet that shows where you used Git."
+          "Add a work or project bullet that uses each of these: Redis, Git and Linux.",
+          "DSA was not found in your resume. If you have used it, add a bullet that shows where; if not, plan a small project that uses it."
         ]
       },
       "audit": {
@@ -9080,13 +9080,13 @@
           },
           {
             "rule": "use_it",
-            "text": "Only listed. Add one work or project bullet that shows where you used Redis.",
+            "text": "Add a work or project bullet that uses each of these: Redis, Git and Linux.",
             "rowId": "required:redis"
           },
           {
-            "rule": "use_it",
-            "text": "Only listed. Add one work or project bullet that shows where you used Git.",
-            "rowId": "required:git"
+            "rule": "build_it",
+            "text": "DSA was not found in your resume. If you have used it, add a bullet that shows where; if not, plan a small project that uses it.",
+            "rowId": "required:dsa"
           }
         ],
         "jdKind": "standard",
@@ -9804,7 +9804,33 @@
         "limits": [
           "Provisional score: its values have not yet been checked against human screeners.",
           "Real screening is done by people; this report shows what your resume makes easy or hard for them to see."
-        ]
+        ],
+        "firstLook": [
+          {
+            "title": "Software Engineering Intern | Groww India | Bengaluru",
+            "first": "Engineered real-time mutual fund transaction ledger processing 15,000 requests/minute using Go and Apache Kafka.",
+            "firstClear": true,
+            "lines": 3,
+            "tooMany": false
+          },
+          {
+            "title": "Distributed KV Store | Go, Raft Consensus, gRPC",
+            "first": "Implemented leader election, log replication, and heartbeat fault-detection protocol adhering to Raft specification.",
+            "firstClear": false,
+            "moveUp": "Containerized deployment using Docker and wrote end-to-end chaos testing harnesses simulating network partitions.",
+            "lines": 3,
+            "tooMany": false
+          },
+          {
+            "title": "HireFlow Resume Analyzer | TypeScript, React 19, Tailwind CSS",
+            "first": "Developed client-side ATS scoring engine performing deterministic regex parsing and skill extraction.",
+            "firstClear": false,
+            "moveUp": "Automated client-side performance audits achieving 100/100 Lighthouse score with zero external telemetry.",
+            "lines": 3,
+            "tooMany": false
+          }
+        ],
+        "postTerms": []
       },
       "trace": {
         "tool": "roaster",
@@ -18777,8 +18803,8 @@
         "mainRisk": "Seniority shortfall: 0m qualifying experience vs 12m required",
         "threeNextActions": [
           "Your resume suggests Caching Strategies but never names it. Name it in the bullet where you used it.",
-          "Testing Library was not found in your resume. If you have used it, add a bullet that shows where; if not, plan a small project that uses it.",
-          "RESTful APIs was not found in your resume. If you have used it, add a bullet that shows where; if not, plan a small project that uses it."
+          "Not found in your resume: Testing Library, RESTful APIs and GraphQL. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them.",
+          "Projects that show real work: 3 of 3 projects show real work: what you did, how, and what came of it or how you checked it."
         ]
       },
       "audit": {
@@ -20424,13 +20450,12 @@
           },
           {
             "rule": "build_it",
-            "text": "Testing Library was not found in your resume. If you have used it, add a bullet that shows where; if not, plan a small project that uses it.",
+            "text": "Not found in your resume: Testing Library, RESTful APIs and GraphQL. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them.",
             "rowId": "required:react_testing_library|vitest"
           },
           {
-            "rule": "build_it",
-            "text": "RESTful APIs was not found in your resume. If you have used it, add a bullet that shows where; if not, plan a small project that uses it.",
-            "rowId": "required:rest_apis"
+            "rule": "quality",
+            "text": "Projects that show real work: 3 of 3 projects show real work: what you did, how, and what came of it or how you checked it."
           }
         ],
         "jdKind": "standard",
@@ -21660,7 +21685,33 @@
         "limits": [
           "Provisional score: its values have not yet been checked against human screeners.",
           "Real screening is done by people; this report shows what your resume makes easy or hard for them to see."
-        ]
+        ],
+        "firstLook": [
+          {
+            "title": "Software Engineering Intern | Groww India | Bengaluru",
+            "first": "Engineered real-time mutual fund transaction ledger processing 15,000 requests/minute using Go and Apache Kafka.",
+            "firstClear": true,
+            "lines": 3,
+            "tooMany": false
+          },
+          {
+            "title": "Distributed KV Store | Go, Raft Consensus, gRPC",
+            "first": "Implemented leader election, log replication, and heartbeat fault-detection protocol adhering to Raft specification.",
+            "firstClear": false,
+            "moveUp": "Containerized deployment using Docker and wrote end-to-end chaos testing harnesses simulating network partitions.",
+            "lines": 3,
+            "tooMany": false
+          },
+          {
+            "title": "HireFlow Resume Analyzer | TypeScript, React 19, Tailwind CSS",
+            "first": "Developed client-side ATS scoring engine performing deterministic regex parsing and skill extraction.",
+            "firstClear": false,
+            "moveUp": "Automated client-side performance audits achieving 100/100 Lighthouse score with zero external telemetry.",
+            "lines": 3,
+            "tooMany": false
+          }
+        ],
+        "postTerms": []
       },
       "trace": {
         "tool": "roaster",
@@ -35849,8 +35900,8 @@
         "mainRisk": "Missing evidence for core mandatory skill: Communication Skills",
         "threeNextActions": [
           "Your resume suggests Caching Strategies but never names it. Name it in the bullet where you used it.",
-          "Only listed. Add one work or project bullet that shows where you used Java.",
-          "Only listed. Add one work or project bullet that shows where you used Redis."
+          "Add a work or project bullet that uses each of these: Java, Redis, DSA, SQL, Git, Docker and Linux.",
+          "Skills for this job that appear in a bullet: 0 of 8 are used in a work or project bullet."
         ]
       },
       "audit": {
@@ -37308,13 +37359,12 @@
           },
           {
             "rule": "use_it",
-            "text": "Only listed. Add one work or project bullet that shows where you used Java.",
+            "text": "Add a work or project bullet that uses each of these: Java, Redis, DSA, SQL, Git, Docker and Linux.",
             "rowId": "required:go|java"
           },
           {
-            "rule": "use_it",
-            "text": "Only listed. Add one work or project bullet that shows where you used Redis.",
-            "rowId": "required:redis"
+            "rule": "quality",
+            "text": "Skills for this job that appear in a bullet: 0 of 8 are used in a work or project bullet."
           }
         ],
         "jdKind": "standard",
@@ -38424,7 +38474,9 @@
         "limits": [
           "Provisional score: its values have not yet been checked against human screeners.",
           "Real screening is done by people; this report shows what your resume makes easy or hard for them to see."
-        ]
+        ],
+        "firstLook": [],
+        "postTerms": []
       },
       "trace": {
         "tool": "roaster",
@@ -43627,9 +43679,9 @@
         ],
         "mainRisk": "Missing evidence for core mandatory skill: Microservices Architecture",
         "threeNextActions": [
-          "Only listed. Add one work or project bullet that shows where you used Java.",
-          "Only listed. Add one work or project bullet that shows where you used SQL.",
-          "Redis was not found in your resume. If you have used it, add a bullet that shows where; if not, plan a small project that uses it."
+          "Add a work or project bullet that uses each of these: Java and SQL.",
+          "Not found in your resume: Redis, DSA, Caching Strategies, Git, Docker and Linux. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them.",
+          "Length suits your experience: 104 words; 200 to 750 suits a fresher (one page)."
         ]
       },
       "audit": {
@@ -45251,18 +45303,17 @@
         "fixFirst": [
           {
             "rule": "use_it",
-            "text": "Only listed. Add one work or project bullet that shows where you used Java.",
+            "text": "Add a work or project bullet that uses each of these: Java and SQL.",
             "rowId": "required:go|java"
           },
           {
-            "rule": "use_it",
-            "text": "Only listed. Add one work or project bullet that shows where you used SQL.",
-            "rowId": "required:mysql|postgresql|sql"
+            "rule": "build_it",
+            "text": "Not found in your resume: Redis, DSA, Caching Strategies, Git, Docker and Linux. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them.",
+            "rowId": "required:redis"
           },
           {
-            "rule": "build_it",
-            "text": "Redis was not found in your resume. If you have used it, add a bullet that shows where; if not, plan a small project that uses it.",
-            "rowId": "required:redis"
+            "rule": "quality",
+            "text": "Length suits your experience: 104 words; 200 to 750 suits a fresher (one page)."
           }
         ],
         "jdKind": "standard",
@@ -46557,7 +46608,24 @@
         "limits": [
           "Provisional score: its values have not yet been checked against human screeners.",
           "Real screening is done by people; this report shows what your resume makes easy or hard for them to see."
-        ]
+        ],
+        "firstLook": [
+          {
+            "title": "Library Management System",
+            "first": "Responsible for doing the frontend part of the website.",
+            "firstClear": false,
+            "lines": 3,
+            "tooMany": false
+          },
+          {
+            "title": "Online Food Delivery Clone",
+            "first": "Worked on the UI and made pages using HTML, CSS and JS.",
+            "firstClear": true,
+            "lines": 2,
+            "tooMany": false
+          }
+        ],
+        "postTerms": []
       },
       "trace": {
         "tool": "roaster",
@@ -54593,8 +54661,8 @@
         "mainRisk": "Missing evidence for core mandatory skill: Microservices Architecture",
         "threeNextActions": [
           "Your resume suggests Caching Strategies but never names it. Name it in the bullet where you used it.",
-          "Only listed. Add one work or project bullet that shows where you used DSA.",
-          "Only listed. Add one work or project bullet that shows where you used Docker."
+          "Add a work or project bullet that uses each of these: DSA, Docker and Linux.",
+          "Skills for this job that appear in a bullet: 4 of 7 are used in a work or project bullet."
         ]
       },
       "audit": {
@@ -55643,13 +55711,12 @@
           },
           {
             "rule": "use_it",
-            "text": "Only listed. Add one work or project bullet that shows where you used DSA.",
+            "text": "Add a work or project bullet that uses each of these: DSA, Docker and Linux.",
             "rowId": "required:dsa"
           },
           {
-            "rule": "use_it",
-            "text": "Only listed. Add one work or project bullet that shows where you used Docker.",
-            "rowId": "required:docker"
+            "rule": "quality",
+            "text": "Skills for this job that appear in a bullet: 4 of 7 are used in a work or project bullet."
           }
         ],
         "jdKind": "standard",
@@ -56359,7 +56426,32 @@
         "limits": [
           "Provisional score: its values have not yet been checked against human screeners.",
           "Real screening is done by people; this report shows what your resume makes easy or hard for them to see."
-        ]
+        ],
+        "firstLook": [
+          {
+            "title": "Software Engineering Intern | Zomato | Gurugram",
+            "first": "Architected restaurant menu cache eviction pipeline with Redis Pub/Sub, dropping stale cache reads by 92%.",
+            "firstClear": false,
+            "moveUp": "Wrote unit and integration tests raising core checkout service test coverage from 64% to 89%.",
+            "lines": 3,
+            "tooMany": false
+          },
+          {
+            "title": "High-Throughput Distributed Cache | Go, Consistent Hashing, HTTP/2",
+            "first": "Built in-memory distributed cache cluster with MurmurHash3 consistent hashing and virtual node partitioning.",
+            "firstClear": false,
+            "lines": 3,
+            "tooMany": false
+          },
+          {
+            "title": "Full-Stack Realtime Collab Tool | TypeScript, Next.js 15, WebSockets, PostgreSQL, Tailwind",
+            "first": "Created real-time collaborative workspace utilizing CRDTs for conflict-free multi-user text editing.",
+            "firstClear": false,
+            "lines": 2,
+            "tooMany": false
+          }
+        ],
+        "postTerms": []
       },
       "trace": {
         "tool": "roaster",
