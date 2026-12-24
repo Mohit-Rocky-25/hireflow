@@ -22,6 +22,8 @@ import {
 import { readAiPipelineConfig } from './ai/config.js';
 import { routeAiRequest } from './ai/router.js';
 import { resetSlotState, upstashSlotStore } from './ai/slotState.js';
+import { IMPROVE_LINE_TASK } from '../lib/ai/improveLineContract.js';
+import { handleImproveLine, type ImproveLineResponse } from './improveLineHandler.js';
 import { DEFAULT_GEMINI_MODEL } from './ai/providers.js';
 
 export const ATS_EXTRACT_MAX_DOC_CHARS = 20_000;
@@ -183,4 +185,15 @@ export async function handleAtsExtract(
   if (serverCache.size >= SERVER_CACHE_ENTRIES) serverCache.delete(serverCache.keys().next().value as string);
   serverCache.set(key, result);
   return result;
+}
+
+/** Everything POST /api/ats/extract answers: a full reading, or one line to improve. */
+export async function handleAiRequest(
+  body: unknown,
+  env: AtsExtractEnv,
+  fetchImpl: typeof fetch = fetch
+): Promise<AtsExtractResult | { status: number; body: ImproveLineResponse }> {
+  const payload = body && typeof body === 'object' && !Array.isArray(body) ? (body as Record<string, unknown>) : null;
+  if (payload?.task === IMPROVE_LINE_TASK) return handleImproveLine(payload, env, (perMinute) => takeCallSlot(Date.now(), perMinute), fetchImpl);
+  return handleAtsExtract(body, env, fetchImpl);
 }

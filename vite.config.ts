@@ -6,7 +6,7 @@ import crypto from 'node:crypto'
 import path from 'node:path'
 import fs from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { handleAtsExtract, ATS_EXTRACT_MAX_BODY_BYTES } from './src/server/atsExtractHandler'
+import { handleAiRequest, ATS_EXTRACT_MAX_BODY_BYTES } from './src/server/atsExtractHandler'
 import { pickAiEnv } from './src/server/ai/env'
 import { selectPrecacheAssets } from './src/config/precache';
 export { selectPrecacheAssets };
@@ -199,7 +199,7 @@ export function createAtsExtractMiddleware(options: { fetchImpl?: typeof fetch; 
         return;
       }
       try {
-        const result = await handleAtsExtract(sanitizeJsonValue(parsed), pickAiEnv(process.env), fetchFn);
+        const result = await handleAiRequest(sanitizeJsonValue(parsed), pickAiEnv(process.env), fetchFn);
         sendJson(res, result.status, result.body as unknown as Record<string, unknown>);
       } catch {
         sendJson(res, 200, { available: false, reason: 'upstream_error', message: 'AI extraction failed unexpectedly.' });
