@@ -16,100 +16,49 @@ import {
   ChevronUp,
   GraduationCap,
 } from 'lucide-react';
-import { EvidenceQuote, SkillResult } from '../engine/types';
-import { ClaimSupportStatus, ValidatedCitation } from '../engine/citationModel';
+import type { SkillResult } from '../engine/types';
+import type { ClaimSupportStatus } from '../engine/citationModel';
+import { claimSupportLabel, findMatchingCitation, formatMetaToken, noEvidenceText, skillStatusKey, SKILL_STATUS_TEXT, type ClaimTone, type SkillStatusKey } from './skillStatus';
 
-export function findMatchingCitation(
-  evidence: EvidenceQuote,
-  citations?: ValidatedCitation[]
-): ValidatedCitation | undefined {
-  if (!citations || citations.length === 0) return undefined;
+export { findMatchingCitation };
 
-  const quoteTrimmed = (evidence.quote || '').trim();
-  const evidenceId = (evidence as any).evidenceId as string | undefined;
-
-  // 1. Exact or enclosing char offset match with overlapping quotation text
-  const byOffsets = citations.find((c) => {
-    const cq = (c.originalQuotation || '').trim();
-    const hasValidOffsets =
-      typeof evidence.charStart === 'number' &&
-      typeof evidence.charEnd === 'number' &&
-      evidence.charEnd > evidence.charStart &&
-      typeof c.charStart === 'number' &&
-      typeof c.charEnd === 'number' &&
-      c.charEnd > c.charStart;
-    if (!hasValidOffsets) return false;
-    const offsetsMatch =
-      (c.charStart === evidence.charStart && c.charEnd === evidence.charEnd) ||
-      (c.charStart <= evidence.charStart && c.charEnd >= evidence.charEnd) ||
-      (evidence.charStart <= c.charStart && evidence.charEnd >= c.charEnd);
-    if (!offsetsMatch) return false;
-    return (
-      cq === quoteTrimmed ||
-      (quoteTrimmed.length > 0 && cq.includes(quoteTrimmed)) ||
-      (cq.length > 0 && quoteTrimmed.includes(cq))
-    );
-  });
-  if (byOffsets) return byOffsets;
-
-  // 2. Evidence ID match
-  if (evidenceId) {
-    const byId = citations.find((c) => c.evidenceId === evidenceId);
-    if (byId) return byId;
-  }
-
-  // 3. Direct or substring quotation match
-  return citations.find((c) => {
-    const cq = (c.originalQuotation || '').trim();
-    if (!cq || !quoteTrimmed) return false;
-    return cq === quoteTrimmed || cq.includes(quoteTrimmed) || quoteTrimmed.includes(cq);
-  });
-}
+const CLAIM_CLASS: Record<ClaimTone, string> = {
+  good: 'bg-volt/10 text-volt border border-volt/40',
+  warn: 'bg-pale-yellow/10 text-pale-yellow border border-pale-yellow/40',
+  quiet: 'bg-charcoal text-silver border border-charcoal-deep',
+  bad: 'bg-danger/15 text-danger border border-danger/50',
+};
 
 function getClaimSupportBadge(status: ClaimSupportStatus): { label: string; className: string } {
-  switch (status) {
-    case 'DIRECTLY_SUPPORTED':
-      return {
-        label: 'Directly supported',
-        className: 'bg-volt/10 text-volt border border-volt/40',
-      };
-    case 'CONTEXTUALLY_SUPPORTED':
-      return {
-        label: 'Supported in context',
-        className: 'bg-volt/10 text-volt border border-volt/40',
-      };
-    case 'PARTIALLY_SUPPORTED':
-      return {
-        label: 'Partly supported',
-        className: 'bg-pale-yellow/10 text-pale-yellow border border-pale-yellow/40',
-      };
-    case 'RELATED_ONLY':
-      return {
-        label: 'Related only',
-        className: 'bg-charcoal text-silver border border-charcoal-deep',
-      };
-    case 'CONTRADICTED':
-      return {
-        label: 'CONTRADICTED',
-        className: 'bg-danger/15 text-danger border border-danger/50',
-      };
-    case 'AMBIGUOUS':
-      return {
-        label: 'AMBIGUOUS',
-        className: 'bg-pale-yellow/10 text-pale-yellow border border-pale-yellow/40',
-      };
-    case 'NOT_SUPPORTED':
-    default:
-      return {
-        label: 'Not supported',
-        className: 'bg-danger/15 text-danger border border-danger/50',
-      };
-  }
+  const c = claimSupportLabel(status);
+  return { label: c.label, className: CLAIM_CLASS[c.tone] };
 }
 
-function formatMetaToken(value?: string): string | null {
-  if (!value || value === 'UNKNOWN') return null;
-  return value.replace(/_/g, ' ');
+const BADGE = 'inline-flex items-center gap-1.5 text-[11px] font-semibold px-2 py-0.5 rounded bg-black uppercase tracking-[1px]';
+const STATUS_STYLE: Record<SkillStatusKey, { cls: string; icon?: React.ReactNode }> = {
+  satisfied: { cls: 'text-volt border border-volt/60', icon: <CheckCircle2 className="w-3.5 h-3.5 text-volt stroke-[1.5px]" /> },
+  partial: { cls: 'text-pale-yellow border border-pale-yellow/60', icon: <HelpCircle className="w-3.5 h-3.5 text-pale-yellow stroke-[1.5px]" /> },
+  non_equivalent: { cls: 'text-silver border border-charcoal' },
+  contradicted: { cls: 'text-danger border border-danger/60', icon: <AlertCircle className="w-3.5 h-3.5 text-danger stroke-[1.5px]" /> },
+  ambiguous: { cls: 'text-pale-yellow border border-pale-yellow/60', icon: <HelpCircle className="w-3.5 h-3.5 text-pale-yellow stroke-[1.5px]" /> },
+  not_demonstrated: { cls: 'text-danger border border-danger/60', icon: <AlertCircle className="w-3.5 h-3.5 text-danger stroke-[1.5px]" /> },
+  proven: { cls: 'text-volt border border-volt/60', icon: <CheckCircle2 className="w-3.5 h-3.5 text-volt stroke-[1.5px]" /> },
+  strongly_supported: { cls: 'text-volt border border-volt/60', icon: <CheckCircle2 className="w-3.5 h-3.5 text-volt stroke-[1.5px]" /> },
+  partially_supported: { cls: 'text-white border border-charcoal', icon: <CheckCircle2 className="w-3.5 h-3.5 text-white stroke-[1.5px]" /> },
+  claimed_only: { cls: 'text-pale-yellow border border-pale-yellow/60', icon: <HelpCircle className="w-3.5 h-3.5 text-pale-yellow stroke-[1.5px]" /> },
+  inferred: { cls: 'text-white border border-charcoal', icon: <Layers className="w-3.5 h-3.5 text-silver stroke-[1.5px]" /> },
+  related: { cls: 'text-silver border border-charcoal' },
+  missing: { cls: 'text-danger border border-danger/60', icon: <AlertCircle className="w-3.5 h-3.5 text-danger stroke-[1.5px]" /> },
+};
+
+function StatusBadge({ skill }: { skill: SkillResult }) {
+  const key = skillStatusKey(skill);
+  const st = STATUS_STYLE[key];
+  return (
+    <span className={`${BADGE} ${st.cls}`}>
+      {st.icon} {SKILL_STATUS_TEXT[key]}
+    </span>
+  );
 }
 
 interface Props {
@@ -280,49 +229,7 @@ export const SkillsTab: React.FC<Props> = ({ skills, inferredRecommendations, ta
 
                     {/* Status */}
                     <td className="py-4 px-4 align-top">
-                      {(() => {
-                        const matchRes = skill.matchResult;
-                        if (matchRes) {
-                          switch (matchRes.status) {
-                            case 'SATISFIED':
-                              return <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2 py-0.5 rounded bg-black text-volt border border-volt/60 uppercase tracking-[1px]"><CheckCircle2 className="w-3.5 h-3.5 text-volt stroke-[1.5px]" /> Satisfied</span>;
-                            case 'PARTIALLY_SATISFIED':
-                              return <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2 py-0.5 rounded bg-black text-pale-yellow border border-pale-yellow/60 uppercase tracking-[1px]"><HelpCircle className="w-3.5 h-3.5 text-pale-yellow stroke-[1.5px]" /> Partial</span>;
-                            case 'RELATED_BUT_NOT_EQUIVALENT':
-                              return <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2 py-0.5 rounded bg-black text-silver border border-charcoal uppercase tracking-[1px]">↔ Non-Equivalent</span>;
-                            case 'CONTRADICTED':
-                              return <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2 py-0.5 rounded bg-black text-danger border border-danger/60 uppercase tracking-[1px]"><AlertCircle className="w-3.5 h-3.5 text-danger stroke-[1.5px]" /> Contradicted</span>;
-                            case 'AMBIGUOUS':
-                              return <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2 py-0.5 rounded bg-black text-pale-yellow border border-pale-yellow/60 uppercase tracking-[1px]"><HelpCircle className="w-3.5 h-3.5 text-pale-yellow stroke-[1.5px]" /> Ambiguous</span>;
-                            case 'NOT_DEMONSTRATED':
-                              return <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2 py-0.5 rounded bg-black text-danger border border-danger/60 uppercase tracking-[1px]"><AlertCircle className="w-3.5 h-3.5 text-danger stroke-[1.5px]" /> Missing</span>;
-                          }
-                        }
-
-                        const evStatus = (skill as any).evidenceStatus || 
-                          (skill.status === 'verified' ? (skill.evidence && skill.evidence.some(e => e.hasMetric) ? 'proven' : 'strongly_supported')
-                            : skill.status === 'weak' ? 'claimed_only'
-                            : (skill as any).isSubstituteMatch ? 'related'
-                            : 'missing');
-
-                        switch (evStatus) {
-                          case 'proven':
-                            return <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2 py-0.5 rounded bg-black text-volt border border-volt/60 uppercase tracking-[1px]"><CheckCircle2 className="w-3.5 h-3.5 text-volt stroke-[1.5px]" /> Demonstrated</span>;
-                          case 'strongly_supported':
-                            return <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2 py-0.5 rounded bg-black text-volt border border-volt/60 uppercase tracking-[1px]"><CheckCircle2 className="w-3.5 h-3.5 text-volt stroke-[1.5px]" /> Supported</span>;
-                          case 'partially_supported':
-                            return <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2 py-0.5 rounded bg-black text-white border border-charcoal uppercase tracking-[1px]"><CheckCircle2 className="w-3.5 h-3.5 text-white stroke-[1.5px]" /> Partial</span>;
-                          case 'claimed_only':
-                            return <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2 py-0.5 rounded bg-black text-pale-yellow border border-pale-yellow/60 uppercase tracking-[1px]"><HelpCircle className="w-3.5 h-3.5 text-pale-yellow stroke-[1.5px]" /> Claimed</span>;
-                          case 'inferred':
-                            return <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2 py-0.5 rounded bg-black text-white border border-charcoal uppercase tracking-[1px]"><Layers className="w-3.5 h-3.5 text-silver stroke-[1.5px]" /> Inferred</span>;
-                          case 'related':
-                            return <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2 py-0.5 rounded bg-black text-silver border border-charcoal uppercase tracking-[1px]">↔ Related</span>;
-                          case 'missing':
-                          default:
-                            return <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2 py-0.5 rounded bg-black text-danger border border-danger/60 uppercase tracking-[1px]"><AlertCircle className="w-3.5 h-3.5 text-danger stroke-[1.5px]" /> Missing</span>;
-                        }
-                      })()}
+                      <StatusBadge skill={skill} />
                     </td>
 
                     {/* Proficiency Dots */}
@@ -352,11 +259,7 @@ export const SkillsTab: React.FC<Props> = ({ skills, inferredRecommendations, ta
                             </div>
                           )}
                           <span className="text-xs text-danger font-medium block">
-                            {skill.matchResult?.status === 'CONTRADICTED'
-                              ? 'Contradicted or negated in resume context'
-                              : skill.matchResult?.status === 'RELATED_BUT_NOT_EQUIVALENT'
-                              ? 'Related technology found, but not equivalent to requirement'
-                              : 'No text evidence found in resume'}
+                            {noEvidenceText(skill)}
                           </span>
                           <div className="flex flex-wrap gap-1.5 pt-0.5">
                             <Link

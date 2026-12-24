@@ -20,6 +20,8 @@ export interface ExportDossierOptions {
   resumeText?: string;
   jdText?: string;
   format: DossierFormat;
+  /** The result on the screen. A Resume Roaster download then shows exactly what the person is looking at. */
+  engineResult?: AtsEngineResult | null;
 }
 
 export function escapeMarkdownCell(value: unknown): string {
@@ -636,9 +638,10 @@ export async function exportDossier(options: ExportDossierOptions): Promise<void
     return;
   }
 
-  if (format === 'pdf' && model.meta.kind === 'ats_roast') {
-    // Resume Roaster gets the market-standard report built from the exact engine result the user saw.
-    let engineResult: AtsEngineResult | null = rawFindings.engineResult || (rawFindings.subscores ? (rawFindings as AtsEngineResult) : null);
+  // Resume Roaster downloads are built from the exact engine result the user saw.
+  let engineResult: AtsEngineResult | null = null;
+  if (model.meta.kind === 'ats_roast') {
+    engineResult = options.engineResult || rawFindings.engineResult || (rawFindings.subscores ? (rawFindings as AtsEngineResult) : null);
     if (!engineResult && resumeText && jdText && jdText.trim().length > 30) {
       try {
         const resp = runAtsEngine(resumeText, jdText, { today: new Date() });
@@ -647,6 +650,39 @@ export async function exportDossier(options: ExportDossierOptions): Promise<void
         /* fall back to the dossier-only report */
       }
     }
+  }
+
+  // A V6 scan: one document with everything the report screen shows, laid out for each format.
+  if (engineResult?.v6) {
+    const { buildRoasterDocument } = await import('./roasterDoc/build');
+    const d = buildRoasterDocument({
+      result: engineResult as AtsEngineResult & { v6: NonNullable<AtsEngineResult['v6']> },
+      resumeText,
+      jobText: options.jdText || jdText,
+      candidate: model.candidate.name || engineResult.candidateName || 'Candidate',
+      roleTitle: model.target.roleTitle || '',
+      company: model.target.company || engineResult.employerName || undefined,
+      resumeLabel: model.candidate.resumeLabel,
+      generatedAt: model.meta.generatedAt,
+      suggestions: model.suggestions,
+      audit,
+      planItems,
+    });
+    if (format === 'pdf') {
+      const { renderRoasterPdf } = await import('./roasterDoc/pdf');
+      triggerDownload(new Blob([(await renderRoasterPdf(d)) as BlobPart], { type: 'application/pdf' }), `${baseName}.pdf`);
+    } else if (format === 'docx') {
+      const { roasterDocx } = await import('./roasterDoc/text');
+      triggerDownload(await roasterDocx(d), `${baseName}.docx`);
+    } else {
+      const { roasterMarkdown } = await import('./roasterDoc/text');
+      const md = roasterMarkdown(d);
+      triggerDownload(new Blob([md], { type: `${format === 'md' ? 'text/markdown' : 'text/plain'};charset=utf-8` }), `${baseName}.${format}`);
+    }
+    return;
+  }
+
+  if (format === 'pdf' && model.meta.kind === 'ats_roast') {
     const pdfBytes = await generateAtsRoasterReport(model, engineResult);
     triggerDownload(new Blob([pdfBytes as BlobPart], { type: 'application/pdf' }), `${baseName}.pdf`);
     return;

@@ -6,39 +6,21 @@
 
 import React, { useState, useEffect } from 'react';
 import { Compass, CheckSquare, Square, Sparkles } from 'lucide-react';
+import { channelGuidance, currentRealityFactors, setCurrentRealityFactors, GUIDANCE_SHOWN, REALITY_INTRO, REALITY_TITLE, type RealityFactorsState } from './realityFactors';
 
-export interface RealityFactorsState {
-  campusAccess: boolean;
-  referral: boolean;
-  internship: boolean;
-  onlineTest: boolean;
-  cpOrOss: boolean;
-}
-
-// Pure in-memory session storage for reality factors (no localStorage PII writes)
-let inMemoryRealityFactors: Record<string, boolean> | null = null;
-
-const DEFAULT_FACTORS: RealityFactorsState = {
-  campusAccess: false,
-  referral: false,
-  internship: false,
-  onlineTest: false,
-  cpOrOss: false,
-};
+export type { RealityFactorsState };
 
 interface RealityFactorsPanelProps {
   className?: string;
 }
 
 export function RealityFactorsPanel({ className = '' }: RealityFactorsPanelProps) {
-  const [factors, setFactors] = useState<RealityFactorsState>(() => {
-    return (inMemoryRealityFactors as unknown as RealityFactorsState) || DEFAULT_FACTORS;
-  });
+  const [factors, setFactors] = useState<RealityFactorsState>(currentRealityFactors);
 
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
-    inMemoryRealityFactors = factors as unknown as Record<string, boolean>;
+    setCurrentRealityFactors(factors);
   }, [factors]);
 
   const toggleFactor = (key: keyof RealityFactorsState) => {
@@ -47,43 +29,7 @@ export function RealityFactorsPanel({ className = '' }: RealityFactorsPanelProps
 
   const selectedCount = Object.values(factors).filter(Boolean).length;
 
-  const guidanceNotes: string[] = [];
-
-  if (factors.referral) {
-    guidanceNotes.push(
-      'Primary Lever: With an active referral, you likely bypass automated initial screening. Focus your resume on clear architectural talking points for your 1:1 technical interview.'
-    );
-  }
-
-  if (!factors.onlineTest) {
-    guidanceNotes.push(
-      'Critical Bottleneck: For campus and service drives (TCS NQT, Infosys, GCCs), clearing the initial timed coding assessment is an absolute prerequisite before any human reads your resume.'
-    );
-  }
-
-  if (!factors.campusAccess && !factors.referral) {
-    guidanceNotes.push(
-      'Off-campus: applications sent only through job portals often get no reply. Referrals, hackathons and open-source work give a person a reason to open your resume.'
-    );
-  }
-
-  if (factors.internship) {
-    guidanceNotes.push(
-      'Strongest Evidence: Concrete internship deliverables outperform coursework projects. Ensure your internship bullets emphasize production outcomes and tech stack context.'
-    );
-  }
-
-  if (factors.cpOrOss) {
-    guidanceNotes.push(
-      'Algorithmic Signal: Strong competitive programming percentiles or GitHub contributions differentiate you for product scale-ups and quant execution tracks.'
-    );
-  }
-
-  if (guidanceNotes.length === 0) {
-    guidanceNotes.push(
-      'Recommendation: Check the hiring factors that apply to you above to receive realistic hiring channel guidance.'
-    );
-  }
+  const guidanceNotes = channelGuidance(factors);
 
   return (
     <div className={`bg-near-black border border-charcoal rounded-lg p-4 sm:p-5 shadow-level-1 transition-colors ${className}`}>
@@ -95,13 +41,13 @@ export function RealityFactorsPanel({ className = '' }: RealityFactorsPanelProps
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h3 className="text-sm font-bold text-white uppercase tracking-tight">Things That Often Matter as Much as Your Resume</h3>
+              <h3 className="text-sm font-bold text-white uppercase tracking-tight">{REALITY_TITLE}</h3>
               <span className="px-2 py-0.5 rounded text-[10px] font-semibold uppercase tracking-[1px] bg-black text-silver border border-charcoal">
                 Unscored
               </span>
             </div>
             <p className="text-xs text-silver mt-0.5">
-              Self-reported market reality factors. In India (2026), these channels strongly influence who gets interviewed.
+              {REALITY_INTRO}
             </p>
           </div>
         </div>
@@ -121,7 +67,7 @@ export function RealityFactorsPanel({ className = '' }: RealityFactorsPanelProps
           <span className="text-xs font-bold text-white uppercase tracking-[1px]">Channel-Aware Guidance:</span>
         </div>
         <div className="space-y-1.5">
-          {guidanceNotes.slice(0, 2).map((note, idx) => (
+          {guidanceNotes.slice(0, GUIDANCE_SHOWN).map((note, idx) => (
             <p key={idx} className="text-xs text-silver leading-relaxed bg-black border border-charcoal rounded p-3">
               {note}
             </p>

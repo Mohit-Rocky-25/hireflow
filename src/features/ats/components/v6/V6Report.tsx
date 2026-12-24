@@ -23,6 +23,8 @@ import {
   rangeText,
   fitWithheld,
   NOT_SCORED,
+  FIX_RULE_LABEL,
+  requiredShown,
 } from '../../v6/labels';
 import { CopyLine, RewriteCard } from '../RewriteCard';
 import { skillLine } from '../../v6/skillLine';
@@ -75,12 +77,7 @@ export const V6Questions: React.FC<BaseProps & { onAnswer?: AnswerUse }> = ({ re
   );
 };
 
-/** Required items shown at any level above missing, out of all Required items. */
-export function requiredShown(report: RoasterReportV6): { shown: number; total: number } {
-  const c = report.counts.required;
-  const total = LEVEL_ORDER.reduce((n, l) => n + c[l], 0);
-  return { shown: c.work + c.project + c.listed, total };
-}
+export { requiredShown };
 
 // ── Fit header: score, range, grade, summary, eligibility, quality ──
 export const V6FitHeader: React.FC<BaseProps & { children?: React.ReactNode; targetRole?: string | null }> = ({ report, variant, children, targetRole }) => {
@@ -224,13 +221,7 @@ const BriefLink: React.FC<{ label: string; className: string }> = ({ label, clas
 );
 
 // ── Fix first ──
-const RULE_LABEL: Record<RoasterReportV6['fixFirst'][number]['rule'], string> = {
-  eligibility_check: 'State it',
-  name_it: 'Name it',
-  use_it: 'Show it in a bullet',
-  build_it: 'Build proof',
-  quality: 'Resume quality',
-};
+const RULE_LABEL = FIX_RULE_LABEL;
 
 export const V6FixFirst: React.FC<BaseProps> = ({ report, variant }) => {
   const s = V6_STYLES[variant];
