@@ -63,7 +63,7 @@ const SHOW_V51_DIAGNOSTICS: boolean = (() => {
 type Controller = ReturnType<typeof useAtsRoasterController>;
 type ProfileApi = ReturnType<typeof useProfile>;
 
-export interface ResumeReportProps extends Pick<Controller, 'activeTab' | 'confirmedRequirements' | 'detectedRoleTitle' | 'detectedTargetCompany' | 'engineResult' | 'handleAnalyze' | 'handleAnswerUse' | 'handleTryAnotherJob' | 'jobFileName' | 'jobRoleBridgeSkills' | 'jobText' | 'latestAuditEntry' | 'latestSnapshot' | 'presentationMode' | 'resumeFileName' | 'resumeText' | 'runShadowDiagnostics' | 'setActiveTab' | 'setIsConfirmModalOpen' | 'setParsedJdData' | 'setPresentationMode' | 'setShowFullReport' | 'setUseAiReading' | 'shadowNormalizedReport' | 'showFullReport' | 'useAiReading'>, Pick<ProfileApi, 'openDrawer' | 'saveFromResumeText' | 'profile'> {
+export interface ResumeReportProps extends Pick<Controller, 'activeTab' | 'confirmedRequirements' | 'detectedRoleTitle' | 'detectedTargetCompany' | 'engineResult' | 'handleAnalyze' | 'handleAnswerUse' | 'handleTryAnotherJob' | 'jobFileName' | 'jobRoleBridgeSkills' | 'jobText' | 'latestAuditEntry' | 'latestSnapshot' | 'presentationMode' | 'resumeFileName' | 'resumeText' | 'runShadowDiagnostics' | 'setActiveTab' | 'setIsConfirmModalOpen' | 'setParsedJdData' | 'setPresentationMode' | 'setShowFullReport' | 'retryWithAi' | 'shadowNormalizedReport' | 'showFullReport'>, Pick<ProfileApi, 'openDrawer' | 'saveFromResumeText' | 'profile'> {
   handleTabChange: (tab: ReportTabId) => void;
   headerRef: React.RefObject<HTMLDivElement | null>;
   reportTopRef: React.RefObject<HTMLDivElement | null>;
@@ -94,10 +94,9 @@ export default function ResumeReport(props: ResumeReportProps) {
     setParsedJdData,
     setPresentationMode,
     setShowFullReport,
-    setUseAiReading,
+    retryWithAi,
     shadowNormalizedReport,
     showFullReport,
-    useAiReading,
     openDrawer,
     saveFromResumeText,
     profile,
@@ -226,9 +225,7 @@ export default function ResumeReport(props: ResumeReportProps) {
                       <AiEvidencePanel
                         report={engineResult.evidencePipeline}
                         rows={v6.requirements}
-                        useAiReading={useAiReading}
-                        onToggleAiReading={setUseAiReading}
-                        onRescan={handleAnalyze}
+                        onRescanWithAi={retryWithAi}
                         variant="classic"
                       />
                       <AuditTab result={engineResult} />
@@ -740,9 +737,7 @@ export default function ResumeReport(props: ResumeReportProps) {
                   <AiEvidencePanel
                   report={engineResult.evidencePipeline}
                   rows={v6?.requirements}
-                  useAiReading={useAiReading}
-                  onToggleAiReading={setUseAiReading}
-                  onRescan={handleAnalyze}
+                  onRescanWithAi={retryWithAi}
                   variant="classic"
                 />
                 </div>

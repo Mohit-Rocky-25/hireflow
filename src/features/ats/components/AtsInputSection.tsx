@@ -5,7 +5,7 @@
 
 import { Link } from 'react-router-dom';
 import React, { useMemo } from 'react';
-import { AiReadingToggle } from './AiReadingToggle';
+import { AiPauseCard, AiReadingNotice, type AiReadingProps } from './AiReadingToggle';
 import { FileText, Search, ScanLine, AlertCircle, Sparkles, ArrowRight, ShieldCheck } from 'lucide-react';
 import { SegmentedSelectors, TargetTier, ExperienceLevel } from './SegmentedSelectors';
 import { FileDropzone, ExtractionMetaInfo } from './FileDropzone';
@@ -126,7 +126,8 @@ interface Props {
   onClearJob: () => void;
   onAnalyze: () => void;
   /** AI reading consent toggle, shown above the analyze button when provided. */
-  aiReading?: { checked: boolean; onChange: (on: boolean) => void };
+  /** AI reads every scan; pause is set when the AI could not answer, with the two ways on. */
+  aiReading?: AiReadingProps;
   onImportTalentLensResume?: (text: string, fileName: string) => void;
 }
 
@@ -353,10 +354,16 @@ export const AtsInputSection: React.FC<Props> = ({
           </div>
         ) : (
           <>
-            {aiReading && (
+            {aiReading?.pause ? (
               <div className="w-full max-w-xl mb-3">
-                <AiReadingToggle checked={aiReading.checked} onChange={aiReading.onChange} variant="classic" />
+                <AiPauseCard pause={aiReading.pause} onRulesOnly={aiReading.onRulesOnly} onRetry={aiReading.onRetry} />
               </div>
+            ) : (
+              aiReading && (
+                <div className="w-full max-w-xl mb-3">
+                  <AiReadingNotice />
+                </div>
+              )
             )}
             <button
               type="button"

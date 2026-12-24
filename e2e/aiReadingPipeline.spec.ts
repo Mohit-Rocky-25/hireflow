@@ -1,9 +1,10 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import { readFileSync } from 'fs';
 import { join } from 'path';
 
-// The AI reading is opt-in. Off: nothing is sent and the report says "rule engine only". On: one call
-// to /api/ats/extract (mocked here), and the checked reading feeds the score in both designs.
+// Every check is read by AI (owner decision, 24 Dec 2026): no switch, one call to /api/ats/extract
+// (mocked here), and the checked reading feeds the score. When the AI cannot answer, the check stops and
+// offers "Try AI again" or the rule engine alone, which the person chooses.
 const FIX = join(process.cwd(), 'src/features/ats/__tests__/fixtures/eval-pairs');
 const RESUME = readFileSync(join(FIX, '04_Resume_soc_analyst.txt'), 'utf8');
 const JD = readFileSync(join(FIX, '04_JD_soc_analyst.txt'), 'utf8');
@@ -28,53 +29,61 @@ const READING = {
     resumeSkills: [],
   },
 };
+const USED_UP = { available: false, reason: 'rate_limited', message: "Today's HireFlow AI limit is used up, so this used the rule engine alone. AI is back tomorrow (00:00 UTC)." };
 
-for (const design of ['neon-volt'] as const) {
-  test(`AI reading (${design}): off sends nothing; on feeds the checked reading into the report`, async ({ page }) => {
-    test.setTimeout(120_000);
-    const calls: string[] = [];
-    await page.route('**/api/ats/extract', async (route) => {
-      calls.push(route.request().postData() || '');
-      await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(READING) });
-    });
-    await page.addInitScript((d) => {
-      window.sessionStorage.setItem('hf_seen_cinematic', 'true');
-      window.localStorage.setItem('hireflow:v4:design', d);
-    }, design);
-    await page.goto('/tools/resume-checker');
-
-    const areas = page.locator('textarea');
-    await expect(areas.first()).toBeVisible({ timeout: 15_000 });
-    await areas.nth(0).fill(RESUME);
-    await areas.nth(1).fill(JD);
-
-    const scan = async () => {
-      if (design === 'neon-volt') {
-        await page.getByRole('button', { name: /Check my resume/i }).click();
-        const confirm = page.getByRole('button', { name: /Run the check/i }).first();
-        if (await confirm.waitFor({ state: 'visible', timeout: 4_000 }).then(() => true).catch(() => false)) await confirm.click();
-      } else {
-        await page.getByRole('button', { name: /Scan & Roast Resume/i }).click();
-      }
-      await expect(page.getByTestId('ai-evidence-panel')).toBeVisible({ timeout: 20_000 });
-    };
-
-    // 1. Off by default: no call, rules only.
-    await expect(page.getByLabel(/Let AI read every line/i)).not.toBeChecked();
-    await scan();
-    expect(calls).toHaveLength(0);
-    await expect(page.getByTestId('ai-evidence-panel')).toContainText(/Rule engine only/i);
-
-    // 2. Turn it on and scan again: one call, contact details removed, reading used.
-    await page.getByTestId('ai-evidence-panel').getByRole('checkbox').check();
-    await page.getByRole('button', { name: /Scan again with AI reading/i }).click();
-    const confirm = page.getByRole('button', { name: /Run the check/i }).first();
-    if (await confirm.waitFor({ state: 'visible', timeout: 4_000 }).then(() => true).catch(() => false)) await confirm.click();
-    await expect.poll(() => calls.length, { timeout: 20_000 }).toBe(1);
-    expect(calls[0]).not.toContain('@'); // the email address never leaves the browser
-    const panel = page.getByTestId('ai-evidence-panel');
-    await expect(panel).toContainText(/mock-gemini/, { timeout: 20_000 });
-    await expect(panel).toContainText(/Threat Intelligence/i);
-    await expect(panel).toContainText(/enrich IP and hash indicators/);
-  });
+async function open(page: Page) {
+  await page.addInitScript(() => window.sessionStorage.setItem('hf_seen_cinematic', 'true'));
+  await page.goto('/tools/resume-checker');
+  const areas = page.locator('textarea');
+  await expect(areas.first()).toBeVisible({ timeout: 15_000 });
+  await areas.nth(0).fill(RESUME);
+  await areas.nth(1).fill(JD);
 }
+
+async function check(page: Page) {
+  await page.getByRole('button', { name: /Check my resume/i }).click();
+  const confirm = page.getByRole('button', { name: /Run the check/i }).first();
+  if (await confirm.waitFor({ state: 'visible', timeout: 4_000 }).then(() => true).catch(() => false)) await confirm.click();
+}
+
+test('every check is read by AI, with no switch to turn it off', async ({ page }) => {
+  test.setTimeout(120_000);
+  const calls: string[] = [];
+  await page.route('**/api/ats/extract', async (route) => {
+    calls.push(route.request().postData() || '');
+    await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(READING) });
+  });
+  await open(page);
+  await expect(page.getByTestId('ai-reading-notice')).toBeVisible();
+  await expect(page.getByRole('checkbox', { name: /AI/i })).toHaveCount(0);
+  await check(page);
+  await expect.poll(() => calls.length, { timeout: 20_000 }).toBe(1);
+  expect(calls[0]).not.toContain('@'); // the email address never leaves the browser
+  const panel = page.getByTestId('ai-evidence-panel');
+  await expect(panel).toContainText(/mock-gemini/, { timeout: 20_000 });
+  await expect(panel).toContainText(/Threat Intelligence/i);
+  await expect(panel).toContainText(/enrich IP and hash indicators/);
+});
+
+test('when the AI is used up, the check stops and the person chooses the rule engine or AI again', async ({ page }) => {
+  test.setTimeout(120_000);
+  let aiBack = false;
+  await page.route('**/api/ats/extract', async (route) => {
+    await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(aiBack ? READING : USED_UP) });
+  });
+  await open(page);
+  await check(page);
+  const pause = page.getByTestId('ai-pause');
+  await expect(pause).toBeVisible({ timeout: 20_000 });
+  await expect(pause).toContainText(/AI limit is used up/);
+  await expect(pause).not.toContainText(/so this used the rule engine/);
+  await expect(page.getByTestId('ai-evidence-panel')).toHaveCount(0);
+
+  await pause.getByRole('button', { name: /rule engine only/i }).click();
+  const panel = page.getByTestId('ai-evidence-panel');
+  await expect(panel).toContainText(/you chose the rule engine alone/i, { timeout: 20_000 });
+
+  aiBack = true;
+  await panel.getByRole('button', { name: /Scan again with AI/i }).click();
+  await expect(panel).toContainText(/mock-gemini/, { timeout: 20_000 });
+});

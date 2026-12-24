@@ -1,8 +1,10 @@
 # AI reading pipeline (free tiers only)
 
-HireFlow's optional AI reading (ATS Resume Roaster and TalentLens) runs on the server route
-`POST /api/ats/extract`. It is built to run on free API keys only, to take any number of keys
-across several providers, and to fall back to the rule engine whenever no key can answer. Both
+HireFlow's AI reading runs on the server route `POST /api/ats/extract`: on every ATS Resume Roaster
+check (owner decision, 24 Dec 2026), and in TalentLens when the person asks for it. It is built to run
+on free API keys only and to take any number of keys across several providers. When no key can answer
+(daily limit used up, busy, down), a Roaster check stops and the person chooses: try the AI again, or
+run that check on the rule engine alone (`src/features/ats/aiPause.ts`). There is no AI off switch. Both
 tools score through the same engine and the same checks. Every quote the AI returns is checked
 word for word against the resume and JD before it is used.
 
@@ -30,7 +32,7 @@ The older **evidence lock** in `src/features/ats/v6/levels.ts` still guards the 
 there counts only when the engine finds the skill's name in it. Limits are in `src/config/aiPipeline.ts`;
 tests are `tests/ats/v6/aiReading.test.ts` and `tests/ats/v6/aiEvidenceLock.test.ts`.
 
-When AI reading is off or busy, a job that is mostly described in a person's own words (nursing, teaching,
+When a check runs on the rule engine alone, a job that is mostly described in a person's own words (nursing, teaching,
 site work) shows "Not scored" with the reason, instead of a low number built from names alone.
 
 Only signed-in users can use AI reading; the server verifies the Supabase access token on every request.

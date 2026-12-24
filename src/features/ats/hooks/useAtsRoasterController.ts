@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect, useMemo } from 'react';
 import { requireSignIn, gatesActive } from '../../auth/signInGate';
+import { pauseMessage, pausesScan, RULES_ONLY_NOTE, type AiPause } from '../aiPause';
 import { useAuthStore as useAuthStatusStore } from '../../auth/useAuthStore';
 import { useSearchParams, useNavigate, useLocation } from 'react-router-dom';
 import { useSavedJdStore } from '@/store/savedJdStore';
@@ -139,42 +140,13 @@ export function useAtsRoasterController() {
   const [fileError, setFileError] = useState<string | null>(null);
 
   const [isScanning, setIsScanning] = useState(false);
-  // AI reading is for signed-in users (owner decision, 16 Dec 2026). For them it is on unless they
-  // turned it off; the engine re-checks every AI quote (see the V6 AI evidence lock). Guests scan on
-  // rules alone and see a sign-in prompt when they try to turn AI on.
+  // Every scan is read by AI (owner decision, 24 Dec 2026): scans need a sign-in, and there is no off switch.
+  // Only when the AI cannot answer (daily limit used up, busy, down) does the scan stop and offer the
+  // rule engine alone, which the person then chooses. The engine re-checks every AI quote either way.
   const authStatus = useAuthStatusStore((s) => s.status);
   const signedIn = authStatus === 'authenticated' || !gatesActive();
-  const [aiPreference, setAiPreference] = useState<'on' | 'off' | null>(() => {
-    try {
-      const v = typeof localStorage !== 'undefined' ? localStorage.getItem('hireflow:ai-reading') : null;
-      return v === 'on' || v === 'off' ? v : null;
-    } catch {
-      return null;
-    }
-  });
-  // A change made in the Privacy choices pop-up applies straight away.
-  useEffect(() => {
-    const sync = () => {
-      try {
-        const v = localStorage.getItem('hireflow:ai-reading');
-        setAiPreference(v === 'on' || v === 'off' ? v : null);
-      } catch {
-        /* storage unavailable */
-      }
-    };
-    window.addEventListener('hireflow:privacy-change', sync);
-    return () => window.removeEventListener('hireflow:privacy-change', sync);
-  }, []);
-  const useAiReading = signedIn && gatesActive() ? aiPreference !== 'off' : signedIn && aiPreference === 'on';
-  const setUseAiReading = (on: boolean) => {
-    if (on && !requireSignIn('ai_reading')) return;
-    setAiPreference(on ? 'on' : 'off');
-    try {
-      localStorage.setItem('hireflow:ai-reading', on ? 'on' : 'off');
-    } catch {
-      /* storage unavailable: the choice lasts for this page only */
-    }
-  };
+  const useAiReading = signedIn;
+  const [aiPause, setAiPause] = useState<AiPause | null>(null);
   const [stagedStageIndex, setStagedStageIndex] = useState(0);
   const [isFileExtracting, setIsFileExtracting] = useState(false);
   const reopened = searchParams.get('view') === 'report' && !jobHandedOver ? memory : null;
@@ -413,10 +385,11 @@ export function useAtsRoasterController() {
     setFileError(null);
   };
 
-  const executeAnalysis = (confirmedList?: ConfirmedRequirement[]) => {
+  const executeAnalysis = (confirmedList?: ConfirmedRequirement[], opts: { rulesOnly?: boolean } = {}) => {
     // Scans need a Google sign-in (owner decision, 17 Dec 2026): the result is saved to My Space.
     if (!requireSignIn('roaster')) return;
     const currentScanId = ++activeScanIdRef.current;
+    setAiPause(null);
     setIsScanning(true);
     setFileError(null);
     setLatestSnapshot(null);
@@ -459,10 +432,17 @@ export function useAtsRoasterController() {
           import('../engine/authoritativeSnapshot'),
           import('../journalAdapter'),
         ]);
-        const aiOutcome = useAiReading
-          ? await requestAiEvidence(normalizedResume, normalizedJd)
-          : ({ ok: false, reason: 'off', message: signedIn ? 'AI reading is off, so your resume stayed in this browser. Turn it on above the scan button to have AI read every line.' : 'This scan used the rule engine in your browser. Sign in with Google to add AI reading.' } as const);
+        const aiOutcome = opts.rulesOnly
+          ? ({ ok: false, reason: 'rules_only', message: RULES_ONLY_NOTE } as const)
+          : useAiReading
+            ? await requestAiEvidence(normalizedResume, normalizedJd)
+            : ({ ok: false, reason: 'off', message: 'This scan used the rule engine in your browser. Sign in with Google to add AI reading.' } as const);
         if (activeScanIdRef.current !== currentScanId) {
+          return;
+        }
+        // The AI could not answer: stop here and let the person choose the rule engine or try again.
+        if (!aiOutcome.ok && pausesScan(aiOutcome.reason)) {
+          setAiPause({ reason: aiOutcome.reason, message: pauseMessage(aiOutcome.message) });
           return;
         }
         const engineOptions: AtsEngineOptions = {
@@ -634,6 +614,11 @@ export function useAtsRoasterController() {
     executeAnalysis(confirmed);
   };
 
+  /** After the AI could not answer: the person chose the rule engine alone for this scan. */
+  const runRulesOnly = () => executeAnalysis(confirmedRequirements || undefined, { rulesOnly: true });
+  /** After the AI could not answer: try the AI again. */
+  const retryWithAi = () => executeAnalysis(confirmedRequirements || undefined);
+
   const handleTryAnotherJob = () => {
     handleClearJob();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -662,7 +647,9 @@ export function useAtsRoasterController() {
 
   return {
     useAiReading,
-    setUseAiReading,
+    aiPause,
+    runRulesOnly,
+    retryWithAi,
     navigate,
     resumeText,
     setResumeText,

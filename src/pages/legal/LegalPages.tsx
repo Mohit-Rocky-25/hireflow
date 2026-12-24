@@ -1,6 +1,6 @@
 // ============================================================
 // Privacy policy (/privacy) and terms of use (/terms).
-// Written to match what the code actually does: rule-based scoring in the browser, optional AI reading
+// Written to match what the code actually does: rule-based scoring in the browser, AI reading on every ATS Roaster check
 // through HireFlow's server, optional account sync, Vercel Analytics and an error log without resume text.
 // Drafts for the owner's review; not legal advice.
 // ============================================================
@@ -56,7 +56,7 @@ export function PrivacyPage() {
         <ul className={ul}>
           <li>Browsing HireFlow needs no account. Checking a resume needs a Google sign-in; the parsing and scoring still run in your browser.</li>
           <li>Signing in uses Google only. Once you sign in, your scans and saved items sync to your private account so you can use them on other devices.</li>
-          <li>AI reading is for signed-in users and is on by default; you can turn it off before any scan. When it is on, your resume (with name, email, phone and links removed) and the job text are sent to a free AI service through our server: Google Gemini by default, or Groq, Cerebras, Mistral or OpenRouter when Gemini is busy and the site has them set up. The result names the service that read it.</li>
+          <li>Every resume check is read by AI, after you sign in. Your resume (with name, email, phone and links removed) and the job text are sent to a free AI service through our server: Google Gemini by default, or Groq, Cerebras, Mistral or OpenRouter when Gemini is busy and the site has them set up. The result names the service that read it.</li>
           <li>We don&apos;t sell your data or use it for advertising.</li>
         </ul>
       </S>
@@ -90,17 +90,17 @@ export function PrivacyPage() {
             <strong className="text-white">Your settings and unsaved work:</strong> theme, design choice and filter choices are kept in your browser&apos;s storage on this device. Clearing your browser data removes them.
           </li>
           <li>
-            HireFlow sets no advertising or tracking cookies. The Privacy choices pop-up (also linked in the footer) lets you turn off the AI resume reading and the anonymous usage counts; both are remembered in this browser. Google may set its own cookies on its sign-in page, under Google&apos;s policies.
+            HireFlow sets no advertising or tracking cookies. The Privacy choices pop-up (also linked in the footer) lets you turn off the anonymous usage counts; the choice is remembered in this browser. Google may set its own cookies on its sign-in page, under Google&apos;s policies.
           </li>
         </ul>
       </S>
 
       <S h="AI reading">
         <p>
-          AI reading is available after you sign in, and it is on unless you turn it off. When it is on in ATS Roaster or TalentLens, HireFlow removes your name, email, phone number and links, then sends the rest of your resume and the job text to one free AI service: Google&apos;s Gemini API by default, or, when Gemini is busy and this site has them set up, Groq, Cerebras, Mistral or a free model on OpenRouter. Only one service reads each scan, and the AI panel names it. Every quote the AI returns is checked word for word against your resume, and a line counts for a skill only when it names that skill; the AI cannot add a skill on its own guess. Our server may keep the answer in memory briefly so the same scan isn&apos;t sent twice; it is not written to a database.
+          Every ATS Roaster check is read by AI; in TalentLens the AI reading runs when you ask for it. For each reading, HireFlow removes your name, email, phone number and links, then sends the rest of your resume and the job text to one free AI service: Google&apos;s Gemini API by default, or, when Gemini is busy and this site has them set up, Groq, Cerebras, Mistral or a free model on OpenRouter. Only one service reads each scan, and the AI panel names it. Every quote the AI returns is checked word for word against your resume, and a line counts for a skill only when it names that skill; the AI cannot add a skill on its own guess. Our server may keep the answer in memory briefly so the same scan isn&apos;t sent twice; it is not written to a database.
         </p>
         <p>
-          Each service processes this text under its own API terms. On free tiers, providers may keep or use submitted content to improve their products (Google says so for the Gemini free tier, and some free models on OpenRouter are run by providers that log prompts). If you don&apos;t want that, turn AI reading off: scoring still works on the rule engine alone, in your browser.
+          Each service processes this text under its own API terms. On free tiers, providers may keep or use submitted content to improve their products (Google says so for the Gemini free tier, and some free models on OpenRouter are run by providers that log prompts). If you don&apos;t want that, don&apos;t run a resume check. When the AI is unavailable (its daily limit is used up, or it is busy or down), the check stops and you can choose to run it on HireFlow&apos;s rule engine alone, in your browser, or try again later.
         </p>
       </S>
 

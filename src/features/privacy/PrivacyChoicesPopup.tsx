@@ -7,7 +7,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { BarChart3, Lock, ShieldCheck, Sparkles } from 'lucide-react';
-import { currentAiReading, loadPrivacyChoices, savePrivacyChoices } from './privacyChoices';
+import { loadPrivacyChoices, savePrivacyChoices } from './privacyChoices';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -49,7 +49,6 @@ export default function PrivacyChoicesPopup({ onClose }: { onClose: () => void }
   const reduce = useReducedMotion();
   const saved = loadPrivacyChoices();
   const [managing, setManaging] = useState(Boolean(saved));
-  const [aiReading, setAiReading] = useState(saved ? saved.aiReading : currentAiReading());
   const [analytics, setAnalytics] = useState(saved ? saved.analytics : true);
   const [open, setOpen] = useState(true);
 
@@ -94,8 +93,8 @@ export default function PrivacyChoicesPopup({ onClose }: { onClose: () => void }
             </div>
 
             <p className="mt-4 text-[13px] leading-relaxed text-silver">
-              HireFlow can use AI to read your resume more closely, and counts page visits without identifying you. Choose
-              what you are comfortable with; you can change it any time from <span className="text-white">Privacy choices</span> <span className="md:hidden">on the You tab.</span><span className="max-md:hidden">in the footer.</span>
+              HireFlow uses AI to read every resume you check, and counts page visits without identifying you. Choose
+              whether those counts run; you can change it any time from <span className="text-white">Privacy choices</span> <span className="md:hidden">on the You tab.</span><span className="max-md:hidden">in the footer.</span>
             </p>
 
             <AnimatePresence initial={false}>
@@ -118,8 +117,8 @@ export default function PrivacyChoicesPopup({ onClose }: { onClose: () => void }
                     <Row
                       icon={<Sparkles className="h-4 w-4" aria-hidden="true" />}
                       title="AI resume reading"
-                      body="When you're signed in, a free AI service (Google Gemini by default) reads your resume, with your name, email, phone and links removed, to catch skills you describe in your own words. Every AI quote is checked against your resume. Off: scans use HireFlow's rules only and your resume stays in this browser."
-                      control={<Switch on={aiReading} onChange={setAiReading} label="AI resume reading" />}
+                      body="Part of every resume check. A free AI service (Google Gemini by default) reads your resume, with your name, email, phone and links removed, to catch skills you describe in your own words. Every AI quote is checked against your resume. Only when the AI is unavailable can you choose HireFlow's rules alone for a scan."
+                      control={<Switch on label="AI resume reading, part of every check" disabled />}
                     />
                     <Row
                       icon={<BarChart3 className="h-4 w-4" aria-hidden="true" />}
@@ -135,10 +134,10 @@ export default function PrivacyChoicesPopup({ onClose }: { onClose: () => void }
             <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {managing ? (
                 <>
-                  <button type="button" className={`${btn} border-white/25`} onClick={() => finish({ analytics: false, aiReading: false })}>
+                  <button type="button" className={`${btn} border-white/25`} onClick={() => finish({ analytics: false, aiReading: true })}>
                     Essential only
                   </button>
-                  <button type="button" className={`${btn} border-white/60 shadow-[0_0_0_1px_rgba(124,200,255,0.25)]`} onClick={() => finish({ analytics, aiReading })}>
+                  <button type="button" className={`${btn} border-white/60 shadow-[0_0_0_1px_rgba(124,200,255,0.25)]`} onClick={() => finish({ analytics, aiReading: true })}>
                     Save choices
                   </button>
                 </>
@@ -154,7 +153,7 @@ export default function PrivacyChoicesPopup({ onClose }: { onClose: () => void }
               )}
             </div>
             {!managing && (
-              <button type="button" onClick={() => finish({ analytics: false, aiReading: false })} className="mt-3 w-full text-center text-[12.5px] font-semibold text-silver hover:text-white underline-offset-4 hover:underline">
+              <button type="button" onClick={() => finish({ analytics: false, aiReading: true })} className="mt-3 w-full text-center text-[12.5px] font-semibold text-silver hover:text-white underline-offset-4 hover:underline">
                 Essential only
               </button>
             )}
