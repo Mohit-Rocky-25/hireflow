@@ -12,14 +12,13 @@ import { AnimatePresence, motion } from 'motion/react';
 import { CountUp, CursorGlow, EASE, Reveal, Stagger, StaggerItem, trackCursor } from './landingMotion';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Check, ChevronDown, Minus, Quote, X } from 'lucide-react';
-import { PLATFORM_DATA_META, formatCount } from '@/data/meta';
+import { PLATFORM_DATA_META } from '@/data/meta';
 
 type Variant = 'classic';
 
 const C = PLATFORM_DATA_META.companyCounts;
 const K = PLATFORM_DATA_META.catalogCounts;
 const EMPLOYERS = C.totalPlatformListings;
-const ROLES = formatCount(C.totalRoles);
 
 // ---- Style map -----------------------------------------------------
 const STYLE = {
@@ -144,20 +143,6 @@ const PROMISES = [
     body: 'Real employer ATS systems differ, and no score guarantees an interview. HireFlow measures how clearly your resume shows what a job asks for, and tells you how sure it is.',
   },
 ];
-
-const TOOLKIT = [
-  { name: 'ATS Roaster', to: '/tools/resume-checker', figure: `${K.skillsRecognised}`, unit: 'skills it can recognise', body: 'Fit score and grade, requirement-by-requirement proof, rewrites and a fix order for any job description.' },
-  { name: 'TalentLens', to: '/demo', figure: ROLES, unit: `roles across ${EMPLOYERS} employers`, body: 'See how your resume lines up with real roles at the companies you want, and what each one expects.' },
-  { name: 'Build Briefs', to: '/tools/build-briefs', figure: `${K.buildBriefs}`, unit: 'project briefs', body: 'Portfolio projects with scope, milestones and the skills they prove. Built to close a specific gap.' },
-  { name: 'Opportunities', to: '/tools/credential-engine', figure: `${K.opportunities}`, unit: 'courses, certifications and programs', body: 'Filter by skill and cost in INR. Each listing links to its official source.' },
-  { name: 'Calculators', to: '/tools/offer-calculator', figure: '2', unit: 'calculators: take-home pay and CGPA', body: 'Turn a CTC into an estimated monthly take-home, compare two offers, or see the average you need to reach a cut-off.' },
-  { name: 'Career Path', to: '/tools/career-path', figure: '4', unit: 'views: levels, ladders, switches, roadmap', body: 'Levels, ladders and a year-by-year roadmap from campus to the role you want.' },
-  { name: 'My Space', to: '/my-space', figure: '5', unit: 'views: home, scans, library, plan, account', body: 'Every scan, saved job description, resume version and plan item, linked back to the tool that made it.' },
-];
-
-const NUMBER_WORDS = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
-/** Counted from the toolkit list so the heading cannot drift from the cards. */
-const TOOL_COUNT_WORD = NUMBER_WORDS[TOOLKIT.filter((t) => t.name !== 'My Space').length] ?? String(TOOLKIT.length - 1);
 
 const AUDIENCES = [
   {
@@ -353,7 +338,7 @@ function SampleReport({ v }: { v: Variant }) {
               </Stagger>
             </div>
             <figcaption className={`${s.muted} mt-3`}>
-              Fictional candidate, real HireFlow output (rules only, provisional V6 Fit score): shows 4 of 6 Required items. Shortened for this page.
+              Fictional candidate, real HireFlow output (rules only, provisional V6 Fit score): shows 6 of 6 Required items. Shortened for this page.
             </figcaption>
           </motion.figure>
         </div>
@@ -388,49 +373,10 @@ function Promises({ v }: { v: Variant }) {
   );
 }
 
-function Toolkit({ v }: { v: Variant }) {
-  const s = STYLE[v];
-  return (
-    <section className={`${s.section} py-20 sm:py-28`} aria-labelledby="lp-tools">
-      <Wrap>
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <Heading
-            v={v}
-            eyebrow="Everything in one place"
-            title={<span id="lp-tools">{TOOL_COUNT_WORD} tools and My Space, all linked.</span>}
-            lead="Free, linked, and built around the same resume. A gap found in one tool opens the fix in the next."
-          />
-          <Link to="/tools" className={`${s.btnGhost} shrink-0`}>
-            All tools <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-        <Stagger className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" gap={0.08}>
-          {TOOLKIT.map((t) => (
-            <StaggerItem key={t.name} className="h-full">
-              <Link to={t.to} onMouseMove={trackCursor} className={`${s.card} ${s.cardHover} relative overflow-hidden h-full p-7 flex flex-col group`}>
-                <CursorGlow color={GLOW[v]} />
-                <div className="relative flex items-center justify-between">
-                  <span className={`${s.h3}`}>{t.name}</span>
-                  <ArrowUpRight className={`w-4 h-4 ${s.accent} opacity-60 transition-all duration-300 group-hover:opacity-100 group-hover:-translate-y-0.5 group-hover:translate-x-0.5`} aria-hidden="true" />
-                </div>
-                <div className="relative mt-6 flex items-baseline gap-2">
-                  <span className={`text-[34px] font-bold leading-none tabular-nums text-white`}><CountUp value={t.figure} /></span>
-                  <span className={s.muted}>{t.unit}</span>
-                </div>
-                <p className={`${s.body} relative mt-4`}>{t.body}</p>
-              </Link>
-            </StaggerItem>
-          ))}
-        </Stagger>
-      </Wrap>
-    </section>
-  );
-}
-
 function Audiences({ v }: { v: Variant }) {
   const s = STYLE[v];
   return (
-    <section className={`${s.sectionAlt} py-20 sm:py-28`} aria-labelledby="lp-who">
+    <section className={`${s.section} py-20 sm:py-28`} aria-labelledby="lp-who">
       <Wrap>
         <Heading v={v} eyebrow="Who it is for" title={<span id="lp-who">Wherever you are starting from.</span>} />
         <Stagger className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-5" gap={0.12}>
@@ -458,7 +404,7 @@ function Faq({ v }: { v: Variant }) {
   const s = STYLE[v];
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section className={`${s.section} py-20 sm:py-28`} aria-labelledby="lp-faq">
+    <section className={`${s.sectionAlt} py-20 sm:py-28`} aria-labelledby="lp-faq">
       <Wrap>
         <Heading v={v} eyebrow="Straight answers" title={<span id="lp-faq">Questions candidates ask us.</span>} />
         <div className={`mt-12 max-w-[880px] border-t ${s.rule}`}>
@@ -506,7 +452,7 @@ function Faq({ v }: { v: Variant }) {
 function FinalCta({ v }: { v: Variant }) {
   const s = STYLE[v];
   return (
-    <section className={`${s.sectionAlt} py-20 sm:py-28`} aria-labelledby="lp-cta">
+    <section className={`${s.section} py-20 sm:py-28`} aria-labelledby="lp-cta">
       <Wrap>
         <Reveal>
         <div onMouseMove={trackCursor} className={`${s.card} group relative overflow-hidden px-6 py-14 sm:px-14 sm:py-16`}>
@@ -546,7 +492,6 @@ export function LandingStory({ variant }: { variant: Variant }) {
       <HowItWorks v={variant} />
       <SampleReport v={variant} />
       <Promises v={variant} />
-      <Toolkit v={variant} />
       <Audiences v={variant} />
       <Faq v={variant} />
       <FinalCta v={variant} />
