@@ -1,7 +1,7 @@
 // ============================================================
 // ATS Resume Roaster V6 — work told without the skill's name.
 // Several different clues of a skill in one work or project line (src/config/skillClues.ts). The quote is the
-// person's own line; that it shows this skill is our reading, so the row is marked unsure.
+// person's own line; that it shows this skill is our reading, so the person is asked to confirm it.
 // ============================================================
 
 import { SKILL_CLUES } from '../../../config/skillClues';

@@ -1,0 +1,145 @@
+// ============================================================
+// ATS Resume Roaster V6 — what one line of work tells a recruiter (owner decision, 24 Dec 2026).
+// A good line shows any three of: what you did, how, its size or place, a check or standard, and what came of it.
+// A number is one way to show the last three, never a condition: "Checked bar spacing against the drawings before
+// each pour" is a good line, and "Improved efficiency by 30%" with nothing behind it is not.
+// ============================================================
+
+import { isActionVerbToken } from '../engine/bulletRewriter';
+import { scanSkillMentions } from '../engine/jdSpecification';
+import { readSpan } from './experienceDates';
+import { HIDES_ACTION, PLAIN_RESULT } from './joinAnswer';
+import { PAST_ACTION, saysWhatWasDone, type ReadLine } from './lineContext';
+import { readSubstance, showsItsNumber, showsResult, substanceFeatures } from './substance';
+
+export type ProofPart = 'did' | 'how' | 'scope' | 'check' | 'outcome';
+export const PROOF_PARTS: readonly ProofPart[] = ['did', 'how', 'scope', 'check', 'outcome'];
+/** Any this many of the five make a clear line. */
+export const CLEAR_PARTS = 3;
+
+export interface BulletProof {
+  shown: ProofPart[];
+  missing: ProofPart[];
+  /** A percentage or a big claim with nothing that says what was measured or how. */
+  bareNumber: boolean;
+  clear: boolean;
+  /** 0 to 1, for the quality score. */
+  score: number;
+}
+
+export { HIDES_ACTION };
+
+const STANDARD =
+  /\b(?:IS|BS|EN|ASME|ASTM|ISO|IEC|IEEE|API|ACI|AISC|NBC|IRC|MoRTH|SP|IATF|AWS\s+D|ANSI|DIN|JIS|AS|NFPA|ECBC|ASHRAE|SMACNA|JEDEC|IPC|AUTOSAR|MISRA|DO)[\s:-]*[A-Z]?\d[\w.:/-]*|\b(?:HACCP|FSSAI|GMP|cGMP|GLP|USP|ICH|OWASP|WCAG|DGMS|OSHA|NABH|NABL|HIPAA|GDPR|Ind[\s-]?AS|GAAP|KYC|AML|PCI[\s-]DSS|Eurocode|five\s+rights|PEP\s?8)\b|\b(?:as\s+per|according\s+to|against|to)\s+(?:the\s+|our\s+|its\s+|client\s+|approved\s+|structural\s+|site\s+|IS\s+)*(?:drawings?|specifications?|specs?|standards?|codes?|sop|manual|checklist|protocol|schedule|guidelines?|syllabus|design)\b/;
+const HOW = /\b(?:using|with\s+(?:a|an|the|my|two|three)?\s*\w+|through|via|by\s+(?:hand|\w+ing)|in\s+(?:[A-Z][\w+#.]+))\b/;
+const COUNTED =
+  /\b(?:g\s?\+\s?\d+|\d[\d,.]*\s*(?:k|lakh|crore)?\+?\s*(?:[a-z%/-]+)|(?:two|three|four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty|thirty|forty|fifty|hundred|first|second)[\s-]+[a-z]+)\b/i;
+const FOR_WHOM =
+  /\b(?:for|at|in|of|across|to|on)\s+(?:(?:the|a|an|our|my|their|its|both|all|each|every|one|local|old|new|small|large)\s+){0,2}(?:[\w-]+\s+){0,3}(?:teams?|clients?|customers?|users?|students?|class(?:es)?|patients?|wards?|beds?|icu|doctors?|farmers?|villages?|families|shops?|stores?|hostel|school|college|hospital|clinic|office|branch|department|plants?|factory|mill|line|shift|site|yard|substation|blocks?|buildings?|house|villa|floors?|road|bridge|canal|plot|layout|company|startup|company's|members|staff|managers?|dealers?|vendors?|workers?|juniors|operators|engineers|cell|unit|machines?|pumps?|boards?|vehicles?|board|section|month|week|website|app|product|products|project|event|launch|fest)\b/i;
+const HOW_OFTEN = /\b(?:every|each|per|before\s+(?:each|every)|daily|weekly|monthly|fortnightly|a\s+(?:day|week|month|shift)|nightly|round\s+the\s+clock|night\s+shift)\b/i;
+const CHECKED =
+  /\b(?:check(?:ed|ing|s)?|verif(?:ied|y|ying)|validat(?:ed|ing|ion)|compar(?:ed|ing|ison)|tested|testing|inspect(?:ed|ing|ion)|measur(?:ed|ing)|calibrat(?:ed|ing|ion)|audit(?:ed)?|review(?:ed)?|reconcil(?:ed|iation)|cross[\s-]?check(?:ed)?|by\s+hand|matched|within\s+[\d.]+|held[\s-]out|trial\s+run|signed\s+off|approved\s+by|debugged|logged|recorded|monitored)\b/i;
+const CAME_OF_IT =
+  /\b(?:deliver(?:ed)?|releas(?:ed|e)|went\s+live|live\s+(?:for|at|on|since)|in\s+use|used\s+by|approved|accepted|passed|published|submitted|hand(?:ed)?\s+over|deployed|shipped|commissioned|installed|solved|resolved|fixed|repaired|closed|cleared|won|selected|adopted|so\s+(?:that\s+)?(?:the|it|they|we|i|staff|users|customers|operators)|now\s+\w+|no\s+longer|stopped|cut|saved|reduced|raised|found|caught|completed|finished|filed|trained|taught|recruited|hired|issued)\b/i;
+const MADE_SOMETHING =
+  /\b(?:prepar|ma[dk]e|wrote|writ|drew|draw|issu|produc|submit|built|build|design|develop|creat|model|plann?|set\s+up|assembl|fabricat|machin|print|cod|draft|compil|updat|revis|correct|simulat|sketch|packed|automat|train)\w*\s+(?:[\w+#.&/-]+\s+){0,6}(?:plans?|drawings?|reports?|schedules?|sheets?|dashboards?|pages?|apps?|applications?|websites?|sites?|tools?|models?|manuals?|records?|registers?|prototypes?|boards?|scripts?|librar(?:y|ies)|packages?|estimates?|boq|layouts?|fixtures?|brackets?|panels?|circuits?|screens?|programs?|programmes?|modules?|features?|apis?|services?|pipelines?|databases?|forms?|charts?|notes?|guides?|checklists?|lesson\s+plans?|posts?|videos?|logos?|icons?|videos?|robots?|machines?|rigs?|parts?|components?|frames?|systems?|units?|tests?|cases?|agents?|environments?|firmware|drivers?|nodes?|blocks?|ribs?|returns|jackets?|menus?|campaigns?|portals?|bots?|games?|houses?|buildings?|bridges?|schools?|roofs?|beams?|footings?)\b/i;
+
+/** "of a small drone", "for a gearbox that failed twice": the line names the thing worked on. */
+const NAMED_OBJECT = /\b(?:of|on|for|from|at)\s+(?:(?:a|an|the|our|my|their|two|three)\s+)?(?!(?:various|different|all|many|several|multiple|other|new)\b)[a-z][\w-]+\s+(?!(?:projects?|activit(?:y|ies)|works?|tasks?|things|technologies|tools|skills|concepts?)\b)[a-z][\w-]+/i;
+/** "Supported phishing investigations by checking sender domains": the second half says what was done. */
+const SUPPORTED_BY_DOING = /\bby\s+(?!improv|optimi|enhanc|leverag|utili|help|assist|support|work|learn|be)[a-z]+ing\s+(?:[\w-]+\s+)?[\w-]+/i;
+const VAGUE_MEASURE = /\b(?:accura\w+|efficien\w+|productiv\w+|performance|quality|satisfaction|precision|success|reliab\w+)\b/i;
+const SHORT_CLAIM = 16;
+const MECHANISM = /\b(?:by|after|through)\s+(?!improv|optimi|enhanc|leverag|utili|implement)[a-z]+ing\s+(?:[\w-]+\s+){1,}[\w-]+/i;
+/** "through composite indexing", "using lazy loading": a named way of working. A tool's name alone ("using total station") is not. */
+const NAMED_METHOD = /\b(?:through|via|using|with|by)\s+(?!improv|optimi|enhanc|leverag|utili|implement|better|good|effective|machine\s+learning|deep\s+learning)[a-z][\w-]+\s+(?!learning|engineering|programming)[a-z]+ing\b/i;
+const VAGUE_MECHANISM = /\b(?:best\s+practices|various|innovative|advanced|cutting|efficient(?:ly)?|modern\s+tech\w*)\b/i;
+const PERCENT = /\d\s?(?:%|percent|per\s+cent)/i;
+const KNOWS_ONLY = /^(?:good|basic|strong|sound|working|excellent|thorough)\s+(?:knowledge|understanding|command|skills?)\b/i;
+const STARTS_WITH_VERB = /^(?:[a-z]+ly\s+)?([A-Za-z-]+)/;
+
+const READ = new Map<string, BulletProof>();
+const READ_MAX = 2000;
+const MAX_CHARS = 500;
+/** Asked of the same line by the quality checks, the projects and the rewrites, so the answer is kept. */
+export function readBullet(raw: string): BulletProof {
+  let known = READ.get(raw);
+  if (!known) {
+    if (READ.size >= READ_MAX) READ.clear();
+    READ.set(raw, (known = judge(raw)));
+  }
+  return known;
+}
+
+function judge(raw: string): BulletProof {
+  const line = raw.slice(0, MAX_CHARS).replace(/^[\s\-*•▪●◦·>–]+/, '').trim();
+  const f = substanceFeatures(line);
+  // "Cut false fraud flags by 35% by adding rule versioning" says what was done to get there.
+  const says = !VAGUE_MECHANISM.test(line) && (MECHANISM.test(line) || (NAMED_METHOD.test(line) && !VAGUE_MEASURE.test(line)));
+  const claims = !says && (f.uplift > 0 || f.extreme > 0 || (PERCENT.test(line) && VAGUE_MEASURE.test(line)));
+  const bareNumber = (claims && line.split(/\s+/).length <= SHORT_CLAIM && !showsItsNumber(line) && !showsResult(line)) || (claims && readSubstance(line).claimOnly);
+  const hidden = HIDES_ACTION.test(line);
+  const opener = STARTS_WITH_VERB.exec(line)?.[1] ?? '';
+  const shown = new Set<ProofPart>();
+  // "Crash rate dropped from 2.1% to 0.4%": a result, with nobody doing anything yet.
+  const resultOnly = PLAIN_RESULT.test(line) && !/\b(?:after|by|through)\s+[a-z]+ing\b/i.test(line);
+  // "Worked on a team that built X": the action is there, further in.
+  if (resultOnly) shown.delete('did');
+  else if (!hidden ? !KNOWS_ONLY.test(line) && (saysWhatWasDone(line) || isActionVerbToken(opener) || PAST_ACTION.test(line) || /^(?:rewrote|reset|redrew|rebuilt|undid|overhauled)\b/i.test(line) || /^(?:installation|commissioning|maintenance|calibration|preparation|testing|design|development|configuration|administration)\s+of\b/i.test(line)) : SUPPORTED_BY_DOING.test(line) || /^used\s.+?\bto\s+(?!learn|know|study|understand|get)[a-z]+/i.test(line) || /\b(?:and|then|to|where\s+i|which\s+i)\s+(?:\w+\s+)?(?:built|made|wrote|drew|fixed|designed|tested|prepared|checked|found|cleaned|repaired|modelled|measured|ran|did|planned|build|make|write|draw|fix|design|test|prepare|check|repair|model|measure|run|plan)\b/i.test(line)) shown.add('did');
+  if (scanSkillMentions(line, undefined, { keepBrandTails: true }).length > 0 || STANDARD.test(line) || HOW.test(line)) shown.add('how');
+  const noPercent = line.replace(/\d[\d.,]*\s?(?:%|percent|per\s+cent)/gi, ' ');
+  if (COUNTED.test(noPercent) || FOR_WHOM.test(line) || HOW_OFTEN.test(line) || f.units > 0 || f.realPlace > 0 || (!hidden && NAMED_OBJECT.test(line))) shown.add('scope');
+  if (STANDARD.test(line) || CHECKED.test(line)) shown.add('check');
+  if (!bareNumber && (showsResult(line) || f.troubleFixed > 0 || f.beforeAfter > 0 || CAME_OF_IT.test(line) || MADE_SOMETHING.test(line))) shown.add('outcome');
+  const parts = PROOF_PARTS.filter((p) => shown.has(p));
+  const clear = !bareNumber && parts.length >= CLEAR_PARTS;
+  return {
+    shown: parts,
+    missing: PROOF_PARTS.filter((p) => !shown.has(p)),
+    bareNumber,
+    clear,
+    score: bareNumber ? 0.1 : clear ? 1 : parts.length === 2 ? 0.6 : parts.length === 1 ? 0.25 : 0,
+  };
+}
+
+const TITLE_OR_STACK = /^[^.]{2,70}\s*[|]\s*[^.]{2,80}$|^(?:tools?|tech(?:nolog(?:y|ies))?(?:\s+(?:stack|used))?|stack|environment|duration|period|role|designation|organi[sz]ation|company|client|location|project|title|team\s+size|guide)\s*[:|-]/i;
+const MIN_WORDS = 4;
+const MIN_BULLET_WORDS = 3;
+/** Enough lines for any resume; a very long document is not read twice over. */
+const MAX_LINES = 80;
+const CONTACT = /@|\bhttps?:|\bwww\.|linkedin\.com|github\.com\/\w+\s*$|\+?\d[\d\s-]{8,}\d/i;
+
+const LONG_ENOUGH_TO_WRAP = 60;
+const ENDS = /[.!?]$/;
+/** The row stops mid-phrase, so a capital on the next one ("using / Python and SQL") is not a new employer. */
+const RUNS_ON = /(?:[,&/(-]|\b(?:and|or|with|in|using|for|to|of|the|a|an|by|on|from|via|at|into|between|per))$/i;
+
+/** A PDF breaks one bullet over two or three rows. They are one thing the person did, so they are read as one. */
+export function joinWrapped(lines: readonly ReadLine[]): ReadLine[] {
+  const out: ReadLine[] = [];
+  for (const raw of lines) {
+    // Joined earlier with the indent still inside it; in a line with no bullet, wide gaps mean table columns.
+    const l = raw.bullet && /\s{2,}/.test(raw.line) ? { ...raw, line: raw.line.replace(/\s{2,}/g, ' ') } : raw;
+    const last = out[out.length - 1];
+    const sameEntry = last && !l.bullet && last.sec === l.sec && last.line.length >= LONG_ENOUGH_TO_WRAP && (last.kind !== 'listed' || Boolean(last.bullet));
+    const goesOn = /^[a-z(&]/.test(l.line) || (Boolean(last?.bullet) && (RUNS_ON.test(last.line) || ENDS.test(l.line)));
+    const itsOwn = TITLE_OR_STACK.test(l.line) || CONTACT.test(l.line) || readSpan(l.line, new Date())?.start;
+    if (sameEntry && goesOn && !itsOwn && last.line.length + l.line.length < MAX_CHARS) out[out.length - 1] = { ...last, line: `${last.line} ${l.line}`, kind: last.kind === 'listed' ? l.kind : last.kind };
+    else out.push(l);
+  }
+  return out;
+}
+
+/** The lines under jobs and projects that tell of work: not titles, dates, employers or tool lists. */
+export function workBullets(lines: readonly ReadLine[]): ReadLine[] {
+  return joinWrapped(lines).filter((l) => {
+    if (l.kind === 'listed' || l.section === 'achievements' || l.line.split(/\s+/).length < (l.bullet ? MIN_BULLET_WORDS : MIN_WORDS) || TITLE_OR_STACK.test(l.line)) return false;
+    if (CONTACT.test(l.line) || (l.section === 'header' && !saysWhatWasDone(l.line)) || /\s{4,}/.test(l.line)) return false;
+    if (l.bullet) return true;
+    const header = l.line.length < 110 && !saysWhatWasDone(l.line) && !HIDES_ACTION.test(l.line);
+    return !header && !(readSpan(l.line, new Date())?.start && l.line.length < 90);
+  }).slice(0, MAX_LINES);
+}
+
+/** Lines with a result anyone can see: a before and after, a checked count, something delivered or solved. */
+export const showsOutcome = (p: BulletProof): boolean => p.shown.includes('outcome') || (p.shown.includes('check') && p.shown.includes('scope'));

@@ -116,6 +116,8 @@ export interface AtsEngineOptions {
   aiEvidence?: AiEvidenceInput | null;
   /** Why no AI reading was supplied (shown in the report as the evidence source). */
   aiUnavailableReason?: string;
+  /** Yes / No answers to the V6 report's questions (v6/questions.ts), by question key. */
+  useAnswers?: Record<string, boolean>;
 }
 
 export interface AtsShadowOptions extends AtsEngineOptions {
@@ -885,6 +887,8 @@ export function runAtsEngine(
     candidateYears: authoritativeCandidateYears,
     requiredYears: authoritativeRequiredYears,
     usedAi: Boolean(ai),
+    today: options?.today,
+    answers: options?.useAnswers,
     aiExtraction: ai?.extraction ?? null,
     evidenceGuidance: applicationGuidance,
     domainTier: domainCapability?.tier,
@@ -945,7 +949,7 @@ export function runAtsEngine(
       contactInfo,
       sectionsFound: sections.map(s => s.type),
       missingStandardSections: scoring.missingStandardSections,
-      weakBulletsCount: learningPath.rewrites.length,
+      weakBulletsCount: v6.learning.rewrites.length,
       metricsRatio: scoring.metricsRatio,
       stuffedSkills: scoring.stuffedSkills.map((s: any) => typeof s === 'string' ? s : s.canonical || s.skillId),
     },

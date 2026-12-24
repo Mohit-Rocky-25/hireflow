@@ -438,6 +438,11 @@ export interface WeakBulletRewrite {
   keywordSwaps?: Array<{ from: string; to: string }>;
   /** Job skills shown elsewhere in the resume that may belong in this bullet, only if used here. */
   toolHints?: string[];
+  /** V6: the one question this field would ask about the line, how the answer joins it, and an example of an answer. */
+  question?: string;
+  questionLead?: string;
+  questionHint?: string;
+  field?: string;
 }
 
 export interface LearningPathResult {

@@ -4,7 +4,7 @@
 // used, is being learned, or is planned. Implied and substitute matches never raise a level:
 // they become advice rows instead. Exceptions, all in src/config/impliedSkills.ts: a resume that names MySQL
 // names SQL (D1, 15 Dec 2026), Django is Python (WRITTEN_IN, 24 Dec 2026), and a tool the resume lists is
-// shown by a line of work normally done with it (SHOWN_WITH, always marked unsure).
+// shown by a line of work normally done with it (SHOWN_WITH, and the person is asked to confirm).
 // ============================================================
 
 import type { SkillResult, EvidenceQuote } from '../engine/types';
@@ -196,6 +196,8 @@ export interface DirectMention {
   depth?: number;
   /** The line or project makes big claims and shows nothing behind them: it counts as listed. */
   claimOnly?: boolean;
+  /** Most credit this kind of experience can earn: a course line never stands in for a real project. */
+  proof?: number;
   /** Someone else did it, or the candidate only watched: it counts as listed. */
   byOthers?: boolean;
 }
@@ -271,7 +273,8 @@ export function levelForSkill(
   const namedBest = named.reduce<DirectMention | null>(
     (best, m) => {
       const step = best ? RANK[levelOfMention(m)] - RANK[levelOfMention(best)] : 1;
-      return step > 0 || (step === 0 && (m.depth ?? 0) > (best!.depth ?? 0)) ? m : best;
+      const proof = (m.proof ?? 1) - (best?.proof ?? 1);
+      return step > 0 || (step === 0 && (proof > 0 || (proof === 0 && (m.depth ?? 0) > (best!.depth ?? 0)))) ? m : best;
     },
     null
   );

@@ -7,8 +7,8 @@
 //      can be compared.
 // What it can never do: lower a rule result, count a line that says "not", "learning" or "planned",
 // give credit for a tool the resume never names, back many requirements with one line, or reach full credit
-// on a link that shares no words. AI-read rows are always marked unsure, so
-// the score range shows what the result would be without that benefit of the doubt.
+// on a link that shares no words. A row whose line never names the skill asks the person to
+// confirm it, and the score range shows what the result would be without that benefit of the doubt.
 // Pure: the same reading always gives the same rows.
 // ============================================================
 
@@ -20,6 +20,7 @@ import { ELIGIBILITY_LINE_REGEX, type TaggedLine } from '../engine/jdTagger';
 import type { JdAnalysis, ParsedSection } from '../engine/types';
 import { PROFESSIONAL_SKILL_IDS } from '../knowledge/taxonomy/professionalSkills';
 import { isBareSkillList, isNotUsage, levelOfSection } from './levels';
+import { askAbout } from './questions';
 import { fixFor, NOT_SCORED_SKILLS } from './requirements';
 import type { EvidenceLevel, RequirementRow, ScoredTag } from './types';
 import { looksLikeToolName, NOT_SKILLS, SOFT_REQUIREMENT } from './unrecognized';
@@ -188,7 +189,9 @@ export function applyAiReading(input: AiReadingInput): RequirementRow[] {
             level = atMost(level, 'project');
           }
           if (RANK[level] <= RANK[row.level] || !spend(shown.line, linked)) continue;
+          const ask = askAbout(row.id, row.label, shown.line, { level: row.level, quote: row.resumeQuote, depth: row.projectDepth });
           Object.assign(row, {
+            ...(isNamed ? {} : { ask }),
             level,
             resumeQuote: shown.line,
             source: 'ai_verified',
@@ -247,7 +250,7 @@ export function applyAiReading(input: AiReadingInput): RequirementRow[] {
       source: 'ai_verified',
       aiRequirement: true,
       unsure: quote !== null,
-      ...(quote !== null && claimed && RANK[level] < RANK[claimed] ? { otherWords: true } : {}),
+      ...(quote !== null && claimed && RANK[level] < RANK[claimed] ? { otherWords: true, ask: askAbout(`${place.tag}:ai:${norm(label)}`, label, quote, { level: 'missing', quote: null }) } : {}),
       advice: [],
       fix: fixFor(level, place.tag, label),
     });

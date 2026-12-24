@@ -1,7 +1,7 @@
 // ============================================================
 // ATS Resume Roaster V6 — a tool listed under Skills, backed by a line of real work.
 // People list SolidWorks, then write "Modelled the bracket after three stands cracked". The line is real and the
-// tool is their own claim; only the link between them is ours, so the row is always marked unsure.
+// tool is their own claim; only the link between them is ours, so the person is asked to confirm it.
 // ============================================================
 
 import { NAMED_BY_CHILD, SHOWN_WITH, WRITTEN_IN } from '../../../config/impliedSkills';

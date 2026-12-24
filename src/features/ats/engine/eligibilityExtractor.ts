@@ -24,6 +24,8 @@ export interface EligibilityCheck {
   status: 'pass' | 'check' | 'fail';
   resumeQuote: string | null;
   note: string;
+  /** The comparison in a few words, for the chip beside the score. */
+  headline?: string;
 }
 
 export interface EligibilityInput {
@@ -48,15 +50,18 @@ const findLine = (all: string[], re: RegExp) => all.find((l) => re.test(l)) ?? n
 type DegreeLevel = 'diploma' | 'bachelor' | 'master' | 'phd';
 const DEGREE_PATTERNS: Array<{ re: RegExp; level: DegreeLevel; label: string }> = [
   { re: /\bph\.?\s?d\b|\bdoctorate\b/i, level: 'phd', label: 'PhD' },
-  { re: /\bm\.?\s?tech\b|\bm\.?\s?e\.?(?=[\s,(/]|$)|\bmca\b|\bm\.?\s?sc\b|\bmba\b|\bmaster[’']?s\b|\bmaster\s+(?:of|degree|in)\b|\bms\s+in\b|\bpost[\s-]?graduat/i, level: 'master', label: 'Master’s' },
-  { re: /\bb\.?\s?tech\b|\bb\.?\s?e\.?(?=[\s,(/]|$)|\bbca\b|\bb\.?\s?sc\b|\bb\.?\s?com\b|\bbba\b|\bbachelor'?s?\b|\bgraduat(?:e|ion)\b|\bundergraduate\b|\bbs\s+in\b|\bengineering\s+degree\b/i, level: 'bachelor', label: 'Bachelor’s' },
-  { re: /\bdiploma\b/i, level: 'diploma', label: 'Diploma' },
+  { re: /\bm\.?\s?tech\b|\bm\.?\s?e\.?(?=[\s,(/]|$)|\bmca\b|\bm\.?\s?sc\b|\bmba\b|\bmaster[’']?s\b|\bmaster\s+(?:of|degree|in)\b|\bms\s+in\b|\bpost[\s-]?graduat|\bm\.?\s?(?:pharm(?:acy)?|arch|des|com|phil|p\.?t|p\.?h|ed)\b(?!\s*[:@])|\bllm\b|\bpgdm\b|\bpharm\.?\s?d\b/i, level: 'master', label: 'Master’s' },
+  { re: /\bb\.?\s?tech\b|\bb\.?\s?e\.?(?=[\s,(/]|$)|\bbca\b|\bb\.?\s?sc\b|\bb\.?\s?com\b|\bbba\b|\bbachelor'?s?\b|\bgraduat(?:e|ion)\b|\bundergraduate\b|\bbs\s+in\b|\bengineering\s+degree\b|\bb\.?\s?(?:pharm(?:acy)?|arch|des|ed|hm|h\.?m\.?c\.?t|voc|p\.?t|p\.?ed|plan|stat|f\.?a|s\.?w)\b(?!\s*[:@])|\bmbbs\b|\bbds\b|\bbams\b|\bbhms\b|\bllb\b|\bb\.?a\.?\s+ll\.?b\b|\bbmlt\b|\bb\.?a\.?(?=\s*(?:,|in\b|\(|\/))/i, level: 'bachelor', label: 'Bachelor’s' },
+  { re: /\bdiploma\b|\bi\.?t\.?i\.?(?=[\s,(/]|$)|\bpolytechnic\b|\bdmlt\b|\bgnm\b|\banm\b|\bd\.?\s?pharm(?:acy)?\b|\bd\.?\s?(?:el\.?\s?)?ed\b/i, level: 'diploma', label: 'Diploma' },
 ];
 /** "Degree" and "graduate" used in another sense, or as an equal-opportunity or company sentence. */
 const NOT_A_DEGREE_LINE = /\b(?:high\s+degree|degrees?\s+of|graduate\s+(?:to|into)|or\s+equivalent\s+(?:practical\s+)?experience\s+preferred)\b/i;
 const MAX_DEGREE_LINE = 400;
+/** "M.Tech preferred" and "8+ CGPA is a plus" are wishes: missing one is never a failed condition. */
+const ONLY_A_WISH = /\b(?:preferred|preferable|preferably|nice\s+to\s+have|a\s+plus|desirable|desired|added\s+advantage|an?\s+advantage|good\s+to\s+have|ideally)\b/i;
+const softly = <T extends string>(status: T, line: string): T | 'check' => (status === 'fail' && ONLY_A_WISH.test(line) ? 'check' : status);
 const LEVEL_RANK: Record<DegreeLevel, number> = { diploma: 1, bachelor: 2, master: 3, phd: 4 };
-const JD_DEGREE_CUE = /\b(?:degree|b\.?\s?tech|b\.?\s?e\b|bca|mca|m\.?\s?tech|bachelor|master[’']?s\b|master\s+(?:of|degree|in)\b|graduat|diploma|ph\.?\s?d)/i;
+const JD_DEGREE_CUE = /\b(?:degree|b\.?\s?tech|b\.?\s?e\b|bca|mca|m\.?\s?tech|bachelor|master[’']?s\b|master\s+(?:of|degree|in)\b|graduat|diploma|ph\.?\s?d|(?:b|m|d)\.?\s?pharm(?:acy)?|(?:b|m)\.?\s?(?:arch|des|ed)\b|mbbs|bds|llb|llm|gnm|dmlt|bmlt|i\.?t\.?i\b|b\.?\s?sc|m\.?\s?sc|b\.?\s?com|mba)/i;
 
 function highestDegree(text: string): { level: DegreeLevel; line: string } | null {
   let best: { level: DegreeLevel; line: string } | null = null;
@@ -85,6 +90,19 @@ const BRANCHES: Array<{ id: string; re: RegExp }> = [
   { id: 'ee', re: /\belectrical\s+engineering\b/i },
   { id: 'mech', re: /\bmechanical\b/i },
   { id: 'civil', re: /\bcivil\s+engineering\b/i },
+  { id: 'chemical', re: /\bchemical\s+engineering\b/i },
+  { id: 'biotech', re: /\bbio[\s-]?technology\b|\bbioprocess\b/i },
+  { id: 'biomedical', re: /\bbio[\s-]?medical\b/i },
+  { id: 'instrumentation', re: /\binstrumentation\b|\bE&I\b|\bEIE\b|\bICE\b/ },
+  { id: 'production', re: /\b(?:production|industrial|manufacturing)\s+(?:and\s+(?:production|industrial)\s+)?engineering\b/i },
+  { id: 'metallurgy', re: /\bmetallurg\w*\b|\bmaterials?\s+(?:science|engineering)\b/i },
+  { id: 'aerospace', re: /\baero(?:space|nautical)\b/i },
+  { id: 'automobile', re: /\bautomo(?:bile|tive)\s+engineering\b/i },
+  { id: 'mining', re: /\bmining\s+engineering\b/i },
+  { id: 'petroleum', re: /\bpetroleum\b/i },
+  { id: 'textile', re: /\btextile\b/i },
+  { id: 'agri', re: /\bagricultur\w*\s+engineering\b/i },
+  { id: 'architecture', re: /\bb\.?\s?arch\b|\barchitecture\s+(?:degree|graduate)/i },
   { id: 'ai_ds', re: /\b(?:ai\s*(?:&|and)\s*(?:ds|ml)|data\s+science|artificial\s+intelligence)\b/i },
 ];
 const BRANCH_CUE = /\b(?:branch|stream|cse|ece|eee|computer\s+science|information\s+technology|electronics|mechanical|civil)\b/i;
@@ -154,7 +172,7 @@ export function extractEligibility(input: EligibilityInput): EligibilityCheck[] 
     out.push({
       kind: 'degree',
       jdQuote: degreeLine,
-      status,
+      status: softly(status, degreeLine),
       resumeQuote: have?.line ?? null,
       note: !have ? 'Your degree was not found; state it in Education.' : '',
     });
@@ -185,10 +203,13 @@ export function extractEligibility(input: EligibilityInput): EligibilityCheck[] 
     const rm = rLine?.match(RESUME_CGPA_RE);
     const have = rm ? Number(rm[1] ?? rm[2] ?? rm[3]) : null;
     const valid = have !== null && have > 0 && have <= 10 && min > 0 && min <= 10;
+    // "3.4 / 4" and "7.0" are on different scales.
+    const outOfFour = Boolean(rLine && /\/\s*4(?:\.0+)?\b/.test(rLine)) && (have ?? 9) <= 4;
+    const onTen = outOfFour && min > 4 ? have! * 2.5 : have;
     out.push({
       kind: 'cgpa',
       jdQuote: cgpaLine,
-      status: !valid ? 'check' : have! >= min ? 'pass' : 'fail',
+      status: softly(!valid ? 'check' : onTen! >= min ? 'pass' : 'fail', cgpaLine),
       resumeQuote: rLine,
       note: !valid ? 'Your CGPA was not found; add it to Education.' : '',
     });
@@ -201,7 +222,7 @@ export function extractEligibility(input: EligibilityInput): EligibilityCheck[] 
       out.push({
         kind: 'cgpa',
         jdQuote: pctLine,
-        status: have === null ? 'check' : have >= min ? 'pass' : 'fail',
+        status: softly(have === null ? 'check' : have >= min ? 'pass' : 'fail', pctLine),
         resumeQuote: rLine,
         note: have === null ? 'Your percentage was not found; add it to Education.' : '',
       });
@@ -262,7 +283,7 @@ function workWithoutDates(resumeText: string): boolean {
 }
 
 /** Years the resume states itself: "8+ years of experience", "PYTHON- Exprience - 31 months". */
-function statedYears(resumeText: string): number {
+export function statedYears(resumeText: string): number {
   let best = 0;
   for (const m of resumeText.matchAll(/\b(\d{1,2}(?:\.\d)?)\s*\+?\s*(?:years?|yrs?)\b(?=[^.\n]{0,40}\b(?:experience|exp|in|as|of)\b)/gi)) best = Math.max(best, Number(m[1]));
   for (const m of resumeText.matchAll(/\bexp(?:e?rience)\s*[-:]\s*(\d{1,3})\s*months?\b/gi)) best = Math.max(best, Number(m[1]) / 12);

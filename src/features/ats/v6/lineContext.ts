@@ -16,6 +16,10 @@ export interface ReadLine {
   kind: LineKind;
   /** Project lines only: the lines of one project share a number. */
   block?: number;
+  /** The heading above it, which part of the resume it is in, and whether it was written as a bullet. */
+  heading?: string;
+  sec?: number;
+  bullet?: boolean;
 }
 
 const WORK_TYPES = new Set(['experience', 'internship', 'internships', 'work', 'employment']);
@@ -44,14 +48,14 @@ const WORK_LABEL = new RegExp(
   'i'
 );
 
-const JOB_TITLE =
+export const JOB_TITLE =
   /\b(?:engineer|developer|programmer|analyst|manager|consultant|administrator|architect|designer|draughtsman|draftsman|scientist|chemist|tester|intern|trainee|apprentice|associate|assistant|executive|officer|lead(?:er)?|specialist|technician|mechanic|fitter|welder|electrician|machinist|turner|operator|supervisor|foreman|surveyor|inspector|planner|coordinator|clerk|researcher|fellow|teacher|tutor|helper|contractor|in[\s-]charge|guide|driver|derrickman|roustabout|welder|coder|freelancer|support)\b/i;
 const SPAN_OF_TIME =
   /(?:\b(?:19|20)\d{2}|'\d{2})\s*(?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s*)?(?:[-\u2013\u2014]|to|till)\s*(?:[a-z]{3,9}\.?\s*)?(?:(?:19|20)\d{2}|'\d{2}|present|current|now|date|today|ongoing)\b|\b(?:since|from)\s+(?:[a-z]{3,9}\.?\s+)?(?:19|20)\d{2}\b|\b(?:\d+(?:\.\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|twelve)\s*\+?\s*(?:years?|yrs?|months?|weeks?)\b/i;
 const DATED_SPAN = /\b(?:19|20)\d{2}\b[^,;]{0,20}\b(?:to|till|present|now|current|(?:19|20)\d{2})\b/i;
 /** "project php school site, ...", "Snow road status app, Flutter. Net was off for 9 days...": a project told in one line. */
 const PROJECT_IN_A_LINE = /^(?:(?:my\s+|own\s+)?project\s+\w|(?:[\w'&-]+\s+){1,5}(?:app|website|site|project|model|robot|bot|game|dashboard|predictor)\b(?=\s*[,.:]|\s+(?:for|with|to|of|in|on|using)\b))/i;
-const DEGREE =
+export const DEGREE =
   /\b(?:b\.?\s?tech|b\.?\s?e\b|m\.?\s?tech|bachelor|master\s+of|b\.?\s?sc|m\.?\s?sc|bca|mca|mba|b\.?\s?com|diploma|cgpa|sgpa|hsc|ssc|class\s+(?:10|12|x|xii)|10th|12th|percent(?:age)?\s+in|(?:state|central|cbse|icse|secondary|intermediate|hsc|ssc)\s+board|board\s+(?:exams?|of\s+(?:secondary|intermediate|technical|school)))\b/i;
 /** Wants, plans and introductions say nothing about what was done. */
 const NOT_DONE =
@@ -60,7 +64,7 @@ const NOT_DONE =
 const PLAIN_VERBS =
   'built|made|wrote|drew|ran|found|led|took|kept|set|cut|gave|did|got|put|cast|taught|sent|held|broke|brought|chose|grew|swept|shot|bent|read|went|saw|sold|bought|fed|laid|won|wound|spun';
 const NOT_VERBS = 'embedded|advanced|applied|based|certified|limited|distributed|integrated|automated|unmanned|reinforced|prestressed|need|speed|feed|seed|shed|weed|related|united|interested|experienced|skilled|dedicated|motivated|detailed|hundred|coloured|finned|armoured|indeed|breed|exceed|proceed|succeed|expected|required|preferred|aided';
-const PAST_ACTION = new RegExp(String.raw`\b(?:(?!(?:${NOT_VERBS})\b)[a-z]{2,}ed|${PLAIN_VERBS})\b`, 'i');
+export const PAST_ACTION = new RegExp(String.raw`\b(?:(?!(?:${NOT_VERBS})\b)[a-z]{2,}ed|${PLAIN_VERBS})\b`, 'i');
 const PRESENT_ACTION =
   /^(?:own|run|write|make|check|test|prepare|maintain|design|draw|program|read|take|do|keep|handle|update|install|repair|operate|calibrate|measure|inspect|monitor|build|review|plan|lead|link|release|set|train|teach|support|prove|issue|track|log|sample|tune|debug|develop|deploy|manage|daily|weekly)\b/i;
 const FIRST_PERSON = /\b(?:i|we)\s+(?:also\s+|now\s+|then\s+|only\s+|first\s+|mostly\s+|am\s+|have\s+|had\s+|was\s+)?[a-z]{2,}/i;
@@ -111,10 +115,18 @@ const STUDENT_PROJECT = /^(?:my\s+)?(?:final|college|academic|course|degree|dipl
 /** Under a project or a job, "Tools: Java" is its stack; "Interests: ..." and "Software: ..." are the resume's own lists. */
 const STACK_LABEL = /^(?:(?:my|key|used|development|working|operating)\s+)?(?:tools?|technolog(?:y|ies)|(?:tech(?:nology)?\s+)?stack|environment|languages?)\b/i;
 
+const LINES = new WeakMap<ParsedSection[], ReadLine[]>();
+/** The same sections are asked for by several steps of one report. */
 export function readResumeLines(sections: ParsedSection[]): ReadLine[] {
+  let known = LINES.get(sections);
+  if (!known) LINES.set(sections, (known = readLines(sections)));
+  return known;
+}
+
+function readLines(sections: ParsedSection[]): ReadLine[] {
   const out: ReadLine[] = [];
   let looseWork = false;
-  for (const sec of sections) {
+  sections.forEach((sec, secIndex) => {
     const named = kindOfSection(sec.type);
     const trusted = WORK_TYPES.has(sec.type) || PROJECT_TYPES.has(sec.type);
     const isSkills = sec.type === 'skills';
@@ -124,13 +136,13 @@ export function readResumeLines(sections: ParsedSection[]): ReadLine[] {
     /** What the block so far has been about, in a section that does not say. */
     let run: LineKind = 'listed';
     for (const raw of (sec.content || '').split(/\r?\n/)) {
-      const numbered = /^\s*(?:\(?\d{1,2}[.)]|[-*\u2022])\s/.test(raw);
+      const numbered = /^\s*(?:\(?\d{1,2}[.)]|[-*\u2022\u25aa\u25cf\u25e6\u00b7])\s/.test(raw);
       const line = raw.replace(/^[\s\-*\u2022\u25aa\u25cf\u25e6+>#^~.]+(?=[^\s])/, '').trim();
       if (line.length < 2) continue;
-      const push = (kind: LineKind) => out.push({ line, section: sec.type, kind });
+      const push = (kind: LineKind) => out.push({ line, section: sec.type, kind, heading: sec.rawTitle, sec: secIndex, ...(numbered ? { bullet: true } : {}) });
       const alone = !/[:|]\s*\S/.test(line);
 
-      if (KNOWS.test(line) || RATING.test(line)) { push('listed'); continue; }
+      if (KNOWS.test(line) || (RATING.test(line) && !PAST_ACTION.test(line))) { push('listed'); continue; }
       if (LIST_LABEL.test(line)) {
         if (trusted && !alone) { push(STACK_LABEL.test(line) ? now : 'listed'); continue; }
         // "Hobby: pen plotter with stepper motors, first it lost steps, slower start fixed it".
@@ -202,7 +214,7 @@ export function readResumeLines(sections: ParsedSection[]): ReadLine[] {
       if (loose && numbered && words >= 10) run = looseWork ? 'work' : 'project';
       push(words >= 5 ? run : 'listed');
     }
-  }
+  });
   return numberProjects(out);
 }
 

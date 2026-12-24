@@ -83,10 +83,15 @@ export function databaseRow(
   const levelOf = (m: DirectMention): EvidenceLevel => (m.bareList ? 'listed' : levelOfSection(m.section));
   let level: EvidenceLevel = 'missing';
   let quote: string | null = null;
+  let depth: number | undefined;
   for (const m of [...named, ...plainMentions(sections)]) {
     if (LEVEL_RANK[levelOf(m)] > LEVEL_RANK[level]) {
       level = levelOf(m);
       quote = m.line;
+      depth = m.depth;
+    } else if (level === 'project' && levelOf(m) === 'project' && (m.depth ?? 0) > (depth ?? 0)) {
+      quote = m.line;
+      depth = m.depth;
     }
   }
   const label = 'Databases';
@@ -98,6 +103,7 @@ export function databaseRow(
     label,
     options: ['SQL', 'NoSQL'],
     level,
+    ...(level === 'project' && depth !== undefined ? { projectDepth: depth } : {}),
     resumeQuote: quote,
     source: 'rules',
     unsure: false,
