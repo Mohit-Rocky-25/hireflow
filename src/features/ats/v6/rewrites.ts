@@ -8,7 +8,7 @@
 import type { AskPart } from '../../../config/fieldProof';
 import { buildStructuredRewrite } from '../engine/bulletRewriter';
 import type { SkillResult, WeakBulletRewrite } from '../engine/types';
-import { isAboutPerson, isGeneric, readBullet, type BulletProof } from './bulletProof';
+import { isAboutPerson, isBare, readBullet, type BulletProof } from './bulletProof';
 import { fieldReader } from './fieldOfLine';
 import { DID_LEAD, HIDES_ACTION, RESULT_LEAD, withAnswer } from './joinAnswer';
 
@@ -25,7 +25,7 @@ const nothingToAsk = (line: string, p: BulletProof): boolean =>
 
 /** What to ask first: a check or a result says most, then size, then method. A bare few words first need their size. */
 function partToAsk(p: BulletProof, line: string): AskPart {
-  const order: AskPart[] = isGeneric(line) ? ['scope', 'how', 'check', 'outcome'] : p.shown.includes('how') ? ['check', 'outcome', 'scope', 'how'] : ['how', 'check', 'scope', 'outcome'];
+  const order: AskPart[] = isBare(line) ? ['scope', 'how', 'check', 'outcome'] : p.shown.includes('how') ? ['check', 'outcome', 'scope', 'how'] : ['how', 'check', 'scope', 'outcome'];
   return order.find((x) => p.missing.includes(x)) ?? 'outcome';
 }
 
@@ -94,7 +94,7 @@ export function rewriteWeakLines(lines: readonly string[], context: RewriteConte
     .filter(({ line, proof }) => {
       if (seen.has(line.toLowerCase()) || nothingToAsk(line, proof)) return false;
       seen.add(line.toLowerCase());
-      return proof.bareNumber || proof.score < NEEDS_WORK || (!proof.clear && isGeneric(line)) || (HIDES_ACTION.test(line) && !HIDES_ACTION.test(reworded(line, context.skillResults).text)) || (!proof.clear && (HIDES_ACTION.test(line) || !proof.shown.includes('did')));
+      return proof.bareNumber || proof.score < NEEDS_WORK || (!proof.clear && isBare(line)) || (HIDES_ACTION.test(line) && !HIDES_ACTION.test(reworded(line, context.skillResults).text)) || (!proof.clear && (HIDES_ACTION.test(line) || !proof.shown.includes('did')));
     })
     .sort((a, b) => a.proof.score - b.proof.score)
     .slice(0, MAX_REWRITES)

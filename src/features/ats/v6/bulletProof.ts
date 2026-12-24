@@ -58,9 +58,19 @@ const PERCENT = /\d\s?(?:%|percent|per\s+cent)/i;
 const KNOWS_ONLY = /^(?:good|basic|strong|sound|working|excellent|thorough)\s+(?:knowledge|understanding|command|skills?)\b/i;
 const STARTS_WITH_VERB = /^(?:[a-z]+ly\s+)?([A-Za-z-]+)/;
 
-/** A few words that would fit anyone in the job. */
-export const SHORT_WORDS = 6;
-export const isGeneric = (line: string): boolean => line.trim().split(/\s+/).length <= SHORT_WORDS;
+const BLAND_VERB = /^(?:handled|did|made|managed|maintained|performed|prepared|created|completed|carried\s+out|took\s+care\s+of|looked\s+after|used)\b/i;
+const SAYS_NOTHING = /^(?:works?|jobs?|reports?|drawings?|documents?|documentation|activit(?:y|ies)|tasks?|operations?|projects?|coding|programs?|programming|sheets?|files?|things|related|basic|daily|various|different|all|some|the|a|an|and|in|on|with|using|for|of|by)$/;
+const ENDS_IN_WORK = /\b(?:works?|jobs?|activities|tasks|operations)$/i;
+const BARE_WORDS = 6;
+/** "Handled Tally work", "Made reports in Excel": a bland verb, a tool's name and nothing else. "Modelled a house in Revit" is short, not bare. */
+export function isBare(raw: string): boolean {
+  const line = raw.trim().replace(/[.;,\s]+$/, '');
+  const words = line.split(/\s+/);
+  if (!BLAND_VERB.test(line) || words.length > BARE_WORDS || /\d/.test(line)) return false;
+  if (words.length <= 4 && ENDS_IN_WORK.test(line)) return true;
+  // A name with a capital in it is the tool.
+  return line.replace(BLAND_VERB, '').trim().split(/\s+/).every((w) => /[A-Z]/.test(w) || SAYS_NOTHING.test(w));
+}
 
 const READ = new Map<string, BulletProof>();
 const READ_MAX = 2000;
@@ -96,15 +106,17 @@ function judge(raw: string): BulletProof {
   if (STANDARD.test(line) || CHECKED.test(line)) shown.add('check');
   if (!bareNumber && (showsResult(line) || f.troubleFixed > 0 || f.beforeAfter > 0 || CAME_OF_IT.test(line) || MADE_SOMETHING.test(line))) shown.add('outcome');
   // "Made reports in Excel": a kind of thing, not a thing that was made.
-  if (shown.has('outcome') && !shown.has('scope') && isGeneric(line) && !CAME_OF_IT.test(line)) shown.delete('outcome');
+  if (shown.has('outcome') && !shown.has('scope') && isBare(line) && !CAME_OF_IT.test(line)) shown.delete('outcome');
   const parts = PROOF_PARTS.filter((p) => shown.has(p));
-  const clear = !bareNumber && parts.length >= CLEAR_PARTS;
+  // "Worked on vehicle testing" names three things and still never says what was done.
+  const clear = !bareNumber && parts.length >= CLEAR_PARTS && !(hidden && !shown.has('did'));
   return {
     shown: parts,
     missing: PROOF_PARTS.filter((p) => !shown.has(p)),
     bareNumber,
     clear,
-    score: bareNumber ? 0.1 : clear ? 1 : parts.length === 2 ? 0.6 : parts.length === 1 ? 0.25 : 0,
+    // Two of the five is halfway, unless it is a few bare words or never says what the person did.
+    score: bareNumber ? 0.1 : clear ? 1 : parts.length >= 2 ? (isBare(line) || !shown.has('did') ? 0.4 : 0.6) : parts.length === 1 ? 0.25 : 0,
   };
 }
 
