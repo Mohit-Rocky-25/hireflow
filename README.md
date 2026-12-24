@@ -264,6 +264,7 @@ docs/                  Reference documentation; earlier versions in docs/archive
 | [Architecture](docs/ARCHITECTURE.md) | Components, data flow and delivery |
 | [AI pipeline](docs/AI_PIPELINE.md) | Providers, routing, checks and settings |
 | [Daily data check](docs/DAILY_DATA_CHECK.md) | How openings, links and dates stay current |
+| [Known limitations](docs/known-limitations.md) | What HireFlow does not do, and its current limits |
 | [Security policy](SECURITY.md) | Security model and private vulnerability reporting |
 | [Changelog](CHANGELOG.md) | Release history |
 

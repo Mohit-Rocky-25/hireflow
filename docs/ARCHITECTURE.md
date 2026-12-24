@@ -14,7 +14,7 @@ reads text with AI (optional) and stores data for signed-in users.
 | Database | Supabase Postgres, `supabase/migrations/` | User data, every table under row-level security on `auth.uid()` |
 | File storage | Supabase Storage (private bucket) | Uploaded resumes, per-user folders |
 | Shared caps | Upstash Redis | Per-account AI counters and provider cool-downs across function instances |
-| Data jobs | `.github/workflows/sync-market-data.yml`, `discover-job-boards.yml` | Refresh live openings every 3 days; rediscover employer job boards monthly |
+| Data jobs | `.github/workflows/sync-market-data.yml`, `daily-data-check.yml`, `discover-job-boards.yml` | Every day: refresh live openings, check links and watch official pages for dates. Every week: look for new employer job boards |
 
 ## Source layout
 
@@ -22,7 +22,7 @@ reads text with AI (optional) and stores data for signed-in users.
 |---|---|
 | `src/App.tsx` | Routes, lazy page loading, app-wide sign-in sheet and phone tab bar |
 | `src/features/ats/` | ATS Resume Roaster: `v6/` (live scorer), `engine/` (V5 evidence layer), `v51/` (shadow), report components |
-| `src/features/auth/` | Google sign-in, guest allowance (`src/config/guestAccess.ts`), sign-in gates |
+| `src/features/auth/` | Google sign-in and sign-in gates (what needs an account: `src/config/guestAccess.ts`) |
 | `src/features/landing/`, `my-space/`, `career-path/`, `suite/`, `dossier/` | Landing page, saved work, career tools, briefs and opportunities, PDF/DOCX/Markdown exports |
 | `src/pages/` | Route pages; TalentLens lives under `pages/demo/` |
 | `src/pathways/` | Offer calculator: tax and pay rules, engine, pages |
@@ -32,8 +32,8 @@ reads text with AI (optional) and stores data for signed-in users.
 | `src/sync/` | Supabase gateway, cloud sync, account erasure |
 | `src/lib/` | Parsers, security helpers, Supabase client, PWA, theme |
 | `src/data/` | Catalogues and generated metadata (`meta.generated.ts`) |
-| `src/designs/spruce/` | Alternate design system and its page variants |
-| `src/config/` | Tunable values (AI pipeline, guest access, precache); no magic numbers in code |
+| `src/features/mobile/` | App-style layout for phones |
+| `src/config/` | Tunable values (AI pipeline, sign-in gates, experience rules, precache); no magic numbers in code |
 
 ## Scoring flow
 
@@ -42,7 +42,7 @@ resume file ──► parse (pdf.js / Mammoth) ──► sections + lines
 job post    ──► tag sentences: Required / Preferred / Duty / Eligibility / Context
                     │
                     ▼
-        V5 evidence layer: taxonomy (517 skills), aliases, OR groups,
+        V5 evidence layer: skill taxonomy, aliases, OR groups,
         negation, bare-list detection, quote checks
                     │            ▲
                     │            └── optional AI reading ──► checked in V6 (aiRows.ts)
@@ -52,15 +52,16 @@ job post    ──► tag sentences: Required / Preferred / Duty / Eligibility /
 
 The AI reading (`src/features/ats/v6/aiRows.ts`) may raise a row shown in other words, or add a requirement the
 skill list does not know. Its quote must be verbatim in the resume, a tool must be named, and AI-read rows are
-always marked unsure. See [`AI_PIPELINE.md`](AI_PIPELINE.md).
+labelled "read by AI" and counted cautiously in the score range. When a line may show a skill without naming it, the
+report asks a Yes / No question, and the answer updates the score. See [`AI_PIPELINE.md`](AI_PIPELINE.md).
 
 V6 parameters live in `V6_PARAMS` (`src/features/ats/v6/params.ts`). They change only with calibration
 results from `scripts/v6/fit-params.ts` or explicit owner approval.
 
 ## Access and data
 
-- Guests can browse everything and run two Roaster scans; their work stays in this browser only.
-- Signing in (Google via Supabase Auth) enables unlimited scans, AI reading, TalentLens scoring and sync.
+- Browsing is open: landing page, companies, roles, briefs, opportunities, career paths and calculators need no account.
+- Resume scans, TalentLens scoring, AI reading and saving need a Google sign-in (Supabase Auth). There are no guest scans.
 - The AI endpoint rejects requests without a valid Supabase access token in production (`AI_REQUIRE_SIGN_IN`).
 - Daily AI caps are keyed by a salted hash of the user id and the date; the id itself is not stored.
 - `erase_my_data()` deletes every row the user owns; the client also removes their Storage objects.
