@@ -25,7 +25,8 @@ import { slug } from '@/domain/ids';
 import { Building2, CircleHelp, ListChecks, RotateCcw } from 'lucide-react';
 import { useIsPhone } from '../../../features/mobile/useIsPhone';
 import { ReportScreen } from '../../../features/mobile/screens/ReportScreen';
-import { V6FitHeader, V6FixFirst, V6QualityChecks, V6RequirementTable } from '../../../features/ats/components/v6/V6Report';
+import { RewriteCard } from '../../../features/ats/components/RewriteCard';
+import { V6FitHeader, V6FixFirst, V6QualityChecks, V6Questions, V6RequirementTable, type AnswerUse } from '../../../features/ats/components/v6/V6Report';
 
 const JobSuggestions = React.lazy(() => import('../../../features/suggest/JobSuggestions').then((m) => ({ default: m.JobSuggestions })));
 
@@ -41,6 +42,8 @@ export interface AnalysisResultViewProps {
   onNewResume: () => void;
   /** Re-run the same role with another resume file. */
   onRetest?: (text: string, fileName: string) => void;
+  /** Yes / No answer to one of the report's questions. */
+  onAnswer?: AnswerUse;
   /** Score this role again with one checked AI reading. */
   onAiReading?: (reading: AiEvidenceInput) => void;
 }
@@ -56,6 +59,7 @@ export function AnalysisResultView({
   onChangeCompany,
   onNewResume,
   onRetest,
+  onAnswer,
   onAiReading,
 }: AnalysisResultViewProps) {
   const phone = useIsPhone();
@@ -307,7 +311,11 @@ export function AnalysisResultView({
                 <p className="text-sm text-foreground leading-relaxed mb-3">
                   {plan.detail}
                 </p>
-                {/Quantify/i.test(plan.title) && result.bulletRewrites && result.bulletRewrites.length > 0 ? (
+                {/What Came of It/i.test(plan.title) && result.v6 && result.v6.learning.rewrites.length > 0 ? (
+                  <div className="mt-3 mb-4 space-y-3">
+                    {result.v6.learning.rewrites.slice(0, 3).map((rw) => <RewriteCard key={rw.originalBullet} rewrite={rw} role={selectedRole.title} />)}
+                  </div>
+                ) : /Quantify|What Came of It/i.test(plan.title) && result.bulletRewrites && result.bulletRewrites.length > 0 ? (
                   <div className="mt-3 mb-4 pt-3 border-t border-charcoal/60 space-y-3">
                     <div className="text-xs font-bold text-volt uppercase tracking-wider">
                       Evidence-Safe Bullet Rewrites ({result.bulletRewrites.length})
@@ -411,7 +419,8 @@ export function AnalysisResultView({
             />
           ) : null
         }
-        skills={<V6RequirementTable report={result.v6} variant="classic" />}
+        onAnswer={onAnswer}
+        skills={<V6RequirementTable report={result.v6} variant="classic" onAnswer={onAnswer} />}
         projects={
           <>
             {projectsBlock}
@@ -625,6 +634,7 @@ export function AnalysisResultView({
         {!isInvalid && result.v6 && (
           <div className="space-y-4" data-testid="tl-v6">
             <V6FitHeader report={result.v6} variant="classic" targetRole={selectedRole.title} />
+            <V6Questions report={result.v6} variant="classic" onAnswer={onAnswer} />
             <V6FixFirst report={result.v6} variant="classic" />
           </div>
         )}
@@ -1200,7 +1210,7 @@ export function AnalysisResultView({
       )}
       {useV6View && result.v6 && (
         <div className="mb-5">
-          <V6RequirementTable report={result.v6} variant="classic" />
+          <V6RequirementTable report={result.v6} variant="classic" onAnswer={onAnswer} />
         </div>
       )}
       {projectsBlock}

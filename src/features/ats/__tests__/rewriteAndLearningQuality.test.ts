@@ -36,7 +36,9 @@ describe('rewrites and learning plans on every evaluation pair', () => {
       const lp = res.result.learningPath;
 
       for (const rw of lp.rewrites) {
-        expect(norm(rw.structuredRewrite ?? ''), rw.originalBullet).not.toBe(norm(rw.originalBullet));
+        // The wording changes, or the line stays and one question asks for what is missing.
+        expect(norm(rw.structuredRewrite ?? '') !== norm(rw.originalBullet) || Boolean(rw.question), rw.originalBullet).toBe(true);
+        expect(rw.originalBullet).not.toMatch(/@|SYNTHETIC SAMPLE/);
         expect(rw.weakness).not.toMatch(/Opening verb is generic/);
       }
 

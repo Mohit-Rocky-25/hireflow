@@ -1365,10 +1365,10 @@ export function generateImprovementPlan(
         detail: `TalentLens detected that "${b.competency.toUpperCase()}" appears repeatedly outside project descriptions. Embed technical skills directly into project narratives with action verbs.`,
         timeframe: '3-5 days',
         closability: '7 days',
-        suggestedAction: `Remove raw skill keyword repetitions and integrate into STAR bullet points.`,
+        suggestedAction: `Remove raw skill keyword repetitions and name each one in the line where you used it.`,
         hypotheticalScoreGain: 'not scored',
-        bulletTemplate: `Engineered [fill-in: module] using ${b.competency.toUpperCase()}, optimizing [fill-in: metric] by [fill-in: result you measured].`,
-        resources: ['Google XYZ bullet format guide', 'Clean code resume principles'],
+        bulletTemplate: `Built [fill-in: what] using ${b.competency.toUpperCase()} for [fill-in: who or where]; checked by [fill-in: your test].`,
+        resources: ['Resume checker: lines to make clearer'],
       });
     });
 
@@ -1379,14 +1379,14 @@ export function generateImprovementPlan(
   if (anyNoMetrics) {
     plans.push({
       priority: 'medium',
-      title: 'Quantify Engineering Accomplishments with Numerical Metrics',
-      detail: `Engineering screeners at ${company.name} prioritize verifiable impact. Add numerical indicators answering: How many users? What throughput or latency? What percentage improvement?`,
+      title: PROOF_PLAN_TITLE,
+      detail: `Recruiters at ${company.name} look for lines they can picture. Say how you checked your work, who used it or what came of it. A number helps only when you measured it.`,
       timeframe: '3-5 days',
       closability: '7 days',
-      suggestedAction: `Review each bullet point and attach a measured outcome (e.g. p99 latency reduction, user volume, test coverage).`,
+      suggestedAction: 'Pick two or three lines and add the one thing only you know: the check you did, the size of the work, or what happened after.',
       hypotheticalScoreGain: 'not scored',
-      bulletTemplate: `Optimized [fill-in: subsystem] resulting in [fill-in: result you measured] (reduced p99 from [fill-in: before] to [fill-in: after]).`,
-      resources: ['STAR method for technical resumes', 'Engineering metric framing guides'],
+      bulletTemplate: '[What you did] with [tool or method] for [who or where]; checked by [your test or comparison].',
+      resources: ['Resume checker: lines to make clearer', 'Build briefs with a finished-work checklist'],
     });
   }
 
@@ -1546,13 +1546,17 @@ export function calculateCalibratedReadinessScore(
  * Evaluates candidate against target company role using CANONICAL_SCORING_SPEC.
  * Produces authoritative ScoreTrace, sensitivity band, and eligibility status.
  */
+export const PROOF_PLAN_TITLE = 'Show How You Checked Your Work and What Came of It';
+
 export function analyzeRoleMatch(
   resumeText: string,
   company: Company,
   role: Role,
   intake?: EligibilityCandidateInput,
   /** One checked AI reading of this resume and role: scored by the same rules as the Resume Checker. */
-  aiEvidence?: AiEvidenceInput | null
+  aiEvidence?: AiEvidenceInput | null,
+  /** Yes / No answers to the report's questions. */
+  useAnswers?: Record<string, boolean>
 ): AnalysisResult {
   const reqLevelMap = (role.reqLevel as unknown as Record<string, string>) || {};
 
@@ -1617,7 +1621,7 @@ export function analyzeRoleMatch(
           suggestedAction: 'Upload or paste an authentic technical resume containing your educational qualifications, project portfolio, and technical skills.',
           hypotheticalScoreGain: 'not scored',
           bulletTemplate: 'Education: [Degree] from [Institution] | Technical Skills: [Languages, Frameworks] | Projects: [Title, Tools, Scale]',
-          resources: ['Use HireFlow Verified Engineering Sample Resume', 'Google XYZ Resume Formula Guide'],
+          resources: ['Use HireFlow Verified Engineering Sample Resume'],
         },
       ],
       marketIntel: {
@@ -1736,7 +1740,7 @@ export function analyzeRoleMatch(
   // D2: one answer. The Roaster's V6 engine scores the role written as a job post; the old
   // composite stays on the trace (legacyScore) for old saved results only.
   const legacyScore = trace.compositeDisplay;
-  const v6 = scoreRoleWithV6(resumeText, role, company.name, aiEvidence);
+  const v6 = scoreRoleWithV6(resumeText, role, company.name, aiEvidence, useAnswers);
   // When V6 withholds the Fit (a post it cannot read fairly), the report says "Not scored" like the
   // Roaster; the number kept here is V6's own value, never the old composite.
   const score = v6 ? v6.fit.value : legacyScore;
@@ -1765,13 +1769,13 @@ export function analyzeRoleMatch(
     resumeText,
     v6
       ? (text) => {
-          const next = scoreRoleWithV6(text, role, company.name, aiEvidence);
+          const next = scoreRoleWithV6(text, role, company.name, aiEvidence, useAnswers);
           return next ? next.fit.value : null;
         }
       : undefined
   );
   const marketIntel = runMarketIntelligenceEngine(resumeText, role.competencies, company, role);
-  const bulletRewrites = generateEvidenceSafeRewrites(resumeText, role.competencies);
+  const bulletRewrites = v6 ? v6.learning.rewrites.map(rewriteFromV6) : generateEvidenceSafeRewrites(resumeText, role.competencies);
 
   // Label from CANONICAL_SCORING_SPEC thresholds
   const { labelThresholds } = CANONICAL_SCORING_SPEC;
@@ -1873,10 +1877,24 @@ export function v6Band(
   return { low, high, width, label };
 }
 
+/** The Resume Checker's own line and question, in the shape saved TalentLens reports use. */
+function rewriteFromV6(rw: RoasterReportV6['learning']['rewrites'][number], i: number): BulletRewrite {
+  return {
+    id: `v6-line-${i + 1}`,
+    originalBullet: rw.originalBullet,
+    rewrittenBullet: rw.structuredRewrite || rw.templateRewrite,
+    qualityClass: 'improvable',
+    signals: { hasActionVerb: false, hasArtifact: false, hasTechnology: false, hasOutcomeOrMetric: false, matchedTechs: [] },
+    reasons: rw.issues ?? [],
+    isNoChangeNeeded: false,
+    defendPrompt: rw.question,
+  };
+}
+
 /** Scores a resume against a role through the Roaster's V6 engine, with an AI reading when there is one. */
-export function scoreRoleWithV6(resumeText: string, role: Role, companyName: string, aiEvidence?: AiEvidenceInput | null): RoasterReportV6 | null {
+export function scoreRoleWithV6(resumeText: string, role: Role, companyName: string, aiEvidence?: AiEvidenceInput | null, useAnswers?: Record<string, boolean>): RoasterReportV6 | null {
   try {
-    const out = runAtsEngine(resumeText, roleJdText(role, companyName), aiEvidence ? { aiEvidence } : undefined) as any;
+    const out = runAtsEngine(resumeText, roleJdText(role, companyName), { today: new Date(), ...(aiEvidence ? { aiEvidence } : {}), ...(useAnswers ? { useAnswers } : {}) }) as any;
     return out?.result?.v6 ?? null;
   } catch {
     return null;

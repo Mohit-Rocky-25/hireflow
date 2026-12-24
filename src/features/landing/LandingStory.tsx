@@ -315,7 +315,7 @@ function SampleReport({ v }: { v: Variant }) {
                   <div className={`mt-0.5 text-[12.5px] ${s.paperBody}`}>Kavya M. · fresher · B.Tech CSE</div>
                 </div>
                 <div className="text-right shrink-0">
-                  <div className={`text-[40px] leading-none font-bold tabular-nums ${s.paperInk}`}><CountUp value={84} from={0} duration={1.8} /></div>
+                  <div className={`text-[40px] leading-none font-bold tabular-nums ${s.paperInk}`}><CountUp value={91} from={0} duration={1.8} /></div>
                   <div className={`text-[11.5px] ${s.paperBody}`}>Fit score of 100 · Grade A</div>
                 </div>
               </div>

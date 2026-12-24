@@ -13,6 +13,7 @@ import {
   HelpCircle,
 } from 'lucide-react';
 import { WeakBulletRewrite } from '../engine/types';
+import { RewriteCard } from './RewriteCard';
 import { sanitizeAndGuardRewrite } from '../../../lib/ats/noNewFactsGuard';
 
 interface ResumeRewritesSectionProps {
@@ -27,6 +28,18 @@ export const ResumeRewritesSection: React.FC<ResumeRewritesSectionProps> = ({
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
   if (rewrites.length === 0) return null;
+  // Reports since 24 Dec 2026: the person's own line, one question from their field, no score on the line.
+  if (rewrites.every((r) => r.question)) {
+    return (
+      <div className="bg-near-black rounded-lg p-5 sm:p-6 border border-charcoal space-y-4">
+        <div>
+          <h3 className="text-base font-bold text-white tracking-tight">Lines to make clearer</h3>
+          <p className="text-xs text-silver mt-1">Answer one question about each line. Only your own words are used, and lines that already say enough are left alone.</p>
+        </div>
+        {rewrites.map((r) => <RewriteCard key={r.originalBullet} rewrite={r} />)}
+      </div>
+    );
+  }
 
   const handleCopy = (text: string, key: string) => {
     navigator.clipboard.writeText(text);

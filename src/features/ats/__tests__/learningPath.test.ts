@@ -150,14 +150,16 @@ describe('Stage 5 — Prerequisite-Ordered Learning Path & Bullet Rewrites', () 
         // Prerequisite notes name skills, never raw ids like "spring_boot".
         expect(item.orderRationale).not.toMatch(/[a-z]+_[a-z]+/);
         expect(item.exampleBullet).toContain(item.canonical);
-        expect(item.exampleBullet).toMatch(/\[X%\]|\[N\]/);
+        // Blanks for what only the person knows, and never a percentage to fill in (owner decision, 24 Dec 2026).
+        expect(item.exampleBullet).toMatch(/\[[^\]]+\]/);
+        expect(item.exampleBullet).not.toMatch(/\[X%\]/);
         expect(item.evidenceOfDone.length).toBeGreaterThanOrEqual(2);
       }
     }
   });
 
-  // TEST 6: Bullet rewrites are templates with bracketed metrics and zero invented numbers
-  it('Test 6: Bullet rewrites cover every weak bullet, never repeat the original, and invent no metrics', () => {
+  // TEST 6: a weak line gets one question from its field and the person's own words (owner decision, 24 Dec 2026)
+  it('Test 6: Every weak line gets a question, and nothing is invented', () => {
     const res = runAtsEngine(reactFresherResume, fresherJd, { tier: 'top_product' });
     expect(res.success).toBe(true);
 
@@ -165,22 +167,19 @@ describe('Stage 5 — Prerequisite-Ordered Learning Path & Bullet Rewrites', () 
       const rewrites = res.result.learningPath.rewrites;
       expect(rewrites.length).toBeGreaterThan(0);
       // Every bullet that hides its action is rewritten; bullets with a specific verb but no result may be too.
-      expect(rewrites.length).toBeGreaterThanOrEqual(res.result.audit.weakBulletsCount);
-      // A rewrite is never the original bullet again.
+      expect(rewrites.length).toBe(res.result.audit.weakBulletsCount);
+      // The wording changes, or the line stays and only the person can say what is missing.
       const norm = (t: string) => t.toLowerCase().replace(/^(?:[*\-•▪●]+\s*)/, '').replace(/[.;,\s]+$/, '').replace(/\s+/g, ' ').trim();
       for (const rw of rewrites) {
-        expect(norm(rw.structuredRewrite ?? '')).not.toBe(norm(rw.originalBullet));
+        expect(norm(rw.structuredRewrite ?? '') !== norm(rw.originalBullet) || Boolean(rw.question)).toBe(true);
       }
 
       for (const rw of rewrites) {
         expect(rw.originalBullet.length).toBeGreaterThan(15);
-        expect(rw.suggestedVerb.length).toBeGreaterThan(2);
-        expect(rw.templateRewrite.startsWith(rw.suggestedVerb)).toBe(true);
-        // Must contain template placeholders like [X%] or [N]
-        expect(rw.templateRewrite).toMatch(/\[(?:X%|before)\]/);
-        expect(rw.templateRewrite).toMatch(/\[N\]/);
-        // Must have placeholders guidance
-        expect(rw.placeholders.length).toBeGreaterThanOrEqual(1);
+        expect(rw.question).toMatch(/\?|\./);
+        // No blank to fill with a number, and no number the line did not have.
+        expect(rw.templateRewrite).not.toMatch(/\[/);
+        for (const n of rw.templateRewrite.match(/\d+/g) ?? []) expect(rw.originalBullet).toContain(n);
       }
 
       // Check that "Responsible for" bullet from 02-fresher was rewritten
@@ -188,7 +187,8 @@ describe('Stage 5 — Prerequisite-Ordered Learning Path & Bullet Rewrites', () 
         r.originalBullet.toLowerCase().includes('responsible for')
       );
       expect(responsibleRewrite).toBeDefined();
-      expect(responsibleRewrite?.weakness.toLowerCase()).toContain('responsible for');
+      expect(responsibleRewrite?.weakness).toMatch(/not what you did/);
+      expect(responsibleRewrite?.question).toMatch(/What did you do yourself/);
     }
   });
 

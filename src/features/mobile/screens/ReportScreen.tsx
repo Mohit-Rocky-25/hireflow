@@ -6,7 +6,7 @@ import { animate, useReducedMotion } from 'motion/react';
 import { Ellipsis, FileText, ScanLine } from 'lucide-react';
 import type { RoasterReportV6 } from '../../ats/v6/types';
 import { LEVEL_ORDER, NOT_SCORED, fitMethodLines, fitWithheld, gradeLabel, provisionalText, rangeText } from '../../ats/v6/labels';
-import { V6ChangesPanel, V6EligibilityStrip, V6FixFirst, V6LevelBreakdown, requiredShown } from '../../ats/components/v6/V6Report';
+import { V6ChangesPanel, V6EligibilityStrip, V6FixFirst, V6LevelBreakdown, V6Questions, requiredShown, type AnswerUse } from '../../ats/components/v6/V6Report';
 import { BottomSheet, Row, TextEditor } from '../ui';
 
 export type ReportTab = 'fix' | 'changes' | 'skills' | 'projects' | 'checks';
@@ -23,6 +23,8 @@ export interface ReportScreenProps {
   report: RoasterReportV6;
   targetRole?: string | null;
   notices: React.ReactNode;
+  /** Yes / No answer to one of the report's questions. */
+  onAnswer?: AnswerUse;
   /** "+4 since your last scan", when there is one. */
   change?: string | null;
   download: React.ReactNode;
@@ -143,6 +145,7 @@ export function ReportScreen(p: ReportScreenProps) {
 
       {p.notices && <div style={{ marginTop: 16 }} className="hm-pane">{p.notices}</div>}
       <div className="hm-pane"><V6EligibilityStrip report={report} variant="classic" /></div>
+      {p.onAnswer && <div className="hm-pane"><V6Questions report={report} variant="classic" onAnswer={p.onAnswer} /></div>}
 
       <div ref={tabsRef} className="hm-tabs" role="tablist" aria-label="Report sections">
         {TABS.map((t) => (

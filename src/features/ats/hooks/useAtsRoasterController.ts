@@ -8,6 +8,7 @@ import { extractFromFile } from '../../../lib/ats/fileExtractor';
 import { validateResumeAuthenticity } from '../../../lib/resumeValidator';
 import { TargetTier, ExperienceLevel, ExtractionMetaInfo } from '../components/AtsInputSection';
 import type { AtsEngineResult, TargetTierId, ExperienceLevelId } from '../../../lib/ats';
+import type { AtsEngineOptions } from '../engine';
 import type { NormalizedCompetencyReport } from '../v51/types';
 import { ReportTabId } from '../components/TabBar';
 import { useTalentLensStore } from '../../../pages/demo/useTalentLensStore';
@@ -225,6 +226,8 @@ export function useAtsRoasterController() {
   const userClearedJobRef = useRef(false);
   const userClearedResumeRef = useRef(false);
   const activeScanIdRef = useRef(0);
+  /** The last scan's exact inputs, so an answer can be worked in without a second AI reading. */
+  const lastRunRef = useRef<{ resume: string; jd: string; options: AtsEngineOptions; answers: Record<string, boolean> } | null>(null);
 
   useEffect(() => {
     const compId = searchParams.get('company');
@@ -462,7 +465,7 @@ export function useAtsRoasterController() {
         if (activeScanIdRef.current !== currentScanId) {
           return;
         }
-        const response = runAtsEngine(normalizedResume, normalizedJd, {
+        const engineOptions: AtsEngineOptions = {
           aiEvidence: aiOutcome.ok ? { provider: aiOutcome.provider, model: aiOutcome.model, extraction: aiOutcome.extraction } : null,
           aiUnavailableReason: aiOutcome.ok ? undefined : aiOutcome.message,
           today: new Date(),
@@ -471,7 +474,8 @@ export function useAtsRoasterController() {
           resumeSource,
           jdSource: jobSource,
           confirmedRequirements: activeRequirements ? activeRequirements.map((r: any) => ({ text: r.text, type: r.type })) : undefined,
-        });
+        };
+        const response = runAtsEngine(normalizedResume, normalizedJd, engineOptions);
 
         if (activeScanIdRef.current !== currentScanId) {
           return;
@@ -488,6 +492,7 @@ export function useAtsRoasterController() {
           return;
         }
 
+        lastRunRef.current = { resume: normalizedResume, jd: normalizedJd, options: engineOptions, answers: {} };
         setEngineResult(response.result);
         setShowFullReport(true);
 
@@ -560,6 +565,48 @@ export function useAtsRoasterController() {
         }
       }
     }, 1200);
+  };
+
+  /** One Yes / No answer: the same scan is worked out again with it. Nothing is sent anywhere. */
+  const handleAnswerUse = async (key: string, yes: boolean) => {
+    const run = lastRunRef.current;
+    if (!run) return;
+    const scanId = activeScanIdRef.current;
+    run.answers = { ...run.answers, [key]: yes };
+    const [{ runAtsEngine }, { createAuthoritativeReportSnapshot }, { atsToAuditInput }] = await Promise.all([
+      import('../../../lib/ats'),
+      import('../engine/authoritativeSnapshot'),
+      import('../journalAdapter'),
+    ]);
+    const response = runAtsEngine(run.resume, run.jd, { ...run.options, useAnswers: run.answers });
+    if (activeScanIdRef.current !== scanId || !response.success) return;
+    const names = {
+      targetCompany: response.result.employerName || detectedTargetCompany,
+      targetRole: detectedRoleTitle || response.result.bestFitTier || 'Target Role',
+      candidateName: response.result.candidateName || response.result.audit?.contactInfo?.name || undefined,
+    };
+    setEngineResult(response.result);
+    setLatestSnapshot(createAuthoritativeReportSnapshot(response.result, run.resume, run.jd, { resumeFileName: resumeFileName || 'Pasted Resume', ...names }));
+    // Downloads use the report on screen until the settled one is saved.
+    setLatestAuditEntry(null);
+    if ((response.result.v6?.questions ?? []).length > 0) return;
+    try {
+      const input = atsToAuditInput({
+        result: response.result,
+        resumeText: run.resume,
+        jdText: run.jd,
+        source: (resumeSource === 'upload' ? 'upload' : 'paste') as any,
+        workspaceId: null,
+        resumeVersionId: null,
+        resumeLabel: resumeFileName || 'Scanned Resume',
+        ...names,
+      });
+      const said = Object.values(run.answers);
+      // Saved for My Space; the page keeps showing this report, not a "change since your last scan".
+      await useAuditStore.getState().record({ ...input, engineVersion: `${input.engineVersion}+confirmed.${said.filter(Boolean).length}.${said.length}` });
+    } catch (err) {
+      console.warn('Candidate OS audit record notice:', err);
+    }
   };
 
   const handleAnalyze = () => {
@@ -677,6 +724,7 @@ export function useAtsRoasterController() {
     handleTabChange,
     handleImportTalentLensResume,
     handleAnalyze,
+    handleAnswerUse,
     handleConfirmRequirements,
     handleTryAnotherJob,
     executeAnalysis,

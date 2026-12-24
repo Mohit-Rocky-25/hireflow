@@ -23,6 +23,13 @@ import {
   rangeText,
 } from '@/features/ats/v6/labels';
 
+/** A line to improve, in one sentence: the question for reports since 24 Dec 2026, the old rewrite before that. */
+export function afterText(rw: { structuredRewrite?: string; templateRewrite: string; weakness: string; question?: string; questionHint?: string; originalBullet: string }): string {
+  const text = rw.structuredRewrite || rw.templateRewrite;
+  if (!rw.question) return `After (${rw.weakness}): ${text}`;
+  return `${text !== rw.originalBullet ? `Start with: ${text}. ` : ''}${rw.question} For example: ${rw.questionHint}.`;
+}
+
 export interface V6DocTable {
   head: string[];
   rows: string[][];
@@ -62,8 +69,8 @@ export function v6DocSections(v6: RoasterReportV6, suggestions?: Suggestions | n
       rows: v6.eligibility.map((e) => [
         ELIGIBILITY_LABEL[e.kind],
         e.jdQuote,
-        e.resumeQuote ?? 'Not stated',
-        ELIGIBILITY_STATUS_LABEL[e.status] + (e.note ? ` (${e.note})` : ''),
+        e.resumeQuote ?? (e.kind === 'years' ? e.note : 'Not stated'),
+        ELIGIBILITY_STATUS_LABEL[e.status] + (e.note && e.kind !== 'years' ? ` (${e.note})` : ''),
       ]),
       widths: [0.16, 0.34, 0.3, 0.2],
     });
@@ -97,7 +104,7 @@ export function v6DocSections(v6: RoasterReportV6, suggestions?: Suggestions | n
   const toShow = v6.requirements.filter((r) => r.level === 'missing' || r.level === 'listed' || r.level === 'contradicted');
   const changeBullets: string[] = [];
   for (const rw of rewrites) {
-    changeBullets.push(`Rewrite: "${rw.originalBullet}" -> ${rw.structuredRewrite || rw.templateRewrite}`);
+    changeBullets.push(`Make clearer: "${rw.originalBullet}". ${afterText(rw)}`);
   }
   for (const r of toShow.slice(0, 6)) {
     const ex = r.skillIds.map((id) => exampleFor.get(id)).find(Boolean);
@@ -106,7 +113,7 @@ export function v6DocSections(v6: RoasterReportV6, suggestions?: Suggestions | n
         ? `Show ${r.label} (${TAG_LABEL[r.tag]}) in a work or project bullet${ex ? `, e.g. ${ex}` : ''}.`
         : r.level === 'contradicted'
         ? `${r.label} (${TAG_LABEL[r.tag]}): your resume says you have not used it yet; build proof before claiming it.`
-        : `${r.label} (${TAG_LABEL[r.tag]}) is missing: add a bullet if you have used it, or plan a small project that uses it.`
+        : `${r.label} (${TAG_LABEL[r.tag]}) was not found: add a bullet if you have used it, or plan a small project that uses it.`
     );
   }
   for (const c of v6.qualityChecks.filter((q) => q.score < 1)) {
@@ -115,7 +122,7 @@ export function v6DocSections(v6: RoasterReportV6, suggestions?: Suggestions | n
   out.push({
     id: 'changes',
     title: 'What to change in your resume',
-    subtitle: '[Brackets] mark facts only you know: fill them in truthfully or delete them',
+    subtitle: 'Use only what is true; a percentage is never needed',
     paragraphs: changeBullets.length === 0 ? ['Nothing to change for this post.'] : [],
     tables: [],
     bullets: changeBullets,
@@ -138,7 +145,7 @@ export function v6DocSections(v6: RoasterReportV6, suggestions?: Suggestions | n
               rows: v6.requirements.map((r) => [
                 TAG_LABEL[r.tag],
                 r.label + (r.skillIds.length > 1 ? ` (any one of ${r.skillIds.length})` : ''),
-                levelText(r) + (r.unsure ? ' (unsure)' : ''),
+                levelText(r) + (r.ask ? ' (please confirm)' : r.confirmed ? ' (confirmed by you)' : ''),
                 r.resumeQuote ?? '—',
                 [r.fix, ...r.advice.map((a) => a.text)].filter(Boolean).join(' ') || '—',
               ]),

@@ -1133,11 +1133,11 @@ export function buildDossierModel(i: DossierInputs): DossierModel {
     timeframe: 'Week 1 - 2',
   });
   learningStages.push({
-    stageName: 'Stage 2: Production Patterns & Quantified Metrics',
-    focus: 'Add latency benchmarks, throughput metrics, and test coverage to resume bullets.',
+    stageName: 'Stage 2: Working Projects & Proof',
+    focus: 'Show how you checked your work and what came of it. Numbers help only when you measured them.',
     skills: breakdown.filter((b) => b.status === 'working').map((b) => b.label).slice(0, 4),
     actionItems: [
-      'Rewrite bullet points using the XYZ formula: Accomplished [X] measured by [Y] by doing [Z].',
+      'In each line say what you did, how, and one thing that proves it: a check, who used it, or a number you measured.',
       'Deploy application with automated CI/CD pipeline and monitoring.',
     ],
     timeframe: 'Week 3 - 4',

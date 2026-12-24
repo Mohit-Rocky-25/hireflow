@@ -24,12 +24,56 @@ import {
   fitWithheld,
   NOT_SCORED,
 } from '../../v6/labels';
+import { CopyLine, RewriteCard } from '../RewriteCard';
+import { skillLine } from '../../v6/skillLine';
+import { MAX_QUESTIONS } from '../../v6/questions';
 import { V6_STYLES, type V6Variant } from './styles';
 
 interface BaseProps {
   report: RoasterReportV6;
   variant: V6Variant;
 }
+
+/** Answers one of the report's Yes / No questions; the report is then worked out again. */
+export type AnswerUse = (key: string, yes: boolean) => void;
+
+const YesNo: React.FC<{ skill: string; onAnswer: (yes: boolean) => void; className: string }> = ({ skill, onAnswer, className }) => (
+  <div className="flex gap-2 shrink-0" role="group" aria-label={`Did you use ${skill}?`}>
+    <button type="button" className={className} onClick={() => onAnswer(true)} data-testid="v6-answer-yes">
+      Yes
+    </button>
+    <button type="button" className={className} onClick={() => onAnswer(false)} data-testid="v6-answer-no">
+      No
+    </button>
+  </div>
+);
+
+// ── Quick check: lines that show a skill without naming it ──
+export const V6Questions: React.FC<BaseProps & { onAnswer?: AnswerUse }> = ({ report, variant, onAnswer }) => {
+  const s = V6_STYLES[variant];
+  const open = report.questions ?? [];
+  if (!onAnswer || open.length === 0) return null;
+  return (
+    <section className={s.card} data-testid="v6-questions" aria-label="Quick check">
+      <div>
+        <h2 className={s.title}>Quick check</h2>
+        <p className={`${s.muted} mt-1`}>These lines look like skills the job asks for, but they never name them. Your answer updates the score.</p>
+      </div>
+      <ul className="space-y-3">
+        {open.slice(0, MAX_QUESTIONS).map((q) => (
+          <li key={q.key} className={`${s.inset} flex flex-col sm:flex-row sm:items-center justify-between gap-3`}>
+            <div className="space-y-1">
+              <p className={s.heading}>{q.text}</p>
+              <p className={s.quote}>&ldquo;{q.line}&rdquo;</p>
+            </div>
+            <YesNo skill={q.skill} className={s.quiet} onAnswer={(yes) => onAnswer(q.key, yes)} />
+          </li>
+        ))}
+      </ul>
+      {open.length > MAX_QUESTIONS && <p className={s.muted}>{open.length - MAX_QUESTIONS} more after these.</p>}
+    </section>
+  );
+};
 
 /** Required items shown at any level above missing, out of all Required items. */
 export function requiredShown(report: RoasterReportV6): { shown: number; total: number } {
@@ -149,13 +193,20 @@ export const V6EligibilityStrip: React.FC<BaseProps> = ({ report, variant }) => 
             className={s.eligibility[e.status]}
             title={[`Post: ${e.jdQuote}`, e.resumeQuote ? `Resume: ${e.resumeQuote}` : '', e.note].filter(Boolean).join('\n')}
           >
-            {ELIGIBILITY_LABEL[e.kind]}: {ELIGIBILITY_STATUS_LABEL[e.status]}
+            {e.headline ?? `${ELIGIBILITY_LABEL[e.kind]}: ${ELIGIBILITY_STATUS_LABEL[e.status]}`}
           </span>
         ))}
       </div>
+      {report.eligibility
+        .filter((e) => e.kind === 'years' && e.status !== 'pass')
+        .map((e) => (
+          <p key="years-note" className={`${s.body} mt-2`} data-testid="v6-years-note">
+            {e.note}
+          </p>
+        ))}
       {report.fit.notEligible && (
         <p className={`${s.warn} mt-2`}>
-          The resume does not meet a condition the post states, so the grade is D. If the resume is wrong about this, fix it there first.
+          Your resume does not meet a condition the post states, so the grade is D. If the resume is wrong about this, fix it there first.
         </p>
       )}
     </div>
@@ -263,7 +314,7 @@ export const V6LevelBreakdown: React.FC<BaseProps> = ({ report, variant }) => {
 // ── Requirement table (Skills) ──
 type Filter = 'all' | ScoredTag;
 
-export const V6RequirementTable: React.FC<BaseProps> = ({ report, variant }) => {
+export const V6RequirementTable: React.FC<BaseProps & { onAnswer?: AnswerUse }> = ({ report, variant, onAnswer }) => {
   const s = V6_STYLES[variant];
   const [filter, setFilter] = React.useState<Filter>('all');
   const present = TAG_ORDER.filter((t) => report.requirements.some((r) => r.tag === t));
@@ -292,7 +343,7 @@ export const V6RequirementTable: React.FC<BaseProps> = ({ report, variant }) => 
       ) : (
         <ul>
           {rows.map((r) => (
-            <V6RequirementItem key={r.id} row={r} variant={variant} />
+            <V6RequirementItem key={r.id} row={r} variant={variant} onAnswer={onAnswer} />
           ))}
         </ul>
       )}
@@ -300,7 +351,7 @@ export const V6RequirementTable: React.FC<BaseProps> = ({ report, variant }) => 
   );
 };
 
-const V6RequirementItem: React.FC<{ row: RequirementRow; variant: V6Variant }> = ({ row, variant }) => {
+const V6RequirementItem: React.FC<{ row: RequirementRow; variant: V6Variant; onAnswer?: AnswerUse }> = ({ row, variant, onAnswer }) => {
   const s = V6_STYLES[variant];
   return (
     <li className={`${s.divider} py-3 space-y-1.5`} data-testid="v6-requirement-row" data-level={row.level} data-tag={row.tag}>
@@ -321,11 +372,7 @@ const V6RequirementItem: React.FC<{ row: RequirementRow; variant: V6Variant }> =
               read by AI
             </span>
           )}
-          {row.unsure && (
-            <span className={s.muted} title="This level could reasonably be one step higher or lower.">
-              unsure
-            </span>
-          )}
+          {row.confirmed && <span className={s.muted}>confirmed by you</span>}
           <span className={s.level[row.level]} title={LEVEL_HINT[row.level]}>
             {levelText(row)}
           </span>
@@ -333,6 +380,12 @@ const V6RequirementItem: React.FC<{ row: RequirementRow; variant: V6Variant }> =
       </div>
       <p className={s.muted}>Post: &ldquo;{row.jdQuote}&rdquo;</p>
       {row.resumeQuote && <p className={s.quote}>Your resume: &ldquo;{row.resumeQuote}&rdquo;</p>}
+      {row.ask && onAnswer && (
+        <div className="flex flex-wrap items-center gap-3">
+          <p className={s.heading}>{row.ask.text}</p>
+          <YesNo skill={row.ask.skill} className={s.quiet} onAnswer={(yes) => onAnswer(row.ask!.key, yes)} />
+        </div>
+      )}
       {row.advice.map((a, i) => (
         <p key={i} className={s.muted}>
           {a.kind === 'implied' ? 'Implied: ' : 'Transferable: '}
@@ -354,7 +407,7 @@ export const V6QualityChecks: React.FC<BaseProps> = ({ report, variant }) => {
         <h3 className={s.title}>
           {QUALITY_SCORE_NAME}: {report.quality.value} / 100
         </h3>
-        <span className={s.muted}>Average of {report.qualityChecks.length} checks. It does not change the Fit score.</span>
+        <span className={s.muted}>{report.qualityChecks.length} checks; what your lines say counts most. It does not change the Fit score.</span>
       </div>
       <ul className="space-y-3">
         {report.qualityChecks.map((c) => {
@@ -393,28 +446,6 @@ export const V6QualityChecks: React.FC<BaseProps> = ({ report, variant }) => {
 const MAX_REWRITES = 3;
 const MAX_SKILL_CHANGES = 6;
 
-function CopyButton({ text, variant }: { text: string; variant: V6Variant }) {
-  const s = V6_STYLES[variant];
-  const [done, setDone] = React.useState(false);
-  return (
-    <button
-      type="button"
-      className={s.chip}
-      onClick={() => {
-        try {
-          void navigator.clipboard?.writeText(text);
-          setDone(true);
-          setTimeout(() => setDone(false), 1500);
-        } catch {
-          /* clipboard unavailable */
-        }
-      }}
-    >
-      {done ? 'Copied' : 'Copy'}
-    </button>
-  );
-}
-
 export const V6ChangesPanel: React.FC<BaseProps & { onShowAll?: (tab: 'skills' | 'audit' | 'learning_path') => void }> = ({
   report,
   variant,
@@ -438,7 +469,7 @@ export const V6ChangesPanel: React.FC<BaseProps & { onShowAll?: (tab: 'skills' |
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h3 className={s.title}>What to change in your resume</h3>
         <span className={s.muted} data-testid="v6-changes-count">
-          {rewrites.length} bullet{rewrites.length === 1 ? '' : 's'} to rewrite · {skillChanges.length} skill
+          {rewrites.length} line{rewrites.length === 1 ? '' : 's'} to improve · {skillChanges.length} skill
           {skillChanges.length === 1 ? '' : 's'} to show · {formatFixes.length} format fix{formatFixes.length === 1 ? '' : 'es'}
         </span>
       </div>
@@ -446,48 +477,17 @@ export const V6ChangesPanel: React.FC<BaseProps & { onShowAll?: (tab: 'skills' |
 
       {rewrites.length > 0 && (
         <div className="space-y-3" data-testid="v6-changes-rewrites">
-          <div className={s.eyebrow}>1. Rewrite these bullets</div>
-          {rewrites.slice(0, MAX_REWRITES).map((rw, i) => {
-            const after = rw.structuredRewrite || rw.templateRewrite;
-            const issues = (rw.issues?.length ? rw.issues : [rw.weakness]).filter(Boolean).slice(0, 2);
-            return (
-              <div key={i} className={`${s.inset} space-y-2`} data-testid="v6-change-rewrite">
-                <div>
-                  <span className={s.eyebrow}>Now</span>
-                  <p className={s.quote}>&ldquo;{rw.originalBullet}&rdquo;</p>
-                </div>
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className={s.eyebrow}>Change to</span>
-                    <CopyButton text={after} variant={variant} />
-                  </div>
-                  <p className={s.heading}>{after}</p>
-                </div>
-                {rw.rewriteIfTrue && rw.rewriteIfTrue !== after && (
-                  <p className={s.muted}>Stronger, only if you did this yourself: {rw.rewriteIfTrue}</p>
-                )}
-                {issues.length > 0 && (
-                  <ul className={`${s.muted} list-disc pl-5 space-y-0.5`}>
-                    {issues.map((x) => (
-                      <li key={x}>{x}</li>
-                    ))}
-                  </ul>
-                )}
-                {rw.keywordSwaps && rw.keywordSwaps.length > 0 && (
-                  <p className={s.muted}>
-                    Use the post&apos;s words: {rw.keywordSwaps.map((k) => `${k.from} → ${k.to}`).join(', ')}
-                  </p>
-                )}
-              </div>
-            );
-          })}
+          <div className={s.eyebrow}>Make these lines clearer</div>
+          {rewrites.slice(0, MAX_REWRITES).map((rw) => (
+            <RewriteCard key={rw.originalBullet} rewrite={rw} />
+          ))}
           <p className={s.muted}>
-            [Brackets] mark facts only you know. Fill them in truthfully or delete them; never add a number you did not measure.
+            Lines that already say what you did are left alone. A percentage is never needed; write only what is true.
             {rewrites.length > MAX_REWRITES && onShowAll && (
               <>
                 {' '}
                 <button type="button" className={s.link} onClick={() => onShowAll('learning_path')}>
-                  See all {rewrites.length} rewrites
+                  See all {rewrites.length} lines
                 </button>
               </>
             )}
@@ -497,11 +497,10 @@ export const V6ChangesPanel: React.FC<BaseProps & { onShowAll?: (tab: 'skills' |
 
       {skillChanges.length > 0 && (
         <div className="space-y-3" data-testid="v6-changes-skills">
-          <div className={s.eyebrow}>2. Show what the post asks for</div>
+          <div className={s.eyebrow}>Show what the post asks for</div>
           {skillChanges.slice(0, MAX_SKILL_CHANGES).map((r) => {
             const example =
-              r.skillIds.map((id) => exampleFor.get(id)).find(Boolean) ??
-              `[What you built] with ${r.label} [how you used it], [result: e.g. [N] users or [X%] faster, only if measured]`;
+              r.skillIds.map((id) => exampleFor.get(id)).find(Boolean) ?? skillLine(r.label);
             const needsProof = r.level === 'missing' || r.level === 'contradicted';
             return (
               <div key={r.id} className={`${s.inset} space-y-1.5`} data-testid="v6-change-skill">
@@ -516,17 +515,17 @@ export const V6ChangesPanel: React.FC<BaseProps & { onShowAll?: (tab: 'skills' |
                 )}
                 <p className={s.body}>
                   {r.level === 'listed'
-                    ? `Add one bullet under a job or project where you used ${r.label}: what you built, how, and the result.`
+                    ? `Add one bullet under a job or project where you used ${r.label}: what you did, where, and what came of it.`
                     : r.level === 'contradicted'
                     ? `Your resume says you have not used ${r.label} yet. Do not claim it until you have built something with it.`
                     : r.advice[0]
                     ? r.advice[0].text
-                    : `${r.label} is not on your resume. If you have used it, add a bullet; if not, build proof first.`}
+                    : `${r.label} was not found in your resume. If you have used it, add a bullet; if not, build proof first.`}
                 </p>
-                {example && !needsProof && (
+                {example && r.level === 'listed' && (
                   <div className="flex items-start justify-between gap-2">
                     <p className={s.muted}>Line to adapt: {example}</p>
-                    <CopyButton text={example} variant={variant} />
+                    <CopyLine text={example} />
                   </div>
                 )}
                 {needsProof && example && <p className={s.muted}>Resume line once it is true: {example}</p>}
@@ -543,7 +542,7 @@ export const V6ChangesPanel: React.FC<BaseProps & { onShowAll?: (tab: 'skills' |
 
       {formatFixes.length > 0 && (
         <div className="space-y-2" data-testid="v6-changes-format">
-          <div className={s.eyebrow}>3. Fix the format</div>
+          <div className={s.eyebrow}>Fix the format</div>
           <ul className="space-y-2">
             {formatFixes.map((c) => (
               <li key={c.id} className={s.inset}>
@@ -572,12 +571,12 @@ export const V6ChangesPanel: React.FC<BaseProps & { onShowAll?: (tab: 'skills' |
 
       {toState.length > 0 && (
         <div className="space-y-2" data-testid="v6-changes-eligibility">
-          <div className={s.eyebrow}>4. State these clearly</div>
+          <div className={s.eyebrow}>State these clearly</div>
           <ul className="space-y-2">
             {toState.map((e, i) => (
               <li key={`${e.kind}-${i}`} className={s.inset}>
                 <span className={s.heading}>
-                  {ELIGIBILITY_LABEL[e.kind]}: {ELIGIBILITY_STATUS_LABEL[e.status]}
+                  {e.headline ?? `${ELIGIBILITY_LABEL[e.kind]}: ${ELIGIBILITY_STATUS_LABEL[e.status]}`}
                 </span>
                 <p className={s.muted}>The post says: &ldquo;{e.jdQuote}&rdquo;</p>
                 {e.note && <p className={s.body}>{e.note}</p>}

@@ -25,7 +25,7 @@ const ex = (tag: ScoredTag, level: EvidenceLevel, unsure = false): RequirementRo
   fix: null,
 });
 
-// The worked example from the plan: 8 Required, 3 Preferred, 4 Duties, one unsure Required row.
+// The worked example from the plan: 8 Required, 3 Preferred, 4 Duties, one Required row waiting for an answer.
 const WORKED: RequirementRow[] = [
   ex('required', 'work'), ex('required', 'work'), ex('required', 'work'), ex('required', 'work'),
   ex('required', 'project', true), ex('required', 'project'), ex('required', 'listed'), ex('required', 'missing'),
@@ -89,8 +89,8 @@ export function RoasterV6Method() {
           </table>
           <p className="text-[11px] text-silver">
             &ldquo;Any of&rdquo; lists (Kafka or RabbitMQ) take the best one you show. A skill your resume only implies, or a
-            related tool, becomes advice on the row, never credit. An item is marked &ldquo;unsure&rdquo; when only AI wording or a
-            loose match supports it.
+            related tool, becomes advice on the row, never credit. When a line shows a
+            skill without naming it, HireFlow asks you one Yes or No question, and your answer settles it.
           </p>
         </div>
       </div>
@@ -101,7 +101,7 @@ export function RoasterV6Method() {
           {fitMethodLines().map((l) => <li key={l}>{l}</li>)}
         </ul>
         <div className="mt-3 rounded border border-charcoal bg-black p-4 text-xs text-foreground space-y-1 font-mono">
-          <div className="text-silver">Worked example: 8 Required (4 work, 2 project with one unsure, 1 listed, 1 missing), 3 Preferred, 4 Duties</div>
+          <div className="text-silver">Worked example: 8 Required (4 work, 2 project with one waiting for your answer, 1 listed, 1 not found), 3 Preferred, 4 Duties</div>
           <div>Fit score = <span className="text-white font-bold">{workedFit}</span> · Grade <span className="text-white font-bold">{gradeFor(workedFit, false)}</span> · Range {rangeText(worked)}</div>
         </div>
       </div>

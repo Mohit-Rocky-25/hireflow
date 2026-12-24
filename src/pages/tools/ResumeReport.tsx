@@ -16,7 +16,7 @@ import { buildQuickSummary } from '../../features/suite/engine/quickSummary';
 import { SimulationFacts } from '../../features/suite/engine/simulateFix';
 import type { ApplicationGuidance, QuickRoastProjection } from '../../features/ats/engine/types';
 import { ScoreHeader } from '../../features/ats/components/ScoreHeader';
-import { V6ChangesPanel, V6FitHeader, V6FixFirst, V6LevelBreakdown, V6RequirementTable } from '../../features/ats/components/v6/V6Report';
+import { V6ChangesPanel, V6FitHeader, V6FixFirst, V6LevelBreakdown, V6Questions, V6RequirementTable } from '../../features/ats/components/v6/V6Report';
 import { RoasterNotices } from '../../features/ats/components/v6/RoasterNotices';
 import { NOT_SCORED, fitScoreText, fitWithheld, provisionalText, rangeText } from '../../features/ats/v6/labels';
 import { tagIndex } from '../../features/ats/v6/learning';
@@ -63,7 +63,7 @@ const SHOW_V51_DIAGNOSTICS: boolean = (() => {
 type Controller = ReturnType<typeof useAtsRoasterController>;
 type ProfileApi = ReturnType<typeof useProfile>;
 
-export interface ResumeReportProps extends Pick<Controller, 'activeTab' | 'confirmedRequirements' | 'detectedRoleTitle' | 'detectedTargetCompany' | 'engineResult' | 'handleAnalyze' | 'handleTryAnotherJob' | 'jobFileName' | 'jobRoleBridgeSkills' | 'jobText' | 'latestAuditEntry' | 'latestSnapshot' | 'presentationMode' | 'resumeFileName' | 'resumeText' | 'runShadowDiagnostics' | 'setActiveTab' | 'setIsConfirmModalOpen' | 'setParsedJdData' | 'setPresentationMode' | 'setShowFullReport' | 'setUseAiReading' | 'shadowNormalizedReport' | 'showFullReport' | 'useAiReading'>, Pick<ProfileApi, 'openDrawer' | 'saveFromResumeText' | 'profile'> {
+export interface ResumeReportProps extends Pick<Controller, 'activeTab' | 'confirmedRequirements' | 'detectedRoleTitle' | 'detectedTargetCompany' | 'engineResult' | 'handleAnalyze' | 'handleAnswerUse' | 'handleTryAnotherJob' | 'jobFileName' | 'jobRoleBridgeSkills' | 'jobText' | 'latestAuditEntry' | 'latestSnapshot' | 'presentationMode' | 'resumeFileName' | 'resumeText' | 'runShadowDiagnostics' | 'setActiveTab' | 'setIsConfirmModalOpen' | 'setParsedJdData' | 'setPresentationMode' | 'setShowFullReport' | 'setUseAiReading' | 'shadowNormalizedReport' | 'showFullReport' | 'useAiReading'>, Pick<ProfileApi, 'openDrawer' | 'saveFromResumeText' | 'profile'> {
   handleTabChange: (tab: ReportTabId) => void;
   headerRef: React.RefObject<HTMLDivElement | null>;
   reportTopRef: React.RefObject<HTMLDivElement | null>;
@@ -78,6 +78,7 @@ export default function ResumeReport(props: ResumeReportProps) {
     detectedTargetCompany,
     engineResult,
     handleAnalyze,
+    handleAnswerUse,
     handleTryAnotherJob,
     jobFileName,
     jobRoleBridgeSkills,
@@ -196,12 +197,13 @@ export default function ResumeReport(props: ResumeReportProps) {
                 <ReportScreen
                   report={v6}
                   targetRole={engineResult.targetRoleTitle || engineResult.jobAnalysis?.roleTitle}
+                  onAnswer={handleAnswerUse}
                   notices={<RoasterNotices result={engineResult} variant="classic" />}
                   change={delta ? `${delta > 0 ? '+' : ''}${delta} since your last scan` : null}
                   download={<ExportDossierButton audit={effectiveAudit} resumeText={resumeText} jdText={jobText} highlighted label="Download report" className="hm-download" />}
                   skills={
                     <>
-                      <V6RequirementTable report={v6} variant="classic" />
+                      <V6RequirementTable report={v6} variant="classic" onAnswer={handleAnswerUse} />
                       <More title="More about these skills">
                         <SkillsTab
                           skills={engineResult.skillResults}
@@ -710,6 +712,8 @@ export default function ResumeReport(props: ResumeReportProps) {
                   <ScoreHeader result={engineResult} headerRef={headerRef} />
                 )}
 
+                {v6 && <V6Questions report={v6} variant="classic" onAnswer={handleAnswerUse} />}
+
                 {/* Reality Factors (Stage 3D, Unscored) */}
                 <RealityFactorsPanel className="mb-6" />
 
@@ -761,7 +765,7 @@ export default function ResumeReport(props: ResumeReportProps) {
                     ) : <OverviewTab result={engineResult} />)}
                     {activeTab === 'skills' && (
                       <div className="space-y-6">
-                        {v6 && <V6RequirementTable report={v6} variant="classic" />}
+                        {v6 && <V6RequirementTable report={v6} variant="classic" onAnswer={handleAnswerUse} />}
                         <SkillsTab
                           skills={engineResult.skillResults}
                           inferredRecommendations={engineResult.jobAnalysis?.inferredRecommendations}

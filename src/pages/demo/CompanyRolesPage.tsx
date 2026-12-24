@@ -5,7 +5,7 @@
 // ============================================================
 import { PRIVACY_STAT } from './privacyText';
 import { useScrollToResult } from '../../lib/useScrollToResult';
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { requireSignIn } from '../../features/auth/signInGate';
 import { useParams, useNavigate, useSearchParams, Link, Navigate } from 'react-router-dom';
 import { Check, Star } from 'lucide-react';
@@ -168,6 +168,8 @@ export function CompanyRolesPage() {
   // Local UI states
   const [roleSearch, setRoleSearch] = useState('');
   const [analyzing, setAnalyzing] = useState(false);
+  const lastReading = useRef<AiEvidenceInput | null>(null);
+  const answers = useRef<Record<string, boolean>>({});
   const [analysisPhase, setAnalysisPhase] = useState('');
   const [analysisError, setAnalysisError] = useState('');
   const [selectedResumeMeta, setSelectedResumeMeta] = useState<{ workspaceId: Uuid | null; versionId: Uuid | null; label: string }>({
@@ -288,8 +290,19 @@ export function CompanyRolesPage() {
     if (!company || !selectedRole || !resumeText.trim()) return;
     const { analyzeRoleMatch, roleJdText } = await loadEngine();
     const next = analyzeRoleMatch(resumeText, company, selectedRole, undefined, reading);
+    lastReading.current = reading;
+    answers.current = {};
     setResult(next);
     recordResult(next, selectedRole, resumeText, roleJdText);
+  };
+
+  // One Yes / No answer: the same role is worked out again with it.
+  const handleAnswerUse = async (key: string, yes: boolean) => {
+    if (!company || !selectedRole || !resumeText.trim()) return;
+    answers.current = { ...answers.current, [key]: yes };
+    const { analyzeRoleMatch } = await loadEngine();
+    setLatestTlAuditEntry(null);
+    setResult(analyzeRoleMatch(resumeText, company, selectedRole, undefined, lastReading.current, answers.current));
   };
 
   // Handle analysis
@@ -312,6 +325,8 @@ export function CompanyRolesPage() {
       try {
         const { analyzeRoleMatch, roleJdText } = await loadEngine();
         const analysisResult = analyzeRoleMatch(resume, company, target);
+        lastReading.current = null;
+        answers.current = {};
         setResult(analysisResult);
         setAnalysisPhase('');
         setAnalyzing(false);
@@ -420,6 +435,7 @@ export function CompanyRolesPage() {
             onBackToRoles={handleBackToRoles}
             onChangeCompany={handleChangeCompany}
             onNewResume={handleNewResume}
+            onAnswer={(key, yes) => void handleAnswerUse(key, yes)}
             onAiReading={(reading) => void handleAiReading(reading)}
             onRetest={(text, fileName) => handleRunAnalysis(selectedRole, { text, fileName })}
           />
@@ -805,7 +821,8 @@ export function CompanyRolesPage() {
                 onBackToRoles={handleBackToRoles}
                 onChangeCompany={handleChangeCompany}
                 onNewResume={handleNewResume}
-                onAiReading={(reading) => void handleAiReading(reading)}
+                onAnswer={(key, yes) => void handleAnswerUse(key, yes)}
+            onAiReading={(reading) => void handleAiReading(reading)}
                 onRetest={(text, fileName) => handleRunAnalysis(selectedRole, { text, fileName })}
               />
             </React.Suspense>

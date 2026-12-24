@@ -251,8 +251,8 @@ export const AuditTab: React.FC<Props> = ({ result }) => {
       </div>
       )}
 
-      {/* 4. Weak Bullets Breakdown */}
-      <div className="bg-near-black rounded-lg p-6 sm:p-8 border border-charcoal shadow-level-1 space-y-4">
+      {/* 4. Weak Bullets Breakdown: old saved scans only; V6 judges lines in the quality checks above. */}
+      {!result.v6 && <div className="bg-near-black rounded-lg p-6 sm:p-8 border border-charcoal shadow-level-1 space-y-4">
         <div className="flex items-center justify-between">
           <div>
             <h3 className="text-[18px] sm:text-[20px] font-bold text-white uppercase tracking-tight">
@@ -292,7 +292,7 @@ export const AuditTab: React.FC<Props> = ({ result }) => {
             </div>
           )}
         </div>
-      </div>
+      </div>}
     </div>
   );
 };

@@ -33,7 +33,7 @@ const LEVEL_TEXT: Record<LedgerLevel, string> = {
   work: 'Used at work',
   project: 'Used in a project',
   listed: 'Only listed',
-  missing: 'Missing',
+  missing: 'Not found',
 };
 
 /** V6 Fit for the rows shown so far (groups with no rows drop out). */
