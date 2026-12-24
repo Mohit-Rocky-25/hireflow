@@ -313,8 +313,9 @@ describe('daily limits follow the keys', () => {
   it('adding a key raises the site limit, and the per-person limit up to its ceiling', () => {
     const one = readAiPipelineConfig({ GEMINI_API_KEYS: geminiKeys(1) });
     const three = readAiPipelineConfig({ GEMINI_API_KEYS: geminiKeys(3), GROQ_API_KEY: GROQ_KEY });
-    expect([one.dailySiteLimit, one.dailyPersonLimit]).toEqual([900, 45]); // 2 models x 500 x 90%
-    expect([three.dailySiteLimit, three.dailyPersonLimit]).toEqual([2794, 100]); // (3000 + 105) x 90%
+    // Per key: two Flash Lite models x 500, plus two Gemma models counted at 1,000 each.
+    expect([one.dailySiteLimit, one.dailyPersonLimit]).toEqual([2700, 100]); // 3000 x 90%
+    expect([three.dailySiteLimit, three.dailyPersonLimit]).toEqual([8194, 100]); // (9000 + 105) x 90%
   });
 
   it("a number set by the owner wins; 'auto' goes back to following the keys", () => {
@@ -322,7 +323,7 @@ describe('daily limits follow the keys', () => {
     const fixed = readAiPipelineConfig({ ...env, AI_DAILY_LIMIT: '400', AI_DAILY_LIMIT_PER_VISITOR: '25' });
     expect([fixed.dailySiteLimit, fixed.dailyPersonLimit]).toEqual([400, 25]);
     const auto = readAiPipelineConfig({ ...env, AI_DAILY_LIMIT: 'auto', AI_DAILY_LIMIT_PER_VISITOR: 'auto' });
-    expect([auto.dailySiteLimit, auto.dailyPersonLimit]).toEqual([2700, 100]);
+    expect([auto.dailySiteLimit, auto.dailyPersonLimit]).toEqual([8100, 100]);
   });
 
   it('uses the second Gemini model when the first has no quota left on any key', async () => {
@@ -330,6 +331,34 @@ describe('daily limits follow the keys', () => {
     const res = await handleAtsExtract(req, { GEMINI_API_KEYS: `${KEY_A},${KEY_B}` }, fetchImpl);
     expect(calls).toHaveLength(3);
     expect(res.body).toMatchObject({ available: true, provider: 'gemini', model: 'gemini-3.1-flash-lite' });
+  });
+
+  it('falls back to Gemma when both Flash Lite models are used up, with the schema in the prompt', async () => {
+    const { calls, fetchImpl } = recorder((c) => (c.url.includes('flash-lite') ? new Response('PerDay', { status: 429 }) : geminiOk()));
+    const res = await handleAtsExtract(req, { GEMINI_API_KEY: KEY_A }, fetchImpl);
+    expect(res.body).toMatchObject({ available: true, provider: 'gemini', model: 'gemma-4-31b-it' });
+    const gemma = calls.find((c) => c.url.includes('gemma-4-31b-it'))!;
+    expect(gemma.body.generationConfig.responseSchema).toBeUndefined();
+    expect(gemma.body.generationConfig.responseFormat).toBeUndefined();
+    expect(gemma.body.contents[0].parts[0].text).toMatch(/^Reply with one JSON object only/);
+  });
+
+  it('keeps Gemma at its own free limits, even when the Gemini-wide numbers are raised', () => {
+    const cfg = readAiPipelineConfig({ GEMINI_API_KEY: KEY_A, GEMINI_RPM: '15' });
+    const gemma = cfg.slots.filter((x) => x.model.startsWith('gemma-'));
+    expect(gemma.map((x) => x.model)).toEqual(['gemma-4-31b-it', 'gemma-4-26b-a4b-it']);
+    expect(gemma.every((x) => x.rpm === 2 && x.maxRequestTokens === 15_000 && x.readingsPerDay === 1_000)).toBe(true);
+    expect(cfg.slots.filter((x) => x.model.includes('flash-lite')).every((x) => x.rpm === 15)).toBe(true);
+    // Gemma comes after both Flash Lite models.
+    expect(cfg.slots.map((x) => x.model).indexOf('gemma-4-31b-it')).toBeGreaterThan(cfg.slots.map((x) => x.model).lastIndexOf('gemini-3.1-flash-lite'));
+  });
+
+  it('reads only the answer, not the thinking parts', async () => {
+    const thinking = () =>
+      new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: 'Let me think about this {', thought: true }, { text: JSON.stringify(GOOD) }] } }] }), { status: 200 });
+    const { fetchImpl } = recorder(() => thinking());
+    const res = await handleAtsExtract(req, { GEMINI_API_KEY: KEY_A }, fetchImpl);
+    expect(res.body).toMatchObject({ available: true });
   });
 
   it('asks Qwen on Groq not to spend tokens on hidden reasoning', async () => {
