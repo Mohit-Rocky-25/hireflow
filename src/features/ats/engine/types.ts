@@ -443,6 +443,8 @@ export interface WeakBulletRewrite {
   questionLead?: string;
   questionHint?: string;
   field?: string;
+  /** V6 draft: the person's own words with a blank for each missing part, and one question per blank (at most 3). */
+  draft?: import('../v6/joinAnswer').LineDraft;
 }
 
 export interface LearningPathResult {
