@@ -58,6 +58,10 @@ const PERCENT = /\d\s?(?:%|percent|per\s+cent)/i;
 const KNOWS_ONLY = /^(?:good|basic|strong|sound|working|excellent|thorough)\s+(?:knowledge|understanding|command|skills?)\b/i;
 const STARTS_WITH_VERB = /^(?:[a-z]+ly\s+)?([A-Za-z-]+)/;
 
+/** A few words that would fit anyone in the job. */
+export const SHORT_WORDS = 6;
+export const isGeneric = (line: string): boolean => line.trim().split(/\s+/).length <= SHORT_WORDS;
+
 const READ = new Map<string, BulletProof>();
 const READ_MAX = 2000;
 const MAX_CHARS = 500;
@@ -91,6 +95,8 @@ function judge(raw: string): BulletProof {
   if (COUNTED.test(noPercent) || FOR_WHOM.test(line) || HOW_OFTEN.test(line) || f.units > 0 || f.realPlace > 0 || (!hidden && NAMED_OBJECT.test(line))) shown.add('scope');
   if (STANDARD.test(line) || CHECKED.test(line)) shown.add('check');
   if (!bareNumber && (showsResult(line) || f.troubleFixed > 0 || f.beforeAfter > 0 || CAME_OF_IT.test(line) || MADE_SOMETHING.test(line))) shown.add('outcome');
+  // "Made reports in Excel": a kind of thing, not a thing that was made.
+  if (shown.has('outcome') && !shown.has('scope') && isGeneric(line) && !CAME_OF_IT.test(line)) shown.delete('outcome');
   const parts = PROOF_PARTS.filter((p) => shown.has(p));
   const clear = !bareNumber && parts.length >= CLEAR_PARTS;
   return {
@@ -100,6 +106,21 @@ function judge(raw: string): BulletProof {
     clear,
     score: bareNumber ? 0.1 : clear ? 1 : parts.length === 2 ? 0.6 : parts.length === 1 ? 0.25 : 0,
   };
+}
+
+const LANGUAGE = /\b(?:english|hindi|telugu|tamil|kannada|malayalam|marathi|bengali|gujarati|punjabi|odia|oriya|urdu|assamese|konkani|maithili|sanskrit|french|german|japanese|spanish)\b/gi;
+const ABOUT_PERSON =
+  /^(?:hi|hello)\b|^i\s+(?:like|love|enjoy|want|wish|believe|promise|speak|grew\s+up|can\s+(?:travel|join|shift|relocate|swim|speak))\b|^my\s+(?:aim|goal|objective|dream|father|mother|family|hobb\w+|strengths?|weakness|weak\s+area)\b|^(?:career\s+)?objective\b|\b(?:passport|notice\s+period|(?:ready|willing|open)\s+to\s+(?:relocate|shift|travel)|marital\s+status|unmarried|date\s+of\s+birth|expected\s+(?:salary|ctc)|(?:hereby|i)\s+declare|references?\s+(?:will|available|on\s+request))\b|\b(?:hard[\s-]?working|team\s+player|quick\s+learner|self[\s-]motivated|natural\s+leader|perfectionist|go[\s-]getter|result[\s-]oriented|highly\s+(?:skilled|motivated)\s+\w+)\b/i;
+/** Languages, hobbies, aims and declarations: about the person, not a piece of work. */
+/** "I am a hard worker", but not "I am doing motor connection" or "I am site supervisor, I check levels". */
+const I_AM = /^i\s+am\s+(?!(?!searching|looking|seeking|willing)\w+ing\b)/i;
+const DOES_WORK = /\bi\s+(?!am\b|can\b|will\b|have\b|like\b|love\b|want\b)[a-z]+\b/i;
+export const isAboutPerson = (line: string): boolean => ABOUT_PERSON.test(line) || isLanguageList(line) || (I_AM.test(line) && !DOES_WORK.test(line.slice(2)));
+/** "Punjabi and Hindi well, English I write better": little is left once the languages are out. "Hindi to English translation, 40 pages" is work. */
+const LANGUAGE_LIST_REST = 8;
+function isLanguageList(line: string): boolean {
+  if ((line.match(LANGUAGE)?.length ?? 0) < 2 || /\d|translat|taught|teach/i.test(line) || PAST_ACTION.test(line)) return false;
+  return (line.replace(LANGUAGE, ' ').match(/[a-z]{2,}/gi)?.length ?? 0) <= LANGUAGE_LIST_REST;
 }
 
 const TITLE_OR_STACK = /^[^.]{2,70}\s*[|]\s*[^.]{2,80}$|^(?:tools?|tech(?:nolog(?:y|ies))?(?:\s+(?:stack|used))?|stack|environment|duration|period|role|designation|organi[sz]ation|company|client|location|project|title|team\s+size|guide)\s*[:|-]/i;
@@ -131,14 +152,55 @@ export function joinWrapped(lines: readonly ReadLine[]): ReadLine[] {
 }
 
 /** The lines under jobs and projects that tell of work: not titles, dates, employers or tool lists. */
+const WORK_OF = new WeakMap<readonly ReadLine[], ReadLine[]>();
 export function workBullets(lines: readonly ReadLine[]): ReadLine[] {
+  let known = WORK_OF.get(lines);
+  if (!known) WORK_OF.set(lines, (known = findWork(lines)));
+  return known;
+}
+
+function findWork(lines: readonly ReadLine[]): ReadLine[] {
   return joinWrapped(lines).filter((l) => {
-    if (l.kind === 'listed' || l.section === 'achievements' || l.line.split(/\s+/).length < (l.bullet ? MIN_BULLET_WORDS : MIN_WORDS) || TITLE_OR_STACK.test(l.line)) return false;
+    if (l.kind === 'listed' || l.section === 'achievements' || l.line.split(/\s+/).length < (l.bullet ? MIN_BULLET_WORDS : MIN_WORDS) || TITLE_OR_STACK.test(l.line) || isAboutPerson(l.line)) return false;
     if (CONTACT.test(l.line) || (l.section === 'header' && !saysWhatWasDone(l.line)) || /\s{4,}/.test(l.line)) return false;
     if (l.bullet) return true;
     const header = l.line.length < 110 && !saysWhatWasDone(l.line) && !HIDES_ACTION.test(l.line);
     return !header && !(readSpan(l.line, new Date())?.start && l.line.length < 90);
   }).slice(0, MAX_LINES);
+}
+
+/** A heading is short; a longer line above the work is part of the story. */
+const HEADING_WORDS = 14;
+
+/** Everything short that is not a work line: headline, degrees, job and project headings. */
+export function aboutPerson(lines: readonly ReadLine[]): string {
+  const work = new Set(workBullets(lines).map((l) => l.line));
+  return joinWrapped(lines).filter((l) => !work.has(l.line) && l.section !== 'skills' && l.line.split(/\s+/).length <= HEADING_WORDS).map((l) => l.line).join('\n');
+}
+
+/** The job or project heading each work line sits under: "Site Engineer, Sri Constructions". */
+export function headingsOf(lines: readonly ReadLine[]): Map<string, string> {
+  const work = new Set(workBullets(lines).map((l) => l.line));
+  const out = new Map<string, string>();
+  let heading: string[] = [];
+  let sec: number | undefined;
+  let below = false;
+  for (const l of joinWrapped(lines)) {
+    if (l.sec !== sec) {
+      heading = [];
+      sec = l.sec;
+      below = false;
+    }
+    if (work.has(l.line)) {
+      if (!out.has(l.line)) out.set(l.line, heading.join('\n'));
+      below = true;
+    } else {
+      if (below) heading = [];
+      below = false;
+      if (l.line.split(/\s+/).length <= HEADING_WORDS) heading.push(l.line);
+    }
+  }
+  return out;
 }
 
 /** Lines with a result anyone can see: a before and after, a checked count, something delivered or solved. */

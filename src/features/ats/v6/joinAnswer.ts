@@ -5,7 +5,7 @@
 
 /** Openers that say you were near the work, not what you did in it. */
 export const HIDES_ACTION =
-  /^(?:(?:i\s+)?(?:was\s+)?(?:responsible\s+for|worked\s+(?:on|with|in|under|as\s+part)|work(?:ing)?\s+on|involved\s+in|part\s+of|participat(?:ed|ing)\s+in|engaged\s+in|exposure\s+to|knowledge\s+(?:of|in)|familiar\s+with|understanding\s+of|learn(?:t|ed)\s+(?:about|how)?|gained|got\s+(?:exposure|experience|knowledge)|helped?|helping|assist(?:ed|ing)|support(?:ed|ing)|used|utili[sz]ed|duties\s+includ\w*|hands[\s-]on|associated\s+with|deal(?:t|ing)\s+with|looking\s+after|job\s+(?:was|role))\b|(?:various|different|all|daily|day[\s-]to[\s-]day)\s+\w+\s+(?:work|activities|tasks|operations)\b)/i;
+  /^(?:(?:i\s+)?(?:was\s+)?(?:responsible\s+for|worked\s+(?:on|with|in|at|under|as\s+part)|work(?:ing)?\s+on|involved\s+in|part\s+of|participat(?:ed|ing)\s+in|engaged\s+in|exposure\s+to|knowledge\s+(?:of|in)|familiar\s+with|understanding\s+of|learn(?:t|ed)\s+(?:about|how)?|gained|got\s+(?:exposure|experience|knowledge)|helped?|helping|assist(?:ed|ing)|support(?:ed|ing)|used|utili[sz]ed|duties\s+includ\w*|hands[\s-]on|associated\s+with|deal(?:t|ing)\s+with|looking\s+after|job\s+(?:was|role))\b|(?:various|different|all|daily|day[\s-]to[\s-]day)\s+\w+\s+(?:work|activities|tasks|operations)\b)/i;
 
 const tidy = (t: string) => t.replace(/\s{2,}/g, ' ').replace(/\s+([,.;])/g, '$1').trim();
 const EVERYDAY_START = /^(?:A|An|The|My|Our|We|I|It|They|By|With|Using|From|Two|Three|Four|Five|Six|About|Around|Hand|Manual|Each|Every|All|Used|Measuring|Checking|Comparing|Testing|Timing|Counting|Before|After|[A-Z][a-z]+ed)\b/;
@@ -13,13 +13,18 @@ const lowerFirst = (a: string) => (EVERYDAY_START.test(a) && !/^I\b/.test(a) ? a
 const upperFirst = (a: string) => a.charAt(0).toUpperCase() + a.slice(1);
 
 /** "Assisted doctors in ICU": the topic is who, not what. */
-const PEOPLE = /^(?:the\s+|a\s+|my\s+|our\s+)?(?:senior|junior)?\s*(?:doctors?|nurses?|teachers?|students?|engineers?|customers?|clients?|patients?|team|staff|manager|guide|seniors?|technicians?|farmers?|guests?)\b/i;
+const PEOPLE = /^(?:the\s+|a\s+|my\s+|our\s+)?(?:senior|junior)?\s*(?:doctors?|nurses?|teachers?|students?|engineers?|customers?|clients?|patients?|team|staff|manager|guide|seniors?|technicians?|farmers?|guests?)\b(?=\s*$|\s+(?:in|on|at|of|for|with|to|during|and)\b)/i;
 
 /** The lead that means "what did you do yourself": the topic stays, and the person's own action follows it. */
 export const DID_LEAD = ':';
 /** The line opens with the result, so the person's action goes in front of it. */
 export const RESULT_LEAD = ';';
 export const PLAIN_RESULT = /^(?:Crash|Response|Page|Query|Load|Build|Error|Sales|Attendance|Downtime|Scrap|Rejection|Waste|Wastage|Yield|Cost|Costs|Time|Output|Complaints|Cycle|Fuel|Power|Pass|Defect|Defects)\b/;
+
+const JOINS_DIRECTLY = /^(?:using|for|on|in|with|following|at|through|under|over|by)$/;
+/** "Compared it with the old bill", "reduced the waste": a sentence of their own. "Published test data" is not one. */
+const OWN_CHECK = /^(?:checked|tested|compared|measured|matched|verified|counted|weighed|asked|showed|took|made|did|ran|tried|called|visited)\s+(?!by\b)/i;
+const OWN_VERB = /^(?:[a-z]{2,}ed|made|wrote|built|drew|cut|found|gave|got|kept|ran|sent|set|took|saw|did|won|sold)\s+(?:the|a|an|my|our|it|them|this|that|all|each|every|two|three|four|five|\d+)\b/i;
 
 /** Joins the person's own answer to their own line. */
 export function withAnswer(line: string, lead: string, answer: string): string {
@@ -35,6 +40,11 @@ export function withAnswer(line: string, lead: string, answer: string): string {
   }
   if (lead === RESULT_LEAD) return tidy(`${upperFirst(a)}; ${PLAIN_RESULT.test(base) ? base.charAt(0).toLowerCase() + base.slice(1) : base}`);
   if (a.toLowerCase().startsWith(`${lead.toLowerCase()} `)) a = a.slice(lead.length + 1);
-  const joiner = /^(?:using|for|on|in|with|following)$/.test(lead) ? ' ' : ', ';
+  const own = a.split(/\s/)[0].toLowerCase();
+  if (lead === 'using' && own === 'used') a = a.slice(5);
+  // They began with their own verb: "checked it with the drawings", "reduced the waste". Their sentence stands.
+  else if (own === lead.split(' ')[0].toLowerCase()) return tidy(`${base}, ${a.charAt(0).toLowerCase()}${a.slice(1)}`);
+  else if (OWN_CHECK.test(a) || (OWN_VERB.test(a) && !/\b(?:was|it)$/.test(lead))) return tidy(`${base}, and ${a.charAt(0).toLowerCase()}${a.slice(1)}`);
+  const joiner = JOINS_DIRECTLY.test(lead) ? ' ' : ', ';
   return tidy(`${base}${joiner}${lead} ${lowerFirst(a)}`);
 }
