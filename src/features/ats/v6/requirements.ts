@@ -14,7 +14,9 @@ import { kindOfSection, projectTexts, readResumeLines, type LineKind } from './l
 import { doneByOthers, readProject, tracesFault } from './substance';
 import { databaseRow } from './databases';
 import { misspelledMentions } from './spelling';
-import { NAMED_BY_CHILD } from '../../../config/impliedSkills';
+import { provenBy, USED_THROUGH } from '../../../config/impliedSkills';
+import { usedThoughOnlyListed } from './corroborate';
+import { bestClueLine, CLUES_WHEN_LISTED, CLUES_WHEN_UNNAMED } from './clues';
 import { SHOWN_BY } from '../knowledge/taxonomy/engineeringPack';
 import { SKILL_BY_ID } from '../knowledge/taxonomy';
 import type { EvidenceLevel, RequirementRow, ScoredTag } from './types';
@@ -55,6 +57,9 @@ export function fixFor(level: EvidenceLevel, tag: ScoredTag, label: string): str
 
 const PLACE_OF: Record<LineKind, string> = { work: 'experience', project: 'projects', listed: 'skills' };
 
+/** Every work and project line, whether or not it names a skill; kept beside the index made from the same resume. */
+const DONE_LINES = new WeakMap<ReadonlyMap<string, DirectMention[]>, DirectMention[]>();
+
 const FAULT_TRACING = 'root_cause_analysis';
 
 /** Every resume line that names a taxonomy skill directly, keyed by skill id. */
@@ -62,6 +67,8 @@ export function indexResumeMentions(sections: ParsedSection[]): Map<string, Dire
   const out = new Map<string, DirectMention[]>();
   const unclear = new Map<string, DirectMention[]>();
   const lines = readResumeLines(sections);
+  const done: DirectMention[] = [];
+  DONE_LINES.set(out, done);
   const projects = new Map([...projectTexts(lines)].map(([block, text]) => [block, readProject(text)]));
   for (const { line, section, kind, block } of lines) {
     const found = scanSkillMentions(line, undefined, { keepBrandTails: true });
@@ -70,6 +77,7 @@ export function indexResumeMentions(sections: ParsedSection[]): Map<string, Dire
     const place = kind === kindOfSection(section) ? section : PLACE_OF[kind];
     const project = block === undefined ? undefined : projects.get(block);
     const claimOnly = Boolean(project?.claimOnly(line)) && !bareList;
+    if (kind !== 'listed' && !bareList && !claimOnly && !doneByOthers(line, 0, line.length)) done.push({ section: place, line, ...(project ? { depth: project.level } : {}) });
     for (const m of found) {
       const into = m.uncertain ? unclear : out;
       const list = into.get(m.skill.id) ?? [];
@@ -183,18 +191,45 @@ export function buildRequirementRows(
     seen.add(key);
 
     // A resume names SQL or DBMS through a named child ("MySQL"): D1, the only implied match that counts.
-    const namedIds = ids.flatMap((id) => [id, ...(NAMED_BY_CHILD[id] ?? [])]);
+    const namedIds = ids.flatMap((id) => [id, ...provenBy(id)]);
     const mentions = namedIds.flatMap((id) => mentionIndex.get(id) ?? []);
     // Work done in a specific tool or method shows the wider skill (a plate analysed in Abaqus is FEA).
     // Only use counts here: a tool that is merely listed says nothing about the wider skill.
     for (const id of ids) {
-      for (const child of SHOWN_BY.get(id) ?? []) {
+      for (const child of [...(SHOWN_BY.get(id) ?? []), ...(USED_THROUGH[id] ?? [])]) {
         for (const m of mentionIndex.get(child) ?? []) {
           if (!m.bareList && !m.claimOnly && !m.byOthers && levelOfSection(m.section) !== 'listed' && !isNotUsageOf(new Set([child]), m.line)) mentions.push(m);
         }
       }
     }
     const lv = levelForSkill(sr, mentions, bareLines, resumeLines);
+    // Python under Skills and a project that trained a model: the line that shows it is quoted, and marked unsure.
+    if (lv.level === 'listed') {
+      const shown = usedThoughOnlyListed(ids, mentionIndex);
+      if (shown) {
+        const name = SKILL_BY_ID.get(shown.id)?.canonical ?? sr.canonical;
+        Object.assign(lv, {
+          level: levelOfSection(shown.mention.section),
+          quote: shown.mention.line,
+          unsure: true,
+          advice: [{ kind: 'implied' as const, text: `You list ${name}, and this line looks like work done with it. Name ${name} in the line so a recruiter does not have to guess.` }],
+          ...(shown.mention.depth !== undefined && levelOfSection(shown.mention.section) === 'project' ? { projectDepth: shown.mention.depth } : {}),
+        });
+      }
+    }
+    // "The disk died and I restored last night's copy": backup work, told without the word.
+    if (lv.level === 'missing' || (lv.level === 'listed' && !lv.unsure)) {
+      const told = bestClueLine(ids, DONE_LINES.get(mentionIndex) ?? [], lv.level === 'listed' ? CLUES_WHEN_LISTED : CLUES_WHEN_UNNAMED);
+      if (told && !isNotUsageOf(new Set(ids), told.line)) {
+        Object.assign(lv, {
+          level: levelOfSection(told.section),
+          quote: told.line,
+          unsure: true,
+          advice: [{ kind: 'implied' as const, text: `This line looks like ${sr.canonical}, but it never says so. Name ${sr.canonical} in it, so a recruiter or a search finds it.` }],
+          ...(told.depth !== undefined && levelOfSection(told.section) === 'project' ? { projectDepth: told.depth } : {}),
+        });
+      }
+    }
     // "Kuberenetes", "Recruitement": named, with a slip any reader sees through.
     if (lv.level === 'missing') {
       const slips = misspelledMentions(ids, sections).filter((m) => !isNotUsageOf(new Set(ids), m.line));

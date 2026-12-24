@@ -13,7 +13,7 @@
 // ============================================================
 
 import { AI_PIPELINE } from '../../../config/aiPipeline';
-import { NAMED_BY_CHILD } from '../../../config/impliedSkills';
+import { provenBy } from '../../../config/impliedSkills';
 import { quoteAppearsIn, type AiExtraction, type AiJdRequirement } from '../../../lib/ai/extractionContract';
 import { scanAiSkillMentions, skillIdsFor, stemsOf, wordingCreditIds, wordingSupports } from '../engine/aiEvidenceMerge';
 import { ELIGIBILITY_LINE_REGEX, type TaggedLine } from '../engine/jdTagger';
@@ -106,7 +106,7 @@ function sharedStems(a: string, b: string): number {
 }
 
 const names = (id: string, line: string): boolean => {
-  const ok = new Set([id, ...(NAMED_BY_CHILD[id] ?? [])]);
+  const ok = new Set([id, ...provenBy(id)]);
   return scanAiSkillMentions(line).some((m) => ok.has(m.skill.id));
 };
 
