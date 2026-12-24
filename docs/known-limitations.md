@@ -1,31 +1,51 @@
-# HireFlow v4: Known Architectural Limitations
+# Known limitations
 
-An honest, transparent accounting of system boundaries, heuristics, platform constraints, and operating limitations.
+What HireFlow does not do, or does only within limits. Reviewed on 24 December 2026.
 
----
+## Scoring
 
-## 1. Local-Only Storage & Zero Cloud Sync
-- **No User Accounts or Server Database**: HireFlow does not have a backend user database, cloud sync, or multi-device account system. All profiles, scan histories, saved JDs, and feedback remain purely on the candidate's local browser device.
-- **Device & Browser Siloing**: Data created in Google Chrome on Desktop will not automatically appear in Safari on iPhone or another machine. Data portability is achieved manually via JSON export/import at `/data`.
-- **LocalStorage Capacity Constraints**: Browsers enforce an origin storage quota of approximately 5 MB to 10 MB for `localStorage`. HireFlow enforces strict collection caps (e.g. 60 scans, 40 JDs, 50 roles) to prevent quota exhaustion. When caps are reached, the user must export a backup or delete items.
+- **Not an employer's ATS.** The Fit score measures how clearly a resume shows what a job post asks for. It does not
+  reproduce Workday, Greenhouse, Lever or any other system, and it does not predict interviews or offers.
+- **Provisional model.** The V6 parameters (`src/features/ats/v6/params.ts`, `calibrated: false`) are starting values. They
+  have not yet been calibrated against decisions by human screeners.
+- **Uneven skill coverage.** Software and IT roles are covered best. When the engine cannot read enough of a post or resume
+  to score it fairly, the report says "Not scored" and gives the reason instead of a low number.
+- **Text only.** The engine judges what the resume says. It cannot confirm that a claim is true.
 
----
+## Reading resumes
 
-## 2. Deterministic Heuristics & Scoring Boundaries
-- **Unvalidated Third-Party ATS Emulation**: HireFlow's scoring algorithms reflect internal deterministic rubrics (weighting quantified metrics, strong action verbs, and keyword alignment). They **do not** predict with certainty what any third-party corporate Applicant Tracking System (such as Workday, Taleo, Greenhouse, or Lever) will decide.
-- **Zero Probability Guarantees**: HireFlow never produces "acceptance probability", "callback probability", or claims that "X% of resumes are auto-rejected". All scoring outputs are labeled as internal benchmark estimates.
-- **Preset Data Provenance**: The 7 Fresher Role Presets in `role-presets.json` are curated archetypes based on Indian fresher campus hiring patterns; they should be adjusted to specific job descriptions whenever an exact JD is available.
+- **Formats:** PDF, DOCX, TXT and MD, up to 5 MB. Only the first 25 pages of a PDF are read.
+- **Scanned PDFs are not supported.** There is no OCR; the person is asked to paste the text or upload a DOCX.
+- **Complex layouts can be misread.** Columns are detected, but floating boxes, graphics and unusual font encodings may
+  still change the reading order. Pasting the text avoids this.
 
----
+## AI reading
 
-## 3. Secure Context & Network Restrictions (P-13)
-- **Local Network (LAN) HTTP Limitations**:
-  - The W3C Service Worker API and Web Cryptography API (`crypto.subtle`) strictly require a Secure Context (`https://` or `http://localhost`).
-  - When testing on a physical smartphone over a local Wi-Fi IP address (e.g. `http://192.168.1.100:5173`), modern mobile browsers automatically disable Service Worker registration and `crypto.subtle`.
-  - **Graceful Degradation**: HireFlow handles this without throwing errors by falling back to FNV-1a 64-bit hashing and standard network requests, but offline PWA capabilities will not activate over plain HTTP on LAN.
+- **Limited capacity.** It runs on free tiers with daily limits per account and for the whole site. When no provider can
+  answer, the scan uses the rule engine alone and the report says so.
+- **Redacted text leaves the device.** Names, emails, phone numbers and links are removed first, but the rest of the resume
+  text is sent to the AI provider. Some free tiers may use requests to improve their products. People can switch AI
+  reading off. See [`AI_PIPELINE.md`](AI_PIPELINE.md).
 
----
+## Accounts and storage
 
-## 4. Parser & Layout Limitations
-- **Multi-Column & Complex PDF Layouts**: PDF text extraction is performed via client-side `pdfjs-dist`. Resumes with complex multi-column floating boxes, graphics, or non-standard font encodings may extract with non-linear word order. HireFlow provides a raw text editor and fallback paste mode to verify extracted text.
-- **File Upload Limits**: Client-side document parsers enforce maximum upload boundaries (`maxFileUploadMB: 5MB`, `maxPdfPages: 6 pages`) to prevent browser main-thread freezing.
+- **Sign-in is required** to scan a resume, score a role, use AI reading or save work. Google is the only sign-in method.
+- **Saving needs a connection.** The app shell opens offline, but saved work lives in the account and syncs only online.
+- **Local limits:** up to 60 scans in the scan history and 40 job descriptions in the library
+  (`src/config/limits.ts`). At the limit, older items must be deleted first; nothing is dropped silently.
+
+## Data
+
+- **Company data is not fully audited.** Profiles that have not been checked against sources are marked `legacy_unaudited`.
+  The current split is in `src/data/meta.generated.ts`.
+- **Openings are a daily snapshot.** They come from public job boards, so a role can close between two syncs. Employers
+  without a supported public board show campus programs or representative role profiles instead.
+- **Pay figures are estimates** from public and crowdsourced reports. Actual offers vary.
+- **Calculator results are estimates,** not tax or legal advice. Rules that could not be confirmed on an official page are
+  marked in the calculator.
+- **Some link checks are blocked.** Sites that refuse automated checks are reported as blocked, not as broken.
+
+## Development
+
+- Service workers and Web Crypto need HTTPS or `localhost`. On a phone opened through a local network address, offline
+  support stays off and text hashing falls back to FNV-1a.

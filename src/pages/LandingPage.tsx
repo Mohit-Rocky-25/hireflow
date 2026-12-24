@@ -258,7 +258,7 @@ function DesktopLanding() {
         </div>
       </section>
 
-      {/* ── 3. The story below the employers: problem, how it works, sample report, promises, tools, FAQ ── */}
+      {/* ── 3. The story below the employers: problem, how it works, sample report, promises, audiences, FAQ ── */}
       <LandingStory variant="classic" />
 
       {/* ── 7. Minimal Footer ── */}
