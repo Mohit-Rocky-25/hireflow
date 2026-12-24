@@ -131,13 +131,13 @@
    "jd": "ml",
    "text": "Meera Nair\nmeera@example.com\nExperience\nMachine Learning Engineer, Lingua AI, 2023 - Present\n- Fine-tuned transformer models in PyTorch for Hindi and Tamil text classification, F1 from 0.78 to 0.88\n- Served models with FastAPI on AWS SageMaker at 120 requests per second\n- Built a retrieval augmented generation pipeline over 90,000 support articles\nEducation\nM.Tech Artificial Intelligence, IIT Madras, 2023\nSkills\nPython, PyTorch, Hugging Face, scikit-learn, NLP, LLMs, FastAPI, SageMaker",
    "expected": {
-    "Python": "listed",
+    "Python": "work",
     "PyTorch": "work",
     "Natural Language": "work",
     "FastAPI": "work",
     "AWS": "work",
     "Kubernetes": "missing",
-    "LLM|Large Language": "listed"
+    "LLM|Large Language": "work"
    }
   },
   {
@@ -267,7 +267,7 @@
     "Figma": "work",
     "research": "work",
     "Design System": "work",
-    "Prototyp": "listed",
+    "Prototyp": "work",
     "HTML": "missing"
    }
   },
@@ -290,7 +290,7 @@
    "jd": "t_sde2",
    "text": "PRIYANSHU TIWARI\npriyanshu@example.com | github.com/priyanshu\nCareer Objective\nTo work in a growing company where I can improve my skills.\nAcademic Details\nB.Tech (ECE), KIIT University, 2021 - 2025, 7.9 CGPA\nClass XII, CBSE, 88%\nAcademic Projects\nSmart Attendance System (Team of 4)\nRole: Backend. Tech used: Django, PostgreSQL, OpenCV\nWrote the face matching endpoint and the attendance tables. Reduced marking time from 10 minutes to 1 minute per class.\nWeather App\nTech used: JavaScript, HTML, CSS\nFetches live weather from a public API and shows a 5 day forecast.\nTechnical Proficiency\nPython, C++, JavaScript, HTML, CSS, Django, PostgreSQL, Git, GitHub\nTrainings\nAWS Cloud Practitioner training, Internshala, 2024\nHobbies\nCricket, sketching",
    "expected": {
-    "Python": "listed",
+    "Python": "project",
     "Django": "project",
     "PostgreSQL": "project",
     "JavaScript": "project",
@@ -324,8 +324,8 @@
     "Airflow": "work",
     "Snowflake": "work",
     "dbt": "work",
-    "SQL": "listed",
-    "Python": "listed",
+    "SQL": "work",
+    "Python": "work",
     "Kafka": "missing",
     "Databricks": "work"
    }
@@ -387,7 +387,7 @@
    "expected": {
     "React": "work",
     "Tailwind": "work",
-    "JavaScript": "listed",
+    "JavaScript": "work",
     "PHP": "work",
     "TypeScript": "missing",
     "Angular": "missing"
@@ -442,7 +442,7 @@
     "Swift": "work",
     "SwiftUI": "work",
     "Kotlin": "missing",
-    "Git": "listed"
+    "Git": "work"
    }
   },
   {
@@ -531,7 +531,7 @@
    "text": "HARPREET SINGH\nharpreet@example.com\nWORK EXPERIENCE\nNetwork Engineer, Airlink, 2019 - Present\n- Configured Cisco routers and switches for 60 branches\n- Managed Fortinet firewall rules and VPN for 1,200 users\nEDUCATION\nB.Tech ECE, 2019\nCERTIFICATIONS\nCCNA\nSKILLS\nCisco, TCP/IP, OSPF, BGP, Fortinet, Wireshark, Linux",
    "expected": {
     "Cisco": "work",
-    "TCP/IP": "listed",
+    "TCP/IP": "work",
     "Linux": "listed",
     "Python": "missing",
     "AWS": "missing",
@@ -544,7 +544,7 @@
    "text": "Ishita Rao | ishita@example.com | +91 98888 77777\nMobile developer. 2 years.\nWork\nFlutter Developer at Greenbasket [Jun 2023 - Present]\n> Shipped a grocery app in Flutter to 30,000 users\n> Added push alerts with Firebase Cloud Messaging\n> Connected the app to 14 REST APIs\nStudies\nB.Sc CS, 2023\nKnow-how\nFlutter, Dart, Firebase, Bloc, Git",
    "expected": {
     "Flutter": "work",
-    "Dart": "listed",
+    "Dart": "work",
     "Firebase": "work",
     "REST": "work",
     "Kotlin": "missing",

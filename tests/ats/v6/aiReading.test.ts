@@ -183,6 +183,7 @@ Requirements
     const real = scan(`${own}\n- Moved nightly reports to Airflow and cut run time from 3 hours to 20 minutes\n\nSKILLS\nPython, SQL, Airflow, Spark, Snowflake`, jd);
     expect(real.copiedLines).toBeUndefined();
     expect(row(real, /airflow/i)?.level).toBe('work');
-    expect(row(real, /python/i)?.level).toBe('listed');
+    // Airflow pipelines are written in Python (owner decision, 24 Dec 2026).
+    expect(row(real, /python/i)?.level).toBe('work');
   });
 });

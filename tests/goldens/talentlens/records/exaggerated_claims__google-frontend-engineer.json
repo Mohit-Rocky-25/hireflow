@@ -1,7 +1,7 @@
 {
   "resumeId": "exaggerated_claims",
   "roleId": "google-frontend-engineer",
-  "score": 0,
+  "score": 11,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -52,9 +52,9 @@
         "React",
         "TypeScript"
       ],
-      "beforeScore": 0,
-      "afterScore": 4,
-      "delta": 4
+      "beforeScore": 11,
+      "afterScore": 33,
+      "delta": 22
     }
   ],
   "first3Rewrites": [

@@ -90,17 +90,17 @@
         "Concurrency"
       ],
       "beforeScore": 7,
-      "afterScore": 12,
-      "delta": 5
+      "afterScore": 24,
+      "delta": 17
     },
     {
       "skills": [
         "React",
         "TypeScript"
       ],
-      "beforeScore": 12,
-      "afterScore": 15,
-      "delta": 3
+      "beforeScore": 24,
+      "afterScore": 29,
+      "delta": 5
     }
   ],
   "first3Rewrites": [

@@ -79,20 +79,12 @@
         "Concurrency"
       ],
       "beforeScore": 10,
-      "afterScore": 10,
-      "delta": 0
-    },
-    {
-      "skills": [
-        "Java"
-      ],
-      "beforeScore": 10,
       "afterScore": 12,
       "delta": 2
     },
     {
       "skills": [
-        "React"
+        "Java"
       ],
       "beforeScore": 12,
       "afterScore": 15,
@@ -100,18 +92,26 @@
     },
     {
       "skills": [
-        "AWS"
+        "React"
       ],
       "beforeScore": 15,
-      "afterScore": 15,
+      "afterScore": 17,
+      "delta": 2
+    },
+    {
+      "skills": [
+        "AWS"
+      ],
+      "beforeScore": 17,
+      "afterScore": 17,
       "delta": 0
     },
     {
       "skills": [
         "DevOps & CI/CD"
       ],
-      "beforeScore": 15,
-      "afterScore": 15,
+      "beforeScore": 17,
+      "afterScore": 17,
       "delta": 0
     }
   ],

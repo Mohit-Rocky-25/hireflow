@@ -77,23 +77,23 @@
         "Concurrency"
       ],
       "beforeScore": 5,
-      "afterScore": 12,
-      "delta": 7
+      "afterScore": 17,
+      "delta": 12
     },
     {
       "skills": [
         "AWS"
       ],
-      "beforeScore": 12,
-      "afterScore": 12,
+      "beforeScore": 17,
+      "afterScore": 17,
       "delta": 0
     },
     {
       "skills": [
         "DevOps & CI/CD"
       ],
-      "beforeScore": 12,
-      "afterScore": 12,
+      "beforeScore": 17,
+      "afterScore": 17,
       "delta": 0
     }
   ],

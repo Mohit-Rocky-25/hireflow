@@ -1,8 +1,8 @@
 {
   "resumeId": "ece_student",
   "roleId": "hcltech-embedded-c-c-developer",
-  "score": 32,
-  "band": "Not Ready",
+  "score": 35,
+  "band": "Developing",
   "perSkill": [
     {
       "id": "systemdesign",
@@ -51,16 +51,16 @@
       "skills": [
         "System Design"
       ],
-      "beforeScore": 32,
-      "afterScore": 37,
+      "beforeScore": 35,
+      "afterScore": 40,
       "delta": 5
     },
     {
       "skills": [
         "Databases & SQL"
       ],
-      "beforeScore": 37,
-      "afterScore": 37,
+      "beforeScore": 40,
+      "afterScore": 40,
       "delta": 0
     }
   ],

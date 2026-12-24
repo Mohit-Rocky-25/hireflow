@@ -18953,8 +18953,8 @@
         "bestFitRoles": [
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
-            "fitStatus": "Low current fit · Grade D · Required shown 5/10",
-            "score": 27
+            "fitStatus": "Low current fit · Grade D · Required shown 6/10",
+            "score": 35
           }
         ],
         "strongestEvidence": [
@@ -18968,10 +18968,10 @@
           "JavaScript"
         ],
         "missingCompetencies": [
-          "JavaScript",
           "Testing Library",
           "Caching Strategies",
-          "RESTful APIs"
+          "RESTful APIs",
+          "GraphQL"
         ],
         "bestFitCompanyGroups": [
           "Early Career & Incubator Programs"
@@ -18979,8 +18979,8 @@
         "mainRisk": "Seniority shortfall: 0m qualifying experience vs 12m required",
         "threeNextActions": [
           "Your resume suggests Caching Strategies but never names it. Name it in the bullet where you used it.",
-          "Only listed. Add one work or project bullet that shows where you used CSS3.",
-          "JavaScript is missing. If you have used it, add a bullet that shows where; if not, plan a small project that uses it."
+          "Testing Library is missing. If you have used it, add a bullet that shows where; if not, plan a small project that uses it.",
+          "RESTful APIs is missing. If you have used it, add a bullet that shows where; if not, plan a small project that uses it."
         ]
       },
       "audit": {
@@ -20345,9 +20345,9 @@
         "modelVersion": "6.0.0-start",
         "calibrated": false,
         "fit": {
-          "value": 27,
-          "low": 24,
-          "high": 34,
+          "value": 35,
+          "low": 35,
+          "high": 38,
           "grade": "D",
           "notEligible": true,
           "withheld": false,
@@ -20355,16 +20355,16 @@
         },
         "guidance": "Significant gaps to address",
         "quality": {
-          "value": 83,
-          "low": 83,
-          "high": 83
+          "value": 85,
+          "low": 85,
+          "high": 85
         },
         "counts": {
           "required": {
             "work": 0,
-            "project": 4,
-            "listed": 1,
-            "missing": 5,
+            "project": 6,
+            "listed": 0,
+            "missing": 4,
             "contradicted": 0
           },
           "preferred": {
@@ -20464,12 +20464,13 @@
               "javascript"
             ],
             "label": "JavaScript",
-            "level": "missing",
-            "resumeQuote": null,
+            "level": "project",
+            "resumeQuote": "HireFlow Resume Analyzer | TypeScript, React 19, Tailwind CSS",
             "source": "rules",
+            "projectDepth": 1.0285442084136562,
             "unsure": false,
             "advice": [],
-            "fix": "Not on your resume. If you have used JavaScript, add a bullet that shows where; if not, plan a small project that uses it."
+            "fix": null
           },
           {
             "id": "required:css",
@@ -20479,12 +20480,13 @@
               "css"
             ],
             "label": "CSS3",
-            "level": "listed",
-            "resumeQuote": "Frameworks & Libraries: Spring Boot, React, Next.js, Express, Tailwind CSS",
+            "level": "project",
+            "resumeQuote": "HireFlow Resume Analyzer | TypeScript, React 19, Tailwind CSS",
             "source": "rules",
-            "unsure": true,
+            "projectDepth": 1.0285442084136562,
+            "unsure": false,
             "advice": [],
-            "fix": "Only listed. Add one work or project bullet that shows where you used CSS3."
+            "fix": null
           },
           {
             "id": "required:react_testing_library|vitest",
@@ -20697,11 +20699,9 @@
             "id": "skills_used",
             "label": "Skills for this job that appear in a bullet",
             "kind": "ratio",
-            "score": 0.8333333333333334,
-            "detail": "5 of 6 are used in a work or project bullet.",
-            "examples": [
-              "CSS3"
-            ]
+            "score": 1,
+            "detail": "7 of 7 are used in a work or project bullet.",
+            "examples": []
           },
           {
             "id": "boilerplate",
@@ -20719,18 +20719,18 @@
             "rowId": "required:caching_strategies"
           },
           {
-            "rule": "use_it",
-            "text": "Only listed. Add one work or project bullet that shows where you used CSS3.",
-            "rowId": "required:css"
+            "rule": "build_it",
+            "text": "Testing Library is missing. If you have used it, add a bullet that shows where; if not, plan a small project that uses it.",
+            "rowId": "required:react_testing_library|vitest"
           },
           {
             "rule": "build_it",
-            "text": "JavaScript is missing. If you have used it, add a bullet that shows where; if not, plan a small project that uses it.",
-            "rowId": "required:javascript"
+            "text": "RESTful APIs is missing. If you have used it, add a bullet that shows where; if not, plan a small project that uses it.",
+            "rowId": "required:rest_apis"
           }
         ],
         "jdKind": "standard",
-        "summary": "Shows 5 of 10 Required items, 4 in work or projects; 1 only listed, 5 missing.",
+        "summary": "Shows 6 of 10 Required items, 6 in work or projects; 0 only listed, 4 missing.",
         "learning": {
           "items": [
             {
@@ -54939,7 +54939,7 @@
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
             "fitStatus": "Potential fit with evidence gaps · Grade C · Required shown 7/9",
-            "score": 44
+            "score": 47
           }
         ],
         "strongestEvidence": [
@@ -54966,7 +54966,7 @@
         "threeNextActions": [
           "Your resume suggests Caching Strategies but never names it. Name it in the bullet where you used it.",
           "Only listed. Add one work or project bullet that shows where you used DSA.",
-          "Only listed. Add one work or project bullet that shows where you used Git."
+          "Only listed. Add one work or project bullet that shows where you used Docker."
         ]
       },
       "audit": {
@@ -55774,9 +55774,9 @@
         "modelVersion": "6.0.0-start",
         "calibrated": false,
         "fit": {
-          "value": 44,
-          "low": 40,
-          "high": 52,
+          "value": 47,
+          "low": 43,
+          "high": 55,
           "grade": "C",
           "notEligible": false,
           "withheld": false,
@@ -55784,15 +55784,15 @@
         },
         "guidance": "Significant gaps to address",
         "quality": {
-          "value": 81,
-          "low": 81,
-          "high": 81
+          "value": 82,
+          "low": 82,
+          "high": 82
         },
         "counts": {
           "required": {
             "work": 2,
-            "project": 1,
-            "listed": 4,
+            "project": 2,
+            "listed": 3,
             "missing": 1,
             "contradicted": 0
           },
@@ -55914,12 +55914,13 @@
               "git"
             ],
             "label": "Git",
-            "level": "listed",
-            "resumeQuote": "Systems & Cloud: Docker, Kubernetes, Linux Internals, AWS (ECS, S3, RDS), Git",
+            "level": "project",
+            "resumeQuote": "Wrote comprehensive benchmark harness and integrated GitHub Actions CI pipeline with automated race detection.",
             "source": "rules",
+            "projectDepth": 1.1826457323416706,
             "unsure": false,
             "advice": [],
-            "fix": "Only listed. Add one work or project bullet that shows where you used Git."
+            "fix": null
           },
           {
             "id": "required:docker",
@@ -56057,11 +56058,10 @@
             "id": "skills_used",
             "label": "Skills for this job that appear in a bullet",
             "kind": "ratio",
-            "score": 0.4285714285714286,
-            "detail": "3 of 7 are used in a work or project bullet.",
+            "score": 0.5714285714285714,
+            "detail": "4 of 7 are used in a work or project bullet.",
             "examples": [
               "DSA",
-              "Git",
               "Docker",
               "Linux"
             ]
@@ -56088,12 +56088,12 @@
           },
           {
             "rule": "use_it",
-            "text": "Only listed. Add one work or project bullet that shows where you used Git.",
-            "rowId": "required:git"
+            "text": "Only listed. Add one work or project bullet that shows where you used Docker.",
+            "rowId": "required:docker"
           }
         ],
         "jdKind": "standard",
-        "summary": "Shows 7 of 8 Required items, 3 in work or projects; 4 only listed, 1 missing.",
+        "summary": "Shows 7 of 8 Required items, 4 in work or projects; 3 only listed, 1 missing.",
         "learning": {
           "items": [
             {

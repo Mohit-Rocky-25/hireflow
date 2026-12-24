@@ -1,8 +1,8 @@
 {
   "resumeId": "backend_3yoe",
   "roleId": "google-frontend-engineer",
-  "score": 47,
-  "band": "Developing",
+  "score": 54,
+  "band": "Moderate",
   "perSkill": [
     {
       "id": "react",
@@ -54,8 +54,8 @@
         "React",
         "TypeScript"
       ],
-      "beforeScore": 47,
-      "afterScore": 54,
+      "beforeScore": 54,
+      "afterScore": 61,
       "delta": 7
     }
   ],

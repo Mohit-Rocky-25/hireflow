@@ -1,7 +1,7 @@
 {
   "resumeId": "ece_student",
   "roleId": "tcs-systems-engineer-fresher",
-  "score": 24,
+  "score": 30,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -52,8 +52,8 @@
         "Java",
         "Databases & SQL"
       ],
-      "beforeScore": 24,
-      "afterScore": 33,
+      "beforeScore": 30,
+      "afterScore": 39,
       "delta": 9
     }
   ],

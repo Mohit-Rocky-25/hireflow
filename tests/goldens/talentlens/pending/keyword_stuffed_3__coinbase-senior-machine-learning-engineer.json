@@ -59,15 +59,15 @@
         "Machine Learning"
       ],
       "beforeScore": 4,
-      "afterScore": 17,
-      "delta": 13
+      "afterScore": 20,
+      "delta": 16
     },
     {
       "skills": [
         "Application Security"
       ],
-      "beforeScore": 17,
-      "afterScore": 18,
+      "beforeScore": 20,
+      "afterScore": 21,
       "delta": 1
     }
   ],

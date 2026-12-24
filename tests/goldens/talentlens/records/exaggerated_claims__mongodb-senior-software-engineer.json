@@ -1,7 +1,7 @@
 {
   "resumeId": "exaggerated_claims",
   "roleId": "mongodb-senior-software-engineer",
-  "score": 0,
+  "score": 7,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -86,18 +86,34 @@
         "Databases & SQL",
         "Concurrency"
       ],
-      "beforeScore": 0,
-      "afterScore": 4,
-      "delta": 4
+      "beforeScore": 7,
+      "afterScore": 29,
+      "delta": 22
     },
     {
       "skills": [
         "React",
         "TypeScript"
       ],
-      "beforeScore": 4,
-      "afterScore": 8,
-      "delta": 4
+      "beforeScore": 29,
+      "afterScore": 36,
+      "delta": 7
+    },
+    {
+      "skills": [
+        "AWS"
+      ],
+      "beforeScore": 36,
+      "afterScore": 36,
+      "delta": 0
+    },
+    {
+      "skills": [
+        "DevOps & CI/CD"
+      ],
+      "beforeScore": 36,
+      "afterScore": 36,
+      "delta": 0
     }
   ],
   "first3Rewrites": [

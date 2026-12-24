@@ -1,7 +1,7 @@
 {
   "resumeId": "mechanical_switcher",
   "roleId": "mongodb-senior-software-engineer",
-  "score": 16,
+  "score": 18,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -80,24 +80,24 @@
         "TypeScript",
         "Concurrency"
       ],
-      "beforeScore": 16,
-      "afterScore": 16,
+      "beforeScore": 18,
+      "afterScore": 18,
       "delta": 0
     },
     {
       "skills": [
         "Java"
       ],
-      "beforeScore": 16,
-      "afterScore": 18,
+      "beforeScore": 18,
+      "afterScore": 20,
       "delta": 2
     },
     {
       "skills": [
         "DevOps & CI/CD"
       ],
-      "beforeScore": 18,
-      "afterScore": 18,
+      "beforeScore": 20,
+      "afterScore": 20,
       "delta": 0
     }
   ],

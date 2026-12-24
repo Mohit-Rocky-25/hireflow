@@ -1,7 +1,7 @@
 {
   "resumeId": "ml_student",
   "roleId": "hcltech-embedded-c-c-developer",
-  "score": 10,
+  "score": 19,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -51,16 +51,16 @@
       "skills": [
         "System Design"
       ],
-      "beforeScore": 10,
-      "afterScore": 15,
+      "beforeScore": 19,
+      "afterScore": 24,
       "delta": 5
     },
     {
       "skills": [
         "Databases & SQL"
       ],
-      "beforeScore": 15,
-      "afterScore": 15,
+      "beforeScore": 24,
+      "afterScore": 24,
       "delta": 0
     }
   ],

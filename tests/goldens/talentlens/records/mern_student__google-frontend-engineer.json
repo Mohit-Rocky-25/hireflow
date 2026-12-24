@@ -1,7 +1,7 @@
 {
   "resumeId": "mern_student",
   "roleId": "google-frontend-engineer",
-  "score": 22,
+  "score": 25,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -52,8 +52,8 @@
       "skills": [
         "TypeScript"
       ],
-      "beforeScore": 22,
-      "afterScore": 22,
+      "beforeScore": 25,
+      "afterScore": 25,
       "delta": 0
     }
   ],

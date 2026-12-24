@@ -1,7 +1,7 @@
 {
   "resumeId": "ml_student",
   "roleId": "tac_security-full-stack-developer-security-saas",
-  "score": 3,
+  "score": 10,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -53,16 +53,16 @@
         "TypeScript",
         "Node.js"
       ],
-      "beforeScore": 3,
-      "afterScore": 10,
-      "delta": 7
+      "beforeScore": 10,
+      "afterScore": 16,
+      "delta": 6
     },
     {
       "skills": [
         "React"
       ],
-      "beforeScore": 10,
-      "afterScore": 14,
+      "beforeScore": 16,
+      "afterScore": 20,
       "delta": 4
     }
   ],

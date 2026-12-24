@@ -1,7 +1,7 @@
 {
   "resumeId": "ml_student",
   "roleId": "okta-solutions-engineer-okta",
-  "score": 8,
+  "score": 16,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -57,24 +57,24 @@
       "skills": [
         "AWS"
       ],
-      "beforeScore": 8,
-      "afterScore": 12,
+      "beforeScore": 16,
+      "afterScore": 20,
       "delta": 4
     },
     {
       "skills": [
         "System Design"
       ],
-      "beforeScore": 12,
-      "afterScore": 12,
+      "beforeScore": 20,
+      "afterScore": 20,
       "delta": 0
     },
     {
       "skills": [
         "Application Security"
       ],
-      "beforeScore": 12,
-      "afterScore": 12,
+      "beforeScore": 20,
+      "afterScore": 20,
       "delta": 0
     }
   ],

@@ -1,7 +1,7 @@
 {
   "resumeId": "frontend_only",
   "roleId": "mongodb-senior-software-engineer",
-  "score": 10,
+  "score": 14,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -80,24 +80,24 @@
         "Databases & SQL",
         "Concurrency"
       ],
-      "beforeScore": 10,
-      "afterScore": 15,
-      "delta": 5
+      "beforeScore": 14,
+      "afterScore": 22,
+      "delta": 8
     },
     {
       "skills": [
         "AWS"
       ],
-      "beforeScore": 15,
-      "afterScore": 15,
+      "beforeScore": 22,
+      "afterScore": 22,
       "delta": 0
     },
     {
       "skills": [
         "DevOps & CI/CD"
       ],
-      "beforeScore": 15,
-      "afterScore": 15,
+      "beforeScore": 22,
+      "afterScore": 22,
       "delta": 0
     }
   ],

@@ -1,7 +1,7 @@
 {
   "resumeId": "ml_student",
   "roleId": "tcs-systems-engineer-fresher",
-  "score": 9,
+  "score": 25,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -59,17 +59,17 @@
         "Java",
         "Databases & SQL"
       ],
-      "beforeScore": 9,
-      "afterScore": 18,
-      "delta": 9
+      "beforeScore": 25,
+      "afterScore": 33,
+      "delta": 8
     },
     {
       "skills": [
         "DSA"
       ],
-      "beforeScore": 18,
-      "afterScore": 26,
-      "delta": 8
+      "beforeScore": 33,
+      "afterScore": 42,
+      "delta": 9
     }
   ],
   "first3Rewrites": [
