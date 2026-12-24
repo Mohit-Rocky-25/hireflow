@@ -338,7 +338,7 @@ function SampleReport({ v }: { v: Variant }) {
               </Stagger>
             </div>
             <figcaption className={`${s.muted} mt-3`}>
-              Fictional candidate, real HireFlow output (rules only, provisional V6 Fit score): shows 4 of 6 Required items. Shortened for this page.
+              Fictional candidate, real HireFlow output (rules only, provisional V6 Fit score): shows 6 of 6 Required items. Shortened for this page.
             </figcaption>
           </motion.figure>
         </div>

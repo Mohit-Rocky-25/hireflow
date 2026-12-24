@@ -173,6 +173,7 @@ describe('landing page sample report', () => {
     const landing = fs.readFileSync(path.resolve(__dirname, '../../../src/features/landing/LandingStory.tsx'), 'utf8');
     expect(landing).toContain('<CountUp value={91}');
     expect(landing).toContain('Grade A');
+    expect(landing).toContain('shows 6 of 6 Required items');
   });
 });
 
