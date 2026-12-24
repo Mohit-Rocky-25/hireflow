@@ -150,7 +150,8 @@ export function doneByOthers(line: string, start: number, end: number): boolean 
   const stops = ['. ', '; ', ', '].map((x) => line.indexOf(x, end)).filter((i) => i >= 0);
   const clause = line.slice(from, stops.length ? Math.min(...stops) : line.length);
   if (/\b(?:with|helped|along\s+with)\s+(?:my|our|the|a)\b/i.test(clause)) return false;
-  return BY_OTHERS.test(clause) || ONLY_WATCHED.test(clause);
+  // "Watched the sessions and made a chat app": the second half is the candidate's own.
+  return BY_OTHERS.test(clause) || (ONLY_WATCHED.test(clause) && !/\band\s+(?:then\s+)?(?:made|built|wrote|did|repaired|fixed|tested)\b/i.test(clause.slice(0, Math.max(0, end - from))));
 }
 
 /** A before and after, or a count that was checked: a result, whether or not it is a percentage. */

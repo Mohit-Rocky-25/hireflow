@@ -47,7 +47,10 @@ const WORK_LABEL = new RegExp(
 const JOB_TITLE =
   /\b(?:engineer|developer|programmer|analyst|manager|consultant|administrator|architect|designer|draughtsman|draftsman|scientist|chemist|tester|intern|trainee|apprentice|associate|assistant|executive|officer|lead(?:er)?|specialist|technician|mechanic|fitter|welder|electrician|machinist|turner|operator|supervisor|foreman|surveyor|inspector|planner|coordinator|clerk|researcher|fellow|teacher|tutor|helper|contractor|in[\s-]charge|guide|driver|derrickman|roustabout|welder|coder|freelancer|support)\b/i;
 const SPAN_OF_TIME =
-  /(?:\b(?:19|20)\d{2}|'\d{2})\s*(?:[-\u2013\u2014]|to|till)\s*(?:[a-z]{3,9}\.?\s*)?(?:(?:19|20)\d{2}|'\d{2}|present|current|now|date|today|ongoing)\b|\b(?:since|from)\s+(?:[a-z]{3,9}\.?\s+)?(?:19|20)\d{2}\b|\b(?:\d+(?:\.\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|twelve)\s*\+?\s*(?:years?|yrs?|months?|weeks?)\b/i;
+  /(?:\b(?:19|20)\d{2}|'\d{2})\s*(?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s*)?(?:[-\u2013\u2014]|to|till)\s*(?:[a-z]{3,9}\.?\s*)?(?:(?:19|20)\d{2}|'\d{2}|present|current|now|date|today|ongoing)\b|\b(?:since|from)\s+(?:[a-z]{3,9}\.?\s+)?(?:19|20)\d{2}\b|\b(?:\d+(?:\.\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|twelve)\s*\+?\s*(?:years?|yrs?|months?|weeks?)\b/i;
+const DATED_SPAN = /\b(?:19|20)\d{2}\b[^,;]{0,20}\b(?:to|till|present|now|current|(?:19|20)\d{2})\b/i;
+/** "project php school site, ...", "Snow road status app, Flutter. Net was off for 9 days...": a project told in one line. */
+const PROJECT_IN_A_LINE = /^(?:(?:my\s+|own\s+)?project\s+\w|(?:[\w'&-]+\s+){1,5}(?:app|website|site|project|model|robot|bot|game|dashboard|predictor)\b(?=\s*[,.:]|\s+(?:for|with|to|of|in|on|using)\b))/i;
 const DEGREE =
   /\b(?:b\.?\s?tech|b\.?\s?e\b|m\.?\s?tech|bachelor|master\s+of|b\.?\s?sc|m\.?\s?sc|bca|mca|mba|b\.?\s?com|diploma|cgpa|sgpa|hsc|ssc|class\s+(?:10|12|x|xii)|10th|12th|percent(?:age)?\s+in|(?:state|central|cbse|icse|secondary|intermediate|hsc|ssc)\s+board|board\s+(?:exams?|of\s+(?:secondary|intermediate|technical|school)))\b/i;
 /** Wants, plans and introductions say nothing about what was done. */
@@ -137,6 +140,7 @@ export function readResumeLines(sections: ParsedSection[]): ReadLine[] {
         push('listed');
         continue;
       }
+      if (alone && /^outside\s+(?:of\s+)?(?:work|office)$/i.test(line)) { now = 'project'; push('listed'); continue; }
       if (PROJECT_LABEL.test(line) || (!trusted && YEAR_LABEL.test(line))) {
         if (named === 'work' && !STUDENT_PROJECT.test(line)) { push(now); continue; }
         now = 'project';
@@ -157,16 +161,23 @@ export function readResumeLines(sections: ParsedSection[]): ReadLine[] {
         continue;
       }
       // Tools listed under a job or a project with nothing said about them are still only a list.
-      if (trusted) { push(!STACK_LABEL.test(line) && !/^[A-Z][^|:,]{2,60}\s*[|:]/.test(line) && looksLikeList(line) && line.split(/[,|]/).length >= 4 && !(JOB_TITLE.test(line) && SPAN_OF_TIME.test(line)) && !saysWhatWasDone(line) ? 'listed' : now); continue; }
+      if (trusted) { push(!STACK_LABEL.test(line) && !/^[A-Z][^|:,]{2,60}\s*[|:]/.test(line) && looksLikeList(line) && line.split(/[,|]/).length >= 4 && !(JOB_TITLE.test(line) && (SPAN_OF_TIME.test(line) || MONTHS_SPAN.test(line))) && !saysWhatWasDone(line) ? 'listed' : now); continue; }
 
       const student = /\bstudent\b|\bfresher\b/i.test(line);
       const jobLine =
         !isSkills && !isSummary && !NOT_DONE.test(line) && !student &&
         ((TITLE_WITH_TIME.test(line) && !/\bcourse\b/i.test(line)) || (WORK_WITH_TIME.test(line) && !STUDY.test(line.split('.')[0]) && !DEGREE.test(line)) || (JOB_TITLE.test(line) && SPAN_OF_TIME.test(line) && !DEGREE.test(line)) || (ORGANISATION.test(line) && MONTHS_SPAN.test(line)));
-      if (jobLine) {
+      // "Security engineer, hotel booking company, Panaji, 2022 to present" under a summary opens that job.
+      const jobInSummary = isSummary && line.length < 130 && line.split(',').length >= 3 && JOB_TITLE.test(line.split(',')[0]) && DATED_SPAN.test(line) && !NOT_DONE.test(line);
+      if (jobLine || jobInSummary) {
         now = 'work';
         looseWork ||= loose;
         push('work');
+        continue;
+      }
+      if (loose && !student && !NOT_DONE.test(line) && line.split(/\s+/).length >= 9 && PROJECT_IN_A_LINE.test(line)) {
+        run = 'project';
+        push('project');
         continue;
       }
       if (isShortHeading(raw, line)) {
