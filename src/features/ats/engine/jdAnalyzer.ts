@@ -205,10 +205,14 @@ function isColleagueMention(clause: string, start: number, end: number): boolean
   if (/^\s+(?:engineers?|engineering|scientists?|developers?|analysts?|designers?|researchers?|teams?|departments?|squads?|colleagues|representatives?|personnel|staff)\b/i.test(after)) {
     return withPeople.test(before) || /\bwork\s+of\b|\bteam\s+of\b|\bjoin\b/i.test(before);
   }
-  return /\b(?:groups|teams|departments|functions)\s+(?:such\s+as|like|including)\s+[^.;()]*$/i.test(before) || /^[^.;]{0,60}\b(?:teams|departments)\b/i.test(after) && withPeople.test(before);
+  return /\b(?:groups|teams|departments|(?:business|corporate|internal|other|cross|partner|support|company)[\s-]+functions)\s+(?:such\s+as|like|including)\s+[^.;()]*$/i.test(before) || /^[^.;]{0,60}\b(?:teams|departments)\b/i.test(after) && withPeople.test(before);
 }
 
 const LIST_BEFORE_BRACKET = /\b(?:clouds?|languages?|databases?|tools?|frameworks?|platforms?|librar(?:y|ies)|nosql|rdbms|warehous\w*|systems?|technolog(?:y|ies)|providers?|environments?|software|services?|stores?|brokers?|queues?|schedulers?|implementation|experience)\s*$/i;
+
+const LAST_EXAMPLE = /(?:^|[\s,/])(?:or|and|&)\s+(?!(?:another|any|other|similar|equivalent)\b)[^,]+(?=,)/i;
+/** "...such as lane keeping and cruise control, Python or MATLAB": the clause goes on after its examples. */
+const GOES_ON_AFTER_EXAMPLES = new RegExp(String.raw`\bsuch\s+as\s[^.;()]*?${LAST_EXAMPLE.source}`, 'i');
 
 /** Where a clause lists tools as examples of one need, so any of them answers it. */
 function exampleListSpans(clause: string): Array<{ start: number; end: number }> {
@@ -219,11 +223,13 @@ function exampleListSpans(clause: string): Array<{ start: number; end: number }>
     if (LIST_BEFORE_BRACKET.test(clause.slice(0, m.index))) spans.push({ start: m.index! + 1, end: m.index! + 1 + inner.length });
   }
   for (const m of clause.matchAll(/\b(?:such\s+as|like|e\.g\.?,?|for\s+example,?)\s+([^.;()]{5,160})/gi)) {
-    const list = m[1];
+    // "such as FastAPI, Django or Flask, SQL, Git": the examples end with the one after "or".
+    const last = LAST_EXAMPLE.exec(m[1]);
+    const list = last ? m[1].slice(0, last.index + last[0].length) : m[1];
     if (!/,|\/|\bor\b/i.test(list)) continue;
     // "...like Java, Python, and strong SQL skills": what follows "and" plus an adjective is its own need.
     const stop = list.search(/\s+(?:and|with|to|for|in)\s+(?:strong|good|solid|experience|knowledge|excellent|a|an|the|build|develop|manage|support)\b/i);
-    const start = m.index! + m[0].length - list.length;
+    const start = m.index! + m[0].length - m[1].length;
     if (!spans.some((s) => start < s.end && s.start < start + list.length)) spans.push({ start, end: start + (stop >= 0 ? stop : list.length) });
   }
   return spans;
@@ -249,7 +255,7 @@ function isDegreeSubject(clause: string, m: { start: number; skill: { id: string
 const PHYSICAL_ENOUGH = 2;
 const ENGINEERING_TRADES: ReadonlySet<string> = new Set([
   'quality_control', 'safety_compliance', 'lean_operations', 'civil_site', 'quantity_estimation', 'structural_design', 'surveying',
-  'electrical_design', 'electrical_maintenance', 'mechanical_maintenance', 'manufacturing_production', 'hvac', 'food_safety', 'auditing',
+  'electrical_design', 'electrical_maintenance', 'mechanical_maintenance', 'manufacturing_production', 'hvac', 'food_safety', 'auditing', 'training_development',
 ]);
 
 function keepProfessionalSkills<T extends { skillId: string; orAlternatives?: string[] }>(all: T[]): T[] {
@@ -693,7 +699,7 @@ function mapLevelToken(raw: string): 'entry' | 'mid' | 'senior' | 'lead' | undef
         const hasExplicitLogic =
           listSpans.length === 0 && (
           /\b(?:AND|OR)\b|&&|\|\|/.test(clauseForLogic) ||
-          /\b(?:such\s+as|at\s+least\s+one|one\s+of|any\s+of|either)\b/i.test(clauseForLogic));
+          (!GOES_ON_AFTER_EXAMPLES.test(clauseForLogic) && /\b(?:such\s+as|at\s+least\s+one|one\s+of|any\s+of|either)\b/i.test(clauseForLogic)));
         const ast = hasExplicitLogic ? parseLogicalRequirement(clauseForLogic) : null;
 
         // Case 1: Malformed parentheses / unparseable expression -> preserve unresolved state, never fabricate
