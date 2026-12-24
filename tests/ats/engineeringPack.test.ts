@@ -144,7 +144,7 @@ describe('labelled resumes and posts of 26 branches', () => {
         if (got === a.level) exact++;
       }
     }
-    expect(read).toBeGreaterThan(500);
+    expect(read / pairs.reduce((n, p) => n + p.answers.length, 0)).toBeGreaterThan(0.76);
     expect(shown / read).toBeGreaterThan(0.85);
     expect(exact / read).toBeGreaterThan(0.74);
   });

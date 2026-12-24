@@ -9,9 +9,10 @@ import { ALL_TAXONOMY_SKILLS, SKILL_BY_ID, verifyAmbiguityGuard } from '../knowl
 import { EVERYDAY_NAMES } from '../../../config/everydayNames';
 import { PROFESSIONAL_SKILL_IDS } from '../knowledge/taxonomy/professionalSkills';
 import { PRACTICE_PHRASES } from '../../../config/practicePhrases';
-import { ENGINEERING_PHRASES } from '../../../config/engineeringPhrases';
+import { ENGINEERING_PHRASES, TOLD_ON_RESUMES } from '../../../config/engineeringPhrases';
 
 const ALL_PHRASES = [...PRACTICE_PHRASES.map((p) => ({ ...p, wide: false })), ...ENGINEERING_PHRASES.map((p) => ({ ...p, wide: true }))];
+const RESUME_PHRASES = [...ALL_PHRASES, ...TOLD_ON_RESUMES.map((p) => ({ ...p, wide: true }))];
 import { isEverydayUse } from './everydayWords';
 import { namedAsTool } from './toolGrammar';
 import { dropRiskyNames, dropSoftwareSense, hasRiskyRule } from './riskyMeaning';
@@ -383,7 +384,8 @@ function scanClause(
     }
   }
   const wideMentions = new Set<SkillMention>();
-  for (const { id, re, wide } of ALL_PHRASES) {
+  // keepBrandTails marks a resume line.
+  for (const { id, re, wide } of opts.keepBrandTails ? RESUME_PHRASES : ALL_PHRASES) {
     const skill = SKILL_BY_ID.get(id);
     if (!skill) continue;
     for (const m of clause.matchAll(re)) {
@@ -601,7 +603,47 @@ export function groupMentionsByDisjunction(clause: string, allMentions: SkillMen
   // "SSIS, SQL, RESTful/SOAP APIs": a tight slash joins its two neighbours, not the whole comma list.
   let slashAfter = new Set<SkillMention>();
   let commaAfter = new Set<SkillMention>();
+  let orAfter = new Set<SkillMention>();
+  /**
+   * "Python, PyTorch or TensorFlow, computer vision, Git": the list goes on after "or", so only the tools
+   * around the "or" are a choice. Earlier names join them when "one of" opens the list or they are the
+   * same kind of thing ("C++, Java or Go, Git").
+   */
+  const flushMixed = (): boolean => {
+    // One name can stand for two entries (RabbitMQ is also a message queue): they stay together.
+    const either = (k: number) => orAfter.has(run[k]) || slashAfter.has(run[k]) || run[k + 1].start < run[k].end;
+    const firstOr = run.findIndex((m) => orAfter.has(m));
+    if (firstOr < 0 || run.slice(firstOr, -1).every((_, i) => either(firstOr + i))) return false;
+    const opened = anyOfIntro.test(clause.slice(Math.max(0, run[0].start - 30), run[0].start));
+    let k = 0;
+    const parts: SkillMention[][] = [];
+    while (k < run.length) {
+      let end = k;
+      while (end < run.length - 1 && either(end)) end++;
+      parts.push(run.slice(k, end + 1));
+      k = end + 1;
+    }
+    for (let i = 1; i < parts.length; i++) {
+      if (parts[i].length < 2 || !parts[i].some((m) => orAfter.has(m))) continue;
+      const kind = parts[i][0].skill.category;
+      const sameKind = parts[i].every((m) => m.skill.category === kind);
+      while (i > 0 && parts[i - 1].length === 1 && commaAfter.has(parts[i - 1][0]) && (opened || (sameKind && parts[i - 1][0].skill.category === kind))) {
+        parts.splice(i - 1, 2, [...parts[i - 1], ...parts[i]]);
+        i--;
+      }
+    }
+    for (const part of parts) {
+      const both = part.length === 2 && CONJUNCTIVE_SLASH_PAIRS.has(part.map((m) => m.skill.id).sort().join('|'));
+      if (part.length === 1 || both) part.forEach((m) => groups.push([m]));
+      else {
+        groups.push(part);
+        part.forEach((m) => hostsInOrGroups.add(m));
+      }
+    }
+    return true;
+  };
   const flush = () => {
+    if (flushMixed()) return;
     if (run.length > 2 && slashAfter.size > 0 && commaAfter.size > 0 && slashAfter.size + commaAfter.size === run.length - 1) {
       const parts: SkillMention[][] = [[run[0]]];
       for (let k = 1; k < run.length; k++) {
@@ -648,6 +690,7 @@ export function groupMentionsByDisjunction(clause: string, allMentions: SkillMen
       run.push(cur);
       if (gapNorm === '/') slashAfter.add(prev);
       if (gapNorm === ',') commaAfter.add(prev);
+      if (isOr && gapNorm !== '/') orAfter.add(prev);
       if (isOr) runHasOr = true;
       if (isAnd) runHasAnd = true;
     } else {
@@ -655,6 +698,7 @@ export function groupMentionsByDisjunction(clause: string, allMentions: SkillMen
       run = [cur];
       slashAfter = new Set();
       commaAfter = new Set();
+      orAfter = new Set();
       runHasOr = false;
       runHasAnd = false;
     }

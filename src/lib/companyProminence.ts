@@ -36,6 +36,9 @@ export const PROMINENCE_WEIGHTS = {
 
 const DEFAULT_TIER_WEIGHT = 0.4;
 
+/** From this many roles on, an employer is simply role-rich: the daily job sync must not reshuffle the first screens. */
+export const ROLE_RICH = 25;
+
 function roleCount(c: ProminenceInput): number {
   return Array.isArray(c.roles) ? c.roles.length : 0;
 }
@@ -48,22 +51,21 @@ function brandStem(name: string): string {
 
 /**
  * Returns a new array in default browse order. Companies with no roles to
- * explore always sit after those with roles. Ties fall back to name so the
+ * explore always sit after those with roles. Ties go to more roles, then to name, so the
  * order is deterministic.
  */
 export function orderByProminence<T extends ProminenceInput>(
   companies: readonly T[],
   hasRealLogo: (c: T) => boolean = () => false,
 ): T[] {
-  const maxRoles = Math.max(1, ...companies.map(roleCount));
-  const scale = Math.log1p(maxRoles);
+  const scale = Math.log1p(ROLE_RICH);
   const score = (c: T): number =>
     PROMINENCE_WEIGHTS.tier * (TIER_RECOGNITION[c.tier ?? ''] ?? DEFAULT_TIER_WEIGHT) +
-    PROMINENCE_WEIGHTS.roles * (Math.log1p(roleCount(c)) / scale) +
+    PROMINENCE_WEIGHTS.roles * (Math.log1p(Math.min(roleCount(c), ROLE_RICH)) / scale) +
     PROMINENCE_WEIGHTS.logo * (hasRealLogo(c) ? 1 : 0);
 
   const cmp = (a: Ranked<T>, b: Ranked<T>) =>
-    Number(a.empty) - Number(b.empty) || b.s - a.s || a.c.name.localeCompare(b.c.name);
+    Number(a.empty) - Number(b.empty) || b.s - a.s || roleCount(b.c) - roleCount(a.c) || a.c.name.localeCompare(b.c.name);
   const ranked = companies.map((c) => ({ c, s: score(c), empty: roleCount(c) === 0 })).sort(cmp);
 
   const seen = new Set<string>();

@@ -11,7 +11,7 @@ import { settleUncertain } from '../engine/riskyMeaning';
 import { isBareSkillList, isNotUsageOf, levelForSkill, levelOfSection, resumeLinesFor, type DirectMention } from './levels';
 import { PROFESSIONAL_SKILL_IDS } from '../knowledge/taxonomy/professionalSkills';
 import { kindOfSection, projectTexts, readResumeLines, type LineKind } from './lineContext';
-import { doneByOthers, readProject } from './substance';
+import { doneByOthers, readProject, tracesFault } from './substance';
 import { databaseRow } from './databases';
 import { misspelledMentions } from './spelling';
 import { NAMED_BY_CHILD } from '../../../config/impliedSkills';
@@ -55,6 +55,8 @@ export function fixFor(level: EvidenceLevel, tag: ScoredTag, label: string): str
 
 const PLACE_OF: Record<LineKind, string> = { work: 'experience', project: 'projects', listed: 'skills' };
 
+const FAULT_TRACING = 'root_cause_analysis';
+
 /** Every resume line that names a taxonomy skill directly, keyed by skill id. */
 export function indexResumeMentions(sections: ParsedSection[]): Map<string, DirectMention[]> {
   const out = new Map<string, DirectMention[]>();
@@ -82,6 +84,10 @@ export function indexResumeMentions(sections: ParsedSection[]): Map<string, Dire
         });
       }
       into.set(m.skill.id, list);
+    }
+    // Finding out why something fails is root cause analysis, whether or not the line calls it that.
+    if (kind !== 'listed' && !claimOnly && !found.some((m) => m.skill.id === FAULT_TRACING) && tracesFault(line)) {
+      out.set(FAULT_TRACING, [...(out.get(FAULT_TRACING) ?? []), { section: place, line, ...(project ? { depth: project.level } : {}) }]);
     }
   }
   // "SCR" alone could be two things: it counts when the resume names other skills of that branch.
