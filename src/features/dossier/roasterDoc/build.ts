@@ -32,6 +32,8 @@ import {
 } from '@/features/ats/v6/labels';
 import { skillLine } from '@/features/ats/v6/skillLine';
 import { roasterNotices } from '@/features/ats/components/v6/notices';
+import { FIRST_LOOK_NOTE, FIRST_LOOK_TITLE, firstLookFixes } from '@/features/ats/v6/firstLook';
+import { POST_TERM_LABEL } from '@/features/ats/v6/postTerms';
 import { AI_PRIORITY_LABEL, AI_STATUS_LABEL, aiPrivacyLine, aiReadIntro, aiRowsOf } from '@/features/ats/components/aiEvidenceText';
 import { EXAMPLE_LINE_NOTE, LEARNING_TITLE, importanceText, learnStatusText, learningIntro, learningStages } from '@/features/ats/components/learningStages';
 import { channelGuidance, currentRealityFactors, FACTOR_TEXT, GUIDANCE_SHOWN, REALITY_INTRO, REALITY_TITLE, type RealityFactorsState } from '@/components/common/realityFactors';
@@ -134,6 +136,15 @@ function fitSection(r: RoasterDocInput['result'], role: string): DocSection {
         cell(e.resumeQuote ? q(e.resumeQuote) : e.kind === 'years' ? 'See above' : 'Not stated', 'muted'),
         cell(ELIGIBILITY_STATUS_LABEL[e.status], e.status === 'pass' ? 'good' : e.status === 'check' ? 'warn' : 'bad'),
       ]),
+    });
+  }
+  if (v6.postTerms?.length) {
+    blocks.push(h('Other terms in the post (not scored)'));
+    blocks.push({
+      k: 'table',
+      head: ['Term', 'The post says', 'Your resume', 'What to do'],
+      widths: [0.14, 0.34, 0.22, 0.3],
+      rows: v6.postTerms.map((t) => [cell(POST_TERM_LABEL[t.kind], undefined, true), cell(q(t.jdQuote), 'muted'), cell(t.resumeQuote ? q(t.resumeQuote) : 'Not stated', t.resumeQuote ? undefined : 'muted'), cell(t.advice)]),
     });
   }
   if (v6.fit.notEligible) blocks.push(p('Your resume does not meet a condition the post states, so the grade is D. If the resume is wrong about this, fix it there first.', { tone: 'bad' }));
@@ -261,14 +272,26 @@ function readingSection(r: RoasterDocInput['result']): DocSection {
   return { id: 'reading', title: 'How we read your resume', blocks };
 }
 
+function firstLookBlocks(v6: RoasterReportV6): Block[] {
+  const fixes = firstLookFixes(v6.firstLook ?? []);
+  if (!fixes.length) return [];
+  return [
+    card(
+      label(`${FIRST_LOOK_TITLE} (not scored)`),
+      p(FIRST_LOOK_NOTE, { tone: 'muted' }),
+      ...list(fixes.map((e) => `${e.title}: ${e.moveUp ? `move "${e.moveUp}" to the top; it says more than "${e.first}".` : ''}${e.tooMany ? `${e.moveUp ? ' ' : ''}${e.lines} lines under one entry; keep the five that say most.` : ''}`))
+    ),
+  ];
+}
+
 function linesSection(v6: RoasterReportV6): DocSection | null {
   const rewrites = [...(v6.learning.rewrites ?? [])].sort((a, b) => a.score - b.score || (a.issues?.[0] ?? '').localeCompare(b.issues?.[0] ?? ''));
-  if (!rewrites.length) return null;
+  if (!rewrites.length && !firstLookFixes(v6.firstLook ?? []).length) return null;
   return {
     id: 'lines',
-    title: `Lines to make clearer (${rewrites.length})`,
+    title: rewrites.length ? `Lines to make clearer (${rewrites.length})` : FIRST_LOOK_TITLE,
     intro: 'Weakest first. Each draft keeps your words and leaves a blank for what the line does not say yet. Fill only what is true; a percentage is never needed.',
-    blocks: ((said) => rewrites.flatMap((rw) => rewriteBlocks(rw, said)))({ saidIssues: new Set<string>(), saidHints: new Set<string>() }),
+    blocks: [...firstLookBlocks(v6), ...((said) => rewrites.flatMap((rw) => rewriteBlocks(rw, said)))({ saidIssues: new Set<string>(), saidHints: new Set<string>() })],
   };
 }
 

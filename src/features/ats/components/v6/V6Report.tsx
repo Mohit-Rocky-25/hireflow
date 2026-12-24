@@ -30,6 +30,8 @@ import { CopyLine, RewriteCard } from '../RewriteCard';
 import { skillLine } from '../../v6/skillLine';
 import { MAX_QUESTIONS } from '../../v6/questions';
 import { V6_STYLES, type V6Variant } from './styles';
+import { firstLookFixes, FIRST_LOOK_NOTE, FIRST_LOOK_TITLE } from '../../v6/firstLook';
+import { POST_TERM_LABEL } from '../../v6/postTerms';
 
 interface BaseProps {
   report: RoasterReportV6;
@@ -247,6 +249,63 @@ export const V6FixFirst: React.FC<BaseProps> = ({ report, variant }) => {
           );
         })}
       </ol>
+    </section>
+  );
+};
+
+// ── The first look: the line a recruiter reads first under each entry (shown, not scored) ──
+export const V6FirstLook: React.FC<BaseProps> = ({ report, variant }) => {
+  const s = V6_STYLES[variant];
+  const fixes = firstLookFixes(report.firstLook ?? []);
+  if (fixes.length === 0) return null;
+  return (
+    <section className={s.card} data-testid="v6-first-look" aria-label={FIRST_LOOK_TITLE}>
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 className={s.title}>{FIRST_LOOK_TITLE}</h2>
+        <span className={s.muted}>Not scored</span>
+      </div>
+      <p className={s.muted}>{FIRST_LOOK_NOTE}</p>
+      <ul className="space-y-2">
+        {fixes.map((e) => (
+          <li key={e.title} className={`${s.inset} space-y-1.5`}>
+            <span className={s.heading}>{e.title}</span>
+            {e.moveUp && (
+              <>
+                <p className={s.body}>Move this line to the top:</p>
+                <p className={s.quote}>&ldquo;{e.moveUp}&rdquo;</p>
+                <p className={s.muted}>It is read before &ldquo;{e.first}&rdquo;, which says less.</p>
+              </>
+            )}
+            {e.tooMany && <p className={s.body}>{e.lines} lines under one entry: keep the {MANY_LINES_SHOWN} that say most, and cut the rest.</p>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+};
+const MANY_LINES_SHOWN = 5;
+
+// ── Terms the post states beyond skills (shown, not scored) ──
+export const V6PostTerms: React.FC<BaseProps> = ({ report, variant }) => {
+  const s = V6_STYLES[variant];
+  const terms = report.postTerms ?? [];
+  if (terms.length === 0) return null;
+  return (
+    <section className={s.card} data-testid="v6-post-terms" aria-label="Other terms in the post">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 className={s.title}>Other terms in the post</h2>
+        <span className={s.muted}>Not scored</span>
+      </div>
+      <ul className="space-y-2">
+        {terms.map((t) => (
+          <li key={t.kind} className={`${s.inset} space-y-1`}>
+            <span className={s.heading}>{POST_TERM_LABEL[t.kind]}</span>
+            <p className={s.muted}>The post says: &ldquo;{t.jdQuote}&rdquo;</p>
+            {t.resumeQuote && <p className={s.muted}>Your resume says: &ldquo;{t.resumeQuote}&rdquo;</p>}
+            <p className={s.body}>{t.advice}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 };

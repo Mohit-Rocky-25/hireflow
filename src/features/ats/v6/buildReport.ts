@@ -18,6 +18,8 @@ import { stepLevel } from './levels';
 import { findUnrecognizedTerms, unreadRequiredItems, unreadShare, type UnrecognizedTerm } from './unrecognized';
 import { skillLine } from './skillLine';
 import { rewriteWeakLines } from './rewrites';
+import { firstLook } from './firstLook';
+import { readPostTerms } from './postTerms';
 import { workBullets, aboutPerson, headingsOf } from './bulletProof';
 import { projectTexts, readResumeLines } from './lineContext';
 import { qualityChecks, qualityScore } from './quality';
@@ -414,6 +416,8 @@ export function buildRoasterReportV6(given: BuildReportInput): RoasterReportV6 {
     ...(copied.length > 0 ? { copiedLines: copied } : {}),
     questions,
     limits,
+    firstLook: firstLook(resumeLines),
+    postTerms: readPostTerms(input.jdText, input.resumeText ?? ''),
   };
 }
 

@@ -149,4 +149,8 @@ export interface RoasterReportV6 {
   /** Every open question about this resume, most useful first. */
   questions?: UseQuestion[];
   limits: string[];
+  /** The first line a recruiter reads under each job and project, and what to move up (shown, not scored). */
+  firstLook?: import('./firstLook').FirstLookEntry[];
+  /** Terms the post states beyond skills and eligibility: joining, shifts, travel (shown, not scored). */
+  postTerms?: import('./postTerms').PostTerm[];
 }
