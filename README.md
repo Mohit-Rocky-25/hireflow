@@ -94,7 +94,7 @@ flowchart LR
 5. **Evidence lock.** An AI quote counts only if it appears verbatim on a single resume line, the engine itself finds the skill in that line, and it is long enough to be meaningful. Anything else is dropped and reported.
 6. **V6 score.** Each requirement gets an evidence level — work (1.0), project (0.75), listed (0.35), missing (0) — and Fit is the weighted average: Required 70%, Preferred 20%, Duties 10%. Listed-only credit is capped so a long skills list cannot inflate the score. Grades: A ≥ 75, B ≥ 55, C ≥ 35, otherwise D; a failed eligibility check forces D.
 
-Model parameters live in one place (`V6_PARAMS`, model `6.0.0-start`) and change only with calibration results from
+Model parameters live in one place (`V6_PARAMS`, model `6.1.0-start`) and change only with calibration results from
 `scripts/v6/fit-params.ts` on a labelled set.
 
 ### Engine layers

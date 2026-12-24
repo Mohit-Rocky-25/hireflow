@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [4.1.0] - 2026-12-24
+
+### Changed
+- **Fit model `6.1.0-start`.** Years are read from the requirement only (never the company's age), trainee jobs count, related work counts, and only a large, certain gap forces grade D. Other gaps are shown beside the score.
+- **Work is judged by what the lines say, not the heading above them:** training, internship, apprenticeship and in-plant sections are read for every branch.
+- **Fresher roles** give strong projects more credit and names-only projects less.
+- **Resume quality** looks for any three of: what you did, how, size or place, a check, and what came of it. A percentage is a bonus, never a condition, and one with nothing behind it earns nothing.
+- **"Unsure" is now a Yes / No question** that updates the score. "Missing" reads "Not found".
+- **Rewrites** keep the person's own words and ask one question chosen for their field.
+- 57 skills added for healthcare, pharma, teaching, hotels, tax, insurance, trades and farming (1,080 in all).
+
+### Added
+- "Improve with AI" for one line, on click and signed in only. A version that adds a fact, tool or number the person did not give is dropped.
+- A 48-field test pack for headings, years and experience types.
+
+### Fixed
+- A bullet that a PDF breaks over two rows is read as one line in the quality score and rewrites.
+
+---
+
 ## [4.0.0] - 2026-12-16
 
 ### Changed

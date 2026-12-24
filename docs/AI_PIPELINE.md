@@ -141,6 +141,13 @@ All of these are server-side only. Never prefix them with `VITE_`. The server re
 prefixes (`src/server/ai/env.ts`); other secrets are never passed to the AI code. Keys are never
 logged or returned: logs and Redis use a 10-character SHA-256 fingerprint.
 
+## Improving one line
+
+"Improve with AI" on a rewrite card sends one resume line, the answer the person typed and the job title, nothing else, to
+the same endpoint and under the same sign-in and daily limits (`src/server/improveLineHandler.ts`). The reply may only rearrange
+those words: `addsNothing` in `src/lib/ai/improveLineContract.ts` drops any version that adds a tool, number or claim,
+on the server and again in the browser. It never changes a score.
+
 ## Checking your keys
 
 ```
