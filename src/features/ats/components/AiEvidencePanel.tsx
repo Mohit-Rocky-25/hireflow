@@ -17,10 +17,8 @@ export interface AiEvidencePanelProps {
   /** The scored requirement rows, to show exactly what the AI reading changed. */
   rows?: RequirementRow[];
   report?: EvidencePipelineReport;
-  useAiReading: boolean;
-  onToggleAiReading: (on: boolean) => void;
-  /** Re-run the scan, e.g. right after turning the AI reading on. */
-  onRescan?: () => void;
+  /** Scan again with AI, offered after a scan the person ran on the rule engine alone. */
+  onRescanWithAi?: () => void;
   /** Kept for callers; there is one design. */
   variant?: 'classic';
 }
@@ -60,7 +58,7 @@ const STYLES: Record<'classic', Styles> = {
   },
 };
 
-export const AiEvidencePanel: React.FC<AiEvidencePanelProps> = ({ report, rows = [], useAiReading, onToggleAiReading, onRescan }) => {
+export const AiEvidencePanel: React.FC<AiEvidencePanelProps> = ({ report, rows = [], onRescanWithAi }) => {
   const s = STYLES.classic;
   const usedAi = report?.mode === 'ai+rules';
   const { reworded, readByAi, other } = aiRowsOf(report, rows);
@@ -79,13 +77,9 @@ export const AiEvidencePanel: React.FC<AiEvidencePanelProps> = ({ report, rows =
             {aiPrivacyLine(report)}
           </p>
         </div>
-        <label className={`${s.chip} inline-flex items-center gap-2 cursor-pointer select-none`}>
-          <input type="checkbox" checked={useAiReading} onChange={(e) => onToggleAiReading(e.target.checked)} />
-          AI reading {useAiReading ? 'on' : 'off'} for next scan
-        </label>
-        {onRescan && useAiReading !== usedAi && (
-          <button type="button" onClick={onRescan} className={s.button}>
-            Scan again {useAiReading ? 'with' : 'without'} AI reading
+        {onRescanWithAi && !usedAi && (
+          <button type="button" onClick={onRescanWithAi} className={s.button}>
+            Scan again with AI
           </button>
         )}
       </div>

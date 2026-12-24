@@ -6,6 +6,8 @@ import { HireFlowMark } from '../../../components/brand/HireFlowLogo';
 import type { ExperienceLevel, TargetTier } from '../../ats/components/SegmentedSelectors';
 import { EXPERIENCE_LEVELS, TARGET_TIERS } from '../../ats/components/SegmentedSelectors';
 import { BottomSheet, CtaBar, DocumentSlot, Row } from '../ui';
+import type { AiReadingProps } from '../../ats/components/AiReadingToggle';
+import { AI_NOTICE, PAUSE_BODY, PAUSE_TITLE, RETRY_BUTTON, RULES_ONLY_BUTTON } from '../../ats/aiPause';
 
 const FILES = '.pdf,.docx,.txt,.md';
 
@@ -26,7 +28,8 @@ export interface CheckFormProps {
   level: ExperienceLevel;
   onTier: (t: TargetTier) => void;
   onLevel: (l: ExperienceLevel) => void;
-  ai?: { checked: boolean; onChange: (on: boolean) => void };
+  /** AI reads every scan; pause is set when the AI could not answer. */
+  ai?: AiReadingProps;
   canAnalyze: boolean;
   disabledReason?: string | null;
   onAnalyze: () => void;
@@ -75,17 +78,22 @@ export function CheckForm(p: CheckFormProps) {
         <Row icon={SlidersHorizontal} title="Employer and experience" sub={optionText} onClick={() => setOptions(true)} />
       </div>
 
-      {p.ai && (
-        <label className="hm-card" style={{ display: 'block', padding: 18 }}>
-          <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16 }}>
-            <span className="hm-row__title">Let AI read every line (recommended)</span>
-            <input type="checkbox" role="switch" className="sr-only" checked={p.ai.checked} onChange={(e) => p.ai!.onChange(e.target.checked)} aria-describedby="ai-reading-help" />
-            <span className="hm-switch" aria-hidden="true" />
+      {p.ai?.pause ? (
+        <section role="alert" className="hm-card" style={{ display: 'block', padding: 18 }} data-testid="ai-pause">
+          <span className="hm-row__title">{PAUSE_TITLE}</span>
+          <span className="hm-note" style={{ display: 'block', marginTop: 8, color: '#fff' }}>{p.ai.pause.message}</span>
+          <span className="hm-note" style={{ display: 'block', marginTop: 6 }}>{PAUSE_BODY}</span>
+          <span style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 14 }}>
+            <button type="button" className="hm-btn hm-btn--main" onClick={p.ai.onRetry}>{RETRY_BUTTON}</button>
+            <button type="button" className="hm-btn" onClick={p.ai.onRulesOnly}>{RULES_ONLY_BUTTON}</button>
           </span>
-          <span id="ai-reading-help" className="hm-note" style={{ display: 'block', marginTop: 8 }}>
-            Finds experience you describe in your own words. Your name, email, phone and links are removed, then the text goes to a free AI service (Google Gemini by default). Every quote is checked against your resume before it counts. Turn this off to keep your resume in this browser.
-          </span>
-        </label>
+        </section>
+      ) : (
+        p.ai && (
+          <p className="hm-card hm-note" style={{ display: 'block', padding: 18 }} data-testid="ai-reading-notice">
+            {AI_NOTICE}
+          </p>
+        )
       )}
       <p className="hm-note" style={{ padding: '0 4px' }}>
         By checking you agree to the <Link to="/terms">terms</Link>. How your resume is handled: <Link to="/privacy">privacy policy</Link>.

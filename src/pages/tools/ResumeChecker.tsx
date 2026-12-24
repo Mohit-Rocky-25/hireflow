@@ -112,8 +112,9 @@ export function ResumeChecker() {
     handleTryAnotherJob,
     shadowNormalizedReport,
     runShadowDiagnostics,
-    useAiReading,
-    setUseAiReading,
+    aiPause,
+    runRulesOnly,
+    retryWithAi,
   } = useAtsRoasterController();
 
   const [lastTargetAudit, setLastTargetAudit] = useState<AuditEntry | null>(null);
@@ -414,7 +415,7 @@ export function ResumeChecker() {
               onClearResume={handleClearResume}
               onClearJob={handleClearJob}
               onAnalyze={handleAnalyze}
-              aiReading={{ checked: useAiReading, onChange: setUseAiReading }}
+              aiReading={{ pause: aiPause, onRulesOnly: runRulesOnly, onRetry: retryWithAi }}
               onImportTalentLensResume={handleImportTalentLensResume}
             />
           </div>
@@ -446,10 +447,9 @@ export function ResumeChecker() {
               setParsedJdData={setParsedJdData}
               setPresentationMode={setPresentationMode}
               setShowFullReport={setShowFullReport}
-              setUseAiReading={setUseAiReading}
+              retryWithAi={retryWithAi}
               shadowNormalizedReport={shadowNormalizedReport}
               showFullReport={showFullReport}
-              useAiReading={useAiReading}
               openDrawer={openDrawer}
               saveFromResumeText={saveFromResumeText}
               profile={profile}

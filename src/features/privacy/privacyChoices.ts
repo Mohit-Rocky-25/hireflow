@@ -5,8 +5,8 @@
 //  - essential:  sign-in session, saved history and settings in this browser. Always on;
 //                the site cannot work without it.
 //  - analytics:  Vercel Web Analytics page counts (cookieless). Off = the script is never loaded.
-//  - aiReading:  whether resume scans send the resume (contact details removed) to Google Gemini
-//                for the AI reading. Stored in the key the ATS Roaster already reads.
+//  - aiReading:  kept for older saved choices. Since 24 Dec 2026 every resume check is read by AI
+//                (contact details removed), so the pop-up shows it as part of the check, not a switch.
 // HireFlow sets no advertising or tracking cookies.
 // ============================================================
 

@@ -79,11 +79,11 @@ export async function reserveAiCall(env: QuotaEnv, limits: DailyLimits, visitorK
     // A refused reading gives its count back, so one person pressing the button cannot use up everyone's day.
     if (siteCount > limits.site) {
       await refundAiCall(env, visitorKey, fetchImpl, now);
-      return { allowed: false, scope: 'site', message: "Today's HireFlow AI limit is used up, so this used the rule engine alone. AI is back tomorrow (00:00 UTC)." };
+      return { allowed: false, scope: 'site', message: "Today's HireFlow AI limit is used up, so this used the rule engine alone. AI is back at 00:00 UTC (5:30 AM in India)." };
     }
     if (visitor && visitorCount > limits.person) {
       await refundAiCall(env, visitorKey, fetchImpl, now);
-      return { allowed: false, scope: 'visitor', message: "You've used today's AI readings, so this used the rule engine alone. They reset at 00:00 UTC." };
+      return { allowed: false, scope: 'visitor', message: "You've used today's AI readings, so this used the rule engine alone. They reset at 00:00 UTC (5:30 AM in India)." };
     }
     return { allowed: true, shared: true };
   } catch {
