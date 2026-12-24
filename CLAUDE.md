@@ -24,7 +24,7 @@ except where this file overrides them.
   (trainee, apprenticeship, internship, training, course, visit); a years gap is shown beside the score and forces a D only when large and
   certain; fresher posts use `V6_PARAMS.fresher`; a number is a bonus in the quality score, never a requirement (`v6/bulletProof.ts`);
   no "unsure" label, the report asks a Yes / No question instead (`v6/questions.ts`); rewrites use the person's own words and one field
-  question (`src/config/fieldProof.ts`), and AI may only rearrange them (`src/lib/ai/improveLineContract.ts`).
+  question (`src/config/fieldProof/`, one rubric per kind of work; `v6/fieldOfLine.ts` picks it and asks a neutral question when unsure), and AI may only rearrange them (`src/lib/ai/improveLineContract.ts`).
 - Change `V6_PARAMS` only with calibration results from `scripts/v6/fit-params.ts` on the labelled set, or owner approval.
 - The V5 engine (`src/features/ats/engine/`) is the evidence layer: parsing, taxonomy, negation, quote checks, AI merge.
   Its `score`/`band`/pillar numbers remain for old saved scans and internal comparison only; never show them for new scans.

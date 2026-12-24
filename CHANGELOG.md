@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [4.1.1] - 2026-12-24
+
+### Changed
+- **Rewrite questions by kind of work:** 139 kinds in 28 sectors (31 before), each with its own question on method, size, check and result.
+- **How the kind is picked:** the line itself must name the work, the job heading decides between two, and a line that fits none or several gets a question true of any job. "Engineer" is no longer read as "engine".
+- A few bare words ("Handled Tally work") are now asked about. Languages, hobbies, aims, courses and declarations are not, and no longer count in the quality score.
+- An answer that starts with its own verb ("reduced the waste") joins the line as a full sentence.
+
+---
+
 ## [4.1.0] - 2026-12-24
 
 ### Changed
