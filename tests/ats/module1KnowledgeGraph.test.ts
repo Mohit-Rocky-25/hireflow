@@ -44,7 +44,8 @@ describe('Module 1 — Unified Governed Knowledge Graph', () => {
     // 416 + 100 professional and hardware entries (recruitment, nursing care, site work, UVM, ...) + 1: Agile / Scrum,
     // which used to be an alias of Jira.
     // 517 + 506 engineering skills of every branch (engineeringPack.json).
-    expect(diag1.sourcesLoaded.taxonomySkills).toBe(1023);
+    // 1023 + 57 skills of healthcare, pharma, teaching, hotels, tax, insurance, trades and farming (serviceSkills.ts).
+    expect(diag1.sourcesLoaded.taxonomySkills).toBe(1080);
     expect(diag1.sourcesLoaded.ontologyNodes).toBe(38);
 
     // Canonical IDs strictly unique and deterministic

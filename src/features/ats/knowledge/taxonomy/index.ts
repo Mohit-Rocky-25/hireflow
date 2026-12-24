@@ -16,6 +16,7 @@ import { CORE_ENGINEERING_TOOLS } from './coreEngineeringTools';
 import { PRODUCT_BUSINESS_DESIGN } from './productBusinessDesign';
 import { ENTERPRISE_OFFICE_QA } from './enterpriseOfficeQa';
 import { ENGINEERING_PRACTICES } from './engineeringPractices';
+import { SERVICE_SKILLS } from './serviceSkills';
 import { HARDWARE_SKILLS, PROFESSIONAL_SKILLS } from './professionalSkills';
 import { ENGINEERING_SKILLS, withoutPackNames } from './engineeringPack';
 import { DOMAIN_COMPETENCIES } from '../ontology/competencies';
@@ -491,6 +492,7 @@ export const TAXONOMY_REGISTRY: TaxonomySkill[] = [
   ...ENGINEERING_PRACTICES,
   ...HARDWARE_SKILLS,
   ...PROFESSIONAL_SKILLS,
+  ...SERVICE_SKILLS,
   ...ENGINEERING_SKILLS,
   ...ONTOLOGY_AS_TAXONOMY,
 ];
@@ -508,6 +510,7 @@ const OLDER_SOURCE_ENTRIES: TaxonomySourceEntry[] = [
   ...ENTERPRISE_OFFICE_QA.map(skill => ({ source: 'taxonomy' as const, sourceName: 'enterpriseOfficeQa', skill })),
   ...ENGINEERING_PRACTICES.map(skill => ({ source: 'taxonomy' as const, sourceName: 'engineeringPractices', skill })),
   ...[...HARDWARE_SKILLS, ...PROFESSIONAL_SKILLS].map(skill => ({ source: 'taxonomy' as const, sourceName: 'professionalSkills', skill })),
+  ...SERVICE_SKILLS.map(skill => ({ source: 'taxonomy' as const, sourceName: 'serviceSkills', skill })),
   ...ONTOLOGY_AS_TAXONOMY.map(skill => ({ source: 'ontology' as const, sourceName: 'domainCompetencies', skill })),
   ...(legacySkillsJson && Array.isArray((legacySkillsJson as any).skills)
     ? ((legacySkillsJson as any).skills as any[]).map(legacy => ({
