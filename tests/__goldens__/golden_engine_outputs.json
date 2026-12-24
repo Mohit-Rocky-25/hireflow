@@ -8027,8 +8027,8 @@
         "mainRisk": "Missing evidence for core mandatory skill: Microservices Architecture",
         "threeNextActions": [
           "Your resume suggests Caching Strategies but never names it. Name it in the bullet where you used it.",
-          "Only listed. Add one work or project bullet that shows where you used Redis.",
-          "Only listed. Add one work or project bullet that shows where you used Git."
+          "Add a work or project bullet that uses each of these: Redis, Git and Linux.",
+          "DSA was not found in your resume. If you have used it, add a bullet that shows where; if not, plan a small project that uses it."
         ]
       },
       "audit": {
@@ -9080,13 +9080,13 @@
           },
           {
             "rule": "use_it",
-            "text": "Only listed. Add one work or project bullet that shows where you used Redis.",
+            "text": "Add a work or project bullet that uses each of these: Redis, Git and Linux.",
             "rowId": "required:redis"
           },
           {
-            "rule": "use_it",
-            "text": "Only listed. Add one work or project bullet that shows where you used Git.",
-            "rowId": "required:git"
+            "rule": "build_it",
+            "text": "DSA was not found in your resume. If you have used it, add a bullet that shows where; if not, plan a small project that uses it.",
+            "rowId": "required:dsa"
           }
         ],
         "jdKind": "standard",
@@ -18777,8 +18777,8 @@
         "mainRisk": "Seniority shortfall: 0m qualifying experience vs 12m required",
         "threeNextActions": [
           "Your resume suggests Caching Strategies but never names it. Name it in the bullet where you used it.",
-          "Testing Library was not found in your resume. If you have used it, add a bullet that shows where; if not, plan a small project that uses it.",
-          "RESTful APIs was not found in your resume. If you have used it, add a bullet that shows where; if not, plan a small project that uses it."
+          "Not found in your resume: Testing Library, RESTful APIs and GraphQL. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them.",
+          "Projects that show real work: 3 of 3 projects show real work: what you did, how, and what came of it or how you checked it."
         ]
       },
       "audit": {
@@ -20424,13 +20424,12 @@
           },
           {
             "rule": "build_it",
-            "text": "Testing Library was not found in your resume. If you have used it, add a bullet that shows where; if not, plan a small project that uses it.",
+            "text": "Not found in your resume: Testing Library, RESTful APIs and GraphQL. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them.",
             "rowId": "required:react_testing_library|vitest"
           },
           {
-            "rule": "build_it",
-            "text": "RESTful APIs was not found in your resume. If you have used it, add a bullet that shows where; if not, plan a small project that uses it.",
-            "rowId": "required:rest_apis"
+            "rule": "quality",
+            "text": "Projects that show real work: 3 of 3 projects show real work: what you did, how, and what came of it or how you checked it."
           }
         ],
         "jdKind": "standard",
@@ -35849,8 +35848,8 @@
         "mainRisk": "Missing evidence for core mandatory skill: Communication Skills",
         "threeNextActions": [
           "Your resume suggests Caching Strategies but never names it. Name it in the bullet where you used it.",
-          "Only listed. Add one work or project bullet that shows where you used Java.",
-          "Only listed. Add one work or project bullet that shows where you used Redis."
+          "Add a work or project bullet that uses each of these: Java, Redis, DSA, SQL, Git, Docker and Linux.",
+          "Skills for this job that appear in a bullet: 0 of 8 are used in a work or project bullet."
         ]
       },
       "audit": {
@@ -37308,13 +37307,12 @@
           },
           {
             "rule": "use_it",
-            "text": "Only listed. Add one work or project bullet that shows where you used Java.",
+            "text": "Add a work or project bullet that uses each of these: Java, Redis, DSA, SQL, Git, Docker and Linux.",
             "rowId": "required:go|java"
           },
           {
-            "rule": "use_it",
-            "text": "Only listed. Add one work or project bullet that shows where you used Redis.",
-            "rowId": "required:redis"
+            "rule": "quality",
+            "text": "Skills for this job that appear in a bullet: 0 of 8 are used in a work or project bullet."
           }
         ],
         "jdKind": "standard",
@@ -43627,9 +43625,9 @@
         ],
         "mainRisk": "Missing evidence for core mandatory skill: Microservices Architecture",
         "threeNextActions": [
-          "Only listed. Add one work or project bullet that shows where you used Java.",
-          "Only listed. Add one work or project bullet that shows where you used SQL.",
-          "Redis was not found in your resume. If you have used it, add a bullet that shows where; if not, plan a small project that uses it."
+          "Add a work or project bullet that uses each of these: Java and SQL.",
+          "Not found in your resume: Redis, DSA, Caching Strategies, Git, Docker and Linux. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them.",
+          "Length suits your experience: 104 words; 200 to 750 suits a fresher (one page)."
         ]
       },
       "audit": {
@@ -45251,18 +45249,17 @@
         "fixFirst": [
           {
             "rule": "use_it",
-            "text": "Only listed. Add one work or project bullet that shows where you used Java.",
+            "text": "Add a work or project bullet that uses each of these: Java and SQL.",
             "rowId": "required:go|java"
           },
           {
-            "rule": "use_it",
-            "text": "Only listed. Add one work or project bullet that shows where you used SQL.",
-            "rowId": "required:mysql|postgresql|sql"
+            "rule": "build_it",
+            "text": "Not found in your resume: Redis, DSA, Caching Strategies, Git, Docker and Linux. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them.",
+            "rowId": "required:redis"
           },
           {
-            "rule": "build_it",
-            "text": "Redis was not found in your resume. If you have used it, add a bullet that shows where; if not, plan a small project that uses it.",
-            "rowId": "required:redis"
+            "rule": "quality",
+            "text": "Length suits your experience: 104 words; 200 to 750 suits a fresher (one page)."
           }
         ],
         "jdKind": "standard",
@@ -54593,8 +54590,8 @@
         "mainRisk": "Missing evidence for core mandatory skill: Microservices Architecture",
         "threeNextActions": [
           "Your resume suggests Caching Strategies but never names it. Name it in the bullet where you used it.",
-          "Only listed. Add one work or project bullet that shows where you used DSA.",
-          "Only listed. Add one work or project bullet that shows where you used Docker."
+          "Add a work or project bullet that uses each of these: DSA, Docker and Linux.",
+          "Skills for this job that appear in a bullet: 4 of 7 are used in a work or project bullet."
         ]
       },
       "audit": {
@@ -55643,13 +55640,12 @@
           },
           {
             "rule": "use_it",
-            "text": "Only listed. Add one work or project bullet that shows where you used DSA.",
+            "text": "Add a work or project bullet that uses each of these: DSA, Docker and Linux.",
             "rowId": "required:dsa"
           },
           {
-            "rule": "use_it",
-            "text": "Only listed. Add one work or project bullet that shows where you used Docker.",
-            "rowId": "required:docker"
+            "rule": "quality",
+            "text": "Skills for this job that appear in a bullet: 4 of 7 are used in a work or project bullet."
           }
         ],
         "jdKind": "standard",
