@@ -1,0 +1,140 @@
+# kind | job heading | line ; line ; line      (invented; every kind of work has at least three)
+structural | Structural Design Engineer, Vastu Consultants | Worked on RCC design ; Designed beams and slabs for a hostel block ; Checked the column loads of the frame
+concreting | Site Engineer, Sri Constructions | Responsible for slab casting ; Supervised shuttering and steel fixing ; Made concrete cubes and got them tested
+survey | Surveyor, Metro Survey Services | Worked with total station ; Took levels of the plot ; Did setting out of the building corners
+quantity_billing | Quantity Surveyor, NK Builders | Worked on quantity surveying ; Prepared the contractor bills ; Made estimates of brickwork
+roads | Highway Engineer, PNC Infra | Worked on pavement layers ; Checked compaction of the road ; Did the traffic count at the junction
+geotech | Geotechnical Engineer, Soiltech Labs | Worked on soil investigation ; Logged the boreholes at the site ; Did plate load test
+water_resources | Water Resources Engineer, Jal Consultants | Worked on EPANET ; Designed the storm water drains ; Measured flow in the canal
+planning | Planning Engineer, KEC | Worked on Primavera ; Updated the project schedule ; Made the daily progress report
+drafting | Draughtsman, ABC Design | Worked on building drawings ; Drafted the site plan in AutoCAD ; Corrected the shop drawings
+building_design | Junior Architect, Studio Nila | Worked on SketchUp ; Drew floor plans and elevations for a house ; Made working drawings
+interior | Interior Designer, Homely | Worked on modular kitchen ; Drew the furniture layout of a flat ; Made mood boards
+urban | Urban Planner, City Lab | Worked on land use map ; Studied the streetscape of a ward ; Made a planting plan for the park
+cad_design | Design Engineer, Bharat Forge | Worked on SolidWorks ; Modelled a gear and shaft ; Prepared assembly drawings
+simulation | CAE Engineer, Tata Elxsi | Worked on ANSYS ; Meshed the bracket ; Did modal analysis of a plate
+machining | CNC Operator, Precision Tools | Worked on CNC machine ; Set tools on the lathe ; Wrote G code for a flange
+welding | Welder, Steel Fab | Worked on TIG welding ; Welded pipe joints ; Did dye penetrant test
+foundry | Foundry Engineer, Rajkot Castings | Worked on sand casting ; Checked blow holes in castings ; Handled injection moulding machine
+quality | Quality Engineer, Auto Parts Ltd | Worked on incoming inspection ; Measured parts with vernier ; Made control charts
+production | Production Engineer, Pump Works | Worked on assembly line ; Did time study ; Handled shift production
+maintenance | Maintenance Engineer, Cement Plant | Worked on preventive maintenance ; Repaired pumps and gearboxes ; Replaced bearings of the conveyor
+hvac | HVAC Engineer, Cool Air | Worked on HVAC design ; Did heat load of the office ; Checked duct air flow
+thermal | Energy Auditor, Green Power | Worked on boiler ; Tested a solar dryer ; Did energy audit of a mill
+automobile | Vehicle Test Engineer, Pune Motors | Worked on vehicle testing ; Overhauled a diesel engine ; Tested the brakes of a scooter
+ev | EV Battery Engineer, Volt Mobility | Worked on battery pack ; Tested the BMS ; Assembled cells of the pack
+power_systems | Substation Engineer, State Grid | Worked on switchgear ; Tested relays ; Did transformer oil test
+electrical_design | Electrical Design Engineer, Elecon | Worked on cable sizing ; Made single line diagram ; Prepared the load list
+machines_drives | Power Electronics Engineer, Drive Tech | Worked on VFD ; Built a buck converter ; Rewound a motor
+solar | Solar Design Engineer, Sunrise | Worked on solar plant ; Designed a rooftop plant in PVsyst ; Tested the strings
+house_wiring | Electrician, Self | Did house wiring ; Fixed switch boards ; Repaired ceiling fans
+hardware | Hardware Engineer, Circuit Labs | Worked on PCB design ; Drew the schematic in KiCad ; Soldered the board
+embedded | Embedded Software Engineer, Nano Systems | Worked on firmware ; Wrote UART driver ; Tested the code on STM32
+iot | IoT Developer, Sense Labs | Worked on IoT project ; Sent sensor data by MQTT ; Made a smart irrigation system
+chip_design | RTL Design Engineer, Chip Co | Worked on Verilog ; Designed a FIFO module ; Wrote RTL of a multiplier
+chip_verification | Design Verification Engineer, Silicon Works | Worked on UVM ; Wrote testbench for SPI ; Closed coverage of the block
+chip_layout | Physical Design Engineer, VLSI Hub | Worked on floorplanning ; Fixed hold violations ; Cleared DRC of the block
+telecom | RF Engineer, Tele Infra | Worked on antenna design ; Did drive test ; Spliced optical fibre
+plc_scada | PLC Programmer, Auto Controls | Worked on PLC ; Wrote ladder logic for a conveyor ; Made SCADA screens
+calibration | Instrumentation Engineer, Process Plant | Worked on calibration ; Checked control valves ; Did loop checking
+robotics | Robotics Engineer, Robo Labs | Worked on robotic arm ; Tuned the line follower ; Programmed pick and place
+aero_drones | Aerospace Engineer, Sky Labs | Worked on drone design ; Tested an aerofoil ; Built a rocket model
+chemical_process | Process Engineer, Chem Ltd | Worked on Aspen Plus ; Ran the batch reactor ; Did mass balance of the plant
+water_treatment | ETP Operator, Dye House | Worked on ETP ; Did jar test ; Checked water quality at the plant
+environment | Environmental Engineer, Eco Consult | Worked on EIA report ; Measured air quality ; Did waste segregation survey
+safety | Safety Officer, Infra Projects | Worked on safety audit ; Gave toolbox talks ; Checked work permits
+petroleum | Drilling Engineer, Oil Services | Worked on well logging ; Checked mud weight ; Planned the casing depth
+mining | Mining Engineer, Coal Fields | Worked on blasting ; Planned the bench ; Checked mine ventilation
+metallurgy | Metallurgist, Steel Plant | Worked on heat treatment ; Measured hardness of samples ; Studied microstructure
+textile | Textile Engineer, Coimbatore Mills | Worked on spinning ; Tested yarn count ; Matched dyeing shades
+ceramics_polymer | Polymer Engineer, Rubber Works | Worked on rubber compounding ; Tested plastic parts ; Fired the kiln
+geology | Geologist, Exploration Co | Worked on field mapping ; Logged the drill core ; Studied thin sections of rock
+gis | GIS Analyst, Map India | Worked on QGIS ; Processed satellite images ; Digitised village maps
+marine | Marine Engineer, Ship Services | Worked on ship engine ; Overhauled a purifier in the engine room ; Did stability calculation of a vessel
+molecular_lab | Microbiologist, Bio Labs | Worked on PCR ; Prepared agar plates ; Did cell culture
+qc_lab | QC Analyst, Pharma Ltd | Worked on HPLC ; Did titration of samples ; Checked dissolution of tablets
+pharma_production | Production Officer, Pharma Ltd | Worked on tablet compression ; Filled the BMR ; Did line clearance
+clinical_research | Clinical Research Coordinator, Trial Site | Worked on clinical trial ; Took informed consent ; Filled case report forms
+food | Food Technologist, Snack Foods | Worked on shelf life study ; Did sensory testing ; Checked HACCP records
+biomedical | Biomedical Engineer, City Hospital | Worked on medical equipment ; Serviced infusion pumps ; Did electrical safety test
+crops | Agriculture Officer, Agri Dept | Worked on crop trial ; Advised farmers on fertilizer ; Took soil health samples
+farm_machinery | Agricultural Engineer, Agro Tools | Worked on drip irrigation ; Tested a seed drill ; Repaired a tractor
+livestock | Veterinary Assistant, Animal Clinic | Worked on cattle vaccination ; Managed a poultry shed ; Did artificial insemination
+frontend | Frontend Developer, Web Co | Worked on React ; Made the login page ; Made responsive website
+backend | Backend Developer, Soft Co | Worked on REST API ; Wrote Spring Boot service ; Added JWT login
+mobile | Android Developer, App Co | Worked on Android app ; Made the app screens in Kotlin ; Added push notification
+testing | QA Engineer, Soft Co | Worked on manual testing ; Wrote test cases ; Automated tests in Selenium
+database | Database Administrator, Data Co | Worked on MySQL ; Tuned slow queries ; Took database backup
+systems | C++ Developer, Core Tech | Worked on C++ ; Fixed a memory leak ; Wrote a Linux driver
+games | Game Developer, Play Studio | Worked on Unity ; Made game levels ; Built a VR scene
+blockchain | Blockchain Developer, Chain Co | Worked on Solidity ; Wrote a smart contract ; Made a dapp
+erp | SAP Consultant, ERP Co | Worked on SAP MM ; Configured a Salesforce workflow ; Made bots in UiPath
+devops | DevOps Engineer, Cloud Co | Worked on Jenkins ; Made docker images ; Set up Grafana monitoring
+cloud | Cloud Engineer, Cloud Co | Worked on AWS ; Moved servers to Azure ; Set up S3 and Lambda
+it_support | IT Support Engineer, Office Tech | Worked on desktop support ; Installed printers ; Solved user tickets
+networking | Network Engineer, Net Co | Worked on routers ; Configured VLAN ; Set up a VPN
+soc | SOC Analyst, Secure Co | Worked on SIEM ; Handled phishing alerts ; Did log analysis
+appsec | Penetration Tester, Secure Co | Worked on Burp Suite ; Did VAPT of a website ; Solved CTF
+grc | Compliance Analyst, Secure Co | Worked on ISO 27001 ; Did access review ; Collected audit evidence
+data_analysis | Data Analyst, Retail Co | Worked on Power BI ; Made reports in Excel ; Cleaned survey data
+data_engineering | Data Engineer, Data Co | Worked on Airflow ; Wrote ETL jobs ; Built data pipeline in Spark
+ml | Machine Learning Engineer, AI Co | Worked on machine learning ; Trained a churn model ; Did feature engineering
+vision | Computer Vision Intern, AI Co | Worked on OpenCV ; Did object detection ; Made number plate recognition
+llm | NLP Engineer, AI Co | Worked on RAG ; Built a chatbot ; Fine-tuned BERT
+product | Product Manager, App Co | Worked on product roadmap ; Wrote user stories ; Launched a feature
+projects | Project Coordinator, Build Co | Worked on project plan ; Ran the scrum meetings ; Kept the risk log
+business_analysis | Business Analyst, IT Co | Worked on requirement gathering ; Made process maps ; Wrote BRD
+office | Office Assistant, School Office | Worked on data entry ; Did filing ; Wrote minutes of meeting
+customer_support | Customer Support Executive, Telecom BPO | Worked in voice process ; Handled customer complaints ; Answered chat queries
+events | Event Coordinator, College Fest | Worked on event management ; Organised a tech fest ; Found sponsorship
+accounting | Accountant, Traders | Worked on Tally ; Filed GST returns ; Did bank reconciliation
+audit | Audit Assistant, CA Firm | Worked on statutory audit ; Did vouching ; Checked stock audit
+banking | Loan Officer, Small Finance Bank | Worked on loan files ; Did KYC ; Opened bank accounts for customers
+investment | Equity Research Analyst, Securities | Worked on DCF ; Did ratio analysis ; Made a financial model
+insurance | Claims Executive, Insurance Co | Worked on claims processing ; Did policy renewal ; Checked mediclaim papers
+field_sales | Sales Executive, FMCG | Worked on sales ; Visited dealers ; Did cold calling
+digital_marketing | Digital Marketing Executive, Agency | Worked on SEO ; Ran Google Ads ; Did keyword research
+content | Social Media Executive, Agency | Worked on social media ; Wrote blogs ; Made Instagram reels
+retail | Store Associate, Big Mart | Worked at billing counter ; Arranged the shelf display ; Handled the POS machine
+hr | HR Executive, Staffing | Worked on recruitment ; Did onboarding ; Kept attendance records
+warehouse | Warehouse Executive, Depot | Worked on inventory ; Counted the stock ; Made GRN
+logistics | Logistics Executive, Transport Co | Worked on dispatch ; Planned vehicle routes ; Did export documentation
+procurement | Purchase Executive, Factory | Worked on purchase orders ; Compared vendor quotations ; Raised RFQ
+nursing | Staff Nurse, City Hospital | Worked in ICU ; Gave injections ; Took care of patients in the ward
+pharmacy | Pharmacist, Medical Store | Worked on dispensing ; Checked expiry of medicines ; Read prescriptions
+medical_lab | Lab Technician, Diagnostics | Worked on blood samples ; Did urine test ; Prepared slides
+radiology | X-Ray Technician, Scan Centre | Worked on X-ray ; Did CT scan ; Positioned patients for films
+therapy | Physiotherapist, Rehab Clinic | Worked on stroke patients ; Taught exercises to patients ; Did manual therapy
+dental | Dental Surgeon, Smile Clinic | Worked on root canal ; Did tooth extraction ; Did oral health camp
+medicine | Junior Doctor, Government Hospital | Worked in OPD ; Did ward rounds ; Took case histories
+theatre_tech | OT Technician, Surgical Centre | Worked in operation theatre ; Did autoclaving ; Ran dialysis for patients
+public_health | Community Health Worker, PHC | Worked on immunisation ; Did health camp ; Made diet charts
+teaching | Mathematics Teacher, High School | Worked on lesson plans ; Took maths classes ; Corrected answer sheets
+training | Corporate Trainer, Skills Co | Worked on training modules ; Trained new staff ; Mentored juniors
+counselling | Career Counsellor, College | Worked on career guidance ; Did counselling of students ; Used psychometric test
+library | Librarian, City College | Worked on library books ; Did cataloguing in Koha ; Handled book issue
+research | Research Assistant, University | Worked on literature review ; Published a paper ; Made the questionnaire
+social_work | Field Volunteer, NGO | Worked with NGO ; Did village survey ; Organised a blood donation camp
+government | Panchayat Secretary, Block Office | Worked on government scheme ; Handled land records ; Did election duty
+legal | Legal Intern, Law Chambers | Worked on legal research ; Drafted contracts ; Attended court hearings
+front_office | Front Office Associate, Grand Hotel | Worked on guest check in ; Handled reservations ; Did night audit
+kitchen | Commis Chef, Grand Hotel | Worked in kitchen ; Cooked Indian food ; Did baking of breads
+food_service | Waiter, Fine Dine | Worked in restaurant service ; Took orders ; Served at banquet
+housekeeping | Housekeeping Supervisor, Grand Hotel | Worked on room cleaning ; Checked linen ; Trained cleaning staff
+travel | Travel Consultant, Holidays | Worked on tour packages ; Did ticketing ; Processed visa documents
+aviation_service | Ground Staff, Airport Services | Worked at boarding gate ; Handled baggage ; Did passenger check in
+graphic | Graphic Designer, Print House | Worked on Photoshop ; Made logos and posters ; Designed brochures
+ux | UI/UX Designer, App Co | Worked on Figma ; Made wireframes ; Did usability testing
+video | Video Editor, Media House | Worked on Premiere Pro ; Edited short films ; Recorded podcasts
+animation | 3D Artist, Anim Studio | Worked on Blender ; Animated a character ; Did texturing
+photography | Photographer, Studio Lens | Worked on product shoot ; Edited photos in Lightroom ; Did wedding photography
+writing | Reporter, Daily News | Worked on news stories ; Did proofreading ; Translated articles
+fashion | Fashion Designer, Boutique | Worked on pattern making ; Stitched kurtas ; Did embroidery
+performing | Theatre Artist, Drama Group | Worked on stage play ; Performed classical dance ; Composed music
+plumbing | Plumber, Self | Worked on pipe fitting ; Fixed bathroom fittings ; Did plumbing of a house
+carpentry | Carpenter, Wood Works | Worked on furniture ; Made doors ; Did tile laying
+driving | Truck Driver, Transport | Drove a truck ; Drove a school bus ; Kept the vehicle papers
+guarding | Security Guard, Factory | Worked on gate duty ; Watched CCTV ; Did patrol rounds
+beauty | Beautician, Salon | Worked on bridal make-up ; Did hair cutting ; Did facials
+fitness | Gym Trainer, Fit Zone | Worked as gym trainer ; Took yoga classes ; Coached a cricket team
+repair | Mobile Repair Technician, Phone Shop | Worked on mobile repair ; Changed phone displays ; Repaired washing machines

@@ -18,7 +18,7 @@ import { stepLevel } from './levels';
 import { findUnrecognizedTerms, unreadRequiredItems, unreadShare, type UnrecognizedTerm } from './unrecognized';
 import { skillLine } from './skillLine';
 import { rewriteWeakLines } from './rewrites';
-import { workBullets } from './bulletProof';
+import { workBullets, aboutPerson, headingsOf } from './bulletProof';
 import { projectTexts, readResumeLines } from './lineContext';
 import { qualityChecks, qualityScore } from './quality';
 import { readableSections } from './spelling';
@@ -400,7 +400,7 @@ export function buildRoasterReportV6(given: BuildReportInput): RoasterReportV6 {
     fixFirst: orderFixFirst(rows, eligibility, checks, input.jd.jdKind ?? 'standard'),
     jdKind: input.jd.jdKind ?? 'standard',
     summary: withheld ? withheldReason : summaryLine(scoredRows),
-    learning: { ...withOwnLines(orderLearningByTag(input.learning, rows)), rewrites: rewriteWeakLines(workLines, { jdText: input.jdText, skillResults: input.skillResults }) },
+    learning: { ...withOwnLines(orderLearningByTag(input.learning, rows)), rewrites: rewriteWeakLines(workLines, { jdText: input.jdText, skillResults: input.skillResults, headings: () => headingsOf(resumeLines), about: () => aboutPerson(resumeLines), resumeText: input.resumeText }) },
     readMode: input.usedAi ? 'rules_plus_ai' : 'rules',
     jdCoverage: coverage,
     jdUnsectioned: unsectioned,

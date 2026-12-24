@@ -1,0 +1,47 @@
+# kinds that would be fair | job heading | line      ("any" is always fair; anything else is a wrong question)
+backend/software/frontend | Backend Developer, Soft Co | Built an app for teachers to mark attendance
+frontend/software | Frontend Developer, Web Co | Made a website for a hospital
+mobile/software | Android Developer, App Co | Made an app for farmers to see crop prices
+software/backend | Software Engineer, Soft Co | Worked on hospital management system in Java
+data/ml/vision | Machine Learning Engineer, AI Co | Trained a model to find disease from X-ray images
+data/ml/vision | Data Scientist, AI Co | Predicted crop yield from satellite data
+iot/electronics/embedded | IoT Developer, Sense Labs | Made a patient monitoring device with ESP32
+data_analysis/data | Data Analyst, Retail Co | Made a sales dashboard in Power BI
+construction/concreting/drafting | Site Engineer, Builders | Worked under senior engineer
+construction | Site Engineer, Builders | Teachers selected the white paint for the class rooms
+construction/planning | Site Engineer, Builders | The crane was hired so the delay came down
+electronics/embedded/hardware | Embedded Software Engineer, Nano | A cow broke the wire of the siren three times
+electronics/embedded | Embedded Software Engineer, Nano | Changed the cancel button after a nurse asked for it
+chip_design/electronics | RTL Design Engineer, Chip Co | Worked on SoC integration
+soc/security | SOC Analyst, Secure Co | Worked in SOC team
+metallurgy/process_industry | Metallurgist, Steel Plant | Studied samples in SEM image
+digital_marketing/sales_marketing | Digital Marketing Executive, Agency | Ran a SEM campaign for a shop
+mechanical/automobile | Vehicle Test Engineer, Pune Motors | Prepared test reports
+electrical/electrical_design | Electrical Design Engineer, Elecon | Prepared drawings
+structural/construction/drafting | Structural Design Engineer, Vastu | Prepared drawings
+textile/process_industry | Textile Engineer, Mills | Worked on machine setting
+textile/process_industry | Textile Engineer, Mills | Handled the shift
+chip_verification/electronics | Design Verification Engineer, Silicon | Worked on regression
+petroleum/process_industry | Drilling Engineer, Oil Services | Worked on daily reports
+robotics/automation | Automation Engineer, Robo Labs | Worked on sensors
+pharmacy/healthcare | Pharmacist, Medical Store | Maintained stock of medicines
+biomedical/life_science | Biomedical Engineer, City Hospital | Worked on ventilators
+testing/software | QA Engineer, Soft Co | Worked on test reports
+accounting/finance/banking | Accountant, Traders | Worked on bank entries
+nursing/healthcare | Staff Nurse, City Hospital | Prepared reports in Excel
+nursing/healthcare/training | Staff Nurse, City Hospital | Trained new nurses on infection control
+teaching/education | Mathematics Teacher, High School | Prepared reports
+legal | Legal Intern, Law Chambers | Prepared documents
+kitchen/hospitality | Commis Chef, Grand Hotel | Worked in shifts
+hr | HR Executive, Staffing | Took interviews
+writing/design_media | Reporter, Daily News | Took interviews
+ux/design_media/product | UI/UX Designer, App Co | Took user interviews
+field_sales/sales_marketing | Sales Executive, FMCG | Prepared daily reports
+warehouse/supply_chain | Warehouse Executive, Depot | Used Excel for stock
+civil/construction/data_analysis | Site Engineer, Builders | Used Excel
+driving/logistics | Truck Driver, Transport | Delivered goods
+embedded/electronics | Embedded Software Engineer, Nano | Wrote drivers
+graphic/design_media | Graphic Designer, Print House | Worked on layouts
+chip_layout/electronics | Physical Design Engineer, VLSI Hub | Worked on layouts
+architecture/building_design | Junior Architect, Studio | Worked on layouts
+projects/business | Project Coordinator, Build Co | Worked with vendors

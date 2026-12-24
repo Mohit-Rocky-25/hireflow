@@ -33,8 +33,8 @@ describe('a clear line needs no number', () => {
 describe('rewrites', () => {
   const one = (line: string, jdText = '') => rewriteWeakLines([line], { jdText, skillResults: [] })[0];
   it('asks the question of the right field', () => {
-    expect(one('Worked on bracket in SolidWorks').field).toBe('mechanical_design');
-    expect(one('Transformer oil tests').field).toBe('electrical');
+    expect(one('Worked on bracket in SolidWorks').field).toBe('cad_design');
+    expect(one('Transformer oil tests').field).toBe('power_systems');
     expect(one('Cooling of LED lamp', 'HVAC Engineer')?.field).not.toBe('hr_admin');
     expect(one('Took classes').field).toBe('teaching');
   });

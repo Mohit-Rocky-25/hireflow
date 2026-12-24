@@ -8094,7 +8094,7 @@
                 "action": "Solved [N] DSA problems on [platform] [rating or rank if any; only true numbers, e.g. top [X%]]"
               }
             ],
-            "exampleBullet": "[What you did] with DSA for [the place, people or amount], checked by [what you compared it with]",
+            "exampleBullet": "[What you did] with DSA for [the place, people or amount], checked with [a known value, a drawing or a senior]",
             "evidenceOfDone": [
               "Public judge profile with your solved count.",
               "Repository of solutions with pattern notes."
@@ -8145,7 +8145,7 @@
                 "action": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]"
               }
             ],
-            "exampleBullet": "[What you did] with Linux for [for example nine services], checked by [for example a rollback on the staging server]",
+            "exampleBullet": "[What you did] with Linux for [the place, people or amount], checked with [a known value, a drawing or a senior]",
             "evidenceOfDone": [
               "Config files committed in a public repository.",
               "A green pipeline run or deployment you can show."
@@ -8194,7 +8194,7 @@
                 "action": "Shipped [N] changes to [project] through Git pull requests [how: reviews, branching], [result: e.g. [N] releases tagged, only if true]"
               }
             ],
-            "exampleBullet": "[What you did] with Git for [the place, people or amount], checked by [what you compared it with]",
+            "exampleBullet": "[What you did] with Git for [the place, people or amount], checked with [a known value, a drawing or a senior]",
             "evidenceOfDone": [
               "A public repository with a readable history of pull requests and reviews.",
               "At least one resolved conflict and one tagged release."
@@ -8244,7 +8244,7 @@
                 "action": "Added Caching Strategies caching to [what] [how: pattern and expiry], [result: e.g. cut response time from [X] ms to [Y] ms or [X%] hit rate, only if measured]"
               }
             ],
-            "exampleBullet": "[What you did] with Caching Strategies for [the place, people or amount], checked by [what you compared it with]",
+            "exampleBullet": "[What you did] with Caching Strategies for [the place, people or amount], checked with [a known value, a drawing or a senior]",
             "evidenceOfDone": [
               "Before/after latency numbers from your own benchmark.",
               "Code showing expiry and invalidation on update."
@@ -8294,7 +8294,7 @@
                 "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
               }
             ],
-            "exampleBullet": "[What you did] with Communication Skills for [the place, people or amount], checked by [what you compared it with]",
+            "exampleBullet": "[What you did] with Communication Skills for [the place, people or amount], checked with [a known value, a drawing or a senior]",
             "evidenceOfDone": [
               "One-page analysis with the queries or dashboard behind it."
             ],
@@ -8337,7 +8337,7 @@
                 "action": "Added Redis caching to [what] [how: pattern and expiry], [result: e.g. cut response time from [X] ms to [Y] ms or [X%] hit rate, only if measured]"
               }
             ],
-            "exampleBullet": "[What you did] with Redis for [the place, people or amount], checked by [what you compared it with]",
+            "exampleBullet": "[What you did] with Redis for [for example orders from three shops], tested with [for example integration tests and a failed payment]",
             "evidenceOfDone": [
               "Before/after latency numbers from your own benchmark.",
               "Code showing expiry and invalidation on update."
@@ -8390,7 +8390,7 @@
                 "action": "Detail microservice boundaries implemented, API contract testing, and independent deployment workflows."
               }
             ],
-            "exampleBullet": "[What you did] with Microservices Architecture for [the place, people or amount], checked by [what you compared it with]",
+            "exampleBullet": "[What you did] with Microservices Architecture for [for example orders from three shops], tested with [for example integration tests and a failed payment]",
             "evidenceOfDone": [
               "Repository showcasing distinct microservices with separate dependency manifests.",
               "Circuit breaker and retry logic mitigating downstream service outages.",
@@ -8437,7 +8437,7 @@
                   "action": "Solved [N] DSA problems on [platform] [rating or rank if any; only true numbers, e.g. top [X%]]"
                 }
               ],
-              "exampleBullet": "[What you did] with DSA for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with DSA for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "Public judge profile with your solved count.",
                 "Repository of solutions with pattern notes."
@@ -8488,7 +8488,7 @@
                   "action": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]"
                 }
               ],
-              "exampleBullet": "[What you did] with Linux for [for example nine services], checked by [for example a rollback on the staging server]",
+              "exampleBullet": "[What you did] with Linux for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "Config files committed in a public repository.",
                 "A green pipeline run or deployment you can show."
@@ -8537,7 +8537,7 @@
                   "action": "Shipped [N] changes to [project] through Git pull requests [how: reviews, branching], [result: e.g. [N] releases tagged, only if true]"
                 }
               ],
-              "exampleBullet": "[What you did] with Git for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with Git for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "A public repository with a readable history of pull requests and reviews.",
                 "At least one resolved conflict and one tagged release."
@@ -8589,7 +8589,7 @@
                   "action": "Added Caching Strategies caching to [what] [how: pattern and expiry], [result: e.g. cut response time from [X] ms to [Y] ms or [X%] hit rate, only if measured]"
                 }
               ],
-              "exampleBullet": "[What you did] with Caching Strategies for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with Caching Strategies for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "Before/after latency numbers from your own benchmark.",
                 "Code showing expiry and invalidation on update."
@@ -8639,7 +8639,7 @@
                   "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
                 }
               ],
-              "exampleBullet": "[What you did] with Communication Skills for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with Communication Skills for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "One-page analysis with the queries or dashboard behind it."
               ],
@@ -8682,7 +8682,7 @@
                   "action": "Added Redis caching to [what] [how: pattern and expiry], [result: e.g. cut response time from [X] ms to [Y] ms or [X%] hit rate, only if measured]"
                 }
               ],
-              "exampleBullet": "[What you did] with Redis for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with Redis for [for example orders from three shops], tested with [for example integration tests and a failed payment]",
               "evidenceOfDone": [
                 "Before/after latency numbers from your own benchmark.",
                 "Code showing expiry and invalidation on update."
@@ -8737,7 +8737,7 @@
                   "action": "Detail microservice boundaries implemented, API contract testing, and independent deployment workflows."
                 }
               ],
-              "exampleBullet": "[What you did] with Microservices Architecture for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with Microservices Architecture for [for example orders from three shops], tested with [for example integration tests and a failed payment]",
               "evidenceOfDone": [
                 "Repository showcasing distinct microservices with separate dependency manifests.",
                 "Circuit breaker and retry logic mitigating downstream service outages.",
@@ -9123,7 +9123,7 @@
                   "action": "Solved [N] DSA problems on [platform] [rating or rank if any; only true numbers, e.g. top [X%]]"
                 }
               ],
-              "exampleBullet": "[What you did] with DSA for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with DSA for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "Public judge profile with your solved count.",
                 "Repository of solutions with pattern notes."
@@ -9174,7 +9174,7 @@
                   "action": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]"
                 }
               ],
-              "exampleBullet": "[What you did] with Linux for [for example nine services], checked by [for example a rollback on the staging server]",
+              "exampleBullet": "[What you did] with Linux for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "Config files committed in a public repository.",
                 "A green pipeline run or deployment you can show."
@@ -9223,7 +9223,7 @@
                   "action": "Shipped [N] changes to [project] through Git pull requests [how: reviews, branching], [result: e.g. [N] releases tagged, only if true]"
                 }
               ],
-              "exampleBullet": "[What you did] with Git for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with Git for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "A public repository with a readable history of pull requests and reviews.",
                 "At least one resolved conflict and one tagged release."
@@ -9273,7 +9273,7 @@
                   "action": "Added Caching Strategies caching to [what] [how: pattern and expiry], [result: e.g. cut response time from [X] ms to [Y] ms or [X%] hit rate, only if measured]"
                 }
               ],
-              "exampleBullet": "[What you did] with Caching Strategies for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with Caching Strategies for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "Before/after latency numbers from your own benchmark.",
                 "Code showing expiry and invalidation on update."
@@ -9323,7 +9323,7 @@
                   "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
                 }
               ],
-              "exampleBullet": "[What you did] with Communication Skills for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with Communication Skills for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "One-page analysis with the queries or dashboard behind it."
               ],
@@ -9366,7 +9366,7 @@
                   "action": "Added Redis caching to [what] [how: pattern and expiry], [result: e.g. cut response time from [X] ms to [Y] ms or [X%] hit rate, only if measured]"
                 }
               ],
-              "exampleBullet": "[What you did] with Redis for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with Redis for [for example orders from three shops], tested with [for example integration tests and a failed payment]",
               "evidenceOfDone": [
                 "Before/after latency numbers from your own benchmark.",
                 "Code showing expiry and invalidation on update."
@@ -9419,7 +9419,7 @@
                   "action": "Detail microservice boundaries implemented, API contract testing, and independent deployment workflows."
                 }
               ],
-              "exampleBullet": "[What you did] with Microservices Architecture for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with Microservices Architecture for [for example orders from three shops], tested with [for example integration tests and a failed payment]",
               "evidenceOfDone": [
                 "Repository showcasing distinct microservices with separate dependency manifests.",
                 "Circuit breaker and retry logic mitigating downstream service outages.",
@@ -9466,7 +9466,7 @@
                     "action": "Solved [N] DSA problems on [platform] [rating or rank if any; only true numbers, e.g. top [X%]]"
                   }
                 ],
-                "exampleBullet": "[What you did] with DSA for [the place, people or amount], checked by [what you compared it with]",
+                "exampleBullet": "[What you did] with DSA for [the place, people or amount], checked with [a known value, a drawing or a senior]",
                 "evidenceOfDone": [
                   "Public judge profile with your solved count.",
                   "Repository of solutions with pattern notes."
@@ -9517,7 +9517,7 @@
                     "action": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]"
                   }
                 ],
-                "exampleBullet": "[What you did] with Linux for [for example nine services], checked by [for example a rollback on the staging server]",
+                "exampleBullet": "[What you did] with Linux for [the place, people or amount], checked with [a known value, a drawing or a senior]",
                 "evidenceOfDone": [
                   "Config files committed in a public repository.",
                   "A green pipeline run or deployment you can show."
@@ -9566,7 +9566,7 @@
                     "action": "Shipped [N] changes to [project] through Git pull requests [how: reviews, branching], [result: e.g. [N] releases tagged, only if true]"
                   }
                 ],
-                "exampleBullet": "[What you did] with Git for [the place, people or amount], checked by [what you compared it with]",
+                "exampleBullet": "[What you did] with Git for [the place, people or amount], checked with [a known value, a drawing or a senior]",
                 "evidenceOfDone": [
                   "A public repository with a readable history of pull requests and reviews.",
                   "At least one resolved conflict and one tagged release."
@@ -9618,7 +9618,7 @@
                     "action": "Added Caching Strategies caching to [what] [how: pattern and expiry], [result: e.g. cut response time from [X] ms to [Y] ms or [X%] hit rate, only if measured]"
                   }
                 ],
-                "exampleBullet": "[What you did] with Caching Strategies for [the place, people or amount], checked by [what you compared it with]",
+                "exampleBullet": "[What you did] with Caching Strategies for [the place, people or amount], checked with [a known value, a drawing or a senior]",
                 "evidenceOfDone": [
                   "Before/after latency numbers from your own benchmark.",
                   "Code showing expiry and invalidation on update."
@@ -9668,7 +9668,7 @@
                     "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
                   }
                 ],
-                "exampleBullet": "[What you did] with Communication Skills for [the place, people or amount], checked by [what you compared it with]",
+                "exampleBullet": "[What you did] with Communication Skills for [the place, people or amount], checked with [a known value, a drawing or a senior]",
                 "evidenceOfDone": [
                   "One-page analysis with the queries or dashboard behind it."
                 ],
@@ -9711,7 +9711,7 @@
                     "action": "Added Redis caching to [what] [how: pattern and expiry], [result: e.g. cut response time from [X] ms to [Y] ms or [X%] hit rate, only if measured]"
                   }
                 ],
-                "exampleBullet": "[What you did] with Redis for [the place, people or amount], checked by [what you compared it with]",
+                "exampleBullet": "[What you did] with Redis for [for example orders from three shops], tested with [for example integration tests and a failed payment]",
                 "evidenceOfDone": [
                   "Before/after latency numbers from your own benchmark.",
                   "Code showing expiry and invalidation on update."
@@ -9766,7 +9766,7 @@
                     "action": "Detail microservice boundaries implemented, API contract testing, and independent deployment workflows."
                   }
                 ],
-                "exampleBullet": "[What you did] with Microservices Architecture for [the place, people or amount], checked by [what you compared it with]",
+                "exampleBullet": "[What you did] with Microservices Architecture for [for example orders from three shops], tested with [for example integration tests and a failed payment]",
                 "evidenceOfDone": [
                   "Repository showcasing distinct microservices with separate dependency manifests.",
                   "Circuit breaker and retry logic mitigating downstream service outages.",
@@ -18849,7 +18849,7 @@
                 "action": "Built [what] in JavaScript [how], [result: e.g. [N] users or [X%] faster, only if measured]"
               }
             ],
-            "exampleBullet": "[What you did] with JavaScript for [the place, people or amount], checked by [what you compared it with]",
+            "exampleBullet": "[What you did] with JavaScript for [the place, people or amount], checked with [a known value, a drawing or a senior]",
             "evidenceOfDone": [
               "Practice profile or repository of solutions.",
               "One project written in the language, with tests."
@@ -18901,7 +18901,7 @@
                 "action": "Designed [N] RESTful APIs endpoints for [what] [how: validation, versioning, docs], [result: e.g. used by [N] clients, only if true]"
               }
             ],
-            "exampleBullet": "[What you did] with RESTful APIs for [for example the college library's 300 members], tested with [for example unit tests and five classmates]",
+            "exampleBullet": "[What you did] with RESTful APIs for [for example orders from three shops], tested with [for example integration tests and a failed payment]",
             "evidenceOfDone": [
               "Published API contract (OpenAPI or schema) in the repository.",
               "Tests covering error responses."
@@ -18953,7 +18953,7 @@
                 "action": "Built [what] in CSS3 [how], [result: e.g. [N] users or [X%] faster, only if measured]"
               }
             ],
-            "exampleBullet": "[What you did] with CSS3 for [the place, people or amount], checked by [what you compared it with]",
+            "exampleBullet": "[What you did] with CSS3 for [for example students booking a lab slot], tested on [for example two phones and a slow connection]",
             "evidenceOfDone": [
               "Practice profile or repository of solutions.",
               "One project written in the language, with tests."
@@ -19005,7 +19005,7 @@
                 "action": "Emphasize static type safety coverage and reduction in runtime errors across shared component boundaries."
               }
             ],
-            "exampleBullet": "[What you did] with TypeScript for [the place, people or amount], checked by [what you compared it with]",
+            "exampleBullet": "[What you did] with TypeScript for [the place, people or amount], checked with [a known value, a drawing or a senior]",
             "evidenceOfDone": [
               "Codebase passing strict TypeScript compilation flags with zero implicit any types.",
               "Exported modular interface contracts shared between client views and server handlers.",
@@ -19053,7 +19053,7 @@
                 "action": "Detail interactive component libraries developed, bundle optimization, and client-side rendering speedups."
               }
             ],
-            "exampleBullet": "[What you did] with React for [for example the college library's 300 members], tested with [for example unit tests and five classmates]",
+            "exampleBullet": "[What you did] with React for [for example students booking a lab slot], tested on [for example two phones and a slow connection]",
             "evidenceOfDone": [
               "Responsive web application deployed live on Vercel or Netlify with high Lighthouse score.",
               "Modular component hierarchy isolating stateful logic into reusable custom hooks.",
@@ -19097,7 +19097,7 @@
                 "action": "Added Caching Strategies caching to [what] [how: pattern and expiry], [result: e.g. cut response time from [X] ms to [Y] ms or [X%] hit rate, only if measured]"
               }
             ],
-            "exampleBullet": "[What you did] with Caching Strategies for [the place, people or amount], checked by [what you compared it with]",
+            "exampleBullet": "[What you did] with Caching Strategies for [the place, people or amount], checked with [a known value, a drawing or a senior]",
             "evidenceOfDone": [
               "Before/after latency numbers from your own benchmark.",
               "Code showing expiry and invalidation on update."
@@ -19149,7 +19149,7 @@
                 "action": "Designed [N] GraphQL endpoints for [what] [how: validation, versioning, docs], [result: e.g. used by [N] clients, only if true]"
               }
             ],
-            "exampleBullet": "[What you did] with GraphQL for [the place, people or amount], checked by [what you compared it with]",
+            "exampleBullet": "[What you did] with GraphQL for [for example orders from three shops], tested with [for example integration tests and a failed payment]",
             "evidenceOfDone": [
               "Published API contract (OpenAPI or schema) in the repository.",
               "Tests covering error responses."
@@ -19199,7 +19199,7 @@
                 "action": "Built [what] with Tailwind CSS [how: key feature], [result: e.g. [N] users or [X%] faster load, only if measured]"
               }
             ],
-            "exampleBullet": "[What you did] with Tailwind CSS for [the place, people or amount], checked by [what you compared it with]",
+            "exampleBullet": "[What you did] with Tailwind CSS for [for example students booking a lab slot], tested on [for example two phones and a slow connection]",
             "evidenceOfDone": [
               "Live link and public repository with a README and screenshots.",
               "A Lighthouse or accessibility report you can show."
@@ -19249,7 +19249,7 @@
                 "action": "Wrote [N] Testing Library tests for [project], [result: e.g. coverage from [X%] to [Y%] or [N] bugs caught, only if measured]"
               }
             ],
-            "exampleBullet": "[What you did] with Testing Library for [the place, people or amount], checked by [what you compared it with]",
+            "exampleBullet": "[What you did] with Testing Library for [the place, people or amount], checked with [a known value, a drawing or a senior]",
             "evidenceOfDone": [
               "Green CI run with the tests.",
               "Coverage report or badge."
@@ -19299,7 +19299,7 @@
                 "action": "Built [what] with Accessibility [how: key feature], [result: e.g. [N] users or [X%] faster load, only if measured]"
               }
             ],
-            "exampleBullet": "[What you did] with Accessibility for [the place, people or amount], checked by [what you compared it with]",
+            "exampleBullet": "[What you did] with Accessibility for [the place, people or amount], checked with [a known value, a drawing or a senior]",
             "evidenceOfDone": [
               "Live link and public repository with a README and screenshots.",
               "A Lighthouse or accessibility report you can show."
@@ -19349,7 +19349,7 @@
                 "action": "Redesigned [flow] using Design Systems [how: research or testing], [result: e.g. [X%] faster task completion with [N] users, only if measured]"
               }
             ],
-            "exampleBullet": "[What you did] with Design Systems for [the place, people or amount], checked by [what you compared it with]",
+            "exampleBullet": "[What you did] with Design Systems for [for example a clinic booking flow of nine screens], tested with [for example five people who had never seen it]",
             "evidenceOfDone": [
               "Portfolio case study with before/after and test notes."
             ],
@@ -19392,7 +19392,7 @@
                 "action": "Built [what] with Zustand [how: key feature], [result: e.g. [N] users or [X%] faster load, only if measured]"
               }
             ],
-            "exampleBullet": "[What you did] with Zustand for [the place, people or amount], checked by [what you compared it with]",
+            "exampleBullet": "[What you did] with Zustand for [the place, people or amount], checked with [a known value, a drawing or a senior]",
             "evidenceOfDone": [
               "Live link and public repository with a README and screenshots.",
               "A Lighthouse or accessibility report you can show."
@@ -19448,7 +19448,7 @@
                   "action": "Built [what] in JavaScript [how], [result: e.g. [N] users or [X%] faster, only if measured]"
                 }
               ],
-              "exampleBullet": "[What you did] with JavaScript for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with JavaScript for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "Practice profile or repository of solutions.",
                 "One project written in the language, with tests."
@@ -19500,7 +19500,7 @@
                   "action": "Designed [N] RESTful APIs endpoints for [what] [how: validation, versioning, docs], [result: e.g. used by [N] clients, only if true]"
                 }
               ],
-              "exampleBullet": "[What you did] with RESTful APIs for [for example the college library's 300 members], tested with [for example unit tests and five classmates]",
+              "exampleBullet": "[What you did] with RESTful APIs for [for example orders from three shops], tested with [for example integration tests and a failed payment]",
               "evidenceOfDone": [
                 "Published API contract (OpenAPI or schema) in the repository.",
                 "Tests covering error responses."
@@ -19552,7 +19552,7 @@
                   "action": "Built [what] in CSS3 [how], [result: e.g. [N] users or [X%] faster, only if measured]"
                 }
               ],
-              "exampleBullet": "[What you did] with CSS3 for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with CSS3 for [for example students booking a lab slot], tested on [for example two phones and a slow connection]",
               "evidenceOfDone": [
                 "Practice profile or repository of solutions.",
                 "One project written in the language, with tests."
@@ -19604,7 +19604,7 @@
                   "action": "Emphasize static type safety coverage and reduction in runtime errors across shared component boundaries."
                 }
               ],
-              "exampleBullet": "[What you did] with TypeScript for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with TypeScript for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "Codebase passing strict TypeScript compilation flags with zero implicit any types.",
                 "Exported modular interface contracts shared between client views and server handlers.",
@@ -19654,7 +19654,7 @@
                   "action": "Detail interactive component libraries developed, bundle optimization, and client-side rendering speedups."
                 }
               ],
-              "exampleBullet": "[What you did] with React for [for example the college library's 300 members], tested with [for example unit tests and five classmates]",
+              "exampleBullet": "[What you did] with React for [for example students booking a lab slot], tested on [for example two phones and a slow connection]",
               "evidenceOfDone": [
                 "Responsive web application deployed live on Vercel or Netlify with high Lighthouse score.",
                 "Modular component hierarchy isolating stateful logic into reusable custom hooks.",
@@ -19698,7 +19698,7 @@
                   "action": "Added Caching Strategies caching to [what] [how: pattern and expiry], [result: e.g. cut response time from [X] ms to [Y] ms or [X%] hit rate, only if measured]"
                 }
               ],
-              "exampleBullet": "[What you did] with Caching Strategies for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with Caching Strategies for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "Before/after latency numbers from your own benchmark.",
                 "Code showing expiry and invalidation on update."
@@ -19750,7 +19750,7 @@
                   "action": "Designed [N] GraphQL endpoints for [what] [how: validation, versioning, docs], [result: e.g. used by [N] clients, only if true]"
                 }
               ],
-              "exampleBullet": "[What you did] with GraphQL for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with GraphQL for [for example orders from three shops], tested with [for example integration tests and a failed payment]",
               "evidenceOfDone": [
                 "Published API contract (OpenAPI or schema) in the repository.",
                 "Tests covering error responses."
@@ -19800,7 +19800,7 @@
                   "action": "Built [what] with Tailwind CSS [how: key feature], [result: e.g. [N] users or [X%] faster load, only if measured]"
                 }
               ],
-              "exampleBullet": "[What you did] with Tailwind CSS for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with Tailwind CSS for [for example students booking a lab slot], tested on [for example two phones and a slow connection]",
               "evidenceOfDone": [
                 "Live link and public repository with a README and screenshots.",
                 "A Lighthouse or accessibility report you can show."
@@ -19850,7 +19850,7 @@
                   "action": "Wrote [N] Testing Library tests for [project], [result: e.g. coverage from [X%] to [Y%] or [N] bugs caught, only if measured]"
                 }
               ],
-              "exampleBullet": "[What you did] with Testing Library for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with Testing Library for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "Green CI run with the tests.",
                 "Coverage report or badge."
@@ -19902,7 +19902,7 @@
                   "action": "Built [what] with Accessibility [how: key feature], [result: e.g. [N] users or [X%] faster load, only if measured]"
                 }
               ],
-              "exampleBullet": "[What you did] with Accessibility for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with Accessibility for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "Live link and public repository with a README and screenshots.",
                 "A Lighthouse or accessibility report you can show."
@@ -19952,7 +19952,7 @@
                   "action": "Redesigned [flow] using Design Systems [how: research or testing], [result: e.g. [X%] faster task completion with [N] users, only if measured]"
                 }
               ],
-              "exampleBullet": "[What you did] with Design Systems for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with Design Systems for [for example a clinic booking flow of nine screens], tested with [for example five people who had never seen it]",
               "evidenceOfDone": [
                 "Portfolio case study with before/after and test notes."
               ],
@@ -19995,7 +19995,7 @@
                   "action": "Built [what] with Zustand [how: key feature], [result: e.g. [N] users or [X%] faster load, only if measured]"
                 }
               ],
-              "exampleBullet": "[What you did] with Zustand for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with Zustand for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "Live link and public repository with a README and screenshots.",
                 "A Lighthouse or accessibility report you can show."
@@ -20470,7 +20470,7 @@
                   "action": "Built [what] in JavaScript [how], [result: e.g. [N] users or [X%] faster, only if measured]"
                 }
               ],
-              "exampleBullet": "[What you did] with JavaScript for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with JavaScript for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "Practice profile or repository of solutions.",
                 "One project written in the language, with tests."
@@ -20522,7 +20522,7 @@
                   "action": "Designed [N] RESTful APIs endpoints for [what] [how: validation, versioning, docs], [result: e.g. used by [N] clients, only if true]"
                 }
               ],
-              "exampleBullet": "[What you did] with RESTful APIs for [for example the college library's 300 members], tested with [for example unit tests and five classmates]",
+              "exampleBullet": "[What you did] with RESTful APIs for [for example orders from three shops], tested with [for example integration tests and a failed payment]",
               "evidenceOfDone": [
                 "Published API contract (OpenAPI or schema) in the repository.",
                 "Tests covering error responses."
@@ -20574,7 +20574,7 @@
                   "action": "Built [what] in CSS3 [how], [result: e.g. [N] users or [X%] faster, only if measured]"
                 }
               ],
-              "exampleBullet": "[What you did] with CSS3 for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with CSS3 for [for example students booking a lab slot], tested on [for example two phones and a slow connection]",
               "evidenceOfDone": [
                 "Practice profile or repository of solutions.",
                 "One project written in the language, with tests."
@@ -20626,7 +20626,7 @@
                   "action": "Emphasize static type safety coverage and reduction in runtime errors across shared component boundaries."
                 }
               ],
-              "exampleBullet": "[What you did] with TypeScript for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with TypeScript for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "Codebase passing strict TypeScript compilation flags with zero implicit any types.",
                 "Exported modular interface contracts shared between client views and server handlers.",
@@ -20674,7 +20674,7 @@
                   "action": "Detail interactive component libraries developed, bundle optimization, and client-side rendering speedups."
                 }
               ],
-              "exampleBullet": "[What you did] with React for [for example the college library's 300 members], tested with [for example unit tests and five classmates]",
+              "exampleBullet": "[What you did] with React for [for example students booking a lab slot], tested on [for example two phones and a slow connection]",
               "evidenceOfDone": [
                 "Responsive web application deployed live on Vercel or Netlify with high Lighthouse score.",
                 "Modular component hierarchy isolating stateful logic into reusable custom hooks.",
@@ -20718,7 +20718,7 @@
                   "action": "Added Caching Strategies caching to [what] [how: pattern and expiry], [result: e.g. cut response time from [X] ms to [Y] ms or [X%] hit rate, only if measured]"
                 }
               ],
-              "exampleBullet": "[What you did] with Caching Strategies for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with Caching Strategies for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "Before/after latency numbers from your own benchmark.",
                 "Code showing expiry and invalidation on update."
@@ -20770,7 +20770,7 @@
                   "action": "Designed [N] GraphQL endpoints for [what] [how: validation, versioning, docs], [result: e.g. used by [N] clients, only if true]"
                 }
               ],
-              "exampleBullet": "[What you did] with GraphQL for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with GraphQL for [for example orders from three shops], tested with [for example integration tests and a failed payment]",
               "evidenceOfDone": [
                 "Published API contract (OpenAPI or schema) in the repository.",
                 "Tests covering error responses."
@@ -20820,7 +20820,7 @@
                   "action": "Built [what] with Tailwind CSS [how: key feature], [result: e.g. [N] users or [X%] faster load, only if measured]"
                 }
               ],
-              "exampleBullet": "[What you did] with Tailwind CSS for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with Tailwind CSS for [for example students booking a lab slot], tested on [for example two phones and a slow connection]",
               "evidenceOfDone": [
                 "Live link and public repository with a README and screenshots.",
                 "A Lighthouse or accessibility report you can show."
@@ -20870,7 +20870,7 @@
                   "action": "Wrote [N] Testing Library tests for [project], [result: e.g. coverage from [X%] to [Y%] or [N] bugs caught, only if measured]"
                 }
               ],
-              "exampleBullet": "[What you did] with Testing Library for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with Testing Library for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "Green CI run with the tests.",
                 "Coverage report or badge."
@@ -20920,7 +20920,7 @@
                   "action": "Built [what] with Accessibility [how: key feature], [result: e.g. [N] users or [X%] faster load, only if measured]"
                 }
               ],
-              "exampleBullet": "[What you did] with Accessibility for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with Accessibility for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "Live link and public repository with a README and screenshots.",
                 "A Lighthouse or accessibility report you can show."
@@ -20970,7 +20970,7 @@
                   "action": "Redesigned [flow] using Design Systems [how: research or testing], [result: e.g. [X%] faster task completion with [N] users, only if measured]"
                 }
               ],
-              "exampleBullet": "[What you did] with Design Systems for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with Design Systems for [for example a clinic booking flow of nine screens], tested with [for example five people who had never seen it]",
               "evidenceOfDone": [
                 "Portfolio case study with before/after and test notes."
               ],
@@ -21013,7 +21013,7 @@
                   "action": "Built [what] with Zustand [how: key feature], [result: e.g. [N] users or [X%] faster load, only if measured]"
                 }
               ],
-              "exampleBullet": "[What you did] with Zustand for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with Zustand for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "Live link and public repository with a README and screenshots.",
                 "A Lighthouse or accessibility report you can show."
@@ -21069,7 +21069,7 @@
                     "action": "Built [what] in JavaScript [how], [result: e.g. [N] users or [X%] faster, only if measured]"
                   }
                 ],
-                "exampleBullet": "[What you did] with JavaScript for [the place, people or amount], checked by [what you compared it with]",
+                "exampleBullet": "[What you did] with JavaScript for [the place, people or amount], checked with [a known value, a drawing or a senior]",
                 "evidenceOfDone": [
                   "Practice profile or repository of solutions.",
                   "One project written in the language, with tests."
@@ -21121,7 +21121,7 @@
                     "action": "Designed [N] RESTful APIs endpoints for [what] [how: validation, versioning, docs], [result: e.g. used by [N] clients, only if true]"
                   }
                 ],
-                "exampleBullet": "[What you did] with RESTful APIs for [for example the college library's 300 members], tested with [for example unit tests and five classmates]",
+                "exampleBullet": "[What you did] with RESTful APIs for [for example orders from three shops], tested with [for example integration tests and a failed payment]",
                 "evidenceOfDone": [
                   "Published API contract (OpenAPI or schema) in the repository.",
                   "Tests covering error responses."
@@ -21173,7 +21173,7 @@
                     "action": "Built [what] in CSS3 [how], [result: e.g. [N] users or [X%] faster, only if measured]"
                   }
                 ],
-                "exampleBullet": "[What you did] with CSS3 for [the place, people or amount], checked by [what you compared it with]",
+                "exampleBullet": "[What you did] with CSS3 for [for example students booking a lab slot], tested on [for example two phones and a slow connection]",
                 "evidenceOfDone": [
                   "Practice profile or repository of solutions.",
                   "One project written in the language, with tests."
@@ -21225,7 +21225,7 @@
                     "action": "Emphasize static type safety coverage and reduction in runtime errors across shared component boundaries."
                   }
                 ],
-                "exampleBullet": "[What you did] with TypeScript for [the place, people or amount], checked by [what you compared it with]",
+                "exampleBullet": "[What you did] with TypeScript for [the place, people or amount], checked with [a known value, a drawing or a senior]",
                 "evidenceOfDone": [
                   "Codebase passing strict TypeScript compilation flags with zero implicit any types.",
                   "Exported modular interface contracts shared between client views and server handlers.",
@@ -21275,7 +21275,7 @@
                     "action": "Detail interactive component libraries developed, bundle optimization, and client-side rendering speedups."
                   }
                 ],
-                "exampleBullet": "[What you did] with React for [for example the college library's 300 members], tested with [for example unit tests and five classmates]",
+                "exampleBullet": "[What you did] with React for [for example students booking a lab slot], tested on [for example two phones and a slow connection]",
                 "evidenceOfDone": [
                   "Responsive web application deployed live on Vercel or Netlify with high Lighthouse score.",
                   "Modular component hierarchy isolating stateful logic into reusable custom hooks.",
@@ -21319,7 +21319,7 @@
                     "action": "Added Caching Strategies caching to [what] [how: pattern and expiry], [result: e.g. cut response time from [X] ms to [Y] ms or [X%] hit rate, only if measured]"
                   }
                 ],
-                "exampleBullet": "[What you did] with Caching Strategies for [the place, people or amount], checked by [what you compared it with]",
+                "exampleBullet": "[What you did] with Caching Strategies for [the place, people or amount], checked with [a known value, a drawing or a senior]",
                 "evidenceOfDone": [
                   "Before/after latency numbers from your own benchmark.",
                   "Code showing expiry and invalidation on update."
@@ -21371,7 +21371,7 @@
                     "action": "Designed [N] GraphQL endpoints for [what] [how: validation, versioning, docs], [result: e.g. used by [N] clients, only if true]"
                   }
                 ],
-                "exampleBullet": "[What you did] with GraphQL for [the place, people or amount], checked by [what you compared it with]",
+                "exampleBullet": "[What you did] with GraphQL for [for example orders from three shops], tested with [for example integration tests and a failed payment]",
                 "evidenceOfDone": [
                   "Published API contract (OpenAPI or schema) in the repository.",
                   "Tests covering error responses."
@@ -21421,7 +21421,7 @@
                     "action": "Built [what] with Tailwind CSS [how: key feature], [result: e.g. [N] users or [X%] faster load, only if measured]"
                   }
                 ],
-                "exampleBullet": "[What you did] with Tailwind CSS for [the place, people or amount], checked by [what you compared it with]",
+                "exampleBullet": "[What you did] with Tailwind CSS for [for example students booking a lab slot], tested on [for example two phones and a slow connection]",
                 "evidenceOfDone": [
                   "Live link and public repository with a README and screenshots.",
                   "A Lighthouse or accessibility report you can show."
@@ -21471,7 +21471,7 @@
                     "action": "Wrote [N] Testing Library tests for [project], [result: e.g. coverage from [X%] to [Y%] or [N] bugs caught, only if measured]"
                   }
                 ],
-                "exampleBullet": "[What you did] with Testing Library for [the place, people or amount], checked by [what you compared it with]",
+                "exampleBullet": "[What you did] with Testing Library for [the place, people or amount], checked with [a known value, a drawing or a senior]",
                 "evidenceOfDone": [
                   "Green CI run with the tests.",
                   "Coverage report or badge."
@@ -21523,7 +21523,7 @@
                     "action": "Built [what] with Accessibility [how: key feature], [result: e.g. [N] users or [X%] faster load, only if measured]"
                   }
                 ],
-                "exampleBullet": "[What you did] with Accessibility for [the place, people or amount], checked by [what you compared it with]",
+                "exampleBullet": "[What you did] with Accessibility for [the place, people or amount], checked with [a known value, a drawing or a senior]",
                 "evidenceOfDone": [
                   "Live link and public repository with a README and screenshots.",
                   "A Lighthouse or accessibility report you can show."
@@ -21573,7 +21573,7 @@
                     "action": "Redesigned [flow] using Design Systems [how: research or testing], [result: e.g. [X%] faster task completion with [N] users, only if measured]"
                   }
                 ],
-                "exampleBullet": "[What you did] with Design Systems for [the place, people or amount], checked by [what you compared it with]",
+                "exampleBullet": "[What you did] with Design Systems for [for example a clinic booking flow of nine screens], tested with [for example five people who had never seen it]",
                 "evidenceOfDone": [
                   "Portfolio case study with before/after and test notes."
                 ],
@@ -21616,7 +21616,7 @@
                     "action": "Built [what] with Zustand [how: key feature], [result: e.g. [N] users or [X%] faster load, only if measured]"
                   }
                 ],
-                "exampleBullet": "[What you did] with Zustand for [the place, people or amount], checked by [what you compared it with]",
+                "exampleBullet": "[What you did] with Zustand for [the place, people or amount], checked with [a known value, a drawing or a senior]",
                 "evidenceOfDone": [
                   "Live link and public repository with a README and screenshots.",
                   "A Lighthouse or accessibility report you can show."
@@ -35975,7 +35975,7 @@
                 "action": "Solved [N] DSA problems on [platform] [rating or rank if any; only true numbers, e.g. top [X%]]"
               }
             ],
-            "exampleBullet": "[What you did] with DSA for [the place, people or amount], checked by [what you compared it with]",
+            "exampleBullet": "[What you did] with DSA for [the place, people or amount], checked with [a known value, a drawing or a senior]",
             "evidenceOfDone": [
               "Public judge profile with your solved count.",
               "Repository of solutions with pattern notes."
@@ -36026,7 +36026,7 @@
                 "action": "Quantify query execution speedups and data processing accuracy across relational records."
               }
             ],
-            "exampleBullet": "[What you did] with SQL for [for example 40,000 rows from two cities], checked against [for example the finance team's totals]",
+            "exampleBullet": "[What you did] with SQL for [the place, people or amount], checked with [a known value, a drawing or a senior]",
             "evidenceOfDone": [
               "Documented SQL query script repository with optimized window functions and joins.",
               "Benchmarked query plan demonstrating index scan instead of sequential table scans.",
@@ -36070,7 +36070,7 @@
                 "action": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]"
               }
             ],
-            "exampleBullet": "[What you did] with Linux for [for example nine services], checked by [for example a rollback on the staging server]",
+            "exampleBullet": "[What you did] with Linux for [the place, people or amount], checked with [a known value, a drawing or a senior]",
             "evidenceOfDone": [
               "Config files committed in a public repository.",
               "A green pipeline run or deployment you can show."
@@ -36119,7 +36119,7 @@
                 "action": "Built [what] in Java [how], [result: e.g. [N] users or [X%] faster, only if measured]"
               }
             ],
-            "exampleBullet": "[What you did] with Java for [for example the college library's 300 members], tested with [for example unit tests and five classmates]",
+            "exampleBullet": "[What you did] with Java for [the place, people or amount], checked with [a known value, a drawing or a senior]",
             "evidenceOfDone": [
               "Practice profile or repository of solutions.",
               "One project written in the language, with tests."
@@ -36169,7 +36169,7 @@
                 "action": "Built [what] in Java OR Go OR C++ [how], [result: e.g. [N] users or [X%] faster, only if measured]"
               }
             ],
-            "exampleBullet": "[What you did] with Java OR Go OR C++ for [for example the college library's 300 members], tested with [for example unit tests and five classmates]",
+            "exampleBullet": "[What you did] with Java OR Go OR C++ for [for example eight threads on one machine], tested with [for example a stress run and a thread checker]",
             "evidenceOfDone": [
               "Practice profile or repository of solutions.",
               "One project written in the language, with tests."
@@ -36219,7 +36219,7 @@
                 "action": "Shipped [N] changes to [project] through Git pull requests [how: reviews, branching], [result: e.g. [N] releases tagged, only if true]"
               }
             ],
-            "exampleBullet": "[What you did] with Git for [the place, people or amount], checked by [what you compared it with]",
+            "exampleBullet": "[What you did] with Git for [the place, people or amount], checked with [a known value, a drawing or a senior]",
             "evidenceOfDone": [
               "A public repository with a readable history of pull requests and reviews.",
               "At least one resolved conflict and one tagged release."
@@ -36269,7 +36269,7 @@
                 "action": "Added Caching Strategies caching to [what] [how: pattern and expiry], [result: e.g. cut response time from [X] ms to [Y] ms or [X%] hit rate, only if measured]"
               }
             ],
-            "exampleBullet": "[What you did] with Caching Strategies for [the place, people or amount], checked by [what you compared it with]",
+            "exampleBullet": "[What you did] with Caching Strategies for [the place, people or amount], checked with [a known value, a drawing or a senior]",
             "evidenceOfDone": [
               "Before/after latency numbers from your own benchmark.",
               "Code showing expiry and invalidation on update."
@@ -36319,7 +36319,7 @@
                 "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
               }
             ],
-            "exampleBullet": "[What you did] with Communication Skills for [the place, people or amount], checked by [what you compared it with]",
+            "exampleBullet": "[What you did] with Communication Skills for [the place, people or amount], checked with [a known value, a drawing or a senior]",
             "evidenceOfDone": [
               "One-page analysis with the queries or dashboard behind it."
             ],
@@ -36362,7 +36362,7 @@
                 "action": "Added Redis caching to [what] [how: pattern and expiry], [result: e.g. cut response time from [X] ms to [Y] ms or [X%] hit rate, only if measured]"
               }
             ],
-            "exampleBullet": "[What you did] with Redis for [the place, people or amount], checked by [what you compared it with]",
+            "exampleBullet": "[What you did] with Redis for [for example orders from three shops], tested with [for example integration tests and a failed payment]",
             "evidenceOfDone": [
               "Before/after latency numbers from your own benchmark.",
               "Code showing expiry and invalidation on update."
@@ -36415,7 +36415,7 @@
                 "action": "Detail microservice boundaries implemented, API contract testing, and independent deployment workflows."
               }
             ],
-            "exampleBullet": "[What you did] with Microservices Architecture for [the place, people or amount], checked by [what you compared it with]",
+            "exampleBullet": "[What you did] with Microservices Architecture for [for example orders from three shops], tested with [for example integration tests and a failed payment]",
             "evidenceOfDone": [
               "Repository showcasing distinct microservices with separate dependency manifests.",
               "Circuit breaker and retry logic mitigating downstream service outages.",
@@ -36514,7 +36514,7 @@
                   "action": "Solved [N] DSA problems on [platform] [rating or rank if any; only true numbers, e.g. top [X%]]"
                 }
               ],
-              "exampleBullet": "[What you did] with DSA for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with DSA for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "Public judge profile with your solved count.",
                 "Repository of solutions with pattern notes."
@@ -36565,7 +36565,7 @@
                   "action": "Quantify query execution speedups and data processing accuracy across relational records."
                 }
               ],
-              "exampleBullet": "[What you did] with SQL for [for example 40,000 rows from two cities], checked against [for example the finance team's totals]",
+              "exampleBullet": "[What you did] with SQL for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "Documented SQL query script repository with optimized window functions and joins.",
                 "Benchmarked query plan demonstrating index scan instead of sequential table scans.",
@@ -36609,7 +36609,7 @@
                   "action": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]"
                 }
               ],
-              "exampleBullet": "[What you did] with Linux for [for example nine services], checked by [for example a rollback on the staging server]",
+              "exampleBullet": "[What you did] with Linux for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "Config files committed in a public repository.",
                 "A green pipeline run or deployment you can show."
@@ -36658,7 +36658,7 @@
                   "action": "Built [what] in Java [how], [result: e.g. [N] users or [X%] faster, only if measured]"
                 }
               ],
-              "exampleBullet": "[What you did] with Java for [for example the college library's 300 members], tested with [for example unit tests and five classmates]",
+              "exampleBullet": "[What you did] with Java for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "Practice profile or repository of solutions.",
                 "One project written in the language, with tests."
@@ -36708,7 +36708,7 @@
                   "action": "Built [what] in Java OR Go OR C++ [how], [result: e.g. [N] users or [X%] faster, only if measured]"
                 }
               ],
-              "exampleBullet": "[What you did] with Java OR Go OR C++ for [for example the college library's 300 members], tested with [for example unit tests and five classmates]",
+              "exampleBullet": "[What you did] with Java OR Go OR C++ for [for example eight threads on one machine], tested with [for example a stress run and a thread checker]",
               "evidenceOfDone": [
                 "Practice profile or repository of solutions.",
                 "One project written in the language, with tests."
@@ -36758,7 +36758,7 @@
                   "action": "Shipped [N] changes to [project] through Git pull requests [how: reviews, branching], [result: e.g. [N] releases tagged, only if true]"
                 }
               ],
-              "exampleBullet": "[What you did] with Git for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with Git for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "A public repository with a readable history of pull requests and reviews.",
                 "At least one resolved conflict and one tagged release."
@@ -36810,7 +36810,7 @@
                   "action": "Added Caching Strategies caching to [what] [how: pattern and expiry], [result: e.g. cut response time from [X] ms to [Y] ms or [X%] hit rate, only if measured]"
                 }
               ],
-              "exampleBullet": "[What you did] with Caching Strategies for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with Caching Strategies for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "Before/after latency numbers from your own benchmark.",
                 "Code showing expiry and invalidation on update."
@@ -36860,7 +36860,7 @@
                   "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
                 }
               ],
-              "exampleBullet": "[What you did] with Communication Skills for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with Communication Skills for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "One-page analysis with the queries or dashboard behind it."
               ],
@@ -36903,7 +36903,7 @@
                   "action": "Added Redis caching to [what] [how: pattern and expiry], [result: e.g. cut response time from [X] ms to [Y] ms or [X%] hit rate, only if measured]"
                 }
               ],
-              "exampleBullet": "[What you did] with Redis for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with Redis for [for example orders from three shops], tested with [for example integration tests and a failed payment]",
               "evidenceOfDone": [
                 "Before/after latency numbers from your own benchmark.",
                 "Code showing expiry and invalidation on update."
@@ -36958,7 +36958,7 @@
                   "action": "Detail microservice boundaries implemented, API contract testing, and independent deployment workflows."
                 }
               ],
-              "exampleBullet": "[What you did] with Microservices Architecture for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with Microservices Architecture for [for example orders from three shops], tested with [for example integration tests and a failed payment]",
               "evidenceOfDone": [
                 "Repository showcasing distinct microservices with separate dependency manifests.",
                 "Circuit breaker and retry logic mitigating downstream service outages.",
@@ -37403,7 +37403,7 @@
                   "action": "Solved [N] DSA problems on [platform] [rating or rank if any; only true numbers, e.g. top [X%]]"
                 }
               ],
-              "exampleBullet": "[What you did] with DSA for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with DSA for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "Public judge profile with your solved count.",
                 "Repository of solutions with pattern notes."
@@ -37454,7 +37454,7 @@
                   "action": "Quantify query execution speedups and data processing accuracy across relational records."
                 }
               ],
-              "exampleBullet": "[What you did] with SQL for [for example 40,000 rows from two cities], checked against [for example the finance team's totals]",
+              "exampleBullet": "[What you did] with SQL for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "Documented SQL query script repository with optimized window functions and joins.",
                 "Benchmarked query plan demonstrating index scan instead of sequential table scans.",
@@ -37498,7 +37498,7 @@
                   "action": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]"
                 }
               ],
-              "exampleBullet": "[What you did] with Linux for [for example nine services], checked by [for example a rollback on the staging server]",
+              "exampleBullet": "[What you did] with Linux for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "Config files committed in a public repository.",
                 "A green pipeline run or deployment you can show."
@@ -37547,7 +37547,7 @@
                   "action": "Built [what] in Java [how], [result: e.g. [N] users or [X%] faster, only if measured]"
                 }
               ],
-              "exampleBullet": "[What you did] with Java for [for example the college library's 300 members], tested with [for example unit tests and five classmates]",
+              "exampleBullet": "[What you did] with Java for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "Practice profile or repository of solutions.",
                 "One project written in the language, with tests."
@@ -37597,7 +37597,7 @@
                   "action": "Built [what] in Java OR Go OR C++ [how], [result: e.g. [N] users or [X%] faster, only if measured]"
                 }
               ],
-              "exampleBullet": "[What you did] with Java OR Go OR C++ for [for example the college library's 300 members], tested with [for example unit tests and five classmates]",
+              "exampleBullet": "[What you did] with Java OR Go OR C++ for [for example eight threads on one machine], tested with [for example a stress run and a thread checker]",
               "evidenceOfDone": [
                 "Practice profile or repository of solutions.",
                 "One project written in the language, with tests."
@@ -37647,7 +37647,7 @@
                   "action": "Shipped [N] changes to [project] through Git pull requests [how: reviews, branching], [result: e.g. [N] releases tagged, only if true]"
                 }
               ],
-              "exampleBullet": "[What you did] with Git for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with Git for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "A public repository with a readable history of pull requests and reviews.",
                 "At least one resolved conflict and one tagged release."
@@ -37697,7 +37697,7 @@
                   "action": "Added Caching Strategies caching to [what] [how: pattern and expiry], [result: e.g. cut response time from [X] ms to [Y] ms or [X%] hit rate, only if measured]"
                 }
               ],
-              "exampleBullet": "[What you did] with Caching Strategies for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with Caching Strategies for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "Before/after latency numbers from your own benchmark.",
                 "Code showing expiry and invalidation on update."
@@ -37747,7 +37747,7 @@
                   "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
                 }
               ],
-              "exampleBullet": "[What you did] with Communication Skills for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with Communication Skills for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "One-page analysis with the queries or dashboard behind it."
               ],
@@ -37790,7 +37790,7 @@
                   "action": "Added Redis caching to [what] [how: pattern and expiry], [result: e.g. cut response time from [X] ms to [Y] ms or [X%] hit rate, only if measured]"
                 }
               ],
-              "exampleBullet": "[What you did] with Redis for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with Redis for [for example orders from three shops], tested with [for example integration tests and a failed payment]",
               "evidenceOfDone": [
                 "Before/after latency numbers from your own benchmark.",
                 "Code showing expiry and invalidation on update."
@@ -37843,7 +37843,7 @@
                   "action": "Detail microservice boundaries implemented, API contract testing, and independent deployment workflows."
                 }
               ],
-              "exampleBullet": "[What you did] with Microservices Architecture for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with Microservices Architecture for [for example orders from three shops], tested with [for example integration tests and a failed payment]",
               "evidenceOfDone": [
                 "Repository showcasing distinct microservices with separate dependency manifests.",
                 "Circuit breaker and retry logic mitigating downstream service outages.",
@@ -37942,7 +37942,7 @@
                     "action": "Solved [N] DSA problems on [platform] [rating or rank if any; only true numbers, e.g. top [X%]]"
                   }
                 ],
-                "exampleBullet": "[What you did] with DSA for [the place, people or amount], checked by [what you compared it with]",
+                "exampleBullet": "[What you did] with DSA for [the place, people or amount], checked with [a known value, a drawing or a senior]",
                 "evidenceOfDone": [
                   "Public judge profile with your solved count.",
                   "Repository of solutions with pattern notes."
@@ -37993,7 +37993,7 @@
                     "action": "Quantify query execution speedups and data processing accuracy across relational records."
                   }
                 ],
-                "exampleBullet": "[What you did] with SQL for [for example 40,000 rows from two cities], checked against [for example the finance team's totals]",
+                "exampleBullet": "[What you did] with SQL for [the place, people or amount], checked with [a known value, a drawing or a senior]",
                 "evidenceOfDone": [
                   "Documented SQL query script repository with optimized window functions and joins.",
                   "Benchmarked query plan demonstrating index scan instead of sequential table scans.",
@@ -38037,7 +38037,7 @@
                     "action": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]"
                   }
                 ],
-                "exampleBullet": "[What you did] with Linux for [for example nine services], checked by [for example a rollback on the staging server]",
+                "exampleBullet": "[What you did] with Linux for [the place, people or amount], checked with [a known value, a drawing or a senior]",
                 "evidenceOfDone": [
                   "Config files committed in a public repository.",
                   "A green pipeline run or deployment you can show."
@@ -38086,7 +38086,7 @@
                     "action": "Built [what] in Java [how], [result: e.g. [N] users or [X%] faster, only if measured]"
                   }
                 ],
-                "exampleBullet": "[What you did] with Java for [for example the college library's 300 members], tested with [for example unit tests and five classmates]",
+                "exampleBullet": "[What you did] with Java for [the place, people or amount], checked with [a known value, a drawing or a senior]",
                 "evidenceOfDone": [
                   "Practice profile or repository of solutions.",
                   "One project written in the language, with tests."
@@ -38136,7 +38136,7 @@
                     "action": "Built [what] in Java OR Go OR C++ [how], [result: e.g. [N] users or [X%] faster, only if measured]"
                   }
                 ],
-                "exampleBullet": "[What you did] with Java OR Go OR C++ for [for example the college library's 300 members], tested with [for example unit tests and five classmates]",
+                "exampleBullet": "[What you did] with Java OR Go OR C++ for [for example eight threads on one machine], tested with [for example a stress run and a thread checker]",
                 "evidenceOfDone": [
                   "Practice profile or repository of solutions.",
                   "One project written in the language, with tests."
@@ -38186,7 +38186,7 @@
                     "action": "Shipped [N] changes to [project] through Git pull requests [how: reviews, branching], [result: e.g. [N] releases tagged, only if true]"
                   }
                 ],
-                "exampleBullet": "[What you did] with Git for [the place, people or amount], checked by [what you compared it with]",
+                "exampleBullet": "[What you did] with Git for [the place, people or amount], checked with [a known value, a drawing or a senior]",
                 "evidenceOfDone": [
                   "A public repository with a readable history of pull requests and reviews.",
                   "At least one resolved conflict and one tagged release."
@@ -38238,7 +38238,7 @@
                     "action": "Added Caching Strategies caching to [what] [how: pattern and expiry], [result: e.g. cut response time from [X] ms to [Y] ms or [X%] hit rate, only if measured]"
                   }
                 ],
-                "exampleBullet": "[What you did] with Caching Strategies for [the place, people or amount], checked by [what you compared it with]",
+                "exampleBullet": "[What you did] with Caching Strategies for [the place, people or amount], checked with [a known value, a drawing or a senior]",
                 "evidenceOfDone": [
                   "Before/after latency numbers from your own benchmark.",
                   "Code showing expiry and invalidation on update."
@@ -38288,7 +38288,7 @@
                     "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
                   }
                 ],
-                "exampleBullet": "[What you did] with Communication Skills for [the place, people or amount], checked by [what you compared it with]",
+                "exampleBullet": "[What you did] with Communication Skills for [the place, people or amount], checked with [a known value, a drawing or a senior]",
                 "evidenceOfDone": [
                   "One-page analysis with the queries or dashboard behind it."
                 ],
@@ -38331,7 +38331,7 @@
                     "action": "Added Redis caching to [what] [how: pattern and expiry], [result: e.g. cut response time from [X] ms to [Y] ms or [X%] hit rate, only if measured]"
                   }
                 ],
-                "exampleBullet": "[What you did] with Redis for [the place, people or amount], checked by [what you compared it with]",
+                "exampleBullet": "[What you did] with Redis for [for example orders from three shops], tested with [for example integration tests and a failed payment]",
                 "evidenceOfDone": [
                   "Before/after latency numbers from your own benchmark.",
                   "Code showing expiry and invalidation on update."
@@ -38386,7 +38386,7 @@
                     "action": "Detail microservice boundaries implemented, API contract testing, and independent deployment workflows."
                   }
                 ],
-                "exampleBullet": "[What you did] with Microservices Architecture for [the place, people or amount], checked by [what you compared it with]",
+                "exampleBullet": "[What you did] with Microservices Architecture for [for example orders from three shops], tested with [for example integration tests and a failed payment]",
                 "evidenceOfDone": [
                   "Repository showcasing distinct microservices with separate dependency manifests.",
                   "Circuit breaker and retry logic mitigating downstream service outages.",
@@ -43746,7 +43746,7 @@
                 "action": "Solved [N] DSA problems on [platform] [rating or rank if any; only true numbers, e.g. top [X%]]"
               }
             ],
-            "exampleBullet": "[What you did] with DSA for [the place, people or amount], checked by [what you compared it with]",
+            "exampleBullet": "[What you did] with DSA for [the place, people or amount], checked with [a known value, a drawing or a senior]",
             "evidenceOfDone": [
               "Public judge profile with your solved count.",
               "Repository of solutions with pattern notes."
@@ -43797,7 +43797,7 @@
                 "action": "Quantify query execution speedups and data processing accuracy across relational records."
               }
             ],
-            "exampleBullet": "[What you did] with SQL for [for example 40,000 rows from two cities], checked against [for example the finance team's totals]",
+            "exampleBullet": "[What you did] with SQL for [the place, people or amount], checked with [a known value, a drawing or a senior]",
             "evidenceOfDone": [
               "Documented SQL query script repository with optimized window functions and joins.",
               "Benchmarked query plan demonstrating index scan instead of sequential table scans.",
@@ -43841,7 +43841,7 @@
                 "action": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]"
               }
             ],
-            "exampleBullet": "[What you did] with Linux for [for example nine services], checked by [for example a rollback on the staging server]",
+            "exampleBullet": "[What you did] with Linux for [the place, people or amount], checked with [a known value, a drawing or a senior]",
             "evidenceOfDone": [
               "Config files committed in a public repository.",
               "A green pipeline run or deployment you can show."
@@ -43890,7 +43890,7 @@
                 "action": "Built [what] in Java [how], [result: e.g. [N] users or [X%] faster, only if measured]"
               }
             ],
-            "exampleBullet": "[What you did] with Java for [for example the college library's 300 members], tested with [for example unit tests and five classmates]",
+            "exampleBullet": "[What you did] with Java for [the place, people or amount], checked with [a known value, a drawing or a senior]",
             "evidenceOfDone": [
               "Practice profile or repository of solutions.",
               "One project written in the language, with tests."
@@ -43940,7 +43940,7 @@
                 "action": "Built [what] in Java OR Go OR C++ [how], [result: e.g. [N] users or [X%] faster, only if measured]"
               }
             ],
-            "exampleBullet": "[What you did] with Java OR Go OR C++ for [for example the college library's 300 members], tested with [for example unit tests and five classmates]",
+            "exampleBullet": "[What you did] with Java OR Go OR C++ for [for example eight threads on one machine], tested with [for example a stress run and a thread checker]",
             "evidenceOfDone": [
               "Practice profile or repository of solutions.",
               "One project written in the language, with tests."
@@ -43990,7 +43990,7 @@
                 "action": "Shipped [N] changes to [project] through Git pull requests [how: reviews, branching], [result: e.g. [N] releases tagged, only if true]"
               }
             ],
-            "exampleBullet": "[What you did] with Git for [the place, people or amount], checked by [what you compared it with]",
+            "exampleBullet": "[What you did] with Git for [the place, people or amount], checked with [a known value, a drawing or a senior]",
             "evidenceOfDone": [
               "A public repository with a readable history of pull requests and reviews.",
               "At least one resolved conflict and one tagged release."
@@ -44040,7 +44040,7 @@
                 "action": "Added Caching Strategies caching to [what] [how: pattern and expiry], [result: e.g. cut response time from [X] ms to [Y] ms or [X%] hit rate, only if measured]"
               }
             ],
-            "exampleBullet": "[What you did] with Caching Strategies for [the place, people or amount], checked by [what you compared it with]",
+            "exampleBullet": "[What you did] with Caching Strategies for [the place, people or amount], checked with [a known value, a drawing or a senior]",
             "evidenceOfDone": [
               "Before/after latency numbers from your own benchmark.",
               "Code showing expiry and invalidation on update."
@@ -44090,7 +44090,7 @@
                 "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
               }
             ],
-            "exampleBullet": "[What you did] with Communication Skills for [the place, people or amount], checked by [what you compared it with]",
+            "exampleBullet": "[What you did] with Communication Skills for [the place, people or amount], checked with [a known value, a drawing or a senior]",
             "evidenceOfDone": [
               "One-page analysis with the queries or dashboard behind it."
             ],
@@ -44133,7 +44133,7 @@
                 "action": "Added Redis caching to [what] [how: pattern and expiry], [result: e.g. cut response time from [X] ms to [Y] ms or [X%] hit rate, only if measured]"
               }
             ],
-            "exampleBullet": "[What you did] with Redis for [the place, people or amount], checked by [what you compared it with]",
+            "exampleBullet": "[What you did] with Redis for [for example orders from three shops], tested with [for example integration tests and a failed payment]",
             "evidenceOfDone": [
               "Before/after latency numbers from your own benchmark.",
               "Code showing expiry and invalidation on update."
@@ -44186,7 +44186,7 @@
                 "action": "Detail microservice boundaries implemented, API contract testing, and independent deployment workflows."
               }
             ],
-            "exampleBullet": "[What you did] with Microservices Architecture for [the place, people or amount], checked by [what you compared it with]",
+            "exampleBullet": "[What you did] with Microservices Architecture for [for example orders from three shops], tested with [for example integration tests and a failed payment]",
             "evidenceOfDone": [
               "Repository showcasing distinct microservices with separate dependency manifests.",
               "Circuit breaker and retry logic mitigating downstream service outages.",
@@ -44285,7 +44285,7 @@
                   "action": "Solved [N] DSA problems on [platform] [rating or rank if any; only true numbers, e.g. top [X%]]"
                 }
               ],
-              "exampleBullet": "[What you did] with DSA for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with DSA for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "Public judge profile with your solved count.",
                 "Repository of solutions with pattern notes."
@@ -44336,7 +44336,7 @@
                   "action": "Quantify query execution speedups and data processing accuracy across relational records."
                 }
               ],
-              "exampleBullet": "[What you did] with SQL for [for example 40,000 rows from two cities], checked against [for example the finance team's totals]",
+              "exampleBullet": "[What you did] with SQL for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "Documented SQL query script repository with optimized window functions and joins.",
                 "Benchmarked query plan demonstrating index scan instead of sequential table scans.",
@@ -44380,7 +44380,7 @@
                   "action": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]"
                 }
               ],
-              "exampleBullet": "[What you did] with Linux for [for example nine services], checked by [for example a rollback on the staging server]",
+              "exampleBullet": "[What you did] with Linux for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "Config files committed in a public repository.",
                 "A green pipeline run or deployment you can show."
@@ -44429,7 +44429,7 @@
                   "action": "Built [what] in Java [how], [result: e.g. [N] users or [X%] faster, only if measured]"
                 }
               ],
-              "exampleBullet": "[What you did] with Java for [for example the college library's 300 members], tested with [for example unit tests and five classmates]",
+              "exampleBullet": "[What you did] with Java for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "Practice profile or repository of solutions.",
                 "One project written in the language, with tests."
@@ -44479,7 +44479,7 @@
                   "action": "Built [what] in Java OR Go OR C++ [how], [result: e.g. [N] users or [X%] faster, only if measured]"
                 }
               ],
-              "exampleBullet": "[What you did] with Java OR Go OR C++ for [for example the college library's 300 members], tested with [for example unit tests and five classmates]",
+              "exampleBullet": "[What you did] with Java OR Go OR C++ for [for example eight threads on one machine], tested with [for example a stress run and a thread checker]",
               "evidenceOfDone": [
                 "Practice profile or repository of solutions.",
                 "One project written in the language, with tests."
@@ -44529,7 +44529,7 @@
                   "action": "Shipped [N] changes to [project] through Git pull requests [how: reviews, branching], [result: e.g. [N] releases tagged, only if true]"
                 }
               ],
-              "exampleBullet": "[What you did] with Git for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with Git for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "A public repository with a readable history of pull requests and reviews.",
                 "At least one resolved conflict and one tagged release."
@@ -44581,7 +44581,7 @@
                   "action": "Added Caching Strategies caching to [what] [how: pattern and expiry], [result: e.g. cut response time from [X] ms to [Y] ms or [X%] hit rate, only if measured]"
                 }
               ],
-              "exampleBullet": "[What you did] with Caching Strategies for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with Caching Strategies for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "Before/after latency numbers from your own benchmark.",
                 "Code showing expiry and invalidation on update."
@@ -44631,7 +44631,7 @@
                   "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
                 }
               ],
-              "exampleBullet": "[What you did] with Communication Skills for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with Communication Skills for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "One-page analysis with the queries or dashboard behind it."
               ],
@@ -44674,7 +44674,7 @@
                   "action": "Added Redis caching to [what] [how: pattern and expiry], [result: e.g. cut response time from [X] ms to [Y] ms or [X%] hit rate, only if measured]"
                 }
               ],
-              "exampleBullet": "[What you did] with Redis for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with Redis for [for example orders from three shops], tested with [for example integration tests and a failed payment]",
               "evidenceOfDone": [
                 "Before/after latency numbers from your own benchmark.",
                 "Code showing expiry and invalidation on update."
@@ -44729,7 +44729,7 @@
                   "action": "Detail microservice boundaries implemented, API contract testing, and independent deployment workflows."
                 }
               ],
-              "exampleBullet": "[What you did] with Microservices Architecture for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with Microservices Architecture for [for example orders from three shops], tested with [for example integration tests and a failed payment]",
               "evidenceOfDone": [
                 "Repository showcasing distinct microservices with separate dependency manifests.",
                 "Circuit breaker and retry logic mitigating downstream service outages.",
@@ -44764,8 +44764,8 @@
             "toolHints": [],
             "question": "What did you do yourself here? Start with a verb.",
             "questionLead": ":",
-            "questionHint": "wrote the form and its API",
-            "field": "software"
+            "questionHint": "wrote the API and its tests",
+            "field": "backend"
           },
           {
             "originalBullet": "Responsible for doing the frontend part of the website.",
@@ -44782,8 +44782,8 @@
             "toolHints": [],
             "question": "What did you do yourself here? Start with a verb.",
             "questionLead": ":",
-            "questionHint": "wrote the form and its API",
-            "field": "software"
+            "questionHint": "built the form and its error messages",
+            "field": "frontend"
           },
           {
             "originalBullet": "Handled database connections and worked on forms.",
@@ -44798,14 +44798,14 @@
             ],
             "keywordSwaps": [],
             "toolHints": [],
-            "question": "Which language or framework did you use?",
+            "question": "What did you build it with?",
             "questionLead": "using",
-            "questionHint": "React and Node.js",
-            "field": "software"
+            "questionHint": "React and TypeScript",
+            "field": "frontend"
           },
           {
             "originalBullet": "Assisted team members in testing and bug fixing.",
-            "score": 60,
+            "score": 40,
             "weakness": "It says you were near the work, not what you did in it.",
             "templateRewrite": "Assisted team members in testing and bug fixing.",
             "structuredRewrite": "Assisted team members in testing and bug fixing.",
@@ -44818,7 +44818,7 @@
             "toolHints": [],
             "question": "What did you do yourself here? Start with a verb.",
             "questionLead": ":",
-            "questionHint": "wrote the form and its API",
+            "questionHint": "wrote the module and its tests",
             "field": "software"
           }
         ]
@@ -45088,7 +45088,7 @@
             "id": "clear_bullets",
             "label": "Lines a recruiter can picture",
             "kind": "ratio",
-            "score": 0.42000000000000004,
+            "score": 0.38,
             "detail": "1 of 5 lines show at least three of: what you did, how, its size or place, a check or standard, and what came of it. No number is needed.",
             "examples": [
               "Helped in connecting backend APIs.",
@@ -45239,7 +45239,7 @@
                   "action": "Solved [N] DSA problems on [platform] [rating or rank if any; only true numbers, e.g. top [X%]]"
                 }
               ],
-              "exampleBullet": "[What you did] with DSA for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with DSA for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "Public judge profile with your solved count.",
                 "Repository of solutions with pattern notes."
@@ -45290,7 +45290,7 @@
                   "action": "Quantify query execution speedups and data processing accuracy across relational records."
                 }
               ],
-              "exampleBullet": "[What you did] with SQL for [for example 40,000 rows from two cities], checked against [for example the finance team's totals]",
+              "exampleBullet": "[What you did] with SQL for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "Documented SQL query script repository with optimized window functions and joins.",
                 "Benchmarked query plan demonstrating index scan instead of sequential table scans.",
@@ -45334,7 +45334,7 @@
                   "action": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]"
                 }
               ],
-              "exampleBullet": "[What you did] with Linux for [for example nine services], checked by [for example a rollback on the staging server]",
+              "exampleBullet": "[What you did] with Linux for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "Config files committed in a public repository.",
                 "A green pipeline run or deployment you can show."
@@ -45383,7 +45383,7 @@
                   "action": "Built [what] in Java [how], [result: e.g. [N] users or [X%] faster, only if measured]"
                 }
               ],
-              "exampleBullet": "[What you did] with Java for [for example the college library's 300 members], tested with [for example unit tests and five classmates]",
+              "exampleBullet": "[What you did] with Java for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "Practice profile or repository of solutions.",
                 "One project written in the language, with tests."
@@ -45433,7 +45433,7 @@
                   "action": "Built [what] in Java OR Go OR C++ [how], [result: e.g. [N] users or [X%] faster, only if measured]"
                 }
               ],
-              "exampleBullet": "[What you did] with Java OR Go OR C++ for [for example the college library's 300 members], tested with [for example unit tests and five classmates]",
+              "exampleBullet": "[What you did] with Java OR Go OR C++ for [for example eight threads on one machine], tested with [for example a stress run and a thread checker]",
               "evidenceOfDone": [
                 "Practice profile or repository of solutions.",
                 "One project written in the language, with tests."
@@ -45483,7 +45483,7 @@
                   "action": "Shipped [N] changes to [project] through Git pull requests [how: reviews, branching], [result: e.g. [N] releases tagged, only if true]"
                 }
               ],
-              "exampleBullet": "[What you did] with Git for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with Git for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "A public repository with a readable history of pull requests and reviews.",
                 "At least one resolved conflict and one tagged release."
@@ -45533,7 +45533,7 @@
                   "action": "Added Caching Strategies caching to [what] [how: pattern and expiry], [result: e.g. cut response time from [X] ms to [Y] ms or [X%] hit rate, only if measured]"
                 }
               ],
-              "exampleBullet": "[What you did] with Caching Strategies for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with Caching Strategies for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "Before/after latency numbers from your own benchmark.",
                 "Code showing expiry and invalidation on update."
@@ -45583,7 +45583,7 @@
                   "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
                 }
               ],
-              "exampleBullet": "[What you did] with Communication Skills for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with Communication Skills for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "One-page analysis with the queries or dashboard behind it."
               ],
@@ -45626,7 +45626,7 @@
                   "action": "Added Redis caching to [what] [how: pattern and expiry], [result: e.g. cut response time from [X] ms to [Y] ms or [X%] hit rate, only if measured]"
                 }
               ],
-              "exampleBullet": "[What you did] with Redis for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with Redis for [for example orders from three shops], tested with [for example integration tests and a failed payment]",
               "evidenceOfDone": [
                 "Before/after latency numbers from your own benchmark.",
                 "Code showing expiry and invalidation on update."
@@ -45679,7 +45679,7 @@
                   "action": "Detail microservice boundaries implemented, API contract testing, and independent deployment workflows."
                 }
               ],
-              "exampleBullet": "[What you did] with Microservices Architecture for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with Microservices Architecture for [for example orders from three shops], tested with [for example integration tests and a failed payment]",
               "evidenceOfDone": [
                 "Repository showcasing distinct microservices with separate dependency manifests.",
                 "Circuit breaker and retry logic mitigating downstream service outages.",
@@ -45778,7 +45778,7 @@
                     "action": "Solved [N] DSA problems on [platform] [rating or rank if any; only true numbers, e.g. top [X%]]"
                   }
                 ],
-                "exampleBullet": "[What you did] with DSA for [the place, people or amount], checked by [what you compared it with]",
+                "exampleBullet": "[What you did] with DSA for [the place, people or amount], checked with [a known value, a drawing or a senior]",
                 "evidenceOfDone": [
                   "Public judge profile with your solved count.",
                   "Repository of solutions with pattern notes."
@@ -45829,7 +45829,7 @@
                     "action": "Quantify query execution speedups and data processing accuracy across relational records."
                   }
                 ],
-                "exampleBullet": "[What you did] with SQL for [for example 40,000 rows from two cities], checked against [for example the finance team's totals]",
+                "exampleBullet": "[What you did] with SQL for [the place, people or amount], checked with [a known value, a drawing or a senior]",
                 "evidenceOfDone": [
                   "Documented SQL query script repository with optimized window functions and joins.",
                   "Benchmarked query plan demonstrating index scan instead of sequential table scans.",
@@ -45873,7 +45873,7 @@
                     "action": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]"
                   }
                 ],
-                "exampleBullet": "[What you did] with Linux for [for example nine services], checked by [for example a rollback on the staging server]",
+                "exampleBullet": "[What you did] with Linux for [the place, people or amount], checked with [a known value, a drawing or a senior]",
                 "evidenceOfDone": [
                   "Config files committed in a public repository.",
                   "A green pipeline run or deployment you can show."
@@ -45922,7 +45922,7 @@
                     "action": "Built [what] in Java [how], [result: e.g. [N] users or [X%] faster, only if measured]"
                   }
                 ],
-                "exampleBullet": "[What you did] with Java for [for example the college library's 300 members], tested with [for example unit tests and five classmates]",
+                "exampleBullet": "[What you did] with Java for [the place, people or amount], checked with [a known value, a drawing or a senior]",
                 "evidenceOfDone": [
                   "Practice profile or repository of solutions.",
                   "One project written in the language, with tests."
@@ -45972,7 +45972,7 @@
                     "action": "Built [what] in Java OR Go OR C++ [how], [result: e.g. [N] users or [X%] faster, only if measured]"
                   }
                 ],
-                "exampleBullet": "[What you did] with Java OR Go OR C++ for [for example the college library's 300 members], tested with [for example unit tests and five classmates]",
+                "exampleBullet": "[What you did] with Java OR Go OR C++ for [for example eight threads on one machine], tested with [for example a stress run and a thread checker]",
                 "evidenceOfDone": [
                   "Practice profile or repository of solutions.",
                   "One project written in the language, with tests."
@@ -46022,7 +46022,7 @@
                     "action": "Shipped [N] changes to [project] through Git pull requests [how: reviews, branching], [result: e.g. [N] releases tagged, only if true]"
                   }
                 ],
-                "exampleBullet": "[What you did] with Git for [the place, people or amount], checked by [what you compared it with]",
+                "exampleBullet": "[What you did] with Git for [the place, people or amount], checked with [a known value, a drawing or a senior]",
                 "evidenceOfDone": [
                   "A public repository with a readable history of pull requests and reviews.",
                   "At least one resolved conflict and one tagged release."
@@ -46074,7 +46074,7 @@
                     "action": "Added Caching Strategies caching to [what] [how: pattern and expiry], [result: e.g. cut response time from [X] ms to [Y] ms or [X%] hit rate, only if measured]"
                   }
                 ],
-                "exampleBullet": "[What you did] with Caching Strategies for [the place, people or amount], checked by [what you compared it with]",
+                "exampleBullet": "[What you did] with Caching Strategies for [the place, people or amount], checked with [a known value, a drawing or a senior]",
                 "evidenceOfDone": [
                   "Before/after latency numbers from your own benchmark.",
                   "Code showing expiry and invalidation on update."
@@ -46124,7 +46124,7 @@
                     "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
                   }
                 ],
-                "exampleBullet": "[What you did] with Communication Skills for [the place, people or amount], checked by [what you compared it with]",
+                "exampleBullet": "[What you did] with Communication Skills for [the place, people or amount], checked with [a known value, a drawing or a senior]",
                 "evidenceOfDone": [
                   "One-page analysis with the queries or dashboard behind it."
                 ],
@@ -46167,7 +46167,7 @@
                     "action": "Added Redis caching to [what] [how: pattern and expiry], [result: e.g. cut response time from [X] ms to [Y] ms or [X%] hit rate, only if measured]"
                   }
                 ],
-                "exampleBullet": "[What you did] with Redis for [the place, people or amount], checked by [what you compared it with]",
+                "exampleBullet": "[What you did] with Redis for [for example orders from three shops], tested with [for example integration tests and a failed payment]",
                 "evidenceOfDone": [
                   "Before/after latency numbers from your own benchmark.",
                   "Code showing expiry and invalidation on update."
@@ -46222,7 +46222,7 @@
                     "action": "Detail microservice boundaries implemented, API contract testing, and independent deployment workflows."
                   }
                 ],
-                "exampleBullet": "[What you did] with Microservices Architecture for [the place, people or amount], checked by [what you compared it with]",
+                "exampleBullet": "[What you did] with Microservices Architecture for [for example orders from three shops], tested with [for example integration tests and a failed payment]",
                 "evidenceOfDone": [
                   "Repository showcasing distinct microservices with separate dependency manifests.",
                   "Circuit breaker and retry logic mitigating downstream service outages.",
@@ -46257,8 +46257,8 @@
               "toolHints": [],
               "question": "What did you do yourself here? Start with a verb.",
               "questionLead": ":",
-              "questionHint": "wrote the form and its API",
-              "field": "software"
+              "questionHint": "wrote the API and its tests",
+              "field": "backend"
             },
             {
               "originalBullet": "Responsible for doing the frontend part of the website.",
@@ -46275,8 +46275,8 @@
               "toolHints": [],
               "question": "What did you do yourself here? Start with a verb.",
               "questionLead": ":",
-              "questionHint": "wrote the form and its API",
-              "field": "software"
+              "questionHint": "built the form and its error messages",
+              "field": "frontend"
             },
             {
               "originalBullet": "Handled database connections and worked on forms.",
@@ -46291,14 +46291,14 @@
               ],
               "keywordSwaps": [],
               "toolHints": [],
-              "question": "Which language or framework did you use?",
+              "question": "What did you build it with?",
               "questionLead": "using",
-              "questionHint": "React and Node.js",
-              "field": "software"
+              "questionHint": "React and TypeScript",
+              "field": "frontend"
             },
             {
               "originalBullet": "Assisted team members in testing and bug fixing.",
-              "score": 60,
+              "score": 40,
               "weakness": "It says you were near the work, not what you did in it.",
               "templateRewrite": "Assisted team members in testing and bug fixing.",
               "structuredRewrite": "Assisted team members in testing and bug fixing.",
@@ -46311,7 +46311,7 @@
               "toolHints": [],
               "question": "What did you do yourself here? Start with a verb.",
               "questionLead": ":",
-              "questionHint": "wrote the form and its API",
+              "questionHint": "wrote the module and its tests",
               "field": "software"
             }
           ]
@@ -54489,7 +54489,7 @@
                 "action": "Solved [N] DSA problems on [platform] [rating or rank if any; only true numbers, e.g. top [X%]]"
               }
             ],
-            "exampleBullet": "[What you did] with DSA for [the place, people or amount], checked by [what you compared it with]",
+            "exampleBullet": "[What you did] with DSA for [the place, people or amount], checked with [a known value, a drawing or a senior]",
             "evidenceOfDone": [
               "Public judge profile with your solved count.",
               "Repository of solutions with pattern notes."
@@ -54540,7 +54540,7 @@
                 "action": "Quantify query execution speedups and data processing accuracy across relational records."
               }
             ],
-            "exampleBullet": "[What you did] with SQL for [for example 40,000 rows from two cities], checked against [for example the finance team's totals]",
+            "exampleBullet": "[What you did] with SQL for [the place, people or amount], checked with [a known value, a drawing or a senior]",
             "evidenceOfDone": [
               "Documented SQL query script repository with optimized window functions and joins.",
               "Benchmarked query plan demonstrating index scan instead of sequential table scans.",
@@ -54584,7 +54584,7 @@
                 "action": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]"
               }
             ],
-            "exampleBullet": "[What you did] with Linux for [for example nine services], checked by [for example a rollback on the staging server]",
+            "exampleBullet": "[What you did] with Linux for [the place, people or amount], checked with [a known value, a drawing or a senior]",
             "evidenceOfDone": [
               "Config files committed in a public repository.",
               "A green pipeline run or deployment you can show."
@@ -54633,7 +54633,7 @@
                 "action": "Shipped [N] changes to [project] through Git pull requests [how: reviews, branching], [result: e.g. [N] releases tagged, only if true]"
               }
             ],
-            "exampleBullet": "[What you did] with Git for [the place, people or amount], checked by [what you compared it with]",
+            "exampleBullet": "[What you did] with Git for [the place, people or amount], checked with [a known value, a drawing or a senior]",
             "evidenceOfDone": [
               "A public repository with a readable history of pull requests and reviews.",
               "At least one resolved conflict and one tagged release."
@@ -54683,7 +54683,7 @@
                 "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
               }
             ],
-            "exampleBullet": "[What you did] with Communication Skills for [the place, people or amount], checked by [what you compared it with]",
+            "exampleBullet": "[What you did] with Communication Skills for [the place, people or amount], checked with [a known value, a drawing or a senior]",
             "evidenceOfDone": [
               "One-page analysis with the queries or dashboard behind it."
             ],
@@ -54729,7 +54729,7 @@
                 "action": "Detail microservice boundaries implemented, API contract testing, and independent deployment workflows."
               }
             ],
-            "exampleBullet": "[What you did] with Microservices Architecture for [the place, people or amount], checked by [what you compared it with]",
+            "exampleBullet": "[What you did] with Microservices Architecture for [for example orders from three shops], tested with [for example integration tests and a failed payment]",
             "evidenceOfDone": [
               "Repository showcasing distinct microservices with separate dependency manifests.",
               "Circuit breaker and retry logic mitigating downstream service outages.",
@@ -54828,7 +54828,7 @@
                   "action": "Solved [N] DSA problems on [platform] [rating or rank if any; only true numbers, e.g. top [X%]]"
                 }
               ],
-              "exampleBullet": "[What you did] with DSA for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with DSA for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "Public judge profile with your solved count.",
                 "Repository of solutions with pattern notes."
@@ -54879,7 +54879,7 @@
                   "action": "Quantify query execution speedups and data processing accuracy across relational records."
                 }
               ],
-              "exampleBullet": "[What you did] with SQL for [for example 40,000 rows from two cities], checked against [for example the finance team's totals]",
+              "exampleBullet": "[What you did] with SQL for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "Documented SQL query script repository with optimized window functions and joins.",
                 "Benchmarked query plan demonstrating index scan instead of sequential table scans.",
@@ -54923,7 +54923,7 @@
                   "action": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]"
                 }
               ],
-              "exampleBullet": "[What you did] with Linux for [for example nine services], checked by [for example a rollback on the staging server]",
+              "exampleBullet": "[What you did] with Linux for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "Config files committed in a public repository.",
                 "A green pipeline run or deployment you can show."
@@ -54972,7 +54972,7 @@
                   "action": "Shipped [N] changes to [project] through Git pull requests [how: reviews, branching], [result: e.g. [N] releases tagged, only if true]"
                 }
               ],
-              "exampleBullet": "[What you did] with Git for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with Git for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "A public repository with a readable history of pull requests and reviews.",
                 "At least one resolved conflict and one tagged release."
@@ -55024,7 +55024,7 @@
                   "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
                 }
               ],
-              "exampleBullet": "[What you did] with Communication Skills for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with Communication Skills for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "One-page analysis with the queries or dashboard behind it."
               ],
@@ -55072,7 +55072,7 @@
                   "action": "Detail microservice boundaries implemented, API contract testing, and independent deployment workflows."
                 }
               ],
-              "exampleBullet": "[What you did] with Microservices Architecture for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with Microservices Architecture for [for example orders from three shops], tested with [for example integration tests and a failed payment]",
               "evidenceOfDone": [
                 "Repository showcasing distinct microservices with separate dependency manifests.",
                 "Circuit breaker and retry logic mitigating downstream service outages.",
@@ -55514,7 +55514,7 @@
                   "action": "Solved [N] DSA problems on [platform] [rating or rank if any; only true numbers, e.g. top [X%]]"
                 }
               ],
-              "exampleBullet": "[What you did] with DSA for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with DSA for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "Public judge profile with your solved count.",
                 "Repository of solutions with pattern notes."
@@ -55565,7 +55565,7 @@
                   "action": "Quantify query execution speedups and data processing accuracy across relational records."
                 }
               ],
-              "exampleBullet": "[What you did] with SQL for [for example 40,000 rows from two cities], checked against [for example the finance team's totals]",
+              "exampleBullet": "[What you did] with SQL for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "Documented SQL query script repository with optimized window functions and joins.",
                 "Benchmarked query plan demonstrating index scan instead of sequential table scans.",
@@ -55609,7 +55609,7 @@
                   "action": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]"
                 }
               ],
-              "exampleBullet": "[What you did] with Linux for [for example nine services], checked by [for example a rollback on the staging server]",
+              "exampleBullet": "[What you did] with Linux for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "Config files committed in a public repository.",
                 "A green pipeline run or deployment you can show."
@@ -55658,7 +55658,7 @@
                   "action": "Shipped [N] changes to [project] through Git pull requests [how: reviews, branching], [result: e.g. [N] releases tagged, only if true]"
                 }
               ],
-              "exampleBullet": "[What you did] with Git for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with Git for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "A public repository with a readable history of pull requests and reviews.",
                 "At least one resolved conflict and one tagged release."
@@ -55708,7 +55708,7 @@
                   "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
                 }
               ],
-              "exampleBullet": "[What you did] with Communication Skills for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with Communication Skills for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
                 "One-page analysis with the queries or dashboard behind it."
               ],
@@ -55754,7 +55754,7 @@
                   "action": "Detail microservice boundaries implemented, API contract testing, and independent deployment workflows."
                 }
               ],
-              "exampleBullet": "[What you did] with Microservices Architecture for [the place, people or amount], checked by [what you compared it with]",
+              "exampleBullet": "[What you did] with Microservices Architecture for [for example orders from three shops], tested with [for example integration tests and a failed payment]",
               "evidenceOfDone": [
                 "Repository showcasing distinct microservices with separate dependency manifests.",
                 "Circuit breaker and retry logic mitigating downstream service outages.",
@@ -55853,7 +55853,7 @@
                     "action": "Solved [N] DSA problems on [platform] [rating or rank if any; only true numbers, e.g. top [X%]]"
                   }
                 ],
-                "exampleBullet": "[What you did] with DSA for [the place, people or amount], checked by [what you compared it with]",
+                "exampleBullet": "[What you did] with DSA for [the place, people or amount], checked with [a known value, a drawing or a senior]",
                 "evidenceOfDone": [
                   "Public judge profile with your solved count.",
                   "Repository of solutions with pattern notes."
@@ -55904,7 +55904,7 @@
                     "action": "Quantify query execution speedups and data processing accuracy across relational records."
                   }
                 ],
-                "exampleBullet": "[What you did] with SQL for [for example 40,000 rows from two cities], checked against [for example the finance team's totals]",
+                "exampleBullet": "[What you did] with SQL for [the place, people or amount], checked with [a known value, a drawing or a senior]",
                 "evidenceOfDone": [
                   "Documented SQL query script repository with optimized window functions and joins.",
                   "Benchmarked query plan demonstrating index scan instead of sequential table scans.",
@@ -55948,7 +55948,7 @@
                     "action": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]"
                   }
                 ],
-                "exampleBullet": "[What you did] with Linux for [for example nine services], checked by [for example a rollback on the staging server]",
+                "exampleBullet": "[What you did] with Linux for [the place, people or amount], checked with [a known value, a drawing or a senior]",
                 "evidenceOfDone": [
                   "Config files committed in a public repository.",
                   "A green pipeline run or deployment you can show."
@@ -55997,7 +55997,7 @@
                     "action": "Shipped [N] changes to [project] through Git pull requests [how: reviews, branching], [result: e.g. [N] releases tagged, only if true]"
                   }
                 ],
-                "exampleBullet": "[What you did] with Git for [the place, people or amount], checked by [what you compared it with]",
+                "exampleBullet": "[What you did] with Git for [the place, people or amount], checked with [a known value, a drawing or a senior]",
                 "evidenceOfDone": [
                   "A public repository with a readable history of pull requests and reviews.",
                   "At least one resolved conflict and one tagged release."
@@ -56049,7 +56049,7 @@
                     "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
                   }
                 ],
-                "exampleBullet": "[What you did] with Communication Skills for [the place, people or amount], checked by [what you compared it with]",
+                "exampleBullet": "[What you did] with Communication Skills for [the place, people or amount], checked with [a known value, a drawing or a senior]",
                 "evidenceOfDone": [
                   "One-page analysis with the queries or dashboard behind it."
                 ],
@@ -56097,7 +56097,7 @@
                     "action": "Detail microservice boundaries implemented, API contract testing, and independent deployment workflows."
                   }
                 ],
-                "exampleBullet": "[What you did] with Microservices Architecture for [the place, people or amount], checked by [what you compared it with]",
+                "exampleBullet": "[What you did] with Microservices Architecture for [for example orders from three shops], tested with [for example integration tests and a failed payment]",
                 "evidenceOfDone": [
                   "Repository showcasing distinct microservices with separate dependency manifests.",
                   "Circuit breaker and retry logic mitigating downstream service outages.",

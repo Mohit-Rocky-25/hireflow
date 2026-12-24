@@ -5,42 +5,27 @@
 // No percentage is ever suggested, and nothing is added that the person did not write.
 // ============================================================
 
-import { ANY_FIELD, FIELD_PROOF, type AskPart, type FieldProof } from '../../../config/fieldProof';
+import type { AskPart } from '../../../config/fieldProof';
 import { buildStructuredRewrite } from '../engine/bulletRewriter';
 import type { SkillResult, WeakBulletRewrite } from '../engine/types';
-import { readBullet, type BulletProof } from './bulletProof';
+import { isAboutPerson, isBare, readBullet, type BulletProof } from './bulletProof';
+import { fieldReader } from './fieldOfLine';
 import { DID_LEAD, HIDES_ACTION, RESULT_LEAD, withAnswer } from './joinAnswer';
 
 /** Enough to act on; the rest of the resume is not nagged about. */
 export const MAX_REWRITES = 6;
 const NEEDS_WORK = 0.6;
 
-const cuesIn = (field: FieldProof, text: string) => new Set([...text.matchAll(field.cue)].map((m) => m[0].toLowerCase())).size;
+/** A course, a job heading, or the middle of a story: nothing there to reword or ask about. */
+const COURSE = /\b(?:certificat\w+|certified|nptel|coursera|udemy|webinars?|(?:online|zoom|crash|short)\s+course|coursework)\b/i;
+const STORY = /^(?:he|she|it|they|this|that|these|those|there|when|while|if|because|since|as|so|but|now|then|later|still|nobody|somebody|people|everyone|one\s+(?:of|day|time|person|operator)|no\s|none\b|a\s+(?:thing|complaint)|(?:my\s+)?(?:guide|senior|boss|sir)\s+(?:said|told|asked)|i\s+(?:have\s+never|still|never|thought|think|asked)|before|after\s+(?:this|that|one)|in\s+(?:my|our|the\s+present|first)\b|both|first\s+(?:day|month|week)|we\s+(?:did\s+not|didn't|thought|think)|the\s+(?:others?|result|reason|problem))\b|\?\s*$/i;
+const JOB_HEADING = /^(?:[\w/&().+-]+\s+){0,4}(?:engineer|developer|analyst|officer|executive|manager|technician|assistant|supervisor|intern|trainee|apprentice|operator|designer|teacher|nurse)\b[^.]{0,80}\b(?:\d+\s+(?:months?|weeks?|years?)|(?:19|20)\d\d)\b/i;
+const nothingToAsk = (line: string, p: BulletProof): boolean =>
+  isAboutPerson(line) || (!p.bareNumber && (STORY.test(line) || JOB_HEADING.test(line) || (COURSE.test(line) && !/\b(?:built|made|designed|developed|taught|wrote|prepared)\b/i.test(line))));
 
-/** The field this line belongs to: its own words first, then the lines around it, then the job. */
-export function fieldOfLine(line: string, around: string): FieldProof {
-  const best = (text: string): { field: FieldProof; n: number } | null => {
-    let top: { field: FieldProof; n: number } | null = null;
-    for (const field of FIELD_PROOF) {
-      const n = cuesIn(field, text);
-      if (n > 0 && (!top || n > top.n)) top = { field, n };
-    }
-    return top;
-  };
-  const whole = best(around);
-  const own = FIELD_PROOF.map((field) => ({ field, n: cuesIn(field, line) })).filter((x) => x.n > 0).sort((a, b) => b.n - a.n);
-  if (own.length > 0) {
-    // A tie ("motor", "test") goes to the field the rest of the resume is about.
-    const tied = own.filter((x) => x.n === own[0].n).map((x) => x.field);
-    if (tied.length > 1 && whole && tied.includes(whole.field)) return whole.field;
-    return tied.length > 1 ? [...tied].sort((a, b) => cuesIn(b, around) - cuesIn(a, around))[0] : tied[0];
-  }
-  return whole?.field ?? ANY_FIELD;
-}
-
-/** What to ask first: a check or a result says most, then size, then method. */
-function partToAsk(p: BulletProof): AskPart {
-  const order: AskPart[] = p.shown.includes('how') ? ['check', 'outcome', 'scope', 'how'] : ['how', 'check', 'scope', 'outcome'];
+/** What to ask first: a check or a result says most, then size, then method. A bare few words first need their size. */
+function partToAsk(p: BulletProof, line: string): AskPart {
+  const order: AskPart[] = isBare(line) ? ['scope', 'how', 'check', 'outcome'] : p.shown.includes('how') ? ['check', 'outcome', 'scope', 'how'] : ['how', 'check', 'scope', 'outcome'];
   return order.find((x) => p.missing.includes(x)) ?? 'outcome';
 }
 
@@ -84,15 +69,32 @@ function reworded(line: string, skillResults: SkillResult[]): { text: string; sw
   return /\[|^Contributed\b/.test(text) ? { text: tidy(line), swaps: s.keywordSwaps } : { text, swaps: s.keywordSwaps };
 }
 
-export function rewriteWeakLines(lines: readonly string[], context: { jdText: string; skillResults: SkillResult[] }): WeakBulletRewrite[] {
-  const around = `${lines.join('\n')}\n${context.jdText.split(/\r?\n/).slice(0, 2).join('\n')}`;
+const once = <T>(make: () => T): (() => T) => {
+  let made: { value: T } | undefined;
+  return () => (made ??= { value: make() }).value;
+};
+
+export interface RewriteContext {
+  jdText: string;
+  skillResults: SkillResult[];
+  /** The job or project heading each line sits under. */
+  headings?: () => ReadonlyMap<string, string>;
+  resumeText?: string;
+  /** The headline, degrees and headings, which say what the person does. */
+  about?: () => string;
+}
+
+export function rewriteWeakLines(lines: readonly string[], context: RewriteContext): WeakBulletRewrite[] {
+  // Read only when some line is weak.
+  const headings = once(() => context.headings?.());
+  const reader = once(() => fieldReader({ resume: context.resumeText ?? lines.join('\n'), about: context.about?.(), role: context.jdText.split(/\r?\n/).slice(0, 2).join('\n') }));
   const seen = new Set<string>();
   return lines
     .map((line) => ({ line: line.trim(), proof: readBullet(line) }))
     .filter(({ line, proof }) => {
-      if (seen.has(line.toLowerCase())) return false;
+      if (seen.has(line.toLowerCase()) || nothingToAsk(line, proof)) return false;
       seen.add(line.toLowerCase());
-      return proof.bareNumber || proof.score < NEEDS_WORK || (HIDES_ACTION.test(line) && !HIDES_ACTION.test(reworded(line, context.skillResults).text)) || (!proof.clear && (HIDES_ACTION.test(line) || !proof.shown.includes('did')));
+      return proof.bareNumber || proof.score < NEEDS_WORK || (!proof.clear && isBare(line)) || (HIDES_ACTION.test(line) && !HIDES_ACTION.test(reworded(line, context.skillResults).text)) || (!proof.clear && (HIDES_ACTION.test(line) || !proof.shown.includes('did')));
     })
     .sort((a, b) => a.proof.score - b.proof.score)
     .slice(0, MAX_REWRITES)
@@ -100,8 +102,8 @@ export function rewriteWeakLines(lines: readonly string[], context: { jdText: st
       const { text, swaps } = reworded(line, context.skillResults);
       // What is left to ask is judged on the line as it will read.
       const proof = HIDES_ACTION.test(line) && !HIDES_ACTION.test(text) ? readBullet(text) : first;
-      const field = fieldOfLine(line, around);
-      const part: AskPart = proof.bareNumber ? 'check' : partToAsk(proof);
+      const field = reader()(line, headings()?.get(line));
+      const part: AskPart = proof.bareNumber ? 'check' : partToAsk(proof, text);
       const ask = proof.bareNumber
         ? { ...field.parts.check, ask: `Where does this number come from? ${field.parts.check.ask}` }
         : !proof.shown.includes('did')
