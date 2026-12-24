@@ -44753,73 +44753,185 @@
             "originalBullet": "Helped in connecting backend APIs.",
             "score": 0,
             "weakness": "It says you were near the work, not what you did in it.",
-            "templateRewrite": "Helped in connecting backend APIs.",
-            "structuredRewrite": "Helped in connecting backend APIs.",
+            "templateRewrite": "Helped connecting backend APIs",
+            "structuredRewrite": "Helped connecting backend APIs",
             "suggestedVerb": "",
-            "placeholders": [],
+            "placeholders": [
+              "what you did yourself",
+              "the tool or method"
+            ],
             "issues": [
               "It says you were near the work, not what you did in it."
             ],
             "keywordSwaps": [],
             "toolHints": [],
-            "question": "What did you do yourself here? Start with a verb.",
+            "question": "What did you do yourself in the connecting backend APIs?",
             "questionLead": ":",
             "questionHint": "wrote the API and its tests",
-            "field": "backend"
+            "field": "backend",
+            "draft": {
+              "parts": [
+                0,
+                " connecting backend APIs",
+                " ",
+                1
+              ],
+              "slots": [
+                {
+                  "part": "did",
+                  "ask": "What did you do yourself in the connecting backend APIs?",
+                  "lead": "",
+                  "label": "what you did yourself",
+                  "hint": "wrote the API and its tests",
+                  "fallback": "Helped"
+                },
+                {
+                  "part": "how",
+                  "ask": "What did you build the connecting backend APIs with?",
+                  "lead": "using",
+                  "label": "the tool or method",
+                  "hint": "Spring Boot and PostgreSQL"
+                }
+              ]
+            }
           },
           {
             "originalBullet": "Responsible for doing the frontend part of the website.",
             "score": 25,
             "weakness": "It says you were near the work, not what you did in it.",
-            "templateRewrite": "Responsible for doing the frontend part of the website.",
-            "structuredRewrite": "Responsible for doing the frontend part of the website.",
+            "templateRewrite": "Responsible for doing the frontend part of the website",
+            "structuredRewrite": "Responsible for doing the frontend part of the website",
             "suggestedVerb": "",
-            "placeholders": [],
+            "placeholders": [
+              "the tool or method",
+              "how you checked it"
+            ],
             "issues": [
               "It says you were near the work, not what you did in it."
-            ],
-            "keywordSwaps": [],
-            "toolHints": [],
-            "question": "What did you do yourself here? Start with a verb.",
-            "questionLead": ":",
-            "questionHint": "built the form and its error messages",
-            "field": "frontend"
-          },
-          {
-            "originalBullet": "Handled database connections and worked on forms.",
-            "score": 25,
-            "weakness": "It does not say the tool or method.",
-            "templateRewrite": "Handled database connections and worked on forms.",
-            "structuredRewrite": "Handled database connections and worked on forms.",
-            "suggestedVerb": "",
-            "placeholders": [],
-            "issues": [
-              "It does not say the tool or method."
             ],
             "keywordSwaps": [],
             "toolHints": [],
             "question": "What did you build it with?",
             "questionLead": "using",
             "questionHint": "React and TypeScript",
-            "field": "frontend"
+            "field": "frontend",
+            "draft": {
+              "parts": [
+                "Responsible for doing the frontend part of the website",
+                " ",
+                0,
+                ", ",
+                1
+              ],
+              "slots": [
+                {
+                  "part": "how",
+                  "ask": "What did you build it with?",
+                  "lead": "using",
+                  "label": "the tool or method",
+                  "hint": "React and TypeScript"
+                },
+                {
+                  "part": "check",
+                  "ask": "How did you test it?",
+                  "lead": "tested on",
+                  "label": "how you checked it",
+                  "hint": "two phones and a slow connection"
+                }
+              ]
+            }
+          },
+          {
+            "originalBullet": "Handled database connections and worked on forms.",
+            "score": 25,
+            "weakness": "It does not say the tool or method.",
+            "templateRewrite": "Handled database connections and worked on forms",
+            "structuredRewrite": "Handled database connections and worked on forms",
+            "suggestedVerb": "",
+            "placeholders": [
+              "the tool or method",
+              "how you checked it"
+            ],
+            "issues": [
+              "It does not say the tool or method."
+            ],
+            "keywordSwaps": [],
+            "toolHints": [],
+            "question": "What did you build the database connections with?",
+            "questionLead": "using",
+            "questionHint": "React and TypeScript",
+            "field": "frontend",
+            "draft": {
+              "parts": [
+                "Handled database connections and worked on forms",
+                " ",
+                0,
+                ", ",
+                1
+              ],
+              "slots": [
+                {
+                  "part": "how",
+                  "ask": "What did you build the database connections with?",
+                  "lead": "using",
+                  "label": "the tool or method",
+                  "hint": "React and TypeScript"
+                },
+                {
+                  "part": "check",
+                  "ask": "How did you test the database connections?",
+                  "lead": "tested on",
+                  "label": "how you checked it",
+                  "hint": "two phones and a slow connection"
+                }
+              ]
+            }
           },
           {
             "originalBullet": "Assisted team members in testing and bug fixing.",
             "score": 40,
             "weakness": "It says you were near the work, not what you did in it.",
-            "templateRewrite": "Assisted team members in testing and bug fixing.",
-            "structuredRewrite": "Assisted team members in testing and bug fixing.",
+            "templateRewrite": "Assisted team members in testing and bug fixing",
+            "structuredRewrite": "Assisted team members in testing and bug fixing",
             "suggestedVerb": "",
-            "placeholders": [],
+            "placeholders": [
+              "what you did yourself",
+              "the tool or method"
+            ],
             "issues": [
               "It says you were near the work, not what you did in it."
             ],
             "keywordSwaps": [],
             "toolHints": [],
-            "question": "What did you do yourself here? Start with a verb.",
+            "question": "What did you do yourself in the team members?",
             "questionLead": ":",
             "questionHint": "wrote the module and its tests",
-            "field": "software"
+            "field": "software",
+            "draft": {
+              "parts": [
+                0,
+                " team members in testing and bug fixing",
+                " ",
+                1
+              ],
+              "slots": [
+                {
+                  "part": "did",
+                  "ask": "What did you do yourself in the team members?",
+                  "lead": "",
+                  "label": "what you did yourself",
+                  "hint": "wrote the module and its tests",
+                  "fallback": "Assisted"
+                },
+                {
+                  "part": "how",
+                  "ask": "Which language or framework did you use?",
+                  "lead": "using",
+                  "label": "the tool or method",
+                  "hint": "Python and Flask"
+                }
+              ]
+            }
           }
         ]
       },
@@ -46246,73 +46358,185 @@
               "originalBullet": "Helped in connecting backend APIs.",
               "score": 0,
               "weakness": "It says you were near the work, not what you did in it.",
-              "templateRewrite": "Helped in connecting backend APIs.",
-              "structuredRewrite": "Helped in connecting backend APIs.",
+              "templateRewrite": "Helped connecting backend APIs",
+              "structuredRewrite": "Helped connecting backend APIs",
               "suggestedVerb": "",
-              "placeholders": [],
+              "placeholders": [
+                "what you did yourself",
+                "the tool or method"
+              ],
               "issues": [
                 "It says you were near the work, not what you did in it."
               ],
               "keywordSwaps": [],
               "toolHints": [],
-              "question": "What did you do yourself here? Start with a verb.",
+              "question": "What did you do yourself in the connecting backend APIs?",
               "questionLead": ":",
               "questionHint": "wrote the API and its tests",
-              "field": "backend"
+              "field": "backend",
+              "draft": {
+                "parts": [
+                  0,
+                  " connecting backend APIs",
+                  " ",
+                  1
+                ],
+                "slots": [
+                  {
+                    "part": "did",
+                    "ask": "What did you do yourself in the connecting backend APIs?",
+                    "lead": "",
+                    "label": "what you did yourself",
+                    "hint": "wrote the API and its tests",
+                    "fallback": "Helped"
+                  },
+                  {
+                    "part": "how",
+                    "ask": "What did you build the connecting backend APIs with?",
+                    "lead": "using",
+                    "label": "the tool or method",
+                    "hint": "Spring Boot and PostgreSQL"
+                  }
+                ]
+              }
             },
             {
               "originalBullet": "Responsible for doing the frontend part of the website.",
               "score": 25,
               "weakness": "It says you were near the work, not what you did in it.",
-              "templateRewrite": "Responsible for doing the frontend part of the website.",
-              "structuredRewrite": "Responsible for doing the frontend part of the website.",
+              "templateRewrite": "Responsible for doing the frontend part of the website",
+              "structuredRewrite": "Responsible for doing the frontend part of the website",
               "suggestedVerb": "",
-              "placeholders": [],
+              "placeholders": [
+                "the tool or method",
+                "how you checked it"
+              ],
               "issues": [
                 "It says you were near the work, not what you did in it."
-              ],
-              "keywordSwaps": [],
-              "toolHints": [],
-              "question": "What did you do yourself here? Start with a verb.",
-              "questionLead": ":",
-              "questionHint": "built the form and its error messages",
-              "field": "frontend"
-            },
-            {
-              "originalBullet": "Handled database connections and worked on forms.",
-              "score": 25,
-              "weakness": "It does not say the tool or method.",
-              "templateRewrite": "Handled database connections and worked on forms.",
-              "structuredRewrite": "Handled database connections and worked on forms.",
-              "suggestedVerb": "",
-              "placeholders": [],
-              "issues": [
-                "It does not say the tool or method."
               ],
               "keywordSwaps": [],
               "toolHints": [],
               "question": "What did you build it with?",
               "questionLead": "using",
               "questionHint": "React and TypeScript",
-              "field": "frontend"
+              "field": "frontend",
+              "draft": {
+                "parts": [
+                  "Responsible for doing the frontend part of the website",
+                  " ",
+                  0,
+                  ", ",
+                  1
+                ],
+                "slots": [
+                  {
+                    "part": "how",
+                    "ask": "What did you build it with?",
+                    "lead": "using",
+                    "label": "the tool or method",
+                    "hint": "React and TypeScript"
+                  },
+                  {
+                    "part": "check",
+                    "ask": "How did you test it?",
+                    "lead": "tested on",
+                    "label": "how you checked it",
+                    "hint": "two phones and a slow connection"
+                  }
+                ]
+              }
+            },
+            {
+              "originalBullet": "Handled database connections and worked on forms.",
+              "score": 25,
+              "weakness": "It does not say the tool or method.",
+              "templateRewrite": "Handled database connections and worked on forms",
+              "structuredRewrite": "Handled database connections and worked on forms",
+              "suggestedVerb": "",
+              "placeholders": [
+                "the tool or method",
+                "how you checked it"
+              ],
+              "issues": [
+                "It does not say the tool or method."
+              ],
+              "keywordSwaps": [],
+              "toolHints": [],
+              "question": "What did you build the database connections with?",
+              "questionLead": "using",
+              "questionHint": "React and TypeScript",
+              "field": "frontend",
+              "draft": {
+                "parts": [
+                  "Handled database connections and worked on forms",
+                  " ",
+                  0,
+                  ", ",
+                  1
+                ],
+                "slots": [
+                  {
+                    "part": "how",
+                    "ask": "What did you build the database connections with?",
+                    "lead": "using",
+                    "label": "the tool or method",
+                    "hint": "React and TypeScript"
+                  },
+                  {
+                    "part": "check",
+                    "ask": "How did you test the database connections?",
+                    "lead": "tested on",
+                    "label": "how you checked it",
+                    "hint": "two phones and a slow connection"
+                  }
+                ]
+              }
             },
             {
               "originalBullet": "Assisted team members in testing and bug fixing.",
               "score": 40,
               "weakness": "It says you were near the work, not what you did in it.",
-              "templateRewrite": "Assisted team members in testing and bug fixing.",
-              "structuredRewrite": "Assisted team members in testing and bug fixing.",
+              "templateRewrite": "Assisted team members in testing and bug fixing",
+              "structuredRewrite": "Assisted team members in testing and bug fixing",
               "suggestedVerb": "",
-              "placeholders": [],
+              "placeholders": [
+                "what you did yourself",
+                "the tool or method"
+              ],
               "issues": [
                 "It says you were near the work, not what you did in it."
               ],
               "keywordSwaps": [],
               "toolHints": [],
-              "question": "What did you do yourself here? Start with a verb.",
+              "question": "What did you do yourself in the team members?",
               "questionLead": ":",
               "questionHint": "wrote the module and its tests",
-              "field": "software"
+              "field": "software",
+              "draft": {
+                "parts": [
+                  0,
+                  " team members in testing and bug fixing",
+                  " ",
+                  1
+                ],
+                "slots": [
+                  {
+                    "part": "did",
+                    "ask": "What did you do yourself in the team members?",
+                    "lead": "",
+                    "label": "what you did yourself",
+                    "hint": "wrote the module and its tests",
+                    "fallback": "Assisted"
+                  },
+                  {
+                    "part": "how",
+                    "ask": "Which language or framework did you use?",
+                    "lead": "using",
+                    "label": "the tool or method",
+                    "hint": "Python and Flask"
+                  }
+                ]
+              }
             }
           ]
         },
