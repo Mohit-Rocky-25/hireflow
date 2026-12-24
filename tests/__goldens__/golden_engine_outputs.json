@@ -35876,7 +35876,7 @@
           "education"
         ],
         "missingStandardSections": [],
-        "weakBulletsCount": 1,
+        "weakBulletsCount": 0,
         "metricsRatio": 0,
         "stuffedSkills": [
           "Microservices Architecture",
@@ -36977,26 +36977,7 @@
         "totalSkillsToAcquire": 11,
         "mustHaveCount": 9,
         "niceToHaveCount": 2,
-        "rewrites": [
-          {
-            "originalBullet": "Attended 2-day workshop on Cloud Computing.",
-            "score": 60,
-            "weakness": "It does not say the tool or method.",
-            "templateRewrite": "Attended 2-day workshop on Cloud Computing",
-            "structuredRewrite": "Attended 2-day workshop on Cloud Computing",
-            "suggestedVerb": "",
-            "placeholders": [],
-            "issues": [
-              "It does not say the tool or method."
-            ],
-            "keywordSwaps": [],
-            "toolHints": [],
-            "question": "What did you do it with?",
-            "questionLead": "using",
-            "questionHint": "the tool, method or system, by name",
-            "field": "any"
-          }
-        ]
+        "rewrites": []
       },
       "v6": {
         "modelVersion": "6.1.0-start",
@@ -38424,26 +38405,7 @@
           "totalSkillsToAcquire": 11,
           "mustHaveCount": 9,
           "niceToHaveCount": 2,
-          "rewrites": [
-            {
-              "originalBullet": "Attended 2-day workshop on Cloud Computing.",
-              "score": 60,
-              "weakness": "It does not say the tool or method.",
-              "templateRewrite": "Attended 2-day workshop on Cloud Computing",
-              "structuredRewrite": "Attended 2-day workshop on Cloud Computing",
-              "suggestedVerb": "",
-              "placeholders": [],
-              "issues": [
-                "It does not say the tool or method."
-              ],
-              "keywordSwaps": [],
-              "toolHints": [],
-              "question": "What did you do it with?",
-              "questionLead": "using",
-              "questionHint": "the tool, method or system, by name",
-              "field": "any"
-            }
-          ]
+          "rewrites": []
         },
         "readMode": "rules",
         "jdCoverage": {
@@ -44843,7 +44805,7 @@
           },
           {
             "originalBullet": "Assisted team members in testing and bug fixing.",
-            "score": 60,
+            "score": 40,
             "weakness": "It says you were near the work, not what you did in it.",
             "templateRewrite": "Assisted team members in testing and bug fixing.",
             "structuredRewrite": "Assisted team members in testing and bug fixing.",
@@ -45126,7 +45088,7 @@
             "id": "clear_bullets",
             "label": "Lines a recruiter can picture",
             "kind": "ratio",
-            "score": 0.42000000000000004,
+            "score": 0.38,
             "detail": "1 of 5 lines show at least three of: what you did, how, its size or place, a check or standard, and what came of it. No number is needed.",
             "examples": [
               "Helped in connecting backend APIs.",
@@ -46336,7 +46298,7 @@
             },
             {
               "originalBullet": "Assisted team members in testing and bug fixing.",
-              "score": 60,
+              "score": 40,
               "weakness": "It says you were near the work, not what you did in it.",
               "templateRewrite": "Assisted team members in testing and bug fixing.",
               "structuredRewrite": "Assisted team members in testing and bug fixing.",

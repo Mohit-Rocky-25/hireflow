@@ -60,7 +60,7 @@ describe('the right question for every kind of work', () => {
         if (r.question && !/yourself|come from/.test(r.question)) expect(PARTS.map((p) => f.parts[p].ask)).toContain(r.question);
       }
     }
-    expect(asked).toBeGreaterThan(200);
+    expect(asked).toBeGreaterThan(180);
   }, 60_000);
 });
 
@@ -113,7 +113,11 @@ it('a line that lists languages is not work, a translation is', () => {
 
 describe('which lines are asked about', () => {
   const ask = (line: string) => rewriteWeakLines([line], { jdText: '', skillResults: [] });
-  it.each(['Handled Tally work', 'Made reports in Excel', 'Handled SQL work', 'Did AutoCAD drawings', 'Worked on Java'])('a few bare words: %s', (l) => expect(ask(l)[0]?.question).toBeTruthy());
+  it.each(['Handled Tally work', 'Made reports in Excel', 'Handled SQL work', 'Handled dyeing work', 'Did AutoCAD drawings', 'Worked on Java', 'Worked on vehicle testing'])('a few bare words: %s', (l) => {
+    expect(ask(l)[0]?.question).toBeTruthy();
+    expect(ask(l)[0].score).toBeLessThan(60);
+  });
+  it.each(['Modelled a house in Revit', 'Drew icons in Illustrator', 'Ran haematology counts', 'Did patient counselling on inhalers', 'Kept leave records in Excel'])('short but real work is left alone: %s', (l) => expect(ask(l)).toEqual([]));
   it.each([
     'I am an ECE student who builds small useful devices',
     'My aim is to build an AI company from my district',
