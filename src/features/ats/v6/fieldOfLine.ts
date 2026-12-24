@@ -7,7 +7,8 @@
 // ============================================================
 
 import { ANY_FIELD, FIELD_PROOF, type FieldProof } from '../../../config/fieldProof';
-import { wordStarts, type Cue } from '../../../config/fieldProof/cue';
+import type { Cue } from '../../../config/fieldProof/cue';
+import { wordStarts } from '../../../config/wordStarts';
 import { HIDES_ACTION } from './joinAnswer';
 
 export interface AroundLine {

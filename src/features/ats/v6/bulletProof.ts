@@ -156,8 +156,8 @@ export function joinWrapped(lines: readonly ReadLine[]): ReadLine[] {
     const last = out[out.length - 1];
     const sameEntry = last && !l.bullet && last.sec === l.sec && last.line.length >= LONG_ENOUGH_TO_WRAP && (last.kind !== 'listed' || Boolean(last.bullet));
     const goesOn = /^[a-z(&]/.test(l.line) || (Boolean(last?.bullet) && (RUNS_ON.test(last.line) || ENDS.test(l.line)));
-    const itsOwn = TITLE_OR_STACK.test(l.line) || CONTACT.test(l.line) || readSpan(l.line, new Date())?.start;
-    if (sameEntry && goesOn && !itsOwn && last.line.length + l.line.length < MAX_CHARS) out[out.length - 1] = { ...last, line: `${last.line} ${l.line}`, kind: last.kind === 'listed' ? l.kind : last.kind };
+    const itsOwn = () => TITLE_OR_STACK.test(l.line) || CONTACT.test(l.line) || Boolean(readSpan(l.line, new Date())?.start);
+    if (sameEntry && goesOn && !itsOwn() && last.line.length + l.line.length < MAX_CHARS) out[out.length - 1] = { ...last, line: `${last.line} ${l.line}`, kind: last.kind === 'listed' ? l.kind : last.kind };
     else out.push(l);
   }
   return out;
@@ -172,12 +172,14 @@ export function workBullets(lines: readonly ReadLine[]): ReadLine[] {
 }
 
 function findWork(lines: readonly ReadLine[]): ReadLine[] {
-  return joinWrapped(lines).filter((l) => {
-    if (l.kind === 'listed' || l.section === 'achievements' || l.line.split(/\s+/).length < (l.bullet ? MIN_BULLET_WORDS : MIN_WORDS) || TITLE_OR_STACK.test(l.line) || isAboutPerson(l.line)) return false;
-    if (CONTACT.test(l.line) || (l.section === 'header' && !saysWhatWasDone(l.line)) || /\s{4,}/.test(l.line)) return false;
+  return joinWrapped(lines).filter(({ line: full, ...l }) => {
+    // The start of a line says what kind it is.
+    const line = full.slice(0, MAX_CHARS);
+    if (l.kind === 'listed' || l.section === 'achievements' || line.split(/\s+/).length < (l.bullet ? MIN_BULLET_WORDS : MIN_WORDS) || TITLE_OR_STACK.test(line) || isAboutPerson(line)) return false;
+    if (CONTACT.test(line) || (l.section === 'header' && !saysWhatWasDone(line)) || /\s{4,}/.test(line)) return false;
     if (l.bullet) return true;
-    const header = l.line.length < 110 && !saysWhatWasDone(l.line) && !HIDES_ACTION.test(l.line);
-    return !header && !(readSpan(l.line, new Date())?.start && l.line.length < 90);
+    const header = line.length < 110 && !saysWhatWasDone(line) && !HIDES_ACTION.test(line);
+    return !header && !(line.length < 90 && readSpan(line, new Date())?.start);
   }).slice(0, MAX_LINES);
 }
 

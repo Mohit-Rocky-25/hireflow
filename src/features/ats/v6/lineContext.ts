@@ -115,6 +115,9 @@ const STUDENT_PROJECT = /^(?:my\s+)?(?:final|college|academic|course|degree|dipl
 /** Under a project or a job, "Tools: Java" is its stack; "Interests: ..." and "Software: ..." are the resume's own lists. */
 const STACK_LABEL = /^(?:(?:my|key|used|development|working|operating)\s+)?(?:tools?|technolog(?:y|ies)|(?:tech(?:nology)?\s+)?stack|environment|languages?)\b/i;
 
+/** Two thousand words with no line break: longer than any resume, so the rest is not read over and over. */
+const MAX_LINE = 12_000;
+
 const LINES = new WeakMap<ParsedSection[], ReadLine[]>();
 /** The same sections are asked for by several steps of one report. */
 export function readResumeLines(sections: ParsedSection[]): ReadLine[] {
@@ -137,7 +140,7 @@ function readLines(sections: ParsedSection[]): ReadLine[] {
     let run: LineKind = 'listed';
     for (const raw of (sec.content || '').split(/\r?\n/)) {
       const numbered = /^\s*(?:\(?\d{1,2}[.)]|[-*\u2022\u25aa\u25cf\u25e6\u00b7])\s/.test(raw);
-      const line = raw.replace(/^[\s\-*\u2022\u25aa\u25cf\u25e6+>#^~.]+(?=[^\s])/, '').trim();
+      const line = raw.replace(/^[\s\-*\u2022\u25aa\u25cf\u25e6+>#^~.]+(?=[^\s])/, '').trim().slice(0, MAX_LINE);
       if (line.length < 2) continue;
       const push = (kind: LineKind) => out.push({ line, section: sec.type, kind, heading: sec.rawTitle, sec: secIndex, ...(numbered ? { bullet: true } : {}) });
       const alone = !/[:|]\s*\S/.test(line);

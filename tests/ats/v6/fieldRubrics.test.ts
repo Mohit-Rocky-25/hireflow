@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { ANY_FIELD, FIELD_PROOF } from '../../../src/config/fieldProof';
-import { wordStarts } from '../../../src/config/fieldProof/cue';
+import { wordStarts } from '../../../src/config/wordStarts';
 import { runAtsEngine } from '../../../src/features/ats/engine';
 import { isAboutPerson } from '../../../src/features/ats/v6/bulletProof';
 import { fieldOfLine } from '../../../src/features/ats/v6/fieldOfLine';

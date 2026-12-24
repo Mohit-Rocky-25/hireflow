@@ -14,6 +14,8 @@ import { ENGINEERING_PHRASES, TOLD_ON_RESUMES } from '../../../config/engineerin
 
 const ALL_PHRASES = [...PRACTICE_PHRASES.map((p) => ({ ...p, wide: false })), ...[...ENGINEERING_PHRASES, ...SOFTWARE_ASKED].map((p) => ({ ...p, wide: true }))];
 const RESUME_PHRASES = [...ALL_PHRASES, ...[...TOLD_ON_RESUMES, ...SOFTWARE_TOLD].map((p) => ({ ...p, wide: true }))];
+const PHRASE_STARTS = new Map(RESUME_PHRASES.map((p) => [p.re, patternStarts(p.re)]));
+import { canStart, patternStarts, wordStarts } from '../../../config/wordStarts';
 import { isEverydayUse } from './everydayWords';
 import { namedAsTool } from './toolGrammar';
 import { dropRiskyNames, dropSoftwareSense, hasRiskyRule } from './riskyMeaning';
@@ -386,7 +388,9 @@ function scanClause(
   }
   const wideMentions = new Set<SkillMention>();
   // keepBrandTails marks a resume line.
+  const starts = wordStarts(clause);
   for (const { id, re, wide } of opts.keepBrandTails ? RESUME_PHRASES : ALL_PHRASES) {
+    if (!canStart(PHRASE_STARTS.get(re) ?? null, starts)) continue;
     const skill = SKILL_BY_ID.get(id);
     if (!skill) continue;
     for (const m of clause.matchAll(re)) {
