@@ -7,8 +7,8 @@
   "sector": "Connected Operations",
   "headquarters": "San Francisco, USA",
   "website": "https://www.samsara.com",
-  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
-  "liveRoleCount": 3,
+  "lastSyncedAt": "2026-12-24T06:10:43.788Z",
+  "liveRoleCount": 4,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -43,6 +43,44 @@
         "Jira & Agile"
       ],
       "facts": {
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-8438515",
+      "title": "Product Support Engineer III",
+      "level": "Senior",
+      "location": "Bengaluru - BLR2",
+      "workplaceType": "unspecified",
+      "department": "Engineering Support",
+      "sourceUrl": "https://www.samsara.com/company/careers/roles/8438515?gh_jid=8438515",
+      "firstSeen": "2026-12-24T06:10:43.788Z",
+      "contentHash": "db3832ff608df463b061f70bac00fe24cbd9c49ab8b603e162908f5c47221c54",
+      "competencies": [
+        "python",
+        "ml",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Grafana",
+        "Ansible",
+        "Machine Learning",
+        "Computer Vision",
+        "System Design",
+        "Prometheus",
+        "SQL",
+        "Python",
+        "Natural Language Processing",
+        "Statistical Analysis & A/B Testing",
+        "Distributed Tracing",
+        "Generative AI",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 5,
         "degree": "Bachelor’s degree"
       }
     },

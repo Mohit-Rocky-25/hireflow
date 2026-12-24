@@ -7,8 +7,8 @@
   "sector": "Data Storage",
   "headquarters": "Santa Clara, USA",
   "website": "https://www.purestorage.com",
-  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
-  "liveRoleCount": 38,
+  "lastSyncedAt": "2026-12-24T06:10:43.788Z",
+  "liveRoleCount": 35,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -162,34 +162,6 @@
       "facts": {}
     },
     {
-      "id": "gh-8207138",
-      "title": "Engineering Manager, Kernel",
-      "level": "Engineering Manager",
-      "location": "Bangalore, India",
-      "workplaceType": "unspecified",
-      "department": "Engineering",
-      "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8207138",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "b7125aa0db654783d329fe215c038b314282347c7f1f473fbbcefe5da91f9f31",
-      "competencies": [
-        "python",
-        "devops",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Linux",
-        "CI/CD Pipelines",
-        "C++",
-        "Python",
-        "Distributed Systems",
-        "Computer Science Fundamentals"
-      ],
-      "facts": {
-        "yearsMin": 3
-      }
-    },
-    {
       "id": "gh-8475907",
       "title": "Engineering Manager - Quality Engineering FA File systems",
       "level": "Engineering Manager",
@@ -222,26 +194,6 @@
       "facts": {
         "yearsMin": 15
       }
-    },
-    {
-      "id": "gh-8108426",
-      "title": "GTM Integration Developer - Boomi",
-      "level": "Unspecified",
-      "location": "Bangalore, India",
-      "workplaceType": "unspecified",
-      "department": "IT",
-      "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8108426",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "39cf47683f1d74d5cff6cc1ffb4d188e79d98fa30940fbe7eb63ce691020a058",
-      "competencies": [
-        "databases",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Kafka"
-      ],
-      "facts": {}
     },
     {
       "id": "gh-8395021",
@@ -532,46 +484,6 @@
       ],
       "facts": {
         "yearsMin": 15
-      }
-    },
-    {
-      "id": "gh-8276105",
-      "title": "Member of Technical Staff - Platform Engineering",
-      "level": "Staff",
-      "location": "Bangalore, India",
-      "workplaceType": "unspecified",
-      "department": "Engineering",
-      "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8276105",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "6a0dd4f66f0498720db069076d3f55a4e3c225fd24e66b966a3d6a76798974cf",
-      "competencies": [
-        "python",
-        "golang",
-        "kubernetes",
-        "ml",
-        "databases",
-        "devops",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Statistical Analysis & A/B Testing",
-        "Generative AI",
-        "Python",
-        "High Availability & Fault Tolerance",
-        "Kafka",
-        "RabbitMQ",
-        "Feature Engineering",
-        "Docker",
-        "Kubernetes",
-        "Prometheus",
-        "Redis",
-        "Go",
-        "Grafana",
-        "Elasticsearch"
-      ],
-      "facts": {
-        "yearsMin": 8
       }
     },
     {

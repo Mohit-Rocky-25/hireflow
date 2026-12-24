@@ -7,8 +7,8 @@
   "sector": "Technology",
   "headquarters": "Austin, TX",
   "website": "https://oracle.com/careers",
-  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
-  "liveRoleCount": 21,
+  "lastSyncedAt": "2026-12-24T06:10:43.788Z",
+  "liveRoleCount": 20,
   "status": "verified",
   "confidence": "high",
   "roles": [
@@ -260,32 +260,6 @@
         "Machine Learning",
         "REST APIs",
         "Prometheus"
-      ],
-      "facts": {}
-    },
-    {
-      "id": "orc-eeho-350203",
-      "title": "Cloud Support Engineer",
-      "level": "Unspecified",
-      "location": "India",
-      "workplaceType": "unspecified",
-      "department": "Services and Support",
-      "sourceUrl": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/350203",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "b9266e88f8d9bec5edd736985ab78b950bad2be4e26268f4bba4aef1e74c6e33",
-      "competencies": [
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "OAuth2 & JWT",
-        "REST APIs",
-        "Security Compliance",
-        "Root Cause Analysis & Debugging"
-      ],
-      "preferredSkills": [
-        "Operating Systems",
-        "Computer Science Fundamentals"
       ],
       "facts": {}
     },

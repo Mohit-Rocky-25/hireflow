@@ -7,12 +7,53 @@
   "sector": "Cloud Security",
   "headquarters": "Santa Clara, USA",
   "website": "https://www.netskope.com",
-  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
-  "liveRoleCount": 12,
+  "lastSyncedAt": "2026-12-24T06:10:43.788Z",
+  "liveRoleCount": 13,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
   "roles": [
+    {
+      "id": "gh-8511324",
+      "title": "Principal Engineer, AI Command Center",
+      "level": "Principal",
+      "location": "India",
+      "workplaceType": "unspecified",
+      "department": "Data Engineering",
+      "sourceUrl": "https://www.netskope.com/company/careers/open-positions/?gh_jid=8511324",
+      "firstSeen": "2026-12-24T06:10:43.788Z",
+      "contentHash": "e4dfb08de8765f60d8a300e083da3fa957eff95f277695cd7b2c9dbb2b95390c",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "aws",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Distributed Systems",
+        "Grafana",
+        "Real-Time Analytics",
+        "Data Lake Architecture",
+        "NoSQL Architecture",
+        "Data Modeling",
+        "Neo4j",
+        "Message Queuing Patterns",
+        "Big Data Technologies",
+        "Kafka",
+        "Apache Spark",
+        "AWS",
+        "Go",
+        "Java",
+        "Python"
+      ],
+      "facts": {
+        "yearsMin": 12
+      }
+    },
     {
       "id": "gh-8222507",
       "title": "Principal Engineer, DLP",

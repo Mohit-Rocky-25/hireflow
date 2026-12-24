@@ -7,8 +7,8 @@
   "sector": "Global Financial Infrastructure",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://stripe.com",
-  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
-  "liveRoleCount": 11,
+  "lastSyncedAt": "2026-12-24T06:10:43.788Z",
+  "liveRoleCount": 8,
   "status": "verified",
   "confidence": "high",
   "roles": [
@@ -104,34 +104,6 @@
       }
     },
     {
-      "id": "gh-7618977",
-      "title": "Software Engineer, Core Technology",
-      "level": "Senior",
-      "location": "Bangalore",
-      "workplaceType": "unspecified",
-      "department": "8127 Core Infrastructure",
-      "sourceUrl": "https://stripe.com/jobs/search?gh_jid=7618977",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "contentHash": "2e98fd4e655fb41171f11f668d28b250aa1102f6fcb4b91358308a9eb5a9570f",
-      "competencies": [
-        "ml",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "System Design",
-        "Microservices",
-        "ETL Pipelines",
-        "Machine Learning",
-        "Algorithms",
-        "Data Structures",
-        "Distributed Systems"
-      ],
-      "facts": {
-        "yearsMin": 7
-      }
-    },
-    {
       "id": "gh-7543868",
       "title": "Software Engineer, Financial Business Insights",
       "level": "Senior",
@@ -205,29 +177,6 @@
       ],
       "facts": {
         "yearsMin": 8
-      }
-    },
-    {
-      "id": "gh-8209970",
-      "title": "Software Engineer, Stripe Data Pipeline",
-      "level": "Senior",
-      "location": "Bangalore",
-      "workplaceType": "unspecified",
-      "department": "8122 Data Foundations",
-      "sourceUrl": "https://stripe.com/jobs/search?gh_jid=8209970",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "contentHash": "e3e73d43e0226721682105c52a1de65211cfdfa24070b28a58090bc40de8f7e7",
-      "competencies": [
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Data Warehousing",
-        "Distributed Systems",
-        "Design Systems"
-      ],
-      "facts": {
-        "yearsMin": 7
       }
     },
     {
@@ -321,31 +270,6 @@
         "Java"
       ],
       "facts": {}
-    },
-    {
-      "id": "gh-7813411",
-      "title": "Strategy and Analytics Business Partner",
-      "level": "Mid-Level",
-      "location": "Bengaluru",
-      "workplaceType": "unspecified",
-      "department": "7420 Finance Systems",
-      "sourceUrl": "https://stripe.com/jobs/search?gh_jid=7813411",
-      "firstSeen": "2026-12-11T02:56:47.319Z",
-      "contentHash": "9f7a6a4d0e6451ed94b8d88213d39b0d817252c03d8510c6c75d4b24b7f1c2d4",
-      "competencies": [
-        "databases",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Grafana",
-        "SQL",
-        "Computer Science Fundamentals"
-      ],
-      "facts": {
-        "yearsMin": 4,
-        "degree": "Bachelor’s degree"
-      }
     }
   ]
 }

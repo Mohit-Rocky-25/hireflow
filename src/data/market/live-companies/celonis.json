@@ -7,8 +7,8 @@
   "sector": "Process Mining SaaS",
   "headquarters": "Munich, Germany",
   "website": "https://www.celonis.com",
-  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
-  "liveRoleCount": 18,
+  "lastSyncedAt": "2026-12-24T06:10:43.788Z",
+  "liveRoleCount": 17,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -66,29 +66,6 @@
       ],
       "preferredSkills": [
         "LlamaIndex"
-      ],
-      "facts": {}
-    },
-    {
-      "id": "gh-8203121003",
-      "title": "Associate Technology Consultant - Galaxy Graduate Program",
-      "level": "Entry / Fresher",
-      "location": "Bangalore, India",
-      "workplaceType": "unspecified",
-      "department": "Services",
-      "sourceUrl": "https://job-boards.greenhouse.io/celonis/jobs/8203121003?gh_jid=8203121003",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "ac99c3c9439bdcd79690fd3c8423be6a8a39a868658e27d9906ffc8581f5f35f",
-      "competencies": [
-        "python",
-        "ml",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "SQL",
-        "Python",
-        "Machine Learning"
       ],
       "facts": {}
     },

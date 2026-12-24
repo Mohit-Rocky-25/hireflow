@@ -7,7 +7,7 @@
   "sector": "Zero Trust Data Security & Cloud Storage",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://www.rubrik.com",
-  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
+  "lastSyncedAt": "2026-12-24T06:10:43.788Z",
   "liveRoleCount": 21,
   "status": "verified",
   "confidence": "high",
@@ -83,6 +83,28 @@
       "facts": {}
     },
     {
+      "id": "gh-8506024",
+      "title": "Product Management Intern",
+      "level": "Intern",
+      "location": "Bangalore",
+      "workplaceType": "unspecified",
+      "department": "Product",
+      "sourceUrl": "https://www.rubrik.com/company/careers/departments/job.8506024?gh_jid=8506024",
+      "firstSeen": "2026-12-24T06:10:43.788Z",
+      "contentHash": "59a040b05536ca18adc745b792d34c2d85ca4b07598eb3b40825a4b8aa7bfc58",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Linux",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
       "id": "gh-8345283",
       "title": "Product Management Intern",
       "level": "Intern",
@@ -106,237 +128,13 @@
       "facts": {}
     },
     {
-      "id": "gh-8318044",
-      "title": "Senior AI Engineer - Enterprise Agentic Systems",
-      "level": "Senior",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "Information Technology & Services",
-      "sourceUrl": "https://www.rubrik.com/company/careers/departments/job.8318044?gh_jid=8318044",
-      "firstSeen": "2026-11-07T08:33:13.906Z",
-      "contentHash": "54f6a4aff6b0dd0944bce2aa4a3c795766e22a7c5cb4c522971bbad60608d74a",
-      "competencies": [
-        "python",
-        "react",
-        "typescript",
-        "aws",
-        "kubernetes",
-        "ml",
-        "databases",
-        "devops",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Distributed Systems",
-        "Machine Learning",
-        "CI/CD Pipelines",
-        "System Design",
-        "High Availability & Fault Tolerance",
-        "GraphQL",
-        "gRPC",
-        "React",
-        "Next.js",
-        "Natural Language Processing",
-        "Prometheus",
-        "Generative AI",
-        "JavaScript",
-        "State Management",
-        "Server-Side Rendering"
-      ],
-      "preferredSkills": [
-        "Docker",
-        "Git",
-        "Tailwind CSS",
-        "Redux",
-        "Zustand",
-        "AWS",
-        "GCP",
-        "Terraform",
-        "Deep Learning",
-        "Pandas"
-      ],
-      "facts": {
-        "yearsMin": 8,
-        "degree": "Bachelor’s or Master’s degree"
-      }
-    },
-    {
-      "id": "gh-8358790",
-      "title": "Senior AI Engineer - Enterprise Agentic Systems",
-      "level": "Senior",
-      "location": "Bangalore, India",
-      "workplaceType": "unspecified",
-      "department": "Information Technology & Services",
-      "sourceUrl": "https://www.rubrik.com/company/careers/departments/job.8358790?gh_jid=8358790",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "contentHash": "54f6a4aff6b0dd0944bce2aa4a3c795766e22a7c5cb4c522971bbad60608d74a",
-      "competencies": [
-        "python",
-        "react",
-        "typescript",
-        "aws",
-        "kubernetes",
-        "ml",
-        "databases",
-        "devops",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Distributed Systems",
-        "Machine Learning",
-        "CI/CD Pipelines",
-        "System Design",
-        "High Availability & Fault Tolerance",
-        "GraphQL",
-        "gRPC",
-        "React",
-        "Next.js",
-        "Natural Language Processing",
-        "Prometheus",
-        "Generative AI",
-        "JavaScript",
-        "State Management",
-        "Server-Side Rendering"
-      ],
-      "preferredSkills": [
-        "Docker",
-        "Git",
-        "Tailwind CSS",
-        "Redux",
-        "Zustand",
-        "AWS",
-        "GCP",
-        "Terraform",
-        "Deep Learning",
-        "Pandas"
-      ],
-      "facts": {
-        "yearsMin": 8,
-        "degree": "Bachelor’s or Master’s degree"
-      }
-    },
-    {
-      "id": "gh-8318071",
-      "title": "Senior AI Engineer - Enterprise Agentic Systems",
-      "level": "Senior",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "Information Technology & Services",
-      "sourceUrl": "https://www.rubrik.com/company/careers/departments/job.8318071?gh_jid=8318071",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "54f6a4aff6b0dd0944bce2aa4a3c795766e22a7c5cb4c522971bbad60608d74a",
-      "competencies": [
-        "python",
-        "react",
-        "typescript",
-        "aws",
-        "kubernetes",
-        "ml",
-        "databases",
-        "devops",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Distributed Systems",
-        "Machine Learning",
-        "CI/CD Pipelines",
-        "System Design",
-        "High Availability & Fault Tolerance",
-        "GraphQL",
-        "gRPC",
-        "React",
-        "Next.js",
-        "Natural Language Processing",
-        "Prometheus",
-        "Generative AI",
-        "JavaScript",
-        "State Management",
-        "Server-Side Rendering"
-      ],
-      "preferredSkills": [
-        "Docker",
-        "Git",
-        "Tailwind CSS",
-        "Redux",
-        "Zustand",
-        "AWS",
-        "GCP",
-        "Terraform",
-        "Deep Learning",
-        "Pandas"
-      ],
-      "facts": {
-        "yearsMin": 8,
-        "degree": "Bachelor’s or Master’s degree"
-      }
-    },
-    {
-      "id": "gh-8273724",
+      "id": "gh-8273834",
       "title": "Senior AI Engineer - Enterprise Agentic Systems",
       "level": "Senior",
       "location": "Bangalore",
       "workplaceType": "unspecified",
       "department": "Information Technology & Services",
-      "sourceUrl": "https://www.rubrik.com/company/careers/departments/job.8273724?gh_jid=8273724",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "54f6a4aff6b0dd0944bce2aa4a3c795766e22a7c5cb4c522971bbad60608d74a",
-      "competencies": [
-        "python",
-        "react",
-        "typescript",
-        "aws",
-        "kubernetes",
-        "ml",
-        "databases",
-        "devops",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Distributed Systems",
-        "Machine Learning",
-        "CI/CD Pipelines",
-        "System Design",
-        "High Availability & Fault Tolerance",
-        "GraphQL",
-        "gRPC",
-        "React",
-        "Next.js",
-        "Natural Language Processing",
-        "Prometheus",
-        "Generative AI",
-        "JavaScript",
-        "State Management",
-        "Server-Side Rendering"
-      ],
-      "preferredSkills": [
-        "Docker",
-        "Git",
-        "Tailwind CSS",
-        "Redux",
-        "Zustand",
-        "AWS",
-        "GCP",
-        "Terraform",
-        "Deep Learning",
-        "Pandas"
-      ],
-      "facts": {
-        "yearsMin": 8,
-        "degree": "Bachelor’s or Master’s degree"
-      }
-    },
-    {
-      "id": "gh-8273717",
-      "title": "Senior AI Engineer - Enterprise Agentic Systems",
-      "level": "Senior",
-      "location": "Bangalore",
-      "workplaceType": "unspecified",
-      "department": "Information Technology & Services",
-      "sourceUrl": "https://www.rubrik.com/company/careers/departments/job.8273717?gh_jid=8273717",
+      "sourceUrl": "https://www.rubrik.com/company/careers/departments/job.8273834?gh_jid=8273834",
       "firstSeen": "2026-11-07T08:33:13.906Z",
       "contentHash": "54f6a4aff6b0dd0944bce2aa4a3c795766e22a7c5cb4c522971bbad60608d74a",
       "competencies": [
@@ -442,14 +240,238 @@
       }
     },
     {
-      "id": "gh-8273834",
+      "id": "gh-8318044",
+      "title": "Senior AI Engineer - Enterprise Agentic Systems",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Information Technology & Services",
+      "sourceUrl": "https://www.rubrik.com/company/careers/departments/job.8318044?gh_jid=8318044",
+      "firstSeen": "2026-11-07T08:33:13.906Z",
+      "contentHash": "54f6a4aff6b0dd0944bce2aa4a3c795766e22a7c5cb4c522971bbad60608d74a",
+      "competencies": [
+        "python",
+        "react",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Distributed Systems",
+        "Machine Learning",
+        "CI/CD Pipelines",
+        "System Design",
+        "High Availability & Fault Tolerance",
+        "GraphQL",
+        "gRPC",
+        "React",
+        "Next.js",
+        "Natural Language Processing",
+        "Prometheus",
+        "Generative AI",
+        "JavaScript",
+        "State Management",
+        "Server-Side Rendering"
+      ],
+      "preferredSkills": [
+        "Docker",
+        "Git",
+        "Tailwind CSS",
+        "Redux",
+        "Zustand",
+        "AWS",
+        "GCP",
+        "Terraform",
+        "Deep Learning",
+        "Pandas"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "degree": "Bachelor’s or Master’s degree"
+      }
+    },
+    {
+      "id": "gh-8318071",
+      "title": "Senior AI Engineer - Enterprise Agentic Systems",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Information Technology & Services",
+      "sourceUrl": "https://www.rubrik.com/company/careers/departments/job.8318071?gh_jid=8318071",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "contentHash": "54f6a4aff6b0dd0944bce2aa4a3c795766e22a7c5cb4c522971bbad60608d74a",
+      "competencies": [
+        "python",
+        "react",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Distributed Systems",
+        "Machine Learning",
+        "CI/CD Pipelines",
+        "System Design",
+        "High Availability & Fault Tolerance",
+        "GraphQL",
+        "gRPC",
+        "React",
+        "Next.js",
+        "Natural Language Processing",
+        "Prometheus",
+        "Generative AI",
+        "JavaScript",
+        "State Management",
+        "Server-Side Rendering"
+      ],
+      "preferredSkills": [
+        "Docker",
+        "Git",
+        "Tailwind CSS",
+        "Redux",
+        "Zustand",
+        "AWS",
+        "GCP",
+        "Terraform",
+        "Deep Learning",
+        "Pandas"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "degree": "Bachelor’s or Master’s degree"
+      }
+    },
+    {
+      "id": "gh-8273717",
       "title": "Senior AI Engineer - Enterprise Agentic Systems",
       "level": "Senior",
       "location": "Bangalore",
       "workplaceType": "unspecified",
       "department": "Information Technology & Services",
-      "sourceUrl": "https://www.rubrik.com/company/careers/departments/job.8273834?gh_jid=8273834",
+      "sourceUrl": "https://www.rubrik.com/company/careers/departments/job.8273717?gh_jid=8273717",
       "firstSeen": "2026-11-07T08:33:13.906Z",
+      "contentHash": "54f6a4aff6b0dd0944bce2aa4a3c795766e22a7c5cb4c522971bbad60608d74a",
+      "competencies": [
+        "python",
+        "react",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Distributed Systems",
+        "Machine Learning",
+        "CI/CD Pipelines",
+        "System Design",
+        "High Availability & Fault Tolerance",
+        "GraphQL",
+        "gRPC",
+        "React",
+        "Next.js",
+        "Natural Language Processing",
+        "Prometheus",
+        "Generative AI",
+        "JavaScript",
+        "State Management",
+        "Server-Side Rendering"
+      ],
+      "preferredSkills": [
+        "Docker",
+        "Git",
+        "Tailwind CSS",
+        "Redux",
+        "Zustand",
+        "AWS",
+        "GCP",
+        "Terraform",
+        "Deep Learning",
+        "Pandas"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "degree": "Bachelor’s or Master’s degree"
+      }
+    },
+    {
+      "id": "gh-8358790",
+      "title": "Senior AI Engineer - Enterprise Agentic Systems",
+      "level": "Senior",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Information Technology & Services",
+      "sourceUrl": "https://www.rubrik.com/company/careers/departments/job.8358790?gh_jid=8358790",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
+      "contentHash": "54f6a4aff6b0dd0944bce2aa4a3c795766e22a7c5cb4c522971bbad60608d74a",
+      "competencies": [
+        "python",
+        "react",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Distributed Systems",
+        "Machine Learning",
+        "CI/CD Pipelines",
+        "System Design",
+        "High Availability & Fault Tolerance",
+        "GraphQL",
+        "gRPC",
+        "React",
+        "Next.js",
+        "Natural Language Processing",
+        "Prometheus",
+        "Generative AI",
+        "JavaScript",
+        "State Management",
+        "Server-Side Rendering"
+      ],
+      "preferredSkills": [
+        "Docker",
+        "Git",
+        "Tailwind CSS",
+        "Redux",
+        "Zustand",
+        "AWS",
+        "GCP",
+        "Terraform",
+        "Deep Learning",
+        "Pandas"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "degree": "Bachelor’s or Master’s degree"
+      }
+    },
+    {
+      "id": "gh-8273724",
+      "title": "Senior AI Engineer - Enterprise Agentic Systems",
+      "level": "Senior",
+      "location": "Bangalore",
+      "workplaceType": "unspecified",
+      "department": "Information Technology & Services",
+      "sourceUrl": "https://www.rubrik.com/company/careers/departments/job.8273724?gh_jid=8273724",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
       "contentHash": "54f6a4aff6b0dd0944bce2aa4a3c795766e22a7c5cb4c522971bbad60608d74a",
       "competencies": [
         "python",
@@ -603,35 +625,6 @@
         "yearsMin": 5,
         "yearsMax": 10,
         "degree": "PhD"
-      }
-    },
-    {
-      "id": "gh-8359179",
-      "title": "Senior Technical Program Manager - Infrastructure",
-      "level": "Engineering Manager",
-      "location": "Bangalore",
-      "workplaceType": "unspecified",
-      "department": "Information Technology & Services",
-      "sourceUrl": "https://www.rubrik.com/company/careers/departments/job.8359179?gh_jid=8359179",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "contentHash": "cbd518455112f57d4a57130dfa7a06d2dd91c1fe657d6c6d82c5231788a521e8",
-      "competencies": [
-        "ml",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Site Reliability Engineering",
-        "System Design",
-        "Cybersecurity",
-        "Generative AI",
-        "Cross-Functional Collaboration",
-        "Jira & Agile",
-        "Jira"
-      ],
-      "facts": {
-        "yearsMin": 8,
-        "degree": "Bachelor’s or Master’s degree"
       }
     },
     {

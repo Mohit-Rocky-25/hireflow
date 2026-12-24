@@ -7,12 +7,37 @@
   "sector": "IT Services",
   "headquarters": "Munich, Germany",
   "website": "https://www.nagarro.com",
-  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
-  "liveRoleCount": 30,
+  "lastSyncedAt": "2026-12-24T06:10:43.788Z",
+  "liveRoleCount": 31,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
   "roles": [
+    {
+      "id": "sr-744000168856239",
+      "title": "Staff Engineer (Data Analyst)",
+      "level": "Staff",
+      "location": "Pune, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Nagarro1/744000168856239",
+      "firstSeen": "2026-12-24T06:10:43.788Z",
+      "contentHash": "011b93ff8f77d5ac7e4b9d971f4c658eadd0ca689d57878f0c2773cedce72b41",
+      "competencies": [
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "SQL",
+        "Grafana",
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "employment": "Full-time"
+      }
+    },
     {
       "id": "sr-744000167247299",
       "title": "Associate Staff Engineer (OutSystems)",

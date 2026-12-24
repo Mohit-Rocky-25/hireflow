@@ -7,8 +7,8 @@
   "sector": "Data Integration",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://hevodata.com",
-  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
-  "liveRoleCount": 16,
+  "lastSyncedAt": "2026-12-24T06:10:43.788Z",
+  "liveRoleCount": 15,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -527,45 +527,6 @@
         "Security Compliance"
       ],
       "facts": {
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "lever-5a453311-2088-4916-812e-ec402e9c6a1c",
-      "title": "Staff Software Engineer",
-      "level": "Staff",
-      "location": "Bangalore, India",
-      "workplaceType": "on-site",
-      "team": "Backend",
-      "department": "Engineering",
-      "sourceUrl": "https://jobs.lever.co/hevodata/5a453311-2088-4916-812e-ec402e9c6a1c",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "b3930fa2a1755d12cd77a907c1a369bfcfbd9502e02cea3b8bfc5c88da244a03",
-      "competencies": [
-        "java",
-        "python",
-        "golang",
-        "aws",
-        "databases",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Cloud Architecture",
-        "Java",
-        "Python",
-        "Go",
-        "C++",
-        "Distributed Systems",
-        "SQL",
-        "Apache Spark",
-        "Kafka",
-        "Big Data Technologies",
-        "Technical Leadership & Mentorship"
-      ],
-      "facts": {
-        "yearsMin": 8,
-        "degree": "Bachelor’s degree",
         "employment": "Full time"
       }
     },

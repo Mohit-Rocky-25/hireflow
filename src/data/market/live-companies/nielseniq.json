@@ -7,84 +7,71 @@
   "sector": "Consumer Intelligence & Retail Measurement Analytics",
   "headquarters": "Bengaluru, Karnataka",
   "website": "",
-  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
-  "liveRoleCount": 27,
+  "lastSyncedAt": "2026-12-24T06:10:43.788Z",
+  "liveRoleCount": 26,
   "status": "verified",
   "confidence": "high",
   "roles": [
     {
-      "id": "sr-744000168679999",
-      "title": "Senior Software Test Engineer",
-      "level": "Senior",
-      "location": "Pune, MH, India",
+      "id": "sr-744000168777668",
+      "title": "Engineer (Linux Patching)",
+      "level": "Mid-Level",
+      "location": "Chennai, TN, India",
       "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000168679999",
-      "firstSeen": "2026-12-23T06:05:15.337Z",
-      "contentHash": "ca847d33802dd867e0094df437c367c1967bc4ddfe29b07b1f9dc4905afdded1",
+      "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000168777668",
+      "firstSeen": "2026-12-24T06:10:43.788Z",
+      "contentHash": "2f87fdef12e50b574eef7ee3d5fade0d17fc287257268ce459fafc96aca5d311",
       "competencies": [
-        "java",
-        "python",
-        "typescript",
-        "aws",
-        "ml",
-        "devops",
-        "systemdesign"
+        "systemdesign",
+        "dsa"
       ],
       "requiredSkills": [
-        "End-to-End Testing",
-        "CI/CD Pipelines",
-        "System Design",
-        "JavaScript",
-        "TypeScript",
-        "Python",
-        "Java",
-        "HTML5",
-        "CSS3",
-        "Jenkins",
-        "GitLab CI",
-        "Azure",
-        "Git",
-        "Generative AI",
-        "Prometheus"
+        "Linux",
+        "Shell Scripting",
+        "Computer Science Fundamentals"
       ],
       "facts": {
+        "yearsMin": 2,
+        "degree": "Bachelor’s or Master’s degree",
         "employment": "Full-time"
       }
     },
     {
-      "id": "sr-744000168679129",
-      "title": "Senior Software Engineer - Fullstack (Java AND React)",
-      "level": "Senior",
-      "location": "Pune, MH, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000168679129",
-      "firstSeen": "2026-12-23T06:05:15.337Z",
-      "contentHash": "b8b24db21eb2803f568b12c916eeb9b6bbb738f5d0981b72d75d19ccd6bbd829",
+      "id": "sr-744000168770178",
+      "title": "Principal Software Engineer - Data Engineering",
+      "level": "Principal",
+      "location": "Chennai, TN, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000168770178",
+      "firstSeen": "2026-12-24T06:10:43.788Z",
+      "contentHash": "75eb41bebee4407971c51206b366b0ef4cdba1b1f3dc89e9b4b9d6427b843251",
       "competencies": [
-        "java",
-        "react",
+        "python",
         "aws",
+        "devops",
         "databases",
+        "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Java",
-        "Big Data Technologies",
-        "React",
-        "Spring Boot",
-        "MongoDB",
-        "PostgreSQL",
-        "Snowflake",
-        "Microservices",
-        "AWS",
+        "Python",
+        "Apache Spark",
+        "Data Lake Architecture",
         "Azure",
         "GCP",
-        "Data Structures",
-        "Algorithms",
-        "Computer Science Fundamentals"
+        "Snowflake",
+        "Distributed Systems",
+        "CI/CD Pipelines",
+        "Prometheus",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Airflow",
+        "Kafka",
+        "Feature Engineering"
       ],
       "facts": {
-        "yearsMin": 6,
+        "yearsMin": 10,
         "employment": "Full-time"
       }
     },
@@ -639,44 +626,6 @@
       ],
       "facts": {
         "yearsMin": 6,
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000163835762",
-      "title": "Manager, Engineering",
-      "level": "Engineering Manager",
-      "location": "Chennai, TN, India",
-      "workplaceType": "hybrid",
-      "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000163835762",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "762e5f2f928d775e4d5256844019f97305b98457b42d65523dfd8bc644d92371",
-      "competencies": [
-        "java",
-        "python",
-        "aws",
-        "kubernetes",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Java",
-        "Spring Boot",
-        "Python",
-        "REST APIs",
-        "Flask",
-        "Azure",
-        "CI/CD Pipelines",
-        "DevSecOps",
-        "Vulnerability Scanning",
-        "Docker",
-        "Kubernetes",
-        "DBMS",
-        "Jira & Agile"
-      ],
-      "facts": {
-        "yearsMin": 8,
-        "yearsMax": 12,
         "employment": "Full-time"
       }
     },

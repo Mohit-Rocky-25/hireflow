@@ -7,8 +7,8 @@
   "sector": "Marketing SaaS",
   "headquarters": "Dallas, USA",
   "website": "https://www.gohighlevel.com",
-  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
-  "liveRoleCount": 41,
+  "lastSyncedAt": "2026-12-24T06:10:43.788Z",
+  "liveRoleCount": 39,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -686,48 +686,6 @@
       }
     },
     {
-      "id": "lever-6311f25e-fb4c-4700-b3ee-3ba813b05231",
-      "title": "Senior SDE (Full Stack - Backend Heavy)",
-      "level": "Senior",
-      "location": "India",
-      "workplaceType": "remote",
-      "team": "Technology Exec Office",
-      "department": "Technology Exec Office",
-      "sourceUrl": "https://jobs.lever.co/gohighlevel/6311f25e-fb4c-4700-b3ee-3ba813b05231",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "1811a89c5f7983eb4fff901f2567268c0a776d39ed1812df0d9381fa805316ab",
-      "competencies": [
-        "nodejs",
-        "typescript",
-        "aws",
-        "databases",
-        "security",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Operating Systems",
-        "Microservices",
-        "System Design",
-        "Statistical Analysis & A/B Testing",
-        "Node.js",
-        "NestJS",
-        "Serverless Databases",
-        "PostgreSQL",
-        "Elasticsearch",
-        "Redis",
-        "GCP",
-        "Serverless",
-        "REST APIs",
-        "Data Modeling",
-        "Security Compliance"
-      ],
-      "facts": {
-        "yearsMin": 5,
-        "employment": "Employee India"
-      }
-    },
-    {
       "id": "lever-b5070476-0bfd-45c8-b0f6-b7aad6d8e68e",
       "title": "Senior SDE (Full Stack - Frontend Heavy ) (Special Projects)",
       "level": "Senior",
@@ -772,48 +730,6 @@
       ],
       "facts": {
         "yearsMin": 5,
-        "employment": "Employee India"
-      }
-    },
-    {
-      "id": "lever-13c8402f-8cf0-4b09-b666-43e71b8b525e",
-      "title": "Software Development Engineer - Backend",
-      "level": "Mid-Level",
-      "location": "India",
-      "workplaceType": "remote",
-      "team": "Engineering-Commerce",
-      "department": "Commerce",
-      "sourceUrl": "https://jobs.lever.co/gohighlevel/13c8402f-8cf0-4b09-b666-43e71b8b525e",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "e45ccb62f5e3918f5129dd16f86a72f2dfb393d1f66a21f6c5f35fe62b17af6b",
-      "competencies": [
-        "golang",
-        "aws",
-        "kubernetes",
-        "databases",
-        "devops",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Operating Systems",
-        "Microservices",
-        "System Design",
-        "Enterprise Integration Patterns",
-        "Distributed Tracing",
-        "GCP",
-        "CI/CD Pipelines",
-        "PostgreSQL",
-        "Kafka",
-        "Distributed Systems",
-        "Message Queuing Patterns",
-        "Kubernetes",
-        "Data Modeling",
-        "Go",
-        "Real-Time Analytics"
-      ],
-      "facts": {
-        "yearsMin": 2,
         "employment": "Employee India"
       }
     },

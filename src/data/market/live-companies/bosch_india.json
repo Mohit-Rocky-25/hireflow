@@ -7,11 +7,31 @@
   "sector": "Automotive Software / IoT",
   "headquarters": "Bangalore",
   "website": "",
-  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
-  "liveRoleCount": 36,
+  "lastSyncedAt": "2026-12-24T06:10:43.788Z",
+  "liveRoleCount": 37,
   "status": "verified",
   "confidence": "high",
   "roles": [
+    {
+      "id": "sr-744000168704849",
+      "title": "IN_RBIC_Senior Engineer_VM/QMC2-ChkP",
+      "level": "Unspecified",
+      "location": "Pune, MH, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000168704849",
+      "firstSeen": "2026-12-24T06:10:43.788Z",
+      "contentHash": "0cf67f814b5331e6e1e5f2a4049ad805d807af67cae399edcf5353867421d22b",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
     {
       "id": "sr-744000168678530",
       "title": "Software Engineer_Full_Stack",
@@ -68,29 +88,6 @@
         "System Design"
       ],
       "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000168491958",
-      "title": "Product Development Engineer",
-      "level": "Entry / Fresher",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000168491958",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "320da14aafc226832f81db6a89c8ac5616a61207fa726ecbb60b2d09440bf1f1",
-      "competencies": [
-        "ml",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Machine Learning"
-      ],
-      "facts": {
-        "yearsMin": 1,
-        "yearsMax": 4,
         "degree": "Bachelor’s degree",
         "employment": "Full-time"
       }
@@ -177,46 +174,6 @@
       ],
       "facts": {
         "degree": "Bachelor’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000168172274",
-      "title": "Senior Data Engineer - AI",
-      "level": "Senior",
-      "location": "bengaluru, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000168172274",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "812951ccd83c830271e316335febb706f8876d340f85d5d795ffeae17f6754c1",
-      "competencies": [
-        "python",
-        "aws",
-        "ml",
-        "databases",
-        "devops",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "ETL Pipelines",
-        "CI/CD Pipelines",
-        "Prometheus",
-        "Python",
-        "Apache Spark",
-        "SQL",
-        "Data Modeling",
-        "Git",
-        "Root Cause Analysis & Debugging"
-      ],
-      "preferredSkills": [
-        "Azure",
-        "Data Lake Architecture",
-        "OAuth2 & JWT",
-        "Machine Learning"
-      ],
-      "facts": {
-        "degree": "Bachelor’s or Master’s degree",
         "employment": "Full-time"
       }
     },
@@ -827,26 +784,6 @@
       }
     },
     {
-      "id": "sr-744000167090678",
-      "title": "Embedded Software Engineer with Automotive ECU product test concepts development and Hardware design validation experience",
-      "level": "Unspecified",
-      "location": "bangalore, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000167090678",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "2322e9fde0fbba73fa6087cc3c741f136ef8e2d36f915c7b96c23305e82a2a10",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "System Design"
-      ],
-      "facts": {
-        "employment": "Full-time"
-      }
-    },
-    {
       "id": "sr-744000167086098",
       "title": "Senior-DevOps-Infrastructure_Support_SME-Ban",
       "level": "Senior",
@@ -1051,6 +988,104 @@
       ],
       "facts": {
         "yearsMin": 2,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000166910799",
+      "title": "Software Engineer_Full_Stack",
+      "level": "Mid-Level",
+      "location": "bangalore, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000166910799",
+      "firstSeen": "2026-12-24T06:10:43.788Z",
+      "contentHash": "9e2e8c1daf50e0c0a2a70e465b6bf60b45b0c129ee4876bdac67649d0f2c7c76",
+      "competencies": [
+        "java",
+        "python",
+        "react",
+        "typescript",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Angular",
+        "Java",
+        ".NET",
+        "Python",
+        "SQL",
+        "MongoDB",
+        "REST APIs",
+        "Technical Leadership & Mentorship",
+        "Jira",
+        "Jira & Agile"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 5,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000166909859",
+      "title": "Software Engineer_Full_Stack",
+      "level": "Mid-Level",
+      "location": "bangalore, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000166909859",
+      "firstSeen": "2026-12-24T06:10:43.788Z",
+      "contentHash": "9e2e8c1daf50e0c0a2a70e465b6bf60b45b0c129ee4876bdac67649d0f2c7c76",
+      "competencies": [
+        "java",
+        "python",
+        "react",
+        "typescript",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Angular",
+        "Java",
+        ".NET",
+        "Python",
+        "SQL",
+        "MongoDB",
+        "REST APIs",
+        "Technical Leadership & Mentorship",
+        "Jira",
+        "Jira & Agile"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 5,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000166875770",
+      "title": "IN_RBIC_Senior Engineer_FLM_ChkP/MFO2.1",
+      "level": "Entry / Fresher",
+      "location": "Kurli, MH, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000166875770",
+      "firstSeen": "2026-12-24T06:10:43.788Z",
+      "contentHash": "524372c297709d45418395854d1e50279b44c12f2646486ec7a101954ccc4170",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "yearsMin": 1,
+        "degree": "Bachelor’s degree",
         "employment": "Full-time"
       }
     }

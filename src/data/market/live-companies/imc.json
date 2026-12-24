@@ -7,8 +7,8 @@
   "sector": "Quantitative Trading",
   "headquarters": "Amsterdam, Netherlands",
   "website": "https://www.imc.com",
-  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
-  "liveRoleCount": 8,
+  "lastSyncedAt": "2026-12-24T06:10:43.788Z",
+  "liveRoleCount": 7,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -49,36 +49,6 @@
       "facts": {
         "yearsMin": 4,
         "yearsMax": 8,
-        "degree": "Bachelor’s degree"
-      }
-    },
-    {
-      "id": "gh-4959853101",
-      "title": "Information Security Engineer",
-      "level": "Unspecified",
-      "location": "Mumbai, India",
-      "workplaceType": "unspecified",
-      "department": "Risk Management (Group)",
-      "sourceUrl": "https://job-boards.eu.greenhouse.io/imc/jobs/4959853101",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "6d90db92c00a12f89eab4aaaee094f061f0eedc7c95bb1014216eb0e92ec56f5",
-      "competencies": [
-        "aws",
-        "ml",
-        "devops",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Cybersecurity",
-        "AWS",
-        "Ansible",
-        "Machine Learning",
-        "Algorithms",
-        "Statistical Analysis & A/B Testing",
-        "Computer Science Fundamentals"
-      ],
-      "facts": {
         "degree": "Bachelor’s degree"
       }
     },

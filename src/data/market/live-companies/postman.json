@@ -7,8 +7,8 @@
   "sector": "Developer Tools",
   "headquarters": "San Francisco (India: Bangalore)",
   "website": "",
-  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
-  "liveRoleCount": 13,
+  "lastSyncedAt": "2026-12-24T06:10:43.788Z",
+  "liveRoleCount": 12,
   "status": "verified",
   "confidence": "high",
   "roles": [
@@ -97,47 +97,6 @@
       ],
       "facts": {
         "yearsMin": 6,
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-postman-JR1000067",
-      "title": "Software Engineer",
-      "level": "Mid-Level",
-      "location": "Hyderabad, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://postman.wd108.myworkdayjobs.com/careers/job/Hyderabad-India/Software-Engineer_JR1000067",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "0698187050a979c5a08d17942cfe6754e40284009276751a1897c08723ba1a07",
-      "competencies": [
-        "java",
-        "python",
-        "golang",
-        "nodejs",
-        "devops",
-        "security",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Postman",
-        "OAuth2 & JWT",
-        "Prometheus",
-        "System Design",
-        "Distributed Systems",
-        "Data Structures",
-        "Algorithms",
-        "Node.js",
-        "Java",
-        "Python",
-        "Go",
-        "Ruby",
-        "Microservices",
-        "Root Cause Analysis & Debugging",
-        "Technical Leadership & Mentorship"
-      ],
-      "facts": {
-        "yearsMin": 2,
         "employment": "Full time"
       }
     },

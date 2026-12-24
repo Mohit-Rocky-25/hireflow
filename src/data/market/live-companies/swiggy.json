@@ -7,11 +7,33 @@
   "sector": "Food Tech",
   "headquarters": "Bangalore",
   "website": "https://swiggy.com/careers",
-  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
-  "liveRoleCount": 1,
+  "lastSyncedAt": "2026-12-24T06:10:43.788Z",
+  "liveRoleCount": 2,
   "status": "verified",
   "confidence": "high",
   "roles": [
+    {
+      "id": "sr-6000000001672415",
+      "title": "Manager - Applied AI",
+      "level": "Engineering Manager",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://jobs.smartrecruiters.com/swiggy/6000000001672415",
+      "firstSeen": "2026-12-24T06:10:43.788Z",
+      "contentHash": "897ea748c9d99f65c0e7166d6226381c33dbef6c90c940904b307a989368e5bf",
+      "competencies": [
+        "python",
+        "typescript",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "JavaScript"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
     {
       "id": "sr-6000000001665804",
       "title": "Staff Data Scientist",

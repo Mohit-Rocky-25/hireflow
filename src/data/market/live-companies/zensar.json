@@ -7,8 +7,8 @@
   "sector": "IT Services",
   "headquarters": "India",
   "website": "",
-  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
-  "liveRoleCount": 10,
+  "lastSyncedAt": "2026-12-24T06:10:43.788Z",
+  "liveRoleCount": 11,
   "noSkillIds": [
     "orc-fa-etvl-saasfaprod1-154074"
   ],
@@ -16,25 +16,23 @@
   "confidence": "high",
   "roles": [
     {
-      "id": "orc-fa-etvl-saasfaprod1-154976",
-      "title": "DE&A - Core - Cloud Data Engineering - Snowflake Data Engineering",
+      "id": "orc-fa-etvl-saasfaprod1-154961",
+      "title": "OIC Developer || 6+ Yrs || India",
       "level": "Unspecified",
-      "location": "Pune, India",
+      "location": "India",
       "workplaceType": "unspecified",
-      "sourceUrl": "https://fa-etvl-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/154976",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "9629a57de9a8bf83964db236d94b362ae679c8afcb812c4e584601487e84b1b4",
+      "sourceUrl": "https://fa-etvl-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/154961",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "826a8f41d8bf140cc189e5ff3f879a20e2f0ca7f9102393acb6668671f3c43a6",
       "competencies": [
-        "python",
-        "databases",
-        "systemdesign"
+        "systemdesign",
+        "dsa"
       ],
       "requiredSkills": [
-        "Snowflake",
-        "Data Warehousing",
-        "SQL",
-        "Python",
-        "Git"
+        "Data Encryption & SSL/TLS",
+        "Microservices",
+        "Technical Leadership & Mentorship",
+        "Jira & Agile"
       ],
       "facts": {}
     },
@@ -251,23 +249,40 @@
       }
     },
     {
-      "id": "orc-fa-etvl-saasfaprod1-154961",
+      "id": "orc-fa-etvl-saasfaprod1-154961_2",
       "title": "OIC Developer || 6+ Yrs || India",
       "level": "Unspecified",
       "location": "India",
       "workplaceType": "unspecified",
-      "sourceUrl": "https://fa-etvl-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/154961",
-      "firstSeen": "2026-12-23T06:05:15.337Z",
-      "contentHash": "826a8f41d8bf140cc189e5ff3f879a20e2f0ca7f9102393acb6668671f3c43a6",
+      "sourceUrl": "https://fa-etvl-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/154961_2",
+      "firstSeen": "2026-12-24T06:10:43.788Z",
+      "contentHash": "196f58150f2300fbdecabe7ccbb24cace4923566cb81a0779b54d39c40a40d6a",
       "competencies": [
         "systemdesign",
         "dsa"
       ],
       "requiredSkills": [
         "Data Encryption & SSL/TLS",
-        "Microservices",
-        "Technical Leadership & Mentorship",
-        "Jira & Agile"
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "orc-fa-etvl-saasfaprod1-154985",
+      "title": "DE&A - Core - Advanced Visualization & Cloud Reporting - Power BI",
+      "level": "Unspecified",
+      "location": "Pune, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://fa-etvl-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/154985",
+      "firstSeen": "2026-12-24T06:10:43.788Z",
+      "contentHash": "dc274b94561df026426dfbd02e8afe49cdb5f1ccc6535eae0d5a5ea9fd2fb2e1",
+      "competencies": [
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Snowflake",
+        "SQL"
       ],
       "facts": {}
     }

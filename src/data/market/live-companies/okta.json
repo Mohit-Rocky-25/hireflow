@@ -7,8 +7,8 @@
   "sector": "Identity Management & Cloud Security",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://www.okta.com",
-  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
-  "liveRoleCount": 74,
+  "lastSyncedAt": "2026-12-24T06:10:43.788Z",
+  "liveRoleCount": 72,
   "status": "verified",
   "confidence": "high",
   "roles": [
@@ -73,44 +73,6 @@
       "facts": {}
     },
     {
-      "id": "gh-8378013",
-      "title": "Engineering Manager",
-      "level": "Engineering Manager",
-      "location": "Bengaluru",
-      "workplaceType": "unspecified",
-      "department": "CIAM Devex",
-      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8378013",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "contentHash": "832ec141853d3bbb303fd4e6607544713f85a40bea45912ef0fe3d65c3978190",
-      "competencies": [
-        "nodejs",
-        "react",
-        "aws",
-        "kubernetes",
-        "ml",
-        "databases",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "OAuth2 & JWT",
-        "Node.js",
-        "React",
-        "PostgreSQL",
-        "MongoDB",
-        "AWS",
-        "Azure"
-      ],
-      "preferredSkills": [
-        "Kubernetes",
-        "Machine Learning"
-      ],
-      "facts": {
-        "yearsMin": 8,
-        "yearsMax": 12
-      }
-    },
-    {
       "id": "gh-8395428",
       "title": "Engineering Manager",
       "level": "Engineering Manager",
@@ -149,36 +111,41 @@
       }
     },
     {
-      "id": "gh-8405177",
-      "title": "Manager, Engineering",
+      "id": "gh-8378013",
+      "title": "Engineering Manager",
       "level": "Engineering Manager",
       "location": "Bengaluru",
       "workplaceType": "unspecified",
-      "department": "SW Eng - Applications",
-      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8405177",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "01a504b1d5f3ad9d96fdb450e61507ca25b7f76e23cccf8722ba59f724eda6a2",
+      "department": "CIAM Devex",
+      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8378013",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
+      "contentHash": "832ec141853d3bbb303fd4e6607544713f85a40bea45912ef0fe3d65c3978190",
       "competencies": [
-        "java",
-        "golang",
+        "nodejs",
+        "react",
         "aws",
+        "kubernetes",
         "ml",
+        "databases",
+        "security",
         "systemdesign"
       ],
       "requiredSkills": [
-        "System Design",
-        "Technical Leadership & Mentorship"
+        "OAuth2 & JWT",
+        "Node.js",
+        "React",
+        "PostgreSQL",
+        "MongoDB",
+        "AWS",
+        "Azure"
       ],
       "preferredSkills": [
-        "Java",
-        "Go",
-        "AWS",
-        "Azure",
-        "GCP",
+        "Kubernetes",
         "Machine Learning"
       ],
       "facts": {
-        "yearsMin": 8
+        "yearsMin": 8,
+        "yearsMax": 12
       }
     },
     {
@@ -211,6 +178,39 @@
         "yearsMin": 3,
         "yearsMax": 5,
         "degree": "Bachelor’s or Master’s degree"
+      }
+    },
+    {
+      "id": "gh-8405177",
+      "title": "Manager, Engineering",
+      "level": "Engineering Manager",
+      "location": "Bengaluru",
+      "workplaceType": "unspecified",
+      "department": "SW Eng - Applications",
+      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8405177",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "contentHash": "01a504b1d5f3ad9d96fdb450e61507ca25b7f76e23cccf8722ba59f724eda6a2",
+      "competencies": [
+        "java",
+        "golang",
+        "aws",
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Technical Leadership & Mentorship"
+      ],
+      "preferredSkills": [
+        "Java",
+        "Go",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Machine Learning"
+      ],
+      "facts": {
+        "yearsMin": 8
       }
     },
     {
@@ -388,6 +388,129 @@
       }
     },
     {
+      "id": "gh-7741663",
+      "title": "Principal Software Engineer",
+      "level": "Principal",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "BT Engineering Services",
+      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=7741663",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "contentHash": "9c227b4f028126f2db4573c4b88bef0731b34b439c6726f5ca46797ba40aebf0",
+      "competencies": [
+        "java",
+        "python",
+        "react",
+        "typescript",
+        "aws",
+        "ml",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS",
+        "Serverless",
+        "Prometheus",
+        "Java",
+        "Python",
+        "React",
+        "Next.js",
+        "TypeScript",
+        "Grafana",
+        "Terraform",
+        "CI/CD Pipelines",
+        "GraphQL",
+        "Integration Testing",
+        "Machine Learning",
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {
+        "yearsMin": 12
+      }
+    },
+    {
+      "id": "gh-7849955",
+      "title": "Principal Software Engineer",
+      "level": "Principal",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "SW Eng - Applications",
+      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=7849955",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "contentHash": "0ca8fef40878a21e5ac5b3328a8ef72d021e87be616dc79a4e733cbbd7383f5e",
+      "competencies": [
+        "nodejs",
+        "react",
+        "typescript",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Prometheus",
+        "CI/CD Pipelines",
+        "Distributed Systems",
+        "JavaScript",
+        "TypeScript",
+        "React",
+        "Node.js",
+        "Express.js",
+        "GraphQL",
+        "gRPC",
+        "Microservices",
+        "Unit Testing",
+        "End-to-End Testing",
+        "Data Modeling"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-7696955",
+      "title": "Principal Software Engineer",
+      "level": "Principal",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "SW Eng - Core Identity",
+      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=7696955",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "contentHash": "10731df35fc49f28adcd76fa2ad542cca60f3f6b1415a4df0eb57c8f4a7abddf",
+      "competencies": [
+        "java",
+        "aws",
+        "ml",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "OAuth2 & JWT",
+        "Java",
+        "Spring Boot",
+        "Object-Oriented Programming",
+        "Object-Oriented Design",
+        "Distributed Systems",
+        "AWS",
+        "GCP",
+        "CI/CD Pipelines",
+        "Technical Leadership & Mentorship",
+        "Root Cause Analysis & Debugging",
+        "Jira & Agile"
+      ],
+      "preferredSkills": [
+        "Machine Learning"
+      ],
+      "facts": {
+        "yearsMin": 12
+      }
+    },
+    {
       "id": "gh-7781674",
       "title": "Principal Software Engineer",
       "level": "Principal",
@@ -434,129 +557,6 @@
       ],
       "facts": {
         "yearsMin": 12,
-        "degree": "Bachelor’s degree"
-      }
-    },
-    {
-      "id": "gh-7741663",
-      "title": "Principal Software Engineer",
-      "level": "Principal",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "BT Engineering Services",
-      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=7741663",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "9c227b4f028126f2db4573c4b88bef0731b34b439c6726f5ca46797ba40aebf0",
-      "competencies": [
-        "java",
-        "python",
-        "react",
-        "typescript",
-        "aws",
-        "ml",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "AWS",
-        "Serverless",
-        "Prometheus",
-        "Java",
-        "Python",
-        "React",
-        "Next.js",
-        "TypeScript",
-        "Grafana",
-        "Terraform",
-        "CI/CD Pipelines",
-        "GraphQL",
-        "Integration Testing",
-        "Machine Learning",
-        "Technical Leadership & Mentorship"
-      ],
-      "facts": {
-        "yearsMin": 12
-      }
-    },
-    {
-      "id": "gh-7696955",
-      "title": "Principal Software Engineer",
-      "level": "Principal",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "SW Eng - Core Identity",
-      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=7696955",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "10731df35fc49f28adcd76fa2ad542cca60f3f6b1415a4df0eb57c8f4a7abddf",
-      "competencies": [
-        "java",
-        "aws",
-        "ml",
-        "devops",
-        "security",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "OAuth2 & JWT",
-        "Java",
-        "Spring Boot",
-        "Object-Oriented Programming",
-        "Object-Oriented Design",
-        "Distributed Systems",
-        "AWS",
-        "GCP",
-        "CI/CD Pipelines",
-        "Technical Leadership & Mentorship",
-        "Root Cause Analysis & Debugging",
-        "Jira & Agile"
-      ],
-      "preferredSkills": [
-        "Machine Learning"
-      ],
-      "facts": {
-        "yearsMin": 12
-      }
-    },
-    {
-      "id": "gh-7849955",
-      "title": "Principal Software Engineer",
-      "level": "Principal",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "SW Eng - Applications",
-      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=7849955",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "0ca8fef40878a21e5ac5b3328a8ef72d021e87be616dc79a4e733cbbd7383f5e",
-      "competencies": [
-        "nodejs",
-        "react",
-        "typescript",
-        "kubernetes",
-        "ml",
-        "databases",
-        "devops",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "System Design",
-        "Prometheus",
-        "CI/CD Pipelines",
-        "Distributed Systems",
-        "JavaScript",
-        "TypeScript",
-        "React",
-        "Node.js",
-        "Express.js",
-        "GraphQL",
-        "gRPC",
-        "Microservices",
-        "Unit Testing",
-        "End-to-End Testing",
-        "Data Modeling"
-      ],
-      "facts": {
         "degree": "Bachelor’s degree"
       }
     },
@@ -761,45 +761,6 @@
         "Python",
         "Machine Learning",
         "Cross-Functional Collaboration"
-      ],
-      "facts": {}
-    },
-    {
-      "id": "gh-8242984",
-      "title": "Senior Site Reliability Engineer",
-      "level": "Senior",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "Tech Ops",
-      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8242984",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "contentHash": "c3829c594493620e6a962c76d8994b3aef7afe312020f63abadd5106b63cb4ba",
-      "competencies": [
-        "python",
-        "golang",
-        "aws",
-        "kubernetes",
-        "ml",
-        "databases",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Prometheus",
-        "Site Reliability Engineering",
-        "System Design",
-        "Grafana",
-        "Python",
-        "Terraform",
-        "CI/CD Pipelines",
-        "Continuous Delivery",
-        "AWS",
-        "GCP",
-        "Kubernetes",
-        "Feature Engineering",
-        "Helm",
-        "Go",
-        "PostgreSQL"
       ],
       "facts": {}
     },
@@ -1060,46 +1021,6 @@
         "Jira & Agile"
       ],
       "preferredSkills": [
-        "Machine Learning"
-      ],
-      "facts": {
-        "yearsMin": 5
-      }
-    },
-    {
-      "id": "gh-8113501",
-      "title": "Senior Software Engineer, Customer Dev Tools (Auth0)",
-      "level": "Senior",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "CIAM Devex",
-      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8113501",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "contentHash": "bfb8bcbfa6c9945283665196455250af07838cfff4512581cb4d533c0d0d77c1",
-      "competencies": [
-        "nodejs",
-        "react",
-        "typescript",
-        "ml",
-        "devops",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "OAuth2 & JWT",
-        "JavaScript",
-        "TypeScript",
-        "Node.js",
-        "React",
-        "Vue.js",
-        "Angular",
-        "Next.js",
-        "CI/CD Pipelines",
-        "GitHub Actions",
-        "Root Cause Analysis & Debugging"
-      ],
-      "preferredSkills": [
-        "Security Compliance",
         "Machine Learning"
       ],
       "facts": {
@@ -1924,6 +1845,221 @@
       }
     },
     {
+      "id": "gh-8161278",
+      "title": "Staff Software Engineer",
+      "level": "Staff",
+      "location": "Bengaluru",
+      "workplaceType": "unspecified",
+      "department": "SW Eng - Infrastructure",
+      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8161278",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "contentHash": "1053d00f0f8e9dc566dae9e14362bb8a7e7901112b22f5718fd697805de4c450",
+      "competencies": [
+        "java",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Ansible",
+        "Cloud Architecture",
+        "Redis",
+        "Elasticsearch",
+        "Docker",
+        "Terraform",
+        "AWS",
+        "Microservices",
+        "Object-Oriented Programming",
+        "Java",
+        "MySQL",
+        "Spring Boot",
+        "Technical Leadership & Mentorship",
+        "Root Cause Analysis & Debugging",
+        "Computer Science Fundamentals"
+      ],
+      "preferredSkills": [
+        "OAuth2 & JWT",
+        "Distributed Systems",
+        "High Availability & Fault Tolerance",
+        "Kubernetes",
+        "Machine Learning"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-8345801",
+      "title": "Staff Software Engineer",
+      "level": "Staff",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "CIAM Devex",
+      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8345801",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "contentHash": "5d4cf99611d55bc5f576bd90cc29a6e8d0f7655620157bfc8bfa78b3eda3dfe2",
+      "competencies": [
+        "nodejs",
+        "react",
+        "typescript",
+        "kubernetes",
+        "ml",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "OAuth2 & JWT",
+        "React",
+        "Node.js",
+        "JavaScript",
+        "TypeScript",
+        "Kubernetes",
+        "Terraform",
+        "CI/CD Pipelines"
+      ],
+      "preferredSkills": [
+        "Continuous Documentation",
+        "Machine Learning"
+      ],
+      "facts": {
+        "yearsMin": 5
+      }
+    },
+    {
+      "id": "gh-8147075",
+      "title": "Staff Software Engineer",
+      "level": "Staff",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "SW Eng - Applications",
+      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8147075",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "contentHash": "5f31b26f5528dad1630d1caed1d1ee1af8bdb94ec578865fd6da53a88a03cb77",
+      "competencies": [
+        "java",
+        "golang",
+        "react",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Site Reliability Engineering",
+        "Java",
+        "Spring Boot",
+        "Go",
+        "OAuth2 & JWT",
+        "gRPC",
+        "Distributed Systems",
+        "MySQL",
+        "PostgreSQL",
+        "Redis",
+        "AWS",
+        "Terraform",
+        "Docker",
+        "Kubernetes",
+        "CI/CD Pipelines"
+      ],
+      "facts": {
+        "yearsMin": 7,
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-7599312",
+      "title": "Staff Software Engineer",
+      "level": "Staff",
+      "location": "Bengaluru",
+      "workplaceType": "unspecified",
+      "department": "SW Eng - Infrastructure",
+      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=7599312",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "contentHash": "1351cde617a9cb0d4f180150de5fe22ef7765f5bb1664e216df1410cdc39cf3d",
+      "competencies": [
+        "golang",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS",
+        "Azure",
+        "Distributed Systems",
+        "Go",
+        "Terraform",
+        "Kubernetes",
+        "PostgreSQL",
+        "MongoDB",
+        "Redis",
+        "DynamoDB",
+        "Machine Learning",
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8266577",
+      "title": "Staff Software Engineer",
+      "level": "Staff",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "SW Eng - Applications",
+      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8266577",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "contentHash": "175f1f80dad818806674a32c9d8fa81dfb8f485ce6805c054b6d6da25729bd64",
+      "competencies": [
+        "java",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "OAuth2 & JWT",
+        "Machine Learning",
+        "Grafana",
+        "Feature Engineering",
+        "Big Data Technologies",
+        "Elasticsearch",
+        "Snowflake",
+        "Java",
+        "Kafka",
+        "Apache Spark",
+        "Kubernetes",
+        "Distributed Systems",
+        "Prometheus",
+        "Technical Leadership & Mentorship",
+        "Computer Science Fundamentals"
+      ],
+      "preferredSkills": [
+        "AWS"
+      ],
+      "facts": {
+        "yearsMin": 8
+      }
+    },
+    {
       "id": "gh-8450541",
       "title": "Staff Software Engineer",
       "level": "Staff",
@@ -2038,221 +2174,6 @@
       ],
       "facts": {
         "yearsMin": 5
-      }
-    },
-    {
-      "id": "gh-7599312",
-      "title": "Staff Software Engineer",
-      "level": "Staff",
-      "location": "Bengaluru",
-      "workplaceType": "unspecified",
-      "department": "SW Eng - Infrastructure",
-      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=7599312",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "1351cde617a9cb0d4f180150de5fe22ef7765f5bb1664e216df1410cdc39cf3d",
-      "competencies": [
-        "golang",
-        "aws",
-        "kubernetes",
-        "ml",
-        "databases",
-        "devops",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "AWS",
-        "Azure",
-        "Distributed Systems",
-        "Go",
-        "Terraform",
-        "Kubernetes",
-        "PostgreSQL",
-        "MongoDB",
-        "Redis",
-        "DynamoDB",
-        "Machine Learning",
-        "Technical Leadership & Mentorship"
-      ],
-      "facts": {}
-    },
-    {
-      "id": "gh-8345801",
-      "title": "Staff Software Engineer",
-      "level": "Staff",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "CIAM Devex",
-      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8345801",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "5d4cf99611d55bc5f576bd90cc29a6e8d0f7655620157bfc8bfa78b3eda3dfe2",
-      "competencies": [
-        "nodejs",
-        "react",
-        "typescript",
-        "kubernetes",
-        "ml",
-        "devops",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "OAuth2 & JWT",
-        "React",
-        "Node.js",
-        "JavaScript",
-        "TypeScript",
-        "Kubernetes",
-        "Terraform",
-        "CI/CD Pipelines"
-      ],
-      "preferredSkills": [
-        "Continuous Documentation",
-        "Machine Learning"
-      ],
-      "facts": {
-        "yearsMin": 5
-      }
-    },
-    {
-      "id": "gh-8147075",
-      "title": "Staff Software Engineer",
-      "level": "Staff",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "SW Eng - Applications",
-      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8147075",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "5f31b26f5528dad1630d1caed1d1ee1af8bdb94ec578865fd6da53a88a03cb77",
-      "competencies": [
-        "java",
-        "golang",
-        "react",
-        "typescript",
-        "aws",
-        "kubernetes",
-        "ml",
-        "databases",
-        "devops",
-        "security",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Site Reliability Engineering",
-        "Java",
-        "Spring Boot",
-        "Go",
-        "OAuth2 & JWT",
-        "gRPC",
-        "Distributed Systems",
-        "MySQL",
-        "PostgreSQL",
-        "Redis",
-        "AWS",
-        "Terraform",
-        "Docker",
-        "Kubernetes",
-        "CI/CD Pipelines"
-      ],
-      "facts": {
-        "yearsMin": 7,
-        "degree": "Bachelor’s degree"
-      }
-    },
-    {
-      "id": "gh-8161278",
-      "title": "Staff Software Engineer",
-      "level": "Staff",
-      "location": "Bengaluru",
-      "workplaceType": "unspecified",
-      "department": "SW Eng - Infrastructure",
-      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8161278",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "1053d00f0f8e9dc566dae9e14362bb8a7e7901112b22f5718fd697805de4c450",
-      "competencies": [
-        "java",
-        "aws",
-        "kubernetes",
-        "ml",
-        "databases",
-        "devops",
-        "security",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Ansible",
-        "Cloud Architecture",
-        "Redis",
-        "Elasticsearch",
-        "Docker",
-        "Terraform",
-        "AWS",
-        "Microservices",
-        "Object-Oriented Programming",
-        "Java",
-        "MySQL",
-        "Spring Boot",
-        "Technical Leadership & Mentorship",
-        "Root Cause Analysis & Debugging",
-        "Computer Science Fundamentals"
-      ],
-      "preferredSkills": [
-        "OAuth2 & JWT",
-        "Distributed Systems",
-        "High Availability & Fault Tolerance",
-        "Kubernetes",
-        "Machine Learning"
-      ],
-      "facts": {
-        "yearsMin": 8,
-        "degree": "Bachelor’s degree"
-      }
-    },
-    {
-      "id": "gh-8266577",
-      "title": "Staff Software Engineer",
-      "level": "Staff",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "SW Eng - Applications",
-      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8266577",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "175f1f80dad818806674a32c9d8fa81dfb8f485ce6805c054b6d6da25729bd64",
-      "competencies": [
-        "java",
-        "aws",
-        "kubernetes",
-        "ml",
-        "databases",
-        "devops",
-        "security",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "OAuth2 & JWT",
-        "Machine Learning",
-        "Grafana",
-        "Feature Engineering",
-        "Big Data Technologies",
-        "Elasticsearch",
-        "Snowflake",
-        "Java",
-        "Kafka",
-        "Apache Spark",
-        "Kubernetes",
-        "Distributed Systems",
-        "Prometheus",
-        "Technical Leadership & Mentorship",
-        "Computer Science Fundamentals"
-      ],
-      "preferredSkills": [
-        "AWS"
-      ],
-      "facts": {
-        "yearsMin": 8
       }
     },
     {
@@ -2652,53 +2573,6 @@
       }
     },
     {
-      "id": "gh-8325962",
-      "title": "Staff Software Engineer, Security Engineering",
-      "level": "Staff",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "Security Engineering",
-      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8325962",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "contentHash": "88e3d1c222cea965eca2e43d150c704afa64cbb7d7577e9f1e4cc64aca880aa1",
-      "competencies": [
-        "python",
-        "golang",
-        "nodejs",
-        "aws",
-        "kubernetes",
-        "ml",
-        "devops",
-        "security",
-        "databases",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "OAuth2 & JWT",
-        "Python",
-        "Node.js",
-        "Go",
-        "ETL Pipelines",
-        "Microservices",
-        "System Design",
-        "Docker",
-        "AWS",
-        "Azure",
-        "Kubernetes",
-        "Technical Leadership & Mentorship"
-      ],
-      "preferredSkills": [
-        "Kafka",
-        "Terraform",
-        "Security Compliance",
-        "Machine Learning"
-      ],
-      "facts": {
-        "degree": "Bachelor’s degree"
-      }
-    },
-    {
       "id": "gh-8505874",
       "title": "Staff Software Engineer, Security Engineering",
       "level": "Staff",
@@ -2749,6 +2623,88 @@
       }
     },
     {
+      "id": "gh-8325962",
+      "title": "Staff Software Engineer, Security Engineering",
+      "level": "Staff",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Security Engineering",
+      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8325962",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
+      "contentHash": "88e3d1c222cea965eca2e43d150c704afa64cbb7d7577e9f1e4cc64aca880aa1",
+      "competencies": [
+        "python",
+        "golang",
+        "nodejs",
+        "aws",
+        "kubernetes",
+        "ml",
+        "devops",
+        "security",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "OAuth2 & JWT",
+        "Python",
+        "Node.js",
+        "Go",
+        "ETL Pipelines",
+        "Microservices",
+        "System Design",
+        "Docker",
+        "AWS",
+        "Azure",
+        "Kubernetes",
+        "Technical Leadership & Mentorship"
+      ],
+      "preferredSkills": [
+        "Kafka",
+        "Terraform",
+        "Security Compliance",
+        "Machine Learning"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-8007091",
+      "title": "Staff Software Engineer - Windows",
+      "level": "Staff",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "SW Eng - Core Identity",
+      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8007091",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
+      "contentHash": "da0b7bdb85f170530da839c364d98f4be8af3358057f8167a0b5c80512dfd602",
+      "competencies": [
+        "ml",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Distributed Systems",
+        "CI/CD Pipelines",
+        "C++",
+        "C#",
+        ".NET",
+        "Linux Kernel & Systems Programming",
+        "Data Encryption & SSL/TLS",
+        "OAuth2 & JWT",
+        "Cybersecurity",
+        "Machine Learning",
+        "Technical Leadership & Mentorship",
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "yearsMin": 7
+      }
+    },
+    {
       "id": "gh-8487643",
       "title": "Staff Software Engineer - Windows",
       "level": "Staff",
@@ -2787,41 +2743,6 @@
       ],
       "facts": {
         "yearsMin": 8
-      }
-    },
-    {
-      "id": "gh-8007091",
-      "title": "Staff Software Engineer - Windows",
-      "level": "Staff",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "SW Eng - Core Identity",
-      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8007091",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "contentHash": "da0b7bdb85f170530da839c364d98f4be8af3358057f8167a0b5c80512dfd602",
-      "competencies": [
-        "ml",
-        "devops",
-        "security",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Distributed Systems",
-        "CI/CD Pipelines",
-        "C++",
-        "C#",
-        ".NET",
-        "Linux Kernel & Systems Programming",
-        "Data Encryption & SSL/TLS",
-        "OAuth2 & JWT",
-        "Cybersecurity",
-        "Machine Learning",
-        "Technical Leadership & Mentorship",
-        "Cross-Functional Collaboration"
-      ],
-      "facts": {
-        "yearsMin": 7
       }
     },
     {

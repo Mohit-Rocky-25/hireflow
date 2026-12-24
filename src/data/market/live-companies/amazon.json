@@ -7,10 +7,12 @@
   "sector": "E-commerce / Cloud",
   "headquarters": "Seattle, WA",
   "website": "https://amazon.jobs/en/job_categories/software-development",
-  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
+  "lastSyncedAt": "2026-12-24T06:10:43.788Z",
   "liveRoleCount": 80,
-  "boardRoleCount": 648,
+  "boardRoleCount": 654,
   "noSkillIds": [
+    "amzn-10636423",
+    "amzn-10637188",
     "amzn-10632566",
     "amzn-10622218",
     "amzn-10619790",
@@ -2469,34 +2471,6 @@
       }
     },
     {
-      "id": "amzn-10564348",
-      "title": "Software Development Engineer II, Prime Video Resilience, Prime Video App Experience",
-      "level": "Mid-Level",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "Software Development",
-      "sourceUrl": "https://www.amazon.jobs/en/jobs/10564348/software-development-engineer-ii-prime-video-resilience-prime-video-app-experience",
-      "firstSeen": "2026-12-22T11:47:54.674Z",
-      "contentHash": "3a4e6e93dd9afa145aad7f8c9aa2d05ee1b5beadaab3f4e0c6fdd5151731932a",
-      "competencies": [
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "System Design",
-        "Distributed Systems",
-        "Object-Oriented Design",
-        "Feature Engineering"
-      ],
-      "preferredSkills": [
-        "Technical Leadership & Mentorship"
-      ],
-      "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "full-time"
-      }
-    },
-    {
       "id": "amzn-10565065",
       "title": "Software Development Engineer II, Books Purchase & Payments Experience",
       "level": "Mid-Level",
@@ -2550,6 +2524,33 @@
         "Generative AI",
         "Object-Oriented Design",
         "Feature Engineering",
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10566660",
+      "title": "SDE II, Relay Central",
+      "level": "Mid-Level",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Software Development",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10566660/sde-ii-relay-central",
+      "firstSeen": "2026-12-24T06:10:43.788Z",
+      "contentHash": "487c3f12a38dd917dfdea87107808cb5cb6baa04f30b610db7fd32d84ec52a95",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "GraphQL",
+        "Object-Oriented Design",
+        "Feature Engineering"
+      ],
+      "preferredSkills": [
         "Technical Leadership & Mentorship"
       ],
       "facts": {

@@ -7,8 +7,8 @@
   "sector": "Databases",
   "headquarters": "Santa Clara, USA",
   "website": "https://www.couchbase.com",
-  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
-  "liveRoleCount": 5,
+  "lastSyncedAt": "2026-12-24T06:10:43.788Z",
+  "liveRoleCount": 6,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -46,6 +46,50 @@
       ],
       "facts": {
         "yearsMin": 15
+      }
+    },
+    {
+      "id": "gh-4738379006",
+      "title": "Full Stack Web Developer",
+      "level": "Mid-Level",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "340 Demand Generation",
+      "sourceUrl": "https://job-boards.greenhouse.io/couchbaseinc/jobs/4738379006",
+      "firstSeen": "2026-12-24T06:10:43.788Z",
+      "contentHash": "6cedb90fcdd267d02b852dca9a1e12eb31627aeec6619acb966f1d4b6d7e7c9a",
+      "competencies": [
+        "react",
+        "typescript",
+        "databases",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Search Engine Optimization",
+        "System Design",
+        "Git",
+        "JavaScript",
+        "React",
+        "TypeScript",
+        "HTML5",
+        "CSS3",
+        "Web Performance Optimization",
+        "PHP",
+        "MySQL",
+        "Web Accessibility",
+        "Security Compliance"
+      ],
+      "preferredSkills": [
+        "Unit Testing",
+        "End-to-End Testing",
+        "CI/CD Pipelines",
+        "GitHub Actions"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 5
       }
     },
     {

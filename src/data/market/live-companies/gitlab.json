@@ -7,8 +7,8 @@
   "sector": "The DevSecOps Platform",
   "headquarters": "Remote - India",
   "website": "https://about.gitlab.com",
-  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
-  "liveRoleCount": 10,
+  "lastSyncedAt": "2026-12-24T06:10:43.788Z",
+  "liveRoleCount": 11,
   "status": "verified",
   "confidence": "high",
   "roles": [
@@ -161,6 +161,34 @@
         "Kubernetes",
         "Serverless",
         "Root Cause Analysis & Debugging"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8916232002",
+      "title": "Software Engineer, Delivery : Release",
+      "level": "Unspecified",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Platforms Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/gitlab/jobs/8916232002",
+      "firstSeen": "2026-12-24T06:10:43.788Z",
+      "contentHash": "3fa73a8701d55d6efd76eb1a38cd471ca1e8785ba8c73f4e8b74ebdc3a30489f",
+      "competencies": [
+        "kubernetes",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "DevSecOps",
+        "Release Management",
+        "Prometheus",
+        "Grafana",
+        "Ruby",
+        "Continuous Delivery",
+        "CI/CD Pipelines",
+        "Docker",
+        "Terraform"
       ],
       "facts": {}
     },

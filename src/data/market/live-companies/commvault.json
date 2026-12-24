@@ -7,40 +7,12 @@
   "sector": "Data Protection",
   "headquarters": "Tinton Falls, USA",
   "website": "https://www.commvault.com",
-  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
-  "liveRoleCount": 5,
+  "lastSyncedAt": "2026-12-24T06:10:43.788Z",
+  "liveRoleCount": 4,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
   "roles": [
-    {
-      "id": "gh-5376612008",
-      "title": "Backend - Senior Engineer",
-      "level": "Senior",
-      "location": "Bangalore, India",
-      "workplaceType": "unspecified",
-      "department": "Clumio - R&D",
-      "sourceUrl": "https://job-boards.greenhouse.io/commvault/jobs/5376612008",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "5f5568b3e0ae0880cf63df46a35c0eac7d90dd4d7c9c7c11492eca28231ae311",
-      "competencies": [
-        "java",
-        "python",
-        "golang",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "System Design",
-        "Go",
-        "Python",
-        "Java",
-        "Rust"
-      ],
-      "facts": {
-        "yearsMin": 4,
-        "degree": "Bachelor’s degree"
-      }
-    },
     {
       "id": "gh-5391562008",
       "title": "Gainsight Engineer",

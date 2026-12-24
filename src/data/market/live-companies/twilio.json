@@ -7,7 +7,7 @@
   "sector": "Cloud Communications & Customer Engagement",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://www.twilio.com",
-  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
+  "lastSyncedAt": "2026-12-24T06:10:43.788Z",
   "liveRoleCount": 9,
   "status": "verified",
   "confidence": "high",
@@ -204,44 +204,6 @@
       "facts": {}
     },
     {
-      "id": "gh-8473209",
-      "title": "Technical Support Engineer 2",
-      "level": "Mid-Level",
-      "location": "Remote - India",
-      "workplaceType": "remote",
-      "department": "Customer Support",
-      "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8473209",
-      "firstSeen": "2026-12-16T13:18:40.893Z",
-      "contentHash": "e6738ed0f1bd482b2bceb3f00be014019fbf6c4e5ffeb4e09d694862915e690f",
-      "competencies": [
-        "java",
-        "python",
-        "nodejs",
-        "react",
-        "typescript",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "JavaScript",
-        "Node.js",
-        "C#",
-        "Java",
-        "Python",
-        "React",
-        "Object-Oriented Programming",
-        "SQL",
-        "Data Encryption & SSL/TLS",
-        "Root Cause Analysis & Debugging"
-      ],
-      "preferredSkills": [
-        "Serverless"
-      ],
-      "facts": {
-        "yearsMin": 2
-      }
-    },
-    {
       "id": "gh-8028473",
       "title": "Technical Support Engineer 2",
       "level": "Mid-Level",
@@ -273,6 +235,44 @@
       "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8414242",
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "contentHash": "73374accb2e0177f7f9100ed6d32d93b9b43eeda3acd3e5afc6907e6c61eec84",
+      "competencies": [
+        "java",
+        "python",
+        "nodejs",
+        "react",
+        "typescript",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "JavaScript",
+        "Node.js",
+        "C#",
+        "Java",
+        "Python",
+        "React",
+        "Object-Oriented Programming",
+        "SQL",
+        "Data Encryption & SSL/TLS",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Serverless"
+      ],
+      "facts": {
+        "yearsMin": 2
+      }
+    },
+    {
+      "id": "gh-8473209",
+      "title": "Technical Support Engineer 2",
+      "level": "Mid-Level",
+      "location": "Remote - India",
+      "workplaceType": "remote",
+      "department": "Customer Support",
+      "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8473209",
+      "firstSeen": "2026-12-16T13:18:40.893Z",
+      "contentHash": "e6738ed0f1bd482b2bceb3f00be014019fbf6c4e5ffeb4e09d694862915e690f",
       "competencies": [
         "java",
         "python",

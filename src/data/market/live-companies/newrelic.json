@@ -7,8 +7,8 @@
   "sector": "Observability",
   "headquarters": "San Francisco, USA",
   "website": "https://newrelic.com",
-  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
-  "liveRoleCount": 3,
+  "lastSyncedAt": "2026-12-24T06:10:43.788Z",
+  "liveRoleCount": 2,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -81,52 +81,6 @@
       "facts": {
         "yearsMin": 5,
         "degree": "Bachelor’s degree"
-      }
-    },
-    {
-      "id": "gh-5368437008",
-      "title": "Software Engineer Manager (Database Observability)",
-      "level": "Engineering Manager",
-      "location": "Hyderabad, India",
-      "workplaceType": "unspecified",
-      "department": "Telemetry Data Platform",
-      "sourceUrl": "https://job-boards.greenhouse.io/newrelic/jobs/5368437008",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "248927efbd7d15d67f4ecd3c88d946b0e061634beceece88aa25cdb1c03ed77d",
-      "competencies": [
-        "java",
-        "python",
-        "golang",
-        "kubernetes",
-        "devops",
-        "databases",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Prometheus",
-        "Distributed Systems",
-        "Grafana",
-        "Natural Language Processing",
-        "Kafka",
-        "CI/CD Pipelines",
-        "Go",
-        "Java",
-        "Python",
-        "ETL Pipelines",
-        "Microservices",
-        "Docker",
-        "Kubernetes",
-        "Jira & Agile"
-      ],
-      "preferredSkills": [
-        "Site Reliability Engineering",
-        "Distributed Tracing",
-        "Feature Engineering",
-        "GraphQL"
-      ],
-      "facts": {
-        "yearsMin": 10
       }
     }
   ]

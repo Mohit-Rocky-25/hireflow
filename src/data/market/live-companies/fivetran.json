@@ -7,7 +7,7 @@
   "sector": "Data Integration",
   "headquarters": "Oakland, USA",
   "website": "https://www.fivetran.com",
-  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
+  "lastSyncedAt": "2026-12-24T06:10:43.788Z",
   "liveRoleCount": 15,
   "standalone": true,
   "status": "verified",
@@ -140,6 +140,36 @@
       }
     },
     {
+      "id": "gh-7787913003",
+      "title": "Senior Software Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, Karnataka, India, APAC",
+      "workplaceType": "unspecified",
+      "department": "Engineering Department",
+      "sourceUrl": "https://www.fivetran.com/careers/job?gh_jid=7787913003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "ae9113e4b7efe000ec31e954bb093c56ab26a82f5adbdecc8410088ef131edc7",
+      "competencies": [
+        "python",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Data Warehousing",
+        "SQL",
+        "Snowflake",
+        "Prometheus",
+        "Continuous Documentation",
+        "Python"
+      ],
+      "preferredSkills": [
+        "CI/CD Pipelines",
+        "GitHub Actions"
+      ],
+      "facts": {}
+    },
+    {
       "id": "gh-7780075003",
       "title": "Senior Software Engineer",
       "level": "Senior",
@@ -214,36 +244,6 @@
       "facts": {
         "yearsMin": 5
       }
-    },
-    {
-      "id": "gh-7787913003",
-      "title": "Senior Software Engineer",
-      "level": "Senior",
-      "location": "Bengaluru, Karnataka, India, APAC",
-      "workplaceType": "unspecified",
-      "department": "Engineering Department",
-      "sourceUrl": "https://www.fivetran.com/careers/job?gh_jid=7787913003",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "ae9113e4b7efe000ec31e954bb093c56ab26a82f5adbdecc8410088ef131edc7",
-      "competencies": [
-        "python",
-        "databases",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Data Warehousing",
-        "SQL",
-        "Snowflake",
-        "Prometheus",
-        "Continuous Documentation",
-        "Python"
-      ],
-      "preferredSkills": [
-        "CI/CD Pipelines",
-        "GitHub Actions"
-      ],
-      "facts": {}
     },
     {
       "id": "gh-8046052003",

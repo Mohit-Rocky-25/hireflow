@@ -7,8 +7,8 @@
   "sector": "Data, Analytics & AI Platform",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://www.databricks.com",
-  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
-  "liveRoleCount": 34,
+  "lastSyncedAt": "2026-12-24T06:10:43.788Z",
+  "liveRoleCount": 37,
   "status": "verified",
   "confidence": "high",
   "roles": [
@@ -100,6 +100,38 @@
         "Computer Science Fundamentals"
       ],
       "facts": {}
+    },
+    {
+      "id": "gh-8876613002",
+      "title": "Forward Deployed Engineer (FDE)",
+      "level": "Mid-Level",
+      "location": "Remote - India",
+      "workplaceType": "remote",
+      "department": "Professional Services Operations",
+      "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8876613002",
+      "firstSeen": "2026-12-24T06:10:43.788Z",
+      "contentHash": "f88c71e384d994ab7949df5089b3779fa664c0134c083778b05676cfe6128232",
+      "competencies": [
+        "java",
+        "python",
+        "typescript",
+        "ml",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "ETL Pipelines",
+        "Machine Learning",
+        "Python",
+        "Java",
+        "JavaScript",
+        "TypeScript",
+        "Snowflake",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 3
+      }
     },
     {
       "id": "gh-8503068002",
@@ -611,6 +643,42 @@
       "facts": {}
     },
     {
+      "id": "gh-8874900002",
+      "title": "Solutions Architect",
+      "level": "Staff",
+      "location": "India",
+      "workplaceType": "unspecified",
+      "department": "Field Engineering - Other",
+      "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8874900002",
+      "firstSeen": "2026-12-24T06:10:43.788Z",
+      "contentHash": "38a1401bc6694bc8abb3084b363a1a1e8ce636d64b09298c09cc41164ff0e9f0",
+      "competencies": [
+        "java",
+        "python",
+        "aws",
+        "ml",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "SQL",
+        "Data Lake Architecture",
+        "MLOps",
+        "Big Data Technologies",
+        "Apache Spark",
+        "Cassandra",
+        "Python",
+        "Java",
+        "AWS",
+        "Azure",
+        "GCP"
+      ],
+      "facts": {
+        "yearsMin": 10
+      }
+    },
+    {
       "id": "gh-8637781002",
       "title": "Solutions Architect - Core FSI",
       "level": "Staff",
@@ -831,6 +899,42 @@
       ],
       "facts": {
         "yearsMin": 10
+      }
+    },
+    {
+      "id": "gh-8438773002",
+      "title": "Sr. Solutions Architect",
+      "level": "Staff",
+      "location": "Mumbai, India",
+      "workplaceType": "unspecified",
+      "department": "Field Engineering - Other",
+      "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8438773002",
+      "firstSeen": "2026-12-24T06:10:43.788Z",
+      "contentHash": "d1bb395e7a54d54f6a451cd4a5a867ffe181f23213cfdf242177f7150924a9df",
+      "competencies": [
+        "java",
+        "python",
+        "aws",
+        "ml",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "SQL",
+        "Data Lake Architecture",
+        "MLOps",
+        "Big Data Technologies",
+        "Apache Spark",
+        "Cassandra",
+        "Python",
+        "Java",
+        "AWS",
+        "Azure",
+        "GCP"
+      ],
+      "facts": {
+        "yearsMin": 8
       }
     },
     {

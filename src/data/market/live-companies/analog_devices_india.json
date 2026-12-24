@@ -9,10 +9,6 @@
   "website": "",
   "lastSyncedAt": "2026-12-23T06:05:15.337Z",
   "liveRoleCount": 8,
-  "noSkillIds": [
-    "wd-analogdevices-R269123",
-    "wd-analogdevices-R269663"
-  ],
   "status": "verified",
   "confidence": "high",
   "roles": [
