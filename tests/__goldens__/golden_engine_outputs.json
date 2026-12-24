@@ -9804,7 +9804,33 @@
         "limits": [
           "Provisional score: its values have not yet been checked against human screeners.",
           "Real screening is done by people; this report shows what your resume makes easy or hard for them to see."
-        ]
+        ],
+        "firstLook": [
+          {
+            "title": "Software Engineering Intern | Groww India | Bengaluru",
+            "first": "Engineered real-time mutual fund transaction ledger processing 15,000 requests/minute using Go and Apache Kafka.",
+            "firstClear": true,
+            "lines": 3,
+            "tooMany": false
+          },
+          {
+            "title": "Distributed KV Store | Go, Raft Consensus, gRPC",
+            "first": "Implemented leader election, log replication, and heartbeat fault-detection protocol adhering to Raft specification.",
+            "firstClear": false,
+            "moveUp": "Containerized deployment using Docker and wrote end-to-end chaos testing harnesses simulating network partitions.",
+            "lines": 3,
+            "tooMany": false
+          },
+          {
+            "title": "HireFlow Resume Analyzer | TypeScript, React 19, Tailwind CSS",
+            "first": "Developed client-side ATS scoring engine performing deterministic regex parsing and skill extraction.",
+            "firstClear": false,
+            "moveUp": "Automated client-side performance audits achieving 100/100 Lighthouse score with zero external telemetry.",
+            "lines": 3,
+            "tooMany": false
+          }
+        ],
+        "postTerms": []
       },
       "trace": {
         "tool": "roaster",
@@ -21659,7 +21685,33 @@
         "limits": [
           "Provisional score: its values have not yet been checked against human screeners.",
           "Real screening is done by people; this report shows what your resume makes easy or hard for them to see."
-        ]
+        ],
+        "firstLook": [
+          {
+            "title": "Software Engineering Intern | Groww India | Bengaluru",
+            "first": "Engineered real-time mutual fund transaction ledger processing 15,000 requests/minute using Go and Apache Kafka.",
+            "firstClear": true,
+            "lines": 3,
+            "tooMany": false
+          },
+          {
+            "title": "Distributed KV Store | Go, Raft Consensus, gRPC",
+            "first": "Implemented leader election, log replication, and heartbeat fault-detection protocol adhering to Raft specification.",
+            "firstClear": false,
+            "moveUp": "Containerized deployment using Docker and wrote end-to-end chaos testing harnesses simulating network partitions.",
+            "lines": 3,
+            "tooMany": false
+          },
+          {
+            "title": "HireFlow Resume Analyzer | TypeScript, React 19, Tailwind CSS",
+            "first": "Developed client-side ATS scoring engine performing deterministic regex parsing and skill extraction.",
+            "firstClear": false,
+            "moveUp": "Automated client-side performance audits achieving 100/100 Lighthouse score with zero external telemetry.",
+            "lines": 3,
+            "tooMany": false
+          }
+        ],
+        "postTerms": []
       },
       "trace": {
         "tool": "roaster",
@@ -38422,7 +38474,9 @@
         "limits": [
           "Provisional score: its values have not yet been checked against human screeners.",
           "Real screening is done by people; this report shows what your resume makes easy or hard for them to see."
-        ]
+        ],
+        "firstLook": [],
+        "postTerms": []
       },
       "trace": {
         "tool": "roaster",
@@ -46554,7 +46608,24 @@
         "limits": [
           "Provisional score: its values have not yet been checked against human screeners.",
           "Real screening is done by people; this report shows what your resume makes easy or hard for them to see."
-        ]
+        ],
+        "firstLook": [
+          {
+            "title": "Library Management System",
+            "first": "Responsible for doing the frontend part of the website.",
+            "firstClear": false,
+            "lines": 3,
+            "tooMany": false
+          },
+          {
+            "title": "Online Food Delivery Clone",
+            "first": "Worked on the UI and made pages using HTML, CSS and JS.",
+            "firstClear": true,
+            "lines": 2,
+            "tooMany": false
+          }
+        ],
+        "postTerms": []
       },
       "trace": {
         "tool": "roaster",
@@ -56355,7 +56426,32 @@
         "limits": [
           "Provisional score: its values have not yet been checked against human screeners.",
           "Real screening is done by people; this report shows what your resume makes easy or hard for them to see."
-        ]
+        ],
+        "firstLook": [
+          {
+            "title": "Software Engineering Intern | Zomato | Gurugram",
+            "first": "Architected restaurant menu cache eviction pipeline with Redis Pub/Sub, dropping stale cache reads by 92%.",
+            "firstClear": false,
+            "moveUp": "Wrote unit and integration tests raising core checkout service test coverage from 64% to 89%.",
+            "lines": 3,
+            "tooMany": false
+          },
+          {
+            "title": "High-Throughput Distributed Cache | Go, Consistent Hashing, HTTP/2",
+            "first": "Built in-memory distributed cache cluster with MurmurHash3 consistent hashing and virtual node partitioning.",
+            "firstClear": false,
+            "lines": 3,
+            "tooMany": false
+          },
+          {
+            "title": "Full-Stack Realtime Collab Tool | TypeScript, Next.js 15, WebSockets, PostgreSQL, Tailwind",
+            "first": "Created real-time collaborative workspace utilizing CRDTs for conflict-free multi-user text editing.",
+            "firstClear": false,
+            "lines": 2,
+            "tooMany": false
+          }
+        ],
+        "postTerms": []
       },
       "trace": {
         "tool": "roaster",
