@@ -10,15 +10,23 @@ import { extractEligibility, type EligibilityCheck } from '../engine/eligibility
 import { orderLearningByTag } from './learning';
 import { V6_PARAMS, type V6Params } from './params';
 import { buildRequirementRows, indexResumeMentions, resumeSkillProfile } from './requirements';
-import { countedListedRows, countLevels, fitFromLevels, fitWithRange, gradeFor, listedAllowanceFor, type ListedCap } from './score';
+import { withExperienceSections, readExperience } from './experience';
+import { readYearsAsk } from './yearsAsk';
+import { ADD_DATES, measureYears, workedIn, yearsCheck } from './yearsCheck';
+import { countedListedRows, countLevels, fitFromLevels, fitWithRange, gradeFor, listedAllowanceFor, paramsForRole, type ListedCap } from './score';
 import { stepLevel } from './levels';
 import { findUnrecognizedTerms, unreadRequiredItems, unreadShare, type UnrecognizedTerm } from './unrecognized';
+import { skillLine } from './skillLine';
+import { rewriteWeakLines } from './rewrites';
+import { workBullets } from './bulletProof';
 import { projectTexts, readResumeLines } from './lineContext';
 import { qualityChecks, qualityScore } from './quality';
 import { readableSections } from './spelling';
 import { applyAiReading } from './aiRows';
+import { openQuestions, settleAnswers, type UseAnswers } from './questions';
 import { copiedResumeLines, withoutCopiedEvidence } from './copiedLines';
 import { quoteAppearsIn, type AiExtraction } from '../../../lib/ai/extractionContract';
+import { COURSE_AS_PROJECT_DEPTH, PROOF_CREDIT, SMALL_GAP_YEARS, type ExperienceType } from '../../../config/experienceRules';
 import type { FixFirstItemV6, QualityCheck, RequirementRow, RoasterReportV6, ScoredTag } from './types';
 
 export interface BuildReportInput {
@@ -34,7 +42,11 @@ export interface BuildReportInput {
   isFresher: boolean;
   candidateYears: number;
   requiredYears?: number;
+  /** Yes / No answers to the report's questions, by question key. */
+  answers?: UseAnswers;
   usedAi: boolean;
+  /** Today, for jobs that are still running. */
+  today?: Date;
   /** The checked AI reading, when there is one: see aiRows.ts for what it may change. */
   aiExtraction?: AiExtraction | null;
   /** The evidence layer's read-quality verdict; "Insufficient evidence to evaluate" is kept as is. */
@@ -51,7 +63,7 @@ export function guidanceFromGrade(
   hasRequired: boolean,
   evidenceGuidance?: ApplicationGuidance,
   domainTier?: string,
-  /** A Required skill HireFlow cannot score is not in the resume: never "Ready to apply". */
+  /** A Required skill HireFlow cannot score is not in the resume, or the years fall short: never "Ready to apply". */
   unknownRequiredMissing = false
 ): ApplicationGuidance {
   if (evidenceGuidance === 'Insufficient evidence to evaluate') return evidenceGuidance;
@@ -82,7 +94,7 @@ export function orderFixFirst(
     }
   }
   // 1. Eligibility the resume can state.
-  for (const c of eligibility.filter((e) => e.status === 'check' && e.kind !== 'years' && e.kind !== 'backlogs')) {
+  for (const c of eligibility.filter((e) => e.status === 'check' && (e.kind !== 'years' || e.headline?.endsWith(ADD_DATES)) && e.kind !== 'backlogs')) {
     add({ rule: 'eligibility_check', text: c.note || `State your ${c.kind.replace('_', ' ')} clearly; the post asks for it.` });
   }
   const required = rows.filter((r) => r.tag === 'required' && !r.notScored);
@@ -96,7 +108,7 @@ export function orderFixFirst(
   }
   // 4. Missing Required items: say where to show it, or to build a small project that uses it.
   for (const r of required.filter((r) => (r.level === 'missing' || r.level === 'contradicted') && r.advice.length === 0)) {
-    add({ rule: 'build_it', text: `${r.label} is missing. If you have used it, add a bullet that shows where; if not, plan a small project that uses it.`, rowId: r.id });
+    add({ rule: 'build_it', text: `${r.label} was not found in your resume. If you have used it, add a bullet that shows where; if not, plan a small project that uses it.`, rowId: r.id });
   }
   // 5. The weakest quality check.
   const weakest = [...checks].filter((c) => c.score < 1).sort((a, b) => a.score - b.score)[0];
@@ -213,31 +225,66 @@ function summaryLine(rows: RequirementRow[]): string {
   const inWork = req.filter((r) => r.level === 'work' || r.level === 'project').length;
   const listed = req.filter((r) => r.level === 'listed').length;
   const missing = req.length - shown;
-  return `Shows ${shown} of ${req.length} Required items, ${inWork} in work or projects; ${listed} only listed, ${missing} missing.`;
+  return `Shows ${shown} of ${req.length} Required items, ${inWork} in work or projects; ${listed} only listed, ${missing} not found.`;
+}
+
+/** Says which kind of experience backs each row, and holds its credit to what that kind can show. */
+function markExperience(rows: RequirementRow[], typeOfLine: ReadonlyMap<string, ExperienceType>, fresherRole: boolean): void {
+  for (const r of rows) {
+    if (!r.resumeQuote || (r.level !== 'work' && r.level !== 'project')) continue;
+    const type = typeOfLine.get(r.resumeQuote);
+    if (!type || type === 'job') continue;
+    if (type === 'course' && r.level === 'project' && (r.projectDepth ?? 0) >= COURSE_AS_PROJECT_DEPTH) continue;
+    r.experience = type;
+    const cap = PROOF_CREDIT[type][fresherRole ? 'fresherRole' : 'otherRole'];
+    if (cap < 1) r.creditCap = cap;
+  }
+}
+
+/** Example lines in the field's own terms, never "faster by [X%]". The same item object appears in more than one list. */
+function withOwnLines(l: AtsEngineResult['learningPath']): AtsEngineResult['learningPath'] {
+  const known = new Map<unknown, (typeof l.items)[number]>();
+  const own = (i: (typeof l.items)[number]) => {
+    if (!known.has(i)) known.set(i, { ...i, exampleBullet: skillLine(i.canonical) });
+    return known.get(i)!;
+  };
+  return { ...l, items: l.items.map(own), byStage: { foundation: l.byStage.foundation.map(own), core: l.byStage.core.map(own), differentiators: l.byStage.differentiators.map(own) } };
 }
 
 export function buildRoasterReportV6(given: BuildReportInput): RoasterReportV6 {
-  const raw = { ...given, sections: readableSections(given.sections ?? []) };
+  const raw = { ...given, sections: withExperienceSections(readableSections(given.sections ?? [])) };
   // Lines copied from the post into the resume are not evidence of anything.
   const copied = copiedResumeLines(raw.sections ?? [], raw.jdText);
   const input = copied.length > 0 ? { ...raw, ...withoutCopiedEvidence(raw.sections, raw.skillResults, copied) } : raw;
-  const p = input.params ?? V6_PARAMS;
+  const lines = tagJdLines(input.jd.specification);
+  const yearsReading = readYearsAsk(input.jdText, lines);
+  const fresherRole = yearsReading.fresherRole;
+  const p = paramsForRole(input.params ?? V6_PARAMS, fresherRole);
+  const resumeLines = readResumeLines(input.sections ?? []);
+  const experience = readExperience(resumeLines, input.today ?? new Date());
   const profile = resumeSkillProfile(
     indexResumeMentions(input.sections ?? []),
     input.skillResults.some((r) => PROFESSIONAL_SKILL_IDS.has(r.skillId))
   );
   const allowance = listedAllowanceFor(profile.evidenced, p, profile.listedOnly);
-  const lines = tagJdLines(input.jd.specification);
   const ruleRows = buildRequirementRows(input.skillResults, input.jd, lines, input.sections);
-  const rows = input.aiExtraction
+  const read = input.aiExtraction
     ? applyAiReading({ rows: ruleRows, reading: input.aiExtraction, lines, sections: input.sections, jd: input.jd, jdText: input.jdText, resumeText: input.resumeText })
     : ruleRows;
-  const eligibility = extractEligibility({
-    jdText: input.jdText,
-    resumeText: input.resumeText,
-    requiredYears: input.requiredYears,
-    candidateYears: input.candidateYears,
-  });
+  const settled = settleAnswers(read, input.answers);
+  // "2+ years of experience in site supervision" is answered by those years, so it is not asked a second time as a skill.
+  const { ask } = yearsReading;
+  const jobTitle = input.jdText.split(/\r?\n/).find((l) => l.trim()) ?? '';
+  const rows = ask?.field && workedIn(ask.field, experience.entries, jobTitle)
+    ? settled.filter((r) => !((r.level === 'missing' || r.level === 'listed') && r.jdQuote.includes(ask.quote.slice(0, 80))))
+    : settled;
+  markExperience(rows, experience.typeOfLine, fresherRole);
+  const years = measureYears(experience.entries, yearsReading, input.resumeText);
+  const requiredRows = rows.filter((r) => r.tag === 'required' && !r.notScored);
+  const atWork = requiredRows.filter((r) => r.level === 'work').length / Math.max(1, requiredRows.length);
+  const yearsRow = yearsCheck(years, yearsReading, experience.entries, atWork, jobTitle);
+  const yearsShort = yearsRow?.status === 'check' && !ask?.preferred && (years?.shown ?? 0) + SMALL_GAP_YEARS < (years?.asked ?? 0);
+  const eligibility = [...(yearsRow ? [yearsRow] : []), ...extractEligibility({ jdText: input.jdText, resumeText: input.resumeText })];
   const notEligible = eligibility.some((e) => e.status === 'fail');
   const scoredRows = rows.filter((r) => !r.notScored);
   const fitRange = { ...(fitWithRange(scoredRows, p, allowance) ?? { value: 0, low: 0, high: 0 }) };
@@ -260,7 +307,7 @@ export function buildRoasterReportV6(given: BuildReportInput): RoasterReportV6 {
   if (unrecognized.length > 0 && rows.length > 0) {
     const low = fitFromLevels(
       [
-        ...scoredRows.map((r) => ({ tag: r.tag, projectDepth: r.projectDepth, level: r.unsure ? stepLevel(r.level, -1) : r.level })),
+        ...scoredRows.map((r) => ({ tag: r.tag, projectDepth: r.projectDepth, creditCap: r.creditCap, level: r.unsure ? stepLevel(r.level, -1) : r.level })),
         ...unrecognized.map((u) => ({ tag: u.tag, level: u.inResume ? ('listed' as const) : ('missing' as const) })),
       ],
       p,
@@ -268,15 +315,17 @@ export function buildRoasterReportV6(given: BuildReportInput): RoasterReportV6 {
     );
     if (low !== null) fitRange.low = Math.min(fitRange.low, low);
   }
+  const workLines = workBullets(resumeLines).map((l) => l.line);
   const checks = qualityChecks({
     contactInfo: input.audit.contactInfo,
-    missingStandardSections: input.audit.missingStandardSections,
+    // A site training or an internship under its own heading is the experience section.
+    missingStandardSections: input.audit.missingStandardSections.filter((s) => !(/experience/i.test(s) && resumeLines.some((l) => l.kind === 'work' || l.kind === 'project'))),
     bullets: input.bullets,
     wordCount: input.audit.wordCount,
     parseQuality: input.parseQuality,
-    isFresher: input.isFresher,
-    measuredRatio: input.audit.metricsRatio,
-    projects: [...projectTexts(readResumeLines((input.sections ?? []).filter((s) => s.type !== 'achievements'))).values()],
+    isFresher: (years?.shown ?? 0) <= 1,
+    workLines,
+    projects: [...projectTexts(resumeLines.filter((l) => l.section !== 'achievements' && l.section !== 'certifications')).values()],
     rows: scoredRows,
     resumeText: input.resumeText,
   });
@@ -298,7 +347,8 @@ export function buildRoasterReportV6(given: BuildReportInput): RoasterReportV6 {
   if (coverage.linesRead > 0 && coverage.linesTagged / coverage.linesRead < 0.8) {
     limits.push('HireFlow understood less than 80% of the post, so the score range may be wider than shown.');
   }
-  if (rows.some((r) => r.unsure)) limits.push('Rows marked "unsure" could be one level higher or lower; the range shows that.');
+  const questions = openQuestions(rows);
+  if (questions.length > 0) limits.push(`${questions.length === 1 ? 'One line shows a skill' : `${questions.length} lines show skills`} without naming it. HireFlow counts what the ${questions.length === 1 ? 'line says' : 'lines say'} and asks you to confirm; the low end of the range is the score without ${questions.length === 1 ? 'it' : 'them'}.`);
   const aiRowCount = rows.filter((r) => r.aiRequirement).length;
   if (aiRowCount > 0) {
     limits.push(`${aiRowCount} ${aiRowCount === 1 ? 'requirement was' : 'requirements were'} read by AI, because HireFlow's own skill list has no entry for ${aiRowCount === 1 ? 'it' : 'them'}. Every quoted line was checked against your resume.`);
@@ -339,22 +389,25 @@ export function buildRoasterReportV6(given: BuildReportInput): RoasterReportV6 {
     fit: { ...fitRange, grade, notEligible, withheld, withheldReason },
     guidance: withheld
       ? 'Insufficient evidence to evaluate'
-      : guidanceFromGrade(grade, notEligible, hasRequired, undefined, input.domainTier, unknownRequiredMissing),
+      : guidanceFromGrade(grade, notEligible, hasRequired, undefined, input.domainTier, unknownRequiredMissing || yearsShort),
     quality: qualityScore(checks),
     counts: countLevels(scoredRows),
     eligibility,
+    fresherRole,
+    experience: yearsRow ? years : null,
     requirements: rows,
     qualityChecks: checks,
     fixFirst: orderFixFirst(rows, eligibility, checks, input.jd.jdKind ?? 'standard'),
     jdKind: input.jd.jdKind ?? 'standard',
     summary: withheld ? withheldReason : summaryLine(scoredRows),
-    learning: orderLearningByTag(input.learning, rows),
+    learning: { ...withOwnLines(orderLearningByTag(input.learning, rows)), rewrites: rewriteWeakLines(workLines, { jdText: input.jdText, skillResults: input.skillResults }) },
     readMode: input.usedAi ? 'rules_plus_ai' : 'rules',
     jdCoverage: coverage,
     jdUnsectioned: unsectioned,
     unrecognized,
     listedCap,
     ...(copied.length > 0 ? { copiedLines: copied } : {}),
+    questions,
     limits,
   };
 }

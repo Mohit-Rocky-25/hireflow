@@ -1,7 +1,7 @@
 {
   "resumeId": "bootcamp_grad",
   "roleId": "google-software-engineer-l3",
-  "score": 15,
+  "score": 18,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -57,24 +57,24 @@
       "skills": [
         "DSA"
       ],
-      "beforeScore": 15,
-      "afterScore": 31,
-      "delta": 16
+      "beforeScore": 18,
+      "afterScore": 35,
+      "delta": 17
     },
     {
       "skills": [
         "Python"
       ],
-      "beforeScore": 31,
-      "afterScore": 31,
+      "beforeScore": 35,
+      "afterScore": 35,
       "delta": 0
     },
     {
       "skills": [
         "Java"
       ],
-      "beforeScore": 31,
-      "afterScore": 31,
+      "beforeScore": 35,
+      "afterScore": 35,
       "delta": 0
     }
   ],

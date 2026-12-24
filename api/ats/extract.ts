@@ -8,7 +8,7 @@
 import { createHash } from 'node:crypto';
 // Explicit .js extensions: the project is an ES module package, and Node's ESM loader on Vercel
 // does not add extensions to relative imports.
-import { handleAtsExtract, ATS_EXTRACT_MAX_BODY_BYTES } from '../../src/server/atsExtractHandler.js';
+import { handleAiRequest, ATS_EXTRACT_MAX_BODY_BYTES } from '../../src/server/atsExtractHandler.js';
 import { utcDay } from '../../src/server/aiQuota.js';
 import { pickAiEnv } from '../../src/server/ai/env.js';
 import { verifySupabaseUser } from '../../src/server/supabaseUser.js';
@@ -113,7 +113,7 @@ export default async function handler(req: any, res: any): Promise<void> {
       // The daily cap follows the person, not the network they are on.
       visitorKey = createHash('sha256').update(`${salt}|${utcDay()}|user:${who.userId}`).digest('hex').slice(0, 24);
     }
-    const result = await handleAtsExtract(body, { ...pickAiEnv(process.env), VISITOR_KEY: visitorKey });
+    const result = await handleAiRequest(body, { ...pickAiEnv(process.env), VISITOR_KEY: visitorKey });
     send(res, result.status, result.body);
   } catch {
     send(res, 200, { available: false, reason: 'upstream_error', message: 'AI extraction failed unexpectedly.' });

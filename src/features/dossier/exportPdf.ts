@@ -3,7 +3,7 @@ import { fixGapLabel, quoteValidityLabel, resolveDossierDimensions, type Dossier
 import { SCORE_DESCRIPTOR } from '../../scoring/spec/canonicalSpec';
 import { validateReport } from '@/pages/demo/engine/reportValidator';
 
-import { v6DocSections } from './v6Content';
+import { afterText, v6DocSections } from './v6Content';
 import { NOT_SCORED, fitWithheld, rangeText } from '@/features/ats/v6/labels';
 
 export function safePdfText(str: unknown): string {
@@ -767,8 +767,8 @@ export async function generatePdfDossier(rawModel: DossierModel): Promise<Uint8A
       const detailLines = wrapText(plan.detail, 98);
       const actionLines = plan.suggestedAction ? wrapText(`Suggested Action: ${plan.suggestedAction}`, 98) : [];
       let bulletLines: string[] = [];
-      if (/Quantify/i.test(plan.title) && model.bulletRewrites && model.bulletRewrites.length > 0) {
-        bulletLines.push('Evidence-Safe Bullet Rewrites:');
+      if (/Quantify|What Came of It/i.test(plan.title) && model.bulletRewrites && model.bulletRewrites.length > 0) {
+        bulletLines.push('Lines to make clearer:');
         for (const rw of model.bulletRewrites.slice(0, 3)) {
           bulletLines.push(...wrapText(`  * Before: "${rw.originalBullet}"`, 95));
           if (rw.isNoChangeNeeded) {
@@ -777,7 +777,7 @@ export async function generatePdfDossier(rawModel: DossierModel): Promise<Uint8A
             bulletLines.push(...wrapText(`    After: "${rw.rewrittenBullet.replace(/\n/g, ' ')}"`, 95));
           }
           if (rw.defendPrompt) {
-            bulletLines.push(...wrapText(`    Defend: ${rw.defendPrompt}`, 95));
+            bulletLines.push(...wrapText(`    Answer: ${rw.defendPrompt}`, 95));
           }
         }
       } else if (plan.bulletTemplate) {
@@ -1990,12 +1990,12 @@ export async function generatePdfDossier(rawModel: DossierModel): Promise<Uint8A
       drawSubsectionBanner(
         'Layer 7',
         `Grounded Resume Bullet Rewrites (${lp.rewrites.length} Upgrades)`,
-        'Action + What + How + Result upgrades (verify every placeholder with real metrics)',
+        'Your own words; answer the question to finish each line',
         rgb(0.25, 0.22, 0.38)
       );
       for (const rw of lp.rewrites) {
-        const beforeLines = wrapText(`Before (Score ${rw.score}): ${rw.originalBullet}`, 96);
-        const afterLines = wrapText(`After (${rw.weakness}): ${rw.structuredRewrite || rw.templateRewrite}`, 96);
+        const beforeLines = wrapText(`Before: ${rw.originalBullet}`, 96);
+        const afterLines = wrapText(afterText(rw), 96);
         const cardH = 8 + (beforeLines.length + afterLines.length) * 7.5;
         checkNewPage(cardH + 3);
         page.drawRectangle({

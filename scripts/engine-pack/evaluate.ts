@@ -1,9 +1,11 @@
 // Measures the engine on the engineering test pack.
-// Run: npx tsx scripts/engine-pack/evaluate.ts <tune|final> [--show N] [--branch ME] [--out file]
+// Run: npx tsx scripts/engine-pack/evaluate.ts <tune|final> [--show N] [--branch ME] [--out file] [--twins] [--rule]
 // "final" cases are for the last check only: never tune on them.
 import * as fs from 'node:fs';
 import * as zlib from 'node:zlib';
 import { runAtsEngine } from '../../src/features/ats/engine';
+import { scanSkillMentions } from '../../src/features/ats/engine/jdSpecification';
+import { WRITTEN_IN } from '../../src/config/impliedSkills';
 
 export const loadPack = (name: string): any[] =>
   zlib.gunzipSync(fs.readFileSync(`tests/fixtures/engine-pack/${name}.jsonl.gz`)).toString().split('\n').filter(Boolean).map((l) => JSON.parse(l));
@@ -11,6 +13,9 @@ export const loadPack = (name: string): any[] =>
 const args = process.argv.slice(2);
 const opt = (k: string) => (args.includes(k) ? args[args.indexOf(k) + 1] : undefined);
 const split = args[0] ?? 'tune';
+// Two ids for one need: the engine keeps one row for "Linux" and "Linux command line".
+const TWINS = [['linux', 'linux_cli', 'linux_sysadmin'], ['monitoring_observability', 'infra_monitoring'], ['application_security', 'owasp_appsec'], ['android_development', 'android_sdk']];
+const twinsOf = (id: string) => (args.includes('--twins') ? TWINS.find((t) => t.includes(id)) ?? [id] : [id]);
 const rank: Record<string, number> = { work: 3, project: 2, listed: 1, missing: 0, contradicted: 0 };
 const all = { n: 0, asked: 0, exact: 0, shownRight: 0, over: 0, under: 0 };
 const branches = new Map<string, typeof all>();
@@ -30,11 +35,15 @@ for (const p of loadPack(`pairs.${split}`)) {
   for (const r of rows) if (!r.skillIds.some((i: string) => ids.has(i))) extra.set(r.skillIds[0], (extra.get(r.skillIds[0]) ?? 0) + 1);
   for (const a of p.answers) {
     for (const c of [all, b]) c.n++;
-    const r = rows.find((x: any) => x.skillIds.includes(a.skill));
+    const r = rows.find((x: any) => x.skillIds.includes(a.skill)) ?? rows.find((x: any) => x.skillIds.some((i: string) => twinsOf(a.skill).includes(i)));
     if (!r) { notAsked.set(a.skill, (notAsked.get(a.skill) ?? 0) + 1); continue; }
     const got = r.level === 'contradicted' ? 'missing' : r.level;
     // "Teamcenter or Windchill" is one row: any of them answers it, so the best of their answers is right.
     const right = r.skillIds.length > 1 ? p.answers.filter((x: any) => r.skillIds.includes(x.skill)).reduce((m: any, x: any) => (rank[x.level] > rank[m.level] ? x : m), a) : a;
+    // "--rule": the labels call Python only listed beside "Trained in PyTorch"; the owner's rule calls it used.
+    const byRule = args.includes('--rule') && rank[got] > rank[right.level] && r.resumeQuote &&
+      scanSkillMentions(r.resumeQuote, undefined, { keepBrandTails: true }).some((m) => r.skillIds.some((i: string) => (WRITTEN_IN[i] ?? []).includes(m.skill.id)));
+    if (byRule) right.level = got;
     for (const c of [all, b]) {
       c.asked++;
       if (got === right.level) c.exact++;

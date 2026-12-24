@@ -141,16 +141,21 @@ export function showsItsNumber(text: string): boolean {
 const OTHER_PEOPLE = String.raw`(?:my\s+|our\s+|the\s+|a\s+|an\s+)?(?:friends?|senior\w*|guide|teacher|brother|sister|cousin|technicians?|vendors?|office|sir|others?|someone|agency|consultants?|contractor|supplier|staff|classmates?|partner|another\s+\w+|other\s+\w+)`;
 const MADE = String.raw`(?:made|done|processed|designed|written|drawn|set\s+up|setup|tuned|built|prepared|handled|given|run|coded|programmed|modelled|installed)`;
 const BY_OTHERS = new RegExp(String.raw`\b${MADE}\b[^.;,]{0,25}\bby\s+${OTHER_PEOPLE}\b|\bsetup\s+was\s+by\b|\b${OTHER_PEOPLE}\s+(?:made|did|wrote|handled|designed|processed|built|drew|coded|programmed)\b`, 'i');
-const ONLY_WATCHED = /\bonly\s+(?:observ\w*|watch\w*|saw|seen|see)\b|^\s*(?:i\s+|we\s+|mostly\s+|only\s+)?(?:saw|seen|seeing|watched|watching|observed|observing|followed|visited|attended)\b|\(\s*(?:seen|viewing|view\s+only|demo|observed|watched)[^)]*\)/i;
+const ONLY_WATCHED = /\bonly\s+(?:observ\w*|watch\w*|saw|seen|see)\b|^\s*(?:i\s+|we\s+|mostly\s+|only\s+)?(?:saw|seen|seeing|watched|watching|observed|observing|followed\s+(?:the\s+|our\s+|my\s+)?(?:senior\w*|technicians?|engineers?|doctors?|sir|guide|staff|team|rounds)|visited|attended)\b|\(\s*(?:seen|viewing|view\s+only|demo|observed|watched)[^)]*\)/i;
+
+/** "Vocational training at an opencast mine, 4 weeks: observed drilling, blasting and loading". */
+const WATCHED_LIST = /(?:[:;\u2013-]|\btraining\b[^:]{0,60}?|\bvisit\w*\b[^:]{0,60}?)\s*(?:observ(?:ed|ing)|watch(?:ed|ing)|saw|studied|learn(?:t|ed)\s+about|(?:got\s+|gained\s+)?(?:an?\s+)?(?:exposure|introduction|overview)\s+(?:to|of))\b(?![^:;]*\b(?:did|made|tested|prepared|worked|checked|measured|operated|assisted|helped|repaired|drew|wrote|ran|recorded|logged)\b[^:;]*$)/i;
 
 /** "Board made in KiCad by my friend", "Watched the DCS panel": named at work, but not the candidate's doing. */
 export function doneByOthers(line: string, start: number, end: number): boolean {
+  if (WATCHED_LIST.test(line.slice(0, start))) return true;
   let from = Math.max(line.lastIndexOf('. ', start), line.lastIndexOf('; ', start), line.lastIndexOf(', ', start)) + 1;
   if (from < 0) from = 0;
   const stops = ['. ', '; ', ', '].map((x) => line.indexOf(x, end)).filter((i) => i >= 0);
   const clause = line.slice(from, stops.length ? Math.min(...stops) : line.length);
   if (/\b(?:with|helped|along\s+with)\s+(?:my|our|the|a)\b/i.test(clause)) return false;
-  return BY_OTHERS.test(clause) || ONLY_WATCHED.test(clause);
+  // "Watched the sessions and made a chat app": the second half is the candidate's own.
+  return BY_OTHERS.test(clause) || (ONLY_WATCHED.test(clause) && !/\band\s+(?:then\s+)?(?:made|built|wrote|did|repaired|fixed|tested)\b/i.test(clause.slice(0, Math.max(0, end - from))));
 }
 
 /** A before and after, or a count that was checked: a result, whether or not it is a percentage. */

@@ -1,7 +1,7 @@
 {
   "resumeId": "tier1_cs_student",
   "roleId": "mongodb-engineering-manager",
-  "score": 33,
+  "score": 30,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -61,8 +61,8 @@
       "skills": [
         "AWS"
       ],
-      "beforeScore": 33,
-      "afterScore": 33,
+      "beforeScore": 30,
+      "afterScore": 30,
       "delta": 0
     }
   ],

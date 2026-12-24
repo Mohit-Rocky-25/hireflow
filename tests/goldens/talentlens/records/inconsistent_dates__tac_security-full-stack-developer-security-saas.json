@@ -1,7 +1,7 @@
 {
   "resumeId": "inconsistent_dates",
   "roleId": "tac_security-full-stack-developer-security-saas",
-  "score": 10,
+  "score": 9,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -53,17 +53,17 @@
         "TypeScript",
         "Node.js"
       ],
-      "beforeScore": 10,
-      "afterScore": 23,
-      "delta": 13
+      "beforeScore": 9,
+      "afterScore": 24,
+      "delta": 15
     },
     {
       "skills": [
         "React"
       ],
-      "beforeScore": 23,
-      "afterScore": 29,
-      "delta": 6
+      "beforeScore": 24,
+      "afterScore": 31,
+      "delta": 7
     }
   ],
   "first3Rewrites": [

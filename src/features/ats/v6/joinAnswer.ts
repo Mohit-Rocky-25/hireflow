@@ -1,0 +1,40 @@
+// ============================================================
+// ATS Resume Roaster V6 — joins a person's answer to their own line, word for word. No engine import: the report
+// page uses this file directly.
+// ============================================================
+
+/** Openers that say you were near the work, not what you did in it. */
+export const HIDES_ACTION =
+  /^(?:(?:i\s+)?(?:was\s+)?(?:responsible\s+for|worked\s+(?:on|with|in|under|as\s+part)|work(?:ing)?\s+on|involved\s+in|part\s+of|participat(?:ed|ing)\s+in|engaged\s+in|exposure\s+to|knowledge\s+(?:of|in)|familiar\s+with|understanding\s+of|learn(?:t|ed)\s+(?:about|how)?|gained|got\s+(?:exposure|experience|knowledge)|helped?|helping|assist(?:ed|ing)|support(?:ed|ing)|used|utili[sz]ed|duties\s+includ\w*|hands[\s-]on|associated\s+with|deal(?:t|ing)\s+with|looking\s+after|job\s+(?:was|role))\b|(?:various|different|all|daily|day[\s-]to[\s-]day)\s+\w+\s+(?:work|activities|tasks|operations)\b)/i;
+
+const tidy = (t: string) => t.replace(/\s{2,}/g, ' ').replace(/\s+([,.;])/g, '$1').trim();
+const EVERYDAY_START = /^(?:A|An|The|My|Our|We|I|It|They|By|With|Using|From|Two|Three|Four|Five|Six|About|Around|Hand|Manual|Each|Every|All|Used|Measuring|Checking|Comparing|Testing|Timing|Counting|Before|After|[A-Z][a-z]+ed)\b/;
+const lowerFirst = (a: string) => (EVERYDAY_START.test(a) && !/^I\b/.test(a) ? a.charAt(0).toLowerCase() + a.slice(1) : a);
+const upperFirst = (a: string) => a.charAt(0).toUpperCase() + a.slice(1);
+
+/** "Assisted doctors in ICU": the topic is who, not what. */
+const PEOPLE = /^(?:the\s+|a\s+|my\s+|our\s+)?(?:senior|junior)?\s*(?:doctors?|nurses?|teachers?|students?|engineers?|customers?|clients?|patients?|team|staff|manager|guide|seniors?|technicians?|farmers?|guests?)\b/i;
+
+/** The lead that means "what did you do yourself": the topic stays, and the person's own action follows it. */
+export const DID_LEAD = ':';
+/** The line opens with the result, so the person's action goes in front of it. */
+export const RESULT_LEAD = ';';
+export const PLAIN_RESULT = /^(?:Crash|Response|Page|Query|Load|Build|Error|Sales|Attendance|Downtime|Scrap|Rejection|Waste|Wastage|Yield|Cost|Costs|Time|Output|Complaints|Cycle|Fuel|Power|Pass|Defect|Defects)\b/;
+
+/** Joins the person's own answer to their own line. */
+export function withAnswer(line: string, lead: string, answer: string): string {
+  let a = answer.trim().replace(/^(?:i|we)\s+(?=[a-z])/i, '').replace(/[.;,\s]+$/, '');
+  if (!a) return line;
+  const base = line.replace(/[.;,:\s]+$/, '');
+  if (lead === DID_LEAD) {
+    // "Responsible for quantity surveying" + "measured 40 columns" -> "Quantity surveying: measured 40 columns".
+    const topic = base.replace(HIDES_ACTION, '').replace(/^\s*(?:the|a|an|in|on|with|of|for|to)\s+/i, '').trim();
+    if (PEOPLE.test(topic)) return tidy(`${upperFirst(a)} with ${topic.charAt(0).toLowerCase()}${topic.slice(1)}`);
+    const did = /^[A-Z][a-z]+\b/.test(a) ? a.charAt(0).toLowerCase() + a.slice(1) : a;
+    return tidy(topic.length > 2 ? `${upperFirst(topic)}: ${did}` : upperFirst(a));
+  }
+  if (lead === RESULT_LEAD) return tidy(`${upperFirst(a)}; ${PLAIN_RESULT.test(base) ? base.charAt(0).toLowerCase() + base.slice(1) : base}`);
+  if (a.toLowerCase().startsWith(`${lead.toLowerCase()} `)) a = a.slice(lead.length + 1);
+  const joiner = /^(?:using|for|on|in|with|following)$/.test(lead) ? ' ' : ', ';
+  return tidy(`${base}${joiner}${lead} ${lowerFirst(a)}`);
+}

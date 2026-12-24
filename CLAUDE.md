@@ -17,9 +17,14 @@ except where this file overrides them.
 - Never delete local-only branches or stashes without inspecting their diffs.
 
 ## Scoring
-- V6 (`src/features/ats/v6/`, parameters in `V6_PARAMS`, model `6.0.0-start`) is the only live scoring authority:
+- V6 (`src/features/ats/v6/`, parameters in `V6_PARAMS`, model `6.1.0-start`) is the only live scoring authority:
   Fit score (0-100) from evidence levels per job-post tag, A-D grade, score range, separate Resume quality score.
   Approved by the owner on 11 Dec 2026 (plan: "ATS Resume Roaster evaluation redesign plan").
+- Owner decisions of 24 Dec 2026: the job post decides which experience counts, `src/config/experienceRules.ts` holds the defaults
+  (trainee, apprenticeship, internship, training, course, visit); a years gap is shown beside the score and forces a D only when large and
+  certain; fresher posts use `V6_PARAMS.fresher`; a number is a bonus in the quality score, never a requirement (`v6/bulletProof.ts`);
+  no "unsure" label, the report asks a Yes / No question instead (`v6/questions.ts`); rewrites use the person's own words and one field
+  question (`src/config/fieldProof.ts`), and AI may only rearrange them (`src/lib/ai/improveLineContract.ts`).
 - Change `V6_PARAMS` only with calibration results from `scripts/v6/fit-params.ts` on the labelled set, or owner approval.
 - The V5 engine (`src/features/ats/engine/`) is the evidence layer: parsing, taxonomy, negation, quote checks, AI merge.
   Its `score`/`band`/pillar numbers remain for old saved scans and internal comparison only; never show them for new scans.

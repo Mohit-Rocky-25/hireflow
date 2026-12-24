@@ -1,7 +1,7 @@
 {
   "resumeId": "exaggerated_claims",
   "roleId": "hcltech-embedded-c-c-developer",
-  "score": 14,
+  "score": 13,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -51,17 +51,17 @@
       "skills": [
         "System Design"
       ],
-      "beforeScore": 14,
-      "afterScore": 29,
-      "delta": 15
+      "beforeScore": 13,
+      "afterScore": 26,
+      "delta": 13
     },
     {
       "skills": [
         "Databases & SQL"
       ],
-      "beforeScore": 29,
-      "afterScore": 43,
-      "delta": 14
+      "beforeScore": 26,
+      "afterScore": 39,
+      "delta": 13
     }
   ],
   "first3Rewrites": [

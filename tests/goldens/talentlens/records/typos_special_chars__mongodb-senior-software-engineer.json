@@ -87,32 +87,32 @@
         "Concurrency"
       ],
       "beforeScore": 3,
-      "afterScore": 17,
-      "delta": 14
+      "afterScore": 24,
+      "delta": 21
     },
     {
       "skills": [
         "React",
         "TypeScript"
       ],
-      "beforeScore": 17,
-      "afterScore": 24,
-      "delta": 7
+      "beforeScore": 24,
+      "afterScore": 38,
+      "delta": 14
     },
     {
       "skills": [
         "AWS"
       ],
-      "beforeScore": 24,
-      "afterScore": 24,
+      "beforeScore": 38,
+      "afterScore": 38,
       "delta": 0
     },
     {
       "skills": [
         "DevOps & CI/CD"
       ],
-      "beforeScore": 24,
-      "afterScore": 24,
+      "beforeScore": 38,
+      "afterScore": 38,
       "delta": 0
     }
   ],

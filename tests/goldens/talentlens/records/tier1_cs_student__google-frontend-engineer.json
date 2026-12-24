@@ -1,7 +1,7 @@
 {
   "resumeId": "tier1_cs_student",
   "roleId": "google-frontend-engineer",
-  "score": 37,
+  "score": 46,
   "band": "Developing",
   "perSkill": [
     {
@@ -54,8 +54,8 @@
         "React",
         "TypeScript"
       ],
-      "beforeScore": 37,
-      "afterScore": 41,
+      "beforeScore": 46,
+      "afterScore": 50,
       "delta": 4
     }
   ],

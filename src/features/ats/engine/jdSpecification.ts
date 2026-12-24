@@ -9,10 +9,11 @@ import { ALL_TAXONOMY_SKILLS, SKILL_BY_ID, verifyAmbiguityGuard } from '../knowl
 import { EVERYDAY_NAMES } from '../../../config/everydayNames';
 import { PROFESSIONAL_SKILL_IDS } from '../knowledge/taxonomy/professionalSkills';
 import { PRACTICE_PHRASES } from '../../../config/practicePhrases';
+import { SOFTWARE_ASKED, SOFTWARE_TOLD } from '../../../config/softwarePhrases';
 import { ENGINEERING_PHRASES, TOLD_ON_RESUMES } from '../../../config/engineeringPhrases';
 
-const ALL_PHRASES = [...PRACTICE_PHRASES.map((p) => ({ ...p, wide: false })), ...ENGINEERING_PHRASES.map((p) => ({ ...p, wide: true }))];
-const RESUME_PHRASES = [...ALL_PHRASES, ...TOLD_ON_RESUMES.map((p) => ({ ...p, wide: true }))];
+const ALL_PHRASES = [...PRACTICE_PHRASES.map((p) => ({ ...p, wide: false })), ...[...ENGINEERING_PHRASES, ...SOFTWARE_ASKED].map((p) => ({ ...p, wide: true }))];
+const RESUME_PHRASES = [...ALL_PHRASES, ...[...TOLD_ON_RESUMES, ...SOFTWARE_TOLD].map((p) => ({ ...p, wide: true }))];
 import { isEverydayUse } from './everydayWords';
 import { namedAsTool } from './toolGrammar';
 import { dropRiskyNames, dropSoftwareSense, hasRiskyRule } from './riskyMeaning';
@@ -140,7 +141,7 @@ export function classifyJdHeader(line: string): { kind: JdSectionKind; inline: s
 
 const NEGATION_REGEX =
   /\b(?:(?:is|are|was)\s+not\s+(?:required|needed|necessary|mandatory|essential|expected|a\s+requirement|a\s+must)|not\s+(?:required|needed|necessary|mandatory|a\s+requirement|essential|expected)|(?:is|are)n['’]?t\s+(?:required|needed|necessary|mandatory|essential)|no\s+need\s+(?:for|of|to)|(?:do|does)\s+not\s+(?:need|require)|(?:don|doesn)['’]?t\s+(?:need|require)|not\s+looking\s+for|(?:migrating|moving|moved|migrated)\s+away\s+from|being\s+(?:phased\s+out|retired|replaced|deprecated)|we\s+(?:don['’]?t|do\s+not)\s+use|no\s+(?:prior\s+)?(?:experience|knowledge)\s+(?:of|in|with)\s+[^,.;]+?\s+(?:is\s+)?(?:required|needed)|(?:is|are)\s+(?:handled|owned|managed|done|covered)\s+by\s+(?:other|another|separate|a\s+separate|different|dedicated|the\s+[a-z\-]+)\s+teams?|(?:is|are)\s+not\s+(?:part\s+of|within|in)\s+(?:the|this|your)\s+(?:day[\s-]+to[\s-]+day|role|scope|responsibilities|position|job)|(?:is|are)\s+(?:outside|beyond)\s+(?:the|this)\s+(?:scope|role)|(?:is|are)\s+out\s+of\s+scope|(?:is\s+)?not\s+a\s+(?:condition|prerequisite)\s+for\s+(?:applying|this\s+role)|you\s+(?:will\s+not|won['’]?t)\s+(?:be\s+)?(?:expected\s+to|required\s+to|working\s+on|work\s+on|responsible\s+for))\b/i;
-const SOFTENER_REGEX = /\b(?:plus|nice[\s-]*to[\s-]*have|bonus|preferred|good[\s-]*to[\s-]*have|advantage|added\s+advantage)\b/i;
+const SOFTENER_REGEX = /\b(?:(?:highly|well)\s+regarded|but\s+not\s+(?:essential|required|mandatory|necessary)|plus|nice[\s-]*to[\s-]*have|bonus|preferred|good[\s-]*to[\s-]*have|advantage|added\s+advantage)\b/i;
 
 export type ClauseNegation = 'none' | 'excluded' | 'softened';
 
@@ -171,7 +172,7 @@ export function classifyClauseNegation(clause: string): ClauseNegation {
 /** Splits a requirement line into clauses on sentence ends, semicolons and contrastive "but". */
 export function splitRequirementClauses(line: string): string[] {
   return line
-    .split(/(?<=[.;!?])\s+(?=[A-Z(])|;\s*|,?\s+\bbut\b\s+|,?\s+\bwhereas\b\s+/)
+    .split(/(?<=[.;!?])\s+(?=[A-Z(])|;\s*|,?\s+\bbut\b\s+(?!not\s+(?:essential|required|mandatory|necessary|compulsory|a\s+must)\b)|,?\s+\bwhereas\b\s+/)
     .map((c) => c.trim())
     .filter((c) => c.length > 0);
 }

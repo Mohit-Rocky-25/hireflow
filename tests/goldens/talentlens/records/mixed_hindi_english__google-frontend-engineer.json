@@ -1,7 +1,7 @@
 {
   "resumeId": "mixed_hindi_english",
   "roleId": "google-frontend-engineer",
-  "score": 17,
+  "score": 28,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -52,8 +52,8 @@
         "React",
         "TypeScript"
       ],
-      "beforeScore": 17,
-      "afterScore": 28,
+      "beforeScore": 28,
+      "afterScore": 39,
       "delta": 11
     }
   ],

@@ -11,7 +11,7 @@ import type { AtsExtractResponse } from '@/server/atsExtractHandler';
 import { AI_PIPELINE } from '@/config/aiPipeline';
 
 /** The signed-in user's Supabase access token, or null for a guest (AI reading needs sign-in). */
-async function currentAccessToken(): Promise<string | null> {
+export async function currentAccessToken(): Promise<string | null> {
   try {
     const { isSupabaseRuntimeConfigured, getSupabase } = await import('@/features/auth/supabaseClient');
     if (!isSupabaseRuntimeConfigured()) return null;

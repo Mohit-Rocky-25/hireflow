@@ -1,5 +1,5 @@
 import { coursesAndOpenSource } from '@/features/suggest/doc';
-import { v6HeadlineText, v6Markdown } from './v6Content';
+import { afterText, v6HeadlineText, v6Markdown } from './v6Content';
 import { generateAtsRoasterReport } from './exportAtsReport';
 import { runAtsEngine } from '@/features/ats/engine';
 import type { AtsEngineResult } from '@/features/ats/engine/types';
@@ -451,8 +451,8 @@ export function generateMarkdownDossier(model: DossierModel): string {
     if (lp && lp.rewrites && lp.rewrites.length > 0) {
       lines.push(`### Layer 7: Grounded Resume Bullet Rewrites (${lp.rewrites.length} Upgrades)`);
       for (const rw of lp.rewrites) {
-        lines.push(`- **Before (Score ${rw.score})**: ${rw.originalBullet}`);
-        lines.push(`  - **After (${rw.weakness})**: ${rw.structuredRewrite || rw.templateRewrite}`);
+        lines.push(`- **Before**: ${rw.originalBullet}`);
+        lines.push(`  - ${afterText(rw)}`);
         if (rw.rewriteIfTrue) lines.push(`  - **Stronger, only if you did this yourself**: ${rw.rewriteIfTrue}`);
         for (const iss of rw.issues || []) lines.push(`    - ${iss}`);
       }

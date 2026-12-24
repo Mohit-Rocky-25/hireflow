@@ -2,8 +2,9 @@
 // ATS Resume Roaster V6 — evidence level for one V5 skill result.
 // work > project > listed > missing; contradicted when the only mentions say the skill was not
 // used, is being learned, or is planned. Implied and substitute matches never raise a level:
-// they become advice rows instead. One exception (D1): a resume that names MySQL, PostgreSQL and
-// similar names SQL and DBMS (NAMED_BY_CHILD in src/config/impliedSkills.ts).
+// they become advice rows instead. Exceptions, all in src/config/impliedSkills.ts: a resume that names MySQL
+// names SQL (D1, 15 Dec 2026), Django is Python (WRITTEN_IN, 24 Dec 2026), and a tool the resume lists is
+// shown by a line of work normally done with it (SHOWN_WITH, and the person is asked to confirm).
 // ============================================================
 
 import type { SkillResult, EvidenceQuote } from '../engine/types';
@@ -11,7 +12,7 @@ import { analyzeStatement } from '../engine/statementExtractor';
 import type { EvidenceLevel, RequirementAdvice } from './types';
 import { scanSkillMentions } from '../engine/jdSpecification';
 import { isOnlyEverydayUse } from '../engine/everydayWords';
-import { NAMED_BY_CHILD } from '../../../config/impliedSkills';
+import { provenBy } from '../../../config/impliedSkills';
 import { SKILL_BY_ID } from '../knowledge/taxonomy';
 import { hasRiskyRule } from '../engine/riskyMeaning';
 import { AI_PIPELINE } from '../../../config/aiPipeline';
@@ -28,7 +29,7 @@ const normForQuote = (t: string) => t.toLowerCase().replace(/[\u2018\u2019]/g, "
 /** Skill ids a quote may back up for this result. */
 function acceptableIds(sr: SkillResult): Set<string> {
   const ids = new Set<string>([sr.skillId, ...(sr.orAlternatives ?? [])]);
-  for (const id of [...ids]) for (const child of NAMED_BY_CHILD[id] ?? []) ids.add(child);
+  for (const id of [...ids]) for (const child of provenBy(id)) ids.add(child);
   return ids;
 }
 
@@ -100,7 +101,7 @@ export function levelOfSection(section: string): EvidenceLevel {
 
 // "Power BI learning path | In progress", "no professional Power BI deployment yet".
 const LEARNING_LINE_REGEX =
-  /\b(?:learning\s+(?:path|track|course|journey)|currently\s+(?:learning|studying)|no\s+(?:professional|hands[\s-]?on|practical|production|real[\s-]world)\b|not\s+yet\b|now\s+learning|learning\s+now|(?:do|does|did)?\s*not\s+know(?:n|s)?\b|(?:trying|started)\s+to\s+learn|\bread\b[^.]{0,24}\bbut\b[^.]{0,24}\bnot\b|\b(?:school|theory)\s+topics?\b|know\s+only\s+(?:the\s+)?names?|only\s+(?:the\s+)?names?\s+known|(?:never|not|haven['’]t|didn['’]t)\s+(?:used|worked\s+with|handled|built|deployed|tried)\b|yet\s+to\s+(?:learn|use|work))/i;
+  /\b(?:learning\s+(?:path|track|course|journey)|currently\s+(?:learning|studying)|no\s+(?:professional|hands[\s-]?on|practical|production|real[\s-]world)\b|not\s+yet\b|now\s+learning|learning\s+now|unfamiliar\s+with|(?:do|does|did)?\s*not\s+know(?:n|s)?\b|(?:trying|started)\s+to\s+learn|\bread\b[^.]{0,24}\bbut\b[^.]{0,24}\bnot\b|\b(?:school|theory)\s+topics?\b|know\s+only\s+(?:the\s+)?names?|only\s+(?:the\s+)?names?\s+known|(?:never|not|haven['’]t|didn['’]t)\s+(?:used|worked\s+with|handled|built|deployed|tried)\b|yet\s+to\s+(?:learn|use|work))/i;
 
 const NOT_USAGE = new Map<string, boolean>();
 const NOT_USAGE_MAX = 4000;
@@ -134,9 +135,52 @@ export function isNotUsageOf(skillIds: ReadonlySet<string>, line: string): boole
     line = line.replace(/\((?:currently\s+)?(?:learning|in\s+progress)\)/gi, '');
   }
   if (!isNotUsage(line)) return false;
+  // "Know HTML, PHP. Learning Java.": each sentence speaks for the skills it names.
+  const sentences = sentencesOf(line);
+  const about = sentences.map((t) => ({ t, at: mentionsIn(t, skillIds) })).filter((x) => x.at.length > 0);
+  if (about.length > 0) return about.every(({ t, at }) => notUsageHere(t, at, skillIds));
+  return notUsageHere(line, mentionsIn(line, skillIds), skillIds);
+}
+
+const mentionsIn = (text: string, skillIds: ReadonlySet<string>) =>
+  scanSkillMentions(text, undefined, { keepBrandTails: true }).filter((m) => skillIds.has(m.skill.id));
+
+const SHORT_SENTENCE_WORDS = 4;
+/** Sentences of a line; "Not used." and other short ones belong to what comes before them. */
+function sentencesOf(line: string): string[] {
+  const out: string[] = [];
+  for (const t of line.split(/(?<=[a-z0-9)"'][.!?])\s+(?=\S)/i)) {
+    if (out.length > 0 && t.split(/\s+/).length <= SHORT_SENTENCE_WORDS) out[out.length - 1] += ` ${t}`;
+    else out.push(t);
+  }
+  return out;
+}
+
+/** "Removed 2 unused packages", "villages not used in training": something else was removed or unused, not the skill. */
+const OTHER_THING = /\b(?:remov(?:ed|ing)|replac(?:ed|ing)|stopp(?:ed|ing)|dropp(?:ed|ing))\b/gi;
+const REACH = 24;
+function notUsageHere(text: string, at: Array<{ start: number; end: number }>, skillIds: ReadonlySet<string>): boolean {
+  if (!isNotUsage(text)) return false;
+  if (at.length > 0) {
+    const cleared = text
+      .replace(OTHER_THING, (w, i: number) => (at.some((m) => m.start >= i && m.start - (i + w.length) <= REACH) ? w : 'changed'))
+      .replace(/\bunused\b/gi, 'extra')
+      .replace(/\bnot\s+(?:used|seen|included)\s+in\s+(?:the\s+)?(?:training|train\s+set)\b/gi, 'held out');
+    if (!isNotUsage(cleared)) return false;
+    // "Excel pivot, small SQL, Python course half done": in a list, the last words speak for the last item.
+    const items = text.split(/,\s+/);
+    if (items.length >= 3 && !isNotUsage(items[0]) && !/[:]/.test(items[0])) {
+      const mine = items.filter((t) => mentionsIn(t, skillIds).length > 0);
+      if (mine.length > 0 && mine.some((t) => !isNotUsage(t))) return false;
+    }
+  }
+  return !usedInReplacement(text, skillIds);
+}
+
+function usedInReplacement(line: string, skillIds: ReadonlySet<string>): boolean {
   const newSide = REPLACED_WITH.exec(line)?.[1];
-  if (!newSide || isNotUsage(newSide)) return true;
-  return !scanSkillMentions(newSide, undefined, { keepBrandTails: true }).some((m) => skillIds.has(m.skill.id));
+  if (!newSide || isNotUsage(newSide)) return false;
+  return scanSkillMentions(newSide, undefined, { keepBrandTails: true }).some((m) => skillIds.has(m.skill.id));
 }
 
 const IMPLIED_METHODS = new Set(['ONTOLOGY_RELATIONSHIP', 'INFERRED']);
@@ -152,6 +196,8 @@ export interface DirectMention {
   depth?: number;
   /** The line or project makes big claims and shows nothing behind them: it counts as listed. */
   claimOnly?: boolean;
+  /** Most credit this kind of experience can earn: a course line never stands in for a real project. */
+  proof?: number;
   /** Someone else did it, or the candidate only watched: it counts as listed. */
   byOthers?: boolean;
 }
@@ -178,6 +224,22 @@ function isOnlyEverydayName(skillId: string, line: string): boolean {
   );
 }
 
+/**
+ * The V5 matcher goes by names alone: it reads AWS into "IAM engineer" and SOAP services into "soap making". When
+ * the line reader, which looks at the words around a name, finds none of the skill in the line, the quote falls.
+ */
+function readsAsSomethingElse(sr: SkillResult, q: EvidenceQuote): boolean {
+  const method = sr.matchResult?.matchMethod ?? null;
+  if (q.sourceType === 'AI_READ' || q.isSubstitute || !q.quote || (method && IMPLIED_METHODS.has(method))) return false;
+  const ids = acceptableIds(sr);
+  const found = scanSkillMentions(q.quote, undefined, { keepBrandTails: true });
+  if (q.quote.length > ONE_LINE_CHARS || found.some((m) => ids.has(m.skill.id))) return false;
+  // "Apex triggers" is read as Salesforce development, and it still names Apex.
+  const names = [sr.canonical, ...(SKILL_BY_ID.get(sr.skillId)?.aliases ?? [])].map((n) => n.toLowerCase());
+  return !found.some((m) => names.some((n) => m.alias.length > n.length && m.alias.toLowerCase().split(/[^a-z0-9+#.]+/).includes(n)));
+}
+const ONE_LINE_CHARS = 400;
+
 export function levelForSkill(
   sr: SkillResult,
   mentions: DirectMention[] = [],
@@ -187,7 +249,7 @@ export function levelForSkill(
   const levelOfQuote = (q: EvidenceQuote): EvidenceLevel => (bareLines.has(normLine(q.quote)) ? 'listed' : levelOfSection(q.section));
   const advice: RequirementAdvice[] = [];
   // "React quickly to issues" and "Apex Auto Parts" are not evidence of React or Apex.
-  const realUses = sr.evidence.filter((q) => !isOnlyEverydayUse(sr.skillId, q.quote) && !isOnlyEverydayName(sr.skillId, q.quote));
+  const realUses = sr.evidence.filter((q) => !isOnlyEverydayUse(sr.skillId, q.quote) && !isOnlyEverydayName(sr.skillId, q.quote) && !readsAsSomethingElse(sr, q));
   if (realUses.length < sr.evidence.length) sr = { ...sr, evidence: realUses, status: realUses.length ? sr.status : 'missing' };
   // AI evidence lock: drop AI-read quotes the engine cannot tie to this skill.
   const aiQuotes = sr.evidence.filter((q) => q.sourceType === 'AI_READ');
@@ -211,7 +273,8 @@ export function levelForSkill(
   const namedBest = named.reduce<DirectMention | null>(
     (best, m) => {
       const step = best ? RANK[levelOfMention(m)] - RANK[levelOfMention(best)] : 1;
-      return step > 0 || (step === 0 && (m.depth ?? 0) > (best!.depth ?? 0)) ? m : best;
+      const proof = (m.proof ?? 1) - (best?.proof ?? 1);
+      return step > 0 || (step === 0 && (proof > 0 || (proof === 0 && (m.depth ?? 0) > (best!.depth ?? 0)))) ? m : best;
     },
     null
   );

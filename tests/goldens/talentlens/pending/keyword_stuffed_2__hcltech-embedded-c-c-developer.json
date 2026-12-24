@@ -1,7 +1,7 @@
 {
   "resumeId": "keyword_stuffed_2",
   "roleId": "hcltech-embedded-c-c-developer",
-  "score": 5,
+  "score": 9,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -51,16 +51,16 @@
       "skills": [
         "System Design"
       ],
-      "beforeScore": 5,
-      "afterScore": 22,
+      "beforeScore": 9,
+      "afterScore": 26,
       "delta": 17
     },
     {
       "skills": [
         "Databases & SQL"
       ],
-      "beforeScore": 22,
-      "afterScore": 32,
+      "beforeScore": 26,
+      "afterScore": 36,
       "delta": 10
     }
   ],

@@ -16,7 +16,8 @@ const THIN_TO = 0.75;
 
 function projectCredit(depth: number | undefined, p: V6Params): number {
   if (depth === undefined) return p.thetaProject;
-  const share = Math.max(0, Math.min(1, (depth - THIN_TO) / (DEEP_FROM - THIN_TO)));
+  const thinTo = p.projectThinTo ?? THIN_TO;
+  const share = Math.max(0, Math.min(1, (depth - thinTo) / ((p.projectDeepFrom ?? DEEP_FROM) - thinTo)));
   return p.thetaProjectThin + share * (p.thetaProjectDeep - p.thetaProjectThin);
 }
 
@@ -31,6 +32,11 @@ export function levelCredit(level: EvidenceLevel, p: V6Params = V6_PARAMS, proje
     default:
       return 0;
   }
+}
+
+/** A row's credit: its level, held to what the kind of experience behind it can show. */
+export function rowCredit(r: Pick<RequirementRow, 'projectDepth' | 'creditCap'> & { level: EvidenceLevel }, p: V6Params = V6_PARAMS): number {
+  return Math.min(levelCredit(r.level, p, r.projectDepth), r.creditCap ?? 1);
 }
 
 export interface ListedCap {
@@ -50,7 +56,14 @@ export function listedAllowanceFor(evidenced: number, p: V6Params = V6_PARAMS, l
   return p.listedAllowanceBase + p.listedAllowancePerEvidenced * evidenced;
 }
 
-type LevelRow = Pick<RequirementRow, 'tag' | 'projectDepth'> & { level: EvidenceLevel };
+/** The values used for a role written for freshers. */
+export function paramsForRole(p: V6Params, fresherRole: boolean): V6Params {
+  if (!fresherRole) return p;
+  const { deepFrom, thinTo, ...f } = p.fresher;
+  return { ...p, ...f, projectDeepFrom: deepFrom, projectThinTo: thinTo };
+}
+
+type LevelRow = Pick<RequirementRow, 'tag' | 'projectDepth' | 'creditCap'> & { level: EvidenceLevel };
 
 /**
  * Indexes of the listed rows that earn credit: the `allowance` rows worth most to the Fit score
@@ -81,7 +94,7 @@ export function fitFromLevels(
 ): number | null {
   const w = tagWeights(p);
   const counted = Number.isFinite(listedAllowance) ? countedListedRows(rows, listedAllowance, p) : null;
-  const credit = (r: LevelRow, i: number) => (r.level === 'listed' && counted && !counted.has(i) ? 0 : levelCredit(r.level, p, r.projectDepth));
+  const credit = (r: LevelRow, i: number) => (r.level === 'listed' && counted && !counted.has(i) ? 0 : rowCredit(r, p));
   let num = 0;
   let den = 0;
   for (const tag of ['required', 'preferred', 'duties'] as ScoredTag[]) {
@@ -106,8 +119,8 @@ export function gradeFor(fit: number, notEligible: boolean, p: V6Params = V6_PAR
 export function fitWithRange(rows: RequirementRow[], p: V6Params = V6_PARAMS, listedAllowance: number = Infinity): ScoreWithRange | null {
   const value = fitFromLevels(rows, p, listedAllowance);
   if (value === null) return null;
-  const low = fitFromLevels(rows.map((r) => ({ tag: r.tag, projectDepth: r.projectDepth, level: r.unsure ? stepLevel(r.level, -1) : r.level })), p, listedAllowance) ?? value;
-  const high = fitFromLevels(rows.map((r) => ({ tag: r.tag, projectDepth: r.projectDepth, level: r.unsure ? stepLevel(r.level, 1) : r.level })), p, listedAllowance) ?? value;
+  const low = fitFromLevels(rows.map((r) => ({ tag: r.tag, projectDepth: r.projectDepth, creditCap: r.creditCap, level: r.unsure ? stepLevel(r.level, -1) : r.level })), p, listedAllowance) ?? value;
+  const high = fitFromLevels(rows.map((r) => ({ tag: r.tag, projectDepth: r.projectDepth, creditCap: r.creditCap, level: r.unsure ? stepLevel(r.level, 1) : r.level })), p, listedAllowance) ?? value;
   return { value, low: Math.min(low, value), high: Math.max(high, value) };
 }
 
@@ -128,7 +141,7 @@ export function groupScores(
   const den = present.reduce((s, t) => s + w[t], 0);
   return present.map((tag) => {
     const group = rows.filter((r) => r.tag === tag);
-    const avg = group.reduce((s, r) => s + levelCredit(r.level, p, r.projectDepth), 0) / group.length;
+    const avg = group.reduce((s, r) => s + rowCredit(r, p), 0) / group.length;
     return { tag, score: Math.round(avg * 100), weight: den > 0 ? w[tag] / den : 0, rows: group.length };
   });
 }

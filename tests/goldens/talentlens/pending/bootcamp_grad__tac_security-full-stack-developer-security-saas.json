@@ -1,7 +1,7 @@
 {
   "resumeId": "bootcamp_grad",
   "roleId": "tac_security-full-stack-developer-security-saas",
-  "score": 22,
+  "score": 23,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -48,8 +48,8 @@
         "TypeScript",
         "Node.js"
       ],
-      "beforeScore": 22,
-      "afterScore": 22,
+      "beforeScore": 23,
+      "afterScore": 23,
       "delta": 0
     }
   ],

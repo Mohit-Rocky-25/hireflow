@@ -9,7 +9,7 @@ import { buildDossierModel } from '../../src/features/dossier/dossierModel';
 import { generatePdfDossier } from '../../src/features/dossier/exportPdf';
 import { generateDocxDossier } from '../../src/features/dossier/exportDocx';
 import { generateMarkdownDossier } from '../../src/features/dossier/exportDossier';
-import { LEVEL_LABEL, TAG_LABEL } from '../../src/features/ats/v6/labels';
+import { TAG_LABEL, levelText } from '../../src/features/ats/v6/labels';
 
 async function extractTextFromPdfBytes(pdfBytes: Uint8Array): Promise<string> {
   const loadingTask = pdfjsLib.getDocument({ data: pdfBytes, verbosity: 0 });
@@ -100,7 +100,7 @@ describe('Phase 17.1 — Real PDF/DOCX Export Parity & Composite Hard-Negatives'
       const pdfReq = pdfText.slice(pdfReqStart);
       for (const row of v6.requirements) {
         const label = row.label + (row.skillIds.length > 1 ? ` (any one of ${row.skillIds.length})` : '');
-        const level = LEVEL_LABEL[row.level] + (row.unsure ? ' (unsure)' : '');
+        const level = levelText(row) + (row.ask ? ' (please confirm)' : row.confirmed ? ' (confirmed by you)' : '');
         const rx = new RegExp(`${words(TAG_LABEL[row.tag])}\\s+${words(label)}\\s+${words(level)}`);
         expect(pdfReq, `${pair.id} PDF row ${label}`).toMatch(rx);
         expect(docxText, `${pair.id} DOCX row ${label}`).toMatch(new RegExp(`${words(TAG_LABEL[row.tag])}\\s*\\|\\s*${words(label)}\\s*\\|\\s*${words(level)}`));

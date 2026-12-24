@@ -1,8 +1,8 @@
 {
   "resumeId": "mechanical_switcher",
   "roleId": "google-frontend-engineer",
-  "score": 31,
-  "band": "Not Ready",
+  "score": 40,
+  "band": "Developing",
   "perSkill": [
     {
       "id": "react",
@@ -52,8 +52,8 @@
       "skills": [
         "TypeScript"
       ],
-      "beforeScore": 31,
-      "afterScore": 31,
+      "beforeScore": 40,
+      "afterScore": 40,
       "delta": 0
     }
   ],

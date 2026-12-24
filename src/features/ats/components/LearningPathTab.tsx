@@ -193,7 +193,7 @@ export const LearningPathTab: React.FC<LearningPathTabProps> = ({ result }) => {
                                 ? 'bg-black text-danger border border-danger/60'
                                 : 'bg-black text-pale-yellow border border-pale-yellow/60'
                             }`}>
-                              {item.status === 'missing' ? 'Missing' : 'Weak Evidence'}
+                              {item.status === 'missing' ? 'Not found' : 'Weak Evidence'}
                             </span>
                           </div>
                           <p className="text-xs text-silver truncate mt-0.5">

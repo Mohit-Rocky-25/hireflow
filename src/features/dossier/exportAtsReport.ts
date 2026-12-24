@@ -10,7 +10,7 @@ import type { AtsEngineResult, SkillResult } from '@/features/ats/engine/types';
 import { fixGapLabel } from '@/features/ats/reportLabels';
 import type { DossierModel } from './dossierModel';
 import { safePdfText } from './exportPdf';
-import { v6DocSections } from './v6Content';
+import { afterText, v6DocSections } from './v6Content';
 import { NEXT_STEPS_INTRO, NEXT_STEPS_TITLE, nextStepsBullets } from '@/features/suggest/doc';
 import {
   ELIGIBILITY_LABEL,
@@ -219,10 +219,10 @@ export async function generateAtsRoasterReport(model: DossierModel, r: AtsEngine
     const shown = req.filter((x) => x.level === 'work' || x.level === 'project' || x.level === 'listed').length;
     if (fitWithheld(v6)) {
       statBox(c, M, boxW, 'Fit score', NOT_SCORED);
-      statBox(c, M + (boxW + 10), boxW, 'Score range (unsure rows)', '-');
+      statBox(c, M + (boxW + 10), boxW, 'Score range', '-');
     } else {
       statBox(c, M, boxW, `Fit score - Grade ${v6.fit.grade}`, `${v6.fit.value}/100`, bandColor(v6.fit.value));
-      statBox(c, M + (boxW + 10), boxW, 'Score range (unsure rows)', rangeText(v6.fit));
+      statBox(c, M + (boxW + 10), boxW, 'Score range', rangeText(v6.fit));
     }
     statBox(c, M + 2 * (boxW + 10), boxW, 'Required items shown', req.length ? `${shown}/${req.length}` : '-');
     statBox(c, M + 3 * (boxW + 10), boxW, 'Resume quality score', `${v6.quality.value}/100`);
@@ -256,7 +256,7 @@ export async function generateAtsRoasterReport(model: DossierModel, r: AtsEngine
       ], v6.eligibility.map((e) => [
         { t: ELIGIBILITY_LABEL[e.kind], bold: true },
         { t: e.jdQuote },
-        { t: e.resumeQuote ?? 'Not stated', color: MUTED },
+        { t: e.resumeQuote ?? (e.kind === 'years' ? e.note : 'Not stated'), color: MUTED },
         { t: ELIGIBILITY_STATUS_LABEL[e.status], color: e.status === 'pass' ? GOOD : e.status === 'check' ? WARN : BAD },
       ]));
     }
@@ -297,7 +297,7 @@ export async function generateAtsRoasterReport(model: DossierModel, r: AtsEngine
       ], v6.requirements.map((row) => [
         { t: TAG_LABEL[row.tag] },
         { t: row.label + (row.skillIds.length > 1 ? ` (any one of ${row.skillIds.length})` : ''), bold: true },
-        { t: levelText(row) + (row.unsure ? ' (unsure)' : ''), color: levelColor(row.level) },
+        { t: levelText(row) + (row.ask ? ' (please confirm)' : row.confirmed ? ' (confirmed by you)' : ''), color: levelColor(row.level) },
         { t: row.resumeQuote ? `"${row.resumeQuote.slice(0, 180)}"` : (row.advice[0]?.text ?? '-'), color: MUTED },
       ]));
   } else if (skills.length) {
@@ -408,13 +408,14 @@ export async function generateAtsRoasterReport(model: DossierModel, r: AtsEngine
   }
 
   // ---------- 4. Bullet rewrites ----------
-  section(c, 4, `Bullet rewrites (${rewrites.length})`, 'Your own facts, restructured as action + what + how + result. Nothing is added that you did not write: [brackets] mark what only you can fill in. Delete any bracket you cannot fill truthfully.');
-  if (!rewrites.length) text(c, 'No bullet scored below the rewrite threshold.', { color: MUTED });
+  const asks = rewrites.length > 0 && rewrites.every((rw) => rw.question);
+  section(c, 4, asks ? `Lines to make clearer (${rewrites.length})` : `Bullet rewrites (${rewrites.length})`, asks ? 'Answer the question in your own words and add it to the line. A percentage is never needed; write only what is true.' : 'Your own facts, restructured as action + what + how + result. Nothing is added that you did not write: [brackets] mark what only you can fill in. Delete any bracket you cannot fill truthfully.');
+  if (!rewrites.length) text(c, 'Every line already says enough.', { color: MUTED });
   rewrites.forEach((rw, i) => {
     ensure(c, 90);
-    text(c, `Bullet ${i + 1} - quality ${rw.score}/100`, { size: 9, font: c.bold, color: MUTED, gap: 1 });
-    text(c, `Before: ${rw.originalBullet}`, { size: 9.5, color: MUTED, gap: 2 });
-    text(c, `After: ${rw.structuredRewrite || rw.templateRewrite}`, { size: 9.5, font: c.bold, gap: 2 });
+    text(c, rw.question ? `Line ${i + 1}` : `Bullet ${i + 1} - quality ${rw.score}/100`, { size: 9, font: c.bold, color: MUTED, gap: 1 });
+    text(c, `${rw.question ? 'Now' : 'Before'}: ${rw.originalBullet}`, { size: 9.5, color: MUTED, gap: 2 });
+    text(c, rw.question ? afterText(rw) : `After: ${rw.structuredRewrite || rw.templateRewrite}`, { size: 9.5, font: c.bold, gap: 2 });
     if (rw.rewriteIfTrue) text(c, `Stronger, only if you did this yourself: ${rw.rewriteIfTrue}`, { size: 9, gap: 2 });
     const issues = rw.issues?.length ? rw.issues : [rw.weakness];
     bullets(c, issues, { size: 8.5, color: INK });

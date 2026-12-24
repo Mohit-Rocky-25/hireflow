@@ -1,8 +1,8 @@
 {
   "resumeId": "mechanical_switcher",
   "roleId": "tcs-systems-engineer-fresher",
-  "score": 31,
-  "band": "Not Ready",
+  "score": 35,
+  "band": "Developing",
   "perSkill": [
     {
       "id": "java",
@@ -59,17 +59,17 @@
       "skills": [
         "DSA"
       ],
-      "beforeScore": 31,
-      "afterScore": 40,
-      "delta": 9
+      "beforeScore": 35,
+      "afterScore": 45,
+      "delta": 10
     },
     {
       "skills": [
         "Java"
       ],
-      "beforeScore": 40,
-      "afterScore": 48,
-      "delta": 8
+      "beforeScore": 45,
+      "afterScore": 55,
+      "delta": 10
     }
   ],
   "first3Rewrites": [

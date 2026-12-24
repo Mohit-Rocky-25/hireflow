@@ -6,6 +6,7 @@
 // "inventory" is still scored on its technical skills.
 // ============================================================
 import type { TaxonomySkill } from './types';
+import { SERVICE_SKILLS } from './serviceSkills';
 
 export const PROFESSIONAL_SKILLS: TaxonomySkill[] = [
   // ---------- People and HR ----------
@@ -116,7 +117,7 @@ export const PROFESSIONAL_SKILLS: TaxonomySkill[] = [
   { id: 'hvac', canonical: 'HVAC', category: 'core_engineering', aliases: ['HVAC', 'Heating Ventilation', 'Air Conditioning', 'Refrigeration'], weight: 3 },
 ];
 
-export const PROFESSIONAL_SKILL_IDS: ReadonlySet<string> = new Set(PROFESSIONAL_SKILLS.map((s) => s.id));
+export const PROFESSIONAL_SKILL_IDS: ReadonlySet<string> = new Set([...PROFESSIONAL_SKILLS, ...SERVICE_SKILLS].map((s) => s.id));
 
 /** Chip design and verification: technical, so always counted. */
 export const HARDWARE_SKILLS: TaxonomySkill[] = [

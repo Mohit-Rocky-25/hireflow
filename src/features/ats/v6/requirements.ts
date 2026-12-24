@@ -12,12 +12,17 @@ import { isBareSkillList, isNotUsageOf, levelForSkill, levelOfSection, resumeLin
 import { PROFESSIONAL_SKILL_IDS } from '../knowledge/taxonomy/professionalSkills';
 import { kindOfSection, projectTexts, readResumeLines, type LineKind } from './lineContext';
 import { doneByOthers, readProject, tracesFault } from './substance';
+import { COURSE_AS_PROJECT_DEPTH, PROOF_CREDIT } from '../../../config/experienceRules';
+import { readExperience } from './experience';
 import { databaseRow } from './databases';
 import { misspelledMentions } from './spelling';
-import { NAMED_BY_CHILD } from '../../../config/impliedSkills';
+import { provenBy, USED_THROUGH } from '../../../config/impliedSkills';
+import { usedThoughOnlyListed } from './corroborate';
+import { bestClueLine, CLUES_WHEN_LISTED, CLUES_WHEN_UNNAMED } from './clues';
 import { SHOWN_BY } from '../knowledge/taxonomy/engineeringPack';
 import { SKILL_BY_ID } from '../knowledge/taxonomy';
-import type { EvidenceLevel, RequirementRow, ScoredTag } from './types';
+import { askAbout } from './questions';
+import type { EvidenceLevel, RequirementRow, ScoredTag, UseQuestion } from './types';
 
 /** CS fundamentals a mass campus post screens on; a CS or IT degree is listed evidence for them. */
 export const CAMPUS_FUNDAMENTALS: ReadonlySet<string> = new Set(['dbms_fundamentals', 'oop', 'operating_systems', 'tcp_ip', 'dsa']);
@@ -34,7 +39,7 @@ function campusDegreeLine(sections: ParsedSection[]): string | null {
   return null;
 }
 
-/** Soft skills a resume line cannot show in a fair way: shown, marked unsure, never scored. */
+/** Soft skills a resume line cannot show in a fair way: shown, never scored. */
 export const NOT_SCORED_SKILLS: ReadonlySet<string> = new Set(['communication_skills']);
 const NOT_SCORED_FIX = 'Interviews judge this, not resume lines, so it is not counted in Fit. Be ready to show it.';
 
@@ -42,8 +47,8 @@ export function fixFor(level: EvidenceLevel, tag: ScoredTag, label: string): str
   switch (level) {
     case 'missing':
       return tag === 'duties'
-        ? `Not on your resume. If you have used ${label}, mention it; it helps but is not required.`
-        : `Not on your resume. If you have used ${label}, add a bullet that shows where; if not, plan a small project that uses it.`;
+        ? `Not found in your resume. If you have used ${label}, mention it; it helps but is not required.`
+        : `Not found in your resume. If you have used ${label}, add a bullet that shows where; if not, plan a small project that uses it.`;
     case 'contradicted':
       return `Your resume says you have not used ${label} yet. Build a small project that uses it before claiming it.`;
     case 'listed':
@@ -55,6 +60,9 @@ export function fixFor(level: EvidenceLevel, tag: ScoredTag, label: string): str
 
 const PLACE_OF: Record<LineKind, string> = { work: 'experience', project: 'projects', listed: 'skills' };
 
+/** Every work and project line, whether or not it names a skill; kept beside the index made from the same resume. */
+const DONE_LINES = new WeakMap<ReadonlyMap<string, DirectMention[]>, DirectMention[]>();
+
 const FAULT_TRACING = 'root_cause_analysis';
 
 /** Every resume line that names a taxonomy skill directly, keyed by skill id. */
@@ -62,6 +70,9 @@ export function indexResumeMentions(sections: ParsedSection[]): Map<string, Dire
   const out = new Map<string, DirectMention[]>();
   const unclear = new Map<string, DirectMention[]>();
   const lines = readResumeLines(sections);
+  const { typeOfLine } = readExperience(lines, new Date());
+  const done: DirectMention[] = [];
+  DONE_LINES.set(out, done);
   const projects = new Map([...projectTexts(lines)].map(([block, text]) => [block, readProject(text)]));
   for (const { line, section, kind, block } of lines) {
     const found = scanSkillMentions(line, undefined, { keepBrandTails: true });
@@ -69,7 +80,11 @@ export function indexResumeMentions(sections: ParsedSection[]): Map<string, Dire
     // The line's own reading wins over the heading above it.
     const place = kind === kindOfSection(section) ? section : PLACE_OF[kind];
     const project = block === undefined ? undefined : projects.get(block);
+    const type = typeOfLine.get(line);
+    const ownWork = type === 'course' && block !== undefined && (projects.get(block)?.level ?? 0) >= COURSE_AS_PROJECT_DEPTH;
+    const proof = type && type !== 'job' && !ownWork ? { proof: PROOF_CREDIT[type].otherRole } : {};
     const claimOnly = Boolean(project?.claimOnly(line)) && !bareList;
+    if (kind !== 'listed' && !bareList && !claimOnly && !doneByOthers(line, 0, line.length)) done.push({ section: place, line, ...(project ? { depth: project.level } : {}) });
     for (const m of found) {
       const into = m.uncertain ? unclear : out;
       const list = into.get(m.skill.id) ?? [];
@@ -77,6 +92,7 @@ export function indexResumeMentions(sections: ParsedSection[]): Map<string, Dire
         list.push({
           section: place,
           line,
+          ...proof,
           ...(bareList ? { bareList: true } : {}),
           ...(project ? { depth: project.level } : {}),
           ...(claimOnly ? { claimOnly: true } : {}),
@@ -183,18 +199,48 @@ export function buildRequirementRows(
     seen.add(key);
 
     // A resume names SQL or DBMS through a named child ("MySQL"): D1, the only implied match that counts.
-    const namedIds = ids.flatMap((id) => [id, ...(NAMED_BY_CHILD[id] ?? [])]);
+    const namedIds = ids.flatMap((id) => [id, ...provenBy(id)]);
     const mentions = namedIds.flatMap((id) => mentionIndex.get(id) ?? []);
     // Work done in a specific tool or method shows the wider skill (a plate analysed in Abaqus is FEA).
     // Only use counts here: a tool that is merely listed says nothing about the wider skill.
     for (const id of ids) {
-      for (const child of SHOWN_BY.get(id) ?? []) {
+      for (const child of [...(SHOWN_BY.get(id) ?? []), ...(USED_THROUGH[id] ?? [])]) {
         for (const m of mentionIndex.get(child) ?? []) {
           if (!m.bareList && !m.claimOnly && !m.byOthers && levelOfSection(m.section) !== 'listed' && !isNotUsageOf(new Set([child]), m.line)) mentions.push(m);
         }
       }
     }
     const lv = levelForSkill(sr, mentions, bareLines, resumeLines);
+    let ask: UseQuestion | undefined;
+    // Python under Skills and a project that trained a model: the line that shows it is quoted, and the person is asked.
+    if (lv.level === 'listed') {
+      const shown = usedThoughOnlyListed(ids, mentionIndex);
+      if (shown) {
+        ask = askAbout(key, SKILL_BY_ID.get(shown.id)?.canonical ?? sr.canonical, shown.mention.line, { level: 'listed', quote: lv.quote });
+        const name = SKILL_BY_ID.get(shown.id)?.canonical ?? sr.canonical;
+        Object.assign(lv, {
+          level: levelOfSection(shown.mention.section),
+          quote: shown.mention.line,
+          unsure: true,
+          advice: [{ kind: 'implied' as const, text: `You list ${name}, and this line looks like work done with it. Name ${name} in the line so a recruiter does not have to guess.` }],
+          ...(shown.mention.depth !== undefined && levelOfSection(shown.mention.section) === 'project' ? { projectDepth: shown.mention.depth } : {}),
+        });
+      }
+    }
+    // "The disk died and I restored last night's copy": backup work, told without the word.
+    if (lv.level === 'missing' || (lv.level === 'listed' && !lv.unsure)) {
+      const told = bestClueLine(ids, DONE_LINES.get(mentionIndex) ?? [], lv.level === 'listed' ? CLUES_WHEN_LISTED : CLUES_WHEN_UNNAMED);
+      if (told && !isNotUsageOf(new Set(ids), told.line)) {
+        ask = askAbout(key, sr.canonical, told.line, { level: lv.level, quote: lv.quote });
+        Object.assign(lv, {
+          level: levelOfSection(told.section),
+          quote: told.line,
+          unsure: true,
+          advice: [{ kind: 'implied' as const, text: `This line looks like ${sr.canonical}, but it never says so. Name ${sr.canonical} in it, so a recruiter or a search finds it.` }],
+          ...(told.depth !== undefined && levelOfSection(told.section) === 'project' ? { projectDepth: told.depth } : {}),
+        });
+      }
+    }
     // "Kuberenetes", "Recruitement": named, with a slip any reader sees through.
     if (lv.level === 'missing') {
       const slips = misspelledMentions(ids, sections).filter((m) => !isNotUsageOf(new Set(ids), m.line));
@@ -225,6 +271,7 @@ export function buildRequirementRows(
       resumeQuote: lv.quote,
       source: lv.source,
       ...(lv.projectDepth !== undefined ? { projectDepth: lv.projectDepth } : {}),
+      ...(ask ? { ask } : {}),
       unsure: lv.unsure || ids.every((id) => NOT_SCORED_SKILLS.has(id)),
       advice: lv.advice,
       fix: ids.every((id) => NOT_SCORED_SKILLS.has(id)) ? NOT_SCORED_FIX : fixFor(lv.level, tag, label),
@@ -246,7 +293,7 @@ export function buildRequirementRows(
     const g = groups.find((g) => g.tag === r.tag && g.jdQuote === r.jdQuote && g.skillIds.includes(r.skillIds[0]));
     if (!g) return true;
     if (RANKS[r.level] > RANKS[g.level]) {
-      Object.assign(g, { level: r.level, projectDepth: r.projectDepth, resumeQuote: r.resumeQuote, source: r.source, unsure: r.unsure, label: r.label, fix: fixFor(r.level, g.tag, r.label) });
+      Object.assign(g, { level: r.level, projectDepth: r.projectDepth, resumeQuote: r.resumeQuote, source: r.source, unsure: r.unsure, ask: r.ask, label: r.label, fix: fixFor(r.level, g.tag, r.label) });
     }
     return false;
   });
@@ -260,7 +307,7 @@ export function buildRequirementRows(
     if (!twin) {
       kept.push(r);
     } else if (RANKS[r.level] > RANKS[twin.level]) {
-      Object.assign(twin, { level: r.level, projectDepth: r.projectDepth, resumeQuote: r.resumeQuote, source: r.source, unsure: r.unsure, advice: r.advice, fix: fixFor(r.level, twin.tag, twin.label) });
+      Object.assign(twin, { level: r.level, projectDepth: r.projectDepth, resumeQuote: r.resumeQuote, source: r.source, unsure: r.unsure, ask: r.ask, advice: r.advice, fix: fixFor(r.level, twin.tag, twin.label) });
     }
   }
   return kept.sort((a, b) => tagOrder[a.tag] - tagOrder[b.tag]);

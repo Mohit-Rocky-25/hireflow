@@ -21,6 +21,15 @@ export interface RequirementAdvice {
   text: string;
 }
 
+/** A line that shows a skill without naming it: the person says whether it does. */
+export interface UseQuestion {
+  key: string;
+  skill: string;
+  line: string;
+  text: string;
+  fallback: { level: EvidenceLevel; quote: string | null; depth?: number };
+}
+
 export interface RequirementRow {
   /** Stable id: tag + sorted skill ids. */
   id: string;
@@ -38,6 +47,9 @@ export interface RequirementRow {
   level: EvidenceLevel;
   /** Project rows: how much real work the project shows, 0 to 4. Absent when it could not be read. */
   projectDepth?: number;
+  /** The kind of experience the quoted line belongs to, and the most credit it can earn (config/experienceRules.ts). */
+  experience?: import('../../../config/experienceRules').ExperienceType;
+  creditCap?: number;
   /** Verbatim resume line backing the level; null when missing. */
   resumeQuote: string | null;
   source: 'rules' | 'ai_verified';
@@ -45,8 +57,12 @@ export interface RequirementRow {
   aiRequirement?: boolean;
   /** The line shows this without naming it, so it earns project-level credit wherever it was done. */
   otherWords?: boolean;
-  /** The level could reasonably be one step different (AI wording only, semantic match, ambiguous negation). */
+  /** Used only for the score range (one step either way); never shown as a word. */
   unsure: boolean;
+  /** An open Yes / No question about the quoted line. */
+  ask?: UseQuestion;
+  /** The person said Yes to it. */
+  confirmed?: boolean;
   advice: RequirementAdvice[];
   fix: string | null;
   /** Listed only, and past the resume's listed-only allowance: earns no Fit credit. */
@@ -68,6 +84,7 @@ export interface QualityCheck {
     | 'layout'
     | 'length'
     | 'action_verbs'
+    | 'clear_bullets'
     | 'measured_results'
     | 'project_substance'
     | 'skills_used'
@@ -107,6 +124,10 @@ export interface RoasterReportV6 {
   quality: ScoreWithRange;
   counts: Record<ScoredTag, Record<EvidenceLevel, number>>;
   eligibility: EligibilityCheck[];
+  /** The post is for people starting out, so the fresher values were used (params.ts). */
+  fresherRole?: boolean;
+  /** Years the post asks for and the resume shows, by kind of experience. Null when the post asks for none. */
+  experience?: import('./yearsCheck').YearsResult | null;
   requirements: RequirementRow[];
   qualityChecks: QualityCheck[];
   fixFirst: FixFirstItemV6[];
@@ -125,5 +146,7 @@ export interface RoasterReportV6 {
   copiedLines?: string[];
   /** Listed-only cap applied to this resume (factor 1 = no cap). */
   listedCap?: import('./score').ListedCap;
+  /** Every open question about this resume, most useful first. */
+  questions?: UseQuestion[];
   limits: string[];
 }

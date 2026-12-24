@@ -1,7 +1,7 @@
 {
   "resumeId": "tier3_cs_student",
   "roleId": "databricks-delivery-solutions-architect",
-  "score": 57,
+  "score": 53,
   "band": "Moderate",
   "perSkill": [
     {
@@ -53,16 +53,16 @@
       "skills": [
         "System Design"
       ],
-      "beforeScore": 57,
-      "afterScore": 57,
+      "beforeScore": 53,
+      "afterScore": 53,
       "delta": 0
     },
     {
       "skills": [
         "Python"
       ],
-      "beforeScore": 57,
-      "afterScore": 57,
+      "beforeScore": 53,
+      "afterScore": 53,
       "delta": 0
     }
   ],

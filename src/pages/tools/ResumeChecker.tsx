@@ -107,6 +107,7 @@ export function ResumeChecker() {
     handleTabChange: controllerTabChange,
     handleImportTalentLensResume,
     handleAnalyze,
+    handleAnswerUse,
     handleConfirmRequirements,
     handleTryAnotherJob,
     shadowNormalizedReport,
@@ -429,6 +430,7 @@ export function ResumeChecker() {
               detectedTargetCompany={detectedTargetCompany}
               engineResult={engineResult}
               handleAnalyze={handleAnalyze}
+              handleAnswerUse={handleAnswerUse}
               handleTryAnotherJob={handleTryAnotherJob}
               jobFileName={jobFileName}
               jobRoleBridgeSkills={jobRoleBridgeSkills}

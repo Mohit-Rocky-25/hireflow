@@ -1,7 +1,7 @@
 {
   "resumeId": "tier3_cs_student",
   "roleId": "google-software-engineer-l3",
-  "score": 73,
+  "score": 74,
   "band": "Ready",
   "perSkill": [
     {
@@ -59,16 +59,16 @@
       "skills": [
         "DSA"
       ],
-      "beforeScore": 73,
-      "afterScore": 73,
+      "beforeScore": 74,
+      "afterScore": 74,
       "delta": 0
     },
     {
       "skills": [
         "Python"
       ],
-      "beforeScore": 73,
-      "afterScore": 73,
+      "beforeScore": 74,
+      "afterScore": 74,
       "delta": 0
     }
   ],

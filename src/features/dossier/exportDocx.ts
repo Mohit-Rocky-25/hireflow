@@ -1,7 +1,7 @@
 import { coursesAndOpenSource } from '@/features/suggest/doc';
 import { fixGapLabel, quoteValidityLabel, resolveDossierDimensions, type DossierModel } from './dossierModel';
 import { SCORE_DESCRIPTOR } from '../../scoring/spec/canonicalSpec';
-import { v6DocSections, v6HeadlineText } from './v6Content';
+import { afterText, v6DocSections, v6HeadlineText } from './v6Content';
 
 export async function generateDocxDossier(model: DossierModel): Promise<Blob> {
   const { Document, Paragraph, TextRun, HeadingLevel, Table, TableRow, TableCell, WidthType, Packer } =
@@ -658,8 +658,8 @@ export async function generateDocxDossier(model: DossierModel): Promise<Blob> {
           heading: HeadingLevel.HEADING_2,
         }),
         ...lp.rewrites.flatMap((rw) => [
-          new Paragraph({ text: `• Before (Score ${rw.score}): ${rw.originalBullet}` }),
-          new Paragraph({ text: `  After (${rw.weakness}): ${rw.structuredRewrite || rw.templateRewrite}` }),
+          new Paragraph({ text: `• Before: ${rw.originalBullet}` }),
+          new Paragraph({ text: `  ${afterText(rw)}` }),
           ...(rw.rewriteIfTrue ? [new Paragraph({ text: `  Stronger, only if you did this yourself: ${rw.rewriteIfTrue}` })] : []),
           ...(rw.issues || []).map((iss) => new Paragraph({ text: `    - ${iss}` })),
         ]),

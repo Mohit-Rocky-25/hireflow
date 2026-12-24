@@ -17,6 +17,8 @@ export interface V6Styles {
   chip: string;
   chipActive: string;
   button: string;
+  /** A plain answer or a side action. */
+  quiet: string;
   link: string;
   provisional: string;
   warn: string;
@@ -41,6 +43,7 @@ export const V6_STYLES: Record<V6Variant, V6Styles> = {
     divider: 'border-t border-charcoal',
     chip: 'px-2.5 py-1 rounded border border-charcoal text-xs text-foreground hover:border-volt/60 cursor-pointer',
     chipActive: 'px-2.5 py-1 rounded border border-volt text-xs text-volt bg-volt/10 cursor-pointer',
+    quiet: 'px-3 py-1.5 rounded border border-charcoal bg-near-black text-sm font-semibold text-white hover:border-silver cursor-pointer disabled:opacity-60',
     button:
       'inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[1.2px] text-volt py-1.5 px-3 rounded border border-volt/40 bg-black hover:bg-volt/10 transition-colors cursor-pointer',
     link: 'inline-flex items-center gap-1 text-xs font-semibold text-volt hover:underline',

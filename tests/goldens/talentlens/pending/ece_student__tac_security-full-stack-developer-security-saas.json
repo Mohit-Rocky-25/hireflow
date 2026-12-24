@@ -1,7 +1,7 @@
 {
   "resumeId": "ece_student",
   "roleId": "tac_security-full-stack-developer-security-saas",
-  "score": 9,
+  "score": 12,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -53,16 +53,16 @@
         "TypeScript",
         "Node.js"
       ],
-      "beforeScore": 9,
-      "afterScore": 13,
-      "delta": 4
+      "beforeScore": 12,
+      "afterScore": 15,
+      "delta": 3
     },
     {
       "skills": [
         "React"
       ],
-      "beforeScore": 13,
-      "afterScore": 16,
+      "beforeScore": 15,
+      "afterScore": 18,
       "delta": 3
     }
   ],

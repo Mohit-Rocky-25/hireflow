@@ -1,6 +1,6 @@
 // ============================================================
 // Credential & Opportunity Engine — Performative Resume Evidence Engine
-// Generates high-impact, XYZ-formula, ATS-optimized resume evidence
+// Generates plain, provable resume evidence
 // templates for ANY certification, hackathon, or open-source program.
 // ============================================================
 
@@ -146,12 +146,12 @@ export function getPerformativeEvidence(opp: OpportunityRecord): PerformativeEvi
       formats = [
         {
           id: 'xyz_bullet',
-          title: 'Action-Impact Bullet (XYZ Formula)',
+          title: 'Resume line: what you did, how, and proof',
           badge: 'Work / Internship',
           section: 'Professional Experience or Academic Projects',
-          description: 'Follows Google XYZ format: Accomplished [X] measured by [Y] by doing [Z]. Put in your experience or projects section.',
-          template: `Architected and provisioned high-availability cloud infrastructure on [AWS/GCP/Azure/Kubernetes] utilizing [Tech Stack: ${techStack || 'Terraform, Docker, Kubernetes'}]; automated CI/CD deployment pipelines and auto-scaling policies, decreasing deployment cycle time by [60-80%] and sustaining [99.9%+] uptime under [N concurrent requests/sec].`,
-          exampleCompleted: `Architected and provisioned high-availability cloud infrastructure on AWS utilizing Terraform, Docker, and Kubernetes; automated CI/CD deployment pipelines and auto-scaling policies, decreasing deployment cycle time by 75% and sustaining 99.95% uptime under 4,500 concurrent requests/sec.`,
+          description: 'Say what you did, how, and one thing that proves it: who used it, how you checked it, or a number you measured. Numbers are optional.',
+          template: `Deployed [what you deployed] on [the cloud or cluster you used] with [${techStack || 'Terraform, Docker'}]; checked it by [your test, for example a rollback or a load test].`,
+          exampleCompleted: `Deployed a three-service notes app on AWS with Terraform and Docker; checked it by rolling one release back on a staging copy.`,
         },
         {
           id: 'project_entry',
@@ -268,12 +268,12 @@ export function getPerformativeEvidence(opp: OpportunityRecord): PerformativeEvi
       formats = [
         {
           id: 'xyz_bullet',
-          title: 'Action-Impact Bullet (XYZ Formula)',
+          title: 'Resume line: what you did, how, and proof',
           badge: 'Work / Internship',
           section: 'Professional Experience or Technical Projects',
-          description: 'Google XYZ format for software engineering and web development.',
-          template: `Engineered responsive, accessible single-page web application in [React/Next.js/TypeScript] with [State Management: Context API/Redux]; implemented optimized client-side caching, automated unit testing, and component modularity, elevating Lighthouse accessibility to [98/100] and cutting initial page load time by [45%].`,
-          exampleCompleted: `Engineered responsive, accessible single-page web application in React and TypeScript with Context API and Tailwind CSS; implemented optimized client-side caching, automated unit testing, and component modularity, elevating Lighthouse accessibility to 98/100 and cutting initial page load time by 48%.`,
+          description: 'Say what you did, how, and one thing that proves it: who used it, how you checked it, or a number you measured. Numbers are optional.',
+          template: `Built [what it does, and for whom] in [${techStack || 'React and TypeScript'}]; tested it with [your tests or the people who tried it].`,
+          exampleCompleted: `Built a fee-reminder page for the college hostel office in React and TypeScript; tested it with unit tests and two office staff.`,
         },
         {
           id: 'project_entry',
@@ -384,12 +384,12 @@ export function getPerformativeEvidence(opp: OpportunityRecord): PerformativeEvi
       formats = [
         {
           id: 'xyz_bullet',
-          title: 'Action-Impact Bullet (XYZ Formula)',
+          title: 'Resume line: what you did, how, and proof',
           badge: 'Work / Internship',
           section: 'Experience or Machine Learning Projects',
-          description: 'Quantifiable ML bullet highlighting model accuracy, dataset scale, and inference speed.',
-          template: `Engineered end-to-end predictive machine learning pipeline using [PyTorch / Scikit-Learn / XGBoost] on [Dataset/Domain: ${s1}]; performed feature engineering, automated cross-validation, and hyperparameter tuning, achieving [0.91+ F1-Score / Top X% Benchmark] and reducing inference latency to [<50ms per request].`,
-          exampleCompleted: `Engineered end-to-end predictive machine learning pipeline using PyTorch and Scikit-Learn on tabular financial fraud datasets; performed feature engineering, automated cross-validation, and hyperparameter tuning, achieving 0.94 F1-Score and reducing inference latency to 38ms per request.`,
+          description: 'Say what you did, how, and one thing that proves it: who used it, how you checked it, or a number you measured. Numbers are optional.',
+          template: `Built [what it predicts] with [${techStack || 'Python and scikit-learn'}] on [your data and its size]; tested it on [data the model had not seen] and compared it with [a simple baseline].`,
+          exampleCompleted: `Built a late-payment predictor with Python and scikit-learn on 6,000 invoices; tested it on 1,200 it had not seen and compared it with a simple due-date rule.`,
         },
         {
           id: 'project_entry',
@@ -500,12 +500,12 @@ export function getPerformativeEvidence(opp: OpportunityRecord): PerformativeEvi
       formats = [
         {
           id: 'xyz_bullet',
-          title: 'Action-Impact Bullet (XYZ Formula)',
+          title: 'Resume line: what you did, how, and proof',
           badge: 'Work / Internship',
           section: 'Security / Systems Experience',
-          description: 'Quantifiable security bullet demonstrating threat mitigation, vulnerability audit, and network defense.',
-          template: `Conducted comprehensive network vulnerability audits and security posture assessments adhering to [NIST CSF / OWASP Top 10]; identified and remediated [X critical CVEs/misconfigurations] across [Linux/Cloud/Network infrastructure], hardening system attack surface and enforcing [Zero-Trust / Least-Privilege] access policies.`,
-          exampleCompleted: `Conducted comprehensive network vulnerability audits and security posture assessments adhering to NIST CSF and OWASP Top 10; identified and remediated 14 critical CVEs and misconfigurations across Linux and cloud infrastructure, hardening system attack surface and enforcing Zero-Trust access policies.`,
+          description: 'Say what you did, how, and one thing that proves it: who used it, how you checked it, or a number you measured. Numbers are optional.',
+          template: `Conducted [the check you did] on [your lab, app or network] using [${techStack || 'Nmap and Wireshark'}] against [OWASP Top 10 or the standard you followed]; [what you found and fixed].`,
+          exampleCompleted: `Conducted a vulnerability check on a home lab of three servers using Nmap and Wireshark against the OWASP Top 10; closed two open ports and changed one default password.`,
         },
         {
           id: 'project_entry',
@@ -616,12 +616,12 @@ export function getPerformativeEvidence(opp: OpportunityRecord): PerformativeEvi
       formats = [
         {
           id: 'xyz_bullet',
-          title: 'Action-Impact Bullet (XYZ Formula)',
+          title: 'Resume line: what you did, how, and proof',
           badge: 'Hackathon / Competition',
           section: 'Honors, Competitions, or Technical Projects',
-          description: 'Competitive achievement bullet citing verified rank, team size, and rapid MVP delivery.',
-          template: `Ranked [Top 1% / Finalist / Winner] among [10,000+ national participants] in [${name}]; architected and delivered [Product Name] using [Tech Stack: ${techStack}] within a [24/36-hour sprint], pitching working prototype before senior industry engineering jury and receiving [PPI / Cash Award / Fast-Track Interview].`,
-          exampleCompleted: `Ranked National Finalist (Top 0.5% among 8,500+ teams) in ${name}; architected and delivered distributed telemetry platform using Go, React, and Redis within a 36-hour sprint, pitching working prototype before engineering jury and receiving pre-placement interview (PPI).`,
+          description: 'Say what you did, how, and one thing that proves it: who used it, how you checked it, or a number you measured. Numbers are optional.',
+          template: `Built [your prototype and what it does] with [${techStack}] during [${name}]; [your part in the team] and [the round you reached or who saw it].`,
+          exampleCompleted: `Built a flood-alert map with React and Node.js during a national hackathon; wrote the map and the SMS service, and showed it to the jury in the final round.`,
         },
         {
           id: 'project_entry',
@@ -732,12 +732,12 @@ export function getPerformativeEvidence(opp: OpportunityRecord): PerformativeEvi
       formats = [
         {
           id: 'xyz_bullet',
-          title: 'Action-Impact Bullet (XYZ Formula)',
+          title: 'Resume line: what you did, how, and proof',
           badge: 'Open Source',
           section: 'Open Source Experience / Professional Experience',
-          description: 'Highly prestigious open-source contributor bullet citing merged pull requests and codebase impact.',
-          template: `Spearheaded [Subsystem/Feature in ${s1}] development as a selected contributor in [${name}] with [Mentoring Org: ${org}]; authored [N] merged production pull requests, improving [performance/memory/testing] by [X%] across [Y] repository modules.`,
-          exampleCompleted: `Spearheaded distributed logging subsystem development as a selected contributor in ${name} with Linux Foundation; authored 8 merged production pull requests in Go, improving log serialization speed by 35% across core repository modules.`,
+          description: 'Say what you did, how, and one thing that proves it: who used it, how you checked it, or a number you measured. Numbers are optional.',
+          template: `Contributed [the fix or feature] to [the project or module in ${s1}] through [${name}]; [N] pull requests merged after review by [the maintainers].`,
+          exampleCompleted: `Contributed a clearer log format to an open-source logging tool; two pull requests merged after review by the maintainers.`,
         },
         {
           id: 'project_entry',
@@ -849,12 +849,12 @@ export function getPerformativeEvidence(opp: OpportunityRecord): PerformativeEvi
       formats = [
         {
           id: 'xyz_bullet',
-          title: 'Action-Impact Bullet (XYZ Formula)',
+          title: 'Resume line: what you did, how, and proof',
           badge: 'Work / Internship',
           section: 'Professional Experience or Core Projects',
-          description: 'Engineering bullet emphasizing technical modeling, simulation, and hardware/software optimization.',
-          template: `Modeled, simulated, and optimized [System/Algorithm in ${s1}] using [${techStack || 'MATLAB, Simulink, C/C++'}]; verified mathematical stability and sensor telemetry, reducing convergence time by [30-45%] and achieving [99%+] operational accuracy against hardware benchmarks.`,
-          exampleCompleted: `Modeled, simulated, and optimized digital control systems using MATLAB, Simulink, and C++; verified mathematical stability and sensor telemetry, reducing convergence time by 38% and achieving 99.2% operational accuracy against hardware benchmarks.`,
+          description: 'Say what you did, how, and one thing that proves it: who used it, how you checked it, or a number you measured. Numbers are optional.',
+          template: `Modeled [the system or part] in [${techStack || 'MATLAB and Simulink'}]; checked it against [a hand calculation, a test or published data] and [what you changed after that].`,
+          exampleCompleted: `Modeled a DC motor speed loop in MATLAB and Simulink; checked it against readings from the lab motor and lowered the gain after the first run overshot.`,
         },
         {
           id: 'project_entry',

@@ -1,8 +1,8 @@
 {
   "resumeId": "ml_student",
   "roleId": "google-software-engineer-l3",
-  "score": 22,
-  "band": "Not Ready",
+  "score": 42,
+  "band": "Developing",
   "perSkill": [
     {
       "id": "dsa",
@@ -59,16 +59,16 @@
       "skills": [
         "DSA"
       ],
-      "beforeScore": 22,
-      "afterScore": 29,
-      "delta": 7
+      "beforeScore": 42,
+      "afterScore": 50,
+      "delta": 8
     },
     {
       "skills": [
         "Java"
       ],
-      "beforeScore": 29,
-      "afterScore": 29,
+      "beforeScore": 50,
+      "afterScore": 50,
       "delta": 0
     }
   ],
