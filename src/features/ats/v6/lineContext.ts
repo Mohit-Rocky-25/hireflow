@@ -49,7 +49,7 @@ const JOB_TITLE =
 const SPAN_OF_TIME =
   /(?:\b(?:19|20)\d{2}|'\d{2})\s*(?:[-\u2013\u2014]|to|till)\s*(?:[a-z]{3,9}\.?\s*)?(?:(?:19|20)\d{2}|'\d{2}|present|current|now|date|today|ongoing)\b|\b(?:since|from)\s+(?:[a-z]{3,9}\.?\s+)?(?:19|20)\d{2}\b|\b(?:\d+(?:\.\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|twelve)\s*\+?\s*(?:years?|yrs?|months?|weeks?)\b/i;
 const DEGREE =
-  /\b(?:b\.?\s?tech|b\.?\s?e\b|m\.?\s?tech|bachelor|master\s+of|b\.?\s?sc|m\.?\s?sc|bca|mca|mba|b\.?\s?com|diploma|cgpa|sgpa|hsc|ssc|class\s+(?:10|12|x|xii)|10th|12th|percent(?:age)?\s+in|board)\b/i;
+  /\b(?:b\.?\s?tech|b\.?\s?e\b|m\.?\s?tech|bachelor|master\s+of|b\.?\s?sc|m\.?\s?sc|bca|mca|mba|b\.?\s?com|diploma|cgpa|sgpa|hsc|ssc|class\s+(?:10|12|x|xii)|10th|12th|percent(?:age)?\s+in|(?:state|central|cbse|icse|secondary|intermediate|hsc|ssc)\s+board|board\s+(?:exams?|of\s+(?:secondary|intermediate|technical|school)))\b/i;
 /** Wants, plans and introductions say nothing about what was done. */
 const NOT_DONE =
   /^(?:looking|seeking|searching|want|wanting|hoping|interested|passionate|ready|willing|open|available|objective|to\s+(?:work|get|obtain|join|become|secure))\b|\b(?:seeking|looking\s+for|i\s+(?:want|wish|hope|like\s+to|would\s+like|am\s+(?:looking|seeking|ready|interested|passionate)|can\s+(?:independently\s+|also\s+)?(?:build|handle|work|design|develop|implement|set|join|do|read|manage|lead)))\b|\b(?:member|secretary|president|volunteer)\s+of\b|\buser\s+group\b|\bweak\s+points?\b/i;
@@ -78,6 +78,9 @@ const RATING = /^[|\s]*[^|]{2,30}[|:\s-]+\d{1,3}\s?%\s*\|?$/;
 const ROUTINE = /\b(?:every|each)\s+(?:\w+\s+)?(?:day|week|month|shift|morning|evening|night|hour|batch)\b|\b(?:daily|weekly|monthly)\b|\bcompany\s+project\b/i;
 /** "Lab analyst 4 years in pharma QC", even on the line that also gives the degree. */
 const TITLE_WITH_TIME = new RegExp(String.raw`${JOB_TITLE.source.slice(0, -2)}s?\b[^.\n]{0,45}?\b\d+(?:\.\d+)?\s*\+?\s*(?:years?|yrs?|months?|weeks?)\b|\b(?:worked|working)\s+(?:for\s+)?\d+\s+(?:years?|months?|weeks?)\b|\b\d+\s+(?:years?|months?)\s+(?:as|in)\s+an?\b`, 'i');
+/** "Hospital maintenance, 8 years.", "Milk testing at a dairy co-operative, 1 year.": a job told by what it was. */
+const WORK_WITH_TIME = /^[A-Z][^.;:|]{5,80},\s*(?:\d+(?:\.\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|twelve)\s*\+?\s*(?:years?|yrs?|months?|weeks?)\s*(?:[.,;(]|$)/i;
+const STUDY = /\b(?:course|class(?:es)?|certificat\w*|coaching|project|thesis|dissertation|student|seminar|workshop\s+on)\b/i;
 const ORGANISATION = /\b(?:company|firm|plant|factory|unit|works|workshop|mill|yard|depot|laboratory|lab|hospital|services|industries|agency|shop)\b/i;
 const MONTHS_SPAN = /\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s*(?:\d{4})?\s*(?:[-\u2013\u2014]|to|till)\s*(?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*|present|now)\b/i;
 
@@ -154,12 +157,12 @@ export function readResumeLines(sections: ParsedSection[]): ReadLine[] {
         continue;
       }
       // Tools listed under a job or a project with nothing said about them are still only a list.
-      if (trusted) { push(!STACK_LABEL.test(line) && !/^[A-Z][^|:,]{2,60}\s*[|:]/.test(line) && looksLikeList(line) && line.split(/[,|]/).length >= 4 && !saysWhatWasDone(line) ? 'listed' : now); continue; }
+      if (trusted) { push(!STACK_LABEL.test(line) && !/^[A-Z][^|:,]{2,60}\s*[|:]/.test(line) && looksLikeList(line) && line.split(/[,|]/).length >= 4 && !(JOB_TITLE.test(line) && SPAN_OF_TIME.test(line)) && !saysWhatWasDone(line) ? 'listed' : now); continue; }
 
       const student = /\bstudent\b|\bfresher\b/i.test(line);
       const jobLine =
         !isSkills && !isSummary && !NOT_DONE.test(line) && !student &&
-        ((TITLE_WITH_TIME.test(line) && !/\bcourse\b/i.test(line)) || (JOB_TITLE.test(line) && SPAN_OF_TIME.test(line) && !DEGREE.test(line)) || (ORGANISATION.test(line) && MONTHS_SPAN.test(line)));
+        ((TITLE_WITH_TIME.test(line) && !/\bcourse\b/i.test(line)) || (WORK_WITH_TIME.test(line) && !STUDY.test(line.split('.')[0]) && !DEGREE.test(line)) || (JOB_TITLE.test(line) && SPAN_OF_TIME.test(line) && !DEGREE.test(line)) || (ORGANISATION.test(line) && MONTHS_SPAN.test(line)));
       if (jobLine) {
         now = 'work';
         looseWork ||= loose;

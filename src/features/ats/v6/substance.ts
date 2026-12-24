@@ -159,3 +159,12 @@ export function showsResult(text: string): boolean {
   const f = substanceFeatures(text);
   return f.beforeAfter > 0 || f.checkedResult > 0;
 }
+
+const FAULT_WORDS = /\b(?:uneven|scrap|rework|swapped|dirty|not\s+agree\w*|(?:values|readings|output|yield)\s+(?:were|was)\s+low|[\d.]+\s*mm\s+off)\b/i;
+const FOUND_BAD = /\b(?:was|were|is)\s+(?:old|worn|dirty|loose|weak|half\s+empty|bent|bend|clogged|open|fixed\s+to|shared)\b/i;
+
+/** "Bench and tester did not agree by 3 mV; both sites shared one ground line": a fault followed to its cause or cure. */
+export function tracesFault(line: string): boolean {
+  const trouble = count(line, TROUBLE) > 0 || FAULT_WORDS.test(line);
+  return trouble && line.split(/\s+/).length >= 8 && (count(line, CAUSE) > 0 || count(line, FIX) > 0 || FOUND_BAD.test(line));
+}
