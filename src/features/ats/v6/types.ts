@@ -142,6 +142,8 @@ export interface RoasterReportV6 {
   jdUnsectioned: boolean;
   /** Tool-shaped skills on Required / Preferred lines that HireFlow cannot score (shown, never scored). */
   unrecognized: import('./unrecognized').UnrecognizedTerm[];
+  /** Required and Preferred lines no skill was read from: shown with the closest resume line, never scored. */
+  uncheckedAsks?: import('./unrecognized').UncheckedAsk[];
   /** Resume lines that repeat the job post word for word: not counted as evidence. */
   copiedLines?: string[];
   /** Listed-only cap applied to this resume (factor 1 = no cap). */

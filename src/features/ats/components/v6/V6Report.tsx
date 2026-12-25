@@ -310,6 +310,37 @@ export const V6PostTerms: React.FC<BaseProps> = ({ report, variant }) => {
   );
 };
 
+// ── Post lines no skill was read from (shown, not scored) ──
+export const V6UncheckedAsks: React.FC<BaseProps> = ({ report, variant }) => {
+  const s = V6_STYLES[variant];
+  const asks = report.uncheckedAsks ?? [];
+  if (asks.length === 0) return null;
+  return (
+    <section className={s.card} data-testid="v6-unchecked-asks" aria-label="The post also asks for">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 className={s.title}>The post also asks for</h2>
+        <span className={s.muted}>HireFlow cannot check these · Not scored</span>
+      </div>
+      <ul className="space-y-2">
+        {asks.map((a) => (
+          <li key={a.text} className={`${s.inset} space-y-1`}>
+            <span className={s.heading}>{a.text}</span>
+            <span className={`${s.muted} ml-2`}>{TAG_LABEL[a.tag]}</span>
+            {a.resumeQuote && <p className={s.muted}>Closest line in your resume: &ldquo;{a.resumeQuote}&rdquo;</p>}
+            <p className={s.body}>
+              {a.soft
+                ? 'An interview judges this. Have one real example ready.'
+                : a.resumeQuote
+                  ? 'Check that this line plainly shows it, in the post’s own words.'
+                  : 'If you have done this, add a line that says so. If not, it is a gap.'}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+};
+
 // ── Level breakdown per tag (Overview) ──
 export const V6LevelBreakdown: React.FC<BaseProps> = ({ report, variant }) => {
   const s = V6_STYLES[variant];

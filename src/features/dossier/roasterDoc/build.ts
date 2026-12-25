@@ -347,6 +347,20 @@ function skillsSection(r: RoasterDocInput['result'], site: string): DocSection {
     }
     if (rows.some((x) => needsProof(x.level) && !x.notScored)) blocks.push(p(`A Project Brief shows how to build proof for any skill not yet shown: ${site}/tools/build-briefs?skill=<skill name>`, { tone: 'muted' }));
   }
+  const asks = v6.uncheckedAsks ?? [];
+  if (asks.length) {
+    blocks.push(label(`The post also asks for (${asks.length}) · HireFlow cannot check these, so they are not in the Fit score`));
+    blocks.push({
+      k: 'table',
+      head: ['The post asks', 'Closest line in your resume', 'What to do'],
+      widths: [0.36, 0.34, 0.3],
+      rows: asks.map((a) => [
+        cell(`${a.text} · ${TAG_LABEL[a.tag]}`),
+        cell(a.resumeQuote ? q(a.resumeQuote) : a.soft ? '—' : 'Not found', a.resumeQuote ? undefined : 'muted'),
+        cell(a.soft ? 'An interview judges this. Have one real example ready.' : a.resumeQuote ? 'Check that this line plainly shows it, in the post’s own words.' : 'If you have done this, add a line that says so. If not, it is a gap.'),
+      ]),
+    });
+  }
   blocks.push(p(`Read the job post as ${v6.readMode === 'rules_plus_ai' ? 'rules plus AI reading (every AI quote checked against your resume)' : 'rules only'}.${v6.jdUnsectioned ? ' The post had no section headings, so every skill was treated as Required.' : ''}`, { tone: 'muted' }));
   const recs = r.jobAnalysis?.inferredRecommendations ?? [];
   if (recs.length) blocks.push(label(`Role-typical, not stated in this JD (${recs.length}) · Not counted in the Fit score`), ...list(recs.map((x) => `${x.canonical} (${x.sourceRole}): ${x.reason}`)));

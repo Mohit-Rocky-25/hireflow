@@ -15,7 +15,7 @@ import { readYearsAsk } from './yearsAsk';
 import { ADD_DATES, measureYears, workedIn, yearsCheck } from './yearsCheck';
 import { countedListedRows, countLevels, fitFromLevels, fitWithRange, gradeFor, listedAllowanceFor, paramsForRole, type ListedCap } from './score';
 import { stepLevel } from './levels';
-import { findUnrecognizedTerms, unreadRequiredItems, unreadShare, type UnrecognizedTerm } from './unrecognized';
+import { findUnrecognizedTerms, uncheckedAsks, unreadRequiredItems, unreadShare, type UnrecognizedTerm } from './unrecognized';
 import { skillLine } from './skillLine';
 import { rewriteWeakLines } from './rewrites';
 import { firstLook } from './firstLook';
@@ -412,6 +412,7 @@ export function buildRoasterReportV6(given: BuildReportInput): RoasterReportV6 {
     jdCoverage: coverage,
     jdUnsectioned: unsectioned,
     unrecognized,
+    uncheckedAsks: uncheckedAsks(lines, rows, input.resumeText ?? ''),
     listedCap,
     ...(copied.length > 0 ? { copiedLines: copied } : {}),
     questions,

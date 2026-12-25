@@ -16,7 +16,7 @@ import { buildQuickSummary } from '../../features/suite/engine/quickSummary';
 import { SimulationFacts } from '../../features/suite/engine/simulateFix';
 import type { ApplicationGuidance, QuickRoastProjection } from '../../features/ats/engine/types';
 import { ScoreHeader } from '../../features/ats/components/ScoreHeader';
-import { V6ChangesPanel, V6FirstLook, V6FitHeader, V6FixFirst, V6LevelBreakdown, V6PostTerms, V6Questions, V6RequirementTable } from '../../features/ats/components/v6/V6Report';
+import { V6ChangesPanel, V6FirstLook, V6FitHeader, V6FixFirst, V6LevelBreakdown, V6PostTerms, V6Questions, V6RequirementTable, V6UncheckedAsks } from '../../features/ats/components/v6/V6Report';
 import { RoasterNotices } from '../../features/ats/components/v6/RoasterNotices';
 import { NOT_SCORED, fitScoreText, fitWithheld, provisionalText, rangeText } from '../../features/ats/v6/labels';
 import { tagIndex } from '../../features/ats/v6/learning';
@@ -203,6 +203,7 @@ export default function ResumeReport(props: ResumeReportProps) {
                   skills={
                     <>
                       <V6RequirementTable report={v6} variant="classic" onAnswer={handleAnswerUse} />
+                      <V6UncheckedAsks report={v6} variant="classic" />
                       <More title="More about these skills">
                         <SkillsTab
                           skills={engineResult.skillResults}
@@ -769,6 +770,7 @@ export default function ResumeReport(props: ResumeReportProps) {
                     {activeTab === 'skills' && (
                       <div className="space-y-6">
                         {v6 && <V6RequirementTable report={v6} variant="classic" onAnswer={handleAnswerUse} />}
+                        {v6 && <V6UncheckedAsks report={v6} variant="classic" />}
                         {/* The engine's per-skill detail repeats the table above, so it is folded away for V6 reports. */}
                         {v6 ? (
                           <More title="More about these skills">
