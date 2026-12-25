@@ -21,16 +21,28 @@ const doc = buildRoasterDocument({ result: r, resumeText: resume, jobText: job, 
 const md = roasterMarkdown(doc);
 
 describe('full Resume Roaster download', () => {
-  it('opens with the Fit score and follows the screen', () => {
-    expect(doc.sections.map((s) => s.id)).toEqual(['fit', 'summary', 'reality', 'fresher', 'fix_first', 'next', 'reading', 'overview', 'skills', 'audit', 'learning', 'quick', 'about']);
+  it('opens with the Fit score, and gives each finding one home', () => {
+    expect(doc.sections.map((s) => s.id)).toEqual(['fit', 'fix_first', 'lines', 'skills', 'format', 'learning', 'next', 'reading', 'reality', 'about']);
     expect(md).toContain(`${r.v6.fit.value} / 100`);
     expect(md).toContain('Preferred shown');
+  });
+
+  it('says no sentence twice (owner request, 24 Dec 2026)', () => {
+    const seen = new Map<string, number>();
+    const text = md.split('\n').filter((l) => !l.startsWith('|') && !/^\*\*[^*]+\*\*$/.test(l.trim())).join('\n');
+    for (const raw of text.split(/(?<=[.!?])\s+|\n+/)) {
+      const k = raw.replace(/[#>*|`_-]/g, '').toLowerCase().replace(/[^a-z0-9%]+/g, ' ').trim();
+      if (k.split(' ').length >= 6) seen.set(k, (seen.get(k) ?? 0) + 1);
+    }
+    expect([...seen].filter(([, n]) => n > 1).map(([k]) => k)).toEqual([]);
+    // Each line to improve is quoted once (its draft may begin with the same words).
+    for (const rw of r.v6.learning.rewrites ?? []) expect(md.split('\n').filter((l) => !l.startsWith("|") && (l === `> ${rw.originalBullet}` || l.includes(`"${rw.originalBullet}"`))).length, rw.originalBullet).toBe(1);
   });
 
   it('has every line to improve, every requirement and every learning item', () => {
     for (const rw of r.v6.learning.rewrites ?? []) {
       expect(md).toContain(rw.originalBullet);
-      if (rw.question) expect(md).toContain(rw.question);
+      for (const slot of rw.draft?.slots ?? []) expect(md).toContain(slot.ask);
     }
     for (const row of r.v6.requirements) expect(md).toContain(row.label);
     for (const it of r.learningPath.items) expect(md).toContain(it.exampleBullet.replace(/\|/g, '\\|'));

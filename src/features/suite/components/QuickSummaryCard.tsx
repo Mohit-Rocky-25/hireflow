@@ -26,6 +26,8 @@ interface QuickSummaryCardProps {
   onToggleFullReport?: () => void;
   onFixClick?: (skillId: string) => void;
   className?: string;
+  /** The report shows its own "Fix first" list, so the fixes are not listed twice. */
+  hideFixes?: boolean;
 }
 
 export function QuickSummaryCard({
@@ -36,6 +38,7 @@ export function QuickSummaryCard({
   onToggleFullReport,
   onFixClick,
   className = '',
+  hideFixes = false,
 }: QuickSummaryCardProps) {
   const [copied, setCopied] = useState(false);
 
@@ -149,7 +152,7 @@ export function QuickSummaryCard({
       </div>
 
       {/* Top 3 High-Impact Fixes */}
-      {summary.topFixes.length > 0 && (
+      {!hideFixes && summary.topFixes.length > 0 && (
         <div className="pt-4 space-y-2">
           <div className="flex items-center justify-between text-xs">
             <span className="font-bold text-silver uppercase tracking-[1.4px]">

@@ -489,6 +489,13 @@ export const V6ChangesPanel: React.FC<BaseProps & { onShowAll?: (tab: 'skills' |
       {skillChanges.length > 0 && (
         <div className="space-y-3" data-testid="v6-changes-skills">
           <div className={s.eyebrow}>Show what the post asks for</div>
+          {/* The advice is the same for every skill of a kind, so it is said once here, not in each card. */}
+          {skillChanges.some((r) => r.level === 'listed') && (
+            <p className={s.muted}>For a skill you list but never show: add one bullet under a job or project where you used it, saying what you did, where, and what came of it.</p>
+          )}
+          {skillChanges.some((r) => r.level === 'missing' && !r.advice[0]) && (
+            <p className={s.muted}>For a skill not on your resume: if you have used it, add a bullet; if not, the Learning tab shows how to build proof first.</p>
+          )}
           {skillChanges.slice(0, MAX_SKILL_CHANGES).map((r) => {
             const example =
               r.skillIds.map((id) => exampleFor.get(id)).find(Boolean) ?? skillLine(r.label);
@@ -504,15 +511,11 @@ export const V6ChangesPanel: React.FC<BaseProps & { onShowAll?: (tab: 'skills' |
                 {r.level === 'listed' && r.resumeQuote && (
                   <p className={s.quote}>Your resume only says: &ldquo;{r.resumeQuote}&rdquo;</p>
                 )}
-                <p className={s.body}>
-                  {r.level === 'listed'
-                    ? `Add one bullet under a job or project where you used ${r.label}: what you did, where, and what came of it.`
-                    : r.level === 'contradicted'
-                    ? `Your resume says you have not used ${r.label} yet. Do not claim it until you have built something with it.`
-                    : r.advice[0]
-                    ? r.advice[0].text
-                    : `${r.label} was not found in your resume. If you have used it, add a bullet; if not, build proof first.`}
-                </p>
+                {(r.level === 'contradicted' || r.advice[0]) && (
+                  <p className={s.body}>
+                    {r.level === 'contradicted' ? `Your resume says you have not used ${r.label} yet. Do not claim it until you have built something with it.` : r.advice[0]!.text}
+                  </p>
+                )}
                 {example && r.level === 'listed' && (
                   <div className="flex items-start justify-between gap-2">
                     <p className={s.muted}>Line to adapt: {example}</p>
@@ -543,6 +546,7 @@ export const V6ChangesPanel: React.FC<BaseProps & { onShowAll?: (tab: 'skills' |
                 </div>
                 <p className={s.body}>{QUALITY_FIX[c.id].action}</p>
                 {c.examples.length > 0 &&
+                  !(rewrites.length > 0 && (c.id === 'clear_bullets' || c.id === 'measured_results')) &&
                   (c.id === 'skills_used' ? (
                     <p className={s.muted}>
                       {QUALITY_FIX[c.id].examplesLabel}: {c.examples.join(', ')}

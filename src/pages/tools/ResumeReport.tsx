@@ -290,6 +290,7 @@ export default function ResumeReport(props: ResumeReportProps) {
                 summary={quickSummary}
                 score={authoritativeScore}
                 scoreText={v6 ? `Fit score ${fitScoreText(v6)}` : undefined}
+                hideFixes={Boolean(v6)}
                 isFullReportVisible={showFullReport}
                 onToggleFullReport={() => setShowFullReport((prev) => !prev)}
                 onFixClick={() => {
@@ -762,11 +763,18 @@ export default function ResumeReport(props: ResumeReportProps) {
                     {activeTab === 'skills' && (
                       <div className="space-y-6">
                         {v6 && <V6RequirementTable report={v6} variant="classic" onAnswer={handleAnswerUse} />}
-                        <SkillsTab
-                          skills={engineResult.skillResults}
-                          inferredRecommendations={engineResult.jobAnalysis?.inferredRecommendations}
-                          tagOf={v6 ? ((idx) => (id: string) => idx.get(id))(tagIndex(v6.requirements)) : undefined}
-                        />
+                        {/* The engine's per-skill detail repeats the table above, so it is folded away for V6 reports. */}
+                        {v6 ? (
+                          <More title="More about these skills">
+                            <SkillsTab
+                              skills={engineResult.skillResults}
+                              inferredRecommendations={engineResult.jobAnalysis?.inferredRecommendations}
+                              tagOf={((idx) => (id: string) => idx.get(id))(tagIndex(v6.requirements))}
+                            />
+                          </More>
+                        ) : (
+                          <SkillsTab skills={engineResult.skillResults} inferredRecommendations={engineResult.jobAnalysis?.inferredRecommendations} />
+                        )}
                       </div>
                     )}
                     {activeTab === 'audit' && <AuditTab result={engineResult} />}

@@ -26,6 +26,7 @@ import { Building2, CircleHelp, ListChecks, RotateCcw } from 'lucide-react';
 import { useIsPhone } from '../../../features/mobile/useIsPhone';
 import { ReportScreen } from '../../../features/mobile/screens/ReportScreen';
 import { RewriteCard } from '../../../features/ats/components/RewriteCard';
+import { tidyPlans } from '../../../features/dossier/tidyPlans';
 import { V6FitHeader, V6FixFirst, V6QualityChecks, V6Questions, V6RequirementTable, type AnswerUse } from '../../../features/ats/components/v6/V6Report';
 
 const JobSuggestions = React.lazy(() => import('../../../features/suggest/JobSuggestions').then((m) => ({ default: m.JobSuggestions })));
@@ -64,6 +65,8 @@ export function AnalysisResultView({
 }: AnalysisResultViewProps) {
   const phone = useIsPhone();
   const savedToAccount = useAuthStore((a) => a.status === 'authenticated' && !a.isDemo);
+  // "Deepen Java", "Deepen AWS"... are one action, said once.
+  const plans = useMemo(() => tidyPlans(result.plans), [result.plans]);
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [isWhyScoreOpen, setIsWhyScoreOpen] = useState(false);
 
@@ -267,7 +270,7 @@ export function AnalysisResultView({
           className="w-full flex items-center justify-between cursor-pointer"
         >
           <h3 className="font-bold text-white text-base sm:text-lg flex items-center gap-2 uppercase tracking-wide">
-            TalentLens Career Acceleration Plan ({result.plans.length} actions)
+            TalentLens Career Acceleration Plan ({plans.length} actions)
           </h3>
           {showSuggestions ? (
             <ChevronUp className="w-4 h-4 text-silver" aria-hidden="true" />
@@ -277,7 +280,7 @@ export function AnalysisResultView({
         </button>
         {showSuggestions && (
           <div className="mt-4 space-y-4">
-            {result.plans.map((plan, i) => (
+            {plans.map((plan, i) => (
               <div
                 key={i}
                 className="rounded-xl border border-charcoal bg-black p-4 sm:p-5"
@@ -833,8 +836,8 @@ export function AnalysisResultView({
               Three Next Actions
             </div>
             <div className="text-sm text-silver space-y-1.5">
-              <div>1. {result.plans[0]?.title || 'Quantify project impact metrics'}</div>
-              <div>2. {result.plans[1]?.title || 'Deploy demo project with modern stack'}</div>
+              <div>1. {plans[0]?.title || 'Quantify project impact metrics'}</div>
+              <div>2. {plans[1]?.title || 'Deploy demo project with modern stack'}</div>
             </div>
           </div>
         </div>

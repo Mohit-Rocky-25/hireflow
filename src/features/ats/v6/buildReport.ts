@@ -75,6 +75,7 @@ export function guidanceFromGrade(
 }
 
 const MAX_FIX_FIRST = 3;
+const names = (rows: Array<{ label: string }>) => (rows.length > 1 ? `${rows.slice(0, -1).map((r) => r.label).join(', ')} and ${rows[rows.length - 1].label}` : rows[0]?.label ?? '');
 
 export function orderFixFirst(
   rows: RequirementRow[],
@@ -102,14 +103,18 @@ export function orderFixFirst(
   for (const r of required.filter((r) => (r.level === 'missing' || r.level === 'listed') && r.advice.length > 0)) {
     add({ rule: 'name_it', text: r.advice[0].text, rowId: r.id });
   }
-  // 3. Required items only listed.
-  for (const r of required.filter((r) => r.level === 'listed' && r.advice.length === 0)) {
-    add({ rule: 'use_it', text: r.fix ?? `Add a bullet that uses ${r.label}.`, rowId: r.id });
-  }
+  // 3. Required items only listed. One item names them all, so the same advice is not repeated per skill.
+  const listedOnly = required.filter((r) => r.level === 'listed' && r.advice.length === 0);
+  // "Only listed. Add one work or project bullet that shows where you used X" is the same advice for every X.
+  const generic = (x: (typeof listedOnly)[number]) => !x.fix || /^Only listed\. Add one work or project bullet that shows where you used /.test(x.fix);
+  for (const r of listedOnly.filter((x) => !generic(x))) add({ rule: 'use_it', text: r.fix!, rowId: r.id });
+  const plainListed = listedOnly.filter(generic);
+  if (plainListed.length === 1) add({ rule: 'use_it', text: `Add a bullet that uses ${plainListed[0].label}.`, rowId: plainListed[0].id });
+  else if (plainListed.length > 1) add({ rule: 'use_it', text: `Add a work or project bullet that uses each of these: ${names(plainListed)}.`, rowId: plainListed[0].id });
   // 4. Missing Required items: say where to show it, or to build a small project that uses it.
-  for (const r of required.filter((r) => (r.level === 'missing' || r.level === 'contradicted') && r.advice.length === 0)) {
-    add({ rule: 'build_it', text: `${r.label} was not found in your resume. If you have used it, add a bullet that shows where; if not, plan a small project that uses it.`, rowId: r.id });
-  }
+  const missing = required.filter((r) => (r.level === 'missing' || r.level === 'contradicted') && r.advice.length === 0);
+  if (missing.length === 1) add({ rule: 'build_it', text: `${missing[0].label} was not found in your resume. If you have used it, add a bullet that shows where; if not, plan a small project that uses it.`, rowId: missing[0].id });
+  else if (missing.length > 1) add({ rule: 'build_it', text: `Not found in your resume: ${names(missing)}. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them.`, rowId: missing[0].id });
   // 5. The weakest quality check.
   const weakest = [...checks].filter((c) => c.score < 1).sort((a, b) => a.score - b.score)[0];
   if (weakest) add({ rule: 'quality', text: `${weakest.label}: ${weakest.detail}` });
