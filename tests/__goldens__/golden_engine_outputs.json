@@ -54089,8 +54089,8 @@
         "bestFitRoles": [
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
-            "fitStatus": "Potential fit with evidence gaps · Grade C · Required shown 6/10",
-            "score": 42
+            "fitStatus": "Potential fit with evidence gaps · Grade C · Required shown 7/10",
+            "score": 46
           }
         ],
         "strongestEvidence": [
@@ -54108,7 +54108,6 @@
         "missingCompetencies": [
           "OOP",
           "Caching Strategies",
-          "Linux",
           "Communication Skills"
         ],
         "bestFitCompanyGroups": [
@@ -54116,9 +54115,9 @@
         ],
         "mainRisk": "Missing evidence for core mandatory skill: Microservices Architecture",
         "threeNextActions": [
-          "Add a work or project bullet that uses each of these: DSA and Docker.",
-          "Not found in your resume: OOP, Caching Strategies and Linux. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them.",
-          "Lines that show a result or a check: 2 lines do; 3 are enough for a whole resume. A result can be a check you did, something handed over, or a number you measured."
+          "Add a work or project bullet that uses each of these: DSA, Docker and Linux.",
+          "Not found in your resume: OOP and Caching Strategies. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them.",
+          "Skills for this job that appear in a bullet: 4 of 7 are used in a work or project bullet."
         ]
       },
       "audit": {
@@ -54265,21 +54264,21 @@
             "stage": "Foundation",
             "stageOrder": 3,
             "required": "must",
-            "status": "missing",
+            "status": "weak",
             "weight": 4,
-            "whyItMatters": "Most servers run Linux; employers check that you can work in a shell, read logs and fix a service yourself.",
+            "whyItMatters": "You list Linux, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Most servers run Linux; employers check that you can work in a shell, read logs and fix a service yourself.",
             "orderRationale": "Must-have in this job description (priority 4 of 5).",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
             "steps": [
               {
                 "stepNumber": 1,
-                "title": "Learn",
-                "action": "Learn Linux: Files, permissions and users; Processes, services and systemd; Reading logs with journalctl, grep and tail; Networking basics: ip, ss, curl; Package management and shell scripting."
+                "title": "Show what you already did",
+                "action": "If you have used Linux at work or in a project, add one bullet there that says what you did with it and the result. That alone moves it from \"listed\" to \"shown\"."
               },
               {
                 "stepNumber": 2,
-                "title": "Build proof",
+                "title": "If you have not used it yet",
                 "action": "Set up a Linux virtual machine, run a web server as a systemd service, break it on purpose, and write down how you found and fixed the fault from the logs."
               },
               {
@@ -54517,21 +54516,21 @@
               "stage": "Foundation",
               "stageOrder": 3,
               "required": "must",
-              "status": "missing",
+              "status": "weak",
               "weight": 4,
-              "whyItMatters": "Most servers run Linux; employers check that you can work in a shell, read logs and fix a service yourself.",
+              "whyItMatters": "You list Linux, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Most servers run Linux; employers check that you can work in a shell, read logs and fix a service yourself.",
               "orderRationale": "Must-have in this job description (priority 4 of 5).",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
                 {
                   "stepNumber": 1,
-                  "title": "Learn",
-                  "action": "Learn Linux: Files, permissions and users; Processes, services and systemd; Reading logs with journalctl, grep and tail; Networking basics: ip, ss, curl; Package management and shell scripting."
+                  "title": "Show what you already did",
+                  "action": "If you have used Linux at work or in a project, add one bullet there that says what you did with it and the result. That alone moves it from \"listed\" to \"shown\"."
                 },
                 {
                   "stepNumber": 2,
-                  "title": "Build proof",
+                  "title": "If you have not used it yet",
                   "action": "Set up a Linux virtual machine, run a web server as a systemd service, break it on purpose, and write down how you found and fixed the fault from the logs."
                 },
                 {
@@ -54670,9 +54669,9 @@
         "modelVersion": "6.2.0-start",
         "calibrated": false,
         "fit": {
-          "value": 42,
-          "low": 42,
-          "high": 42,
+          "value": 46,
+          "low": 46,
+          "high": 46,
           "grade": "C",
           "notEligible": false,
           "withheld": false,
@@ -54680,17 +54679,17 @@
         },
         "guidance": "Significant gaps to address",
         "quality": {
-          "value": 82,
-          "low": 82,
-          "high": 82
+          "value": 81,
+          "low": 81,
+          "high": 81
         },
         "counts": {
           "required": {
             "work": 2,
             "project": 2,
-            "listed": 2,
+            "listed": 3,
             "learning": 0,
-            "missing": 3,
+            "missing": 2,
             "contradicted": 0
           },
           "preferred": {
@@ -54858,12 +54857,12 @@
               "linux"
             ],
             "label": "Linux",
-            "level": "missing",
-            "resumeQuote": null,
+            "level": "listed",
+            "resumeQuote": "Systems & Cloud: Docker, Kubernetes, Linux Internals, AWS (ECS, S3, RDS), Git",
             "source": "rules",
             "unsure": false,
             "advice": [],
-            "fix": "Not found in your resume. If you have used Linux, add a bullet that shows where; if not, plan a small project that uses it."
+            "fix": "Only listed. Add one work or project bullet that shows where you used Linux."
           },
           {
             "id": "required:communication_skills",
@@ -54980,11 +54979,12 @@
             "id": "skills_used",
             "label": "Skills for this job that appear in a bullet",
             "kind": "ratio",
-            "score": 0.6666666666666667,
-            "detail": "4 of 6 are used in a work or project bullet.",
+            "score": 0.5714285714285714,
+            "detail": "4 of 7 are used in a work or project bullet.",
             "examples": [
               "DSA",
-              "Docker"
+              "Docker",
+              "Linux"
             ]
           },
           {
@@ -54999,21 +54999,21 @@
         "fixFirst": [
           {
             "rule": "use_it",
-            "text": "Add a work or project bullet that uses each of these: DSA and Docker.",
+            "text": "Add a work or project bullet that uses each of these: DSA, Docker and Linux.",
             "rowId": "required:dsa"
           },
           {
             "rule": "build_it",
-            "text": "Not found in your resume: OOP, Caching Strategies and Linux. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them.",
+            "text": "Not found in your resume: OOP and Caching Strategies. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them.",
             "rowId": "required:oop"
           },
           {
             "rule": "quality",
-            "text": "Lines that show a result or a check: 2 lines do; 3 are enough for a whole resume. A result can be a check you did, something handed over, or a number you measured."
+            "text": "Skills for this job that appear in a bullet: 4 of 7 are used in a work or project bullet."
           }
         ],
         "jdKind": "standard",
-        "summary": "Shows 6 of 9 Required items, 4 in work or projects; 2 only listed, 3 not found.",
+        "summary": "Shows 7 of 9 Required items, 4 in work or projects; 3 only listed, 2 not found.",
         "learning": {
           "items": [
             {
@@ -55126,21 +55126,21 @@
               "stage": "Foundation",
               "stageOrder": 3,
               "required": "must",
-              "status": "missing",
+              "status": "weak",
               "weight": 4,
-              "whyItMatters": "Most servers run Linux; employers check that you can work in a shell, read logs and fix a service yourself.",
+              "whyItMatters": "You list Linux, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Most servers run Linux; employers check that you can work in a shell, read logs and fix a service yourself.",
               "orderRationale": "Must-have in this job description (priority 4 of 5).",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
                 {
                   "stepNumber": 1,
-                  "title": "Learn",
-                  "action": "Learn Linux: Files, permissions and users; Processes, services and systemd; Reading logs with journalctl, grep and tail; Networking basics: ip, ss, curl; Package management and shell scripting."
+                  "title": "Show what you already did",
+                  "action": "If you have used Linux at work or in a project, add one bullet there that says what you did with it and the result. That alone moves it from \"listed\" to \"shown\"."
                 },
                 {
                   "stepNumber": 2,
-                  "title": "Build proof",
+                  "title": "If you have not used it yet",
                   "action": "Set up a Linux virtual machine, run a web server as a systemd service, break it on purpose, and write down how you found and fixed the fault from the logs."
                 },
                 {
@@ -55378,21 +55378,21 @@
                 "stage": "Foundation",
                 "stageOrder": 3,
                 "required": "must",
-                "status": "missing",
+                "status": "weak",
                 "weight": 4,
-                "whyItMatters": "Most servers run Linux; employers check that you can work in a shell, read logs and fix a service yourself.",
+                "whyItMatters": "You list Linux, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Most servers run Linux; employers check that you can work in a shell, read logs and fix a service yourself.",
                 "orderRationale": "Must-have in this job description (priority 4 of 5).",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
                 "steps": [
                   {
                     "stepNumber": 1,
-                    "title": "Learn",
-                    "action": "Learn Linux: Files, permissions and users; Processes, services and systemd; Reading logs with journalctl, grep and tail; Networking basics: ip, ss, curl; Package management and shell scripting."
+                    "title": "Show what you already did",
+                    "action": "If you have used Linux at work or in a project, add one bullet there that says what you did with it and the result. That alone moves it from \"listed\" to \"shown\"."
                   },
                   {
                     "stepNumber": 2,
-                    "title": "Build proof",
+                    "title": "If you have not used it yet",
                     "action": "Set up a Linux virtual machine, run a web server as a systemd service, break it on purpose, and write down how you found and fixed the fault from the logs."
                   },
                   {
@@ -55536,9 +55536,9 @@
         "unrecognized": [],
         "uncheckedAsks": [],
         "listedCap": {
-          "evidenced": 12,
-          "listedOnly": 15,
-          "allowance": 28,
+          "evidenced": 13,
+          "listedOnly": 16,
+          "allowance": 30,
           "uncounted": 0
         },
         "questions": [],

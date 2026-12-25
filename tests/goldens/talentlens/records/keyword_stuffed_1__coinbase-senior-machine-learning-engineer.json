@@ -1,7 +1,7 @@
 {
   "resumeId": "keyword_stuffed_1",
   "roleId": "coinbase-senior-machine-learning-engineer",
-  "score": 9,
+  "score": 4,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -56,9 +56,9 @@
       "skills": [
         "Machine Learning"
       ],
-      "beforeScore": 9,
+      "beforeScore": 4,
       "afterScore": 18,
-      "delta": 9
+      "delta": 14
     },
     {
       "skills": [

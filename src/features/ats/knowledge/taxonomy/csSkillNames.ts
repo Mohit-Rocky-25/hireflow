@@ -23,6 +23,7 @@ export const CS_SKILL_NAMES: Readonly<Record<string, readonly string[]>> = {
   contract_testing: ['Contract Tests'],
   performance_testing: ['J Meter'],
   junit: ['J Unit'],
+  application_security: ['SQL Injection', 'SQL Injections'],
   // One-word names people write as two; the everyday ones are checked by riskyNames.ts.
   playwright: ['Play Wright'],
   firebase: ['Fire Base', 'Fire Store'],
@@ -47,3 +48,22 @@ export const CS_SKILL_NAMES: Readonly<Record<string, readonly string[]>> = {
   deep_learning: ['DL'],
   llms: ['LLM', 'Gen AI'],
 };
+
+/**
+ * A longer name read as one skill that plainly names another: "AWS Lambda" is serverless and it is AWS.
+ * Only names that cannot mean anything else: "React Native" is not React, "Oracle Cloud" is not the Oracle database.
+ */
+export const NAMES_INSIDE: ReadonlyArray<readonly [RegExp, string]> = [
+  [/\baws\b/i, 'aws'],
+  [/\bazure\b/i, 'azure'],
+  [/\bfirebase\b/i, 'firebase'],
+  [/\blinux\b/i, 'linux'],
+  [/\b(?:django|drf)\b/i, 'django'],
+  [/\bspark\s+sql\b/i, 'sql'],
+  [/\breact[\s-]query\b/i, 'react'],
+  [/^apex\b/i, 'apex'],
+  [/\babap\b/i, 'abap'],
+  [/\bsplunk\b/i, 'splunk'],
+  [/^asp\.net\b/i, 'aspnet_core'],
+  [/^github\b/i, 'github'],
+];

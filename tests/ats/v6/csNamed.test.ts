@@ -65,6 +65,13 @@ describe('nothing is guessed', () => {
     expect(levelOf(v6, ['python'])).toBe('project');
     expect(levelOf(v6, ['sql'])).toBe('project');
   });
+  it.each([['AWS Lambda', 'AWS', 'aws'], ['Linux Internals', 'Linux', 'linux'], ['Django REST Framework', 'Django', 'django'], ['Firebase Cloud Messaging', 'Firebase', 'firebase']])('"%s" names %s', (written, asked, id) => {
+    expect(levelOf(scan(person({ skills: `Git, ${written}, Java` }), POST([asked])), [id])).toBe('listed');
+  });
+  it('"React Native" is not React, and finding an SQL injection is not SQL', () => {
+    expect(levelOf(scan(person({ skills: 'React Native, Git' }), 'Frontend Developer\nRequirements:\n- React\n- Java\n- Git'), ['react'])).toBe('missing');
+    expect(levelOf(scan(person({ projects: 'Site scanner\n- Found an SQL injection in the department page and reported it' }), 'Developer\nRequirements:\n- SQL\n- Java\n- Git'), ['sql'])).toBe('missing');
+  });
   it('the AI can point at a line but never raises a level', () => {
     const r = person({ projects: 'Records\n- Restored the nightly copy after the disk died and lost only half a day of notes' });
     const line = 'Restored the nightly copy after the disk died and lost only half a day of notes';
@@ -92,6 +99,8 @@ describe('points', () => {
     const rows = Array.from({ length: 4 }, () => ({ tag: 'required', level: 'listed' }) as never);
     expect(fitFromLevels(rows, V6_PARAMS, 0)).toBe(15);
     expect(fitFromLevels(rows, V6_PARAMS, 4)).toBe(35);
+    // A stuffed list keeps its old rule: nothing past the cap.
+    expect(fitFromLevels(rows, { ...V6_PARAMS, thetaPastCap: 0 }, 0)).toBe(0);
   });
 });
 

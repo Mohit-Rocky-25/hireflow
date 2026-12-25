@@ -40,6 +40,8 @@ export interface V6Params {
    * 26 Dec 2026: naming a skill always earns something, never nothing).
    */
   thetaLearning: number;
+  /** Set to 0 for a stuffed list (stuffedListMin): there the skills past the cap still earn nothing. Else thetaLearning. */
+  thetaPastCap?: number;
   /**
    * Listed-only cap (owner decision, 16 Dec 2026): at most
    * listedAllowanceBase + listedAllowancePerEvidenced x (skills the resume shows in work or project

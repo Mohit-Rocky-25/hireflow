@@ -274,7 +274,7 @@ export function buildRoasterReportV6(given: BuildReportInput): RoasterReportV6 {
   const lines = tagJdLines(input.jd.specification);
   const yearsReading = readYearsAsk(input.jdText, lines);
   const fresherRole = yearsReading.fresherRole;
-  const p = paramsForRole(input.params ?? V6_PARAMS, fresherRole);
+  const roleParams = paramsForRole(input.params ?? V6_PARAMS, fresherRole);
   const resumeLines = readResumeLines(input.sections ?? []);
   const experience = readExperience(resumeLines, input.today ?? new Date());
   const mentionIndex = indexResumeMentions(input.sections ?? []);
@@ -282,6 +282,9 @@ export function buildRoasterReportV6(given: BuildReportInput): RoasterReportV6 {
     mentionIndex,
     input.skillResults.some((r) => PROFESSIONAL_SKILL_IDS.has(r.skillId))
   );
+  // Thirty skills listed and none of them used anywhere: naming more of them must not add up to a score.
+  const stuffed = profile.evidenced === 0 && profile.listedOnly >= roleParams.stuffedListMin;
+  const p: V6Params = stuffed ? { ...roleParams, thetaPastCap: 0 } : roleParams;
   const allowance = listedAllowanceFor(profile.evidenced, p, profile.listedOnly);
   const askedIds = input.skillResults.flatMap((r) => [r.skillId, ...(r.orAlternatives ?? [])]);
   const computerScience = isCsPost(askedIds, input.jd.roleTitle ?? '');
@@ -317,7 +320,7 @@ export function buildRoasterReportV6(given: BuildReportInput): RoasterReportV6 {
     if (r.level !== 'listed' || counted.has(i)) return;
     uncounted++;
     r.listedUncounted = true;
-    r.fix = `Only listed, and past the ${allowance} listed-only skill${allowance === 1 ? '' : 's'} that count${allowance === 1 ? 's' : ''} in full for this resume, so it earns a small part. Add one work or project bullet that shows where you used ${r.label}.`;
+    r.fix = `Only listed, and past the ${allowance} listed-only skill${allowance === 1 ? '' : 's'} that count${allowance === 1 ? 's' : ''} in full for this resume, so ${stuffed ? 'it earns nothing yet' : 'it earns a small part'}. Add one work or project bullet that shows where you used ${r.label}.`;
   });
   const listedCap: ListedCap = { evidenced: profile.evidenced, listedOnly: profile.listedOnly, allowance, uncounted };
   const unrecognized = findUnrecognizedTerms(lines, rows, input.resumeText);
@@ -360,9 +363,9 @@ export function buildRoasterReportV6(given: BuildReportInput): RoasterReportV6 {
     limits.push(
       `Your resume names ${listedCap.listedOnly} skills only in lists and shows ${listedCap.evidenced} in work or project lines, ` +
         (allowance === p.stuffedListAllowance
-          ? `so only one listed-only skill counts in full here until a bullet shows some of them; the rest earn a small part. `
+          ? `so only one listed-only skill counts in full here until a bullet shows some of them. `
           : `so only ${allowance} listed-only skills count in full here (${p.listedAllowanceBase}, plus ${p.listedAllowancePerEvidenced} for each skill a bullet shows). `) +
-        `${listedCap.uncounted} more earn a small part until a bullet shows where you used them.`
+        `${listedCap.uncounted} more ${stuffed ? 'count once a bullet shows where you used them' : 'earn a small part until a bullet shows where you used them'}.`
     );
   }
   if (!computerScience && input.skillResults.length > 0) limits.push('This does not read as a computer science post. HireFlow is built for computer science jobs, so treat this score as a rough guide.');

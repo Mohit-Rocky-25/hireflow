@@ -21,6 +21,7 @@ import { usedThoughOnlyListed } from './corroborate';
 import { bestClueLine, CLUES_WHEN_LISTED, CLUES_WHEN_UNNAMED } from './clues';
 import { SHOWN_BY } from '../knowledge/taxonomy/engineeringPack';
 import { SKILL_BY_ID } from '../knowledge/taxonomy';
+import { NAMES_INSIDE } from '../knowledge/taxonomy/csSkillNames';
 import { askAbout } from './questions';
 import { isCsPost, isCsSkill } from './csPost';
 import { LEARNING_LABEL, namedLevel } from './named';
@@ -102,9 +103,12 @@ export function indexResumeMentions(sections: ParsedSection[]): Map<string, Dire
     const courseTitle = (type === 'course' || type === 'industrial_training' || type === 'visit') && COURSE_TITLE.test(line) && (!saysWhatWasDone(line) || line.split(/\s+/).length <= COURSE_TITLE_WORDS);
     const claimOnly = Boolean(project?.claimOnly(line)) && !bareList;
     if (kind !== 'listed' && !bareList && !claimOnly && !doneByOthers(line, 0, line.length)) done.push({ section: place, line, ...(project ? { depth: project.level } : {}) });
-    // "Apex triggers" is read as Salesforce development, and it names Apex as well.
-    const apex = found.find((m) => m.skill.id === 'salesforce_development' && /^apex\b/i.test(line.slice(m.start, m.end)));
-    if (apex && !found.some((m) => m.skill.id === 'apex')) found.push({ ...apex, skill: SKILL_BY_ID.get('apex')! });
+    // "AWS Lambda" is read as serverless, "Apex triggers" as Salesforce development: each names the other skill too.
+    for (const m of [...found]) {
+      for (const [inside, id] of NAMES_INSIDE) {
+        if (m.skill.id !== id && inside.test(line.slice(m.start, m.end)) && !found.some((x) => x.skill.id === id)) found.push({ ...m, skill: SKILL_BY_ID.get(id)! });
+      }
+    }
     for (const m of found) {
       const into = m.uncertain ? unclear : out;
       const list = into.get(m.skill.id) ?? [];

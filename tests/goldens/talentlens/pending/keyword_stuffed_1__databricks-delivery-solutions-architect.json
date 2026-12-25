@@ -1,7 +1,7 @@
 {
   "resumeId": "keyword_stuffed_1",
   "roleId": "databricks-delivery-solutions-architect",
-  "score": 17,
+  "score": 12,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -44,9 +44,9 @@
       "skills": [
         "System Design"
       ],
-      "beforeScore": 17,
+      "beforeScore": 12,
       "afterScore": 23,
-      "delta": 6
+      "delta": 11
     }
   ],
   "first3Rewrites": [

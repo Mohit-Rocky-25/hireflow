@@ -1,7 +1,7 @@
 {
   "resumeId": "keyword_stuffed_1",
   "roleId": "google-software-engineer-l3",
-  "score": 15,
+  "score": 9,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -50,9 +50,9 @@
       "skills": [
         "DSA"
       ],
-      "beforeScore": 15,
+      "beforeScore": 9,
       "afterScore": 47,
-      "delta": 32
+      "delta": 38
     }
   ],
   "first3Rewrites": [

@@ -96,7 +96,7 @@ export function fitFromLevels(
 ): number | null {
   const w = tagWeights(p);
   const counted = Number.isFinite(listedAllowance) ? countedListedRows(rows, listedAllowance, p) : null;
-  const credit = (r: LevelRow, i: number) => (r.level === 'listed' && counted && !counted.has(i) ? p.thetaLearning : rowCredit(r, p));
+  const credit = (r: LevelRow, i: number) => (r.level === 'listed' && counted && !counted.has(i) ? (p.thetaPastCap ?? p.thetaLearning) : rowCredit(r, p));
   let num = 0;
   let den = 0;
   for (const tag of ['required', 'preferred', 'duties'] as ScoredTag[]) {
