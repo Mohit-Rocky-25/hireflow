@@ -18615,7 +18615,7 @@
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
             "fitStatus": "Potential fit with evidence gaps · Grade C · Required shown 6/10",
-            "score": 40
+            "score": 39
           }
         ],
         "strongestEvidence": [
@@ -19395,9 +19395,9 @@
         "modelVersion": "6.1.0-start",
         "calibrated": false,
         "fit": {
-          "value": 40,
-          "low": 40,
-          "high": 44,
+          "value": 39,
+          "low": 39,
+          "high": 42,
           "grade": "C",
           "notEligible": false,
           "withheld": false,
@@ -19426,7 +19426,7 @@
           },
           "duties": {
             "work": 0,
-            "project": 1,
+            "project": 0,
             "listed": 0,
             "missing": 3,
             "contradicted": 0
@@ -19674,22 +19674,6 @@
             "unsure": false,
             "advice": [],
             "fix": "Not found in your resume. If you have used Zustand, mention it; it helps but is not required."
-          },
-          {
-            "id": "duties:web_vitals",
-            "tag": "duties",
-            "jdQuote": "- Optimize web vitals (LCP, FID, CLS) and bundle size.",
-            "skillIds": [
-              "web_vitals"
-            ],
-            "label": "Web Vitals",
-            "level": "project",
-            "resumeQuote": "Automated client-side performance audits achieving 100/100 Lighthouse score with zero external telemetry.",
-            "source": "rules",
-            "projectDepth": 0.502203274800906,
-            "unsure": false,
-            "advice": [],
-            "fix": null
           }
         ],
         "qualityChecks": [
@@ -19773,7 +19757,7 @@
             "label": "Skills for this job that appear in a bullet",
             "kind": "ratio",
             "score": 1,
-            "detail": "7 of 7 are used in a work or project bullet.",
+            "detail": "6 of 6 are used in a work or project bullet.",
             "examples": []
           },
           {

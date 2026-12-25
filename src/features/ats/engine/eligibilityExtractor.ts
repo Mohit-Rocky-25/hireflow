@@ -41,7 +41,9 @@ export interface EligibilityInput {
  * "be" and "me" are English words before they are degrees: only "B.E.", "BE" and "M.E.", "ME" are kept,
  * so "What you'll be doing" is never read as an engineering degree.
  */
-const maskEverydayDegrees = (l: string) => l.replace(/\b(?:be|Be|me|Me)\b(?!\.\s?[a-z]?\b\.)/g, '__');
+// Everyday words that look like a degree: "be"/"me" (B.E./M.E.), and, found by the live re-test of
+// 25 Dec 2026, the month "March" (M.Arch), "bed" (B.Ed) and "med" (M.Ed). Written with a dot they still count.
+const maskEverydayDegrees = (l: string) => l.replace(/\b(?:be|Be|me|Me)\b(?!\.\s?[a-z]?\b\.)/g, '__').replace(/\b(?:march|bed|med)\b/gi, '__');
 
 const lines = (t: string) => t.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
 const findLine = (all: string[], re: RegExp) => all.find((l) => re.test(l)) ?? null;
@@ -164,7 +166,11 @@ export function extractEligibility(input: EligibilityInput): EligibilityCheck[] 
   }
 
   // Degree
-  const degreeLine = jd.find((l) => JD_DEGREE_CUE.test(maskEverydayDegrees(l)) && !NOT_A_DEGREE_LINE.test(l) && l.length <= MAX_DEGREE_LINE) ?? null;
+  // The line that names a degree ("B.Tech / B.Sc / B.Com in any discipline") wins over one that only says
+  // "graduate", such as the job title "Data Analyst - Graduate Hire (2026 batch)".
+  const degreeLines = jd.filter((l) => JD_DEGREE_CUE.test(maskEverydayDegrees(l)) && !NOT_A_DEGREE_LINE.test(l) && l.length <= MAX_DEGREE_LINE);
+  const namesDegree = (l: string) => DEGREE_PATTERNS.some((d) => d.re.test(maskEverydayDegrees(l).replace(/\b(?:graduat(?:e|ion)|undergraduate)\b/gi, '__')));
+  const degreeLine = degreeLines.find(namesDegree) ?? degreeLines.find((l) => l !== jd[0]) ?? degreeLines[0] ?? null;
   const accepted = degreeLine ? lowestAcceptedDegree(degreeLine) : null;
   if (degreeLine && accepted) {
     const have = highestDegree(resumeText);

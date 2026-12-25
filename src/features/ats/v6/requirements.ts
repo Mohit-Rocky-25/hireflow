@@ -143,6 +143,8 @@ const SAME_SKILL: ReadonlyArray<ReadonlySet<string>> = [
   new Set(['etl', 'etl_pipelines']),
   new Set(['linux', 'linux_cli', 'linux_sysadmin']),
   new Set(['application_security', 'owasp_appsec']),
+  // "Web performance: Core Web Vitals, bundle size" is one ask; the two skills share their aliases.
+  new Set(['web_performance', 'web_vitals']),
 ];
 
 function sameNeed(a: RequirementRow, b: RequirementRow): boolean {
@@ -297,6 +299,26 @@ export function buildRequirementRows(
     }
     return false;
   });
+
+  // "State management with Redux, Zustand or similar": the wider skill and the tools that show it, on one
+  // line, are one ask that any of them meets (live re-test of 25 Dec 2026: three must-have rows before).
+  // Only when the line gives the tools as examples or choices: "Feature Engineering, AWS and Machine
+  // Learning" lists separate asks and keeps its rows.
+  const TOOLS_AS_EXAMPLES = /\b(?:or|such\s+as|e\.?\s?g\.?|like|including)\b|[(/]/i;
+  for (const parent of merged.filter((r) => r.skillIds.length === 1 && (USED_THROUGH[r.skillIds[0]]?.length ?? 0) > 0 && TOOLS_AS_EXAMPLES.test(r.jdQuote))) {
+    const tools = USED_THROUGH[parent.skillIds[0]];
+    // A kid is one tool row ("Redux") or an either/or row of tools ("Redux or Zustand").
+    const kids = merged.filter((r) => r !== parent && r.tag === parent.tag && r.jdQuote === parent.jdQuote && r.skillIds.every((id) => tools.includes(id)));
+    if (kids.length === 0) continue;
+    const best = [parent, ...kids].reduce((a, b) => (RANKS[b.level] > RANKS[a.level] ? b : a));
+    const kidLabels = kids.flatMap((k) => (k.options?.length === k.skillIds.length ? k.options : [k.label]));
+    Object.assign(parent, {
+      skillIds: [parent.skillIds[0], ...kids.flatMap((k) => k.skillIds)],
+      options: [parent.label, ...kidLabels],
+      ...(best === parent ? {} : { level: best.level, projectDepth: best.projectDepth, resumeQuote: best.resumeQuote, source: best.source, unsure: best.unsure, ask: best.ask, advice: best.advice, fix: fixFor(best.level, parent.tag, parent.label) }),
+    });
+    for (const k of kids) merged.splice(merged.indexOf(k), 1);
+  }
 
   const tagOrder: Record<ScoredTag, number> = { required: 0, preferred: 1, duties: 2 };
   // "ETL" and "ETL pipelines", "Linux" and "Linux command line", or two either/or lines answered by the
