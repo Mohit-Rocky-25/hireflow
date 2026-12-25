@@ -16,7 +16,7 @@ import { buildQuickSummary } from '../../features/suite/engine/quickSummary';
 import { SimulationFacts } from '../../features/suite/engine/simulateFix';
 import type { ApplicationGuidance, QuickRoastProjection } from '../../features/ats/engine/types';
 import { ScoreHeader } from '../../features/ats/components/ScoreHeader';
-import { V6ChangesPanel, V6FitHeader, V6FixFirst, V6LevelBreakdown, V6Questions, V6RequirementTable } from '../../features/ats/components/v6/V6Report';
+import { V6ChangesPanel, V6FirstLook, V6FitHeader, V6FixFirst, V6LevelBreakdown, V6PostTerms, V6Questions, V6RequirementTable } from '../../features/ats/components/v6/V6Report';
 import { RoasterNotices } from '../../features/ats/components/v6/RoasterNotices';
 import { NOT_SCORED, fitScoreText, fitWithheld, provisionalText, rangeText } from '../../features/ats/v6/labels';
 import { tagIndex } from '../../features/ats/v6/learning';
@@ -228,6 +228,8 @@ export default function ResumeReport(props: ResumeReportProps) {
                         onRescanWithAi={retryWithAi}
                         variant="classic"
                       />
+                      <V6FirstLook report={v6} variant="classic" />
+                      <V6PostTerms report={v6} variant="classic" />
                       <AuditTab result={engineResult} />
                       <More title="Checks for freshers">
                         <FresherChecksPanel resumeText={resumeText} />
@@ -721,7 +723,11 @@ export default function ResumeReport(props: ResumeReportProps) {
 
                 {/* Layout Section B: Fix These First */}
                 {v6 ? (
-                  <V6FixFirst report={v6} variant="classic" />
+                  <div className="space-y-6 mb-6">
+                    <V6FixFirst report={v6} variant="classic" />
+                    <V6FirstLook report={v6} variant="classic" />
+                    <V6PostTerms report={v6} variant="classic" />
+                  </div>
                 ) : (
                   <FixTheseFirst
                     items={engineResult.fixFirst}
