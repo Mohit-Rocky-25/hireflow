@@ -158,3 +158,83 @@ export function unreadRequiredItems(lines: TaggedLine[], rows: RequirementRow[])
     .map((l) => l.text.replace(/^[\s\-*\u2022\u25AA\u25CF\u25E6]+/, '').replace(/[.;,]+$/, '').trim())
     .filter((t) => t.length > 2 && t.split(/\s+/).length <= MAX_NAMED_SKILL_WORDS && !SOFT_REQUIREMENT.test(t));
 }
+
+/** A Required or Preferred line of the post that HireFlow could not turn into a skill row. */
+export interface UncheckedAsk {
+  /** The post's line, with its bullet and end punctuation removed. */
+  text: string;
+  tag: 'required' | 'preferred';
+  /** A trait an interview judges (communication, ownership): no resume line proves it. */
+  soft: boolean;
+  /** The resume line that shares the most specific words with the ask, or null. A hint, never scored. */
+  resumeQuote: string | null;
+}
+
+const MAX_UNCHECKED = 15;
+const MIN_ASK_WORDS = 2;
+const MAX_ASK_WORDS = 40;
+/** Words that say nothing about what is asked, so a shared one is no sign the resume shows it. */
+const ASK_FILLER = new Set(
+  'about ability able also basic being both build building candidate clear deep develop developing development familiar familiarity good great have having hands high highly ideally including knowledge level more must need nice plus preferred proven related relevant required skill skills solid strong team their them these this understand understanding using very well what will with within work working would year years your experience experienced excellent advantage advanced other such least minimum demonstrated domain field industry area areas'.split(' ')
+);
+
+/** How an ask opens when the post has no heading to say so: "Experience in", "Knowledge of", "3+ years". */
+const ASK_SHAPE =
+  /^(?:\d+\s*\+?\s*(?:-|to|–)?\s*\d*\s*(?:years?|yrs?)|(?:proven\s+|previous\s+|prior\s+|commercial\s+|practical\s+|hands[\s-]*on\s+)?(?:experience|expertise|background)|knowledge|understanding|familiar\w*|proficien\w*|ability|able\s+to|strong|good|solid|excellent|deep|working\s+knowledge|basic|degree|bachelor|master|must|should|you\s+(?:have|are|know|can)|have\s+|be\s+(?:familiar|able|comfortable|fluent)|fluent|english|certif\w*)\b/i;
+/** Words that make a line a term of the job, a benefit or a note to applicants, not an ask. */
+const NOT_ASK =
+  /\b(?:remote(?:ly)?|wfh|work\s+from|office|salary|compensation|contract|full[\s-]*time|part[\s-]*time|insurance|vacation|holidays?|paid|sick\s+leave|send\s+(?:your|us|me)|apply|welcome\s+to|we\s+(?:are|offer|provide|will|have)|our\s+(?:team|company|client)|the\s+project\s+(?:is|operates)|millions\s+of|from\s+anywhere|in\s+an\s+atmosphere)\b/i;
+
+function askWords(text: string): string[] {
+  // Words of four letters or more; shorter tool names (SQL, AWS) count through the tool check.
+  return (text.toLowerCase().match(/[a-z][a-z0-9+#.]{3,}/g) ?? []).filter((w) => !ASK_FILLER.has(w));
+}
+
+/** The resume line sharing the most specific words with the ask: two or more words, or one tool-shaped name. */
+function closestResumeLine(ask: string, resumeLines: string[]): string | null {
+  const want = new Set(askWords(ask));
+  const tools = new Set([...ask.matchAll(TOKEN)].map((m) => m[0]).filter((t) => looksLikeToolName(t) && !NOT_SKILLS.has(t.toLowerCase())).map((t) => t.toLowerCase()));
+  if (want.size === 0) return null;
+  let best: { line: string; score: number } | null = null;
+  for (const line of resumeLines) {
+    const have = new Set(askWords(line));
+    let shared = 0;
+    let toolHit = false;
+    for (const w of want) if (have.has(w)) { shared++; if (tools.has(w)) toolHit = true; }
+    for (const t of tools) if (!want.has(t) && appearsInText(t, line)) toolHit = true;
+    // Two shared words, one tool name, or the one specific word of a short ask ("chatbots").
+    if (shared < Math.min(2, want.size) && !toolHit) continue;
+    if (!best || shared > best.score) best = { line, score: shared };
+  }
+  return best?.line ?? null;
+}
+
+/**
+ * Every Required or Preferred line the rules read no skill from: domain experience ("payments"),
+ * tools HireFlow does not know, traits. They are not scored, but the person sees each ask and the
+ * resume line that may answer it, instead of the ask quietly dropping out of the report.
+ */
+export function uncheckedAsks(lines: TaggedLine[], rows: RequirementRow[], resumeText: string): UncheckedAsk[] {
+  const read = new Set(rows.map((r) => r.jdQuote));
+  const resumeLines = resumeText.split(/\r?\n/).map((l) => l.replace(/^[\s\-*\u2022\u25AA\u25CF\u25E6]+/, '').trim()).filter((l) => l.length > 3);
+  const out: UncheckedAsk[] = [];
+  const seen = new Set<string>();
+  for (const l of lines) {
+    if (l.tag !== 'required' && l.tag !== 'preferred') continue;
+    if (l.skillIds.length > 0 || read.has(l.text) || classifyJdHeader(l.text)) continue;
+    const text = l.text.replace(/^[\s\-*\u2022\u25AA\u25CF\u25E6\u2014\u2013]+/, '').replace(/[.;,:]+$/, '').trim();
+    const words = text.split(/\s+/).length;
+    // A heading-like stub ("Requirements", "Nice to have") or a whole paragraph is not one ask.
+    if (words < MIN_ASK_WORDS || words > MAX_ASK_WORDS || /:[\s*_]*$/.test(l.text.trim())) continue;
+    // Under a requirements or nice-to-have heading every line is an ask; elsewhere only a line shaped like one.
+    const underAskHeading = l.fromHeading && (l.section === 'requirements' || l.section === 'nice');
+    if (NOT_ASK.test(text) || (!underAskHeading && !ASK_SHAPE.test(text))) continue;
+    const key = text.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const soft = SOFT_REQUIREMENT.test(text) && askWords(text).length <= 4;
+    out.push({ text, tag: l.tag, soft, resumeQuote: soft ? null : closestResumeLine(text, resumeLines) });
+    if (out.length >= MAX_UNCHECKED) break;
+  }
+  return out;
+}

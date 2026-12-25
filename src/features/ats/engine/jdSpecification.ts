@@ -27,7 +27,7 @@ export type JdSectionKind = 'title' | 'context' | 'responsibilities' | 'requirem
 const HEADER_PATTERNS: Array<{ kind: JdSectionKind; re: RegExp }> = [
   {
     kind: 'skip',
-    re: /^(?:benefits?|perks?(?:\s*(?:&|and)\s*benefits?)?|what\s+we\s+offer|why\s+(?:join|work\s+with)\s+(?:us|[a-z0-9 .&-]+)|compensation(?:\s*(?:&|and)\s*benefits?)?|salary|ctc|equal\s+opportunity|eeo(?:\s+statement)?|diversity(?:\s*(?:&|and)\s*inclusion)?|how\s+to\s+apply|(?:hiring|interview|selection)\s+process|application\s+process|life\s+at\s+[a-z0-9 .&-]+|our\s+(?:values|culture)|disclaimer)\b/i,
+    re: /^(?:benefits?|perks?(?:\s*(?:&|and)\s*benefits?)?|(?:what\s+)?we\s+offer(?:\s+you)?|our\s+offer|(?:the\s+)?company\s+offers|recruit(?:ing|ment)\s+(?:process|stages|steps)|why\s+(?:join|work\s+with)\s+(?:us|[a-z0-9 .&-]+)|compensation(?:\s*(?:&|and)\s*benefits?)?|salary|ctc|equal\s+opportunity|eeo(?:\s+statement)?|diversity(?:\s*(?:&|and)\s*inclusion)?|how\s+to\s+apply|(?:hiring|interview|selection)\s+process|application\s+process|life\s+at\s+[a-z0-9 .&-]+|our\s+(?:values|culture)|disclaimer)\b/i,
   },
   {
     // "About the role / this job" describes the work itself, so it is read like responsibilities
@@ -36,20 +36,27 @@ const HEADER_PATTERNS: Array<{ kind: JdSectionKind; re: RegExp }> = [
   },
   {
     kind: 'context',
-    re: /^(?:about(?:\s+(?:us|the\s+(?:company|team|organi[sz]ation)|[a-z0-9 .&-]{1,40}))?|who\s+we\s+are|company\s+(?:overview|profile|description)|our\s+(?:story|mission|company|team)|the\s+team|team\s+overview|overview)\b/i,
+    re: /^(?:project\s+description|(?:about\s+)?the\s+project|about(?:\s+(?:us|the\s+(?:company|team|organi[sz]ation)|[a-z0-9 .&-]{1,40}))?|who\s+we\s+are|company\s+(?:overview|profile|description)|our\s+(?:story|mission|company|team)|the\s+team|team\s+overview|overview)\b/i,
   },
   {
     kind: 'nice',
-    re: /^(?:nice[\s-]*to[\s-]*have(?:s)?|good[\s-]*to[\s-]*have(?:s)?|preferred(?:\s+(?:qualifications?|skills?|experience))?|bonus(?:\s+points?)?|desired(?:\s+skills?)?|desirable|plus(?:es)?|additional\s+(?:skills?|qualifications?)|it\s+would\s+be\s+great\s+if)\b/i,
+    re: /^(?:nice[\s-]*to[\s-]*have(?:s)?(?:\s+skills?)?|(?:will|would|it\s+will|it\s+would)\s+be\s+(?:a\s+)?(?:plus|advantage|an\s+advantage|great|beneficial)|(?:is\s+)?a\s+plus|good[\s-]*to[\s-]*have(?:s)?|preferred(?:\s+(?:qualifications?|skills?|experience))?|bonus(?:\s+points?)?|desired(?:\s+skills?)?|desirable|plus(?:es)?|additional\s+(?:skills?|qualifications?)|it\s+would\s+be\s+great\s+if)\b/i,
   },
   {
     kind: 'requirements',
-    re: /^(?:requirements?|qualifications?|(?:basic|minimum|required|key)\s+(?:qualifications?|requirements?|skills?)|skills?(?:\s+(?:required|needed|&\s*experience))?|must[\s-]*have(?:s)?|mandatory(?:\s+skills?)?|what\s+(?:we(?:'|’)?re|we\s+are)\s+looking\s+for|who\s+you\s+are|you\s+(?:have|bring|should\s+have)|what\s+you(?:'|’)?ll\s+(?:need|bring)|eligibility(?:\s+criteria)?|technical\s+(?:skills?|requirements?|qualifications?)|must[\s-]*have\s+skills?|skills?\s*(?:&|and)\s*qualifications?|desired\s+profile|candidate\s+profile)\b/i,
+    re: /^(?:requirements?|qualifications?|your\s+(?:profile|background|skills)|(?:basic|minimum|required|key)\s+(?:qualifications?|requirements?|skills?)|skills?(?:\s+(?:required|needed|&\s*experience))?|must[\s-]*have(?:s)?|mandatory(?:\s+skills?)?|what\s+(?:we(?:'|’)?re|we\s+are)\s+looking\s+for|who\s+you\s+are|you\s+(?:have|bring|should\s+have)|what\s+you(?:'|’)?ll\s+(?:need|bring)|eligibility(?:\s+criteria)?|technical\s+(?:skills?|requirements?|qualifications?)|must[\s-]*have\s+skills?|skills?\s*(?:&|and)\s*qualifications?|desired\s+profile|candidate\s+profile)\b/i,
   },
   {
     kind: 'responsibilities',
-    re: /^(?:(?:key\s+|job\s+|your\s+|role\s*(?:&|and)\s*)?responsibilities|what\s+you(?:'|’)?ll\s+do|what\s+you\s+will\s+do|the\s+role|role\s+(?:overview|description|summary)|job\s+description|day[\s-]+to[\s-]+day|in\s+this\s+role)\b/i,
+    re: /^(?:(?:key\s+|job\s+|your\s+|main\s+|role\s*(?:&|and)\s*)?responsibilities|what\s+you(?:'|’)?ll\s+do|what\s+you\s+will\s+do|the\s+role|role\s+(?:overview|description|summary)|job\s+description|day[\s-]+to[\s-]+day|in\s+this\s+role)\b/i,
   },
+  // Russian headings in posts from Ukrainian job boards. JavaScript's \b does not see Cyrillic
+  // letters as word characters, so these end on a look-ahead instead.
+  { kind: 'skip', re: /^(?:что\s+)?(?:мы\s+)?предлагаем(?![а-яё])/i },
+  { kind: 'nice', re: /^(?:будет\s+плюсом|желательно|плюсом\s+будет)(?![а-яё])/i },
+  { kind: 'requirements', re: /^(?:требования|необходимые\s+навыки|что\s+мы\s+ждем)(?![а-яё])/i },
+  { kind: 'responsibilities', re: /^(?:обязанности|задачи)(?![а-яё])/i },
+  { kind: 'context', re: /^(?:о\s+проекте|описание\s+проекта|о\s+компании)(?![а-яё])/i },
 ];
 
 /**

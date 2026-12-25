@@ -17,6 +17,8 @@ export interface TaggedLine {
   skillIds: string[];
   /** The line sat under a recognised heading (not guessed). */
   fromHeading: boolean;
+  /** The post section the line sits in, as read from its headings. */
+  section?: string;
 }
 
 type SpecLine = NonNullable<JdAnalysis['specification']>[number];
@@ -56,6 +58,7 @@ export function tagJdLines(specification: JdAnalysis['specification']): TaggedLi
       tag,
       skillIds: tag === 'eligibility' && isDegreeLine ? [] : [...line.mappedSkillIds],
       fromHeading: headingSeen || line.section === 'title' || line.section === 'context' || line.section === 'skip',
+      section: line.section,
     };
   });
 }
