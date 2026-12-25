@@ -34,8 +34,11 @@ export const AI_PIPELINE = {
    * rule rows, duty lines the AI read may be added too. maxLineReuse: how many AI-read rows one resume
    * line may back. maxWordFree: AI links with no word in common, each worth "project" at most.
    */
-  maxAiRows: 12,
-  maxAiRowsWhenRulesRead: 6,
+  // Owner decision, 25 Dec 2026: the AI reads the whole post. Every requirement line it reads that the rules
+  // did not gets its own row, as many as the post lists, so the cap no longer drops to 6 when the rules read
+  // some rows. 15 matches the most post asks the report lists (v6/unrecognized.ts, uncheckedAsks).
+  maxAiRows: 15,
+  maxAiRowsWhenRulesRead: 15,
   fewRuleRows: 6,
   maxLineReuse: 3,
   maxWordFree: 10,
