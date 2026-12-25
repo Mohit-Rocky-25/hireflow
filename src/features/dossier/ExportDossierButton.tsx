@@ -6,6 +6,31 @@ import type { AtsEngineResult } from '@/features/ats/engine/types';
 import type { DossierFormat } from './exportDossier';
 import { Download, FileText, Loader2, ChevronDown, Check, FileCode, FileSpreadsheet, File } from 'lucide-react';
 
+// A page left open while a new version goes live still points at the old download code, which the new
+// version no longer serves, so a click then loads nothing in any format (owner report, 25 Dec 2026).
+// The download code is fetched quietly once the report is on screen, so a later click does not need the network.
+let warmed: Promise<unknown> | null = null;
+export function warmExport(): Promise<unknown> {
+  warmed ??= Promise.all([
+    import('./exportDossier'),
+    import('./roasterDoc/build'),
+    import('./roasterDoc/text'),
+    import('./roasterDoc/pdf'),
+    import('./roasterDoc/fonts'),
+  ]).catch(() => {
+    warmed = null;
+  });
+  return warmed;
+}
+const WARM_AFTER_MS = 1500;
+
+/** The browser could not load a piece of the app: the site was updated after this page opened. */
+export const isStaleCode = (err: unknown): boolean =>
+  /Failed to fetch dynamically imported module|Importing a module script failed|error loading dynamically imported module|Unable to preload|ChunkLoadError|Loading chunk/i.test(
+    err instanceof Error ? err.message : String(err)
+  );
+export const STALE_CODE_MESSAGE = 'HireFlow was updated while this page was open, so the download could not start. Reload the page and download again. Your scan is saved in My Space.';
+
 interface ExportDossierButtonProps {
   audit: AuditEntry;
   resumeText?: string;
@@ -30,7 +55,13 @@ export const ExportDossierButton: React.FC<ExportDossierButtonProps> = ({
   const [isExporting, setIsExporting] = useState(false);
   const [lastFormat, setLastFormat] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [stale, setStale] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const t = window.setTimeout(() => void warmExport(), WARM_AFTER_MS);
+    return () => window.clearTimeout(t);
+  }, []);
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -59,6 +90,10 @@ export const ExportDossierButton: React.FC<ExportDossierButtonProps> = ({
       setTimeout(() => setLastFormat(null), 3000);
     } catch (err) {
       console.error('Failed to export dossier:', err);
+      if (isStaleCode(err)) {
+        setStale(true);
+        return;
+      }
       const msg = err instanceof Error ? err.message : 'Export failed. Please try another format.';
       setErrorMessage(msg);
       setTimeout(() => setErrorMessage(null), 6000);
@@ -109,6 +144,15 @@ export const ExportDossierButton: React.FC<ExportDossierButtonProps> = ({
           <ChevronDown className={`w-3.5 h-3.5 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
         </button>
       </div>
+
+      {stale && (
+        <div role="alert" className="absolute top-full left-0 mt-1 w-72 px-3 py-2 rounded bg-[var(--ms-surface)] border border-[var(--ms-danger)] text-[var(--ms-text)] text-xs z-50 shadow-lg space-y-2 whitespace-normal">
+          <p>{STALE_CODE_MESSAGE}</p>
+          <button type="button" onClick={() => window.location.reload()} className="px-3 py-1 rounded bg-black !text-white border border-white/25 font-bold">
+            Reload the page
+          </button>
+        </div>
+      )}
 
       {errorMessage && (
         <div className="absolute top-full left-0 mt-1 px-2.5 py-1 rounded bg-[var(--ms-surface)] border border-[var(--ms-danger)] text-[var(--ms-danger)] text-[10px] z-50 whitespace-nowrap shadow-lg">
