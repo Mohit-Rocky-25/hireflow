@@ -67,3 +67,79 @@ export function orderLearningByTag(lp: LearningPathResult, rows: RequirementRow[
     niceToHaveCount: ordered.filter((i) => tags.get(i.skillId) !== 'required').length,
   };
 }
+
+// ── One reading of the resume (evaluation of 25 Dec 2026) ──
+// The plan comes from the V5 evidence layer, which reads the resume on its own. With AI reading on it could
+// call Python "not found" while the skills table quoted the line that shows it at work. The table is the
+// report's reading, so each learning item now follows its row: shown at work or in a project, nothing to
+// learn; only listed, show what you did; not found or "not used", learn and build proof.
+
+const LEVEL_RANK: Record<RequirementRow['level'], number> = { contradicted: 0, missing: 1, listed: 2, project: 3, work: 4 };
+
+function levelIndex(rows: RequirementRow[]): Map<string, RequirementRow['level']> {
+  const out = new Map<string, RequirementRow['level']>();
+  for (const r of rows) {
+    if (r.notScored) continue;
+    for (const id of r.skillIds) {
+      const prev = out.get(id);
+      if (!prev || LEVEL_RANK[r.level] > LEVEL_RANK[prev]) out.set(id, r.level);
+    }
+  }
+  return out;
+}
+
+const listedLead = (name: string) => `You list ${name}, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. `;
+
+const ADD = 'Add it to your resume';
+
+/** The report's table says "not found": the item becomes Learn, Build proof, Add it to your resume. */
+function asMissing(i: LearningPathItem): LearningPathItem {
+  if (i.status === 'missing') return i;
+  const lead = listedLead(i.canonical);
+  const proof = i.steps.find((s) => s.title === 'If you have not used it yet' || s.title === 'Build proof');
+  const add = i.steps.find((s) => s.title === ADD);
+  const learn = { stepNumber: 1, title: 'Learn', action: i.topics?.length ? `Learn ${i.canonical}: ${i.topics.join('; ')}.` : `Learn ${i.canonical} from the free resource below.` };
+  const steps = [learn, ...(proof ? [{ ...proof, title: 'Build proof' }] : []), ...(add ? [add] : [])].map((st, n) => ({ ...st, stepNumber: n + 1 }));
+  return { ...i, status: 'missing', whyItMatters: i.whyItMatters.startsWith(lead) ? i.whyItMatters.slice(lead.length) : i.whyItMatters, steps };
+}
+
+/** The report's table says "only listed": Show what you already did, If you have not used it yet, Add it to your resume. */
+function asListed(i: LearningPathItem): LearningPathItem {
+  if (i.status === 'weak') return i;
+  const lead = listedLead(i.canonical);
+  const proof = i.steps.find((s) => s.title === 'Build proof' || s.title === 'If you have not used it yet');
+  const add = i.steps.find((s) => s.title === ADD);
+  const show = {
+    stepNumber: 1,
+    title: 'Show what you already did',
+    action: `If you have used ${i.canonical} at work or in a project, add one bullet there that says what you did with it and the result. That alone moves it from "listed" to "shown".`,
+  };
+  const steps = [show, ...(proof ? [{ ...proof, title: 'If you have not used it yet' }] : []), ...(add ? [add] : [])].map((st, n) => ({ ...st, stepNumber: n + 1 }));
+  return { ...i, status: 'weak', whyItMatters: i.whyItMatters.startsWith(lead) ? i.whyItMatters : lead + i.whyItMatters, steps };
+}
+
+export function reconcileLearning(lp: LearningPathResult, rows: RequirementRow[]): LearningPathResult {
+  const levels = levelIndex(rows);
+  const kept: LearningPathItem[] = [];
+  const noRow: LearningPathItem[] = [];
+  for (const i of lp.items) {
+    const level = levels.get(i.skillId);
+    if (!level) { noRow.push(i); continue; }
+    if (level === 'work' || level === 'project') continue;
+    kept.push(level === 'listed' ? asListed(i) : asMissing(i));
+  }
+  // A skill the post does not ask for stays only as the foundation of one it does ask for.
+  const keptIds = new Set(kept.map((i) => i.skillId));
+  const foundations = noRow.filter((i) => i.stage === 'Foundation' && i.unlocksSkills.some((id) => keptIds.has(id)));
+  const items = [...foundations, ...kept].sort((a, b) => a.stageOrder - b.stageOrder);
+  return {
+    ...lp,
+    items,
+    totalSkillsToAcquire: items.length,
+    byStage: {
+      foundation: items.filter((i) => i.stage === 'Foundation'),
+      core: items.filter((i) => i.stage === 'Core Role Skills'),
+      differentiators: items.filter((i) => i.stage === 'Differentiators'),
+    },
+  };
+}

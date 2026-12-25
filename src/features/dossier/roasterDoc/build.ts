@@ -435,7 +435,9 @@ function learningSection(r: RoasterDocInput['result'], planItems: PlanItem[]): D
   const general = (it: (typeof items)[number], t: string) => t.replace(new RegExp(`\\b${esc(it.canonical)}\\b`, 'gi'), 'the skill');
   const count = new Map<string, number>();
   for (const it of items) for (const t of new Set([...(it.topics ?? []), ...it.steps.map(stepText), ...it.evidenceOfDone, why(it)].map((x) => general(it, x)))) count.set(t, (count.get(t) ?? 0) + 1);
-  const sharedKey = (t: string) => (count.get(t) ?? 0) >= 3;
+  // Only text every skill below shares goes in the box above them; the box says "every skill", so it must be true
+  // (evaluation of 25 Dec 2026: a testing plan and a React plan were merged there for skills that used neither).
+  const sharedKey = (t: string) => items.length >= 3 && (count.get(t) ?? 0) === items.length;
   const common = (pick: (it: (typeof items)[number]) => string[]) => [...new Set(items.flatMap((it) => pick(it).map((x) => general(it, x))))].filter(sharedKey);
   const commonSteps = common((it) => it.steps.filter((x) => x.title !== 'Add it to your resume' && !(x.title === 'Learn' && (it.topics?.length ?? 0) > 0)).map(stepText));
   const commonTopics = common((it) => it.topics ?? []);
@@ -449,6 +451,13 @@ function learningSection(r: RoasterDocInput['result'], planItems: PlanItem[]): D
     if (commonDone.length) one.push(p(`Done when you can show: ${commonDone.join('; ')}.`, { tone: 'muted' }));
     blocks.push(card(...one));
   }
+  // Text every listed-only skill shares ("Show what you already did ...") is said once for that group.
+  const weak = items.filter((it) => it.status === 'weak');
+  const weakCount = new Map<string, number>();
+  for (const it of weak) for (const t of new Set(it.steps.map(stepText).map((x) => general(it, x)))) weakCount.set(t, (weakCount.get(t) ?? 0) + 1);
+  const sharedByWeak = (t: string) => weak.length >= 2 && (weakCount.get(t) ?? 0) === weak.length && !sharedKey(t);
+  const weakSteps = [...new Set(weak.flatMap((it) => it.steps.filter((x) => x.title !== 'Add it to your resume').map(stepText).map((x) => general(it, x))))].filter(sharedByWeak);
+  if (weakSteps.length) blocks.push(card(label('For each skill you list but do not show yet'), p(`Plan: ${weakSteps.join(' ')}`)));
   const firstSaid = new Map<string, string>();
   for (const st of stages) {
     blocks.push(h(`${st.title} · ${plural(st.items.length, 'skill')}`), p(st.desc, { tone: 'muted' }));
@@ -464,7 +473,7 @@ function learningSection(r: RoasterDocInput['result'], planItems: PlanItem[]): D
       };
       const own = (xs: string[]) => xs.filter((t) => !shared(t));
       const topics = own(it.topics ?? []);
-      const steps = own(it.steps.filter((x) => !(x.title === 'Learn' && (it.topics?.length ?? 0) > 0) && x.title !== 'Add it to your resume').map(stepText));
+      const steps = own(it.steps.filter((x) => !(x.title === 'Learn' && (it.topics?.length ?? 0) > 0) && x.title !== 'Add it to your resume').map(stepText)).filter((t) => !(it.status === 'weak' && sharedByWeak(general(it, t))));
       const doneWhen = own(it.evidenceOfDone);
       const one: Block[] = [];
       // Compact on paper: each list reads as one line, so a skill takes a few lines, not a page.
