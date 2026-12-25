@@ -15,7 +15,9 @@ Owner decision, 22 Dec 2026. `src/features/ats/v6/aiRows.ts` lets a checked read
 1. **Raise a row the rules left low**, when the quoted line shows the skill in other words
    ("Carry the pager and write the review after each outage" for incident response).
 2. **Add a row for a requirement the skill list has no entry for**, so a pastry chef or a pharma QA
-   officer can be scored too. At most `maxAiRows` rows.
+   officer can be scored too. Owner decision, 25 Dec 2026: the AI reads the whole post, so every
+   requirement line it reads that the rules did not gets a row, up to `maxAiRows` (15), whether or not
+   the rules read other rows. Lines neither reads are listed under "The post also asks for", never scored.
 
 What it can never do, whatever the AI says:
 

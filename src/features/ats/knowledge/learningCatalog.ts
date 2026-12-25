@@ -5,6 +5,7 @@
 // ============================================================
 
 import type { SkillPlaybook } from './learningData';
+import { SKILL_PLAN_RESOURCES, SKILL_PLANS } from './learningSkillPlans';
 
 export type LearningEffort = 'Small' | 'Medium' | 'Large';
 
@@ -350,6 +351,8 @@ const SKILL_FAMILY: Record<string, string> = {
 
 /** Skill-specific template first, then the category template. */
 export function getCatalogPlaybook(skillId: string, category: string, canonical: string, roleTitle: string): CatalogEntry | undefined {
+  const own = SKILL_PLANS[skillId];
+  if (own) return own(canonical, roleTitle);
   const special = SKILL_TEMPLATES[skillId];
   if (special) return special(canonical, roleTitle);
   const family = SKILL_FAMILY[skillId];
@@ -358,7 +361,7 @@ export function getCatalogPlaybook(skillId: string, category: string, canonical:
 }
 
 export function getResources(skillId: string, category: string): LearningResource[] {
-  return SKILL_RESOURCES[skillId] || CATEGORY_RESOURCES[SKILL_FAMILY[skillId] || catalogFamily(category)] || [];
+  return SKILL_RESOURCES[skillId] || SKILL_PLAN_RESOURCES[skillId] || CATEGORY_RESOURCES[SKILL_FAMILY[skillId] || catalogFamily(category)] || [];
 }
 
 const EFFORT_BY_CATEGORY: Record<string, LearningEffort> = {

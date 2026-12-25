@@ -152,3 +152,14 @@ describe('the lists behind the suggestions', () => {
     }
   });
 });
+
+describe('projects stay on the post\'s stack (evaluation of 25 Dec 2026)', () => {
+  it('a post that asks for Java gets no project in a language it does not name, even one the person knows', () => {
+    const post = backend(MERN, {
+      jobText: 'Backend Engineer\nRequirements\nJava\nSpring Boot\nKafka event streaming\nPostgreSQL',
+      needs: [need('Java', ['java']), need('Spring Boot', ['spring_boot']), need('Kafka', ['kafka'], 'missing', 'required', 'Kafka event streaming'), need('PostgreSQL', ['postgresql'])],
+    });
+    const all = suggestFor(post);
+    for (const p of [...all.projects, ...all.moreProjects]) expect(p.brief.title, p.brief.title).not.toMatch(/\b(?:Go|Rust|C\+\+|Python|Node\.js|TypeScript|JavaScript|Express|React)\b/);
+  });
+});
