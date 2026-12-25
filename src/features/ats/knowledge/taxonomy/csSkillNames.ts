@@ -41,7 +41,7 @@ export const CS_SKILL_NAMES: Readonly<Record<string, readonly string[]>> = {
   security_tools: ['Wire Shark'],
   oop: ['Object Oriented Concepts', 'Object Oriented Programming Concepts', 'OOP Concepts', 'OOPS'],
   operating_systems: ['OS'],
-  dbms_fundamentals: ['RDBMS Concepts', 'Database Concepts'],
+  dbms_fundamentals: ['RDBMS Concepts', 'DBMS Concepts'],
   tcp_ip: ['CN', 'Computer Network Concepts'],
   machine_learning: ['ML Algorithms'],
   deep_learning: ['DL'],

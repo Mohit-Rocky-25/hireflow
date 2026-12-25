@@ -34,6 +34,8 @@ function lastWord(word: string, manyWords: boolean): string {
   if (/^[A-Z]{2,}s$/.test(word)) return `${escapeRegex(word.slice(0, -1))}s?`;
   if (manyWords && /^[A-Za-z]+$/.test(word) && word.length >= PLURAL_MIN) {
     if (/(?:ss|us|is|ics|ous)$/i.test(word)) return escapeRegex(word);
+    // "Clinical Trial Protocol" is not the skill Clinical Trials.
+    if (/^trials$/i.test(word)) return escapeRegex(word);
     if (/s$/.test(word)) return `${escapeRegex(word.slice(0, -1))}s?`;
     if (/[a-z]$/.test(word) && !/y$/.test(word)) return `${escapeRegex(word)}s?`;
   }
