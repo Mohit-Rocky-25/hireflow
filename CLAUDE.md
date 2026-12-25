@@ -32,6 +32,9 @@ except where this file overrides them.
 - Keep the 4 Truth Gates, deterministic evidence matching and the AI/deterministic boundary intact.
   The boundary (owner decision, 22 Dec 2026): the AI may raise or add rows only through `v6/aiRows.ts` and its checks;
   a tool must be named in the resume, quotes must be verbatim, AI-read rows stay marked unsure. See `docs/AI_PIPELINE.md`.
+  Owner decision, 25 Dec 2026: the AI reads the whole post. Every requirement line it reads that the rules did not gets its own row
+  (`AI_PIPELINE.maxAiRows`, 15, whether or not the rules read other rows); the rules still decide evidence and the score.
+  Post lines no skill was read from are listed, never scored (`v6/unrecognized.ts`, `uncheckedAsks`).
   Label provisional or heuristic estimates as such.
 
 ## Data
