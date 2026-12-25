@@ -7,8 +7,8 @@
   "sector": "Network Security & SASE",
   "headquarters": "Bengaluru, India",
   "website": "",
-  "lastSyncedAt": "2026-12-24T06:10:43.788Z",
-  "liveRoleCount": 11,
+  "lastSyncedAt": "2026-12-25T06:06:43.113Z",
+  "liveRoleCount": 10,
   "status": "verified",
   "confidence": "high",
   "roles": [
@@ -179,36 +179,6 @@
       ],
       "facts": {
         "yearsMin": 12,
-        "degree": "Bachelor’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "orc-edel-23783",
-      "title": "IT Helpdesk Engineer",
-      "level": "Mid-Level",
-      "location": "Bengaluru, India",
-      "workplaceType": "on-site",
-      "department": "IT Network Engineering",
-      "sourceUrl": "https://edel.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/23783",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "af197723dbe8dc69b4b4824e5493a87f195a0ae4d68f6298f4da74779824410f",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "Operating Systems",
-        "Linux",
-        "Networking Protocols",
-        "Root Cause Analysis & Debugging"
-      ],
-      "preferredSkills": [
-        "Computer Science Fundamentals"
-      ],
-      "facts": {
-        "yearsMin": 2,
-        "yearsMax": 3,
         "degree": "Bachelor’s degree",
         "employment": "Full time"
       }

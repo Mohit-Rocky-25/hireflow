@@ -7,8 +7,8 @@
   "sector": "Cybersecurity & Cloud Security",
   "headquarters": "Bengaluru / Chandigarh",
   "website": "https://www.zscaler.com",
-  "lastSyncedAt": "2026-12-24T06:10:43.788Z",
-  "liveRoleCount": 47,
+  "lastSyncedAt": "2026-12-25T06:06:43.113Z",
+  "liveRoleCount": 46,
   "status": "verified",
   "confidence": "high",
   "roles": [
@@ -626,38 +626,6 @@
       }
     },
     {
-      "id": "gh-5267726007",
-      "title": "Senior Staff Software Development Engineer",
-      "level": "Staff",
-      "location": "Bangalore, IND",
-      "workplaceType": "unspecified",
-      "department": "Zero Trust Exchange",
-      "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5267726007",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "contentHash": "90a31d716fe2212e1a0ef55ea17e636a0d00ed9bc3edb8bf54b630ae3e1fb4ea",
-      "competencies": [
-        "java",
-        "golang",
-        "typescript",
-        "aws",
-        "ml",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Cloud Architecture",
-        "Machine Learning",
-        "Go",
-        "Java",
-        "C++",
-        "Rust",
-        "JavaScript",
-        "Feature Engineering"
-      ],
-      "facts": {
-        "yearsMin": 10
-      }
-    },
-    {
       "id": "gh-5253933007",
       "title": "Senior Staff Software Development Engineer",
       "level": "Staff",
@@ -689,6 +657,38 @@
       ],
       "facts": {
         "yearsMin": 8
+      }
+    },
+    {
+      "id": "gh-5267726007",
+      "title": "Senior Staff Software Development Engineer",
+      "level": "Staff",
+      "location": "Bangalore, IND",
+      "workplaceType": "unspecified",
+      "department": "Zero Trust Exchange",
+      "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5267726007",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
+      "contentHash": "90a31d716fe2212e1a0ef55ea17e636a0d00ed9bc3edb8bf54b630ae3e1fb4ea",
+      "competencies": [
+        "java",
+        "golang",
+        "typescript",
+        "aws",
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cloud Architecture",
+        "Machine Learning",
+        "Go",
+        "Java",
+        "C++",
+        "Rust",
+        "JavaScript",
+        "Feature Engineering"
+      ],
+      "facts": {
+        "yearsMin": 10
       }
     },
     {
@@ -929,36 +929,6 @@
       }
     },
     {
-      "id": "gh-5253925007",
-      "title": "Sr. Staff Software Development Engineer",
-      "level": "Staff",
-      "location": "Bangalore, IND",
-      "workplaceType": "unspecified",
-      "department": "Zero Trust Exchange",
-      "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5253925007",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "017d32bc3906ce254e3e9d849ac05d3dfebe80e09ddf68d874bc984c696ab0d6",
-      "competencies": [
-        "java",
-        "aws",
-        "kubernetes",
-        "ml",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "AWS",
-        "OAuth2 & JWT",
-        "Machine Learning",
-        "Java",
-        "Object-Oriented Programming",
-        "Spring Boot",
-        "Docker",
-        "Kubernetes"
-      ],
-      "facts": {}
-    },
-    {
       "id": "gh-5271588007",
       "title": "Sr. Staff Software Development Engineer",
       "level": "Staff",
@@ -990,6 +960,36 @@
       "facts": {
         "yearsMin": 5
       }
+    },
+    {
+      "id": "gh-5253925007",
+      "title": "Sr. Staff Software Development Engineer",
+      "level": "Staff",
+      "location": "Bangalore, IND",
+      "workplaceType": "unspecified",
+      "department": "Zero Trust Exchange",
+      "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5253925007",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "contentHash": "017d32bc3906ce254e3e9d849ac05d3dfebe80e09ddf68d874bc984c696ab0d6",
+      "competencies": [
+        "java",
+        "aws",
+        "kubernetes",
+        "ml",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS",
+        "OAuth2 & JWT",
+        "Machine Learning",
+        "Java",
+        "Object-Oriented Programming",
+        "Spring Boot",
+        "Docker",
+        "Kubernetes"
+      ],
+      "facts": {}
     },
     {
       "id": "gh-5287169007",
@@ -1283,46 +1283,6 @@
       }
     },
     {
-      "id": "gh-5279066007",
-      "title": "Staff Software Development Engineer",
-      "level": "Staff",
-      "location": "Bangalore, IND",
-      "workplaceType": "unspecified",
-      "department": "Zero Trust Exchange",
-      "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5279066007",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "contentHash": "d520288af8481c81b60caaa22aec24762bf046f0187a25d07f75c79a4b794b69",
-      "competencies": [
-        "java",
-        "golang",
-        "aws",
-        "kubernetes",
-        "ml",
-        "devops",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Machine Learning",
-        "Java",
-        "Go",
-        "Docker",
-        "Kubernetes",
-        "AWS",
-        "GCP",
-        "Azure",
-        "Distributed Systems",
-        "Feature Engineering",
-        "Natural Language Processing",
-        "CI/CD Pipelines",
-        "Technical Leadership & Mentorship",
-        "Jira & Agile"
-      ],
-      "facts": {
-        "yearsMin": 5
-      }
-    },
-    {
       "id": "gh-5208398007",
       "title": "Staff Software Development Engineer",
       "level": "Staff",
@@ -1394,6 +1354,46 @@
         "Cloud Architecture"
       ],
       "facts": {}
+    },
+    {
+      "id": "gh-5279066007",
+      "title": "Staff Software Development Engineer",
+      "level": "Staff",
+      "location": "Bangalore, IND",
+      "workplaceType": "unspecified",
+      "department": "Zero Trust Exchange",
+      "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5279066007",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
+      "contentHash": "d520288af8481c81b60caaa22aec24762bf046f0187a25d07f75c79a4b794b69",
+      "competencies": [
+        "java",
+        "golang",
+        "aws",
+        "kubernetes",
+        "ml",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Java",
+        "Go",
+        "Docker",
+        "Kubernetes",
+        "AWS",
+        "GCP",
+        "Azure",
+        "Distributed Systems",
+        "Feature Engineering",
+        "Natural Language Processing",
+        "CI/CD Pipelines",
+        "Technical Leadership & Mentorship",
+        "Jira & Agile"
+      ],
+      "facts": {
+        "yearsMin": 5
+      }
     },
     {
       "id": "gh-5287171007",
@@ -1483,47 +1483,6 @@
       }
     },
     {
-      "id": "gh-5242480007",
-      "title": "Staff Software Development Engineer - Java/Go + Distributed Systems",
-      "level": "Staff",
-      "location": "Bangalore, IND; Hyderabad, IND",
-      "workplaceType": "unspecified",
-      "department": "Zero Trust Exchange",
-      "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5242480007",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "f0a3c29cff5e5d9297e87df4d83b51093867792bb855b979e808c13198f4c659",
-      "competencies": [
-        "java",
-        "python",
-        "aws",
-        "ml",
-        "databases",
-        "devops",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Java",
-        "Distributed Systems",
-        "Prometheus",
-        "CI/CD Pipelines",
-        "Machine Learning",
-        "AWS",
-        "Azure",
-        "Microservices",
-        "SQL",
-        "Data Modeling",
-        "System Design",
-        "PostgreSQL",
-        "Redis",
-        "Terraform",
-        "Ansible"
-      ],
-      "facts": {
-        "yearsMin": 5
-      }
-    },
-    {
       "id": "gh-5242482007",
       "title": "Staff Software Development Engineer - Java/Go + Distributed Systems",
       "level": "Staff",
@@ -1565,20 +1524,19 @@
       }
     },
     {
-      "id": "gh-5278549007",
-      "title": "Staff Software Development Engineer - Java + Microservices",
+      "id": "gh-5242480007",
+      "title": "Staff Software Development Engineer - Java/Go + Distributed Systems",
       "level": "Staff",
-      "location": "Bangalore, IND",
+      "location": "Bangalore, IND; Hyderabad, IND",
       "workplaceType": "unspecified",
       "department": "Zero Trust Exchange",
-      "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5278549007",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "contentHash": "ad7bd634f4b74f3e8a66a51b2e646a987fd1d34a80458fbb54b45cb2df13edb3",
+      "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5242480007",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "contentHash": "f0a3c29cff5e5d9297e87df4d83b51093867792bb855b979e808c13198f4c659",
       "competencies": [
         "java",
         "python",
         "aws",
-        "kubernetes",
         "ml",
         "databases",
         "devops",
@@ -1587,24 +1545,23 @@
       ],
       "requiredSkills": [
         "Java",
-        "Microservices",
+        "Distributed Systems",
         "Prometheus",
         "CI/CD Pipelines",
         "Machine Learning",
-        "Kubernetes",
-        "Apache Spark",
-        "Kafka",
-        "Real-Time Analytics",
-        "Elasticsearch",
-        "Distributed Systems",
+        "AWS",
+        "Azure",
+        "Microservices",
+        "SQL",
+        "Data Modeling",
+        "System Design",
         "PostgreSQL",
         "Redis",
         "Terraform",
         "Ansible"
       ],
       "facts": {
-        "yearsMin": 6,
-        "degree": "Bachelor’s degree"
+        "yearsMin": 5
       }
     },
     {

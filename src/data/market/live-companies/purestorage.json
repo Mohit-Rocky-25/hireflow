@@ -7,7 +7,7 @@
   "sector": "Data Storage",
   "headquarters": "Santa Clara, USA",
   "website": "https://www.purestorage.com",
-  "lastSyncedAt": "2026-12-24T06:10:43.788Z",
+  "lastSyncedAt": "2026-12-25T06:06:43.113Z",
   "liveRoleCount": 35,
   "standalone": true,
   "status": "verified",
@@ -987,13 +987,13 @@
       }
     },
     {
-      "id": "gh-8330285",
+      "id": "gh-8330275",
       "title": "ServiceNow Platform Support",
       "level": "Unspecified",
       "location": "Bangalore, India",
       "workplaceType": "unspecified",
       "department": "IT",
-      "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8330285",
+      "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8330275",
       "firstSeen": "2026-12-22T11:32:29.820Z",
       "contentHash": "9129827f49e5a140f2074482c76c331298d8101a92b48639561a1b70e4731f7c",
       "competencies": [
@@ -1011,13 +1011,13 @@
       "facts": {}
     },
     {
-      "id": "gh-8330275",
+      "id": "gh-8330285",
       "title": "ServiceNow Platform Support",
       "level": "Unspecified",
       "location": "Bangalore, India",
       "workplaceType": "unspecified",
       "department": "IT",
-      "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8330275",
+      "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8330285",
       "firstSeen": "2026-12-22T11:32:29.820Z",
       "contentHash": "9129827f49e5a140f2074482c76c331298d8101a92b48639561a1b70e4731f7c",
       "competencies": [

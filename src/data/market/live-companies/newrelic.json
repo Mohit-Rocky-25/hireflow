@@ -7,8 +7,8 @@
   "sector": "Observability",
   "headquarters": "San Francisco, USA",
   "website": "https://newrelic.com",
-  "lastSyncedAt": "2026-12-24T06:10:43.788Z",
-  "liveRoleCount": 2,
+  "lastSyncedAt": "2026-12-25T06:06:43.113Z",
+  "liveRoleCount": 1,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -51,37 +51,6 @@
         "OAuth2 & JWT"
       ],
       "facts": {}
-    },
-    {
-      "id": "gh-5484599008",
-      "title": "Senior Salesforce Developer, Service Cloud",
-      "level": "Senior",
-      "location": "Bangalore, India",
-      "workplaceType": "unspecified",
-      "department": "Global Technical Support",
-      "sourceUrl": "https://job-boards.greenhouse.io/newrelic/jobs/5484599008",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "f1c2ba9d20bf88c333916b932df0cab83fa528042d98630ee62db07078960a67",
-      "competencies": [
-        "typescript",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Prometheus",
-        "HTML5",
-        "CSS3",
-        "JavaScript",
-        "Object-Oriented Design",
-        "Unit Testing",
-        "Git",
-        "Jenkins",
-        "Jira"
-      ],
-      "facts": {
-        "yearsMin": 5,
-        "degree": "Bachelor’s degree"
-      }
     }
   ]
 }

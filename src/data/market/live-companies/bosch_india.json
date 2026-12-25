@@ -7,8 +7,8 @@
   "sector": "Automotive Software / IoT",
   "headquarters": "Bangalore",
   "website": "",
-  "lastSyncedAt": "2026-12-24T06:10:43.788Z",
-  "liveRoleCount": 37,
+  "lastSyncedAt": "2026-12-25T06:06:43.113Z",
+  "liveRoleCount": 35,
   "status": "verified",
   "confidence": "high",
   "roles": [
@@ -215,45 +215,6 @@
       ],
       "requiredSkills": [
         "C"
-      ],
-      "facts": {
-        "degree": "Master’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000167808616",
-      "title": "ServiceNow AI Developer",
-      "level": "Unspecified",
-      "location": "bengaluru, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000167808616",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "af8303fa4c7dc0ca1a3939b7b6df976f78c04054213b82ef1b24b7048a1534ea",
-      "competencies": [
-        "python",
-        "typescript",
-        "aws",
-        "ml",
-        "devops",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Generative AI",
-        "Azure",
-        "JavaScript",
-        "Python",
-        "OAuth2 & JWT",
-        "CI/CD Pipelines",
-        "Natural Language Processing",
-        "Root Cause Analysis & Debugging",
-        "Technical Leadership & Mentorship"
-      ],
-      "preferredSkills": [
-        "AWS",
-        "LangChain",
-        "LlamaIndex"
       ],
       "facts": {
         "degree": "Master’s degree",
@@ -998,44 +959,6 @@
       "location": "bangalore, India",
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000166910799",
-      "firstSeen": "2026-12-24T06:10:43.788Z",
-      "contentHash": "9e2e8c1daf50e0c0a2a70e465b6bf60b45b0c129ee4876bdac67649d0f2c7c76",
-      "competencies": [
-        "java",
-        "python",
-        "react",
-        "typescript",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "HTML5",
-        "CSS3",
-        "JavaScript",
-        "Angular",
-        "Java",
-        ".NET",
-        "Python",
-        "SQL",
-        "MongoDB",
-        "REST APIs",
-        "Technical Leadership & Mentorship",
-        "Jira",
-        "Jira & Agile"
-      ],
-      "facts": {
-        "yearsMin": 3,
-        "yearsMax": 5,
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000166909859",
-      "title": "Software Engineer_Full_Stack",
-      "level": "Mid-Level",
-      "location": "bangalore, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000166909859",
       "firstSeen": "2026-12-24T06:10:43.788Z",
       "contentHash": "9e2e8c1daf50e0c0a2a70e465b6bf60b45b0c129ee4876bdac67649d0f2c7c76",
       "competencies": [

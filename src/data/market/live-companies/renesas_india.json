@@ -7,8 +7,8 @@
   "sector": "Microcontrollers, Analog, Power & SoC Semiconductor Design",
   "headquarters": "Bengaluru, Karnataka",
   "website": "",
-  "lastSyncedAt": "2026-12-24T06:10:43.788Z",
-  "liveRoleCount": 59,
+  "lastSyncedAt": "2026-12-25T06:06:43.113Z",
+  "liveRoleCount": 58,
   "status": "verified",
   "confidence": "high",
   "roles": [
@@ -126,51 +126,6 @@
       "facts": {
         "yearsMin": 3,
         "yearsMax": 6,
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000163606719",
-      "title": "Staff DevOps Engineer",
-      "level": "Staff",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000163606719",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "b92f9ae5e30bb9a250de8547bd7d36fca29833eb04a319b7c768e781e786d4f6",
-      "competencies": [
-        "python",
-        "golang",
-        "aws",
-        "kubernetes",
-        "databases",
-        "devops",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "AWS",
-        "Serverless",
-        "API Gateway",
-        "DynamoDB",
-        "Terraform",
-        "CI/CD Pipelines",
-        "Python",
-        "Shell Scripting",
-        "Grafana",
-        "System Design",
-        "Go",
-        "Git",
-        "Docker",
-        "Elastic Container Service",
-        "EKS"
-      ],
-      "preferredSkills": [
-        "Security Compliance",
-        "Cloud Cost Optimization"
-      ],
-      "facts": {
-        "yearsMin": 8,
         "employment": "Full-time"
       }
     },

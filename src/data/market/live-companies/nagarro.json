@@ -7,12 +7,151 @@
   "sector": "IT Services",
   "headquarters": "Munich, Germany",
   "website": "https://www.nagarro.com",
-  "lastSyncedAt": "2026-12-24T06:10:43.788Z",
-  "liveRoleCount": 31,
+  "lastSyncedAt": "2026-12-25T06:06:43.113Z",
+  "liveRoleCount": 34,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
   "roles": [
+    {
+      "id": "sr-744000168877519",
+      "title": "Staff Engineer (Cloud Infrastructure)",
+      "level": "Staff",
+      "location": "Pune, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Nagarro1/744000168877519",
+      "firstSeen": "2026-12-25T06:06:43.113Z",
+      "contentHash": "98778a28343c368ea3d4547884c7bb9575052d311674c7b6728dfdde3d7868f5",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "GCP",
+        "AWS",
+        "CI/CD Pipelines",
+        "GitHub Actions",
+        "Terraform",
+        "Kubernetes",
+        "Docker",
+        "Helm",
+        "Git",
+        "Continuous Delivery",
+        "Prometheus",
+        "Grafana",
+        "DevSecOps",
+        "Code Review & Quality Standards",
+        "Python"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000168856999",
+      "title": "Staff Engineer (Cloud Engineer - GCP)",
+      "level": "Staff",
+      "location": "Pune, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Nagarro1/744000168856999",
+      "firstSeen": "2026-12-25T06:06:43.113Z",
+      "contentHash": "963aabaeb2b7d2b589ec588aaf95638c8d80fd225c012144ac47499c55ef61f9",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "GCP",
+        "Terraform",
+        "Kubernetes",
+        "Load Balancing",
+        "Networking Protocols",
+        "Python",
+        "Shell Scripting",
+        "Ansible",
+        "Linux",
+        "AWS",
+        "High Availability & Fault Tolerance",
+        "System Design",
+        "Helm",
+        "SQL",
+        "RabbitMQ"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000168856739",
+      "title": "Senior Staff Engineer (DBA SQL)",
+      "level": "Staff",
+      "location": "Pune, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Nagarro1/744000168856739",
+      "firstSeen": "2026-12-25T06:06:43.113Z",
+      "contentHash": "7c9f995b51c9366e833a6ca82ebfd377bba9a8e847da03da50022207e25ea1f4",
+      "competencies": [
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "SQL",
+        "SQL Server",
+        "DBMS",
+        "Database Indexing & Query Tuning",
+        "Linux",
+        "Shell Scripting",
+        "High Availability & Fault Tolerance",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000168856459",
+      "title": "Staff Engineer (.Net Web, ASP.Net MVC)",
+      "level": "Staff",
+      "location": "Pune, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Nagarro1/744000168856459",
+      "firstSeen": "2026-12-25T06:06:43.113Z",
+      "contentHash": "fb362bf6f411976c1ada24e6adbee603f1d17dba79d7600ef8c42037e16f6efb",
+      "competencies": [
+        "typescript",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        ".NET",
+        "C#",
+        "JavaScript",
+        "HTML5",
+        "CSS3",
+        "Unit Testing",
+        "SQL Server",
+        "MySQL",
+        "Microservices",
+        "Object-Oriented Programming",
+        "Object-Oriented Design",
+        "Cross-Functional Collaboration",
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
     {
       "id": "sr-744000168856239",
       "title": "Staff Engineer (Data Analyst)",
@@ -194,45 +333,6 @@
         "Integration Testing",
         "Root Cause Analysis & Debugging",
         "Cross-Functional Collaboration"
-      ],
-      "facts": {
-        "yearsMin": 5,
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000164955509",
-      "title": "Senior Staff Engineer (Python + Soda Core)",
-      "level": "Staff",
-      "location": "Hyderabad, India",
-      "workplaceType": "unspecified",
-      "department": "Engineering",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Nagarro1/744000164955509",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "4c25d3aba94e7849ccdf373268809f00869bdac11df1fe98e5ddd7b93da19815",
-      "competencies": [
-        "python",
-        "aws",
-        "databases",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Python",
-        "SQL",
-        "Prometheus",
-        "ETL Pipelines",
-        "CI/CD Pipelines",
-        "Snowflake",
-        "Data Governance & Quality",
-        "Data Warehousing",
-        "Airflow",
-        "Azure",
-        "GitHub Actions",
-        "Jenkins",
-        "Grafana",
-        "Cross-Functional Collaboration",
-        "Technical Leadership & Mentorship"
       ],
       "facts": {
         "yearsMin": 5,

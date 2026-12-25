@@ -7,7 +7,7 @@
   "sector": "Modern Database Systems & Cloud Data",
   "headquarters": "Bengaluru / Gurgaon",
   "website": "https://www.mongodb.com",
-  "lastSyncedAt": "2026-12-24T06:10:43.788Z",
+  "lastSyncedAt": "2026-12-25T06:06:43.113Z",
   "liveRoleCount": 49,
   "status": "verified",
   "confidence": "high",
@@ -58,15 +58,15 @@
       }
     },
     {
-      "id": "gh-8511228",
+      "id": "gh-8511249",
       "title": "Associate Technical Services Engineer, Cloud",
       "level": "Mid-Level",
-      "location": "Gurugram",
+      "location": "Bengaluru",
       "workplaceType": "unspecified",
       "department": "Technical Support APAC",
-      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8511228",
+      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8511249",
       "firstSeen": "2026-12-24T06:10:43.788Z",
-      "contentHash": "779f81d223500171c8fca9c5f8eef99bdd93d60d2fda8a8ace817ff1e844475e",
+      "contentHash": "b76436c6d4c732aa87f64604fa316fa603d2e9cfbf4704aa0e161c64aa9d9c91",
       "competencies": [
         "java",
         "python",
@@ -105,15 +105,15 @@
       }
     },
     {
-      "id": "gh-8511249",
+      "id": "gh-8511228",
       "title": "Associate Technical Services Engineer, Cloud",
       "level": "Mid-Level",
-      "location": "Bengaluru",
+      "location": "Gurugram",
       "workplaceType": "unspecified",
       "department": "Technical Support APAC",
-      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8511249",
+      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8511228",
       "firstSeen": "2026-12-24T06:10:43.788Z",
-      "contentHash": "b76436c6d4c732aa87f64604fa316fa603d2e9cfbf4704aa0e161c64aa9d9c91",
+      "contentHash": "779f81d223500171c8fca9c5f8eef99bdd93d60d2fda8a8ace817ff1e844475e",
       "competencies": [
         "java",
         "python",
@@ -386,31 +386,6 @@
       }
     },
     {
-      "id": "gh-8467596",
-      "title": "Manager, Solutions Architecture",
-      "level": "Engineering Manager",
-      "location": "Mumbai",
-      "workplaceType": "unspecified",
-      "department": "Solutions Architecture, APAC",
-      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8467596",
-      "firstSeen": "2026-12-13T15:45:35.834Z",
-      "contentHash": "14b339eb9fe84e98ff52aafce0caf02002ed1e3491fe3dbe873bf964806f1ebf",
-      "competencies": [
-        "aws",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "MongoDB",
-        "AWS",
-        "Azure"
-      ],
-      "facts": {
-        "yearsMin": 3,
-        "degree": "Bachelor’s degree"
-      }
-    },
-    {
       "id": "gh-8418985",
       "title": "Manager, Solutions Architecture",
       "level": "Engineering Manager",
@@ -445,6 +420,31 @@
       "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8304447",
       "firstSeen": "2026-12-11T02:56:47.319Z",
       "contentHash": "a615f204242c4289433360ea9d6fe5fdee2b925a9c25560c0c11aa50a187d000",
+      "competencies": [
+        "aws",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "MongoDB",
+        "AWS",
+        "Azure"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-8467596",
+      "title": "Manager, Solutions Architecture",
+      "level": "Engineering Manager",
+      "location": "Mumbai",
+      "workplaceType": "unspecified",
+      "department": "Solutions Architecture, APAC",
+      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8467596",
+      "firstSeen": "2026-12-13T15:45:35.834Z",
+      "contentHash": "14b339eb9fe84e98ff52aafce0caf02002ed1e3491fe3dbe873bf964806f1ebf",
       "competencies": [
         "aws",
         "databases",
@@ -905,15 +905,15 @@
       }
     },
     {
-      "id": "gh-8476006",
+      "id": "gh-8484559",
       "title": "Senior Solutions Architect",
       "level": "Staff",
-      "location": "Mumbai",
+      "location": "Bengaluru",
       "workplaceType": "unspecified",
       "department": "Solutions Architecture, APAC",
-      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8476006",
+      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8484559",
       "firstSeen": "2026-12-16T13:18:40.893Z",
-      "contentHash": "f5b5ce0f774d207a3ccedf700c06a4891c20ddc79afaa21fcd337f6caa0398ab",
+      "contentHash": "e2f538e8578b25ca71c9999da06296977f21e2cd18577cbe1b06b9763b31735e",
       "competencies": [
         "java",
         "python",
@@ -947,15 +947,15 @@
       }
     },
     {
-      "id": "gh-8484559",
+      "id": "gh-8476006",
       "title": "Senior Solutions Architect",
       "level": "Staff",
-      "location": "Bengaluru",
+      "location": "Mumbai",
       "workplaceType": "unspecified",
       "department": "Solutions Architecture, APAC",
-      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8484559",
+      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8476006",
       "firstSeen": "2026-12-16T13:18:40.893Z",
-      "contentHash": "e2f538e8578b25ca71c9999da06296977f21e2cd18577cbe1b06b9763b31735e",
+      "contentHash": "f5b5ce0f774d207a3ccedf700c06a4891c20ddc79afaa21fcd337f6caa0398ab",
       "competencies": [
         "java",
         "python",
@@ -1225,15 +1225,81 @@
       }
     },
     {
-      "id": "gh-8418729",
+      "id": "gh-8484337",
       "title": "Solutions Architect",
       "level": "Staff",
-      "location": "Mumbai",
+      "location": "Hyderabad",
       "workplaceType": "unspecified",
       "department": "Scaled Solutions Architecture",
-      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8418729",
+      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8484337",
+      "firstSeen": "2026-12-16T13:18:40.893Z",
+      "contentHash": "5bdaa7a45e592ed465000858399040fd651f9b16181025363ab930333accdc96",
+      "competencies": [
+        "aws",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "MongoDB",
+        "Cloud Architecture",
+        "AWS",
+        "Azure"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8443331",
+      "title": "Solutions Architect",
+      "level": "Staff",
+      "location": "Gurugram",
+      "workplaceType": "unspecified",
+      "department": "Solutions Architecture, APAC",
+      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8443331",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
+      "contentHash": "a49b957f9c74dd7134b6d343b81cc1828cbb226098b8d30589fa3b4a3f60e4fe",
+      "competencies": [
+        "java",
+        "python",
+        "nodejs",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "MongoDB",
+        "Python",
+        "Node.js",
+        "SQL",
+        "C++",
+        "Java",
+        "C#",
+        "Distributed Systems",
+        "Machine Learning",
+        "Real-Time Analytics",
+        "Kafka",
+        "Kubernetes",
+        "Object-Oriented Design",
+        "Microservices",
+        "Generative AI"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "yearsMax": 11
+      }
+    },
+    {
+      "id": "gh-8432658",
+      "title": "Solutions Architect",
+      "level": "Staff",
+      "location": "Bengaluru",
+      "workplaceType": "unspecified",
+      "department": "Scaled Solutions Architecture",
+      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8432658",
       "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "aa234b6a8f772ed9afaf5a4c7b92b595b150cfe1e618e9965717172025199b74",
+      "contentHash": "609b8a5d37bb57db6a88dd4a22472de629f4694a4819859cec8f86fb3b4e5b80",
       "competencies": [
         "java",
         "python",
@@ -1311,15 +1377,15 @@
       }
     },
     {
-      "id": "gh-8432658",
+      "id": "gh-8418729",
       "title": "Solutions Architect",
       "level": "Staff",
-      "location": "Bengaluru",
+      "location": "Mumbai",
       "workplaceType": "unspecified",
       "department": "Scaled Solutions Architecture",
-      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8432658",
+      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8418729",
       "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "609b8a5d37bb57db6a88dd4a22472de629f4694a4819859cec8f86fb3b4e5b80",
+      "contentHash": "aa234b6a8f772ed9afaf5a4c7b92b595b150cfe1e618e9965717172025199b74",
       "competencies": [
         "java",
         "python",
@@ -1354,72 +1420,6 @@
       }
     },
     {
-      "id": "gh-8443331",
-      "title": "Solutions Architect",
-      "level": "Staff",
-      "location": "Gurugram",
-      "workplaceType": "unspecified",
-      "department": "Solutions Architecture, APAC",
-      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8443331",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "contentHash": "a49b957f9c74dd7134b6d343b81cc1828cbb226098b8d30589fa3b4a3f60e4fe",
-      "competencies": [
-        "java",
-        "python",
-        "nodejs",
-        "aws",
-        "kubernetes",
-        "ml",
-        "databases",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "MongoDB",
-        "Python",
-        "Node.js",
-        "SQL",
-        "C++",
-        "Java",
-        "C#",
-        "Distributed Systems",
-        "Machine Learning",
-        "Real-Time Analytics",
-        "Kafka",
-        "Kubernetes",
-        "Object-Oriented Design",
-        "Microservices",
-        "Generative AI"
-      ],
-      "facts": {
-        "yearsMin": 8,
-        "yearsMax": 11
-      }
-    },
-    {
-      "id": "gh-8484337",
-      "title": "Solutions Architect",
-      "level": "Staff",
-      "location": "Hyderabad",
-      "workplaceType": "unspecified",
-      "department": "Scaled Solutions Architecture",
-      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8484337",
-      "firstSeen": "2026-12-16T13:18:40.893Z",
-      "contentHash": "5bdaa7a45e592ed465000858399040fd651f9b16181025363ab930333accdc96",
-      "competencies": [
-        "aws",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "MongoDB",
-        "Cloud Architecture",
-        "AWS",
-        "Azure"
-      ],
-      "facts": {}
-    },
-    {
       "id": "gh-8467935",
       "title": "Solutions Architect",
       "level": "Staff",
@@ -1439,36 +1439,6 @@
         "Cloud Architecture",
         "AWS",
         "Azure"
-      ],
-      "facts": {}
-    },
-    {
-      "id": "gh-8206794",
-      "title": "Staff Engineer",
-      "level": "Staff",
-      "location": "Gurugram",
-      "workplaceType": "unspecified",
-      "department": "App Modernization ENG",
-      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8206794",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "d54a130f68e8902df26255ebb52412b27a30f856ace0dae6d841c132b93e4306",
-      "competencies": [
-        "aws",
-        "databases",
-        "devops",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "MongoDB",
-        "System Design",
-        "Prometheus",
-        "Continuous Delivery",
-        "OAuth2 & JWT",
-        "Grafana",
-        "AWS",
-        "Azure",
-        "Root Cause Analysis & Debugging"
       ],
       "facts": {}
     },
@@ -1513,6 +1483,36 @@
       "facts": {
         "yearsMin": 12
       }
+    },
+    {
+      "id": "gh-8206794",
+      "title": "Staff Engineer",
+      "level": "Staff",
+      "location": "Gurugram",
+      "workplaceType": "unspecified",
+      "department": "App Modernization ENG",
+      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8206794",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "contentHash": "d54a130f68e8902df26255ebb52412b27a30f856ace0dae6d841c132b93e4306",
+      "competencies": [
+        "aws",
+        "databases",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "MongoDB",
+        "System Design",
+        "Prometheus",
+        "Continuous Delivery",
+        "OAuth2 & JWT",
+        "Grafana",
+        "AWS",
+        "Azure",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {}
     },
     {
       "id": "gh-7778981",
@@ -1590,92 +1590,6 @@
       ],
       "facts": {
         "yearsMin": 10
-      }
-    },
-    {
-      "id": "gh-8431899",
-      "title": "Technical Services Engineer",
-      "level": "Senior",
-      "location": "Bengaluru; Gurugram",
-      "workplaceType": "unspecified",
-      "department": "Technical Support Premium Services",
-      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8431899",
-      "firstSeen": "2026-12-19T05:16:59.524Z",
-      "contentHash": "88536da42b2d28bd9ce626c1ba950c3cc3b5a1a5a5014d3406da171b364d6ca7",
-      "competencies": [
-        "java",
-        "python",
-        "golang",
-        "nodejs",
-        "typescript",
-        "aws",
-        "databases",
-        "devops",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "MongoDB",
-        "Grafana",
-        "Data Modeling",
-        "GCP",
-        "Azure",
-        "AWS",
-        "Linux",
-        "Networking Protocols",
-        "Data Encryption & SSL/TLS",
-        "Java",
-        "Python",
-        "Ruby",
-        "C",
-        "C++",
-        "C#"
-      ],
-      "preferredSkills": [
-        "DBMS",
-        "OAuth2 & JWT"
-      ],
-      "facts": {
-        "yearsMin": 5
-      }
-    },
-    {
-      "id": "gh-8461650",
-      "title": "Technical Services Engineer",
-      "level": "Senior",
-      "location": "Gurugram",
-      "workplaceType": "unspecified",
-      "department": "Technical Support APAC",
-      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8461650",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "f5cc49439c1267f3eff3b65e7f8275c8746077710acbd390c6d5e2945f40e387",
-      "competencies": [
-        "python",
-        "aws",
-        "kubernetes",
-        "databases",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "MongoDB",
-        "SQL",
-        "Linux",
-        "Operating Systems",
-        "Python",
-        "Shell Scripting",
-        "Docker",
-        "Kubernetes",
-        "Data Warehousing",
-        "Distributed Systems",
-        "ETL Pipelines",
-        "Database Migrations",
-        "AWS",
-        "Azure",
-        "Root Cause Analysis & Debugging"
-      ],
-      "facts": {
-        "yearsMin": 5
       }
     },
     {
@@ -1760,6 +1674,92 @@
       ],
       "facts": {
         "yearsMin": 6
+      }
+    },
+    {
+      "id": "gh-8461650",
+      "title": "Technical Services Engineer",
+      "level": "Senior",
+      "location": "Gurugram",
+      "workplaceType": "unspecified",
+      "department": "Technical Support APAC",
+      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8461650",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "contentHash": "f5cc49439c1267f3eff3b65e7f8275c8746077710acbd390c6d5e2945f40e387",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "MongoDB",
+        "SQL",
+        "Linux",
+        "Operating Systems",
+        "Python",
+        "Shell Scripting",
+        "Docker",
+        "Kubernetes",
+        "Data Warehousing",
+        "Distributed Systems",
+        "ETL Pipelines",
+        "Database Migrations",
+        "AWS",
+        "Azure",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 5
+      }
+    },
+    {
+      "id": "gh-8431899",
+      "title": "Technical Services Engineer",
+      "level": "Senior",
+      "location": "Bengaluru; Gurugram",
+      "workplaceType": "unspecified",
+      "department": "Technical Support Premium Services",
+      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8431899",
+      "firstSeen": "2026-12-19T05:16:59.524Z",
+      "contentHash": "88536da42b2d28bd9ce626c1ba950c3cc3b5a1a5a5014d3406da171b364d6ca7",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "nodejs",
+        "typescript",
+        "aws",
+        "databases",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "MongoDB",
+        "Grafana",
+        "Data Modeling",
+        "GCP",
+        "Azure",
+        "AWS",
+        "Linux",
+        "Networking Protocols",
+        "Data Encryption & SSL/TLS",
+        "Java",
+        "Python",
+        "Ruby",
+        "C",
+        "C++",
+        "C#"
+      ],
+      "preferredSkills": [
+        "DBMS",
+        "OAuth2 & JWT"
+      ],
+      "facts": {
+        "yearsMin": 5
       }
     },
     {

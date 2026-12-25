@@ -7,8 +7,8 @@
   "sector": "Process Automation, Measurement Instrumentation & SCADA",
   "headquarters": "Pune, Maharashtra",
   "website": "",
-  "lastSyncedAt": "2026-12-24T06:10:43.788Z",
-  "liveRoleCount": 24,
+  "lastSyncedAt": "2026-12-25T06:06:43.113Z",
+  "liveRoleCount": 21,
   "noSkillIds": [
     "orc-hdjq-26015742",
     "orc-hdjq-26013310",
@@ -244,58 +244,6 @@
       }
     },
     {
-      "id": "orc-hdjq-25030506",
-      "title": "Product Security Engineer",
-      "level": "Mid-Level",
-      "location": "Pune, India",
-      "workplaceType": "on-site",
-      "department": "Software Engineering",
-      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/25030506",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "11fec4f92fb9921817e46cc49673e3b2016f468cb4ef44d9a99577044d2149d5",
-      "competencies": [
-        "python",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "OAuth2 & JWT",
-        "Cybersecurity",
-        "Vulnerability Scanning",
-        "Python",
-        "Web Security & OWASP"
-      ],
-      "facts": {
-        "yearsMin": 4,
-        "yearsMax": 6,
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "orc-hdjq-26014085",
-      "title": "Simulation Engineer",
-      "level": "Entry / Fresher",
-      "location": "Noida, India",
-      "workplaceType": "hybrid",
-      "department": "Engineering Project Management",
-      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26014085",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "8d32ab0e7099914818b96b71da7f355222f5a6e1b7e1c5354378d3d10dc18f7a",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "Design Systems"
-      ],
-      "facts": {
-        "yearsMin": 1,
-        "yearsMax": 3,
-        "employment": "Full time"
-      }
-    },
-    {
       "id": "orc-hdjq-26012845",
       "title": "Engineer - Order Management",
       "level": "Unspecified",
@@ -440,37 +388,6 @@
       "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26013551",
       "firstSeen": "2026-12-22T11:32:29.820Z",
       "contentHash": "cee5ab896168037913b28bc0479c2ed667238c0bc31f5acf3aa15c5d4745be64",
-      "competencies": [
-        "aws",
-        "devops",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Azure",
-        "Cybersecurity",
-        "C++",
-        "Object-Oriented Design",
-        "Networking Protocols",
-        "C",
-        "Ansible",
-        "Computer Science Fundamentals"
-      ],
-      "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "orc-hdjq-26013552",
-      "title": "Senior Embedded Development Engineer",
-      "level": "Senior",
-      "location": "Pune, India",
-      "workplaceType": "hybrid",
-      "department": "Firmware/Embedded Engineering",
-      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26013552",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "ddbb2d4377bf3920bc107fabb7cbb3b70604f478b5c161a0422b4454547931a7",
       "competencies": [
         "aws",
         "devops",

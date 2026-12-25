@@ -7,8 +7,8 @@
   "sector": "Credit & Data Analytics",
   "headquarters": "Dublin, Ireland",
   "website": "https://www.experian.com",
-  "lastSyncedAt": "2026-12-24T06:10:43.788Z",
-  "liveRoleCount": 21,
+  "lastSyncedAt": "2026-12-25T06:06:43.113Z",
+  "liveRoleCount": 20,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -165,44 +165,6 @@
       "facts": {
         "yearsMin": 3,
         "degree": "Bachelor’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000164753980",
-      "title": "Software Development Engineer for Test",
-      "level": "Mid-Level",
-      "location": "Hyderabad, India",
-      "workplaceType": "unspecified",
-      "department": "Technology",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Experian/744000164753980",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "2ad2e17c59d227dff3a6a56f992215c2a0a85f4a9806e6a3c7401b01073d56a4",
-      "competencies": [
-        "nodejs",
-        "react",
-        "aws",
-        "databases",
-        "devops",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Microservices",
-        "Postman",
-        "CI/CD Pipelines",
-        "End-to-End Testing",
-        "Distributed Systems",
-        "Integration Testing",
-        ".NET",
-        "Node.js",
-        "React",
-        "AWS",
-        "DynamoDB",
-        "Technical Leadership & Mentorship"
-      ],
-      "facts": {
-        "yearsMin": 4,
         "employment": "Full-time"
       }
     },

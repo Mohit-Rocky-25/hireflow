@@ -7,11 +7,32 @@
   "sector": "Enterprise SaaS",
   "headquarters": "Hyderabad/Bangalore",
   "website": "",
-  "lastSyncedAt": "2026-12-24T06:10:43.788Z",
-  "liveRoleCount": 39,
+  "lastSyncedAt": "2026-12-25T06:06:43.113Z",
+  "liveRoleCount": 38,
   "status": "verified",
   "confidence": "high",
   "roles": [
+    {
+      "id": "wd-salesforce-JR373781",
+      "title": "Senior Salesforce Developer- SMTS",
+      "level": "Senior",
+      "location": "Bengaluru, Hyderabad, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Hyderabad/Senior-Salesforce-Developer--SMTS_JR373781",
+      "firstSeen": "2026-12-24T06:10:43.788Z",
+      "contentHash": "eede7f405bf9e21398ad0bae33a91d579f0d9405ef2d2dc66b8f2845b00e48e2",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Natural Language Processing"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "employment": "Full time"
+      }
+    },
     {
       "id": "wd-salesforce-JR358037",
       "title": "Technical Support Engineer",
@@ -411,41 +432,6 @@
       "facts": {
         "yearsMin": 9,
         "yearsMax": 14,
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-salesforce-JR353962",
-      "title": "Salesforce DevOps - Technical Architect",
-      "level": "Staff",
-      "location": "Bengaluru, Hyderabad, Pune, India",
-      "workplaceType": "on-site",
-      "sourceUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Bangalore/Salesforce-DevOps---Technical-Architect_JR353962",
-      "firstSeen": "2026-12-22T11:47:54.674Z",
-      "contentHash": "ddf9cd7b3d1737e453313df22e91c6b74b88131928f5bf805c2824a598a44384",
-      "competencies": [
-        "aws",
-        "kubernetes",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Continuous Delivery",
-        "Release Management",
-        "Git",
-        "CI/CD Pipelines",
-        "Azure",
-        "Jenkins",
-        "Ansible",
-        "Docker",
-        "End-to-End Testing",
-        "Performance & Load Testing",
-        "Code Review & Quality Standards",
-        "Scalable Logging & Monitoring"
-      ],
-      "facts": {
-        "yearsMin": 10,
-        "degree": "Bachelor’s degree",
         "employment": "Full time"
       }
     },
@@ -977,27 +963,6 @@
       ],
       "facts": {
         "degree": "Bachelor’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-salesforce-JR373781",
-      "title": "Senior Salesforce Developer- SMTS",
-      "level": "Senior",
-      "location": "Bengaluru, Hyderabad, India",
-      "workplaceType": "on-site",
-      "sourceUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Hyderabad/Senior-Salesforce-Developer--SMTS_JR373781",
-      "firstSeen": "2026-12-24T06:10:43.788Z",
-      "contentHash": "eede7f405bf9e21398ad0bae33a91d579f0d9405ef2d2dc66b8f2845b00e48e2",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "Natural Language Processing"
-      ],
-      "facts": {
-        "yearsMin": 6,
         "employment": "Full time"
       }
     },

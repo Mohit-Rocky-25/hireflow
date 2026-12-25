@@ -7,12 +7,124 @@
   "sector": "Telecom",
   "headquarters": "New York, USA",
   "website": "https://www.verizon.com",
-  "lastSyncedAt": "2026-12-24T06:10:43.788Z",
-  "liveRoleCount": 9,
+  "lastSyncedAt": "2026-12-25T06:06:43.113Z",
+  "liveRoleCount": 8,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
   "roles": [
+    {
+      "id": "wd-verizon-R-1097660",
+      "title": "Infrastructure & Cloud Security Engineer",
+      "level": "Unspecified",
+      "location": "Hyderabad, Chennai, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://verizon.wd12.myworkdayjobs.com/verizon-careers/job/Chennai-India/Infrastructure---Cloud-Security-Engineer_R-1097660",
+      "firstSeen": "2026-12-24T06:10:43.788Z",
+      "contentHash": "79845f90774211b25219f1247aeb60b74ff3a6a60c77f5ecf2ef9c820ce49891",
+      "competencies": [
+        "aws",
+        "databases",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity",
+        "Grafana",
+        "Web Security & OWASP",
+        "Networking Protocols",
+        "Scalable Logging & Monitoring",
+        "Elasticsearch",
+        "Big Data Technologies",
+        "Ansible",
+        "AWS",
+        "Azure",
+        "Operating Systems",
+        "Linux",
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-verizon-R-1095617",
+      "title": "Network Security Engineer",
+      "level": "Unspecified",
+      "location": "Hyderabad, Chennai, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://verizon.wd12.myworkdayjobs.com/verizon-careers/job/Chennai-India/Network-Security-Engineer_R-1095617",
+      "firstSeen": "2026-12-24T06:10:43.788Z",
+      "contentHash": "43bf858a9614c772b2a3d9f563b700d8b316bc71c9b71d8f5004f23ddce2db52",
+      "competencies": [
+        "python",
+        "aws",
+        "ml",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity",
+        "Networking Protocols",
+        "Load Balancing",
+        "CI/CD Pipelines",
+        "System Design",
+        "AWS",
+        "Performance & Load Testing",
+        "Python",
+        "Ansible",
+        "Feature Engineering",
+        "Machine Learning",
+        "Scalable Logging & Monitoring",
+        "Operating Systems",
+        "Linux",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-verizon-R-1097661",
+      "title": "DNS-GSLB Security Engineer",
+      "level": "Unspecified",
+      "location": "Bengaluru, Hyderabad, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://verizon.wd12.myworkdayjobs.com/verizon-careers/job/Hyderabad-India/DNS-GSLB-Security-Engineer_R-1097661",
+      "firstSeen": "2026-12-24T06:10:43.788Z",
+      "contentHash": "298cfa55de060de398c8cf8a580af40a186a821897f4dd3cd53e205d896557e8",
+      "competencies": [
+        "python",
+        "aws",
+        "ml",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Networking Protocols",
+        "Cybersecurity",
+        "High Availability & Fault Tolerance",
+        "Grafana",
+        "Ansible",
+        "Load Balancing",
+        "Cloud Architecture",
+        "Linux",
+        "Python",
+        "Shell Scripting",
+        "AWS",
+        "Azure",
+        "GCP",
+        "CI/CD Pipelines",
+        "Machine Learning"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
     {
       "id": "wd-verizon-R-1103049-1",
       "title": "Engineer Network Engineering II",
@@ -189,146 +301,6 @@
         "Deep Learning"
       ],
       "facts": {
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-verizon-R-1104115-1",
-      "title": "Sr Engr Cslt-Data Science",
-      "level": "Senior",
-      "location": "Bengaluru, Hyderabad, Chennai, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://verizon.wd12.myworkdayjobs.com/verizon-careers/job/Chennai-India/Sr-Engr-Cslt-Data-Science_R-1104115-1",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "bae11fc11b41cf47059e70ce46a3f3bb7550470ea0cba770927a9d11d1a4bb8b",
-      "competencies": [
-        "aws",
-        "ml",
-        "databases",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Grafana",
-        "SQL",
-        "Data Modeling",
-        "Generative AI",
-        "GCP"
-      ],
-      "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-verizon-R-1097660",
-      "title": "Infrastructure & Cloud Security Engineer",
-      "level": "Unspecified",
-      "location": "Hyderabad, Chennai, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://verizon.wd12.myworkdayjobs.com/verizon-careers/job/Chennai-India/Infrastructure---Cloud-Security-Engineer_R-1097660",
-      "firstSeen": "2026-12-24T06:10:43.788Z",
-      "contentHash": "79845f90774211b25219f1247aeb60b74ff3a6a60c77f5ecf2ef9c820ce49891",
-      "competencies": [
-        "aws",
-        "databases",
-        "devops",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Cybersecurity",
-        "Grafana",
-        "Web Security & OWASP",
-        "Networking Protocols",
-        "Scalable Logging & Monitoring",
-        "Elasticsearch",
-        "Big Data Technologies",
-        "Ansible",
-        "AWS",
-        "Azure",
-        "Operating Systems",
-        "Linux",
-        "Cross-Functional Collaboration"
-      ],
-      "facts": {
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-verizon-R-1095617",
-      "title": "Network Security Engineer",
-      "level": "Unspecified",
-      "location": "Hyderabad, Chennai, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://verizon.wd12.myworkdayjobs.com/verizon-careers/job/Chennai-India/Network-Security-Engineer_R-1095617",
-      "firstSeen": "2026-12-24T06:10:43.788Z",
-      "contentHash": "43bf858a9614c772b2a3d9f563b700d8b316bc71c9b71d8f5004f23ddce2db52",
-      "competencies": [
-        "python",
-        "aws",
-        "ml",
-        "devops",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Cybersecurity",
-        "Networking Protocols",
-        "Load Balancing",
-        "CI/CD Pipelines",
-        "System Design",
-        "AWS",
-        "Performance & Load Testing",
-        "Python",
-        "Ansible",
-        "Feature Engineering",
-        "Machine Learning",
-        "Scalable Logging & Monitoring",
-        "Operating Systems",
-        "Linux",
-        "Root Cause Analysis & Debugging"
-      ],
-      "facts": {
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-verizon-R-1097661",
-      "title": "DNS-GSLB Security Engineer",
-      "level": "Unspecified",
-      "location": "Bengaluru, Hyderabad, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://verizon.wd12.myworkdayjobs.com/verizon-careers/job/Hyderabad-India/DNS-GSLB-Security-Engineer_R-1097661",
-      "firstSeen": "2026-12-24T06:10:43.788Z",
-      "contentHash": "298cfa55de060de398c8cf8a580af40a186a821897f4dd3cd53e205d896557e8",
-      "competencies": [
-        "python",
-        "aws",
-        "ml",
-        "devops",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Networking Protocols",
-        "Cybersecurity",
-        "High Availability & Fault Tolerance",
-        "Grafana",
-        "Ansible",
-        "Load Balancing",
-        "Cloud Architecture",
-        "Linux",
-        "Python",
-        "Shell Scripting",
-        "AWS",
-        "Azure",
-        "GCP",
-        "CI/CD Pipelines",
-        "Machine Learning"
-      ],
-      "facts": {
-        "degree": "Bachelor’s degree",
         "employment": "Full time"
       }
     }

@@ -7,9 +7,9 @@
   "sector": "E-commerce / Cloud",
   "headquarters": "Seattle, WA",
   "website": "https://amazon.jobs/en/job_categories/software-development",
-  "lastSyncedAt": "2026-12-24T06:10:43.788Z",
+  "lastSyncedAt": "2026-12-25T06:06:43.113Z",
   "liveRoleCount": 80,
-  "boardRoleCount": 654,
+  "boardRoleCount": 637,
   "noSkillIds": [
     "amzn-10636423",
     "amzn-10637188",
@@ -671,41 +671,6 @@
       "facts": {
         "yearsMin": 1,
         "degree": "Bachelor’s or Master’s degree",
-        "employment": "full-time"
-      }
-    },
-    {
-      "id": "amzn-10609447",
-      "title": "Data Engineer, FinOps FP&A",
-      "level": "Entry / Fresher",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "Data Science",
-      "sourceUrl": "https://www.amazon.jobs/en/jobs/10609447/data-engineer-finops-fp-a",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "c542192b43948836e9420f06b8adf3e221794ac57c3be9354c85bf0c36044cd8",
-      "competencies": [
-        "python",
-        "aws",
-        "databases",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Cloud Cost Optimization",
-        "ETL Pipelines",
-        "Data Warehousing",
-        "SQL",
-        "AWS",
-        "Big Data Technologies",
-        "Elasticsearch",
-        "Apache Spark",
-        "Grafana",
-        "Data Modeling",
-        "Python"
-      ],
-      "facts": {
-        "yearsMin": 1,
         "employment": "full-time"
       }
     },
@@ -2549,6 +2514,37 @@
         "GraphQL",
         "Object-Oriented Design",
         "Feature Engineering"
+      ],
+      "preferredSkills": [
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10566722",
+      "title": "SDE-II, Alexa Subscriptions Growth",
+      "level": "Mid-Level",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "Software Development",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10566722/sde-ii-alexa-subscriptions-growth",
+      "firstSeen": "2026-12-25T06:06:43.113Z",
+      "contentHash": "66571047fd8f6cf2eafbad98289c2065b61e33e68aa0ae6502364a01d9bc94e2",
+      "competencies": [
+        "java",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "C++",
+        "C#",
+        "Feature Engineering",
+        "High Availability & Fault Tolerance",
+        "System Design",
+        "Object-Oriented Design"
       ],
       "preferredSkills": [
         "Technical Leadership & Mentorship"

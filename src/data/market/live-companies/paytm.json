@@ -7,7 +7,7 @@
   "sector": "FinTech & Digital Payments",
   "headquarters": "Noida, Uttar Pradesh",
   "website": "https://paytm.com",
-  "lastSyncedAt": "2026-12-24T06:10:43.788Z",
+  "lastSyncedAt": "2026-12-25T06:06:43.113Z",
   "liveRoleCount": 10,
   "status": "verified",
   "confidence": "high",
@@ -289,14 +289,15 @@
       "department": "Product",
       "sourceUrl": "https://jobs.lever.co/paytm/a1579930-8f2d-4046-bc7c-067a97ca8d11",
       "firstSeen": "2026-12-19T05:16:59.524Z",
-      "contentHash": "363928ea92c474aa500d4d245d29db7ed961380c9210067716e43a0043e90d9b",
+      "contentHash": "7b6d252de064cabb1ae6a781c60670901118b6c04da1c715d60830f6367a92d4",
       "competencies": [
-        "devops",
+        "ml",
         "systemdesign"
       ],
       "requiredSkills": [
         "Natural Language Processing",
-        "Ansible"
+        "Performance & Load Testing",
+        "Generative AI"
       ],
       "facts": {
         "employment": "On-roll"
