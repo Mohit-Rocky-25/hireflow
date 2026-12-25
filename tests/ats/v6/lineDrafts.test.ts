@@ -79,6 +79,20 @@ describe('the drafts a reader would expect', () => {
     const r = one('Successfully completed the project with great team work');
     expect(fillDraft(r.draft!)).toBe('Completed the project');
   });
+  it('drops "exposure to" with the opener', () => {
+    const r = one('Gained exposure to the assembly line and the testing department');
+    expect(fillDraft(r.draft!, [], 'show')).toMatch(/^\[what you did yourself\] assembly line and the testing department/);
+  });
+  it('asks which one only when the number does not say what it measured', () => {
+    expect(one('Achieved 99.9% uptime on the build server').draft!.slots.map((s) => s.part)).not.toContain('scope');
+    expect(one('Improved performance by 40%').draft!.slots[0].part).toBe('scope');
+  });
+  it('leaves the headline, an internship heading and a clear named project alone', () => {
+    const ctx = { jdText: 'Backend Developer', skillResults: [], resumeText: 'Sneha Rao\nsneha@mail.com\nSneha Rao, Mechanical Engineer turned coder' };
+    expect(rewriteWeakLines(['Sneha Rao, Mechanical Engineer turned coder'], ctx)).toEqual([]);
+    expect(one('Tata Motors plant, 6 weeks: saw the paint shop and the press line')).toBeUndefined();
+    expect(one('Hostel mess app: React front end, Node.js API, PostgreSQL. 300 students book meals; food waste sheet shows 9 kg less a day over 3 weeks.')).toBeUndefined();
+  });
   it('leaves a story and a numbered project title alone', () => {
     expect(one('Rejection was highest after lunch. We covered the heap with a sheet.')).toBeUndefined();
     expect(one('2. SPI master for the lab\'s old flash chips')).toBeUndefined();

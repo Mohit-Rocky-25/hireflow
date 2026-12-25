@@ -27,6 +27,17 @@ const NUMBERED_TITLE = /^\d{1,2}[.)]\s/;
 const nothingToAsk = (line: string, p: BulletProof): boolean =>
   isAboutPerson(line) || SENTENCES.test(line) || NUMBERED_TITLE.test(line) || (!p.bareNumber && (STORY.test(line) || JOB_HEADING.test(line) || (COURSE.test(line) && !/\b(?:built|made|designed|developed|taught|wrote|prepared)\b/i.test(line))));
 
+/** "Hostel mess app: React front end, Node.js API, PostgreSQL. 300 students book meals": a project named, then what it is,
+ * how it was built and what came of it. Three parts shown besides the action is clear enough to leave alone. */
+/** "Maharatna energy company, 6 weeks: ...": an internship's heading with its length, not a line of work. */
+const ENTRY_WITH_LENGTH = /^[^:;]{3,60},\s*\d+\s*(?:weeks?|months?|years?)\b/i;
+const NAMED_PROJECT = /^[A-Z][^:.;]{2,40}:\s+\S/;
+const CLEAR_ENOUGH = 3;
+/** "shows 9 kg less a day", "down from 19 to 4": a result with its own numbers. */
+const MEASURED_CHANGE = /\b\d[\d.,]*\s*[a-z%]*\s+(?:less|more|fewer|faster|slower|lower|higher)\b|\b(?:from|down\s+(?:from|to)|up\s+(?:from|to))\s+\d/i;
+const namedAndShown = (line: string, p: BulletProof): boolean =>
+  NAMED_PROJECT.test(line) && !p.bareNumber && p.shown.filter((x) => x !== 'did').length + (MEASURED_CHANGE.test(line) && !p.shown.includes('outcome') ? 1 : 0) >= CLEAR_ENOUGH;
+
 /** What to ask first: a check or a result says most, then size, then method. A bare few words first need their size. */
 function partToAsk(p: BulletProof, line: string): AskPart {
   const order: AskPart[] = isBare(line) ? ['scope', 'how', 'check', 'outcome'] : p.shown.includes('how') ? ['check', 'outcome', 'scope', 'how'] : ['how', 'check', 'scope', 'outcome'];
@@ -98,10 +109,13 @@ export function rewriteWeakLines(lines: readonly string[], context: RewriteConte
     return f.id === 'any' ? undefined : f.sector;
   });
   const seen = new Set<string>();
+  // The person's name opens the resume; a line that starts with it is the headline, not work.
+  const name = (context.resumeText ?? '').split(/\r?\n/).map((l) => l.trim()).find((l) => /^[A-Za-z][A-Za-z.'-]+(?:\s+[A-Za-z][A-Za-z.'-]+){1,3}\b/.test(l))?.match(/^[A-Za-z][A-Za-z.'-]+\s+[A-Za-z][A-Za-z.'-]+/)?.[0].toLowerCase();
+  const isHeadline = (line: string) => Boolean(name && name.length > 4 && line.toLowerCase().startsWith(name) && /^[^,|:]+[,|:]/.test(line));
   return lines
     .map((line) => ({ line: line.trim(), proof: readBullet(line) }))
     .filter(({ line, proof }) => {
-      if (seen.has(line.toLowerCase()) || nothingToAsk(line, proof)) return false;
+      if (seen.has(line.toLowerCase()) || nothingToAsk(line, proof) || isHeadline(line) || ENTRY_WITH_LENGTH.test(line) || namedAndShown(line, proof)) return false;
       seen.add(line.toLowerCase());
       return proof.bareNumber || proof.score < NEEDS_WORK || (!proof.clear && isBare(line)) || (HIDES_ACTION.test(line) && !HIDES_ACTION.test(reworded(line, context.skillResults).text)) || (!proof.clear && (HIDES_ACTION.test(line) || !proof.shown.includes('did')));
     })
