@@ -55,8 +55,13 @@ describe('ATS Engine Stage 0 Bug Reproduction Suite', () => {
   // B4: Four languages treated as four separate must-haves (should be one OR-group).
   test('B4: Four languages treated as four separate must-haves (should be one OR-group)', () => {
     const res = runAtsEngine(fresherResume, microsoftSweJd).result;
-    expect(res.mustHavesMet).not.toBe('6/6');
-    expect(res.mustHavesMet).toMatch(/\/[45]/);
+    // DSA, OOP, system design, distributed systems, microservices, and one row for "at least one of Python/Java/C++/C#".
+    expect(res.mustHavesMet).toMatch(/\/6$/);
+    const musts = analyzeJobDescription(microsoftSweJd).requiredSkills.filter((r) => r.required === 'must');
+    const languages = ['python', 'java', 'cpp', 'csharp'];
+    const rows = musts.filter((r) => [r.skillId, ...(r.orAlternatives ?? [])].some((id) => languages.includes(id)));
+    expect(rows).toHaveLength(1);
+    expect([rows[0].skillId, ...(rows[0].orAlternatives ?? [])].sort()).toEqual([...languages].sort());
   });
 
   // B5: Verdict labels disagree ("Close" / "Moderate Alignment" / "Weak match"); "4/7 met" disagrees with Skills tab (2 verified, 2 weak, 3 missing).
