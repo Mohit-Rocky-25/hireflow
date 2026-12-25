@@ -1,7 +1,7 @@
 {
   "resumeId": "competitive_programmer",
   "roleId": "tcs-systems-engineer-fresher",
-  "score": 30,
+  "score": 20,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -52,8 +52,8 @@
         "Java",
         "Databases & SQL"
       ],
-      "beforeScore": 30,
-      "afterScore": 40,
+      "beforeScore": 20,
+      "afterScore": 30,
       "delta": 10
     }
   ],

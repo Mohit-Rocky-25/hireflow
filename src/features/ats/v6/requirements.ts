@@ -8,9 +8,9 @@ import type { JdAnalysis, ParsedSection, SkillResult } from '../engine/types';
 import { tagForSkills, type TaggedLine } from '../engine/jdTagger';
 import { scanSkillMentions } from '../engine/jdSpecification';
 import { settleUncertain } from '../engine/riskyMeaning';
-import { isBareSkillList, isNotUsageOf, levelForSkill, levelOfSection, resumeLinesFor, type DirectMention } from './levels';
+import { isBareSkillList, isNotUsageOf, LEVEL_RANK, levelForSkill, levelOfSection, resumeLinesFor, type DirectMention } from './levels';
 import { PROFESSIONAL_SKILL_IDS } from '../knowledge/taxonomy/professionalSkills';
-import { kindOfSection, projectTexts, readResumeLines, type LineKind } from './lineContext';
+import { kindOfSection, projectTexts, readResumeLines, saysWhatWasDone, type LineKind } from './lineContext';
 import { doneByOthers, readProject, tracesFault } from './substance';
 import { COURSE_AS_PROJECT_DEPTH, PROOF_CREDIT } from '../../../config/experienceRules';
 import { readExperience } from './experience';
@@ -22,6 +22,8 @@ import { bestClueLine, CLUES_WHEN_LISTED, CLUES_WHEN_UNNAMED } from './clues';
 import { SHOWN_BY } from '../knowledge/taxonomy/engineeringPack';
 import { SKILL_BY_ID } from '../knowledge/taxonomy';
 import { askAbout } from './questions';
+import { isCsPost, isCsSkill } from './csPost';
+import { LEARNING_LABEL, namedLevel } from './named';
 import type { EvidenceLevel, RequirementRow, ScoredTag, UseQuestion } from './types';
 
 /** CS fundamentals a mass campus post screens on; a CS or IT degree is listed evidence for them. */
@@ -51,6 +53,8 @@ export function fixFor(level: EvidenceLevel, tag: ScoredTag, label: string): str
         : `Not found in your resume. If you have used ${label}, add a bullet that shows where; if not, plan a small project that uses it.`;
     case 'contradicted':
       return `Your resume says you have not used ${label} yet. Build a small project that uses it before claiming it.`;
+    case 'learning':
+      return `Your resume says you are learning ${label}, so it earns a small part of the points. Finish one small project with it and add that line.`;
     case 'listed':
       return `Only listed. Add one work or project bullet that shows where you used ${label}.`;
     default:
@@ -58,12 +62,18 @@ export function fixFor(level: EvidenceLevel, tag: ScoredTag, label: string): str
   }
 }
 
-const PLACE_OF: Record<LineKind, string> = { work: 'experience', project: 'projects', listed: 'skills' };
+export const PLACE_OF: Record<LineKind, string> = { work: 'experience', project: 'projects', listed: 'skills' };
 
 /** Every work and project line, whether or not it names a skill; kept beside the index made from the same resume. */
 const DONE_LINES = new WeakMap<ReadonlyMap<string, DirectMention[]>, DirectMention[]>();
 
+/** "React and Node course (Udemy), finished Nov 2025" names a course, not work done with React. */
+const COURSE_TITLE = /\b(?:course|training|certificat\w*|boot\s?camp|specialization|nptel|udemy|coursera)\b/i;
+const COURSE_TITLE_WORDS = 10;
+
 const FAULT_TRACING = 'root_cause_analysis';
+
+export const doneLinesOf = (index: ReadonlyMap<string, DirectMention[]>): DirectMention[] => DONE_LINES.get(index) ?? [];
 
 /** Every resume line that names a taxonomy skill directly, keyed by skill id. */
 export function indexResumeMentions(sections: ParsedSection[]): Map<string, DirectMention[]> {
@@ -74,7 +84,13 @@ export function indexResumeMentions(sections: ParsedSection[]): Map<string, Dire
   const done: DirectMention[] = [];
   DONE_LINES.set(out, done);
   const projects = new Map([...projectTexts(lines)].map(([block, text]) => [block, readProject(text)]));
-  for (const { line, section, kind, block } of lines) {
+  // "LEARNING" on a line of its own speaks for the lines under it, up to the next part of the resume.
+  let learningIn: number | null = null;
+  for (const { line, section, kind, block, heading, sec } of lines) {
+    const alone = LEARNING_LABEL.test(line) && !/:\s*\S/.test(line);
+    if (alone) learningIn = sec ?? -1;
+    else if (learningIn !== null && (learningIn !== (sec ?? -1) || kind !== 'listed')) learningIn = null;
+    const learning = learningIn !== null || LEARNING_LABEL.test(line) || LEARNING_LABEL.test((heading ?? '').trim());
     const found = scanSkillMentions(line, undefined, { keepBrandTails: true });
     const bareList = isBareSkillList(line, found);
     // The line's own reading wins over the heading above it.
@@ -83,8 +99,12 @@ export function indexResumeMentions(sections: ParsedSection[]): Map<string, Dire
     const type = typeOfLine.get(line);
     const ownWork = type === 'course' && block !== undefined && (projects.get(block)?.level ?? 0) >= COURSE_AS_PROJECT_DEPTH;
     const proof = type && type !== 'job' && !ownWork ? { proof: PROOF_CREDIT[type].otherRole } : {};
+    const courseTitle = (type === 'course' || type === 'industrial_training' || type === 'visit') && COURSE_TITLE.test(line) && (!saysWhatWasDone(line) || line.split(/\s+/).length <= COURSE_TITLE_WORDS);
     const claimOnly = Boolean(project?.claimOnly(line)) && !bareList;
     if (kind !== 'listed' && !bareList && !claimOnly && !doneByOthers(line, 0, line.length)) done.push({ section: place, line, ...(project ? { depth: project.level } : {}) });
+    // "Apex triggers" is read as Salesforce development, and it names Apex as well.
+    const apex = found.find((m) => m.skill.id === 'salesforce_development' && /^apex\b/i.test(line.slice(m.start, m.end)));
+    if (apex && !found.some((m) => m.skill.id === 'apex')) found.push({ ...apex, skill: SKILL_BY_ID.get('apex')! });
     for (const m of found) {
       const into = m.uncertain ? unclear : out;
       const list = into.get(m.skill.id) ?? [];
@@ -93,6 +113,8 @@ export function indexResumeMentions(sections: ParsedSection[]): Map<string, Dire
           section: place,
           line,
           ...proof,
+          ...(learning ? { learning: true } : {}),
+          ...(courseTitle ? { courseTitle: true } : {}),
           ...(bareList ? { bareList: true } : {}),
           ...(project ? { depth: project.level } : {}),
           ...(claimOnly ? { claimOnly: true } : {}),
@@ -128,7 +150,7 @@ export function resumeSkillProfile(mentionIndex: Map<string, DirectMention[]>, c
   for (const [skillId, mentions] of mentionIndex) {
     if (!countProfessional && PROFESSIONAL_SKILL_IDS.has(skillId)) continue;
     for (const m of mentions) if (m.bareList) bareLines.add(m.line);
-    const used = mentions.filter((m) => !isNotUsageOf(new Set([skillId]), m.line));
+    const used = mentions.filter((m) => !m.learning && !isNotUsageOf(new Set([skillId]), m.line));
     if (used.length === 0) continue;
     if (used.some((m) => !m.bareList && !m.claimOnly && levelOfSection(m.section) !== 'listed')) evidenced++;
     else listedOnly++;
@@ -136,7 +158,7 @@ export function resumeSkillProfile(mentionIndex: Map<string, DirectMention[]>, c
   return { evidenced, listedOnly, bareLines };
 }
 
-const RANKS: Record<EvidenceLevel, number> = { work: 4, project: 3, listed: 2, missing: 1, contradicted: 0 };
+const RANKS = LEVEL_RANK;
 
 /** Skill ids that name the same thing in the two halves of the taxonomy. */
 const SAME_SKILL: ReadonlyArray<ReadonlySet<string>> = [
@@ -156,6 +178,31 @@ function sameNeed(a: RequirementRow, b: RequirementRow): boolean {
   const small = a.skillIds.length <= b.skillIds.length ? a : b;
   const big = small === a ? b : a;
   return small.jdQuote === big.jdQuote && small.skillIds.every((id) => big.skillIds.includes(id));
+}
+
+const plainName = (t: string) => t.toLowerCase().replace(/[^a-z0-9+#]+/g, '').replace(/s$/, '');
+
+/**
+ * One word of the post is one ask. "Celery" also names message queues and "SwiftUI" also names iOS development in the
+ * skill list, but the post asked for Celery and SwiftUI: the wider row would count the same word twice.
+ */
+function dropEchoes(rows: RequirementRow[]): void {
+  const spans = new Map<string, Array<{ start: number; end: number; own: boolean }>>();
+  const spansOf = (r: RequirementRow, id: string) => {
+    const key = `${id}|${r.jdQuote}`;
+    if (!spans.has(key)) {
+      const own = plainName(SKILL_BY_ID.get(id)?.canonical ?? '');
+      spans.set(key, scanSkillMentions(r.jdQuote).filter((m) => m.skill.id === id).map((m) => ({ start: m.start, end: m.end, own: plainName(r.jdQuote.slice(m.start, m.end)) === own })));
+    }
+    return spans.get(key)!;
+  };
+  for (const r of [...rows]) {
+    if (r.skillIds.length !== 1) continue;
+    const mine = spansOf(r, r.skillIds[0]);
+    if (mine.length === 0 || mine.some((s) => s.own)) continue;
+    const others = rows.filter((o) => o !== r && o.jdQuote === r.jdQuote).flatMap((o) => o.skillIds.flatMap((id) => spansOf(o, id)));
+    if (mine.every((s) => others.some((o) => o.own && o.start <= s.start && o.end >= s.end))) rows.splice(rows.indexOf(r), 1);
+  }
 }
 
 export function buildRequirementRows(
@@ -184,10 +231,13 @@ export function buildRequirementRows(
     }
   }
 
+  const cs = isCsPost(skillResults.flatMap((r) => [r.skillId, ...(r.orAlternatives ?? [])]), jd.roleTitle ?? '');
+
   const rows: RequirementRow[] = [];
   const seen = new Set<string>();
   for (const sr of skillResults) {
     const ids = [sr.skillId, ...(sr.orAlternatives ?? [])];
+    if (cs && !ids.some((id) => isCsSkill(id) || PROFESSIONAL_SKILL_IDS.has(id))) continue;
     const src = sourceById.get(sr.skillId);
     const isGroup = ids.length > 1;
     if (!isGroup && groupMembers.has(sr.skillId) && groupMembers.get(sr.skillId) === (src?.sourceSentence ?? '')) {
@@ -212,10 +262,12 @@ export function buildRequirementRows(
         }
       }
     }
-    const lv = levelForSkill(sr, mentions, bareLines, resumeLines);
+    const lv = cs
+      ? namedLevel(ids, sr.canonical, mentionIndex, DONE_LINES.get(mentionIndex) ?? [], misspelledMentions(ids, sections).filter((m) => !isNotUsageOf(new Set(ids), m.line)))
+      : levelForSkill(sr, mentions, bareLines, resumeLines);
     let ask: UseQuestion | undefined;
     // Python under Skills and a project that trained a model: the line that shows it is quoted, and the person is asked.
-    if (lv.level === 'listed') {
+    if (!cs && lv.level === 'listed') {
       const shown = usedThoughOnlyListed(ids, mentionIndex);
       if (shown) {
         ask = askAbout(key, SKILL_BY_ID.get(shown.id)?.canonical ?? sr.canonical, shown.mention.line, { level: 'listed', quote: lv.quote });
@@ -230,7 +282,7 @@ export function buildRequirementRows(
       }
     }
     // "The disk died and I restored last night's copy": backup work, told without the word.
-    if (lv.level === 'missing' || (lv.level === 'listed' && !lv.unsure)) {
+    if (!cs && (lv.level === 'missing' || (lv.level === 'listed' && !lv.unsure))) {
       const told = bestClueLine(ids, DONE_LINES.get(mentionIndex) ?? [], lv.level === 'listed' ? CLUES_WHEN_LISTED : CLUES_WHEN_UNNAMED);
       if (told && !isNotUsageOf(new Set(ids), told.line)) {
         ask = askAbout(key, sr.canonical, told.line, { level: lv.level, quote: lv.quote });
@@ -244,7 +296,7 @@ export function buildRequirementRows(
       }
     }
     // "Kuberenetes", "Recruitement": named, with a slip any reader sees through.
-    if (lv.level === 'missing') {
+    if (!cs && lv.level === 'missing') {
       const slips = misspelledMentions(ids, sections).filter((m) => !isNotUsageOf(new Set(ids), m.line));
       const best = slips.sort((a, b) => RANKS[levelOfSection(b.section)] - RANKS[levelOfSection(a.section)])[0];
       if (best) {
@@ -280,6 +332,8 @@ export function buildRequirementRows(
       ...(ids.every((id) => NOT_SCORED_SKILLS.has(id)) ? { notScored: true } : {}),
     });
   }
+
+  if (cs) dropEchoes(rows);
 
   const databases = databaseRow(rows, lines, sections, mentionIndex, fixFor);
   if (databases) {

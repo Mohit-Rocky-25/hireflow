@@ -8153,9 +8153,9 @@
         ],
         "mainRisk": "Missing evidence for core mandatory skill: Microservices Architecture",
         "threeNextActions": [
-          "Your resume suggests Caching Strategies but never names it. Name it in the bullet where you used it.",
           "Add a work or project bullet that uses each of these: Redis, Git and Linux.",
-          "Not found in your resume: DSA and OOP. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them."
+          "Not found in your resume: DSA, OOP and Caching Strategies. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them.",
+          "Skills for this job that appear in a bullet: 3 of 6 are used in a work or project bullet."
         ]
       },
       "audit": {
@@ -8900,12 +8900,12 @@
         "rewrites": []
       },
       "v6": {
-        "modelVersion": "6.1.0-start",
+        "modelVersion": "6.2.0-start",
         "calibrated": false,
         "fit": {
           "value": 39,
           "low": 39,
-          "high": 43,
+          "high": 39,
           "grade": "C",
           "notEligible": false,
           "withheld": false,
@@ -8922,6 +8922,7 @@
             "work": 2,
             "project": 1,
             "listed": 3,
+            "learning": 0,
             "missing": 3,
             "contradicted": 0
           },
@@ -8929,6 +8930,7 @@
             "work": 0,
             "project": 0,
             "listed": 0,
+            "learning": 0,
             "missing": 0,
             "contradicted": 0
           },
@@ -8936,6 +8938,7 @@
             "work": 0,
             "project": 0,
             "listed": 0,
+            "learning": 0,
             "missing": 1,
             "contradicted": 0
           }
@@ -9021,13 +9024,8 @@
             "level": "missing",
             "resumeQuote": null,
             "source": "rules",
-            "unsure": true,
-            "advice": [
-              {
-                "kind": "implied",
-                "text": "Your resume suggests Caching Strategies but never names it. Name it in the bullet where you used it."
-              }
-            ],
+            "unsure": false,
+            "advice": [],
             "fix": "Not found in your resume. If you have used Caching Strategies, add a bullet that shows where; if not, plan a small project that uses it."
           },
           {
@@ -9230,19 +9228,18 @@
         ],
         "fixFirst": [
           {
-            "rule": "name_it",
-            "text": "Your resume suggests Caching Strategies but never names it. Name it in the bullet where you used it.",
-            "rowId": "required:caching_strategies"
-          },
-          {
             "rule": "use_it",
             "text": "Add a work or project bullet that uses each of these: Redis, Git and Linux.",
             "rowId": "required:redis"
           },
           {
             "rule": "build_it",
-            "text": "Not found in your resume: DSA and OOP. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them.",
+            "text": "Not found in your resume: DSA, OOP and Caching Strategies. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them.",
             "rowId": "required:dsa"
+          },
+          {
+            "rule": "quality",
+            "text": "Skills for this job that appear in a bullet: 3 of 6 are used in a work or project bullet."
           }
         ],
         "jdKind": "standard",
@@ -10001,6 +9998,7 @@
             "tooMany": false
           }
         ],
+        "computerScience": true,
         "postTerms": []
       },
       "trace": {
@@ -18984,8 +18982,7 @@
         ],
         "mainRisk": "Seniority shortfall: 0m qualifying experience vs 12m required",
         "threeNextActions": [
-          "Your resume suggests Caching Strategies but never names it. Name it in the bullet where you used it.",
-          "Not found in your resume: Testing Library, RESTful APIs and GraphQL. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them.",
+          "Not found in your resume: Testing Library, Caching Strategies, RESTful APIs and GraphQL. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them.",
           "Projects that show real work: 3 of 3 projects show real work: what you did, how, and what came of it or how you checked it."
         ]
       },
@@ -19737,12 +19734,12 @@
         "rewrites": []
       },
       "v6": {
-        "modelVersion": "6.1.0-start",
+        "modelVersion": "6.2.0-start",
         "calibrated": false,
         "fit": {
           "value": 39,
           "low": 39,
-          "high": 42,
+          "high": 39,
           "grade": "C",
           "notEligible": false,
           "withheld": false,
@@ -19759,6 +19756,7 @@
             "work": 0,
             "project": 6,
             "listed": 0,
+            "learning": 0,
             "missing": 4,
             "contradicted": 0
           },
@@ -19766,6 +19764,7 @@
             "work": 0,
             "project": 0,
             "listed": 0,
+            "learning": 0,
             "missing": 0,
             "contradicted": 0
           },
@@ -19773,6 +19772,7 @@
             "work": 0,
             "project": 0,
             "listed": 0,
+            "learning": 0,
             "missing": 3,
             "contradicted": 0
           }
@@ -19931,13 +19931,8 @@
             "level": "missing",
             "resumeQuote": null,
             "source": "rules",
-            "unsure": true,
-            "advice": [
-              {
-                "kind": "implied",
-                "text": "Your resume suggests Caching Strategies but never names it. Name it in the bullet where you used it."
-              }
-            ],
+            "unsure": false,
+            "advice": [],
             "fix": "Not found in your resume. If you have used Caching Strategies, add a bullet that shows where; if not, plan a small project that uses it."
           },
           {
@@ -20116,13 +20111,8 @@
         ],
         "fixFirst": [
           {
-            "rule": "name_it",
-            "text": "Your resume suggests Caching Strategies but never names it. Name it in the bullet where you used it.",
-            "rowId": "required:caching_strategies"
-          },
-          {
             "rule": "build_it",
-            "text": "Not found in your resume: Testing Library, RESTful APIs and GraphQL. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them.",
+            "text": "Not found in your resume: Testing Library, Caching Strategies, RESTful APIs and GraphQL. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them.",
             "rowId": "required:react_testing_library|vitest"
           },
           {
@@ -20890,6 +20880,7 @@
             "tooMany": false
           }
         ],
+        "computerScience": true,
         "postTerms": []
       },
       "trace": {
@@ -22166,6 +22157,7 @@
             "dynamodb",
             "elasticsearch",
             "mongodb",
+            "oracle_db",
             "sqlite",
             "computer_vision",
             "deep_learning",
@@ -22233,6 +22225,7 @@
             "DynamoDB",
             "Elasticsearch",
             "MongoDB",
+            "Oracle",
             "SQLite",
             "Computer Vision",
             "Deep Learning",
@@ -22662,6 +22655,7 @@
           "DynamoDB",
           "Elasticsearch",
           "MongoDB",
+          "Oracle",
           "SQLite",
           "Computer Vision",
           "Deep Learning",
@@ -22867,6 +22861,7 @@
               "dynamodb",
               "elasticsearch",
               "mongodb",
+              "oracle_db",
               "sqlite",
               "computer_vision",
               "deep_learning",
@@ -22934,6 +22929,7 @@
               "DynamoDB",
               "Elasticsearch",
               "MongoDB",
+              "Oracle",
               "SQLite",
               "Computer Vision",
               "Deep Learning",
@@ -22990,7 +22986,6 @@
           "Tailwind",
           "REST",
           "APIs",
-          "Oracle",
           "Agile",
           "Scrum",
           "Machine",
@@ -23965,7 +23960,7 @@
           {
             "id": "cit_36",
             "evidenceId": "ev_4",
-            "competencyId": "sqlite",
+            "competencyId": "oracle_db",
             "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
             "charStart": 139,
             "charEnd": 743,
@@ -23992,7 +23987,7 @@
           {
             "id": "cit_37",
             "evidenceId": "ev_4",
-            "competencyId": "computer_vision",
+            "competencyId": "sqlite",
             "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
             "charStart": 139,
             "charEnd": 743,
@@ -24019,7 +24014,7 @@
           {
             "id": "cit_38",
             "evidenceId": "ev_4",
-            "competencyId": "deep_learning",
+            "competencyId": "computer_vision",
             "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
             "charStart": 139,
             "charEnd": 743,
@@ -24046,7 +24041,7 @@
           {
             "id": "cit_39",
             "evidenceId": "ev_4",
-            "competencyId": "machine_learning",
+            "competencyId": "deep_learning",
             "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
             "charStart": 139,
             "charEnd": 743,
@@ -24073,7 +24068,7 @@
           {
             "id": "cit_40",
             "evidenceId": "ev_4",
-            "competencyId": "nlp",
+            "competencyId": "machine_learning",
             "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
             "charStart": 139,
             "charEnd": 743,
@@ -24100,7 +24095,7 @@
           {
             "id": "cit_41",
             "evidenceId": "ev_4",
-            "competencyId": "pytorch",
+            "competencyId": "nlp",
             "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
             "charStart": 139,
             "charEnd": 743,
@@ -24127,7 +24122,7 @@
           {
             "id": "cit_42",
             "evidenceId": "ev_4",
-            "competencyId": "tensorflow",
+            "competencyId": "pytorch",
             "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
             "charStart": 139,
             "charEnd": 743,
@@ -24154,7 +24149,7 @@
           {
             "id": "cit_43",
             "evidenceId": "ev_4",
-            "competencyId": "angular",
+            "competencyId": "tensorflow",
             "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
             "charStart": 139,
             "charEnd": 743,
@@ -24181,7 +24176,7 @@
           {
             "id": "cit_44",
             "evidenceId": "ev_4",
-            "competencyId": "bootstrap",
+            "competencyId": "angular",
             "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
             "charStart": 139,
             "charEnd": 743,
@@ -24208,7 +24203,7 @@
           {
             "id": "cit_45",
             "evidenceId": "ev_4",
-            "competencyId": "jquery",
+            "competencyId": "bootstrap",
             "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
             "charStart": 139,
             "charEnd": 743,
@@ -24235,7 +24230,7 @@
           {
             "id": "cit_46",
             "evidenceId": "ev_4",
-            "competencyId": "next_js",
+            "competencyId": "jquery",
             "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
             "charStart": 139,
             "charEnd": 743,
@@ -24262,7 +24257,7 @@
           {
             "id": "cit_47",
             "evidenceId": "ev_4",
-            "competencyId": "react",
+            "competencyId": "next_js",
             "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
             "charStart": 139,
             "charEnd": 743,
@@ -24289,7 +24284,7 @@
           {
             "id": "cit_48",
             "evidenceId": "ev_4",
-            "competencyId": "tailwind_css",
+            "competencyId": "react",
             "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
             "charStart": 139,
             "charEnd": 743,
@@ -24316,7 +24311,7 @@
           {
             "id": "cit_49",
             "evidenceId": "ev_4",
-            "competencyId": "vue",
+            "competencyId": "tailwind_css",
             "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
             "charStart": 139,
             "charEnd": 743,
@@ -24343,7 +24338,7 @@
           {
             "id": "cit_50",
             "evidenceId": "ev_4",
-            "competencyId": "android_development",
+            "competencyId": "vue",
             "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
             "charStart": 139,
             "charEnd": 743,
@@ -24370,7 +24365,7 @@
           {
             "id": "cit_51",
             "evidenceId": "ev_4",
-            "competencyId": "ios_development",
+            "competencyId": "android_development",
             "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
             "charStart": 139,
             "charEnd": 743,
@@ -24397,7 +24392,7 @@
           {
             "id": "cit_52",
             "evidenceId": "ev_4",
-            "competencyId": "cpp",
+            "competencyId": "ios_development",
             "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
             "charStart": 139,
             "charEnd": 743,
@@ -24424,7 +24419,7 @@
           {
             "id": "cit_53",
             "evidenceId": "ev_4",
-            "competencyId": "csharp",
+            "competencyId": "cpp",
             "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
             "charStart": 139,
             "charEnd": 743,
@@ -24451,7 +24446,7 @@
           {
             "id": "cit_54",
             "evidenceId": "ev_4",
-            "competencyId": "css",
+            "competencyId": "csharp",
             "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
             "charStart": 139,
             "charEnd": 743,
@@ -24478,7 +24473,7 @@
           {
             "id": "cit_55",
             "evidenceId": "ev_4",
-            "competencyId": "go",
+            "competencyId": "css",
             "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
             "charStart": 139,
             "charEnd": 743,
@@ -24505,7 +24500,7 @@
           {
             "id": "cit_56",
             "evidenceId": "ev_4",
-            "competencyId": "html",
+            "competencyId": "go",
             "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
             "charStart": 139,
             "charEnd": 743,
@@ -24532,7 +24527,7 @@
           {
             "id": "cit_57",
             "evidenceId": "ev_4",
-            "competencyId": "java",
+            "competencyId": "html",
             "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
             "charStart": 139,
             "charEnd": 743,
@@ -24559,7 +24554,7 @@
           {
             "id": "cit_58",
             "evidenceId": "ev_4",
-            "competencyId": "javascript",
+            "competencyId": "java",
             "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
             "charStart": 139,
             "charEnd": 743,
@@ -24586,7 +24581,7 @@
           {
             "id": "cit_59",
             "evidenceId": "ev_4",
-            "competencyId": "kotlin",
+            "competencyId": "javascript",
             "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
             "charStart": 139,
             "charEnd": 743,
@@ -24613,7 +24608,7 @@
           {
             "id": "cit_60",
             "evidenceId": "ev_4",
-            "competencyId": "php",
+            "competencyId": "kotlin",
             "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
             "charStart": 139,
             "charEnd": 743,
@@ -24640,7 +24635,7 @@
           {
             "id": "cit_61",
             "evidenceId": "ev_4",
-            "competencyId": "ruby",
+            "competencyId": "php",
             "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
             "charStart": 139,
             "charEnd": 743,
@@ -24667,7 +24662,7 @@
           {
             "id": "cit_62",
             "evidenceId": "ev_4",
-            "competencyId": "rust",
+            "competencyId": "ruby",
             "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
             "charStart": 139,
             "charEnd": 743,
@@ -24694,7 +24689,7 @@
           {
             "id": "cit_63",
             "evidenceId": "ev_4",
-            "competencyId": "swift",
+            "competencyId": "rust",
             "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
             "charStart": 139,
             "charEnd": 743,
@@ -24721,7 +24716,7 @@
           {
             "id": "cit_64",
             "evidenceId": "ev_4",
-            "competencyId": "typescript",
+            "competencyId": "swift",
             "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
             "charStart": 139,
             "charEnd": 743,
@@ -24748,7 +24743,7 @@
           {
             "id": "cit_65",
             "evidenceId": "ev_4",
-            "competencyId": "dsa",
+            "competencyId": "typescript",
             "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
             "charStart": 139,
             "charEnd": 743,
@@ -24775,7 +24770,7 @@
           {
             "id": "cit_66",
             "evidenceId": "ev_4",
-            "competencyId": "git",
+            "competencyId": "dsa",
             "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
             "charStart": 139,
             "charEnd": 743,
@@ -24802,7 +24797,7 @@
           {
             "id": "cit_67",
             "evidenceId": "ev_4",
-            "competencyId": "jira",
+            "competencyId": "git",
             "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
             "charStart": 139,
             "charEnd": 743,
@@ -24828,6 +24823,33 @@
           },
           {
             "id": "cit_68",
+            "evidenceId": "ev_4",
+            "competencyId": "jira",
+            "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
+            "charStart": 139,
+            "charEnd": 743,
+            "lineStart": 8,
+            "lineEnd": 8,
+            "sectionId": "sec_skills_0",
+            "statementId": "stmt_skills_4",
+            "sourceType": "SKILLS_SECTION",
+            "environmentMaturity": "UNKNOWN",
+            "candidateContribution": "FAMILIARITY_ONLY",
+            "claimType": "DIRECT_TECHNOLOGY_USAGE",
+            "validationStatus": "VERIFIED_EXACT",
+            "claimSupport": "RELATED_ONLY",
+            "validationReasons": [
+              "Quotation matches verbatim at exact character offsets.",
+              "Listed in skills inventory only."
+            ],
+            "validationConfidence": 1,
+            "limitations": [
+              "Mentioned in skills inventory list without contextual deliverables or engineering metrics."
+            ],
+            "version": "5.0.0"
+          },
+          {
+            "id": "cit_69",
             "evidenceId": "ev_4",
             "competencyId": "linux",
             "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -24882,7 +24904,7 @@
               "version": "5.0.0"
             },
             {
-              "id": "cit_54",
+              "id": "cit_55",
               "evidenceId": "ev_4",
               "competencyId": "css",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -24936,7 +24958,7 @@
               "version": "5.0.0"
             },
             {
-              "id": "cit_56",
+              "id": "cit_57",
               "evidenceId": "ev_4",
               "competencyId": "html",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -25948,9 +25970,38 @@
               "version": "5.0.0"
             }
           ],
-          "sqlite": [
+          "oracle_db": [
             {
               "id": "cit_36",
+              "evidenceId": "ev_4",
+              "competencyId": "oracle_db",
+              "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
+              "charStart": 139,
+              "charEnd": 743,
+              "lineStart": 8,
+              "lineEnd": 8,
+              "sectionId": "sec_skills_0",
+              "statementId": "stmt_skills_4",
+              "sourceType": "SKILLS_SECTION",
+              "environmentMaturity": "UNKNOWN",
+              "candidateContribution": "FAMILIARITY_ONLY",
+              "claimType": "DIRECT_TECHNOLOGY_USAGE",
+              "validationStatus": "VERIFIED_EXACT",
+              "claimSupport": "RELATED_ONLY",
+              "validationReasons": [
+                "Quotation matches verbatim at exact character offsets.",
+                "Listed in skills inventory only."
+              ],
+              "validationConfidence": 1,
+              "limitations": [
+                "Mentioned in skills inventory list without contextual deliverables or engineering metrics."
+              ],
+              "version": "5.0.0"
+            }
+          ],
+          "sqlite": [
+            {
+              "id": "cit_37",
               "evidenceId": "ev_4",
               "competencyId": "sqlite",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -25979,7 +26030,7 @@
           ],
           "computer_vision": [
             {
-              "id": "cit_37",
+              "id": "cit_38",
               "evidenceId": "ev_4",
               "competencyId": "computer_vision",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -26008,7 +26059,7 @@
           ],
           "deep_learning": [
             {
-              "id": "cit_38",
+              "id": "cit_39",
               "evidenceId": "ev_4",
               "competencyId": "deep_learning",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -26037,7 +26088,7 @@
           ],
           "machine_learning": [
             {
-              "id": "cit_39",
+              "id": "cit_40",
               "evidenceId": "ev_4",
               "competencyId": "machine_learning",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -26066,7 +26117,7 @@
           ],
           "nlp": [
             {
-              "id": "cit_40",
+              "id": "cit_41",
               "evidenceId": "ev_4",
               "competencyId": "nlp",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -26095,7 +26146,7 @@
           ],
           "pytorch": [
             {
-              "id": "cit_41",
+              "id": "cit_42",
               "evidenceId": "ev_4",
               "competencyId": "pytorch",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -26124,7 +26175,7 @@
           ],
           "tensorflow": [
             {
-              "id": "cit_42",
+              "id": "cit_43",
               "evidenceId": "ev_4",
               "competencyId": "tensorflow",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -26153,7 +26204,7 @@
           ],
           "angular": [
             {
-              "id": "cit_43",
+              "id": "cit_44",
               "evidenceId": "ev_4",
               "competencyId": "angular",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -26182,7 +26233,7 @@
           ],
           "bootstrap": [
             {
-              "id": "cit_44",
+              "id": "cit_45",
               "evidenceId": "ev_4",
               "competencyId": "bootstrap",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -26211,7 +26262,7 @@
           ],
           "jquery": [
             {
-              "id": "cit_45",
+              "id": "cit_46",
               "evidenceId": "ev_4",
               "competencyId": "jquery",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -26240,7 +26291,7 @@
           ],
           "next_js": [
             {
-              "id": "cit_46",
+              "id": "cit_47",
               "evidenceId": "ev_4",
               "competencyId": "next_js",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -26269,7 +26320,7 @@
           ],
           "react": [
             {
-              "id": "cit_47",
+              "id": "cit_48",
               "evidenceId": "ev_4",
               "competencyId": "react",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -26298,7 +26349,7 @@
           ],
           "tailwind_css": [
             {
-              "id": "cit_48",
+              "id": "cit_49",
               "evidenceId": "ev_4",
               "competencyId": "tailwind_css",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -26327,7 +26378,7 @@
           ],
           "vue": [
             {
-              "id": "cit_49",
+              "id": "cit_50",
               "evidenceId": "ev_4",
               "competencyId": "vue",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -26356,7 +26407,7 @@
           ],
           "android_development": [
             {
-              "id": "cit_50",
+              "id": "cit_51",
               "evidenceId": "ev_4",
               "competencyId": "android_development",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -26385,7 +26436,7 @@
           ],
           "ios_development": [
             {
-              "id": "cit_51",
+              "id": "cit_52",
               "evidenceId": "ev_4",
               "competencyId": "ios_development",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -26414,7 +26465,7 @@
           ],
           "cpp": [
             {
-              "id": "cit_52",
+              "id": "cit_53",
               "evidenceId": "ev_4",
               "competencyId": "cpp",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -26443,7 +26494,7 @@
           ],
           "csharp": [
             {
-              "id": "cit_53",
+              "id": "cit_54",
               "evidenceId": "ev_4",
               "competencyId": "csharp",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -26472,7 +26523,7 @@
           ],
           "go": [
             {
-              "id": "cit_55",
+              "id": "cit_56",
               "evidenceId": "ev_4",
               "competencyId": "go",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -26501,7 +26552,7 @@
           ],
           "java": [
             {
-              "id": "cit_57",
+              "id": "cit_58",
               "evidenceId": "ev_4",
               "competencyId": "java",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -26530,7 +26581,7 @@
           ],
           "javascript": [
             {
-              "id": "cit_58",
+              "id": "cit_59",
               "evidenceId": "ev_4",
               "competencyId": "javascript",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -26559,7 +26610,7 @@
           ],
           "kotlin": [
             {
-              "id": "cit_59",
+              "id": "cit_60",
               "evidenceId": "ev_4",
               "competencyId": "kotlin",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -26588,7 +26639,7 @@
           ],
           "php": [
             {
-              "id": "cit_60",
+              "id": "cit_61",
               "evidenceId": "ev_4",
               "competencyId": "php",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -26617,7 +26668,7 @@
           ],
           "ruby": [
             {
-              "id": "cit_61",
+              "id": "cit_62",
               "evidenceId": "ev_4",
               "competencyId": "ruby",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -26646,7 +26697,7 @@
           ],
           "rust": [
             {
-              "id": "cit_62",
+              "id": "cit_63",
               "evidenceId": "ev_4",
               "competencyId": "rust",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -26675,7 +26726,7 @@
           ],
           "swift": [
             {
-              "id": "cit_63",
+              "id": "cit_64",
               "evidenceId": "ev_4",
               "competencyId": "swift",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -26704,7 +26755,7 @@
           ],
           "typescript": [
             {
-              "id": "cit_64",
+              "id": "cit_65",
               "evidenceId": "ev_4",
               "competencyId": "typescript",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -26733,7 +26784,7 @@
           ],
           "dsa": [
             {
-              "id": "cit_65",
+              "id": "cit_66",
               "evidenceId": "ev_4",
               "competencyId": "dsa",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -26762,7 +26813,7 @@
           ],
           "git": [
             {
-              "id": "cit_66",
+              "id": "cit_67",
               "evidenceId": "ev_4",
               "competencyId": "git",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -26791,7 +26842,7 @@
           ],
           "jira": [
             {
-              "id": "cit_67",
+              "id": "cit_68",
               "evidenceId": "ev_4",
               "competencyId": "jira",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -26820,7 +26871,7 @@
           ],
           "linux": [
             {
-              "id": "cit_68",
+              "id": "cit_69",
               "evidenceId": "ev_4",
               "competencyId": "linux",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -26902,8 +26953,8 @@
           }
         ],
         "metrics": {
-          "totalCandidates": 68,
-          "exactValidCount": 67,
+          "totalCandidates": 69,
+          "exactValidCount": 68,
           "contextualValidCount": 0,
           "partiallySupportedCount": 0,
           "invalidQuoteCount": 0,
@@ -26917,7 +26968,7 @@
           "unresolvedCount": 0,
           "duplicateCount": 0,
           "claimsWithoutCitationCount": 5,
-          "citationAccuracyPct": 98.5,
+          "citationAccuracyPct": 98.6,
           "claimSupportAccuracyPct": 2.9
         }
       },
@@ -26966,6 +27017,7 @@
             "dynamodb",
             "elasticsearch",
             "mongodb",
+            "oracle_db",
             "sqlite",
             "computer_vision",
             "deep_learning",
@@ -27018,7 +27070,7 @@
             "ev_4"
           ],
           "citationIds": [
-            "cit_57"
+            "cit_58"
           ],
           "competencyIds": [
             "java",
@@ -27054,6 +27106,7 @@
             "dynamodb",
             "elasticsearch",
             "mongodb",
+            "oracle_db",
             "sqlite",
             "computer_vision",
             "deep_learning",
@@ -27162,6 +27215,7 @@
             "dynamodb",
             "elasticsearch",
             "mongodb",
+            "oracle_db",
             "sqlite",
             "computer_vision",
             "deep_learning",
@@ -27214,7 +27268,7 @@
             "ev_4"
           ],
           "citationIds": [
-            "cit_57"
+            "cit_58"
           ],
           "competencyIds": [
             "java",
@@ -27250,6 +27304,7 @@
             "dynamodb",
             "elasticsearch",
             "mongodb",
+            "oracle_db",
             "sqlite",
             "computer_vision",
             "deep_learning",
@@ -27333,7 +27388,7 @@
             "ev_4"
           ],
           "citationIds": [
-            "cit_65"
+            "cit_66"
           ],
           "competencyIds": [
             "dsa",
@@ -27369,6 +27424,7 @@
             "dynamodb",
             "elasticsearch",
             "mongodb",
+            "oracle_db",
             "sqlite",
             "computer_vision",
             "deep_learning",
@@ -27469,6 +27525,7 @@
             "dynamodb",
             "elasticsearch",
             "mongodb",
+            "oracle_db",
             "sqlite",
             "computer_vision",
             "deep_learning",
@@ -27555,6 +27612,7 @@
             "dynamodb",
             "elasticsearch",
             "mongodb",
+            "oracle_db",
             "sqlite",
             "computer_vision",
             "deep_learning",
@@ -27639,7 +27697,7 @@
             "ev_4"
           ],
           "citationIds": [
-            "cit_66"
+            "cit_67"
           ],
           "competencyIds": [
             "git",
@@ -27675,6 +27733,7 @@
             "dynamodb",
             "elasticsearch",
             "mongodb",
+            "oracle_db",
             "sqlite",
             "computer_vision",
             "deep_learning",
@@ -27761,6 +27820,7 @@
             "dynamodb",
             "elasticsearch",
             "mongodb",
+            "oracle_db",
             "sqlite",
             "computer_vision",
             "deep_learning",
@@ -27813,7 +27873,7 @@
             "ev_4"
           ],
           "citationIds": [
-            "cit_68"
+            "cit_69"
           ],
           "competencyIds": [
             "linux",
@@ -27849,6 +27909,7 @@
             "dynamodb",
             "elasticsearch",
             "mongodb",
+            "oracle_db",
             "sqlite",
             "computer_vision",
             "deep_learning",
@@ -28004,6 +28065,7 @@
               "dynamodb",
               "elasticsearch",
               "mongodb",
+              "oracle_db",
               "sqlite",
               "computer_vision",
               "deep_learning",
@@ -28141,7 +28203,7 @@
               "ev_4"
             ],
             "citationIds": [
-              "cit_57"
+              "cit_58"
             ],
             "competencyIds": [
               "java",
@@ -28177,6 +28239,7 @@
               "dynamodb",
               "elasticsearch",
               "mongodb",
+              "oracle_db",
               "sqlite",
               "computer_vision",
               "deep_learning",
@@ -28243,7 +28306,7 @@
           },
           "validatedCitations": [
             {
-              "id": "cit_57",
+              "id": "cit_58",
               "evidenceId": "ev_4",
               "competencyId": "java",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -28346,6 +28409,7 @@
               "dynamodb",
               "elasticsearch",
               "mongodb",
+              "oracle_db",
               "sqlite",
               "computer_vision",
               "deep_learning",
@@ -28493,7 +28557,7 @@
               "ev_4"
             ],
             "citationIds": [
-              "cit_57"
+              "cit_58"
             ],
             "competencyIds": [
               "java",
@@ -28529,6 +28593,7 @@
               "dynamodb",
               "elasticsearch",
               "mongodb",
+              "oracle_db",
               "sqlite",
               "computer_vision",
               "deep_learning",
@@ -28605,7 +28670,7 @@
           },
           "validatedCitations": [
             {
-              "id": "cit_57",
+              "id": "cit_58",
               "evidenceId": "ev_4",
               "competencyId": "java",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -28673,7 +28738,7 @@
               "ev_4"
             ],
             "citationIds": [
-              "cit_65"
+              "cit_66"
             ],
             "competencyIds": [
               "dsa",
@@ -28709,6 +28774,7 @@
               "dynamodb",
               "elasticsearch",
               "mongodb",
+              "oracle_db",
               "sqlite",
               "computer_vision",
               "deep_learning",
@@ -28754,7 +28820,7 @@
           "isSubstituteMatch": false,
           "validatedCitations": [
             {
-              "id": "cit_65",
+              "id": "cit_66",
               "evidenceId": "ev_4",
               "competencyId": "dsa",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -28886,6 +28952,7 @@
               "dynamodb",
               "elasticsearch",
               "mongodb",
+              "oracle_db",
               "sqlite",
               "computer_vision",
               "deep_learning",
@@ -29826,7 +29893,7 @@
             {
               "id": "cit_36",
               "evidenceId": "ev_4",
-              "competencyId": "sqlite",
+              "competencyId": "oracle_db",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
               "charStart": 139,
               "charEnd": 743,
@@ -29853,7 +29920,7 @@
             {
               "id": "cit_37",
               "evidenceId": "ev_4",
-              "competencyId": "computer_vision",
+              "competencyId": "sqlite",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
               "charStart": 139,
               "charEnd": 743,
@@ -29880,7 +29947,7 @@
             {
               "id": "cit_38",
               "evidenceId": "ev_4",
-              "competencyId": "deep_learning",
+              "competencyId": "computer_vision",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
               "charStart": 139,
               "charEnd": 743,
@@ -29907,7 +29974,7 @@
             {
               "id": "cit_39",
               "evidenceId": "ev_4",
-              "competencyId": "machine_learning",
+              "competencyId": "deep_learning",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
               "charStart": 139,
               "charEnd": 743,
@@ -29934,7 +30001,7 @@
             {
               "id": "cit_40",
               "evidenceId": "ev_4",
-              "competencyId": "nlp",
+              "competencyId": "machine_learning",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
               "charStart": 139,
               "charEnd": 743,
@@ -29961,7 +30028,7 @@
             {
               "id": "cit_41",
               "evidenceId": "ev_4",
-              "competencyId": "pytorch",
+              "competencyId": "nlp",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
               "charStart": 139,
               "charEnd": 743,
@@ -29988,7 +30055,7 @@
             {
               "id": "cit_42",
               "evidenceId": "ev_4",
-              "competencyId": "tensorflow",
+              "competencyId": "pytorch",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
               "charStart": 139,
               "charEnd": 743,
@@ -30015,7 +30082,7 @@
             {
               "id": "cit_43",
               "evidenceId": "ev_4",
-              "competencyId": "angular",
+              "competencyId": "tensorflow",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
               "charStart": 139,
               "charEnd": 743,
@@ -30042,7 +30109,7 @@
             {
               "id": "cit_44",
               "evidenceId": "ev_4",
-              "competencyId": "bootstrap",
+              "competencyId": "angular",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
               "charStart": 139,
               "charEnd": 743,
@@ -30069,7 +30136,7 @@
             {
               "id": "cit_45",
               "evidenceId": "ev_4",
-              "competencyId": "jquery",
+              "competencyId": "bootstrap",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
               "charStart": 139,
               "charEnd": 743,
@@ -30096,7 +30163,7 @@
             {
               "id": "cit_46",
               "evidenceId": "ev_4",
-              "competencyId": "next_js",
+              "competencyId": "jquery",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
               "charStart": 139,
               "charEnd": 743,
@@ -30123,7 +30190,7 @@
             {
               "id": "cit_47",
               "evidenceId": "ev_4",
-              "competencyId": "react",
+              "competencyId": "next_js",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
               "charStart": 139,
               "charEnd": 743,
@@ -30150,7 +30217,7 @@
             {
               "id": "cit_48",
               "evidenceId": "ev_4",
-              "competencyId": "tailwind_css",
+              "competencyId": "react",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
               "charStart": 139,
               "charEnd": 743,
@@ -30177,7 +30244,7 @@
             {
               "id": "cit_49",
               "evidenceId": "ev_4",
-              "competencyId": "vue",
+              "competencyId": "tailwind_css",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
               "charStart": 139,
               "charEnd": 743,
@@ -30204,7 +30271,7 @@
             {
               "id": "cit_50",
               "evidenceId": "ev_4",
-              "competencyId": "android_development",
+              "competencyId": "vue",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
               "charStart": 139,
               "charEnd": 743,
@@ -30231,7 +30298,7 @@
             {
               "id": "cit_51",
               "evidenceId": "ev_4",
-              "competencyId": "ios_development",
+              "competencyId": "android_development",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
               "charStart": 139,
               "charEnd": 743,
@@ -30258,7 +30325,7 @@
             {
               "id": "cit_52",
               "evidenceId": "ev_4",
-              "competencyId": "cpp",
+              "competencyId": "ios_development",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
               "charStart": 139,
               "charEnd": 743,
@@ -30284,6 +30351,33 @@
             },
             {
               "id": "cit_53",
+              "evidenceId": "ev_4",
+              "competencyId": "cpp",
+              "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
+              "charStart": 139,
+              "charEnd": 743,
+              "lineStart": 8,
+              "lineEnd": 8,
+              "sectionId": "sec_skills_0",
+              "statementId": "stmt_skills_4",
+              "sourceType": "SKILLS_SECTION",
+              "environmentMaturity": "UNKNOWN",
+              "candidateContribution": "FAMILIARITY_ONLY",
+              "claimType": "DIRECT_TECHNOLOGY_USAGE",
+              "validationStatus": "VERIFIED_EXACT",
+              "claimSupport": "RELATED_ONLY",
+              "validationReasons": [
+                "Quotation matches verbatim at exact character offsets.",
+                "Listed in skills inventory only."
+              ],
+              "validationConfidence": 1,
+              "limitations": [
+                "Mentioned in skills inventory list without contextual deliverables or engineering metrics."
+              ],
+              "version": "5.0.0"
+            },
+            {
+              "id": "cit_54",
               "evidenceId": "ev_4",
               "competencyId": "csharp",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -30335,7 +30429,7 @@
               "version": "5.0.0"
             },
             {
-              "id": "cit_54",
+              "id": "cit_55",
               "evidenceId": "ev_4",
               "competencyId": "css",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -30362,7 +30456,7 @@
               "version": "5.0.0"
             },
             {
-              "id": "cit_55",
+              "id": "cit_56",
               "evidenceId": "ev_4",
               "competencyId": "go",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -30414,7 +30508,7 @@
               "version": "5.0.0"
             },
             {
-              "id": "cit_56",
+              "id": "cit_57",
               "evidenceId": "ev_4",
               "competencyId": "html",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -30441,7 +30535,7 @@
               "version": "5.0.0"
             },
             {
-              "id": "cit_57",
+              "id": "cit_58",
               "evidenceId": "ev_4",
               "competencyId": "java",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -30468,7 +30562,7 @@
               "version": "5.0.0"
             },
             {
-              "id": "cit_58",
+              "id": "cit_59",
               "evidenceId": "ev_4",
               "competencyId": "javascript",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -30495,7 +30589,7 @@
               "version": "5.0.0"
             },
             {
-              "id": "cit_59",
+              "id": "cit_60",
               "evidenceId": "ev_4",
               "competencyId": "kotlin",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -30522,7 +30616,7 @@
               "version": "5.0.0"
             },
             {
-              "id": "cit_60",
+              "id": "cit_61",
               "evidenceId": "ev_4",
               "competencyId": "php",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -30549,7 +30643,7 @@
               "version": "5.0.0"
             },
             {
-              "id": "cit_61",
+              "id": "cit_62",
               "evidenceId": "ev_4",
               "competencyId": "ruby",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -30576,7 +30670,7 @@
               "version": "5.0.0"
             },
             {
-              "id": "cit_62",
+              "id": "cit_63",
               "evidenceId": "ev_4",
               "competencyId": "rust",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -30603,7 +30697,7 @@
               "version": "5.0.0"
             },
             {
-              "id": "cit_63",
+              "id": "cit_64",
               "evidenceId": "ev_4",
               "competencyId": "swift",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -30630,7 +30724,7 @@
               "version": "5.0.0"
             },
             {
-              "id": "cit_64",
+              "id": "cit_65",
               "evidenceId": "ev_4",
               "competencyId": "typescript",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -30657,7 +30751,7 @@
               "version": "5.0.0"
             },
             {
-              "id": "cit_65",
+              "id": "cit_66",
               "evidenceId": "ev_4",
               "competencyId": "dsa",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -30684,7 +30778,7 @@
               "version": "5.0.0"
             },
             {
-              "id": "cit_66",
+              "id": "cit_67",
               "evidenceId": "ev_4",
               "competencyId": "git",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -30711,7 +30805,7 @@
               "version": "5.0.0"
             },
             {
-              "id": "cit_67",
+              "id": "cit_68",
               "evidenceId": "ev_4",
               "competencyId": "jira",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -30738,7 +30832,7 @@
               "version": "5.0.0"
             },
             {
-              "id": "cit_68",
+              "id": "cit_69",
               "evidenceId": "ev_4",
               "competencyId": "linux",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -30869,6 +30963,7 @@
               "dynamodb",
               "elasticsearch",
               "mongodb",
+              "oracle_db",
               "sqlite",
               "computer_vision",
               "deep_learning",
@@ -31840,7 +31935,7 @@
             {
               "id": "cit_36",
               "evidenceId": "ev_4",
-              "competencyId": "sqlite",
+              "competencyId": "oracle_db",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
               "charStart": 139,
               "charEnd": 743,
@@ -31867,7 +31962,7 @@
             {
               "id": "cit_37",
               "evidenceId": "ev_4",
-              "competencyId": "computer_vision",
+              "competencyId": "sqlite",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
               "charStart": 139,
               "charEnd": 743,
@@ -31894,7 +31989,7 @@
             {
               "id": "cit_38",
               "evidenceId": "ev_4",
-              "competencyId": "deep_learning",
+              "competencyId": "computer_vision",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
               "charStart": 139,
               "charEnd": 743,
@@ -31921,7 +32016,7 @@
             {
               "id": "cit_39",
               "evidenceId": "ev_4",
-              "competencyId": "machine_learning",
+              "competencyId": "deep_learning",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
               "charStart": 139,
               "charEnd": 743,
@@ -31948,7 +32043,7 @@
             {
               "id": "cit_40",
               "evidenceId": "ev_4",
-              "competencyId": "nlp",
+              "competencyId": "machine_learning",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
               "charStart": 139,
               "charEnd": 743,
@@ -31975,7 +32070,7 @@
             {
               "id": "cit_41",
               "evidenceId": "ev_4",
-              "competencyId": "pytorch",
+              "competencyId": "nlp",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
               "charStart": 139,
               "charEnd": 743,
@@ -32002,7 +32097,7 @@
             {
               "id": "cit_42",
               "evidenceId": "ev_4",
-              "competencyId": "tensorflow",
+              "competencyId": "pytorch",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
               "charStart": 139,
               "charEnd": 743,
@@ -32029,7 +32124,7 @@
             {
               "id": "cit_43",
               "evidenceId": "ev_4",
-              "competencyId": "angular",
+              "competencyId": "tensorflow",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
               "charStart": 139,
               "charEnd": 743,
@@ -32056,7 +32151,7 @@
             {
               "id": "cit_44",
               "evidenceId": "ev_4",
-              "competencyId": "bootstrap",
+              "competencyId": "angular",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
               "charStart": 139,
               "charEnd": 743,
@@ -32083,7 +32178,7 @@
             {
               "id": "cit_45",
               "evidenceId": "ev_4",
-              "competencyId": "jquery",
+              "competencyId": "bootstrap",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
               "charStart": 139,
               "charEnd": 743,
@@ -32110,7 +32205,7 @@
             {
               "id": "cit_46",
               "evidenceId": "ev_4",
-              "competencyId": "next_js",
+              "competencyId": "jquery",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
               "charStart": 139,
               "charEnd": 743,
@@ -32137,7 +32232,7 @@
             {
               "id": "cit_47",
               "evidenceId": "ev_4",
-              "competencyId": "react",
+              "competencyId": "next_js",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
               "charStart": 139,
               "charEnd": 743,
@@ -32164,7 +32259,7 @@
             {
               "id": "cit_48",
               "evidenceId": "ev_4",
-              "competencyId": "tailwind_css",
+              "competencyId": "react",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
               "charStart": 139,
               "charEnd": 743,
@@ -32191,7 +32286,7 @@
             {
               "id": "cit_49",
               "evidenceId": "ev_4",
-              "competencyId": "vue",
+              "competencyId": "tailwind_css",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
               "charStart": 139,
               "charEnd": 743,
@@ -32218,7 +32313,7 @@
             {
               "id": "cit_50",
               "evidenceId": "ev_4",
-              "competencyId": "android_development",
+              "competencyId": "vue",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
               "charStart": 139,
               "charEnd": 743,
@@ -32245,7 +32340,7 @@
             {
               "id": "cit_51",
               "evidenceId": "ev_4",
-              "competencyId": "ios_development",
+              "competencyId": "android_development",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
               "charStart": 139,
               "charEnd": 743,
@@ -32272,7 +32367,7 @@
             {
               "id": "cit_52",
               "evidenceId": "ev_4",
-              "competencyId": "cpp",
+              "competencyId": "ios_development",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
               "charStart": 139,
               "charEnd": 743,
@@ -32298,6 +32393,33 @@
             },
             {
               "id": "cit_53",
+              "evidenceId": "ev_4",
+              "competencyId": "cpp",
+              "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
+              "charStart": 139,
+              "charEnd": 743,
+              "lineStart": 8,
+              "lineEnd": 8,
+              "sectionId": "sec_skills_0",
+              "statementId": "stmt_skills_4",
+              "sourceType": "SKILLS_SECTION",
+              "environmentMaturity": "UNKNOWN",
+              "candidateContribution": "FAMILIARITY_ONLY",
+              "claimType": "DIRECT_TECHNOLOGY_USAGE",
+              "validationStatus": "VERIFIED_EXACT",
+              "claimSupport": "RELATED_ONLY",
+              "validationReasons": [
+                "Quotation matches verbatim at exact character offsets.",
+                "Listed in skills inventory only."
+              ],
+              "validationConfidence": 1,
+              "limitations": [
+                "Mentioned in skills inventory list without contextual deliverables or engineering metrics."
+              ],
+              "version": "5.0.0"
+            },
+            {
+              "id": "cit_54",
               "evidenceId": "ev_4",
               "competencyId": "csharp",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -32349,7 +32471,7 @@
               "version": "5.0.0"
             },
             {
-              "id": "cit_54",
+              "id": "cit_55",
               "evidenceId": "ev_4",
               "competencyId": "css",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -32376,7 +32498,7 @@
               "version": "5.0.0"
             },
             {
-              "id": "cit_55",
+              "id": "cit_56",
               "evidenceId": "ev_4",
               "competencyId": "go",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -32428,7 +32550,7 @@
               "version": "5.0.0"
             },
             {
-              "id": "cit_56",
+              "id": "cit_57",
               "evidenceId": "ev_4",
               "competencyId": "html",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -32455,7 +32577,7 @@
               "version": "5.0.0"
             },
             {
-              "id": "cit_57",
+              "id": "cit_58",
               "evidenceId": "ev_4",
               "competencyId": "java",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -32482,7 +32604,7 @@
               "version": "5.0.0"
             },
             {
-              "id": "cit_58",
+              "id": "cit_59",
               "evidenceId": "ev_4",
               "competencyId": "javascript",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -32509,7 +32631,7 @@
               "version": "5.0.0"
             },
             {
-              "id": "cit_59",
+              "id": "cit_60",
               "evidenceId": "ev_4",
               "competencyId": "kotlin",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -32536,7 +32658,7 @@
               "version": "5.0.0"
             },
             {
-              "id": "cit_60",
+              "id": "cit_61",
               "evidenceId": "ev_4",
               "competencyId": "php",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -32563,7 +32685,7 @@
               "version": "5.0.0"
             },
             {
-              "id": "cit_61",
+              "id": "cit_62",
               "evidenceId": "ev_4",
               "competencyId": "ruby",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -32590,7 +32712,7 @@
               "version": "5.0.0"
             },
             {
-              "id": "cit_62",
+              "id": "cit_63",
               "evidenceId": "ev_4",
               "competencyId": "rust",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -32617,7 +32739,7 @@
               "version": "5.0.0"
             },
             {
-              "id": "cit_63",
+              "id": "cit_64",
               "evidenceId": "ev_4",
               "competencyId": "swift",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -32644,7 +32766,7 @@
               "version": "5.0.0"
             },
             {
-              "id": "cit_64",
+              "id": "cit_65",
               "evidenceId": "ev_4",
               "competencyId": "typescript",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -32671,7 +32793,7 @@
               "version": "5.0.0"
             },
             {
-              "id": "cit_65",
+              "id": "cit_66",
               "evidenceId": "ev_4",
               "competencyId": "dsa",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -32698,7 +32820,7 @@
               "version": "5.0.0"
             },
             {
-              "id": "cit_66",
+              "id": "cit_67",
               "evidenceId": "ev_4",
               "competencyId": "git",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -32725,7 +32847,7 @@
               "version": "5.0.0"
             },
             {
-              "id": "cit_67",
+              "id": "cit_68",
               "evidenceId": "ev_4",
               "competencyId": "jira",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -32752,7 +32874,7 @@
               "version": "5.0.0"
             },
             {
-              "id": "cit_68",
+              "id": "cit_69",
               "evidenceId": "ev_4",
               "competencyId": "linux",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -32819,7 +32941,7 @@
               "ev_4"
             ],
             "citationIds": [
-              "cit_66"
+              "cit_67"
             ],
             "competencyIds": [
               "git",
@@ -32855,6 +32977,7 @@
               "dynamodb",
               "elasticsearch",
               "mongodb",
+              "oracle_db",
               "sqlite",
               "computer_vision",
               "deep_learning",
@@ -32900,7 +33023,7 @@
           "isSubstituteMatch": false,
           "validatedCitations": [
             {
-              "id": "cit_66",
+              "id": "cit_67",
               "evidenceId": "ev_4",
               "competencyId": "git",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -33003,6 +33126,7 @@
               "dynamodb",
               "elasticsearch",
               "mongodb",
+              "oracle_db",
               "sqlite",
               "computer_vision",
               "deep_learning",
@@ -33117,7 +33241,7 @@
               "ev_4"
             ],
             "citationIds": [
-              "cit_68"
+              "cit_69"
             ],
             "competencyIds": [
               "linux",
@@ -33153,6 +33277,7 @@
               "dynamodb",
               "elasticsearch",
               "mongodb",
+              "oracle_db",
               "sqlite",
               "computer_vision",
               "deep_learning",
@@ -33198,7 +33323,7 @@
           "isSubstituteMatch": false,
           "validatedCitations": [
             {
-              "id": "cit_68",
+              "id": "cit_69",
               "evidenceId": "ev_4",
               "competencyId": "linux",
               "originalQuotation": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
@@ -35205,9 +35330,9 @@
         ],
         "mainRisk": "Missing evidence for core mandatory skill: OOP",
         "threeNextActions": [
-          "Your resume suggests Caching Strategies but never names it. Name it in the bullet where you used it.",
           "Add a work or project bullet that uses each of these: Java, Redis, DSA, SQL, Git, Docker and Linux.",
-          "OOP was not found in your resume. If you have used it, add a bullet that shows where; if not, plan a small project that uses it."
+          "Not found in your resume: OOP and Caching Strategies. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them.",
+          "Skills for this job that appear in a bullet: 0 of 8 are used in a work or project bullet."
         ]
       },
       "audit": {
@@ -36251,12 +36376,12 @@
         "rewrites": []
       },
       "v6": {
-        "modelVersion": "6.1.0-start",
+        "modelVersion": "6.2.0-start",
         "calibrated": false,
         "fit": {
           "value": 32,
           "low": 32,
-          "high": 36,
+          "high": 32,
           "grade": "D",
           "notEligible": false,
           "withheld": false,
@@ -36273,6 +36398,7 @@
             "work": 0,
             "project": 0,
             "listed": 7,
+            "learning": 0,
             "missing": 2,
             "contradicted": 0
           },
@@ -36280,6 +36406,7 @@
             "work": 0,
             "project": 0,
             "listed": 0,
+            "learning": 0,
             "missing": 0,
             "contradicted": 0
           },
@@ -36287,6 +36414,7 @@
             "work": 0,
             "project": 0,
             "listed": 1,
+            "learning": 0,
             "missing": 0,
             "contradicted": 0
           }
@@ -36371,13 +36499,8 @@
             "level": "missing",
             "resumeQuote": null,
             "source": "rules",
-            "unsure": true,
-            "advice": [
-              {
-                "kind": "implied",
-                "text": "Your resume suggests Caching Strategies but never names it. Name it in the bullet where you used it."
-              }
-            ],
+            "unsure": false,
+            "advice": [],
             "fix": "Not found in your resume. If you have used Caching Strategies, add a bullet that shows where; if not, plan a small project that uses it."
           },
           {
@@ -36588,19 +36711,18 @@
         ],
         "fixFirst": [
           {
-            "rule": "name_it",
-            "text": "Your resume suggests Caching Strategies but never names it. Name it in the bullet where you used it.",
-            "rowId": "required:caching_strategies"
-          },
-          {
             "rule": "use_it",
             "text": "Add a work or project bullet that uses each of these: Java, Redis, DSA, SQL, Git, Docker and Linux.",
             "rowId": "required:go|java"
           },
           {
             "rule": "build_it",
-            "text": "OOP was not found in your resume. If you have used it, add a bullet that shows where; if not, plan a small project that uses it.",
+            "text": "Not found in your resume: OOP and Caching Strategies. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them.",
             "rowId": "required:oop"
+          },
+          {
+            "rule": "quality",
+            "text": "Skills for this job that appear in a bullet: 0 of 8 are used in a work or project bullet."
           }
         ],
         "jdKind": "standard",
@@ -37617,7 +37739,7 @@
         "uncheckedAsks": [],
         "listedCap": {
           "evidenced": 3,
-          "listedOnly": 64,
+          "listedOnly": 65,
           "allowance": 10,
           "uncounted": 0
         },
@@ -37627,6 +37749,7 @@
           "Real screening is done by people; this report shows what your resume makes easy or hard for them to see."
         ],
         "firstLook": [],
+        "computerScience": true,
         "postTerms": []
       },
       "trace": {
@@ -44188,7 +44311,7 @@
         ]
       },
       "v6": {
-        "modelVersion": "6.1.0-start",
+        "modelVersion": "6.2.0-start",
         "calibrated": false,
         "fit": {
           "value": 8,
@@ -44210,6 +44333,7 @@
             "work": 0,
             "project": 0,
             "listed": 2,
+            "learning": 0,
             "missing": 7,
             "contradicted": 0
           },
@@ -44217,6 +44341,7 @@
             "work": 0,
             "project": 0,
             "listed": 0,
+            "learning": 0,
             "missing": 0,
             "contradicted": 0
           },
@@ -44224,6 +44349,7 @@
             "work": 0,
             "project": 0,
             "listed": 0,
+            "learning": 0,
             "missing": 1,
             "contradicted": 0
           }
@@ -45755,6 +45881,7 @@
             "tooMany": false
           }
         ],
+        "computerScience": true,
         "postTerms": []
       },
       "trace": {
@@ -53962,8 +54089,8 @@
         "bestFitRoles": [
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
-            "fitStatus": "Potential fit with evidence gaps · Grade C · Required shown 7/10",
-            "score": 46
+            "fitStatus": "Potential fit with evidence gaps · Grade C · Required shown 6/10",
+            "score": 42
           }
         ],
         "strongestEvidence": [
@@ -53981,6 +54108,7 @@
         "missingCompetencies": [
           "OOP",
           "Caching Strategies",
+          "Linux",
           "Communication Skills"
         ],
         "bestFitCompanyGroups": [
@@ -53988,9 +54116,9 @@
         ],
         "mainRisk": "Missing evidence for core mandatory skill: Microservices Architecture",
         "threeNextActions": [
-          "Your resume suggests Caching Strategies but never names it. Name it in the bullet where you used it.",
-          "Add a work or project bullet that uses each of these: DSA, Docker and Linux.",
-          "OOP was not found in your resume. If you have used it, add a bullet that shows where; if not, plan a small project that uses it."
+          "Add a work or project bullet that uses each of these: DSA and Docker.",
+          "Not found in your resume: OOP, Caching Strategies and Linux. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them.",
+          "Lines that show a result or a check: 2 lines do; 3 are enough for a whole resume. A result can be a check you did, something handed over, or a number you measured."
         ]
       },
       "audit": {
@@ -54137,21 +54265,21 @@
             "stage": "Foundation",
             "stageOrder": 3,
             "required": "must",
-            "status": "weak",
+            "status": "missing",
             "weight": 4,
-            "whyItMatters": "You list Linux, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Most servers run Linux; employers check that you can work in a shell, read logs and fix a service yourself.",
+            "whyItMatters": "Most servers run Linux; employers check that you can work in a shell, read logs and fix a service yourself.",
             "orderRationale": "Must-have in this job description (priority 4 of 5).",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
             "steps": [
               {
                 "stepNumber": 1,
-                "title": "Show what you already did",
-                "action": "If you have used Linux at work or in a project, add one bullet there that says what you did with it and the result. That alone moves it from \"listed\" to \"shown\"."
+                "title": "Learn",
+                "action": "Learn Linux: Files, permissions and users; Processes, services and systemd; Reading logs with journalctl, grep and tail; Networking basics: ip, ss, curl; Package management and shell scripting."
               },
               {
                 "stepNumber": 2,
-                "title": "If you have not used it yet",
+                "title": "Build proof",
                 "action": "Set up a Linux virtual machine, run a web server as a systemd service, break it on purpose, and write down how you found and fixed the fault from the logs."
               },
               {
@@ -54389,21 +54517,21 @@
               "stage": "Foundation",
               "stageOrder": 3,
               "required": "must",
-              "status": "weak",
+              "status": "missing",
               "weight": 4,
-              "whyItMatters": "You list Linux, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Most servers run Linux; employers check that you can work in a shell, read logs and fix a service yourself.",
+              "whyItMatters": "Most servers run Linux; employers check that you can work in a shell, read logs and fix a service yourself.",
               "orderRationale": "Must-have in this job description (priority 4 of 5).",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
                 {
                   "stepNumber": 1,
-                  "title": "Show what you already did",
-                  "action": "If you have used Linux at work or in a project, add one bullet there that says what you did with it and the result. That alone moves it from \"listed\" to \"shown\"."
+                  "title": "Learn",
+                  "action": "Learn Linux: Files, permissions and users; Processes, services and systemd; Reading logs with journalctl, grep and tail; Networking basics: ip, ss, curl; Package management and shell scripting."
                 },
                 {
                   "stepNumber": 2,
-                  "title": "If you have not used it yet",
+                  "title": "Build proof",
                   "action": "Set up a Linux virtual machine, run a web server as a systemd service, break it on purpose, and write down how you found and fixed the fault from the logs."
                 },
                 {
@@ -54539,12 +54667,12 @@
         "rewrites": []
       },
       "v6": {
-        "modelVersion": "6.1.0-start",
+        "modelVersion": "6.2.0-start",
         "calibrated": false,
         "fit": {
-          "value": 46,
+          "value": 42,
           "low": 42,
-          "high": 53,
+          "high": 42,
           "grade": "C",
           "notEligible": false,
           "withheld": false,
@@ -54552,22 +54680,24 @@
         },
         "guidance": "Significant gaps to address",
         "quality": {
-          "value": 81,
-          "low": 81,
-          "high": 81
+          "value": 82,
+          "low": 82,
+          "high": 82
         },
         "counts": {
           "required": {
             "work": 2,
             "project": 2,
-            "listed": 3,
-            "missing": 2,
+            "listed": 2,
+            "learning": 0,
+            "missing": 3,
             "contradicted": 0
           },
           "preferred": {
             "work": 0,
             "project": 0,
             "listed": 0,
+            "learning": 0,
             "missing": 0,
             "contradicted": 0
           },
@@ -54575,6 +54705,7 @@
             "work": 0,
             "project": 0,
             "listed": 0,
+            "learning": 0,
             "missing": 1,
             "contradicted": 0
           }
@@ -54661,13 +54792,8 @@
             "level": "missing",
             "resumeQuote": null,
             "source": "rules",
-            "unsure": true,
-            "advice": [
-              {
-                "kind": "implied",
-                "text": "Your resume suggests Caching Strategies but never names it. Name it in the bullet where you used it."
-              }
-            ],
+            "unsure": false,
+            "advice": [],
             "fix": "Not found in your resume. If you have used Caching Strategies, add a bullet that shows where; if not, plan a small project that uses it."
           },
           {
@@ -54732,12 +54858,12 @@
               "linux"
             ],
             "label": "Linux",
-            "level": "listed",
-            "resumeQuote": "- Systems & Cloud: Docker, Kubernetes, Linux Internals, AWS (ECS, S3, RDS), Git",
+            "level": "missing",
+            "resumeQuote": null,
             "source": "rules",
-            "unsure": true,
+            "unsure": false,
             "advice": [],
-            "fix": "Only listed. Add one work or project bullet that shows where you used Linux."
+            "fix": "Not found in your resume. If you have used Linux, add a bullet that shows where; if not, plan a small project that uses it."
           },
           {
             "id": "required:communication_skills",
@@ -54854,12 +54980,11 @@
             "id": "skills_used",
             "label": "Skills for this job that appear in a bullet",
             "kind": "ratio",
-            "score": 0.5714285714285714,
-            "detail": "4 of 7 are used in a work or project bullet.",
+            "score": 0.6666666666666667,
+            "detail": "4 of 6 are used in a work or project bullet.",
             "examples": [
               "DSA",
-              "Docker",
-              "Linux"
+              "Docker"
             ]
           },
           {
@@ -54873,23 +54998,22 @@
         ],
         "fixFirst": [
           {
-            "rule": "name_it",
-            "text": "Your resume suggests Caching Strategies but never names it. Name it in the bullet where you used it.",
-            "rowId": "required:caching_strategies"
-          },
-          {
             "rule": "use_it",
-            "text": "Add a work or project bullet that uses each of these: DSA, Docker and Linux.",
+            "text": "Add a work or project bullet that uses each of these: DSA and Docker.",
             "rowId": "required:dsa"
           },
           {
             "rule": "build_it",
-            "text": "OOP was not found in your resume. If you have used it, add a bullet that shows where; if not, plan a small project that uses it.",
+            "text": "Not found in your resume: OOP, Caching Strategies and Linux. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them.",
             "rowId": "required:oop"
+          },
+          {
+            "rule": "quality",
+            "text": "Lines that show a result or a check: 2 lines do; 3 are enough for a whole resume. A result can be a check you did, something handed over, or a number you measured."
           }
         ],
         "jdKind": "standard",
-        "summary": "Shows 7 of 9 Required items, 4 in work or projects; 3 only listed, 2 not found.",
+        "summary": "Shows 6 of 9 Required items, 4 in work or projects; 2 only listed, 3 not found.",
         "learning": {
           "items": [
             {
@@ -55002,21 +55126,21 @@
               "stage": "Foundation",
               "stageOrder": 3,
               "required": "must",
-              "status": "weak",
+              "status": "missing",
               "weight": 4,
-              "whyItMatters": "You list Linux, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Most servers run Linux; employers check that you can work in a shell, read logs and fix a service yourself.",
+              "whyItMatters": "Most servers run Linux; employers check that you can work in a shell, read logs and fix a service yourself.",
               "orderRationale": "Must-have in this job description (priority 4 of 5).",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
                 {
                   "stepNumber": 1,
-                  "title": "Show what you already did",
-                  "action": "If you have used Linux at work or in a project, add one bullet there that says what you did with it and the result. That alone moves it from \"listed\" to \"shown\"."
+                  "title": "Learn",
+                  "action": "Learn Linux: Files, permissions and users; Processes, services and systemd; Reading logs with journalctl, grep and tail; Networking basics: ip, ss, curl; Package management and shell scripting."
                 },
                 {
                   "stepNumber": 2,
-                  "title": "If you have not used it yet",
+                  "title": "Build proof",
                   "action": "Set up a Linux virtual machine, run a web server as a systemd service, break it on purpose, and write down how you found and fixed the fault from the logs."
                 },
                 {
@@ -55254,21 +55378,21 @@
                 "stage": "Foundation",
                 "stageOrder": 3,
                 "required": "must",
-                "status": "weak",
+                "status": "missing",
                 "weight": 4,
-                "whyItMatters": "You list Linux, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Most servers run Linux; employers check that you can work in a shell, read logs and fix a service yourself.",
+                "whyItMatters": "Most servers run Linux; employers check that you can work in a shell, read logs and fix a service yourself.",
                 "orderRationale": "Must-have in this job description (priority 4 of 5).",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
                 "steps": [
                   {
                     "stepNumber": 1,
-                    "title": "Show what you already did",
-                    "action": "If you have used Linux at work or in a project, add one bullet there that says what you did with it and the result. That alone moves it from \"listed\" to \"shown\"."
+                    "title": "Learn",
+                    "action": "Learn Linux: Files, permissions and users; Processes, services and systemd; Reading logs with journalctl, grep and tail; Networking basics: ip, ss, curl; Package management and shell scripting."
                   },
                   {
                     "stepNumber": 2,
-                    "title": "If you have not used it yet",
+                    "title": "Build proof",
                     "action": "Set up a Linux virtual machine, run a web server as a systemd service, break it on purpose, and write down how you found and fixed the fault from the logs."
                   },
                   {
@@ -55446,6 +55570,7 @@
             "tooMany": false
           }
         ],
+        "computerScience": true,
         "postTerms": []
       },
       "trace": {

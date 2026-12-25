@@ -1,7 +1,7 @@
 {
   "resumeId": "competitive_programmer",
   "roleId": "mongodb-senior-software-engineer",
-  "score": 7,
+  "score": 5,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -86,33 +86,33 @@
         "Databases & SQL",
         "Concurrency"
       ],
-      "beforeScore": 7,
-      "afterScore": 10,
-      "delta": 3
+      "beforeScore": 5,
+      "afterScore": 7,
+      "delta": 2
     },
     {
       "skills": [
         "React",
         "TypeScript"
       ],
-      "beforeScore": 10,
-      "afterScore": 10,
-      "delta": 0
+      "beforeScore": 7,
+      "afterScore": 9,
+      "delta": 2
     },
     {
       "skills": [
         "AWS"
       ],
-      "beforeScore": 10,
-      "afterScore": 10,
+      "beforeScore": 9,
+      "afterScore": 9,
       "delta": 0
     },
     {
       "skills": [
         "DevOps & CI/CD"
       ],
-      "beforeScore": 10,
-      "afterScore": 10,
+      "beforeScore": 9,
+      "afterScore": 9,
       "delta": 0
     }
   ],

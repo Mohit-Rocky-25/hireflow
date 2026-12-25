@@ -267,7 +267,7 @@
     "Figma": "work",
     "research": "work",
     "Design System": "work",
-    "Prototyp": "work",
+    "Prototyp": "listed",
     "HTML": "missing"
    }
   },
@@ -350,9 +350,9 @@
     "Node.js": "project",
     "MongoDB": "project",
     "AWS": "project",
-    "Kubernetes": "missing",
-    "Rust": "missing",
-    "Go": "missing",
+    "Kubernetes": "learning",
+    "Rust": "learning",
+    "Go": "learning",
     "TypeScript": "listed"
    }
   },

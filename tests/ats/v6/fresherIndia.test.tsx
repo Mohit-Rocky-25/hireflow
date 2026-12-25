@@ -140,11 +140,12 @@ describe('Indian fresher regression suite', () => {
     expect(JSON.stringify(b.result.v6)).toBe(JSON.stringify(a.result.v6));
   });
 
-  it('keeps a keyword-stuffed resume below a strong one and never credits "currently learning"', () => {
+  it('keeps a keyword-stuffed resume below a strong one and gives "currently learning" only its small part', () => {
     for (const j of ['J1', 'J2', 'J3']) expect(v6('R4', j).fit.value, j).toBeLessThan(v6('R1', j).fit.value);
     const r5 = v6('R5', 'J2');
-    expect(rowWith(r5, 'docker')!.level).toBe('contradicted');
-    expect(['missing', 'contradicted']).toContain(rowWith(r5, 'redis')!.level);
+    // Owner decision, 26 Dec 2026: learning a skill earns a small part, never nothing.
+    expect(rowWith(r5, 'docker')!.level).toBe('learning');
+    expect(['missing', 'learning']).toContain(rowWith(r5, 'redis')!.level);
   });
 
   it('orders the 18 fresher pairs sensibly', () => {

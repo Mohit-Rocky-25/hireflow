@@ -41,12 +41,13 @@ describe('one skill proves another', () => {
     expect(provenBy('oauth')).not.toContain('jwt_auth');
   });
 
-  it('links a listed tool to the project that needed it, and says the link is a guess', () => {
+  // Owner decision, 26 Dec 2026: on a CS post a skill counts only when it is named; a line that looks like it is advice.
+  it('keeps a listed tool listed, and points at the project line that should name it', () => {
     const text = resume('Leaf disease model\n- Trained a model on 2,400 photos I took on two farms; it was right on 81 of 100 from a third farm not used in training.', 'Python, Power BI');
     const py = row(text, POST, 'python');
-    expect(py?.level).toBe('project');
-    expect(py?.unsure).toBe(true);
-    expect(py?.resumeQuote).toMatch(/2,400 photos/);
+    expect(py?.level).toBe('listed');
+    expect(py?.resumeQuote).toMatch(/Python/);
+    expect(py?.advice[0].text).toMatch(/If you used Python here, name it in the line.*2,400 photos/);
     expect(row(text, POST, 'power_bi')?.level).toBe('listed');
   });
 
@@ -106,11 +107,11 @@ describe('several clues in one line', () => {
     expect(cluesIn('enterprise_storage', 'Restored the old temple door and the house front with lime from the same quarry')).toBe(0);
     expect(cluesIn('manual_testing', 'Tested concrete cubes at 7 and 28 days and noted the steps in the register')).toBe(0);
   });
-  it('marks such a row unsure and tells the person to name the skill', () => {
+  // Owner decision, 26 Dec 2026: on a CS post a skill counts only when it is named; a line that looks like it is advice.
+  it('gives such a line no credit and tells the person to name the skill', () => {
     const text = resume('Hostel records\n- The disk died on Friday and I recovered the nightly copy in 5 hours; half a day of notes was lost.', 'Excel');
     const r = row(text, 'System Administrator\n\nRequirements\n- Backup and restore\n- Linux\n- Python', 'enterprise_storage');
-    expect(r?.level).toBe('project');
-    expect(r?.unsure).toBe(true);
-    expect(r?.advice[0].text).toMatch(/never says so/);
+    expect(r?.level).toBe('missing');
+    expect(r?.advice[0].text).toMatch(/If you used .* here, name it in the line.*nightly copy/);
   });
 });

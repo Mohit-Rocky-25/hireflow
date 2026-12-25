@@ -10,6 +10,7 @@ export const LEVEL_LABEL: Record<EvidenceLevel, string> = {
   work: 'Used at work',
   project: 'Used in a project',
   listed: 'Only listed',
+  learning: 'Learning',
   missing: 'Not found',
   contradicted: 'Says not used',
 };
@@ -37,8 +38,9 @@ export const LEVEL_HINT: Record<EvidenceLevel, string> = {
   work: 'A job or internship bullet shows you using it.',
   project: 'A project bullet shows you using it.',
   listed: 'Named in your skills or summary, but no bullet shows you using it.',
+  learning: 'Your resume says you are learning it. That earns a small part of the points.',
   missing: 'HireFlow found no line in your resume that shows it.',
-  contradicted: 'Your resume says you are still learning it or have not used it.',
+  contradicted: 'Your resume says you have not used it.',
 };
 
 export const TAG_LABEL: Record<ScoredTag, string> = {
@@ -73,7 +75,7 @@ export const ELIGIBILITY_LABEL: Record<EligibilityKind, string> = {
 
 export const ELIGIBILITY_STATUS_LABEL = { pass: 'Meets', check: 'Check', fail: 'Does not meet' } as const;
 
-export const LEVEL_ORDER: EvidenceLevel[] = ['work', 'project', 'listed', 'missing', 'contradicted'];
+export const LEVEL_ORDER: EvidenceLevel[] = ['work', 'project', 'listed', 'learning', 'missing', 'contradicted'];
 export const TAG_ORDER: ScoredTag[] = ['required', 'preferred', 'duties'];
 
 export const FIT_SCORE_NAME = 'Fit score';
@@ -111,7 +113,7 @@ export function fitMethodLines(): string[] {
   const pct = (n: number) => `${Math.round(n * 100)}%`;
   return [
     'Each skill the job post asks for gets one evidence level, read from your resume and backed by a quoted line.',
-    `Credit per level: used at work 1, used in a project ${p.thetaProjectThin} to ${p.thetaProjectDeep} depending on how much real work the project shows, only listed ${p.thetaListed}, not found or "not used" 0.`,
+    `Credit per level: used at work 1, used in a project ${p.thetaProjectThin} to ${p.thetaProjectDeep} depending on how much real work the project shows, only listed ${p.thetaListed}, learning ${p.thetaLearning}, not found or "not used" 0.`,
     `For posts open to freshers, projects earn ${p.fresher.thetaProjectThin} to ${p.fresher.thetaProjectDeep} and listed skills ${p.fresher.thetaListed}, because a fresher has projects, not jobs.`,
     'Trainee jobs, apprenticeships and articleships count like any job. Internships count fully for fresher posts and slightly less for others. Industrial training counts a little less than that, and courses, virtual internships and industrial visits count far less.',
     `Fit score = weighted average credit: Required ${pct(1 - p.wPreferred - p.wDuties)}, Preferred ${pct(p.wPreferred)}, Duties ${pct(p.wDuties)}. A group the post does not have is left out.`,
@@ -140,7 +142,7 @@ export const QUALITY_FIX: Record<import('./types').QualityCheck['id'], { action:
 export function requiredShown(report: RoasterReportV6): { shown: number; total: number } {
   const c = report.counts.required;
   const total = LEVEL_ORDER.reduce((n, l) => n + c[l], 0);
-  return { shown: c.work + c.project + c.listed, total };
+  return { shown: c.work + c.project + c.listed + c.learning, total };
 }
 
 /** The chip on each "Fix first" item. */

@@ -1,7 +1,7 @@
 {
   "resumeId": "keyword_stuffed_1",
   "roleId": "mongodb-engineering-manager",
-  "score": 4,
+  "score": 14,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -56,9 +56,9 @@
       "skills": [
         "System Design"
       ],
-      "beforeScore": 4,
+      "beforeScore": 14,
       "afterScore": 27,
-      "delta": 23
+      "delta": 13
     }
   ],
   "first3Rewrites": [

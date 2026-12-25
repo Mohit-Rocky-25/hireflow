@@ -63,7 +63,7 @@ export function v6DocSections(v6: RoasterReportV6, suggestions?: Suggestions | n
   ]);
   const tables: V6DocTable[] = [];
   if (countsRows.length > 0) {
-    tables.push({ head: ['Group', ...LEVEL_ORDER.map((l) => LEVEL_LABEL[l])], rows: countsRows, widths: [0.2, 0.16, 0.16, 0.16, 0.16, 0.16] });
+    tables.push({ head: ['Group', ...LEVEL_ORDER.map((l) => LEVEL_LABEL[l])], rows: countsRows, widths: [0.16, ...LEVEL_ORDER.map(() => 0.84 / LEVEL_ORDER.length)] });
   }
   if (v6.eligibility.length > 0) {
     tables.push({
@@ -103,7 +103,7 @@ export function v6DocSections(v6: RoasterReportV6, suggestions?: Suggestions | n
   // What to change in the resume: the same list the Overview tab shows.
   const rewrites = [...(v6.learning.rewrites ?? [])].sort((a, b) => a.score - b.score).slice(0, 3);
   const exampleFor = new Map(v6.learning.items.map((i) => [i.skillId, i.exampleBullet] as const));
-  const toShow = v6.requirements.filter((r) => r.level === 'missing' || r.level === 'listed' || r.level === 'contradicted');
+  const toShow = v6.requirements.filter((r) => r.level !== 'work' && r.level !== 'project');
   const changeBullets: string[] = [];
   for (const rw of rewrites) {
     changeBullets.push(`Make clearer: "${rw.originalBullet}". ${afterText(rw)}`);
@@ -113,6 +113,8 @@ export function v6DocSections(v6: RoasterReportV6, suggestions?: Suggestions | n
     changeBullets.push(
       r.level === 'listed'
         ? `Show ${r.label} (${TAG_LABEL[r.tag]}) in a work or project bullet${ex ? `, e.g. ${ex}` : ''}.`
+        : r.level === 'learning'
+        ? `${r.label} (${TAG_LABEL[r.tag]}): your resume says you are learning it, which earns a small part of the points. Finish one small project with it and add that line.`
         : r.level === 'contradicted'
         ? `${r.label} (${TAG_LABEL[r.tag]}): your resume says you have not used it yet; build proof before claiming it.`
         : `${r.label} (${TAG_LABEL[r.tag]}) was not found: add a bullet if you have used it, or plan a small project that uses it.`

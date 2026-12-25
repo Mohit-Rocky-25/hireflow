@@ -49,7 +49,8 @@ export function resumeLinesFor(sectionsText: string[]): Set<string> {
 
 const WORK_SECTIONS = new Set(['experience', 'internship', 'internships', 'work', 'employment']);
 const PROJECT_SECTIONS = new Set(['projects', 'project', 'achievements', 'research', 'publications']);
-const RANK: Record<EvidenceLevel, number> = { work: 4, project: 3, listed: 2, missing: 1, contradicted: 0 };
+export const LEVEL_RANK: Record<EvidenceLevel, number> = { work: 5, project: 4, listed: 3, learning: 2, missing: 1, contradicted: 0 };
+const RANK = LEVEL_RANK;
 
 /**
  * A line that only names tools ("Project 2: Used Kubernetes, AWS, Redis and Spring Boot.") shows no
@@ -146,11 +147,11 @@ const mentionsIn = (text: string, skillIds: ReadonlySet<string>) =>
   scanSkillMentions(text, undefined, { keepBrandTails: true }).filter((m) => skillIds.has(m.skill.id));
 
 const SHORT_SENTENCE_WORDS = 4;
-/** Sentences of a line; "Not used." and other short ones belong to what comes before them. */
-function sentencesOf(line: string): string[] {
+/** Sentences of a line; "Not used." and other short ones that name no skill belong to what comes before them. */
+export function sentencesOf(line: string): string[] {
   const out: string[] = [];
   for (const t of line.split(/(?<=[a-z0-9)"'][.!?])\s+(?=\S)/i)) {
-    if (out.length > 0 && t.split(/\s+/).length <= SHORT_SENTENCE_WORDS) out[out.length - 1] += ` ${t}`;
+    if (out.length > 0 && t.split(/\s+/).length <= SHORT_SENTENCE_WORDS && scanSkillMentions(t, undefined, { keepBrandTails: true }).length === 0) out[out.length - 1] += ` ${t}`;
     else out.push(t);
   }
   return out;
@@ -200,9 +201,13 @@ export interface DirectMention {
   proof?: number;
   /** Someone else did it, or the candidate only watched: it counts as listed. */
   byOthers?: boolean;
+  /** "45 days training in Core Java": the title of a course, with nothing said about what was done. */
+  courseTitle?: boolean;
+  /** The line stands under "Learning" or "Want to learn". */
+  learning?: boolean;
 }
 
-function levelOfMention(m: DirectMention): EvidenceLevel {
+export function levelOfMention(m: Pick<DirectMention, 'section' | 'bareList' | 'claimOnly' | 'byOthers'>): EvidenceLevel {
   return m.bareList || m.claimOnly || m.byOthers ? 'listed' : levelOfSection(m.section);
 }
 
@@ -350,6 +355,7 @@ export function levelForSkill(
 export function stepLevel(level: EvidenceLevel, dir: 1 | -1): EvidenceLevel {
   const order: EvidenceLevel[] = ['missing', 'listed', 'project', 'work'];
   if (level === 'contradicted') return dir === 1 ? 'listed' : 'contradicted';
+  if (level === 'learning') return dir === 1 ? 'listed' : 'missing';
   const i = order.indexOf(level);
   return order[Math.max(0, Math.min(order.length - 1, i + dir))];
 }

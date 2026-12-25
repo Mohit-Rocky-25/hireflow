@@ -74,7 +74,7 @@ export function orderLearningByTag(lp: LearningPathResult, rows: RequirementRow[
 // report's reading, so each learning item now follows its row: shown at work or in a project, nothing to
 // learn; only listed, show what you did; not found or "not used", learn and build proof.
 
-const LEVEL_RANK: Record<RequirementRow['level'], number> = { contradicted: 0, missing: 1, listed: 2, project: 3, work: 4 };
+const LEVEL_RANK: Record<RequirementRow['level'], number> = { contradicted: 0, missing: 1, learning: 2, listed: 3, project: 4, work: 5 };
 
 function levelIndex(rows: RequirementRow[]): Map<string, RequirementRow['level']> {
   const out = new Map<string, RequirementRow['level']>();

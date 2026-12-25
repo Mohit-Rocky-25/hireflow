@@ -23,7 +23,7 @@ export function quickSummaryFromV6(v6: RoasterReportV6, eligibility: QuickSummar
   const rows = v6.requirements.filter((r) => !r.notScored && r.tag !== 'duties');
   const shown = rows.filter((r) => r.level === 'work' || r.level === 'project');
   const listed = rows.filter((r) => r.level === 'listed');
-  const absent = rows.filter((r) => r.level === 'missing' || r.level === 'contradicted');
+  const absent = rows.filter((r) => r.level === 'missing' || r.level === 'learning' || r.level === 'contradicted');
   const order = (r: (typeof rows)[number]) => (r.tag === 'required' ? 0 : 2) + (r.level === 'listed' ? 1 : 0);
   const topFixes = [...absent, ...listed]
     .sort((a, b) => order(a) - order(b))
@@ -63,9 +63,9 @@ export function buildQuickRoastProjection(engineResult: AtsEngineResult): QuickR
         .slice(0, 3)
         .map((r) => ({ title: r.label, evidenceQuote: r.resumeQuote ?? '' })),
       gaps: rows
-        .filter((r) => r.tag !== 'duties' && (r.level === 'missing' || r.level === 'listed' || r.level === 'contradicted'))
+        .filter((r) => r.tag !== 'duties' && r.level !== 'work' && r.level !== 'project')
         .slice(0, 3)
-        .map((r) => ({ title: r.label, gapType: r.level === 'listed' ? 'only_listed' : r.level === 'contradicted' ? 'says_not_used' : 'missing_' + r.tag })),
+        .map((r) => ({ title: r.label, gapType: r.level === 'listed' ? 'only_listed' : r.level === 'learning' ? 'learning' : r.level === 'contradicted' ? 'says_not_used' : 'missing_' + r.tag })),
       prioritizedActions: v6.fixFirst.map((f) => ({
         title: f.rowId ? rows.find((r) => r.id === f.rowId)?.label ?? 'Fix' : f.rule === 'quality' ? 'Resume quality' : 'Eligibility',
         action: f.text,

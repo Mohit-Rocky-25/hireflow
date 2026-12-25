@@ -1,7 +1,7 @@
 {
   "resumeId": "competitive_programmer",
   "roleId": "google-frontend-engineer",
-  "score": 9,
+  "score": 4,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -52,9 +52,9 @@
         "React",
         "TypeScript"
       ],
-      "beforeScore": 9,
-      "afterScore": 22,
-      "delta": 13
+      "beforeScore": 4,
+      "afterScore": 18,
+      "delta": 14
     }
   ],
   "first3Rewrites": [

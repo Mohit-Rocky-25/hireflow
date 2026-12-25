@@ -54,6 +54,7 @@ export const V6_STYLES: Record<V6Variant, V6Styles> = {
       work: 'px-2 py-0.5 rounded text-[11px] font-semibold border border-success-text/50 text-success-text',
       project: 'px-2 py-0.5 rounded text-[11px] font-semibold border border-success-text/50 text-success-text',
       listed: 'px-2 py-0.5 rounded text-[11px] font-semibold border border-warning-text/50 text-warning-text',
+      learning: 'px-2 py-0.5 rounded text-[11px] font-semibold border border-warning-text/50 text-warning-text',
       missing: 'px-2 py-0.5 rounded text-[11px] font-semibold border border-danger-text/50 text-danger-text',
       contradicted: 'px-2 py-0.5 rounded text-[11px] font-semibold border border-danger-text/50 text-danger-text',
     },

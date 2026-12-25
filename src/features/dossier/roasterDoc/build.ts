@@ -31,6 +31,7 @@ import {
   requiredShown,
 } from '@/features/ats/v6/labels';
 import { skillLine } from '@/features/ats/v6/skillLine';
+import { LEVEL_RANK } from '@/features/ats/v6/levels';
 import { roasterNotices } from '@/features/ats/components/v6/notices';
 import { FIRST_LOOK_NOTE, FIRST_LOOK_TITLE, firstLookFixes } from '@/features/ats/v6/firstLook';
 import { POST_TERM_LABEL } from '@/features/ats/v6/postTerms';
@@ -65,8 +66,8 @@ const LEVEL_NAME: Record<string, string> = { beginner: 'Beginner', intermediate:
 const day = (iso: string) => new Date(`${iso}T00:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 const words = (t: string) => t.split(/\s+/).filter(Boolean).length;
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
-const levelTone = (l: string): Tone => (l === 'work' || l === 'project' ? 'good' : l === 'listed' ? 'warn' : 'bad');
-const needsProof = (level: string) => level === 'missing' || level === 'listed' || level === 'contradicted';
+const levelTone = (l: string): Tone => (l === 'work' || l === 'project' ? 'good' : l === 'listed' || l === 'learning' ? 'warn' : 'bad');
+const needsProof = (level: string) => level !== 'work' && level !== 'project';
 
 const p = (text: string, o: Omit<Extract<Block, { k: 'p' }>, 'k' | 'text'> = {}): Block => ({ k: 'p', text, ...o });
 const h = (text: string): Block => ({ k: 'h', text });
@@ -307,6 +308,7 @@ function todoFor(r: RoasterReportV6['requirements'][number]): string {
   if (r.notScored) return 'Not counted in Fit.';
   if (r.level === 'work' || r.level === 'project') return 'Shown. Nothing to do.';
   if (r.level === 'listed') return 'Add a work or project line where you used it.';
+  if (r.level === 'learning') return 'You are learning it: finish one small project with it, then add that line.';
   if (r.level === 'contradicted') return 'Your resume says you have not used it yet. Do not claim it.';
   return r.advice[0]?.text ?? 'Not on your resume. If you have used it, add a line; if not, see Learning.';
 }
@@ -318,8 +320,7 @@ function eligibilityLine(e: RoasterReportV6['eligibility'][number]): string {
 function skillsSection(r: RoasterDocInput['result'], site: string): DocSection {
   const v6 = r.v6;
   const tagRank = { required: 0, preferred: 1, duties: 2 } as const;
-  const levelRank = { contradicted: 0, missing: 1, listed: 2, project: 3, work: 4 } as const;
-  const rows = [...v6.requirements].sort((a, b) => tagRank[a.tag] - tagRank[b.tag] || levelRank[a.level] - levelRank[b.level]);
+  const rows = [...v6.requirements].sort((a, b) => tagRank[a.tag] - tagRank[b.tag] || LEVEL_RANK[a.level] - LEVEL_RANK[b.level]);
   const blocks: Block[] = [];
   if (!rows.length) blocks.push(p('No skills were found in this job post, so there is nothing to score against.'));
   else {

@@ -6,7 +6,7 @@
 // ============================================================
 
 import type { JdAnalysis } from './types';
-import { classifyJdHeader } from './jdSpecification';
+import { classifyJdHeader, scanSkillMentions } from './jdSpecification';
 
 export type ReqTag = 'eligibility' | 'required' | 'preferred' | 'duties' | 'context';
 export type LineTag = ReqTag | 'title' | 'skip';
@@ -79,6 +79,15 @@ export function jdHasSections(specification: JdAnalysis['specification']): boole
   return (specification ?? []).some((l) => classifyJdHeader(l.text) !== null);
 }
 
+/** "Node.js (NestJS preferred)": the bracket is a plus, the skill before it is still a must. */
+const PLUS_BRACKET = /\([^()]*\b(?:preferred|preferable|desirable|a\s+plus|an\s+advantage|nice\s+to\s+have|good\s+to\s+have|optional)\b[^()]*\)/gi;
+function onlyInPlusBracket(ids: ReadonlySet<string>, line: string): boolean {
+  const brackets = [...line.matchAll(PLUS_BRACKET)].map((m) => [m.index!, m.index! + m[0].length]);
+  if (brackets.length === 0) return false;
+  const at = scanSkillMentions(line).filter((m) => ids.has(m.skill.id));
+  return at.length > 0 && at.every((m) => brackets.some(([a, b]) => m.start >= a && m.end <= b));
+}
+
 const TAG_PRIORITY: ReqTag[] = ['required', 'preferred', 'duties'];
 
 /**
@@ -98,12 +107,13 @@ export function tagForSkills(
     .map((n) => new RegExp(`(?:^|[^a-z0-9])${n.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?:$|[^a-z0-9])`, 'i'));
   const names_ = (l: TaggedLine) => nameRes.some((re) => re.test(l.text));
   const own = sourceSentence ? lines.find((l) => l.text === sourceSentence || l.text.endsWith(sourceSentence)) : undefined;
+  const place = (tag: ReqTag, text: string) => ({ tag: tag === 'required' && onlyInPlusBracket(ids, text) ? ('preferred' as const) : tag, jdQuote: text });
   for (const tag of TAG_PRIORITY) {
-    if (own && own.tag === tag) return { tag, jdQuote: own.text };
+    if (own && own.tag === tag) return place(tag, own.text);
     // The skill's id on the line, or its exact name written there (the parser may have mapped the
     // line to a neighbouring skill, e.g. "A/B testing and basic statistics").
     const hit = lines.find((l) => l.tag === tag && (l.skillIds.some((id) => ids.has(id)) || names_(l)));
-    if (hit) return { tag, jdQuote: hit.text };
+    if (hit) return place(tag, hit.text);
   }
   // Found only on a degree, eligibility or company-context line: not a skill requirement.
   if (own && (own.tag === 'eligibility' || own.tag === 'context')) return { tag: own.tag, jdQuote: own.text };

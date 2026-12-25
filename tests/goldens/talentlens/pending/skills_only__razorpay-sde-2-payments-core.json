@@ -53,15 +53,15 @@
         "Databases & SQL"
       ],
       "beforeScore": 9,
-      "afterScore": 9,
-      "delta": 0
+      "afterScore": 11,
+      "delta": 2
     },
     {
       "skills": [
         "Application Security"
       ],
-      "beforeScore": 9,
-      "afterScore": 9,
+      "beforeScore": 11,
+      "afterScore": 11,
       "delta": 0
     }
   ],

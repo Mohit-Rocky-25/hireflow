@@ -1,7 +1,7 @@
 {
   "resumeId": "skills_only",
   "roleId": "walmart_global_tech-data-engineer",
-  "score": 14,
+  "score": 17,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -59,16 +59,16 @@
         "Python",
         "Databases & SQL"
       ],
-      "beforeScore": 14,
-      "afterScore": 14,
+      "beforeScore": 17,
+      "afterScore": 17,
       "delta": 0
     },
     {
       "skills": [
         "AWS"
       ],
-      "beforeScore": 14,
-      "afterScore": 14,
+      "beforeScore": 17,
+      "afterScore": 17,
       "delta": 0
     }
   ],

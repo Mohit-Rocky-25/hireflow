@@ -266,7 +266,7 @@ function keepProfessionalSkills<T extends { skillId: string; orAlternatives?: st
   if (professional.length === 0 || technical < TECHNICAL_ENOUGH || professional.length > technical) return skills;
   // In a plant, a site office or a test lab, "quality inspection" and "surveying" are the job itself.
   const ownTrade = skills.filter((s) => isPhysicalEngineering(s.skillId)).length >= PHYSICAL_ENOUGH;
-  return skills.filter((s) => !PROFESSIONAL_SKILL_IDS.has(s.skillId) || (ownTrade && ENGINEERING_TRADES.has(s.skillId)));
+  return skills.filter((s) => !PROFESSIONAL_SKILL_IDS.has(s.skillId) || s.skillId === 'wordpress_cms' || (ownTrade && ENGINEERING_TRADES.has(s.skillId)));
 }
 
 export function analyzeJobDescription(

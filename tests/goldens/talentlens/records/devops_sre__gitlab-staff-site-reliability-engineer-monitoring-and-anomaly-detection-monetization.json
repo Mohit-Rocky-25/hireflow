@@ -1,7 +1,7 @@
 {
   "resumeId": "devops_sre",
   "roleId": "gitlab-staff-site-reliability-engineer-monitoring-and-anomaly-detection-monetization",
-  "score": 30,
+  "score": 33,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -62,8 +62,8 @@
         "Machine Learning",
         "Concurrency"
       ],
-      "beforeScore": 30,
-      "afterScore": 34,
+      "beforeScore": 33,
+      "afterScore": 37,
       "delta": 4
     }
   ],

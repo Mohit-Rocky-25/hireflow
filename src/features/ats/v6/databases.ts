@@ -8,7 +8,7 @@
 
 import type { ParsedSection } from '../engine/types';
 import type { TaggedLine } from '../engine/jdTagger';
-import { isNotUsageOf, levelOfSection, type DirectMention } from './levels';
+import { isNotUsageOf, LEVEL_RANK, levelOfSection, type DirectMention } from './levels';
 import type { EvidenceLevel, RequirementRow, ScoredTag } from './types';
 
 /** What the row stands for; the suggestions and the learning plan read these ids. */
@@ -34,7 +34,6 @@ const TECHNICAL = /\b(?:schema|quer(?:y|ies)|index(?:es|ed|ing)?|normali[sz]\w*|
 const NEGATED = /\b(?:no|not|never|without|haven'?t|hasn'?t|lack(?:s|ing)?)\b[^.;]{0,40}\bdatabases?\b/i;
 
 const TAG_RANK: Record<ScoredTag, number> = { required: 0, preferred: 1, duties: 2 };
-const LEVEL_RANK: Record<EvidenceLevel, number> = { work: 4, project: 3, listed: 2, missing: 1, contradicted: 0 };
 
 const withoutBullet = (line: string) => line.replace(/^[\s\-*•▪●◦]+/, '').trim();
 
@@ -79,7 +78,7 @@ export function databaseRow(
   if (rows.some((r) => TAG_RANK[r.tag] <= TAG_RANK[ask.tag] && r.skillIds.some((id) => DATABASE_IDS.includes(id)))) return null;
 
   const ids = [...DATABASE_IDS, ...WAREHOUSE_IDS];
-  const named = ids.flatMap((id) => (mentionIndex.get(id) ?? []).filter((m) => !isNotUsageOf(new Set([id]), m.line)));
+  const named = ids.flatMap((id) => (mentionIndex.get(id) ?? []).filter((m) => !m.learning && !isNotUsageOf(new Set([id]), m.line)));
   const levelOf = (m: DirectMention): EvidenceLevel => (m.bareList ? 'listed' : levelOfSection(m.section));
   let level: EvidenceLevel = 'missing';
   let quote: string | null = null;
