@@ -7639,7 +7639,7 @@
             "category": "cloud_devops",
             "stage": "foundation",
             "priority": 2,
-            "whyItMatters": "You list Linux, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Teams expect you to ship, not just code: Linux shows you can build, run and deploy software reliably.",
+            "whyItMatters": "You list Linux, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Most servers run Linux; employers check that you can work in a shell, read logs and fix a service yourself.",
             "steps": [
               {
                 "stepNumber": 1,
@@ -7649,25 +7649,25 @@
               {
                 "stepNumber": 2,
                 "title": "If you have not used it yet",
-                "action": "Add Linux to one of your existing projects so it builds, tests or deploys automatically, and document the setup in the README."
+                "action": "Set up a Linux virtual machine, run a web server as a systemd service, break it on purpose, and write down how you found and fixed the fault from the logs."
               },
               {
                 "stepNumber": 3,
                 "title": "Add it to your resume",
-                "action": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]"
+                "action": "Administered [N] Linux servers [what: services, users, patches, logs], [result, only if measured]"
               }
             ],
             "miniProject": {
               "title": "Linux Verification Project",
               "acceptanceCriteria": [
-                "Config files committed in a public repository.",
-                "A green pipeline run or deployment you can show."
+                "A write-up of the fault and the commands you used.",
+                "Your shell scripts in a repository."
               ]
             },
-            "exampleBullet": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]",
+            "exampleBullet": "Administered [N] Linux servers [what: services, users, patches, logs], [result, only if measured]",
             "evidenceOfDone": [
-              "Config files committed in a public repository.",
-              "A green pipeline run or deployment you can show."
+              "A write-up of the fault and the commands you used.",
+              "Your shell scripts in a repository."
             ],
             "estimatedHours": 15,
             "resources": [
@@ -7805,33 +7805,35 @@
             "category": "product_analytics",
             "stage": "core role skills",
             "priority": 6,
-            "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Communication Skills to answer a product question and defend the decision it led to.",
+            "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) interviews judge communication from how you explain your own work, so the proof is a clear written or spoken account, not the phrase on a resume.",
             "steps": [
               {
                 "stepNumber": 1,
                 "title": "Learn",
-                "action": "Learn Communication Skills: what it measures, how to set up and query it, and how to turn results into a decision."
+                "action": "Practise explaining your work plainly, writing short updates, and confirming agreements in writing."
               },
               {
                 "stepNumber": 2,
                 "title": "Build proof",
-                "action": "Take a public product dataset, frame one product question, answer it with Communication Skills, and write a one-page recommendation with the numbers behind it."
+                "action": "Write a one-page summary of a project you did for a reader outside your field, and record a short walkthrough of it. Ask someone outside your field to repeat the main point back to you."
               },
               {
                 "stepNumber": 3,
                 "title": "Add it to your resume",
-                "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
+                "action": "Explained [what] to [who: client, users, another team] through [how: demo, document, presentation], [result, only if measured]"
               }
             ],
             "miniProject": {
               "title": "Communication Skills Verification Project",
               "acceptanceCriteria": [
-                "One-page analysis with the queries or dashboard behind it."
+                "The one-page summary and the recorded walkthrough.",
+                "A line in a work bullet naming who you explained what to."
               ]
             },
-            "exampleBullet": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
+            "exampleBullet": "Explained [what] to [who: client, users, another team] through [how: demo, document, presentation], [result, only if measured]",
             "evidenceOfDone": [
-              "One-page analysis with the queries or dashboard behind it."
+              "The one-page summary and the recorded walkthrough.",
+              "A line in a work bullet naming who you explained what to."
             ],
             "estimatedHours": 15,
             "resources": [
@@ -8124,7 +8126,7 @@
             "required": "must",
             "status": "weak",
             "weight": 4,
-            "whyItMatters": "You list Linux, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Teams expect you to ship, not just code: Linux shows you can build, run and deploy software reliably.",
+            "whyItMatters": "You list Linux, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Most servers run Linux; employers check that you can work in a shell, read logs and fix a service yourself.",
             "orderRationale": "Must-have in this job description (priority 4 of 5).",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
@@ -8137,24 +8139,25 @@
               {
                 "stepNumber": 2,
                 "title": "If you have not used it yet",
-                "action": "Add Linux to one of your existing projects so it builds, tests or deploys automatically, and document the setup in the README."
+                "action": "Set up a Linux virtual machine, run a web server as a systemd service, break it on purpose, and write down how you found and fixed the fault from the logs."
               },
               {
                 "stepNumber": 3,
                 "title": "Add it to your resume",
-                "action": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]"
+                "action": "Administered [N] Linux servers [what: services, users, patches, logs], [result, only if measured]"
               }
             ],
             "exampleBullet": "[What you did] with Linux for [the place, people or amount], checked with [a known value, a drawing or a senior]",
             "evidenceOfDone": [
-              "Config files committed in a public repository.",
-              "A green pipeline run or deployment you can show."
+              "A write-up of the fault and the commands you used.",
+              "Your shell scripts in a repository."
             ],
             "topics": [
-              "Core concepts of Linux",
-              "Configuration as code",
-              "Where Linux fits in a build and deploy pipeline",
-              "Reading logs and fixing a failed run"
+              "Files, permissions and users",
+              "Processes, services and systemd",
+              "Reading logs with journalctl, grep and tail",
+              "Networking basics: ip, ss, curl",
+              "Package management and shell scripting"
             ],
             "resources": [
               {
@@ -8273,7 +8276,7 @@
             "required": "must",
             "status": "missing",
             "weight": 4,
-            "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Communication Skills to answer a product question and defend the decision it led to.",
+            "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) interviews judge communication from how you explain your own work, so the proof is a clear written or spoken account, not the phrase on a resume.",
             "orderRationale": "Required in this job post.",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
@@ -8281,31 +8284,32 @@
               {
                 "stepNumber": 1,
                 "title": "Learn",
-                "action": "Learn Communication Skills: what it measures, how to set up and query it, and how to turn results into a decision."
+                "action": "Practise explaining your work plainly, writing short updates, and confirming agreements in writing."
               },
               {
                 "stepNumber": 2,
                 "title": "Build proof",
-                "action": "Take a public product dataset, frame one product question, answer it with Communication Skills, and write a one-page recommendation with the numbers behind it."
+                "action": "Write a one-page summary of a project you did for a reader outside your field, and record a short walkthrough of it. Ask someone outside your field to repeat the main point back to you."
               },
               {
                 "stepNumber": 3,
                 "title": "Add it to your resume",
-                "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
+                "action": "Explained [what] to [who: client, users, another team] through [how: demo, document, presentation], [result, only if measured]"
               }
             ],
             "exampleBullet": "[What you did] with Communication Skills for [the place, people or amount], checked with [a known value, a drawing or a senior]",
             "evidenceOfDone": [
-              "One-page analysis with the queries or dashboard behind it."
+              "The one-page summary and the recorded walkthrough.",
+              "A line in a work bullet naming who you explained what to."
             ],
             "topics": [
-              "What Communication Skills measures and when to use it",
-              "Defining a metric and its guardrails",
-              "Querying the data (SQL or the tool itself)",
-              "Turning findings into a recommendation"
+              "Explaining one piece of your work to a non-technical listener",
+              "Writing a short status update: done, next, blocked",
+              "Asking clear questions and confirming what was agreed",
+              "Presenting a decision with its reason and trade-off"
             ],
             "resources": [],
-            "effort": "Medium"
+            "effort": "Small"
           },
           {
             "skillId": "redis",
@@ -8467,7 +8471,7 @@
               "required": "must",
               "status": "weak",
               "weight": 4,
-              "whyItMatters": "You list Linux, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Teams expect you to ship, not just code: Linux shows you can build, run and deploy software reliably.",
+              "whyItMatters": "You list Linux, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Most servers run Linux; employers check that you can work in a shell, read logs and fix a service yourself.",
               "orderRationale": "Must-have in this job description (priority 4 of 5).",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
@@ -8480,24 +8484,25 @@
                 {
                   "stepNumber": 2,
                   "title": "If you have not used it yet",
-                  "action": "Add Linux to one of your existing projects so it builds, tests or deploys automatically, and document the setup in the README."
+                  "action": "Set up a Linux virtual machine, run a web server as a systemd service, break it on purpose, and write down how you found and fixed the fault from the logs."
                 },
                 {
                   "stepNumber": 3,
                   "title": "Add it to your resume",
-                  "action": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]"
+                  "action": "Administered [N] Linux servers [what: services, users, patches, logs], [result, only if measured]"
                 }
               ],
               "exampleBullet": "[What you did] with Linux for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
-                "Config files committed in a public repository.",
-                "A green pipeline run or deployment you can show."
+                "A write-up of the fault and the commands you used.",
+                "Your shell scripts in a repository."
               ],
               "topics": [
-                "Core concepts of Linux",
-                "Configuration as code",
-                "Where Linux fits in a build and deploy pipeline",
-                "Reading logs and fixing a failed run"
+                "Files, permissions and users",
+                "Processes, services and systemd",
+                "Reading logs with journalctl, grep and tail",
+                "Networking basics: ip, ss, curl",
+                "Package management and shell scripting"
               ],
               "resources": [
                 {
@@ -8618,7 +8623,7 @@
               "required": "must",
               "status": "missing",
               "weight": 4,
-              "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Communication Skills to answer a product question and defend the decision it led to.",
+              "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) interviews judge communication from how you explain your own work, so the proof is a clear written or spoken account, not the phrase on a resume.",
               "orderRationale": "Required in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
@@ -8626,31 +8631,32 @@
                 {
                   "stepNumber": 1,
                   "title": "Learn",
-                  "action": "Learn Communication Skills: what it measures, how to set up and query it, and how to turn results into a decision."
+                  "action": "Practise explaining your work plainly, writing short updates, and confirming agreements in writing."
                 },
                 {
                   "stepNumber": 2,
                   "title": "Build proof",
-                  "action": "Take a public product dataset, frame one product question, answer it with Communication Skills, and write a one-page recommendation with the numbers behind it."
+                  "action": "Write a one-page summary of a project you did for a reader outside your field, and record a short walkthrough of it. Ask someone outside your field to repeat the main point back to you."
                 },
                 {
                   "stepNumber": 3,
                   "title": "Add it to your resume",
-                  "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
+                  "action": "Explained [what] to [who: client, users, another team] through [how: demo, document, presentation], [result, only if measured]"
                 }
               ],
               "exampleBullet": "[What you did] with Communication Skills for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
-                "One-page analysis with the queries or dashboard behind it."
+                "The one-page summary and the recorded walkthrough.",
+                "A line in a work bullet naming who you explained what to."
               ],
               "topics": [
-                "What Communication Skills measures and when to use it",
-                "Defining a metric and its guardrails",
-                "Querying the data (SQL or the tool itself)",
-                "Turning findings into a recommendation"
+                "Explaining one piece of your work to a non-technical listener",
+                "Writing a short status update: done, next, blocked",
+                "Asking clear questions and confirming what was agreed",
+                "Presenting a decision with its reason and trade-off"
               ],
               "resources": [],
-              "effort": "Medium"
+              "effort": "Small"
             },
             {
               "skillId": "redis",
@@ -9153,7 +9159,7 @@
               "required": "must",
               "status": "weak",
               "weight": 4,
-              "whyItMatters": "You list Linux, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Teams expect you to ship, not just code: Linux shows you can build, run and deploy software reliably.",
+              "whyItMatters": "You list Linux, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Most servers run Linux; employers check that you can work in a shell, read logs and fix a service yourself.",
               "orderRationale": "Must-have in this job description (priority 4 of 5).",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
@@ -9166,24 +9172,25 @@
                 {
                   "stepNumber": 2,
                   "title": "If you have not used it yet",
-                  "action": "Add Linux to one of your existing projects so it builds, tests or deploys automatically, and document the setup in the README."
+                  "action": "Set up a Linux virtual machine, run a web server as a systemd service, break it on purpose, and write down how you found and fixed the fault from the logs."
                 },
                 {
                   "stepNumber": 3,
                   "title": "Add it to your resume",
-                  "action": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]"
+                  "action": "Administered [N] Linux servers [what: services, users, patches, logs], [result, only if measured]"
                 }
               ],
               "exampleBullet": "[What you did] with Linux for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
-                "Config files committed in a public repository.",
-                "A green pipeline run or deployment you can show."
+                "A write-up of the fault and the commands you used.",
+                "Your shell scripts in a repository."
               ],
               "topics": [
-                "Core concepts of Linux",
-                "Configuration as code",
-                "Where Linux fits in a build and deploy pipeline",
-                "Reading logs and fixing a failed run"
+                "Files, permissions and users",
+                "Processes, services and systemd",
+                "Reading logs with journalctl, grep and tail",
+                "Networking basics: ip, ss, curl",
+                "Package management and shell scripting"
               ],
               "resources": [
                 {
@@ -9302,7 +9309,7 @@
               "required": "must",
               "status": "missing",
               "weight": 4,
-              "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Communication Skills to answer a product question and defend the decision it led to.",
+              "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) interviews judge communication from how you explain your own work, so the proof is a clear written or spoken account, not the phrase on a resume.",
               "orderRationale": "Required in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
@@ -9310,31 +9317,32 @@
                 {
                   "stepNumber": 1,
                   "title": "Learn",
-                  "action": "Learn Communication Skills: what it measures, how to set up and query it, and how to turn results into a decision."
+                  "action": "Practise explaining your work plainly, writing short updates, and confirming agreements in writing."
                 },
                 {
                   "stepNumber": 2,
                   "title": "Build proof",
-                  "action": "Take a public product dataset, frame one product question, answer it with Communication Skills, and write a one-page recommendation with the numbers behind it."
+                  "action": "Write a one-page summary of a project you did for a reader outside your field, and record a short walkthrough of it. Ask someone outside your field to repeat the main point back to you."
                 },
                 {
                   "stepNumber": 3,
                   "title": "Add it to your resume",
-                  "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
+                  "action": "Explained [what] to [who: client, users, another team] through [how: demo, document, presentation], [result, only if measured]"
                 }
               ],
               "exampleBullet": "[What you did] with Communication Skills for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
-                "One-page analysis with the queries or dashboard behind it."
+                "The one-page summary and the recorded walkthrough.",
+                "A line in a work bullet naming who you explained what to."
               ],
               "topics": [
-                "What Communication Skills measures and when to use it",
-                "Defining a metric and its guardrails",
-                "Querying the data (SQL or the tool itself)",
-                "Turning findings into a recommendation"
+                "Explaining one piece of your work to a non-technical listener",
+                "Writing a short status update: done, next, blocked",
+                "Asking clear questions and confirming what was agreed",
+                "Presenting a decision with its reason and trade-off"
               ],
               "resources": [],
-              "effort": "Medium"
+              "effort": "Small"
             },
             {
               "skillId": "redis",
@@ -9496,7 +9504,7 @@
                 "required": "must",
                 "status": "weak",
                 "weight": 4,
-                "whyItMatters": "You list Linux, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Teams expect you to ship, not just code: Linux shows you can build, run and deploy software reliably.",
+                "whyItMatters": "You list Linux, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Most servers run Linux; employers check that you can work in a shell, read logs and fix a service yourself.",
                 "orderRationale": "Must-have in this job description (priority 4 of 5).",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
@@ -9509,24 +9517,25 @@
                   {
                     "stepNumber": 2,
                     "title": "If you have not used it yet",
-                    "action": "Add Linux to one of your existing projects so it builds, tests or deploys automatically, and document the setup in the README."
+                    "action": "Set up a Linux virtual machine, run a web server as a systemd service, break it on purpose, and write down how you found and fixed the fault from the logs."
                   },
                   {
                     "stepNumber": 3,
                     "title": "Add it to your resume",
-                    "action": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]"
+                    "action": "Administered [N] Linux servers [what: services, users, patches, logs], [result, only if measured]"
                   }
                 ],
                 "exampleBullet": "[What you did] with Linux for [the place, people or amount], checked with [a known value, a drawing or a senior]",
                 "evidenceOfDone": [
-                  "Config files committed in a public repository.",
-                  "A green pipeline run or deployment you can show."
+                  "A write-up of the fault and the commands you used.",
+                  "Your shell scripts in a repository."
                 ],
                 "topics": [
-                  "Core concepts of Linux",
-                  "Configuration as code",
-                  "Where Linux fits in a build and deploy pipeline",
-                  "Reading logs and fixing a failed run"
+                  "Files, permissions and users",
+                  "Processes, services and systemd",
+                  "Reading logs with journalctl, grep and tail",
+                  "Networking basics: ip, ss, curl",
+                  "Package management and shell scripting"
                 ],
                 "resources": [
                   {
@@ -9647,7 +9656,7 @@
                 "required": "must",
                 "status": "missing",
                 "weight": 4,
-                "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Communication Skills to answer a product question and defend the decision it led to.",
+                "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) interviews judge communication from how you explain your own work, so the proof is a clear written or spoken account, not the phrase on a resume.",
                 "orderRationale": "Required in this job post.",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
@@ -9655,31 +9664,32 @@
                   {
                     "stepNumber": 1,
                     "title": "Learn",
-                    "action": "Learn Communication Skills: what it measures, how to set up and query it, and how to turn results into a decision."
+                    "action": "Practise explaining your work plainly, writing short updates, and confirming agreements in writing."
                   },
                   {
                     "stepNumber": 2,
                     "title": "Build proof",
-                    "action": "Take a public product dataset, frame one product question, answer it with Communication Skills, and write a one-page recommendation with the numbers behind it."
+                    "action": "Write a one-page summary of a project you did for a reader outside your field, and record a short walkthrough of it. Ask someone outside your field to repeat the main point back to you."
                   },
                   {
                     "stepNumber": 3,
                     "title": "Add it to your resume",
-                    "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
+                    "action": "Explained [what] to [who: client, users, another team] through [how: demo, document, presentation], [result, only if measured]"
                   }
                 ],
                 "exampleBullet": "[What you did] with Communication Skills for [the place, people or amount], checked with [a known value, a drawing or a senior]",
                 "evidenceOfDone": [
-                  "One-page analysis with the queries or dashboard behind it."
+                  "The one-page summary and the recorded walkthrough.",
+                  "A line in a work bullet naming who you explained what to."
                 ],
                 "topics": [
-                  "What Communication Skills measures and when to use it",
-                  "Defining a metric and its guardrails",
-                  "Querying the data (SQL or the tool itself)",
-                  "Turning findings into a recommendation"
+                  "Explaining one piece of your work to a non-technical listener",
+                  "Writing a short status update: done, next, blocked",
+                  "Asking clear questions and confirming what was agreed",
+                  "Presenting a decision with its reason and trade-off"
                 ],
                 "resources": [],
-                "effort": "Medium"
+                "effort": "Small"
               },
               {
                 "skillId": "redis",
@@ -18250,7 +18260,7 @@
             "category": "languages",
             "stage": "foundation",
             "priority": 3,
-            "whyItMatters": "You list CSS3, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Coding rounds and the job itself happen in CSS3; it is listed as a requirement.",
+            "whyItMatters": "You list CSS3, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Front-end roles check that you can lay out a responsive page without fighting the CSS.",
             "steps": [
               {
                 "stepNumber": 1,
@@ -18260,25 +18270,23 @@
               {
                 "stepNumber": 2,
                 "title": "If you have not used it yet",
-                "action": "Solve 30 to 40 practice problems in CSS3, then build one small tool or project in it with tests."
+                "action": "Rebuild a page from a site you like with Flexbox and Grid, make it work on phone and desktop, and use CSS variables for colours and spacing."
               },
               {
                 "stepNumber": 3,
                 "title": "Add it to your resume",
-                "action": "Built [what] in CSS3 [how], [result: e.g. [N] users or [X%] faster, only if measured]"
+                "action": "Built responsive layouts for [pages] with [Flexbox, Grid], [result, only if measured]"
               }
             ],
             "miniProject": {
               "title": "CSS3 Verification Project",
               "acceptanceCriteria": [
-                "Practice profile or repository of solutions.",
-                "One project written in the language, with tests."
+                "The page online and screenshots at two screen sizes."
               ]
             },
-            "exampleBullet": "Built [what] in CSS3 [how], [result: e.g. [N] users or [X%] faster, only if measured]",
+            "exampleBullet": "Built responsive layouts for [pages] with [Flexbox, Grid], [result, only if measured]",
             "evidenceOfDone": [
-              "Practice profile or repository of solutions.",
-              "One project written in the language, with tests."
+              "The page online and screenshots at two screen sizes."
             ],
             "estimatedHours": 15,
             "resources": [
@@ -18957,7 +18965,7 @@
             "required": "must",
             "status": "weak",
             "weight": 5,
-            "whyItMatters": "You list CSS3, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Coding rounds and the job itself happen in CSS3; it is listed as a requirement.",
+            "whyItMatters": "You list CSS3, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Front-end roles check that you can lay out a responsive page without fighting the CSS.",
             "orderRationale": "Learn this first: it is a prerequisite for React.",
             "prerequisitesNeeded": [],
             "unlocksSkills": [
@@ -18972,25 +18980,23 @@
               {
                 "stepNumber": 2,
                 "title": "If you have not used it yet",
-                "action": "Solve 30 to 40 practice problems in CSS3, then build one small tool or project in it with tests."
+                "action": "Rebuild a page from a site you like with Flexbox and Grid, make it work on phone and desktop, and use CSS variables for colours and spacing."
               },
               {
                 "stepNumber": 3,
                 "title": "Add it to your resume",
-                "action": "Built [what] in CSS3 [how], [result: e.g. [N] users or [X%] faster, only if measured]"
+                "action": "Built responsive layouts for [pages] with [Flexbox, Grid], [result, only if measured]"
               }
             ],
             "exampleBullet": "[What you did] with CSS3 for [for example students booking a lab slot], tested on [for example two phones and a slow connection]",
             "evidenceOfDone": [
-              "Practice profile or repository of solutions.",
-              "One project written in the language, with tests."
+              "The page online and screenshots at two screen sizes."
             ],
             "topics": [
-              "Syntax, types and control flow",
-              "Standard library and collections",
-              "Error handling",
-              "Writing and running tests",
-              "Idiomatic style and tooling"
+              "The box model and specificity",
+              "Flexbox and Grid layouts",
+              "Responsive design with media queries",
+              "CSS variables and a simple design system"
             ],
             "resources": [
               {
@@ -19556,7 +19562,7 @@
               "required": "must",
               "status": "weak",
               "weight": 5,
-              "whyItMatters": "You list CSS3, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Coding rounds and the job itself happen in CSS3; it is listed as a requirement.",
+              "whyItMatters": "You list CSS3, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Front-end roles check that you can lay out a responsive page without fighting the CSS.",
               "orderRationale": "Learn this first: it is a prerequisite for React.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [
@@ -19571,25 +19577,23 @@
                 {
                   "stepNumber": 2,
                   "title": "If you have not used it yet",
-                  "action": "Solve 30 to 40 practice problems in CSS3, then build one small tool or project in it with tests."
+                  "action": "Rebuild a page from a site you like with Flexbox and Grid, make it work on phone and desktop, and use CSS variables for colours and spacing."
                 },
                 {
                   "stepNumber": 3,
                   "title": "Add it to your resume",
-                  "action": "Built [what] in CSS3 [how], [result: e.g. [N] users or [X%] faster, only if measured]"
+                  "action": "Built responsive layouts for [pages] with [Flexbox, Grid], [result, only if measured]"
                 }
               ],
               "exampleBullet": "[What you did] with CSS3 for [for example students booking a lab slot], tested on [for example two phones and a slow connection]",
               "evidenceOfDone": [
-                "Practice profile or repository of solutions.",
-                "One project written in the language, with tests."
+                "The page online and screenshots at two screen sizes."
               ],
               "topics": [
-                "Syntax, types and control flow",
-                "Standard library and collections",
-                "Error handling",
-                "Writing and running tests",
-                "Idiomatic style and tooling"
+                "The box model and specificity",
+                "Flexbox and Grid layouts",
+                "Responsive design with media queries",
+                "CSS variables and a simple design system"
               ],
               "resources": [
                 {
@@ -20577,7 +20581,7 @@
               "required": "must",
               "status": "weak",
               "weight": 5,
-              "whyItMatters": "You list CSS3, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Coding rounds and the job itself happen in CSS3; it is listed as a requirement.",
+              "whyItMatters": "You list CSS3, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Front-end roles check that you can lay out a responsive page without fighting the CSS.",
               "orderRationale": "Learn this first: it is a prerequisite for React.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [
@@ -20592,25 +20596,23 @@
                 {
                   "stepNumber": 2,
                   "title": "If you have not used it yet",
-                  "action": "Solve 30 to 40 practice problems in CSS3, then build one small tool or project in it with tests."
+                  "action": "Rebuild a page from a site you like with Flexbox and Grid, make it work on phone and desktop, and use CSS variables for colours and spacing."
                 },
                 {
                   "stepNumber": 3,
                   "title": "Add it to your resume",
-                  "action": "Built [what] in CSS3 [how], [result: e.g. [N] users or [X%] faster, only if measured]"
+                  "action": "Built responsive layouts for [pages] with [Flexbox, Grid], [result, only if measured]"
                 }
               ],
               "exampleBullet": "[What you did] with CSS3 for [for example students booking a lab slot], tested on [for example two phones and a slow connection]",
               "evidenceOfDone": [
-                "Practice profile or repository of solutions.",
-                "One project written in the language, with tests."
+                "The page online and screenshots at two screen sizes."
               ],
               "topics": [
-                "Syntax, types and control flow",
-                "Standard library and collections",
-                "Error handling",
-                "Writing and running tests",
-                "Idiomatic style and tooling"
+                "The box model and specificity",
+                "Flexbox and Grid layouts",
+                "Responsive design with media queries",
+                "CSS variables and a simple design system"
               ],
               "resources": [
                 {
@@ -21176,7 +21178,7 @@
                 "required": "must",
                 "status": "weak",
                 "weight": 5,
-                "whyItMatters": "You list CSS3, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Coding rounds and the job itself happen in CSS3; it is listed as a requirement.",
+                "whyItMatters": "You list CSS3, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Front-end roles check that you can lay out a responsive page without fighting the CSS.",
                 "orderRationale": "Learn this first: it is a prerequisite for React.",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [
@@ -21191,25 +21193,23 @@
                   {
                     "stepNumber": 2,
                     "title": "If you have not used it yet",
-                    "action": "Solve 30 to 40 practice problems in CSS3, then build one small tool or project in it with tests."
+                    "action": "Rebuild a page from a site you like with Flexbox and Grid, make it work on phone and desktop, and use CSS variables for colours and spacing."
                   },
                   {
                     "stepNumber": 3,
                     "title": "Add it to your resume",
-                    "action": "Built [what] in CSS3 [how], [result: e.g. [N] users or [X%] faster, only if measured]"
+                    "action": "Built responsive layouts for [pages] with [Flexbox, Grid], [result, only if measured]"
                   }
                 ],
                 "exampleBullet": "[What you did] with CSS3 for [for example students booking a lab slot], tested on [for example two phones and a slow connection]",
                 "evidenceOfDone": [
-                  "Practice profile or repository of solutions.",
-                  "One project written in the language, with tests."
+                  "The page online and screenshots at two screen sizes."
                 ],
                 "topics": [
-                  "Syntax, types and control flow",
-                  "Standard library and collections",
-                  "Error handling",
-                  "Writing and running tests",
-                  "Idiomatic style and tooling"
+                  "The box model and specificity",
+                  "Flexbox and Grid layouts",
+                  "Responsive design with media queries",
+                  "CSS variables and a simple design system"
                 ],
                 "resources": [
                   {
@@ -35436,7 +35436,7 @@
             "category": "cloud_devops",
             "stage": "foundation",
             "priority": 4,
-            "whyItMatters": "You list Linux, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Teams expect you to ship, not just code: Linux shows you can build, run and deploy software reliably.",
+            "whyItMatters": "You list Linux, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Most servers run Linux; employers check that you can work in a shell, read logs and fix a service yourself.",
             "steps": [
               {
                 "stepNumber": 1,
@@ -35446,25 +35446,25 @@
               {
                 "stepNumber": 2,
                 "title": "If you have not used it yet",
-                "action": "Add Linux to one of your existing projects so it builds, tests or deploys automatically, and document the setup in the README."
+                "action": "Set up a Linux virtual machine, run a web server as a systemd service, break it on purpose, and write down how you found and fixed the fault from the logs."
               },
               {
                 "stepNumber": 3,
                 "title": "Add it to your resume",
-                "action": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]"
+                "action": "Administered [N] Linux servers [what: services, users, patches, logs], [result, only if measured]"
               }
             ],
             "miniProject": {
               "title": "Linux Verification Project",
               "acceptanceCriteria": [
-                "Config files committed in a public repository.",
-                "A green pipeline run or deployment you can show."
+                "A write-up of the fault and the commands you used.",
+                "Your shell scripts in a repository."
               ]
             },
-            "exampleBullet": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]",
+            "exampleBullet": "Administered [N] Linux servers [what: services, users, patches, logs], [result, only if measured]",
             "evidenceOfDone": [
-              "Config files committed in a public repository.",
-              "A green pipeline run or deployment you can show."
+              "A write-up of the fault and the commands you used.",
+              "Your shell scripts in a repository."
             ],
             "estimatedHours": 15,
             "resources": [
@@ -35684,33 +35684,35 @@
             "category": "product_analytics",
             "stage": "core role skills",
             "priority": 10,
-            "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Communication Skills to answer a product question and defend the decision it led to.",
+            "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) interviews judge communication from how you explain your own work, so the proof is a clear written or spoken account, not the phrase on a resume.",
             "steps": [
               {
                 "stepNumber": 1,
                 "title": "Learn",
-                "action": "Learn Communication Skills: what it measures, how to set up and query it, and how to turn results into a decision."
+                "action": "Practise explaining your work plainly, writing short updates, and confirming agreements in writing."
               },
               {
                 "stepNumber": 2,
                 "title": "Build proof",
-                "action": "Take a public product dataset, frame one product question, answer it with Communication Skills, and write a one-page recommendation with the numbers behind it."
+                "action": "Write a one-page summary of a project you did for a reader outside your field, and record a short walkthrough of it. Ask someone outside your field to repeat the main point back to you."
               },
               {
                 "stepNumber": 3,
                 "title": "Add it to your resume",
-                "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
+                "action": "Explained [what] to [who: client, users, another team] through [how: demo, document, presentation], [result, only if measured]"
               }
             ],
             "miniProject": {
               "title": "Communication Skills Verification Project",
               "acceptanceCriteria": [
-                "One-page analysis with the queries or dashboard behind it."
+                "The one-page summary and the recorded walkthrough.",
+                "A line in a work bullet naming who you explained what to."
               ]
             },
-            "exampleBullet": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
+            "exampleBullet": "Explained [what] to [who: client, users, another team] through [how: demo, document, presentation], [result, only if measured]",
             "evidenceOfDone": [
-              "One-page analysis with the queries or dashboard behind it."
+              "The one-page summary and the recorded walkthrough.",
+              "A line in a work bullet naming who you explained what to."
             ],
             "estimatedHours": 15,
             "resources": [
@@ -36102,7 +36104,7 @@
             "required": "must",
             "status": "weak",
             "weight": 4,
-            "whyItMatters": "You list Linux, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Teams expect you to ship, not just code: Linux shows you can build, run and deploy software reliably.",
+            "whyItMatters": "You list Linux, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Most servers run Linux; employers check that you can work in a shell, read logs and fix a service yourself.",
             "orderRationale": "Must-have in this job description (priority 4 of 5).",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
@@ -36115,24 +36117,25 @@
               {
                 "stepNumber": 2,
                 "title": "If you have not used it yet",
-                "action": "Add Linux to one of your existing projects so it builds, tests or deploys automatically, and document the setup in the README."
+                "action": "Set up a Linux virtual machine, run a web server as a systemd service, break it on purpose, and write down how you found and fixed the fault from the logs."
               },
               {
                 "stepNumber": 3,
                 "title": "Add it to your resume",
-                "action": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]"
+                "action": "Administered [N] Linux servers [what: services, users, patches, logs], [result, only if measured]"
               }
             ],
             "exampleBullet": "[What you did] with Linux for [the place, people or amount], checked with [a known value, a drawing or a senior]",
             "evidenceOfDone": [
-              "Config files committed in a public repository.",
-              "A green pipeline run or deployment you can show."
+              "A write-up of the fault and the commands you used.",
+              "Your shell scripts in a repository."
             ],
             "topics": [
-              "Core concepts of Linux",
-              "Configuration as code",
-              "Where Linux fits in a build and deploy pipeline",
-              "Reading logs and fixing a failed run"
+              "Files, permissions and users",
+              "Processes, services and systemd",
+              "Reading logs with journalctl, grep and tail",
+              "Networking basics: ip, ss, curl",
+              "Package management and shell scripting"
             ],
             "resources": [
               {
@@ -36351,7 +36354,7 @@
             "required": "must",
             "status": "missing",
             "weight": 4,
-            "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Communication Skills to answer a product question and defend the decision it led to.",
+            "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) interviews judge communication from how you explain your own work, so the proof is a clear written or spoken account, not the phrase on a resume.",
             "orderRationale": "Required in this job post.",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
@@ -36359,31 +36362,32 @@
               {
                 "stepNumber": 1,
                 "title": "Learn",
-                "action": "Learn Communication Skills: what it measures, how to set up and query it, and how to turn results into a decision."
+                "action": "Practise explaining your work plainly, writing short updates, and confirming agreements in writing."
               },
               {
                 "stepNumber": 2,
                 "title": "Build proof",
-                "action": "Take a public product dataset, frame one product question, answer it with Communication Skills, and write a one-page recommendation with the numbers behind it."
+                "action": "Write a one-page summary of a project you did for a reader outside your field, and record a short walkthrough of it. Ask someone outside your field to repeat the main point back to you."
               },
               {
                 "stepNumber": 3,
                 "title": "Add it to your resume",
-                "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
+                "action": "Explained [what] to [who: client, users, another team] through [how: demo, document, presentation], [result, only if measured]"
               }
             ],
             "exampleBullet": "[What you did] with Communication Skills for [the place, people or amount], checked with [a known value, a drawing or a senior]",
             "evidenceOfDone": [
-              "One-page analysis with the queries or dashboard behind it."
+              "The one-page summary and the recorded walkthrough.",
+              "A line in a work bullet naming who you explained what to."
             ],
             "topics": [
-              "What Communication Skills measures and when to use it",
-              "Defining a metric and its guardrails",
-              "Querying the data (SQL or the tool itself)",
-              "Turning findings into a recommendation"
+              "Explaining one piece of your work to a non-technical listener",
+              "Writing a short status update: done, next, blocked",
+              "Asking clear questions and confirming what was agreed",
+              "Presenting a decision with its reason and trade-off"
             ],
             "resources": [],
-            "effort": "Medium"
+            "effort": "Small"
           },
           {
             "skillId": "redis",
@@ -36641,7 +36645,7 @@
               "required": "must",
               "status": "weak",
               "weight": 4,
-              "whyItMatters": "You list Linux, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Teams expect you to ship, not just code: Linux shows you can build, run and deploy software reliably.",
+              "whyItMatters": "You list Linux, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Most servers run Linux; employers check that you can work in a shell, read logs and fix a service yourself.",
               "orderRationale": "Must-have in this job description (priority 4 of 5).",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
@@ -36654,24 +36658,25 @@
                 {
                   "stepNumber": 2,
                   "title": "If you have not used it yet",
-                  "action": "Add Linux to one of your existing projects so it builds, tests or deploys automatically, and document the setup in the README."
+                  "action": "Set up a Linux virtual machine, run a web server as a systemd service, break it on purpose, and write down how you found and fixed the fault from the logs."
                 },
                 {
                   "stepNumber": 3,
                   "title": "Add it to your resume",
-                  "action": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]"
+                  "action": "Administered [N] Linux servers [what: services, users, patches, logs], [result, only if measured]"
                 }
               ],
               "exampleBullet": "[What you did] with Linux for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
-                "Config files committed in a public repository.",
-                "A green pipeline run or deployment you can show."
+                "A write-up of the fault and the commands you used.",
+                "Your shell scripts in a repository."
               ],
               "topics": [
-                "Core concepts of Linux",
-                "Configuration as code",
-                "Where Linux fits in a build and deploy pipeline",
-                "Reading logs and fixing a failed run"
+                "Files, permissions and users",
+                "Processes, services and systemd",
+                "Reading logs with journalctl, grep and tail",
+                "Networking basics: ip, ss, curl",
+                "Package management and shell scripting"
               ],
               "resources": [
                 {
@@ -36892,7 +36897,7 @@
               "required": "must",
               "status": "missing",
               "weight": 4,
-              "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Communication Skills to answer a product question and defend the decision it led to.",
+              "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) interviews judge communication from how you explain your own work, so the proof is a clear written or spoken account, not the phrase on a resume.",
               "orderRationale": "Required in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
@@ -36900,31 +36905,32 @@
                 {
                   "stepNumber": 1,
                   "title": "Learn",
-                  "action": "Learn Communication Skills: what it measures, how to set up and query it, and how to turn results into a decision."
+                  "action": "Practise explaining your work plainly, writing short updates, and confirming agreements in writing."
                 },
                 {
                   "stepNumber": 2,
                   "title": "Build proof",
-                  "action": "Take a public product dataset, frame one product question, answer it with Communication Skills, and write a one-page recommendation with the numbers behind it."
+                  "action": "Write a one-page summary of a project you did for a reader outside your field, and record a short walkthrough of it. Ask someone outside your field to repeat the main point back to you."
                 },
                 {
                   "stepNumber": 3,
                   "title": "Add it to your resume",
-                  "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
+                  "action": "Explained [what] to [who: client, users, another team] through [how: demo, document, presentation], [result, only if measured]"
                 }
               ],
               "exampleBullet": "[What you did] with Communication Skills for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
-                "One-page analysis with the queries or dashboard behind it."
+                "The one-page summary and the recorded walkthrough.",
+                "A line in a work bullet naming who you explained what to."
               ],
               "topics": [
-                "What Communication Skills measures and when to use it",
-                "Defining a metric and its guardrails",
-                "Querying the data (SQL or the tool itself)",
-                "Turning findings into a recommendation"
+                "Explaining one piece of your work to a non-technical listener",
+                "Writing a short status update: done, next, blocked",
+                "Asking clear questions and confirming what was agreed",
+                "Presenting a decision with its reason and trade-off"
               ],
               "resources": [],
-              "effort": "Medium"
+              "effort": "Small"
             },
             {
               "skillId": "redis",
@@ -37529,7 +37535,7 @@
               "required": "must",
               "status": "weak",
               "weight": 4,
-              "whyItMatters": "You list Linux, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Teams expect you to ship, not just code: Linux shows you can build, run and deploy software reliably.",
+              "whyItMatters": "You list Linux, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Most servers run Linux; employers check that you can work in a shell, read logs and fix a service yourself.",
               "orderRationale": "Must-have in this job description (priority 4 of 5).",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
@@ -37542,24 +37548,25 @@
                 {
                   "stepNumber": 2,
                   "title": "If you have not used it yet",
-                  "action": "Add Linux to one of your existing projects so it builds, tests or deploys automatically, and document the setup in the README."
+                  "action": "Set up a Linux virtual machine, run a web server as a systemd service, break it on purpose, and write down how you found and fixed the fault from the logs."
                 },
                 {
                   "stepNumber": 3,
                   "title": "Add it to your resume",
-                  "action": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]"
+                  "action": "Administered [N] Linux servers [what: services, users, patches, logs], [result, only if measured]"
                 }
               ],
               "exampleBullet": "[What you did] with Linux for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
-                "Config files committed in a public repository.",
-                "A green pipeline run or deployment you can show."
+                "A write-up of the fault and the commands you used.",
+                "Your shell scripts in a repository."
               ],
               "topics": [
-                "Core concepts of Linux",
-                "Configuration as code",
-                "Where Linux fits in a build and deploy pipeline",
-                "Reading logs and fixing a failed run"
+                "Files, permissions and users",
+                "Processes, services and systemd",
+                "Reading logs with journalctl, grep and tail",
+                "Networking basics: ip, ss, curl",
+                "Package management and shell scripting"
               ],
               "resources": [
                 {
@@ -37778,7 +37785,7 @@
               "required": "must",
               "status": "missing",
               "weight": 4,
-              "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Communication Skills to answer a product question and defend the decision it led to.",
+              "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) interviews judge communication from how you explain your own work, so the proof is a clear written or spoken account, not the phrase on a resume.",
               "orderRationale": "Required in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
@@ -37786,31 +37793,32 @@
                 {
                   "stepNumber": 1,
                   "title": "Learn",
-                  "action": "Learn Communication Skills: what it measures, how to set up and query it, and how to turn results into a decision."
+                  "action": "Practise explaining your work plainly, writing short updates, and confirming agreements in writing."
                 },
                 {
                   "stepNumber": 2,
                   "title": "Build proof",
-                  "action": "Take a public product dataset, frame one product question, answer it with Communication Skills, and write a one-page recommendation with the numbers behind it."
+                  "action": "Write a one-page summary of a project you did for a reader outside your field, and record a short walkthrough of it. Ask someone outside your field to repeat the main point back to you."
                 },
                 {
                   "stepNumber": 3,
                   "title": "Add it to your resume",
-                  "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
+                  "action": "Explained [what] to [who: client, users, another team] through [how: demo, document, presentation], [result, only if measured]"
                 }
               ],
               "exampleBullet": "[What you did] with Communication Skills for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
-                "One-page analysis with the queries or dashboard behind it."
+                "The one-page summary and the recorded walkthrough.",
+                "A line in a work bullet naming who you explained what to."
               ],
               "topics": [
-                "What Communication Skills measures and when to use it",
-                "Defining a metric and its guardrails",
-                "Querying the data (SQL or the tool itself)",
-                "Turning findings into a recommendation"
+                "Explaining one piece of your work to a non-technical listener",
+                "Writing a short status update: done, next, blocked",
+                "Asking clear questions and confirming what was agreed",
+                "Presenting a decision with its reason and trade-off"
               ],
               "resources": [],
-              "effort": "Medium"
+              "effort": "Small"
             },
             {
               "skillId": "redis",
@@ -38068,7 +38076,7 @@
                 "required": "must",
                 "status": "weak",
                 "weight": 4,
-                "whyItMatters": "You list Linux, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Teams expect you to ship, not just code: Linux shows you can build, run and deploy software reliably.",
+                "whyItMatters": "You list Linux, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Most servers run Linux; employers check that you can work in a shell, read logs and fix a service yourself.",
                 "orderRationale": "Must-have in this job description (priority 4 of 5).",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
@@ -38081,24 +38089,25 @@
                   {
                     "stepNumber": 2,
                     "title": "If you have not used it yet",
-                    "action": "Add Linux to one of your existing projects so it builds, tests or deploys automatically, and document the setup in the README."
+                    "action": "Set up a Linux virtual machine, run a web server as a systemd service, break it on purpose, and write down how you found and fixed the fault from the logs."
                   },
                   {
                     "stepNumber": 3,
                     "title": "Add it to your resume",
-                    "action": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]"
+                    "action": "Administered [N] Linux servers [what: services, users, patches, logs], [result, only if measured]"
                   }
                 ],
                 "exampleBullet": "[What you did] with Linux for [the place, people or amount], checked with [a known value, a drawing or a senior]",
                 "evidenceOfDone": [
-                  "Config files committed in a public repository.",
-                  "A green pipeline run or deployment you can show."
+                  "A write-up of the fault and the commands you used.",
+                  "Your shell scripts in a repository."
                 ],
                 "topics": [
-                  "Core concepts of Linux",
-                  "Configuration as code",
-                  "Where Linux fits in a build and deploy pipeline",
-                  "Reading logs and fixing a failed run"
+                  "Files, permissions and users",
+                  "Processes, services and systemd",
+                  "Reading logs with journalctl, grep and tail",
+                  "Networking basics: ip, ss, curl",
+                  "Package management and shell scripting"
                 ],
                 "resources": [
                   {
@@ -38319,7 +38328,7 @@
                 "required": "must",
                 "status": "missing",
                 "weight": 4,
-                "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Communication Skills to answer a product question and defend the decision it led to.",
+                "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) interviews judge communication from how you explain your own work, so the proof is a clear written or spoken account, not the phrase on a resume.",
                 "orderRationale": "Required in this job post.",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
@@ -38327,31 +38336,32 @@
                   {
                     "stepNumber": 1,
                     "title": "Learn",
-                    "action": "Learn Communication Skills: what it measures, how to set up and query it, and how to turn results into a decision."
+                    "action": "Practise explaining your work plainly, writing short updates, and confirming agreements in writing."
                   },
                   {
                     "stepNumber": 2,
                     "title": "Build proof",
-                    "action": "Take a public product dataset, frame one product question, answer it with Communication Skills, and write a one-page recommendation with the numbers behind it."
+                    "action": "Write a one-page summary of a project you did for a reader outside your field, and record a short walkthrough of it. Ask someone outside your field to repeat the main point back to you."
                   },
                   {
                     "stepNumber": 3,
                     "title": "Add it to your resume",
-                    "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
+                    "action": "Explained [what] to [who: client, users, another team] through [how: demo, document, presentation], [result, only if measured]"
                   }
                 ],
                 "exampleBullet": "[What you did] with Communication Skills for [the place, people or amount], checked with [a known value, a drawing or a senior]",
                 "evidenceOfDone": [
-                  "One-page analysis with the queries or dashboard behind it."
+                  "The one-page summary and the recorded walkthrough.",
+                  "A line in a work bullet naming who you explained what to."
                 ],
                 "topics": [
-                  "What Communication Skills measures and when to use it",
-                  "Defining a metric and its guardrails",
-                  "Querying the data (SQL or the tool itself)",
-                  "Turning findings into a recommendation"
+                  "Explaining one piece of your work to a non-technical listener",
+                  "Writing a short status update: done, next, blocked",
+                  "Asking clear questions and confirming what was agreed",
+                  "Presenting a decision with its reason and trade-off"
                 ],
                 "resources": [],
-                "effort": "Medium"
+                "effort": "Small"
               },
               {
                 "skillId": "redis",
@@ -43215,35 +43225,35 @@
             "category": "cloud_devops",
             "stage": "foundation",
             "priority": 4,
-            "whyItMatters": "Teams expect you to ship, not just code: Linux shows you can build, run and deploy software reliably.",
+            "whyItMatters": "Most servers run Linux; employers check that you can work in a shell, read logs and fix a service yourself.",
             "steps": [
               {
                 "stepNumber": 1,
                 "title": "Learn",
-                "action": "Learn Linux: core concepts, configuration as code, its place in CI/CD, and troubleshooting from logs."
+                "action": "Learn everyday Linux administration: permissions, services, logs, networking commands and small shell scripts."
               },
               {
                 "stepNumber": 2,
                 "title": "Build proof",
-                "action": "Add Linux to one of your existing projects so it builds, tests or deploys automatically, and document the setup in the README."
+                "action": "Set up a Linux virtual machine, run a web server as a systemd service, break it on purpose, and write down how you found and fixed the fault from the logs."
               },
               {
                 "stepNumber": 3,
                 "title": "Add it to your resume",
-                "action": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]"
+                "action": "Administered [N] Linux servers [what: services, users, patches, logs], [result, only if measured]"
               }
             ],
             "miniProject": {
               "title": "Linux Verification Project",
               "acceptanceCriteria": [
-                "Config files committed in a public repository.",
-                "A green pipeline run or deployment you can show."
+                "A write-up of the fault and the commands you used.",
+                "Your shell scripts in a repository."
               ]
             },
-            "exampleBullet": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]",
+            "exampleBullet": "Administered [N] Linux servers [what: services, users, patches, logs], [result, only if measured]",
             "evidenceOfDone": [
-              "Config files committed in a public repository.",
-              "A green pipeline run or deployment you can show."
+              "A write-up of the fault and the commands you used.",
+              "Your shell scripts in a repository."
             ],
             "estimatedHours": 15,
             "resources": [
@@ -43463,33 +43473,35 @@
             "category": "product_analytics",
             "stage": "core role skills",
             "priority": 10,
-            "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Communication Skills to answer a product question and defend the decision it led to.",
+            "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) interviews judge communication from how you explain your own work, so the proof is a clear written or spoken account, not the phrase on a resume.",
             "steps": [
               {
                 "stepNumber": 1,
                 "title": "Learn",
-                "action": "Learn Communication Skills: what it measures, how to set up and query it, and how to turn results into a decision."
+                "action": "Practise explaining your work plainly, writing short updates, and confirming agreements in writing."
               },
               {
                 "stepNumber": 2,
                 "title": "Build proof",
-                "action": "Take a public product dataset, frame one product question, answer it with Communication Skills, and write a one-page recommendation with the numbers behind it."
+                "action": "Write a one-page summary of a project you did for a reader outside your field, and record a short walkthrough of it. Ask someone outside your field to repeat the main point back to you."
               },
               {
                 "stepNumber": 3,
                 "title": "Add it to your resume",
-                "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
+                "action": "Explained [what] to [who: client, users, another team] through [how: demo, document, presentation], [result, only if measured]"
               }
             ],
             "miniProject": {
               "title": "Communication Skills Verification Project",
               "acceptanceCriteria": [
-                "One-page analysis with the queries or dashboard behind it."
+                "The one-page summary and the recorded walkthrough.",
+                "A line in a work bullet naming who you explained what to."
               ]
             },
-            "exampleBullet": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
+            "exampleBullet": "Explained [what] to [who: client, users, another team] through [how: demo, document, presentation], [result, only if measured]",
             "evidenceOfDone": [
-              "One-page analysis with the queries or dashboard behind it."
+              "The one-page summary and the recorded walkthrough.",
+              "A line in a work bullet naming who you explained what to."
             ],
             "estimatedHours": 15,
             "resources": [
@@ -43875,7 +43887,7 @@
             "required": "must",
             "status": "missing",
             "weight": 4,
-            "whyItMatters": "Teams expect you to ship, not just code: Linux shows you can build, run and deploy software reliably.",
+            "whyItMatters": "Most servers run Linux; employers check that you can work in a shell, read logs and fix a service yourself.",
             "orderRationale": "Must-have in this job description (priority 4 of 5).",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
@@ -43883,29 +43895,30 @@
               {
                 "stepNumber": 1,
                 "title": "Learn",
-                "action": "Learn Linux: core concepts, configuration as code, its place in CI/CD, and troubleshooting from logs."
+                "action": "Learn everyday Linux administration: permissions, services, logs, networking commands and small shell scripts."
               },
               {
                 "stepNumber": 2,
                 "title": "Build proof",
-                "action": "Add Linux to one of your existing projects so it builds, tests or deploys automatically, and document the setup in the README."
+                "action": "Set up a Linux virtual machine, run a web server as a systemd service, break it on purpose, and write down how you found and fixed the fault from the logs."
               },
               {
                 "stepNumber": 3,
                 "title": "Add it to your resume",
-                "action": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]"
+                "action": "Administered [N] Linux servers [what: services, users, patches, logs], [result, only if measured]"
               }
             ],
             "exampleBullet": "[What you did] with Linux for [the place, people or amount], checked with [a known value, a drawing or a senior]",
             "evidenceOfDone": [
-              "Config files committed in a public repository.",
-              "A green pipeline run or deployment you can show."
+              "A write-up of the fault and the commands you used.",
+              "Your shell scripts in a repository."
             ],
             "topics": [
-              "Core concepts of Linux",
-              "Configuration as code",
-              "Where Linux fits in a build and deploy pipeline",
-              "Reading logs and fixing a failed run"
+              "Files, permissions and users",
+              "Processes, services and systemd",
+              "Reading logs with journalctl, grep and tail",
+              "Networking basics: ip, ss, curl",
+              "Package management and shell scripting"
             ],
             "resources": [
               {
@@ -44124,7 +44137,7 @@
             "required": "must",
             "status": "missing",
             "weight": 4,
-            "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Communication Skills to answer a product question and defend the decision it led to.",
+            "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) interviews judge communication from how you explain your own work, so the proof is a clear written or spoken account, not the phrase on a resume.",
             "orderRationale": "Required in this job post.",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
@@ -44132,31 +44145,32 @@
               {
                 "stepNumber": 1,
                 "title": "Learn",
-                "action": "Learn Communication Skills: what it measures, how to set up and query it, and how to turn results into a decision."
+                "action": "Practise explaining your work plainly, writing short updates, and confirming agreements in writing."
               },
               {
                 "stepNumber": 2,
                 "title": "Build proof",
-                "action": "Take a public product dataset, frame one product question, answer it with Communication Skills, and write a one-page recommendation with the numbers behind it."
+                "action": "Write a one-page summary of a project you did for a reader outside your field, and record a short walkthrough of it. Ask someone outside your field to repeat the main point back to you."
               },
               {
                 "stepNumber": 3,
                 "title": "Add it to your resume",
-                "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
+                "action": "Explained [what] to [who: client, users, another team] through [how: demo, document, presentation], [result, only if measured]"
               }
             ],
             "exampleBullet": "[What you did] with Communication Skills for [the place, people or amount], checked with [a known value, a drawing or a senior]",
             "evidenceOfDone": [
-              "One-page analysis with the queries or dashboard behind it."
+              "The one-page summary and the recorded walkthrough.",
+              "A line in a work bullet naming who you explained what to."
             ],
             "topics": [
-              "What Communication Skills measures and when to use it",
-              "Defining a metric and its guardrails",
-              "Querying the data (SQL or the tool itself)",
-              "Turning findings into a recommendation"
+              "Explaining one piece of your work to a non-technical listener",
+              "Writing a short status update: done, next, blocked",
+              "Asking clear questions and confirming what was agreed",
+              "Presenting a decision with its reason and trade-off"
             ],
             "resources": [],
-            "effort": "Medium"
+            "effort": "Small"
           },
           {
             "skillId": "redis",
@@ -44414,7 +44428,7 @@
               "required": "must",
               "status": "missing",
               "weight": 4,
-              "whyItMatters": "Teams expect you to ship, not just code: Linux shows you can build, run and deploy software reliably.",
+              "whyItMatters": "Most servers run Linux; employers check that you can work in a shell, read logs and fix a service yourself.",
               "orderRationale": "Must-have in this job description (priority 4 of 5).",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
@@ -44422,29 +44436,30 @@
                 {
                   "stepNumber": 1,
                   "title": "Learn",
-                  "action": "Learn Linux: core concepts, configuration as code, its place in CI/CD, and troubleshooting from logs."
+                  "action": "Learn everyday Linux administration: permissions, services, logs, networking commands and small shell scripts."
                 },
                 {
                   "stepNumber": 2,
                   "title": "Build proof",
-                  "action": "Add Linux to one of your existing projects so it builds, tests or deploys automatically, and document the setup in the README."
+                  "action": "Set up a Linux virtual machine, run a web server as a systemd service, break it on purpose, and write down how you found and fixed the fault from the logs."
                 },
                 {
                   "stepNumber": 3,
                   "title": "Add it to your resume",
-                  "action": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]"
+                  "action": "Administered [N] Linux servers [what: services, users, patches, logs], [result, only if measured]"
                 }
               ],
               "exampleBullet": "[What you did] with Linux for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
-                "Config files committed in a public repository.",
-                "A green pipeline run or deployment you can show."
+                "A write-up of the fault and the commands you used.",
+                "Your shell scripts in a repository."
               ],
               "topics": [
-                "Core concepts of Linux",
-                "Configuration as code",
-                "Where Linux fits in a build and deploy pipeline",
-                "Reading logs and fixing a failed run"
+                "Files, permissions and users",
+                "Processes, services and systemd",
+                "Reading logs with journalctl, grep and tail",
+                "Networking basics: ip, ss, curl",
+                "Package management and shell scripting"
               ],
               "resources": [
                 {
@@ -44665,7 +44680,7 @@
               "required": "must",
               "status": "missing",
               "weight": 4,
-              "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Communication Skills to answer a product question and defend the decision it led to.",
+              "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) interviews judge communication from how you explain your own work, so the proof is a clear written or spoken account, not the phrase on a resume.",
               "orderRationale": "Required in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
@@ -44673,31 +44688,32 @@
                 {
                   "stepNumber": 1,
                   "title": "Learn",
-                  "action": "Learn Communication Skills: what it measures, how to set up and query it, and how to turn results into a decision."
+                  "action": "Practise explaining your work plainly, writing short updates, and confirming agreements in writing."
                 },
                 {
                   "stepNumber": 2,
                   "title": "Build proof",
-                  "action": "Take a public product dataset, frame one product question, answer it with Communication Skills, and write a one-page recommendation with the numbers behind it."
+                  "action": "Write a one-page summary of a project you did for a reader outside your field, and record a short walkthrough of it. Ask someone outside your field to repeat the main point back to you."
                 },
                 {
                   "stepNumber": 3,
                   "title": "Add it to your resume",
-                  "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
+                  "action": "Explained [what] to [who: client, users, another team] through [how: demo, document, presentation], [result, only if measured]"
                 }
               ],
               "exampleBullet": "[What you did] with Communication Skills for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
-                "One-page analysis with the queries or dashboard behind it."
+                "The one-page summary and the recorded walkthrough.",
+                "A line in a work bullet naming who you explained what to."
               ],
               "topics": [
-                "What Communication Skills measures and when to use it",
-                "Defining a metric and its guardrails",
-                "Querying the data (SQL or the tool itself)",
-                "Turning findings into a recommendation"
+                "Explaining one piece of your work to a non-technical listener",
+                "Writing a short status update: done, next, blocked",
+                "Asking clear questions and confirming what was agreed",
+                "Presenting a decision with its reason and trade-off"
               ],
               "resources": [],
-              "effort": "Medium"
+              "effort": "Small"
             },
             {
               "skillId": "redis",
@@ -45479,7 +45495,7 @@
               "required": "must",
               "status": "missing",
               "weight": 4,
-              "whyItMatters": "Teams expect you to ship, not just code: Linux shows you can build, run and deploy software reliably.",
+              "whyItMatters": "Most servers run Linux; employers check that you can work in a shell, read logs and fix a service yourself.",
               "orderRationale": "Must-have in this job description (priority 4 of 5).",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
@@ -45487,29 +45503,30 @@
                 {
                   "stepNumber": 1,
                   "title": "Learn",
-                  "action": "Learn Linux: core concepts, configuration as code, its place in CI/CD, and troubleshooting from logs."
+                  "action": "Learn everyday Linux administration: permissions, services, logs, networking commands and small shell scripts."
                 },
                 {
                   "stepNumber": 2,
                   "title": "Build proof",
-                  "action": "Add Linux to one of your existing projects so it builds, tests or deploys automatically, and document the setup in the README."
+                  "action": "Set up a Linux virtual machine, run a web server as a systemd service, break it on purpose, and write down how you found and fixed the fault from the logs."
                 },
                 {
                   "stepNumber": 3,
                   "title": "Add it to your resume",
-                  "action": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]"
+                  "action": "Administered [N] Linux servers [what: services, users, patches, logs], [result, only if measured]"
                 }
               ],
               "exampleBullet": "[What you did] with Linux for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
-                "Config files committed in a public repository.",
-                "A green pipeline run or deployment you can show."
+                "A write-up of the fault and the commands you used.",
+                "Your shell scripts in a repository."
               ],
               "topics": [
-                "Core concepts of Linux",
-                "Configuration as code",
-                "Where Linux fits in a build and deploy pipeline",
-                "Reading logs and fixing a failed run"
+                "Files, permissions and users",
+                "Processes, services and systemd",
+                "Reading logs with journalctl, grep and tail",
+                "Networking basics: ip, ss, curl",
+                "Package management and shell scripting"
               ],
               "resources": [
                 {
@@ -45728,7 +45745,7 @@
               "required": "must",
               "status": "missing",
               "weight": 4,
-              "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Communication Skills to answer a product question and defend the decision it led to.",
+              "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) interviews judge communication from how you explain your own work, so the proof is a clear written or spoken account, not the phrase on a resume.",
               "orderRationale": "Required in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
@@ -45736,31 +45753,32 @@
                 {
                   "stepNumber": 1,
                   "title": "Learn",
-                  "action": "Learn Communication Skills: what it measures, how to set up and query it, and how to turn results into a decision."
+                  "action": "Practise explaining your work plainly, writing short updates, and confirming agreements in writing."
                 },
                 {
                   "stepNumber": 2,
                   "title": "Build proof",
-                  "action": "Take a public product dataset, frame one product question, answer it with Communication Skills, and write a one-page recommendation with the numbers behind it."
+                  "action": "Write a one-page summary of a project you did for a reader outside your field, and record a short walkthrough of it. Ask someone outside your field to repeat the main point back to you."
                 },
                 {
                   "stepNumber": 3,
                   "title": "Add it to your resume",
-                  "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
+                  "action": "Explained [what] to [who: client, users, another team] through [how: demo, document, presentation], [result, only if measured]"
                 }
               ],
               "exampleBullet": "[What you did] with Communication Skills for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
-                "One-page analysis with the queries or dashboard behind it."
+                "The one-page summary and the recorded walkthrough.",
+                "A line in a work bullet naming who you explained what to."
               ],
               "topics": [
-                "What Communication Skills measures and when to use it",
-                "Defining a metric and its guardrails",
-                "Querying the data (SQL or the tool itself)",
-                "Turning findings into a recommendation"
+                "Explaining one piece of your work to a non-technical listener",
+                "Writing a short status update: done, next, blocked",
+                "Asking clear questions and confirming what was agreed",
+                "Presenting a decision with its reason and trade-off"
               ],
               "resources": [],
-              "effort": "Medium"
+              "effort": "Small"
             },
             {
               "skillId": "redis",
@@ -46018,7 +46036,7 @@
                 "required": "must",
                 "status": "missing",
                 "weight": 4,
-                "whyItMatters": "Teams expect you to ship, not just code: Linux shows you can build, run and deploy software reliably.",
+                "whyItMatters": "Most servers run Linux; employers check that you can work in a shell, read logs and fix a service yourself.",
                 "orderRationale": "Must-have in this job description (priority 4 of 5).",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
@@ -46026,29 +46044,30 @@
                   {
                     "stepNumber": 1,
                     "title": "Learn",
-                    "action": "Learn Linux: core concepts, configuration as code, its place in CI/CD, and troubleshooting from logs."
+                    "action": "Learn everyday Linux administration: permissions, services, logs, networking commands and small shell scripts."
                   },
                   {
                     "stepNumber": 2,
                     "title": "Build proof",
-                    "action": "Add Linux to one of your existing projects so it builds, tests or deploys automatically, and document the setup in the README."
+                    "action": "Set up a Linux virtual machine, run a web server as a systemd service, break it on purpose, and write down how you found and fixed the fault from the logs."
                   },
                   {
                     "stepNumber": 3,
                     "title": "Add it to your resume",
-                    "action": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]"
+                    "action": "Administered [N] Linux servers [what: services, users, patches, logs], [result, only if measured]"
                   }
                 ],
                 "exampleBullet": "[What you did] with Linux for [the place, people or amount], checked with [a known value, a drawing or a senior]",
                 "evidenceOfDone": [
-                  "Config files committed in a public repository.",
-                  "A green pipeline run or deployment you can show."
+                  "A write-up of the fault and the commands you used.",
+                  "Your shell scripts in a repository."
                 ],
                 "topics": [
-                  "Core concepts of Linux",
-                  "Configuration as code",
-                  "Where Linux fits in a build and deploy pipeline",
-                  "Reading logs and fixing a failed run"
+                  "Files, permissions and users",
+                  "Processes, services and systemd",
+                  "Reading logs with journalctl, grep and tail",
+                  "Networking basics: ip, ss, curl",
+                  "Package management and shell scripting"
                 ],
                 "resources": [
                   {
@@ -46269,7 +46288,7 @@
                 "required": "must",
                 "status": "missing",
                 "weight": 4,
-                "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Communication Skills to answer a product question and defend the decision it led to.",
+                "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) interviews judge communication from how you explain your own work, so the proof is a clear written or spoken account, not the phrase on a resume.",
                 "orderRationale": "Required in this job post.",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
@@ -46277,31 +46296,32 @@
                   {
                     "stepNumber": 1,
                     "title": "Learn",
-                    "action": "Learn Communication Skills: what it measures, how to set up and query it, and how to turn results into a decision."
+                    "action": "Practise explaining your work plainly, writing short updates, and confirming agreements in writing."
                   },
                   {
                     "stepNumber": 2,
                     "title": "Build proof",
-                    "action": "Take a public product dataset, frame one product question, answer it with Communication Skills, and write a one-page recommendation with the numbers behind it."
+                    "action": "Write a one-page summary of a project you did for a reader outside your field, and record a short walkthrough of it. Ask someone outside your field to repeat the main point back to you."
                   },
                   {
                     "stepNumber": 3,
                     "title": "Add it to your resume",
-                    "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
+                    "action": "Explained [what] to [who: client, users, another team] through [how: demo, document, presentation], [result, only if measured]"
                   }
                 ],
                 "exampleBullet": "[What you did] with Communication Skills for [the place, people or amount], checked with [a known value, a drawing or a senior]",
                 "evidenceOfDone": [
-                  "One-page analysis with the queries or dashboard behind it."
+                  "The one-page summary and the recorded walkthrough.",
+                  "A line in a work bullet naming who you explained what to."
                 ],
                 "topics": [
-                  "What Communication Skills measures and when to use it",
-                  "Defining a metric and its guardrails",
-                  "Querying the data (SQL or the tool itself)",
-                  "Turning findings into a recommendation"
+                  "Explaining one piece of your work to a non-technical listener",
+                  "Writing a short status update: done, next, blocked",
+                  "Asking clear questions and confirming what was agreed",
+                  "Presenting a decision with its reason and trade-off"
                 ],
                 "resources": [],
-                "effort": "Medium"
+                "effort": "Small"
               },
               {
                 "skillId": "redis",
@@ -54358,7 +54378,7 @@
             "category": "cloud_devops",
             "stage": "foundation",
             "priority": 4,
-            "whyItMatters": "You list Linux, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Teams expect you to ship, not just code: Linux shows you can build, run and deploy software reliably.",
+            "whyItMatters": "You list Linux, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Most servers run Linux; employers check that you can work in a shell, read logs and fix a service yourself.",
             "steps": [
               {
                 "stepNumber": 1,
@@ -54368,25 +54388,25 @@
               {
                 "stepNumber": 2,
                 "title": "If you have not used it yet",
-                "action": "Add Linux to one of your existing projects so it builds, tests or deploys automatically, and document the setup in the README."
+                "action": "Set up a Linux virtual machine, run a web server as a systemd service, break it on purpose, and write down how you found and fixed the fault from the logs."
               },
               {
                 "stepNumber": 3,
                 "title": "Add it to your resume",
-                "action": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]"
+                "action": "Administered [N] Linux servers [what: services, users, patches, logs], [result, only if measured]"
               }
             ],
             "miniProject": {
               "title": "Linux Verification Project",
               "acceptanceCriteria": [
-                "Config files committed in a public repository.",
-                "A green pipeline run or deployment you can show."
+                "A write-up of the fault and the commands you used.",
+                "Your shell scripts in a repository."
               ]
             },
-            "exampleBullet": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]",
+            "exampleBullet": "Administered [N] Linux servers [what: services, users, patches, logs], [result, only if measured]",
             "evidenceOfDone": [
-              "Config files committed in a public repository.",
-              "A green pipeline run or deployment you can show."
+              "A write-up of the fault and the commands you used.",
+              "Your shell scripts in a repository."
             ],
             "estimatedHours": 15,
             "resources": [
@@ -54483,33 +54503,35 @@
             "category": "product_analytics",
             "stage": "core role skills",
             "priority": 7,
-            "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Communication Skills to answer a product question and defend the decision it led to.",
+            "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) interviews judge communication from how you explain your own work, so the proof is a clear written or spoken account, not the phrase on a resume.",
             "steps": [
               {
                 "stepNumber": 1,
                 "title": "Learn",
-                "action": "Learn Communication Skills: what it measures, how to set up and query it, and how to turn results into a decision."
+                "action": "Practise explaining your work plainly, writing short updates, and confirming agreements in writing."
               },
               {
                 "stepNumber": 2,
                 "title": "Build proof",
-                "action": "Take a public product dataset, frame one product question, answer it with Communication Skills, and write a one-page recommendation with the numbers behind it."
+                "action": "Write a one-page summary of a project you did for a reader outside your field, and record a short walkthrough of it. Ask someone outside your field to repeat the main point back to you."
               },
               {
                 "stepNumber": 3,
                 "title": "Add it to your resume",
-                "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
+                "action": "Explained [what] to [who: client, users, another team] through [how: demo, document, presentation], [result, only if measured]"
               }
             ],
             "miniProject": {
               "title": "Communication Skills Verification Project",
               "acceptanceCriteria": [
-                "One-page analysis with the queries or dashboard behind it."
+                "The one-page summary and the recorded walkthrough.",
+                "A line in a work bullet naming who you explained what to."
               ]
             },
-            "exampleBullet": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]",
+            "exampleBullet": "Explained [what] to [who: client, users, another team] through [how: demo, document, presentation], [result, only if measured]",
             "evidenceOfDone": [
-              "One-page analysis with the queries or dashboard behind it."
+              "The one-page summary and the recorded walkthrough.",
+              "A line in a work bullet naming who you explained what to."
             ],
             "estimatedHours": 15,
             "resources": [
@@ -54859,7 +54881,7 @@
             "required": "must",
             "status": "weak",
             "weight": 4,
-            "whyItMatters": "You list Linux, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Teams expect you to ship, not just code: Linux shows you can build, run and deploy software reliably.",
+            "whyItMatters": "You list Linux, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Most servers run Linux; employers check that you can work in a shell, read logs and fix a service yourself.",
             "orderRationale": "Must-have in this job description (priority 4 of 5).",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
@@ -54872,24 +54894,25 @@
               {
                 "stepNumber": 2,
                 "title": "If you have not used it yet",
-                "action": "Add Linux to one of your existing projects so it builds, tests or deploys automatically, and document the setup in the README."
+                "action": "Set up a Linux virtual machine, run a web server as a systemd service, break it on purpose, and write down how you found and fixed the fault from the logs."
               },
               {
                 "stepNumber": 3,
                 "title": "Add it to your resume",
-                "action": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]"
+                "action": "Administered [N] Linux servers [what: services, users, patches, logs], [result, only if measured]"
               }
             ],
             "exampleBullet": "[What you did] with Linux for [the place, people or amount], checked with [a known value, a drawing or a senior]",
             "evidenceOfDone": [
-              "Config files committed in a public repository.",
-              "A green pipeline run or deployment you can show."
+              "A write-up of the fault and the commands you used.",
+              "Your shell scripts in a repository."
             ],
             "topics": [
-              "Core concepts of Linux",
-              "Configuration as code",
-              "Where Linux fits in a build and deploy pipeline",
-              "Reading logs and fixing a failed run"
+              "Files, permissions and users",
+              "Processes, services and systemd",
+              "Reading logs with journalctl, grep and tail",
+              "Networking basics: ip, ss, curl",
+              "Package management and shell scripting"
             ],
             "resources": [
               {
@@ -54958,7 +54981,7 @@
             "required": "must",
             "status": "missing",
             "weight": 4,
-            "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Communication Skills to answer a product question and defend the decision it led to.",
+            "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) interviews judge communication from how you explain your own work, so the proof is a clear written or spoken account, not the phrase on a resume.",
             "orderRationale": "Required in this job post.",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
@@ -54966,31 +54989,32 @@
               {
                 "stepNumber": 1,
                 "title": "Learn",
-                "action": "Learn Communication Skills: what it measures, how to set up and query it, and how to turn results into a decision."
+                "action": "Practise explaining your work plainly, writing short updates, and confirming agreements in writing."
               },
               {
                 "stepNumber": 2,
                 "title": "Build proof",
-                "action": "Take a public product dataset, frame one product question, answer it with Communication Skills, and write a one-page recommendation with the numbers behind it."
+                "action": "Write a one-page summary of a project you did for a reader outside your field, and record a short walkthrough of it. Ask someone outside your field to repeat the main point back to you."
               },
               {
                 "stepNumber": 3,
                 "title": "Add it to your resume",
-                "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
+                "action": "Explained [what] to [who: client, users, another team] through [how: demo, document, presentation], [result, only if measured]"
               }
             ],
             "exampleBullet": "[What you did] with Communication Skills for [the place, people or amount], checked with [a known value, a drawing or a senior]",
             "evidenceOfDone": [
-              "One-page analysis with the queries or dashboard behind it."
+              "The one-page summary and the recorded walkthrough.",
+              "A line in a work bullet naming who you explained what to."
             ],
             "topics": [
-              "What Communication Skills measures and when to use it",
-              "Defining a metric and its guardrails",
-              "Querying the data (SQL or the tool itself)",
-              "Turning findings into a recommendation"
+              "Explaining one piece of your work to a non-technical listener",
+              "Writing a short status update: done, next, blocked",
+              "Asking clear questions and confirming what was agreed",
+              "Presenting a decision with its reason and trade-off"
             ],
             "resources": [],
-            "effort": "Medium"
+            "effort": "Small"
           },
           {
             "skillId": "microservices",
@@ -55198,7 +55222,7 @@
               "required": "must",
               "status": "weak",
               "weight": 4,
-              "whyItMatters": "You list Linux, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Teams expect you to ship, not just code: Linux shows you can build, run and deploy software reliably.",
+              "whyItMatters": "You list Linux, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Most servers run Linux; employers check that you can work in a shell, read logs and fix a service yourself.",
               "orderRationale": "Must-have in this job description (priority 4 of 5).",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
@@ -55211,24 +55235,25 @@
                 {
                   "stepNumber": 2,
                   "title": "If you have not used it yet",
-                  "action": "Add Linux to one of your existing projects so it builds, tests or deploys automatically, and document the setup in the README."
+                  "action": "Set up a Linux virtual machine, run a web server as a systemd service, break it on purpose, and write down how you found and fixed the fault from the logs."
                 },
                 {
                   "stepNumber": 3,
                   "title": "Add it to your resume",
-                  "action": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]"
+                  "action": "Administered [N] Linux servers [what: services, users, patches, logs], [result, only if measured]"
                 }
               ],
               "exampleBullet": "[What you did] with Linux for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
-                "Config files committed in a public repository.",
-                "A green pipeline run or deployment you can show."
+                "A write-up of the fault and the commands you used.",
+                "Your shell scripts in a repository."
               ],
               "topics": [
-                "Core concepts of Linux",
-                "Configuration as code",
-                "Where Linux fits in a build and deploy pipeline",
-                "Reading logs and fixing a failed run"
+                "Files, permissions and users",
+                "Processes, services and systemd",
+                "Reading logs with journalctl, grep and tail",
+                "Networking basics: ip, ss, curl",
+                "Package management and shell scripting"
               ],
               "resources": [
                 {
@@ -55299,7 +55324,7 @@
               "required": "must",
               "status": "missing",
               "weight": 4,
-              "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Communication Skills to answer a product question and defend the decision it led to.",
+              "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) interviews judge communication from how you explain your own work, so the proof is a clear written or spoken account, not the phrase on a resume.",
               "orderRationale": "Required in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
@@ -55307,31 +55332,32 @@
                 {
                   "stepNumber": 1,
                   "title": "Learn",
-                  "action": "Learn Communication Skills: what it measures, how to set up and query it, and how to turn results into a decision."
+                  "action": "Practise explaining your work plainly, writing short updates, and confirming agreements in writing."
                 },
                 {
                   "stepNumber": 2,
                   "title": "Build proof",
-                  "action": "Take a public product dataset, frame one product question, answer it with Communication Skills, and write a one-page recommendation with the numbers behind it."
+                  "action": "Write a one-page summary of a project you did for a reader outside your field, and record a short walkthrough of it. Ask someone outside your field to repeat the main point back to you."
                 },
                 {
                   "stepNumber": 3,
                   "title": "Add it to your resume",
-                  "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
+                  "action": "Explained [what] to [who: client, users, another team] through [how: demo, document, presentation], [result, only if measured]"
                 }
               ],
               "exampleBullet": "[What you did] with Communication Skills for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
-                "One-page analysis with the queries or dashboard behind it."
+                "The one-page summary and the recorded walkthrough.",
+                "A line in a work bullet naming who you explained what to."
               ],
               "topics": [
-                "What Communication Skills measures and when to use it",
-                "Defining a metric and its guardrails",
-                "Querying the data (SQL or the tool itself)",
-                "Turning findings into a recommendation"
+                "Explaining one piece of your work to a non-technical listener",
+                "Writing a short status update: done, next, blocked",
+                "Asking clear questions and confirming what was agreed",
+                "Presenting a decision with its reason and trade-off"
               ],
               "resources": [],
-              "effort": "Medium"
+              "effort": "Small"
             }
           ],
           "differentiators": [
@@ -55883,7 +55909,7 @@
               "required": "must",
               "status": "weak",
               "weight": 4,
-              "whyItMatters": "You list Linux, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Teams expect you to ship, not just code: Linux shows you can build, run and deploy software reliably.",
+              "whyItMatters": "You list Linux, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Most servers run Linux; employers check that you can work in a shell, read logs and fix a service yourself.",
               "orderRationale": "Must-have in this job description (priority 4 of 5).",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
@@ -55896,24 +55922,25 @@
                 {
                   "stepNumber": 2,
                   "title": "If you have not used it yet",
-                  "action": "Add Linux to one of your existing projects so it builds, tests or deploys automatically, and document the setup in the README."
+                  "action": "Set up a Linux virtual machine, run a web server as a systemd service, break it on purpose, and write down how you found and fixed the fault from the logs."
                 },
                 {
                   "stepNumber": 3,
                   "title": "Add it to your resume",
-                  "action": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]"
+                  "action": "Administered [N] Linux servers [what: services, users, patches, logs], [result, only if measured]"
                 }
               ],
               "exampleBullet": "[What you did] with Linux for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
-                "Config files committed in a public repository.",
-                "A green pipeline run or deployment you can show."
+                "A write-up of the fault and the commands you used.",
+                "Your shell scripts in a repository."
               ],
               "topics": [
-                "Core concepts of Linux",
-                "Configuration as code",
-                "Where Linux fits in a build and deploy pipeline",
-                "Reading logs and fixing a failed run"
+                "Files, permissions and users",
+                "Processes, services and systemd",
+                "Reading logs with journalctl, grep and tail",
+                "Networking basics: ip, ss, curl",
+                "Package management and shell scripting"
               ],
               "resources": [
                 {
@@ -55982,7 +56009,7 @@
               "required": "must",
               "status": "missing",
               "weight": 4,
-              "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Communication Skills to answer a product question and defend the decision it led to.",
+              "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) interviews judge communication from how you explain your own work, so the proof is a clear written or spoken account, not the phrase on a resume.",
               "orderRationale": "Required in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
@@ -55990,31 +56017,32 @@
                 {
                   "stepNumber": 1,
                   "title": "Learn",
-                  "action": "Learn Communication Skills: what it measures, how to set up and query it, and how to turn results into a decision."
+                  "action": "Practise explaining your work plainly, writing short updates, and confirming agreements in writing."
                 },
                 {
                   "stepNumber": 2,
                   "title": "Build proof",
-                  "action": "Take a public product dataset, frame one product question, answer it with Communication Skills, and write a one-page recommendation with the numbers behind it."
+                  "action": "Write a one-page summary of a project you did for a reader outside your field, and record a short walkthrough of it. Ask someone outside your field to repeat the main point back to you."
                 },
                 {
                   "stepNumber": 3,
                   "title": "Add it to your resume",
-                  "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
+                  "action": "Explained [what] to [who: client, users, another team] through [how: demo, document, presentation], [result, only if measured]"
                 }
               ],
               "exampleBullet": "[What you did] with Communication Skills for [the place, people or amount], checked with [a known value, a drawing or a senior]",
               "evidenceOfDone": [
-                "One-page analysis with the queries or dashboard behind it."
+                "The one-page summary and the recorded walkthrough.",
+                "A line in a work bullet naming who you explained what to."
               ],
               "topics": [
-                "What Communication Skills measures and when to use it",
-                "Defining a metric and its guardrails",
-                "Querying the data (SQL or the tool itself)",
-                "Turning findings into a recommendation"
+                "Explaining one piece of your work to a non-technical listener",
+                "Writing a short status update: done, next, blocked",
+                "Asking clear questions and confirming what was agreed",
+                "Presenting a decision with its reason and trade-off"
               ],
               "resources": [],
-              "effort": "Medium"
+              "effort": "Small"
             },
             {
               "skillId": "microservices",
@@ -56222,7 +56250,7 @@
                 "required": "must",
                 "status": "weak",
                 "weight": 4,
-                "whyItMatters": "You list Linux, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Teams expect you to ship, not just code: Linux shows you can build, run and deploy software reliably.",
+                "whyItMatters": "You list Linux, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Most servers run Linux; employers check that you can work in a shell, read logs and fix a service yourself.",
                 "orderRationale": "Must-have in this job description (priority 4 of 5).",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
@@ -56235,24 +56263,25 @@
                   {
                     "stepNumber": 2,
                     "title": "If you have not used it yet",
-                    "action": "Add Linux to one of your existing projects so it builds, tests or deploys automatically, and document the setup in the README."
+                    "action": "Set up a Linux virtual machine, run a web server as a systemd service, break it on purpose, and write down how you found and fixed the fault from the logs."
                   },
                   {
                     "stepNumber": 3,
                     "title": "Add it to your resume",
-                    "action": "Set up Linux for [project] [how: what it automates], [result: e.g. [X%] faster deploys or [N] failed releases caught, only if measured]"
+                    "action": "Administered [N] Linux servers [what: services, users, patches, logs], [result, only if measured]"
                   }
                 ],
                 "exampleBullet": "[What you did] with Linux for [the place, people or amount], checked with [a known value, a drawing or a senior]",
                 "evidenceOfDone": [
-                  "Config files committed in a public repository.",
-                  "A green pipeline run or deployment you can show."
+                  "A write-up of the fault and the commands you used.",
+                  "Your shell scripts in a repository."
                 ],
                 "topics": [
-                  "Core concepts of Linux",
-                  "Configuration as code",
-                  "Where Linux fits in a build and deploy pipeline",
-                  "Reading logs and fixing a failed run"
+                  "Files, permissions and users",
+                  "Processes, services and systemd",
+                  "Reading logs with journalctl, grep and tail",
+                  "Networking basics: ip, ss, curl",
+                  "Package management and shell scripting"
                 ],
                 "resources": [
                   {
@@ -56323,7 +56352,7 @@
                 "required": "must",
                 "status": "missing",
                 "weight": 4,
-                "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) roles check that you can use Communication Skills to answer a product question and defend the decision it led to.",
+                "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) interviews judge communication from how you explain your own work, so the proof is a clear written or spoken account, not the phrase on a resume.",
                 "orderRationale": "Required in this job post.",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
@@ -56331,31 +56360,32 @@
                   {
                     "stepNumber": 1,
                     "title": "Learn",
-                    "action": "Learn Communication Skills: what it measures, how to set up and query it, and how to turn results into a decision."
+                    "action": "Practise explaining your work plainly, writing short updates, and confirming agreements in writing."
                   },
                   {
                     "stepNumber": 2,
                     "title": "Build proof",
-                    "action": "Take a public product dataset, frame one product question, answer it with Communication Skills, and write a one-page recommendation with the numbers behind it."
+                    "action": "Write a one-page summary of a project you did for a reader outside your field, and record a short walkthrough of it. Ask someone outside your field to repeat the main point back to you."
                   },
                   {
                     "stepNumber": 3,
                     "title": "Add it to your resume",
-                    "action": "Used Communication Skills to [answer what question] [how], [result: e.g. [X%] change in [metric] or [N] decisions informed, only if measured]"
+                    "action": "Explained [what] to [who: client, users, another team] through [how: demo, document, presentation], [result, only if measured]"
                   }
                 ],
                 "exampleBullet": "[What you did] with Communication Skills for [the place, people or amount], checked with [a known value, a drawing or a senior]",
                 "evidenceOfDone": [
-                  "One-page analysis with the queries or dashboard behind it."
+                  "The one-page summary and the recorded walkthrough.",
+                  "A line in a work bullet naming who you explained what to."
                 ],
                 "topics": [
-                  "What Communication Skills measures and when to use it",
-                  "Defining a metric and its guardrails",
-                  "Querying the data (SQL or the tool itself)",
-                  "Turning findings into a recommendation"
+                  "Explaining one piece of your work to a non-technical listener",
+                  "Writing a short status update: done, next, blocked",
+                  "Asking clear questions and confirming what was agreed",
+                  "Presenting a decision with its reason and trade-off"
                 ],
                 "resources": [],
-                "effort": "Medium"
+                "effort": "Small"
               }
             ],
             "differentiators": [

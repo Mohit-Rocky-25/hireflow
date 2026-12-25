@@ -187,6 +187,8 @@ function nextSection(s: Suggestions | null | undefined, hasNeeds: boolean, site:
   const blocks: Block[] = [];
   if (s.projects.length || s.ownProject) {
     blocks.push(h('Build one project'));
+    const toldShows = new Set<string>();
+    const toldUses = new Set<string>();
     for (const pr of s.projects) {
       const hrs = getBriefHoursRange(pr.brief);
       const one: Block[] = [label(pr.reason), p(pr.brief.title, { bold: true, big: true })];
@@ -194,8 +196,13 @@ function nextSection(s: Suggestions | null | undefined, hasNeeds: boolean, site:
       push(p(`${LEVEL_NAME[pr.brief.difficulty] ?? pr.brief.difficulty}, about ${hrs.min} to ${hrs.max} hours`, { tone: 'muted' }));
       const about = pr.brief.summary || pr.brief.problemStatement;
       if (about) push(p(about));
-      if (pr.proves.length) push(p(`Lets you show: ${pr.proves.join(', ')}`));
-      if (pr.builds.length) push(p(`Uses what your resume already shows: ${pr.builds.join(', ')}`));
+      // Two projects that show or use the same skills: the second says so in fewer words, so no sentence repeats.
+      const shows = pr.proves.join(', ');
+      if (shows) push(p(toldShows.has(shows) ? `Also shows ${shows}` : `Lets you show: ${shows}`));
+      toldShows.add(shows);
+      const uses = pr.builds.join(', ');
+      if (uses) push(p(toldUses.has(uses) ? `Also builds on your ${uses}` : `Uses what your resume already shows: ${uses}`));
+      toldUses.add(uses);
       if (pr.answers.length || pr.shape.length) {
         push(label('How to shape it for this job'));
         if (pr.answers.length) push(label('It answers these lines of the post'), ...pr.answers.map((a) => quote(a.quote)));
