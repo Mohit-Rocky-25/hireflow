@@ -73,6 +73,21 @@ const WHICH: Record<string, string> = {
   business: 'which product, team or process',
   sales_marketing: 'which campaign, product or region',
   finance: 'which account, report or client',
+  mechanical: 'which machine, line or part',
+  automation: 'which machine, line or part',
+  aerospace: 'which part, rig or test',
+  construction: 'which site, structure or activity',
+  architecture: 'which building or drawing set',
+  electrical: 'which panel, feeder or machine',
+  electronics: 'which board, circuit or test',
+  process_industry: 'which unit, batch or product',
+  life_science: 'which assay, sample or batch',
+  healthcare: 'which ward, test or patients',
+  education: 'which class or students',
+  agriculture: 'which crop, plot or farmers',
+  hospitality: 'which outlet, shift or guests',
+  trades: 'which job, machine or site',
+  design_media: 'which design, page or campaign',
 };
 const WHICH_HINT: Record<string, string> = {
   software: 'the order search API',
@@ -82,6 +97,14 @@ const WHICH_HINT: Record<string, string> = {
   business: 'returns at the Pune store',
   sales_marketing: 'the Diwali email campaign',
   finance: 'the vendor payments report',
+  mechanical: 'the gearbox housing line',
+  automation: 'the bottle filling line',
+  construction: 'the third-floor slab',
+  electrical: 'the main LT panel',
+  electronics: 'the motor driver board',
+  process_industry: 'the evaporator section',
+  healthcare: 'the dialysis unit',
+  education: 'my Class 9 maths section',
 };
 const CHANGED_HINT: Record<string, string> = {
   software: 'adding an index to the orders query',
@@ -100,6 +123,8 @@ const MEASURED_HINT: Record<string, string> = {
   finance: 'days taken to close the month',
 };
 
+/** A thing measured that does not say which page, line or product it was. */
+const VAGUE_MEASURE = /^(?:the\s+)?(?:overall\s+)?(?:performance|efficiency|productivity|speed|quality|accuracy|output|sales|revenue|engagement|results?|growth|process|operations?|response\s+time|load\s+time)$/i;
 const MEASURE_WORD = /\b(?:performance|speed|accuracy|efficiency|quality|response|load|latency|throughput|uptime|time)\b/i;
 const upper = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 const LABEL: Record<DraftPart, string> = {
@@ -130,6 +155,7 @@ const LATER_ACTION = /\b(?:found|got|solved|built|made|wrote|ran|drew|fixed|test
 const OWN_SUBJECT = /^(?:a|an|the|my|one|two|three|\w+s)\s+(?:[\w-]+\s+){0,4}(?:is|are|was|were|look|looks|take|takes|use|uses)\b/i;
 /** Past about 18 words a line reads better with the blanks as a sentence of their own. */
 const LONG_LINE = 18;
+const NEAR_WORDS = /^(?:(?:an?\s+)?(?:extensive|good|hands[\s-]on|practical|basic|first[\s-]hand|industrial|industry)\s+)?(?:exposure|knowledge|experience|understanding|insights?|overview)\s+(?:to|of|in|into|on)\s+/i;
 /** A line that opens on a verb after "Learned to", "Helped": the action is named, if softly. */
 const STARTS_WITH_VERB = /^(?:to\s+)?[a-z]+\s+(?:the|a|an|our|my|their|its|this|that|these|those|some|all|each|every|how)\b/;
 /** Only for words every line uses ("Crash rate", "Doctors"); a project's own name keeps its capital. */
@@ -161,7 +187,8 @@ export function draftFor({ base, proof, field, order, sectorHint }: DraftInput):
   let verbGone = false;
   const hides = HIDES_ACTION.exec(clean);
   if (!proof.shown.includes('did')) {
-    const raw = hides ? clean.slice(hides[0].length).trim() : clean;
+    // "Gained exposure to the assembly line": the opener and "exposure to" both only say the person was near.
+    const raw = (hides ? clean.slice(hides[0].length).trim() : clean).replace(NEAR_WORDS, '');
     const withWhom = Boolean(hides && /\bwith$/i.test(hides[0].trim()));
     const topic = raw.replace(/^\s*(?:the|a|an|in|on|with|of|for|to)\s+/i, '').trim();
     if (topic.length > 2 && !OWN_SUBJECT.test(raw) && !/^to\s/i.test(raw) && !STARTS_WITH_VERB.test(raw) && !LATER_ACTION.test(raw)) {
@@ -174,14 +201,19 @@ export function draftFor({ base, proof, field, order, sectorHint }: DraftInput):
       );
     }
   }
-  const obj = objectOf(verbGone ? body.trim() : clean, verbGone);
+  let obj = objectOf(verbGone ? body.trim() : clean, verbGone);
 
   // 2. A number with nothing behind it: what it measures, how it was measured, and what was done to get it.
   if (proof.bareNumber) {
-    const num = (STRONG_NUMBER.exec(body) ?? NUMBER.exec(body))?.[0].trim().replace(/^(?:by|to|of|from)\s+/i, '') ?? '';
+    const numMatch = STRONG_NUMBER.exec(body) ?? NUMBER.exec(body);
+    const num = numMatch?.[0].trim().replace(/^(?:by|to|of|from)\s+/i, '') ?? '';
+    // "Achieved 99.99% reliability": the thing measured comes after the number.
+    if (!obj && numMatch) obj = objectOf(body.slice(numMatch.index + numMatch[0].length).trim(), true);
     const at = body.search(/\s(?:by|to)\s+~?\d/i);
     const which: DraftSlot = { part: 'scope', ask: `${upper(WHICH[sector] ?? 'which part of the work')} ${num ? `does the ${num} refer to` : 'was it'}?`, lead: MEASURE_WORD.test(obj) && at >= 0 ? 'of' : 'for', label: WHICH[sector] ?? 'which part of the work', hint: WHICH_HINT[sector] ?? field.parts.scope.hint };
-    if (at >= 0) parts.push(body.slice(0, at), ' ', add(which), body.slice(at));
+    // "99.99% reliability", "30% fuel economy" already say what was measured; "performance by 40%" does not.
+    if (!VAGUE_MEASURE.test(obj) && obj) parts.push(body);
+    else if (at >= 0) parts.push(body.slice(0, at), ' ', add(which), body.slice(at));
     else parts.push(body, ' ', add(which));
     const measured = xyz
       ? { ask: `What did you measure to get ${num || 'this number'}, and compared with what?`, lead: 'measured by', label: 'what you measured, before and after', hint: MEASURED_HINT[sector] ?? field.parts.check.hint }

@@ -37,7 +37,10 @@ The engine errs on the strict side: work it calls missing that the person did sh
 - Average length: 695 Markdown lines before, 287 now.
 - First-look fixes found: 32. Posts with other terms (shifts, travel, licence…): 11.
 
-## Weak spots found here, not fixed (to be fixed on the practice split)
+## Weak spots found here
+Fixed in `fix/draft-weak-spots`, tuned on the practice split. After the fix, on the same held-out cases: 78 lines, 0 unchanged, 0 invented words, 134 blanks (was 176), and 1 generic "[which part of the work]" blank, on a line whose field the engine cannot tell.
+
+The weak spots as first found:
 1. A name and headline line can be read as a work line, so it gets a draft. This is a parsing issue.
 2. "Gained exposure to X" keeps "exposure to" in the draft: the opener strip stops at "Gained".
 3. A number outside software, data and business work gets the plain blank "[which part of the work]", not a field-specific one.
