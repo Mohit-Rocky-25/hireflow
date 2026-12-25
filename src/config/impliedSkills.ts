@@ -133,6 +133,8 @@ export const USED_THROUGH: Readonly<Record<string, readonly string[]>> = {
   deep_learning: ['pytorch', 'tensorflow'],
   llms: ['rag', 'langchain', 'llm_finetuning', 'llm_evaluation', 'agentic_ai', 'prompt_engineering'],
   bi_visualization: ['power_bi', 'tableau'],
+  // frontend: a store is how state management is shown (live re-test of 25 Dec 2026)
+  state_management: ['redux', 'zustand', 'mobx'],
   // security
   cybersecurity: ['penetration_testing', 'siem_soc', 'application_security', 'digital_forensics', 'malware_analysis', 'red_teaming', 'security_log_analysis', 'vulnerability_management'],
   siem_soc: ['splunk', 'splunk_spl', 'kql', 'detection_engineering'],

@@ -59,7 +59,8 @@ export function tagJdLines(specification: JdAnalysis['specification']): TaggedLi
     const isDegreeLine = DEGREE_LINE_REGEX.test(line.text);
     if (contentTag && (isDegreeLine || (line.mappedSkillIds.length === 0 && ELIGIBILITY_LINE_REGEX.test(line.text)))) {
       tag = 'eligibility';
-    } else if (tag === 'required' && PLUS_LINE_REGEX.test(line.text) && !/\b(?:must|required|mandatory|essential)\b/i.test(line.text)) {
+    } else if (tag === 'required' && PLUS_LINE_REGEX.test(line.text) && !/\b(?:must|required|mandatory|essential)\b/i.test(line.text) && PLUS_LINE_REGEX.test(line.text.split(/;/)[0])) {
+      // "Clear English communication; Telugu is a plus": the plus covers only its own clause, not the line.
       // A line that also says "must" ("Must have Java; Kotlin is a plus") keeps its must-have.
       tag = 'preferred';
     }
