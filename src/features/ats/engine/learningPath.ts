@@ -11,6 +11,7 @@ import { isStrongVerb } from './bulletAnalyzer';
 import { SKILL_PLAYBOOKS, getGenericPlaybook } from '../knowledge/learningData';
 import { buildStructuredRewrite, pickResultPrompt, isActionVerbToken, bulletNeedsRewrite } from './bulletRewriter';
 import { getCatalogPlaybook, getResources, getEffort } from '../knowledge/learningCatalog';
+import { SKILL_PLANS } from '../knowledge/learningSkillPlans';
 import { getKindPlaybook } from '../knowledge/learningKinds';
 import {
   SkillResult,
@@ -182,10 +183,12 @@ export function generateLearningPath(params: GenerateLearningPathParams): Learni
       stage = 'Differentiators';
     }
 
-    // Load one complete plan. Precedence: the skill's kind (ORM, cache, broker ...), then a hand-written
+    // Load one complete plan. Precedence: a plan for this exact skill, then the skill's kind (ORM, cache, broker ...), then a hand-written
     // playbook, then the category template, then the neutral fallback. Topics, steps and evidence always
     // come from the same plan, so a cache never gets SQL "joins" and Git never gets an engineering template.
-    const kindPlan = getKindPlaybook(skill.skillId, skill.canonical, roleTitle);
+    // A plan written for this exact skill (knowledge/learningSkillPlans.ts) comes first of all.
+    const ownPlan = SKILL_PLANS[skill.skillId]?.(skill.canonical, roleTitle);
+    const kindPlan = ownPlan ?? getKindPlaybook(skill.skillId, skill.canonical, roleTitle);
     const handPlan = kindPlan ? undefined : SKILL_PLAYBOOKS[skill.skillId];
     const catalog = kindPlan || handPlan ? undefined : getCatalogPlaybook(skill.skillId, skill.category, skill.canonical, roleTitle);
     const playbook = kindPlan || handPlan || catalog || getGenericPlaybook(skill.canonical, roleTitle);

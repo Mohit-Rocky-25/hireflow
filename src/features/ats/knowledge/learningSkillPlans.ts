@@ -12,7 +12,7 @@ type Plan = (s: string, role: string) => CatalogEntry;
 
 const plan = (p: Omit<CatalogEntry, 'effort'> & { effort?: CatalogEntry['effort'] }): CatalogEntry => ({ effort: 'Medium', ...p });
 
-export const SKILL_PLANS: Record<string, Plan> = {
+const RAW_PLANS: Record<string, Plan> = {
   // ── Ways of working ──
   communication_skills: (_s, role) => plan({
     whyItMatters: `${role} interviews judge communication from how you explain your own work, so the proof is a clear written or spoken account, not the phrase on a resume.`,
@@ -299,6 +299,160 @@ export const SKILL_PLANS: Record<string, Plan> = {
     effort: 'Small',
   }),
 
+  // ── Frontend (added after the live re-test of 25 Dec 2026) ──
+  state_management: () => plan({
+    whyItMatters: 'Frontend interviews check that you can decide where state lives and keep it in sync, not that you can name a library.',
+    topics: ['Local state, lifted state and context', 'When a store (Redux Toolkit, Zustand) is worth it', 'Server state versus client state (React Query or SWR)', 'Derived state and avoiding duplicate sources of truth', 'Debugging state changes'],
+    concepts: 'Learn where each kind of state belongs, and how a store or a server-state library keeps it consistent.',
+    proofProject: 'Take one flow in your app (a cart or a filter panel), move its state to the right place, and write a short note on why it lives there and what bug it removes.',
+    resumeAction: 'Moved [which state] in [feature] to [where: context, store, server cache], [result: e.g. a bug that stopped, only if measured]',
+    evidence: ['The pull request and the note.'],
+  }),
+  zustand: () => plan({
+    whyItMatters: 'Teams on Zustand look for small, typed stores and selectors that avoid needless re-renders; if you know Redux, say how it carries over.',
+    topics: ['Creating a store and typed actions', 'Selectors and shallow comparison', 'Middleware: persist and devtools', 'Splitting stores by feature', 'Moving a Redux slice to Zustand'],
+    concepts: 'Learn Zustand stores, selectors and middleware, and how they map to what you know from Redux.',
+    proofProject: 'Rewrite one Redux slice of a project as a Zustand store with persist middleware, and note what got simpler and what you had to add.',
+    resumeAction: 'Built [feature] state with Zustand [how: selectors, persist], [result, only if measured]',
+    evidence: ['The repository with the store and the before-and-after note.'],
+    effort: 'Small',
+  }),
+  redux: () => plan({
+    whyItMatters: 'Redux teams check that you can model a slice, handle async work and keep components from re-rendering needlessly.',
+    topics: ['Redux Toolkit slices and the store', 'Async work with createAsyncThunk or RTK Query', 'Selectors and memoisation', 'Normalising data', 'Redux DevTools'],
+    concepts: 'Learn Redux Toolkit slices, RTK Query or thunks, selectors and normalised state.',
+    proofProject: 'Build one feature with a Redux Toolkit slice and RTK Query for its API calls, and show a re-render you removed with a memoised selector.',
+    resumeAction: 'Built [feature] with Redux Toolkit [how], [result, only if measured]',
+    evidence: ['The repository and a DevTools screenshot.'],
+  }),
+  react_testing_library: () => plan({
+    whyItMatters: 'Frontend teams check that you test components the way a user uses them: by role and text, not by implementation details.',
+    topics: ['Rendering a component and querying by role, label and text', 'User events with user-event', 'Waiting for async UI with findBy and waitFor', 'Mocking API calls with MSW', 'What not to test'],
+    concepts: 'Learn React Testing Library queries, user-event, async assertions and mocking the network with MSW.',
+    proofProject: 'Write Testing Library tests for one form and one data-loading screen in your app: the happy path, a validation error and a failed API call (mocked with MSW), running in CI.',
+    resumeAction: 'Tested [components] with React Testing Library and Jest, covering [cases], [result, only if measured]',
+    evidence: ['The test files and a passing CI run.'],
+    effort: 'Small',
+  }),
+  playwright: () => plan({
+    whyItMatters: 'Teams check that you can write end-to-end tests that are stable, not flaky, and run them in CI.',
+    topics: ['Locators by role and test id', 'Auto-waiting and avoiding fixed sleeps', 'Fixtures, test data and login state', 'Running in CI with traces and screenshots', 'Mocking or seeding the backend'],
+    concepts: 'Learn stable locators, auto-waiting, fixtures and CI runs with traces for end-to-end tests.',
+    proofProject: 'Write end-to-end tests for two main flows of your app with Playwright, run them in GitHub Actions, and keep the trace of one failure you fixed.',
+    resumeAction: 'Wrote end-to-end tests with [Playwright or Cypress] for [flows], [result, only if measured]',
+    evidence: ['The tests, a passing CI run and one saved trace.'],
+  }),
+  cypress: () => SKILL_PLANS.playwright('Cypress', ''),
+  storybook: () => plan({
+    whyItMatters: 'Teams with a component library check that you can build and document components in isolation.',
+    topics: ['Writing stories for each state of a component', 'Args and controls', 'Docs pages', 'Interaction and accessibility checks in Storybook', 'Publishing Storybook'],
+    concepts: 'Learn to build components in isolation with stories, controls, docs and checks.',
+    proofProject: 'Add Storybook to your project with stories for five components in all their states (loading, empty, error), with docs and the accessibility add-on, and publish it.',
+    resumeAction: 'Documented [N] components in Storybook [how], [result, only if measured]',
+    evidence: ['The published Storybook link.'],
+    effort: 'Small',
+  }),
+  design_systems: () => plan({
+    whyItMatters: 'For a frontend role, a design system means reusable, accessible components with tokens and documentation, not UX research.',
+    topics: ['Design tokens: colour, spacing, type', 'Building accessible base components', 'Variants and composition', 'Documenting usage in Storybook', 'Versioning and adoption across apps'],
+    concepts: 'Learn to build a small component library on design tokens, with accessible components and documentation.',
+    proofProject: 'Build a small component library (button, input, modal, toast) on design tokens, document it in Storybook, and use it in one of your apps.',
+    resumeAction: 'Built [N] shared components on design tokens used in [apps], [result, only if measured]',
+    evidence: ['The library repository and its Storybook.'],
+  }),
+  server_side_rendering: () => plan({
+    whyItMatters: 'Teams on Next.js check that you know when to render on the server, statically or on the client, and why.',
+    topics: ['Server, static and client rendering', 'Server Components and Client Components', 'Data fetching and caching', 'Revalidation', 'Measuring time to first byte and LCP'],
+    concepts: 'Learn the rendering modes, server and client components, and caching and revalidation in Next.js.',
+    proofProject: 'Build one page three ways in Next.js (static, server-rendered, client-rendered), measure each with Lighthouse, and write down which you would ship and why.',
+    resumeAction: 'Rendered [pages] on the server with Next.js [how], [result, only if measured]',
+    evidence: ['The repository and the Lighthouse results.'],
+  }),
+  websockets_backend: () => plan({
+    whyItMatters: 'Real-time screens (live prices, chat, tracking) need a WebSocket connection that survives drops; teams check that you can build one.',
+    topics: ['The WebSocket handshake and messages', 'A client that reconnects with back-off', 'Subscribing to topics and updating the UI', 'Server side: rooms, broadcast and authentication', 'Fallbacks and Socket.IO basics'],
+    concepts: 'Learn WebSocket connections, reconnection, subscriptions and how a server broadcasts to clients.',
+    proofProject: 'Build a live watchlist: a small Node.js WebSocket server that pushes price updates, and a React client that subscribes, reconnects after a drop and updates without flicker.',
+    resumeAction: 'Built [real-time feature] with WebSockets [how: reconnection, subscriptions], [result, only if measured]',
+    evidence: ['The repository and a short recording of a reconnect.'],
+  }),
+  websockets: () => SKILL_PLANS.websockets_backend('WebSockets', ''),
+  web_performance: () => plan({
+    whyItMatters: 'Frontend teams check that you can measure a slow page and make it faster, with numbers from a real tool.',
+    topics: ['Core Web Vitals: LCP, INP, CLS', 'Measuring with Lighthouse and the Performance panel', 'Code splitting and lazy loading', 'Images and fonts', 'Caching and bundle size'],
+    concepts: 'Learn to measure Core Web Vitals and fix the usual causes: large bundles, images, fonts and blocking work.',
+    proofProject: 'Measure one page of your app with Lighthouse, fix the two biggest problems, and record the before and after.',
+    resumeAction: 'Cut [metric] on [page] from [before] to [after] by [change], measured in [tool]',
+    evidence: ['The before-and-after Lighthouse reports.'],
+  }),
+  web_accessibility: () => plan({
+    whyItMatters: 'Teams check that you can make a page usable with a keyboard and a screen reader, and test it.',
+    topics: ['Semantic HTML and ARIA only where needed', 'Keyboard order and focus', 'Labels, errors and announcements', 'Colour contrast', 'Testing with axe and a screen reader (NVDA or VoiceOver)'],
+    concepts: 'Learn the WCAG basics and how to test a page with axe and a screen reader.',
+    proofProject: 'Audit one form in your app with axe and NVDA, fix every issue, and write down what changed for a screen reader user.',
+    resumeAction: 'Made [screen] usable with a screen reader [how], checked with [tools]',
+    evidence: ['The axe report before and after.'],
+    effort: 'Small',
+  }),
+  graphql: () => plan({
+    whyItMatters: 'Teams on GraphQL check that you can query and cache data on the client, or design a schema on the server.',
+    topics: ['Queries, mutations and variables', 'Schema and types', 'Client caching with Apollo or urql', 'Pagination', 'Errors and the N+1 problem'],
+    concepts: 'Learn GraphQL queries, schemas and client caching, and the common server-side pitfalls.',
+    proofProject: 'Build a screen that reads and updates data through a public GraphQL API with Apollo Client, with pagination and cache updates after a mutation.',
+    resumeAction: 'Built [feature] on GraphQL with [client or server] [how], [result, only if measured]',
+    evidence: ['The repository.'],
+  }),
+
+  // ── Data analysis (added after the live re-test of 25 Dec 2026) ──
+  a_b_testing: () => plan({
+    whyItMatters: 'Analyst roles check that you can design an A/B test, read its result honestly and say what to do next.',
+    topics: ['Hypothesis, primary metric and guardrail metrics', 'Sample size and test duration from power', 'Randomisation and checking the split', 'Reading the result: p-value, confidence interval, effect size', 'Common mistakes: peeking, too many metrics'],
+    concepts: 'Learn to plan an A/B test with a power calculation, and to read its result with intervals, not only p-values.',
+    proofProject: 'Analyse a public A/B test dataset (for example the Udacity or Kaggle e-commerce test) in Python or SQL: check the split, compute the effect with a confidence interval, and write a one-page decision.',
+    resumeAction: 'Analysed [test] on [N users] with [method], found [effect with interval], [decision taken]',
+    evidence: ['The notebook and the one-page decision.'],
+  }),
+  statistical_analysis: () => plan({
+    whyItMatters: 'Analyst roles check that you can summarise data honestly and test whether a difference is real.',
+    topics: ['Averages, spread and distributions', 'Sampling and confidence intervals', 'Hypothesis tests: t-test, chi-square', 'Correlation versus causation', 'Explaining a result to a non-technical reader'],
+    concepts: 'Learn descriptive statistics, confidence intervals and the common tests, and how to explain them plainly.',
+    proofProject: 'Answer two questions on a public dataset with the right test each, and write the result for a manager in plain words.',
+    resumeAction: 'Tested [question] on [data] with [test], found [result]',
+    evidence: ['The notebook with both tests and the plain-language summary.'],
+  }),
+  causal_inference: () => plan({
+    whyItMatters: 'Forecasting roles check that you can predict demand and say how far off you might be.',
+    topics: ['Trend and seasonality', 'Simple baselines: last value, seasonal naive', 'Models: exponential smoothing, ARIMA, Prophet', 'Backtesting on past periods', 'Error measures: MAE, MAPE'],
+    concepts: 'Learn to build a forecast, compare it with a simple baseline and backtest it honestly.',
+    proofProject: 'Forecast sales for a public retail dataset, beat a seasonal-naive baseline in a backtest, and report the error per store or category.',
+    resumeAction: 'Forecast [what] for [scope] with [method], [error compared with baseline]',
+    evidence: ['The notebook with the backtest and the baseline.'],
+  }),
+  bigquery: () => plan({
+    whyItMatters: 'Teams on BigQuery check that you can query large tables without scanning everything and keep the cost down.',
+    topics: ['Standard SQL in BigQuery: joins, window functions, arrays', 'Partitioned and clustered tables', 'Reading bytes processed and query cost', 'Public datasets and the free sandbox', 'Saving results for a dashboard'],
+    concepts: 'Learn BigQuery SQL, partitioning and clustering, and how to read what a query costs.',
+    proofProject: 'In the free BigQuery sandbox, answer three questions on a public dataset with window functions, and show how partitioning cut the bytes scanned.',
+    resumeAction: 'Queried [data] in BigQuery [how], [result, only if measured]',
+    evidence: ['The saved queries and the bytes-processed comparison.'],
+  }),
+  power_bi: () => plan({
+    whyItMatters: 'BI roles hire on a working Power BI report that answers a business question, not on the course or exam alone.',
+    topics: ['Getting and shaping data with Power Query', 'A star schema: facts and dimensions', 'DAX measures: totals, ratios, time intelligence', 'Visuals, slicers and drill-through', 'Publishing and refresh'],
+    concepts: 'Learn Power Query, a star-schema model, core DAX measures and a clear report layout.',
+    proofProject: 'Build one Power BI report from a public sales dataset that answers three named questions, with a star schema and five DAX measures, and publish it or share screenshots.',
+    resumeAction: 'Built [report] in Power BI for [users] that showed [insight], [result, only if measured]',
+    evidence: ['The .pbix file or published report, and a note of the questions it answers.'],
+  }),
+  pandas_numpy: () => plan({
+    whyItMatters: 'Analyst roles check that you can clean and reshape real data in Pandas and explain what you changed.',
+    topics: ['Loading data and checking types', 'Missing values, duplicates and wrong spellings', 'groupby, merge and pivot_table', 'Dates and time series', 'Writing clean, repeatable notebooks'],
+    concepts: 'Learn to clean, join and summarise data in Pandas, and keep the steps repeatable.',
+    proofProject: 'Clean a messy public dataset in Pandas, log every fix (rows removed, values corrected), and answer three questions with groupby and pivot tables.',
+    resumeAction: 'Cleaned [data] in Pandas [what you fixed], [result, only if measured]',
+    evidence: ['The notebook with the cleaning log.'],
+  }),
+
   // ── Civil engineering ──
   is_codes_civil: () => plan({
     whyItMatters: 'Civil site and design roles in India check that you can apply the IS codes the work is checked against, with clause numbers.',
@@ -377,6 +531,17 @@ export const SKILL_PLANS: Record<string, Plan> = {
   }),
 };
 
+/** Every plan ends with at least two things to show, the second always being the resume line itself. */
+export const SKILL_PLANS: Record<string, Plan> = Object.fromEntries(
+  Object.entries(RAW_PLANS).map(([id, make]) => [
+    id,
+    (s: string, role: string): CatalogEntry => {
+      const p = make(s, role);
+      return p.evidence.length >= 2 ? p : { ...p, evidence: [...p.evidence, `A bullet on your resume that names ${s} and says what you did with it.`] };
+    },
+  ])
+);
+
 /** Free resources for the skills above, where a reliable one exists. */
 export const SKILL_PLAN_RESOURCES: Record<string, LearningResource[]> = {
   scrum_agile: [{ title: 'The Scrum Guide', url: 'https://scrumguides.org/' }],
@@ -402,6 +567,17 @@ export const SKILL_PLAN_RESOURCES: Record<string, LearningResource[]> = {
   grpc: [{ title: 'gRPC: Introduction', url: 'https://grpc.io/docs/what-is-grpc/introduction/' }],
   html: [{ title: 'MDN: HTML basics', url: 'https://developer.mozilla.org/en-US/docs/Learn/HTML' }],
   css: [{ title: 'MDN: Learn CSS', url: 'https://developer.mozilla.org/en-US/docs/Learn/CSS' }],
+  react_testing_library: [{ title: 'Testing Library: React docs', url: 'https://testing-library.com/docs/react-testing-library/intro/' }],
+  storybook: [{ title: 'Storybook: Get started', url: 'https://storybook.js.org/docs' }],
+  zustand: [{ title: 'Zustand documentation', url: 'https://zustand.docs.pmnd.rs/' }],
+  web_accessibility: [{ title: 'web.dev: Learn Accessibility', url: 'https://web.dev/learn/accessibility' }],
+  web_performance: [{ title: 'web.dev: Core Web Vitals', url: 'https://web.dev/articles/vitals' }],
+  websockets: [{ title: 'MDN: WebSockets API', url: 'https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API' }],
+  websockets_backend: [{ title: 'MDN: WebSockets API', url: 'https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API' }],
+  a_b_testing: [{ title: 'Udacity: A/B Testing (free course)', url: 'https://www.udacity.com/course/ab-testing--ud257' }],
+  bigquery: [{ title: 'BigQuery sandbox (free)', url: 'https://cloud.google.com/bigquery/docs/sandbox' }],
+  power_bi: [{ title: 'Microsoft Learn: Power BI', url: 'https://learn.microsoft.com/en-us/training/powerplatform/power-bi' }],
+  pandas_numpy: [{ title: 'Kaggle Learn: Pandas', url: 'https://www.kaggle.com/learn/pandas' }],
   is_codes_civil: [{ title: 'NPTEL: civil engineering courses (free)', url: 'https://nptel.ac.in/courses' }],
   rcc_design: [{ title: 'NPTEL: civil engineering courses (free)', url: 'https://nptel.ac.in/courses' }],
   foundation_design: [{ title: 'NPTEL: civil engineering courses (free)', url: 'https://nptel.ac.in/courses' }],

@@ -7,7 +7,7 @@ import { PROFESSIONAL_SKILL_IDS } from '../knowledge/taxonomy/professionalSkills
 import type { ApplicationGuidance, AtsEngineResult, BulletAnalysis, JdAnalysis, ParsedSection, SkillResult } from '../engine/types';
 import { tagJdLines, jdCoverage, jdHasSections } from '../engine/jdTagger';
 import { extractEligibility, type EligibilityCheck } from '../engine/eligibilityExtractor';
-import { orderLearningByTag } from './learning';
+import { orderLearningByTag, reconcileLearning } from './learning';
 import { V6_PARAMS, type V6Params } from './params';
 import { buildRequirementRows, indexResumeMentions, resumeSkillProfile } from './requirements';
 import { withExperienceSections, readExperience } from './experience';
@@ -407,7 +407,7 @@ export function buildRoasterReportV6(given: BuildReportInput): RoasterReportV6 {
     fixFirst: orderFixFirst(rows, eligibility, checks, input.jd.jdKind ?? 'standard'),
     jdKind: input.jd.jdKind ?? 'standard',
     summary: withheld ? withheldReason : summaryLine(scoredRows),
-    learning: { ...withOwnLines(orderLearningByTag(input.learning, rows)), rewrites: rewriteWeakLines(workLines, { jdText: input.jdText, skillResults: input.skillResults, headings: () => headingsOf(resumeLines), about: () => aboutPerson(resumeLines), resumeText: input.resumeText }) },
+    learning: { ...withOwnLines(orderLearningByTag(reconcileLearning(input.learning, rows), rows)), rewrites: rewriteWeakLines(workLines, { jdText: input.jdText, skillResults: input.skillResults, headings: () => headingsOf(resumeLines), about: () => aboutPerson(resumeLines), resumeText: input.resumeText }) },
     readMode: input.usedAi ? 'rules_plus_ai' : 'rules',
     jdCoverage: coverage,
     jdUnsectioned: unsectioned,
