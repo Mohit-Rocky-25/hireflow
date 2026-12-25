@@ -23,6 +23,13 @@ export interface TaggedLine {
 
 type SpecLine = NonNullable<JdAnalysis['specification']>[number];
 
+/**
+ * A Required-section line that says it is only a plus ("Knowledge of Python will be a big plus",
+ * "Kafka is an advantage"). Found by the evaluation of 25 Dec 2026: such lines were scored as must-haves.
+ */
+export const PLUS_LINE_REGEX =
+  /\b(?:(?:is|are|will\s+be|would\s+be|be)\s+(?:a\s+|an\s+)?(?:big\s+|huge\s+|great\s+|strong\s+|definite\s+|nice\s+|real\s+)?(?:plus|advantage|bonus)|an?\s+(?:added\s+|additional\s+)?advantage|nice[\s-]*to[\s-]*have|good[\s-]*to[\s-]*have|(?:is\s+)?(?:desirable|preferable)|bonus\s+points?)\b/i;
+
 /** Hard conditions a screener checks before reading further (years, degree, CGPA, batch, ...). */
 export const ELIGIBILITY_LINE_REGEX =
   /\b(?:\d+\s*\+?\s*(?:-|to|–)?\s*\d*\s*(?:years?|yrs?)\b|cgpa|gpa|percentage|\d{2}\s*%\s*(?:aggregate|throughout|in)|backlogs?|arrears?|batch|pass[\s-]*outs?|graduat(?:ing|ion)\s+(?:year|in)|b\.\s?tech|btech|b\.\s?e\.|m\.\s?tech|mtech|mca|bca|b\.\s?sc|m\.\s?sc|bachelor|master'?s|degree|relocat|work\s+authori[sz]ation|authori[sz]ed\s+to\s+work|visa|notice\s+period|licen[cs]e)/i;
@@ -52,6 +59,9 @@ export function tagJdLines(specification: JdAnalysis['specification']): TaggedLi
     const isDegreeLine = DEGREE_LINE_REGEX.test(line.text);
     if (contentTag && (isDegreeLine || (line.mappedSkillIds.length === 0 && ELIGIBILITY_LINE_REGEX.test(line.text)))) {
       tag = 'eligibility';
+    } else if (tag === 'required' && PLUS_LINE_REGEX.test(line.text) && !/\b(?:must|required|mandatory|essential)\b/i.test(line.text)) {
+      // A line that also says "must" ("Must have Java; Kotlin is a plus") keeps its must-have.
+      tag = 'preferred';
     }
     return {
       text: line.text,

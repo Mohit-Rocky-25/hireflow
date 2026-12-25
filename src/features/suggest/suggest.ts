@@ -257,7 +257,19 @@ function scoreProjects(r: Reading): Scored[] {
     if (lab) { if (!r.role) continue; total *= 0.5; }
     if (r.industry?.tracks?.includes(f.brief.track ?? '')) total += 0.05;
     // A language that neither the person knows nor the post asks for makes a project unrealistic.
-    if (f.languages.length && !f.languages.some((l) => r.known.has(l) || r.jobSkills.has(l))) total *= 0.6;
+    // Evaluation of 25 Dec 2026: a Go reverse proxy for a Windows admin, Rust and Go builds for a C++ role. When the
+    // post names a language, a project must use one of the post's languages. When it names none, a project in a
+    // language the person does not know only ranks lower.
+    if (f.languages.length) {
+      const postLanguages = [...r.jobSkills].filter((id) => LANGUAGE_IDS.has(id));
+      if (postLanguages.length > 0) {
+        // The post's own languages decide; one the person knows from elsewhere is still off-stack here.
+        if (!f.languages.some((l) => r.jobSkills.has(l))) continue;
+        // A language the post lists only as a plus ranks below one it requires.
+        const required = new Set(r.needs.filter((n) => n.tag === 'required').flatMap((n) => n.ids).filter((id) => LANGUAGE_IDS.has(id)));
+        if (required.size && !f.languages.some((l) => required.has(l))) total *= 0.5;
+      } else if (!f.languages.some((l) => r.known.has(l))) total *= 0.6;
+    }
     // Already on the resume: a project whose title words are nearly all in one resume line.
     const size = f.titleWords.size;
     if (size && r.shownWords.some((line) => [...f.titleWords].filter((w) => line.has(w)).length / size >= 0.6)) total *= 0.45;
