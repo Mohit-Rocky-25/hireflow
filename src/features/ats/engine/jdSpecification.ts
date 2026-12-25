@@ -5,6 +5,7 @@
 // Pure functions: no clock, no randomness, no I/O.
 // ============================================================
 
+import { namePieces, nameRegex } from './skillName';
 import { ALL_TAXONOMY_SKILLS, SKILL_BY_ID, verifyAmbiguityGuard } from '../knowledge/taxonomy';
 import { EVERYDAY_NAMES } from '../../../config/everydayNames';
 import { PROFESSIONAL_SKILL_IDS } from '../knowledge/taxonomy/professionalSkills';
@@ -223,6 +224,8 @@ interface AliasEntry {
   re: RegExp;
   /** Lower-case text that must be in the line for the pattern to match: a cheap first check. */
   probe: string;
+  /** The other words of the name, when it has more than one. */
+  pieces?: readonly string[];
 }
 
 const ALIAS_INDEX: AliasEntry[] = (() => {
@@ -233,8 +236,9 @@ const ALIAS_INDEX: AliasEntry[] = (() => {
       out.push({
         skill,
         alias,
-        probe: alias.toLowerCase(),
-        re: new RegExp(`(?<![A-Za-z0-9+#.])${escapeRegex(alias)}(?![A-Za-z0-9+#]|\\.[A-Za-z0-9])`, 'gi'),
+        probe: namePieces(alias)[0],
+        pieces: namePieces(alias),
+        re: nameRegex(alias, 'gi'),
       });
       const spaced = spacedPattern(alias);
       // Capitals on both words are required, so "deployed the service now" is not ServiceNow.
@@ -375,8 +379,8 @@ function scanClause(
   let raw: SkillMention[] = [];
   const lower = clause.toLowerCase();
   for (const at of aliasesStartingIn(lower)) {
-    const { skill, alias, re, probe } = ALIAS_INDEX[at];
-    if (!lower.includes(probe)) continue;
+    const { skill, alias, re, probe, pieces } = ALIAS_INDEX[at];
+    if (!lower.includes(probe) || (pieces && !pieces.every((x) => lower.includes(x)))) continue;
     re.lastIndex = 0;
     let m: RegExpExecArray | null;
     while ((m = re.exec(clause)) !== null) {

@@ -1,7 +1,7 @@
 {
   "resumeId": "jd_copier",
   "roleId": "google-software-engineer-l3",
-  "score": 44,
+  "score": 47,
   "band": "Developing",
   "perSkill": [
     {
@@ -59,24 +59,24 @@
       "skills": [
         "DSA"
       ],
-      "beforeScore": 44,
-      "afterScore": 44,
+      "beforeScore": 47,
+      "afterScore": 47,
       "delta": 0
     },
     {
       "skills": [
         "Python"
       ],
-      "beforeScore": 44,
-      "afterScore": 44,
+      "beforeScore": 47,
+      "afterScore": 47,
       "delta": 0
     },
     {
       "skills": [
         "Java"
       ],
-      "beforeScore": 44,
-      "afterScore": 44,
+      "beforeScore": 47,
+      "afterScore": 47,
       "delta": 0
     }
   ],

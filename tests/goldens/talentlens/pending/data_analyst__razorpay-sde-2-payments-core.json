@@ -1,7 +1,7 @@
 {
   "resumeId": "data_analyst",
   "roleId": "razorpay-sde-2-payments-core",
-  "score": 15,
+  "score": 13,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -54,14 +54,14 @@
         "Node.js",
         "Application Security"
       ],
-      "beforeScore": 15,
-      "afterScore": 24,
-      "delta": 9
+      "beforeScore": 13,
+      "afterScore": 21,
+      "delta": 8
     },
     {
       "skills": [],
-      "beforeScore": 24,
-      "afterScore": 24,
+      "beforeScore": 21,
+      "afterScore": 21,
       "delta": 0
     }
   ],

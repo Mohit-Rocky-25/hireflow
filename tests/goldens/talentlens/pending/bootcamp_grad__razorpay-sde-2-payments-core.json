@@ -1,7 +1,7 @@
 {
   "resumeId": "bootcamp_grad",
   "roleId": "razorpay-sde-2-payments-core",
-  "score": 28,
+  "score": 25,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -54,8 +54,8 @@
         "Node.js",
         "Databases & SQL"
       ],
-      "beforeScore": 28,
-      "afterScore": 28,
+      "beforeScore": 25,
+      "afterScore": 25,
       "delta": 0
     }
   ],

@@ -1,7 +1,7 @@
 {
   "resumeId": "exaggerated_claims",
   "roleId": "razorpay-sde-2-payments-core",
-  "score": 13,
+  "score": 11,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -54,9 +54,9 @@
         "Databases & SQL",
         "Application Security"
       ],
-      "beforeScore": 13,
-      "afterScore": 38,
-      "delta": 25
+      "beforeScore": 11,
+      "afterScore": 34,
+      "delta": 23
     }
   ],
   "first3Rewrites": [

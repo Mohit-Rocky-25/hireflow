@@ -2,14 +2,14 @@
   "ats_single_backend": {
     "success": true,
     "result": {
-      "score": 52,
+      "score": 50,
       "band": "Needs work",
       "confidence": "High",
       "confidenceReason": "Word count (222) outside recommended 250-1200 advisory range (no deduction)",
       "confidenceFactors": [
         "Word count (222) outside recommended 250-1200 advisory range (no deduction)"
       ],
-      "headline": "Low must-have coverage (4/11 evidenced) · overall Needs work",
+      "headline": "Low must-have coverage (4/12 evidenced) · overall Needs work",
       "candidateName": "ADITYA SHARMA",
       "employerName": null,
       "targetRoleTitle": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
@@ -123,6 +123,16 @@
             "confidence": 1
           },
           {
+            "skillId": "oop",
+            "canonical": "OOP",
+            "category": "backend",
+            "required": "must",
+            "weight": 4,
+            "sourceType": "explicit",
+            "sourceSentence": "- Solid understanding of Data Structures, Algorithms, and Object-Oriented Design.",
+            "confidence": 1
+          },
+          {
             "skillId": "caching_strategies",
             "canonical": "Caching Strategies",
             "category": "backend",
@@ -213,14 +223,6 @@
           }
         ],
         "inferredRecommendations": [
-          {
-            "skillId": "oop",
-            "canonical": "OOP",
-            "category": "backend",
-            "weight": 4,
-            "sourceRole": "Software Engineer",
-            "reason": "Commonly expected for Software Engineer roles, but not explicitly stated in this posting."
-          },
           {
             "skillId": "python",
             "canonical": "Python",
@@ -332,7 +334,8 @@
             "text": "- Solid understanding of Data Structures, Algorithms, and Object-Oriented Design.",
             "section": "requirements",
             "mappedSkillIds": [
-              "dsa"
+              "dsa",
+              "oop"
             ],
             "excludedSkillIds": []
           },
@@ -4701,6 +4704,10 @@
             "reason": "Required skill \"DSA\" has no validated supporting citations in the source document."
           },
           {
+            "competencyId": "oop",
+            "reason": "Required skill \"OOP\" has no validated supporting citations in the source document."
+          },
+          {
             "competencyId": "caching_strategies",
             "reason": "Required skill \"Caching Strategies\" has no validated supporting citations in the source document."
           },
@@ -4724,7 +4731,7 @@
           "ambiguousCount": 1,
           "unresolvedCount": 0,
           "duplicateCount": 0,
-          "claimsWithoutCitationCount": 5,
+          "claimsWithoutCitationCount": 6,
           "citationAccuracyPct": 96.6,
           "claimSupportAccuracyPct": 31
         }
@@ -4885,6 +4892,21 @@
             "No qualifying evidence found in resume for \"DSA\"."
           ],
           "explanation": "No verified evidence was found for \"DSA\" in the resume.",
+          "confidence": 0.95
+        },
+        {
+          "requirementId": "oop",
+          "canonical": "OOP",
+          "status": "NOT_DEMONSTRATED",
+          "matchMethod": null,
+          "evidenceIds": [],
+          "citationIds": [],
+          "competencyIds": [],
+          "evidenceContexts": [],
+          "limitations": [
+            "No qualifying evidence found in resume for \"OOP\"."
+          ],
+          "explanation": "No verified evidence was found for \"OOP\" in the resume.",
           "confidence": 0.95
         },
         {
@@ -5063,11 +5085,11 @@
           "confidence": 0.95
         }
       ],
-      "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 52% fit score in the Needs work band with 4/11 must-have competencies verified. Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (100/100 pts).",
+      "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 50% fit score in the Needs work band with 4/12 must-have competencies verified. Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (100/100 pts).",
       "subscores": {
-        "requirement_coverage": 18.8,
-        "evidence_quality": 12.5,
-        "project_readiness": 6,
+        "requirement_coverage": 17.2,
+        "evidence_quality": 12,
+        "project_readiness": 5.8,
         "parser_friendliness": 15,
         "experience_fit": 0
       },
@@ -5502,6 +5524,36 @@
               "No qualifying evidence found in resume for \"DSA\"."
             ],
             "explanation": "No verified evidence was found for \"DSA\" in the resume.",
+            "confidence": 0.95
+          },
+          "claimSupport": "NOT_SUPPORTED",
+          "validatedCitations": []
+        },
+        {
+          "skillId": "oop",
+          "canonical": "OOP",
+          "category": "backend",
+          "required": "must",
+          "weight": 4,
+          "found": false,
+          "evidence": [],
+          "proficiency": 0,
+          "status": "missing",
+          "evidenceScore": 0,
+          "bm25Score": 0,
+          "matchResult": {
+            "requirementId": "oop",
+            "canonical": "OOP",
+            "status": "NOT_DEMONSTRATED",
+            "matchMethod": null,
+            "evidenceIds": [],
+            "citationIds": [],
+            "competencyIds": [],
+            "evidenceContexts": [],
+            "limitations": [
+              "No qualifying evidence found in resume for \"OOP\"."
+            ],
+            "explanation": "No verified evidence was found for \"OOP\" in the resume.",
             "confidence": 0.95
           },
           "claimSupport": "NOT_SUPPORTED",
@@ -6273,9 +6325,9 @@
           "validatedCitations": []
         }
       ],
-      "mustHavesMet": "4/11",
-      "mustHavesMetRatio": 0.36363636363636365,
-      "missingKeywordsCount": 3,
+      "mustHavesMet": "4/12",
+      "mustHavesMetRatio": 0.3333333333333333,
+      "missingKeywordsCount": 4,
       "bestFitTier": "Top Product",
       "seniorityFit": {
         "candidateYears": 0,
@@ -6464,10 +6516,10 @@
       ],
       "reportState": {
         "schemaVersion": "2.5.0",
-        "scanId": "scan_b2507655e7f1",
+        "scanId": "scan_79225c235f43",
         "parentScanId": null,
         "resumeHash": "3b41075f8868",
-        "jdHash": "790da564d2dd",
+        "jdHash": "ae14919d5fa7",
         "appliedProfile": {
           "profileId": "entry",
           "displayName": "Entry-Level / Fresher",
@@ -6525,6 +6577,16 @@
             "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [],
             "ruleOrSkillId": "dsa"
+          },
+          {
+            "id": "fnd_eba1202ebda8",
+            "type": "skill_gap",
+            "confidence": "verified",
+            "title": "Missing Must-Have: OOP",
+            "explanation": "Target role requires \"OOP\". No matching keyword or project bullet was detected.",
+            "linkedLedgerFactor": "requirement_coverage",
+            "linkedEvidenceIds": [],
+            "ruleOrSkillId": "oop"
           },
           {
             "id": "fnd_9893386d6993",
@@ -6951,6 +7013,15 @@
             "weight": 5
           },
           {
+            "id": "oop",
+            "canonicalName": "OOP",
+            "category": "backend",
+            "importance": "must",
+            "groupId": null,
+            "sourceQuote": "OOP",
+            "weight": 4
+          },
+          {
             "id": "caching_strategies",
             "canonicalName": "Caching Strategies",
             "category": "backend",
@@ -7215,6 +7286,18 @@
             "weight": 5
           },
           {
+            "skillId": "oop",
+            "canonicalName": "OOP",
+            "category": "backend",
+            "importance": "must",
+            "groupId": null,
+            "status": "missing",
+            "proficiency": 0,
+            "label": "Missing / Not Detected",
+            "evidence": [],
+            "weight": 4
+          },
+          {
             "skillId": "caching_strategies",
             "canonicalName": "Caching Strategies",
             "category": "backend",
@@ -7362,31 +7445,31 @@
             {
               "factor": "requirement_coverage",
               "factorLabel": "Requirement Coverage",
-              "earned": 18.8,
+              "earned": 17.2,
               "max": 40,
-              "formula": "raw(47) * effectiveWeight(40.0%)",
+              "formula": "raw(43) * effectiveWeight(40.0%)",
               "inputs": {
-                "count": 18.8
+                "count": 17.2
               }
             },
             {
               "factor": "evidence_quality",
               "factorLabel": "Evidence Quality",
-              "earned": 12.5,
+              "earned": 12,
               "max": 25,
               "formula": "raw(60) * effectiveWeight(25.0%)",
               "inputs": {
-                "count": 12.5
+                "count": 12
               }
             },
             {
               "factor": "project_readiness",
               "factorLabel": "Project & Practical Readiness",
-              "earned": 6,
+              "earned": 5.8,
               "max": 20,
               "formula": "raw(36) * effectiveWeight(20.0%)",
               "inputs": {
-                "count": 6
+                "count": 5.8
               }
             },
             {
@@ -7410,12 +7493,12 @@
               }
             }
           ],
-          "totalEarned": 52.3,
+          "totalEarned": 50,
           "totalBonuses": 0,
           "totalDeductions": 0,
-          "preClampScore": 52.3,
+          "preClampScore": 50,
           "wasClamped": false,
-          "roundedScore": 52
+          "roundedScore": 50
         },
         "penalties": [],
         "fixes": [
@@ -7675,11 +7758,52 @@
             ]
           },
           {
+            "skillId": "oop",
+            "canonicalName": "OOP",
+            "category": "backend",
+            "stage": "foundation",
+            "priority": 3,
+            "whyItMatters": "OOP questions are standard in interviews and show up in how your project code is organised.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "title": "Learn",
+                "action": "Learn the four pillars with small code examples, then the SOLID principles."
+              },
+              {
+                "stepNumber": 2,
+                "title": "Build proof",
+                "action": "Refactor one of your projects to use clear classes and interfaces, and explain one design decision in the README."
+              },
+              {
+                "stepNumber": 3,
+                "title": "Add it to your resume",
+                "action": "Refactored [project] into [N] classes/modules using [pattern], [result: e.g. [X%] less duplicated code, only if measured]"
+              }
+            ],
+            "miniProject": {
+              "title": "OOP Verification Project",
+              "acceptanceCriteria": [
+                "Before/after code in a public repository.",
+                "README section explaining the design."
+              ]
+            },
+            "exampleBullet": "Refactored [project] into [N] classes/modules using [pattern], [result: e.g. [X%] less duplicated code, only if measured]",
+            "evidenceOfDone": [
+              "Before/after code in a public repository.",
+              "README section explaining the design."
+            ],
+            "estimatedHours": 15,
+            "resources": [
+              "OOP"
+            ]
+          },
+          {
             "skillId": "git",
             "canonicalName": "Git",
             "category": "core_engineering",
             "stage": "foundation",
-            "priority": 3,
+            "priority": 4,
             "whyItMatters": "You list Git, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Every team ships through Git; interviewers check that you can branch, review and recover from a mistake without help.",
             "steps": [
               {
@@ -7720,7 +7844,7 @@
             "canonicalName": "Microservices Architecture",
             "category": "backend",
             "stage": "core role skills",
-            "priority": 4,
+            "priority": 5,
             "whyItMatters": "Decoupled services allow independent scaling, localized deployments, and clear domain boundaries.",
             "steps": [
               {
@@ -7763,7 +7887,7 @@
             "canonicalName": "Caching Strategies",
             "category": "backend",
             "stage": "core role skills",
-            "priority": 5,
+            "priority": 6,
             "whyItMatters": "You list Caching Strategies, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
             "steps": [
               {
@@ -7804,7 +7928,7 @@
             "canonicalName": "Communication Skills",
             "category": "product_analytics",
             "stage": "core role skills",
-            "priority": 6,
+            "priority": 7,
             "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) interviews judge communication from how you explain your own work, so the proof is a clear written or spoken account, not the phrase on a resume.",
             "steps": [
               {
@@ -7845,7 +7969,7 @@
             "canonicalName": "Redis",
             "category": "databases",
             "stage": "core role skills",
-            "priority": 7,
+            "priority": 8,
             "whyItMatters": "You list Redis, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Redis to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
             "steps": [
               {
@@ -7884,8 +8008,8 @@
         ],
         "verdict": {
           "band": "Needs work",
-          "headline": "Low must-have coverage (4/11 evidenced) · overall Needs work",
-          "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 52% fit score in the Needs work band."
+          "headline": "Low must-have coverage (4/12 evidenced) · overall Needs work",
+          "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 50% fit score in the Needs work band."
         },
         "meta": {
           "detectedRequiredLevel": "entry",
@@ -7952,8 +8076,8 @@
         }
       },
       "quickRoast": {
-        "finalScore": 52,
-        "oneLineVerdict": "Needs work (52%) for REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) (4/11 must-haves met); address priority skill and evidence gaps.",
+        "finalScore": 50,
+        "oneLineVerdict": "Needs work (50%) for REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) (4/12 must-haves met); address priority skill and evidence gaps.",
         "strengths": [
           {
             "title": "Demonstrated Java",
@@ -7978,7 +8102,7 @@
             "gapType": "missing_required"
           },
           {
-            "title": "Missing Communication Skills",
+            "title": "Missing OOP",
             "gapType": "missing_required"
           }
         ],
@@ -8003,8 +8127,8 @@
         "bestFitRoles": [
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
-            "fitStatus": "Potential fit with evidence gaps · Grade C · Required shown 6/9",
-            "score": 44
+            "fitStatus": "Potential fit with evidence gaps · Grade C · Required shown 6/10",
+            "score": 39
           }
         ],
         "strongestEvidence": [
@@ -8020,6 +8144,7 @@
         ],
         "missingCompetencies": [
           "DSA",
+          "OOP",
           "Caching Strategies",
           "Communication Skills"
         ],
@@ -8030,7 +8155,7 @@
         "threeNextActions": [
           "Your resume suggests Caching Strategies but never names it. Name it in the bullet where you used it.",
           "Add a work or project bullet that uses each of these: Redis, Git and Linux.",
-          "DSA was not found in your resume. If you have used it, add a bullet that shows where; if not, plan a small project that uses it."
+          "Not found in your resume: DSA and OOP. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them."
         ]
       },
       "audit": {
@@ -8168,11 +8293,60 @@
             "effort": "Small"
           },
           {
+            "skillId": "oop",
+            "canonical": "OOP",
+            "category": "backend",
+            "stage": "Foundation",
+            "stageOrder": 3,
+            "required": "must",
+            "status": "missing",
+            "weight": 4,
+            "whyItMatters": "OOP questions are standard in interviews and show up in how your project code is organised.",
+            "orderRationale": "Must-have in this job description (priority 4 of 5).",
+            "prerequisitesNeeded": [],
+            "unlocksSkills": [],
+            "steps": [
+              {
+                "stepNumber": 1,
+                "title": "Learn",
+                "action": "Learn the four pillars with small code examples, then the SOLID principles."
+              },
+              {
+                "stepNumber": 2,
+                "title": "Build proof",
+                "action": "Refactor one of your projects to use clear classes and interfaces, and explain one design decision in the README."
+              },
+              {
+                "stepNumber": 3,
+                "title": "Add it to your resume",
+                "action": "Refactored [project] into [N] classes/modules using [pattern], [result: e.g. [X%] less duplicated code, only if measured]"
+              }
+            ],
+            "exampleBullet": "[What you did] with OOP for [the place, people or amount], checked with [a known value, a drawing or a senior]",
+            "evidenceOfDone": [
+              "Before/after code in a public repository.",
+              "README section explaining the design."
+            ],
+            "topics": [
+              "Classes, objects and encapsulation",
+              "Inheritance vs composition",
+              "Polymorphism and interfaces",
+              "SOLID principles with examples"
+            ],
+            "resources": [
+              {
+                "title": "roadmap.sh: Backend",
+                "url": "https://roadmap.sh/backend"
+              }
+            ],
+            "effort": "Medium"
+          },
+          {
             "skillId": "git",
             "canonical": "Git",
             "category": "core_engineering",
             "stage": "Foundation",
-            "stageOrder": 3,
+            "stageOrder": 4,
             "required": "must",
             "status": "weak",
             "weight": 3,
@@ -8222,7 +8396,7 @@
             "canonical": "Caching Strategies",
             "category": "backend",
             "stage": "Core Role Skills",
-            "stageOrder": 4,
+            "stageOrder": 5,
             "required": "must",
             "status": "missing",
             "weight": 4,
@@ -8272,7 +8446,7 @@
             "canonical": "Redis",
             "category": "databases",
             "stage": "Core Role Skills",
-            "stageOrder": 5,
+            "stageOrder": 6,
             "required": "must",
             "status": "weak",
             "weight": 4,
@@ -8322,7 +8496,7 @@
             "canonical": "Microservices Architecture",
             "category": "backend",
             "stage": "Differentiators",
-            "stageOrder": 6,
+            "stageOrder": 7,
             "required": "must",
             "status": "missing",
             "weight": 4,
@@ -8469,11 +8643,60 @@
               "effort": "Small"
             },
             {
+              "skillId": "oop",
+              "canonical": "OOP",
+              "category": "backend",
+              "stage": "Foundation",
+              "stageOrder": 3,
+              "required": "must",
+              "status": "missing",
+              "weight": 4,
+              "whyItMatters": "OOP questions are standard in interviews and show up in how your project code is organised.",
+              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "prerequisitesNeeded": [],
+              "unlocksSkills": [],
+              "steps": [
+                {
+                  "stepNumber": 1,
+                  "title": "Learn",
+                  "action": "Learn the four pillars with small code examples, then the SOLID principles."
+                },
+                {
+                  "stepNumber": 2,
+                  "title": "Build proof",
+                  "action": "Refactor one of your projects to use clear classes and interfaces, and explain one design decision in the README."
+                },
+                {
+                  "stepNumber": 3,
+                  "title": "Add it to your resume",
+                  "action": "Refactored [project] into [N] classes/modules using [pattern], [result: e.g. [X%] less duplicated code, only if measured]"
+                }
+              ],
+              "exampleBullet": "[What you did] with OOP for [the place, people or amount], checked with [a known value, a drawing or a senior]",
+              "evidenceOfDone": [
+                "Before/after code in a public repository.",
+                "README section explaining the design."
+              ],
+              "topics": [
+                "Classes, objects and encapsulation",
+                "Inheritance vs composition",
+                "Polymorphism and interfaces",
+                "SOLID principles with examples"
+              ],
+              "resources": [
+                {
+                  "title": "roadmap.sh: Backend",
+                  "url": "https://roadmap.sh/backend"
+                }
+              ],
+              "effort": "Medium"
+            },
+            {
               "skillId": "git",
               "canonical": "Git",
               "category": "core_engineering",
               "stage": "Foundation",
-              "stageOrder": 3,
+              "stageOrder": 4,
               "required": "must",
               "status": "weak",
               "weight": 3,
@@ -8525,7 +8748,7 @@
               "canonical": "Caching Strategies",
               "category": "backend",
               "stage": "Core Role Skills",
-              "stageOrder": 4,
+              "stageOrder": 5,
               "required": "must",
               "status": "missing",
               "weight": 4,
@@ -8575,7 +8798,7 @@
               "canonical": "Redis",
               "category": "databases",
               "stage": "Core Role Skills",
-              "stageOrder": 5,
+              "stageOrder": 6,
               "required": "must",
               "status": "weak",
               "weight": 4,
@@ -8627,7 +8850,7 @@
               "canonical": "Microservices Architecture",
               "category": "backend",
               "stage": "Differentiators",
-              "stageOrder": 6,
+              "stageOrder": 7,
               "required": "must",
               "status": "missing",
               "weight": 4,
@@ -8671,8 +8894,8 @@
             }
           ]
         },
-        "totalSkillsToAcquire": 6,
-        "mustHaveCount": 5,
+        "totalSkillsToAcquire": 7,
+        "mustHaveCount": 6,
         "niceToHaveCount": 1,
         "rewrites": []
       },
@@ -8680,9 +8903,9 @@
         "modelVersion": "6.1.0-start",
         "calibrated": false,
         "fit": {
-          "value": 44,
-          "low": 44,
-          "high": 48,
+          "value": 39,
+          "low": 39,
+          "high": 43,
           "grade": "C",
           "notEligible": false,
           "withheld": false,
@@ -8699,7 +8922,7 @@
             "work": 2,
             "project": 1,
             "listed": 3,
-            "missing": 2,
+            "missing": 3,
             "contradicted": 0
           },
           "preferred": {
@@ -8771,6 +8994,21 @@
             "unsure": false,
             "advice": [],
             "fix": "Not found in your resume. If you have used DSA, add a bullet that shows where; if not, plan a small project that uses it."
+          },
+          {
+            "id": "required:oop",
+            "tag": "required",
+            "jdQuote": "- Solid understanding of Data Structures, Algorithms, and Object-Oriented Design.",
+            "skillIds": [
+              "oop"
+            ],
+            "label": "OOP",
+            "level": "missing",
+            "resumeQuote": null,
+            "source": "rules",
+            "unsure": false,
+            "advice": [],
+            "fix": "Not found in your resume. If you have used OOP, add a bullet that shows where; if not, plan a small project that uses it."
           },
           {
             "id": "required:caching_strategies",
@@ -9003,12 +9241,12 @@
           },
           {
             "rule": "build_it",
-            "text": "DSA was not found in your resume. If you have used it, add a bullet that shows where; if not, plan a small project that uses it.",
+            "text": "Not found in your resume: DSA and OOP. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them.",
             "rowId": "required:dsa"
           }
         ],
         "jdKind": "standard",
-        "summary": "Shows 6 of 8 Required items, 3 in work or projects; 3 only listed, 2 not found.",
+        "summary": "Shows 6 of 9 Required items, 3 in work or projects; 3 only listed, 3 not found.",
         "learning": {
           "items": [
             {
@@ -9113,11 +9351,60 @@
               "effort": "Small"
             },
             {
+              "skillId": "oop",
+              "canonical": "OOP",
+              "category": "backend",
+              "stage": "Foundation",
+              "stageOrder": 3,
+              "required": "must",
+              "status": "missing",
+              "weight": 4,
+              "whyItMatters": "OOP questions are standard in interviews and show up in how your project code is organised.",
+              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "prerequisitesNeeded": [],
+              "unlocksSkills": [],
+              "steps": [
+                {
+                  "stepNumber": 1,
+                  "title": "Learn",
+                  "action": "Learn the four pillars with small code examples, then the SOLID principles."
+                },
+                {
+                  "stepNumber": 2,
+                  "title": "Build proof",
+                  "action": "Refactor one of your projects to use clear classes and interfaces, and explain one design decision in the README."
+                },
+                {
+                  "stepNumber": 3,
+                  "title": "Add it to your resume",
+                  "action": "Refactored [project] into [N] classes/modules using [pattern], [result: e.g. [X%] less duplicated code, only if measured]"
+                }
+              ],
+              "exampleBullet": "[What you did] with OOP for [the place, people or amount], checked with [a known value, a drawing or a senior]",
+              "evidenceOfDone": [
+                "Before/after code in a public repository.",
+                "README section explaining the design."
+              ],
+              "topics": [
+                "Classes, objects and encapsulation",
+                "Inheritance vs composition",
+                "Polymorphism and interfaces",
+                "SOLID principles with examples"
+              ],
+              "resources": [
+                {
+                  "title": "roadmap.sh: Backend",
+                  "url": "https://roadmap.sh/backend"
+                }
+              ],
+              "effort": "Medium"
+            },
+            {
               "skillId": "git",
               "canonical": "Git",
               "category": "core_engineering",
               "stage": "Foundation",
-              "stageOrder": 3,
+              "stageOrder": 4,
               "required": "must",
               "status": "weak",
               "weight": 3,
@@ -9167,7 +9454,7 @@
               "canonical": "Caching Strategies",
               "category": "backend",
               "stage": "Core Role Skills",
-              "stageOrder": 4,
+              "stageOrder": 5,
               "required": "must",
               "status": "missing",
               "weight": 4,
@@ -9217,7 +9504,7 @@
               "canonical": "Redis",
               "category": "databases",
               "stage": "Core Role Skills",
-              "stageOrder": 5,
+              "stageOrder": 6,
               "required": "must",
               "status": "weak",
               "weight": 4,
@@ -9267,7 +9554,7 @@
               "canonical": "Microservices Architecture",
               "category": "backend",
               "stage": "Differentiators",
-              "stageOrder": 6,
+              "stageOrder": 7,
               "required": "must",
               "status": "missing",
               "weight": 4,
@@ -9414,11 +9701,60 @@
                 "effort": "Small"
               },
               {
+                "skillId": "oop",
+                "canonical": "OOP",
+                "category": "backend",
+                "stage": "Foundation",
+                "stageOrder": 3,
+                "required": "must",
+                "status": "missing",
+                "weight": 4,
+                "whyItMatters": "OOP questions are standard in interviews and show up in how your project code is organised.",
+                "orderRationale": "Must-have in this job description (priority 4 of 5).",
+                "prerequisitesNeeded": [],
+                "unlocksSkills": [],
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "title": "Learn",
+                    "action": "Learn the four pillars with small code examples, then the SOLID principles."
+                  },
+                  {
+                    "stepNumber": 2,
+                    "title": "Build proof",
+                    "action": "Refactor one of your projects to use clear classes and interfaces, and explain one design decision in the README."
+                  },
+                  {
+                    "stepNumber": 3,
+                    "title": "Add it to your resume",
+                    "action": "Refactored [project] into [N] classes/modules using [pattern], [result: e.g. [X%] less duplicated code, only if measured]"
+                  }
+                ],
+                "exampleBullet": "[What you did] with OOP for [the place, people or amount], checked with [a known value, a drawing or a senior]",
+                "evidenceOfDone": [
+                  "Before/after code in a public repository.",
+                  "README section explaining the design."
+                ],
+                "topics": [
+                  "Classes, objects and encapsulation",
+                  "Inheritance vs composition",
+                  "Polymorphism and interfaces",
+                  "SOLID principles with examples"
+                ],
+                "resources": [
+                  {
+                    "title": "roadmap.sh: Backend",
+                    "url": "https://roadmap.sh/backend"
+                  }
+                ],
+                "effort": "Medium"
+              },
+              {
                 "skillId": "git",
                 "canonical": "Git",
                 "category": "core_engineering",
                 "stage": "Foundation",
-                "stageOrder": 3,
+                "stageOrder": 4,
                 "required": "must",
                 "status": "weak",
                 "weight": 3,
@@ -9470,7 +9806,7 @@
                 "canonical": "Caching Strategies",
                 "category": "backend",
                 "stage": "Core Role Skills",
-                "stageOrder": 4,
+                "stageOrder": 5,
                 "required": "must",
                 "status": "missing",
                 "weight": 4,
@@ -9520,7 +9856,7 @@
                 "canonical": "Redis",
                 "category": "databases",
                 "stage": "Core Role Skills",
-                "stageOrder": 5,
+                "stageOrder": 6,
                 "required": "must",
                 "status": "weak",
                 "weight": 4,
@@ -9572,7 +9908,7 @@
                 "canonical": "Microservices Architecture",
                 "category": "backend",
                 "stage": "Differentiators",
-                "stageOrder": 6,
+                "stageOrder": 7,
                 "required": "must",
                 "status": "missing",
                 "weight": 4,
@@ -9616,8 +9952,8 @@
               }
             ]
           },
-          "totalSkillsToAcquire": 6,
-          "mustHaveCount": 5,
+          "totalSkillsToAcquire": 7,
+          "mustHaveCount": 6,
           "niceToHaveCount": 1,
           "rewrites": []
         },
@@ -9713,6 +10049,13 @@
               "inTaxonomy": true
             },
             {
+              "id": "oop",
+              "text": "OOP",
+              "category": "must",
+              "confidence": 1,
+              "inTaxonomy": true
+            },
+            {
               "id": "caching_strategies",
               "text": "Caching Strategies",
               "category": "must",
@@ -9773,7 +10116,7 @@
             "label": "Requirement Coverage",
             "applicable": true,
             "rawInputs": {
-              "totalRequirements": 11,
+              "totalRequirements": 12,
               "demonstratedRequirements": 8,
               "impliedRequirements": 0,
               "req_evidenced_microservices": "none",
@@ -9786,6 +10129,8 @@
               "req_credit_or_cpp_or_go_or_java": 1,
               "req_evidenced_dsa": "none",
               "req_credit_dsa": 0,
+              "req_evidenced_oop": "none",
+              "req_credit_oop": 0,
               "req_evidenced_caching_strategies": "skillsBlockOnly",
               "req_credit_caching_strategies": 0.35,
               "req_evidenced_sql": "experience",
@@ -9799,24 +10144,24 @@
               "req_evidenced_communication_skills": "none",
               "req_credit_communication_skills": 0
             },
-            "rawScore": 47,
+            "rawScore": 43,
             "nominalWeight": 40,
             "effectiveWeight": 0.4,
-            "contribution": 18.8,
+            "contribution": 17.2,
             "subScores": [
               {
                 "id": "sub_must_have_skills",
                 "label": "Mandatory / Must-Have Requirements",
-                "score": 47,
+                "score": 43,
                 "weight": 75,
-                "contribution": 35.45454545454545
+                "contribution": 32.5
               },
               {
                 "id": "sub_preferred_skills",
                 "label": "Preferred / Nice-to-Have Skills",
-                "score": 47,
+                "score": 43,
                 "weight": 25,
-                "contribution": 11.818181818181818
+                "contribution": 10.833333333333332
               }
             ],
             "flags": []
@@ -9835,10 +10180,10 @@
             "rawScore": 60,
             "nominalWeight": 25,
             "effectiveWeight": 0.25,
-            "contribution": 12.5,
+            "contribution": 12,
             "rawContribution": 15,
-            "relevanceFactor": 0.836,
-            "relevanceReason": "scaled by domain relevance 0.84: 4 of 11 required skills evidenced",
+            "relevanceFactor": 0.8,
+            "relevanceReason": "scaled by domain relevance 0.80: 4 of 12 required skills evidenced",
             "subScores": [
               {
                 "id": "sub_action_verbs",
@@ -9885,10 +10230,10 @@
             "rawScore": 36,
             "nominalWeight": 20,
             "effectiveWeight": 0.2,
-            "contribution": 6,
+            "contribution": 5.8,
             "rawContribution": 7.2,
-            "relevanceFactor": 0.836,
-            "relevanceReason": "scaled by domain relevance 0.84: 4 of 11 required skills evidenced",
+            "relevanceFactor": 0.8,
+            "relevanceReason": "scaled by domain relevance 0.80: 4 of 12 required skills evidenced",
             "subScores": [
               {
                 "id": "sub_architecture_depth",
@@ -9976,39 +10321,39 @@
             "effectiveWeight": 0,
             "contribution": 0,
             "rawContribution": 0,
-            "relevanceFactor": 0.836,
-            "relevanceReason": "scaled by domain relevance 0.84: 4 of 11 required skills evidenced",
+            "relevanceFactor": 0.8,
+            "relevanceReason": "scaled by domain relevance 0.80: 4 of 12 required skills evidenced",
             "subScores": [],
             "flags": []
           }
         ],
         "adjustments": [],
-        "composite": 52,
-        "compositeDisplay": 52,
+        "composite": 50,
+        "compositeDisplay": 50,
         "band": {
-          "low": 50,
-          "high": 54,
+          "low": 48,
+          "high": 52,
           "width": 4,
           "label": "Stable"
         },
         "confidence": 0.9,
         "warnings": [
-          "Low mandatory coverage: 4 of 11 required skills evidenced"
+          "Low mandatory coverage: 4 of 12 required skills evidenced"
         ],
         "advisories": [
           "Word count (222) is outside the recommended 250-1200 range (advisory only; no deduction)."
         ],
-        "rawSubtotal": 52.3,
+        "rawSubtotal": 50,
         "totalBonuses": 0,
         "totalDeductions": 0,
-        "preClampScore": 52.3,
+        "preClampScore": 50,
         "wasClamped": false,
         "borderline": false,
         "overqualified": false
       },
       "bandDetails": {
-        "low": 50,
-        "high": 54,
+        "low": 48,
+        "high": 52,
         "width": 4,
         "label": "Stable"
       },
@@ -21261,14 +21606,14 @@
   "ats_stuffed_backend": {
     "success": true,
     "result": {
-      "score": 22,
+      "score": 20,
       "band": "Weak match",
       "confidence": "High",
       "confidenceReason": "Word count (136) outside recommended 250-1200 advisory range (no deduction)",
       "confidenceFactors": [
         "Word count (136) outside recommended 250-1200 advisory range (no deduction)"
       ],
-      "headline": "Low must-have coverage (0/11 evidenced) · overall Weak match",
+      "headline": "Low must-have coverage (0/12 evidenced) · overall Weak match",
       "candidateName": "RAJESH K",
       "employerName": null,
       "targetRoleTitle": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
@@ -21382,6 +21727,16 @@
             "confidence": 1
           },
           {
+            "skillId": "oop",
+            "canonical": "OOP",
+            "category": "backend",
+            "required": "must",
+            "weight": 4,
+            "sourceType": "explicit",
+            "sourceSentence": "- Solid understanding of Data Structures, Algorithms, and Object-Oriented Design.",
+            "confidence": 1
+          },
+          {
             "skillId": "caching_strategies",
             "canonical": "Caching Strategies",
             "category": "backend",
@@ -21472,14 +21827,6 @@
           }
         ],
         "inferredRecommendations": [
-          {
-            "skillId": "oop",
-            "canonical": "OOP",
-            "category": "backend",
-            "weight": 4,
-            "sourceRole": "Software Engineer",
-            "reason": "Commonly expected for Software Engineer roles, but not explicitly stated in this posting."
-          },
           {
             "skillId": "python",
             "canonical": "Python",
@@ -21591,7 +21938,8 @@
             "text": "- Solid understanding of Data Structures, Algorithms, and Object-Oriented Design.",
             "section": "requirements",
             "mappedSkillIds": [
-              "dsa"
+              "dsa",
+              "oop"
             ],
             "excludedSkillIds": []
           },
@@ -26537,6 +26885,10 @@
             "reason": "Required skill \"Java OR Go OR C++\" has no validated supporting citations in the source document."
           },
           {
+            "competencyId": "oop",
+            "reason": "Required skill \"OOP\" has no validated supporting citations in the source document."
+          },
+          {
             "competencyId": "caching_strategies",
             "reason": "Required skill \"Caching Strategies\" has no validated supporting citations in the source document."
           },
@@ -26564,7 +26916,7 @@
           "ambiguousCount": 1,
           "unresolvedCount": 0,
           "duplicateCount": 0,
-          "claimsWithoutCitationCount": 4,
+          "claimsWithoutCitationCount": 5,
           "citationAccuracyPct": 98.5,
           "claimSupportAccuracyPct": 2.9
         }
@@ -27060,6 +27412,21 @@
           "confidence": 0.5
         },
         {
+          "requirementId": "oop",
+          "canonical": "OOP",
+          "status": "NOT_DEMONSTRATED",
+          "matchMethod": null,
+          "evidenceIds": [],
+          "citationIds": [],
+          "competencyIds": [],
+          "evidenceContexts": [],
+          "limitations": [
+            "No qualifying evidence found in resume for \"OOP\"."
+          ],
+          "explanation": "No verified evidence was found for \"OOP\" in the resume.",
+          "confidence": 0.95
+        },
+        {
           "requirementId": "caching_strategies",
           "canonical": "Caching Strategies",
           "status": "PARTIALLY_SATISFIED",
@@ -27540,9 +27907,9 @@
           "confidence": 0.95
         }
       ],
-      "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 22% fit score in the Weak match band with 0/11 must-have competencies verified. Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (45/100 pts).",
+      "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 20% fit score in the Weak match band with 0/12 must-have competencies verified. Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (45/100 pts).",
       "subscores": {
-        "requirement_coverage": 12.8,
+        "requirement_coverage": 11.6,
         "evidence_quality": 3.3,
         "project_readiness": 0.5,
         "parser_friendliness": 15,
@@ -28418,6 +28785,36 @@
           "citationValidity": "VERIFIED_EXACT",
           "provenance": "SKILLS_SECTION",
           "attribution": "FAMILIARITY_ONLY"
+        },
+        {
+          "skillId": "oop",
+          "canonical": "OOP",
+          "category": "backend",
+          "required": "must",
+          "weight": 4,
+          "found": false,
+          "evidence": [],
+          "proficiency": 0,
+          "status": "missing",
+          "evidenceScore": 0,
+          "bm25Score": 0,
+          "matchResult": {
+            "requirementId": "oop",
+            "canonical": "OOP",
+            "status": "NOT_DEMONSTRATED",
+            "matchMethod": null,
+            "evidenceIds": [],
+            "citationIds": [],
+            "competencyIds": [],
+            "evidenceContexts": [],
+            "limitations": [
+              "No qualifying evidence found in resume for \"OOP\"."
+            ],
+            "explanation": "No verified evidence was found for \"OOP\" in the resume.",
+            "confidence": 0.95
+          },
+          "claimSupport": "NOT_SUPPORTED",
+          "validatedCitations": []
         },
         {
           "skillId": "caching_strategies",
@@ -32864,9 +33261,9 @@
           "validatedCitations": []
         }
       ],
-      "mustHavesMet": "0/11",
+      "mustHavesMet": "0/12",
       "mustHavesMetRatio": 0,
-      "missingKeywordsCount": 1,
+      "missingKeywordsCount": 2,
       "bestFitTier": "Top Product",
       "seniorityFit": {
         "candidateYears": 0,
@@ -33035,26 +33432,26 @@
           "skillId": "communication_skills"
         },
         {
+          "title": "Add Verifiable Evidence for OOP",
+          "reason": "Missing requirement: OOP. Add a concrete project or work experience bullet.",
+          "expectedScoreGain": 1,
+          "type": "missing_must_have",
+          "skillId": "oop"
+        },
+        {
           "title": "Align Evidence for DSA",
           "reason": "Skill \"DSA\" is mentioned but lacks depth or metric evidence.",
           "expectedScoreGain": 1,
           "type": "weak_evidence",
           "skillId": "dsa"
-        },
-        {
-          "title": "Align Evidence for Caching Strategies",
-          "reason": "Skill \"Caching Strategies\" is mentioned but lacks depth or metric evidence.",
-          "expectedScoreGain": 1,
-          "type": "weak_evidence",
-          "skillId": "caching_strategies"
         }
       ],
       "reportState": {
         "schemaVersion": "2.5.0",
-        "scanId": "scan_81dd924786fe",
+        "scanId": "scan_8e893582aba8",
         "parentScanId": null,
         "resumeHash": "b3dd6a422f87",
-        "jdHash": "790da564d2dd",
+        "jdHash": "ae14919d5fa7",
         "appliedProfile": {
           "profileId": "entry",
           "displayName": "Entry-Level / Fresher",
@@ -33140,6 +33537,16 @@
               "Java, Python, C, C++"
             ],
             "ruleOrSkillId": "dsa"
+          },
+          {
+            "id": "fnd_eba1202ebda8",
+            "type": "skill_gap",
+            "confidence": "verified",
+            "title": "Missing Must-Have: OOP",
+            "explanation": "Target role requires \"OOP\". No matching keyword or project bullet was detected.",
+            "linkedLedgerFactor": "requirement_coverage",
+            "linkedEvidenceIds": [],
+            "ruleOrSkillId": "oop"
           },
           {
             "id": "fnd_9893386d6993",
@@ -33515,6 +33922,15 @@
             "weight": 5
           },
           {
+            "id": "oop",
+            "canonicalName": "OOP",
+            "category": "backend",
+            "importance": "must",
+            "groupId": null,
+            "sourceQuote": "OOP",
+            "weight": 4
+          },
+          {
             "id": "caching_strategies",
             "canonicalName": "Caching Strategies",
             "category": "backend",
@@ -33833,6 +34249,18 @@
             "weight": 5
           },
           {
+            "skillId": "oop",
+            "canonicalName": "OOP",
+            "category": "backend",
+            "importance": "must",
+            "groupId": null,
+            "status": "missing",
+            "proficiency": 0,
+            "label": "Missing / Not Detected",
+            "evidence": [],
+            "weight": 4
+          },
+          {
             "skillId": "caching_strategies",
             "canonicalName": "Caching Strategies",
             "category": "backend",
@@ -33980,11 +34408,11 @@
             {
               "factor": "requirement_coverage",
               "factorLabel": "Requirement Coverage",
-              "earned": 12.8,
+              "earned": 11.6,
               "max": 40,
-              "formula": "raw(32) * effectiveWeight(40.0%)",
+              "formula": "raw(29) * effectiveWeight(40.0%)",
               "inputs": {
-                "count": 12.8
+                "count": 11.6
               }
             },
             {
@@ -34028,12 +34456,12 @@
               }
             }
           ],
-          "totalEarned": 31.6,
+          "totalEarned": 30.4,
           "totalBonuses": 0,
           "totalDeductions": 10,
-          "preClampScore": 21.6,
+          "preClampScore": 20.4,
           "wasClamped": false,
-          "roundedScore": 22
+          "roundedScore": 20
         },
         "penalties": [
           {
@@ -34056,6 +34484,15 @@
             "targetSkillId": "communication_skills"
           },
           {
+            "id": "fix-oop",
+            "title": "Add Verifiable Evidence for OOP",
+            "reason": "Missing requirement: OOP. Add a concrete project or work experience bullet.",
+            "gain": 1,
+            "effort": "small_addition",
+            "type": "missing_must_have",
+            "targetSkillId": "oop"
+          },
+          {
             "id": "fix-dsa",
             "title": "Align Evidence for DSA",
             "reason": "Skill \"DSA\" is mentioned but lacks depth or metric evidence.",
@@ -34063,15 +34500,6 @@
             "effort": "wording_fix",
             "type": "weak_evidence",
             "targetSkillId": "dsa"
-          },
-          {
-            "id": "fix-caching_strategies",
-            "title": "Align Evidence for Caching Strategies",
-            "reason": "Skill \"Caching Strategies\" is mentioned but lacks depth or metric evidence.",
-            "gain": 1,
-            "effort": "wording_fix",
-            "type": "weak_evidence",
-            "targetSkillId": "caching_strategies"
           }
         ],
         "bullets": [
@@ -34345,11 +34773,52 @@
             ]
           },
           {
+            "skillId": "oop",
+            "canonicalName": "OOP",
+            "category": "backend",
+            "stage": "foundation",
+            "priority": 6,
+            "whyItMatters": "OOP questions are standard in interviews and show up in how your project code is organised.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "title": "Learn",
+                "action": "Learn the four pillars with small code examples, then the SOLID principles."
+              },
+              {
+                "stepNumber": 2,
+                "title": "Build proof",
+                "action": "Refactor one of your projects to use clear classes and interfaces, and explain one design decision in the README."
+              },
+              {
+                "stepNumber": 3,
+                "title": "Add it to your resume",
+                "action": "Refactored [project] into [N] classes/modules using [pattern], [result: e.g. [X%] less duplicated code, only if measured]"
+              }
+            ],
+            "miniProject": {
+              "title": "OOP Verification Project",
+              "acceptanceCriteria": [
+                "Before/after code in a public repository.",
+                "README section explaining the design."
+              ]
+            },
+            "exampleBullet": "Refactored [project] into [N] classes/modules using [pattern], [result: e.g. [X%] less duplicated code, only if measured]",
+            "evidenceOfDone": [
+              "Before/after code in a public repository.",
+              "README section explaining the design."
+            ],
+            "estimatedHours": 15,
+            "resources": [
+              "OOP"
+            ]
+          },
+          {
             "skillId": "or_cpp_or_go_or_java",
             "canonicalName": "Java OR Go OR C++",
             "category": "languages",
             "stage": "foundation",
-            "priority": 6,
+            "priority": 7,
             "whyItMatters": "You list Java OR Go OR C++, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Coding rounds and the job itself happen in Java OR Go OR C++; it is listed as a requirement.",
             "steps": [
               {
@@ -34390,7 +34859,7 @@
             "canonicalName": "Git",
             "category": "core_engineering",
             "stage": "foundation",
-            "priority": 7,
+            "priority": 8,
             "whyItMatters": "You list Git, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Every team ships through Git; interviewers check that you can branch, review and recover from a mistake without help.",
             "steps": [
               {
@@ -34431,7 +34900,7 @@
             "canonicalName": "Microservices Architecture",
             "category": "backend",
             "stage": "core role skills",
-            "priority": 8,
+            "priority": 9,
             "whyItMatters": "You list Microservices Architecture, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Decoupled services allow independent scaling, localized deployments, and clear domain boundaries.",
             "steps": [
               {
@@ -34474,7 +34943,7 @@
             "canonicalName": "Caching Strategies",
             "category": "backend",
             "stage": "core role skills",
-            "priority": 9,
+            "priority": 10,
             "whyItMatters": "You list Caching Strategies, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
             "steps": [
               {
@@ -34515,7 +34984,7 @@
             "canonicalName": "Communication Skills",
             "category": "product_analytics",
             "stage": "core role skills",
-            "priority": 10,
+            "priority": 11,
             "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) interviews judge communication from how you explain your own work, so the proof is a clear written or spoken account, not the phrase on a resume.",
             "steps": [
               {
@@ -34556,7 +35025,7 @@
             "canonicalName": "Redis",
             "category": "databases",
             "stage": "core role skills",
-            "priority": 11,
+            "priority": 12,
             "whyItMatters": "You list Redis, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Redis to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
             "steps": [
               {
@@ -34595,8 +35064,8 @@
         ],
         "verdict": {
           "band": "Weak match",
-          "headline": "Low must-have coverage (0/11 evidenced) · overall Weak match",
-          "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 22% fit score in the Weak match band."
+          "headline": "Low must-have coverage (0/12 evidenced) · overall Weak match",
+          "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 20% fit score in the Weak match band."
         },
         "meta": {
           "detectedRequiredLevel": "entry",
@@ -34677,20 +35146,20 @@
         }
       },
       "quickRoast": {
-        "finalScore": 22,
-        "oneLineVerdict": "Weak match (22%) for REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) (0/11 must-haves met); significant skill and experience gaps remain.",
+        "finalScore": 20,
+        "oneLineVerdict": "Weak match (20%) for REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) (0/12 must-haves met); significant skill and experience gaps remain.",
         "strengths": [],
         "gaps": [
+          {
+            "title": "Missing OOP",
+            "gapType": "missing_required"
+          },
           {
             "title": "Missing Communication Skills",
             "gapType": "missing_required"
           },
           {
             "title": "Weak evidence for Microservices Architecture",
-            "gapType": "weak_evidence"
-          },
-          {
-            "title": "Weak evidence for Java",
             "gapType": "weak_evidence"
           }
         ],
@@ -34700,23 +35169,23 @@
             "action": "Missing requirement: Communication Skills. Add a concrete project or work experience bullet."
           },
           {
-            "title": "Align Evidence for DSA",
-            "action": "Skill \"DSA\" is mentioned but lacks depth or metric evidence."
+            "title": "Add Verifiable Evidence for OOP",
+            "action": "Missing requirement: OOP. Add a concrete project or work experience bullet."
           },
           {
-            "title": "Align Evidence for Caching Strategies",
-            "action": "Skill \"Caching Strategies\" is mentioned but lacks depth or metric evidence."
+            "title": "Align Evidence for DSA",
+            "action": "Skill \"DSA\" is mentioned but lacks depth or metric evidence."
           }
         ]
       },
       "applicationGuidance": "Significant gaps to address",
       "talentLensReadiness": {
-        "overallStatus": "Potential fit with evidence gaps",
+        "overallStatus": "Low current fit",
         "bestFitRoles": [
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
-            "fitStatus": "Potential fit with evidence gaps · Grade C · Required shown 7/9",
-            "score": 36
+            "fitStatus": "Low current fit · Grade D · Required shown 7/10",
+            "score": 32
           }
         ],
         "strongestEvidence": [],
@@ -34727,17 +35196,18 @@
           "Java OR Go OR C++"
         ],
         "missingCompetencies": [
+          "OOP",
           "Caching Strategies",
           "Communication Skills"
         ],
         "bestFitCompanyGroups": [
           "Early Career & Incubator Programs"
         ],
-        "mainRisk": "Missing evidence for core mandatory skill: Communication Skills",
+        "mainRisk": "Missing evidence for core mandatory skill: OOP",
         "threeNextActions": [
           "Your resume suggests Caching Strategies but never names it. Name it in the bullet where you used it.",
           "Add a work or project bullet that uses each of these: Java, Redis, DSA, SQL, Git, Docker and Linux.",
-          "Skills for this job that appear in a bullet: 0 of 8 are used in a work or project bullet."
+          "OOP was not found in your resume. If you have used it, add a bullet that shows where; if not, plan a small project that uses it."
         ]
       },
       "audit": {
@@ -35028,11 +35498,60 @@
             "effort": "Small"
           },
           {
+            "skillId": "oop",
+            "canonical": "OOP",
+            "category": "backend",
+            "stage": "Foundation",
+            "stageOrder": 6,
+            "required": "must",
+            "status": "missing",
+            "weight": 4,
+            "whyItMatters": "OOP questions are standard in interviews and show up in how your project code is organised.",
+            "orderRationale": "Must-have in this job description (priority 4 of 5).",
+            "prerequisitesNeeded": [],
+            "unlocksSkills": [],
+            "steps": [
+              {
+                "stepNumber": 1,
+                "title": "Learn",
+                "action": "Learn the four pillars with small code examples, then the SOLID principles."
+              },
+              {
+                "stepNumber": 2,
+                "title": "Build proof",
+                "action": "Refactor one of your projects to use clear classes and interfaces, and explain one design decision in the README."
+              },
+              {
+                "stepNumber": 3,
+                "title": "Add it to your resume",
+                "action": "Refactored [project] into [N] classes/modules using [pattern], [result: e.g. [X%] less duplicated code, only if measured]"
+              }
+            ],
+            "exampleBullet": "[What you did] with OOP for [the place, people or amount], checked with [a known value, a drawing or a senior]",
+            "evidenceOfDone": [
+              "Before/after code in a public repository.",
+              "README section explaining the design."
+            ],
+            "topics": [
+              "Classes, objects and encapsulation",
+              "Inheritance vs composition",
+              "Polymorphism and interfaces",
+              "SOLID principles with examples"
+            ],
+            "resources": [
+              {
+                "title": "roadmap.sh: Backend",
+                "url": "https://roadmap.sh/backend"
+              }
+            ],
+            "effort": "Medium"
+          },
+          {
             "skillId": "git",
             "canonical": "Git",
             "category": "core_engineering",
             "stage": "Foundation",
-            "stageOrder": 6,
+            "stageOrder": 7,
             "required": "must",
             "status": "weak",
             "weight": 3,
@@ -35082,7 +35601,7 @@
             "canonical": "Caching Strategies",
             "category": "backend",
             "stage": "Core Role Skills",
-            "stageOrder": 7,
+            "stageOrder": 8,
             "required": "must",
             "status": "missing",
             "weight": 4,
@@ -35132,7 +35651,7 @@
             "canonical": "Redis",
             "category": "databases",
             "stage": "Core Role Skills",
-            "stageOrder": 8,
+            "stageOrder": 9,
             "required": "must",
             "status": "weak",
             "weight": 4,
@@ -35182,7 +35701,7 @@
             "canonical": "Microservices Architecture",
             "category": "backend",
             "stage": "Differentiators",
-            "stageOrder": 9,
+            "stageOrder": 10,
             "required": "must",
             "status": "weak",
             "weight": 4,
@@ -35475,11 +35994,60 @@
               "effort": "Small"
             },
             {
+              "skillId": "oop",
+              "canonical": "OOP",
+              "category": "backend",
+              "stage": "Foundation",
+              "stageOrder": 6,
+              "required": "must",
+              "status": "missing",
+              "weight": 4,
+              "whyItMatters": "OOP questions are standard in interviews and show up in how your project code is organised.",
+              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "prerequisitesNeeded": [],
+              "unlocksSkills": [],
+              "steps": [
+                {
+                  "stepNumber": 1,
+                  "title": "Learn",
+                  "action": "Learn the four pillars with small code examples, then the SOLID principles."
+                },
+                {
+                  "stepNumber": 2,
+                  "title": "Build proof",
+                  "action": "Refactor one of your projects to use clear classes and interfaces, and explain one design decision in the README."
+                },
+                {
+                  "stepNumber": 3,
+                  "title": "Add it to your resume",
+                  "action": "Refactored [project] into [N] classes/modules using [pattern], [result: e.g. [X%] less duplicated code, only if measured]"
+                }
+              ],
+              "exampleBullet": "[What you did] with OOP for [the place, people or amount], checked with [a known value, a drawing or a senior]",
+              "evidenceOfDone": [
+                "Before/after code in a public repository.",
+                "README section explaining the design."
+              ],
+              "topics": [
+                "Classes, objects and encapsulation",
+                "Inheritance vs composition",
+                "Polymorphism and interfaces",
+                "SOLID principles with examples"
+              ],
+              "resources": [
+                {
+                  "title": "roadmap.sh: Backend",
+                  "url": "https://roadmap.sh/backend"
+                }
+              ],
+              "effort": "Medium"
+            },
+            {
               "skillId": "git",
               "canonical": "Git",
               "category": "core_engineering",
               "stage": "Foundation",
-              "stageOrder": 6,
+              "stageOrder": 7,
               "required": "must",
               "status": "weak",
               "weight": 3,
@@ -35531,7 +36099,7 @@
               "canonical": "Caching Strategies",
               "category": "backend",
               "stage": "Core Role Skills",
-              "stageOrder": 7,
+              "stageOrder": 8,
               "required": "must",
               "status": "missing",
               "weight": 4,
@@ -35581,7 +36149,7 @@
               "canonical": "Redis",
               "category": "databases",
               "stage": "Core Role Skills",
-              "stageOrder": 8,
+              "stageOrder": 9,
               "required": "must",
               "status": "weak",
               "weight": 4,
@@ -35633,7 +36201,7 @@
               "canonical": "Microservices Architecture",
               "category": "backend",
               "stage": "Differentiators",
-              "stageOrder": 9,
+              "stageOrder": 10,
               "required": "must",
               "status": "weak",
               "weight": 4,
@@ -35677,8 +36245,8 @@
             }
           ]
         },
-        "totalSkillsToAcquire": 9,
-        "mustHaveCount": 8,
+        "totalSkillsToAcquire": 10,
+        "mustHaveCount": 9,
         "niceToHaveCount": 1,
         "rewrites": []
       },
@@ -35686,10 +36254,10 @@
         "modelVersion": "6.1.0-start",
         "calibrated": false,
         "fit": {
-          "value": 36,
-          "low": 36,
-          "high": 40,
-          "grade": "C",
+          "value": 32,
+          "low": 32,
+          "high": 36,
+          "grade": "D",
           "notEligible": false,
           "withheld": false,
           "withheldReason": null
@@ -35705,7 +36273,7 @@
             "work": 0,
             "project": 0,
             "listed": 7,
-            "missing": 1,
+            "missing": 2,
             "contradicted": 0
           },
           "preferred": {
@@ -35776,6 +36344,21 @@
             "unsure": false,
             "advice": [],
             "fix": "Only listed. Add one work or project bullet that shows where you used DSA."
+          },
+          {
+            "id": "required:oop",
+            "tag": "required",
+            "jdQuote": "- Solid understanding of Data Structures, Algorithms, and Object-Oriented Design.",
+            "skillIds": [
+              "oop"
+            ],
+            "label": "OOP",
+            "level": "missing",
+            "resumeQuote": null,
+            "source": "rules",
+            "unsure": false,
+            "advice": [],
+            "fix": "Not found in your resume. If you have used OOP, add a bullet that shows where; if not, plan a small project that uses it."
           },
           {
             "id": "required:caching_strategies",
@@ -36015,12 +36598,13 @@
             "rowId": "required:go|java"
           },
           {
-            "rule": "quality",
-            "text": "Skills for this job that appear in a bullet: 0 of 8 are used in a work or project bullet."
+            "rule": "build_it",
+            "text": "OOP was not found in your resume. If you have used it, add a bullet that shows where; if not, plan a small project that uses it.",
+            "rowId": "required:oop"
           }
         ],
         "jdKind": "standard",
-        "summary": "Shows 7 of 8 Required items, 0 in work or projects; 7 only listed, 1 not found.",
+        "summary": "Shows 7 of 9 Required items, 0 in work or projects; 7 only listed, 2 not found.",
         "learning": {
           "items": [
             {
@@ -36271,11 +36855,60 @@
               "effort": "Small"
             },
             {
+              "skillId": "oop",
+              "canonical": "OOP",
+              "category": "backend",
+              "stage": "Foundation",
+              "stageOrder": 6,
+              "required": "must",
+              "status": "missing",
+              "weight": 4,
+              "whyItMatters": "OOP questions are standard in interviews and show up in how your project code is organised.",
+              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "prerequisitesNeeded": [],
+              "unlocksSkills": [],
+              "steps": [
+                {
+                  "stepNumber": 1,
+                  "title": "Learn",
+                  "action": "Learn the four pillars with small code examples, then the SOLID principles."
+                },
+                {
+                  "stepNumber": 2,
+                  "title": "Build proof",
+                  "action": "Refactor one of your projects to use clear classes and interfaces, and explain one design decision in the README."
+                },
+                {
+                  "stepNumber": 3,
+                  "title": "Add it to your resume",
+                  "action": "Refactored [project] into [N] classes/modules using [pattern], [result: e.g. [X%] less duplicated code, only if measured]"
+                }
+              ],
+              "exampleBullet": "[What you did] with OOP for [the place, people or amount], checked with [a known value, a drawing or a senior]",
+              "evidenceOfDone": [
+                "Before/after code in a public repository.",
+                "README section explaining the design."
+              ],
+              "topics": [
+                "Classes, objects and encapsulation",
+                "Inheritance vs composition",
+                "Polymorphism and interfaces",
+                "SOLID principles with examples"
+              ],
+              "resources": [
+                {
+                  "title": "roadmap.sh: Backend",
+                  "url": "https://roadmap.sh/backend"
+                }
+              ],
+              "effort": "Medium"
+            },
+            {
               "skillId": "git",
               "canonical": "Git",
               "category": "core_engineering",
               "stage": "Foundation",
-              "stageOrder": 6,
+              "stageOrder": 7,
               "required": "must",
               "status": "weak",
               "weight": 3,
@@ -36325,7 +36958,7 @@
               "canonical": "Caching Strategies",
               "category": "backend",
               "stage": "Core Role Skills",
-              "stageOrder": 7,
+              "stageOrder": 8,
               "required": "must",
               "status": "missing",
               "weight": 4,
@@ -36375,7 +37008,7 @@
               "canonical": "Redis",
               "category": "databases",
               "stage": "Core Role Skills",
-              "stageOrder": 8,
+              "stageOrder": 9,
               "required": "must",
               "status": "weak",
               "weight": 4,
@@ -36425,7 +37058,7 @@
               "canonical": "Microservices Architecture",
               "category": "backend",
               "stage": "Differentiators",
-              "stageOrder": 9,
+              "stageOrder": 10,
               "required": "must",
               "status": "weak",
               "weight": 4,
@@ -36718,11 +37351,60 @@
                 "effort": "Small"
               },
               {
+                "skillId": "oop",
+                "canonical": "OOP",
+                "category": "backend",
+                "stage": "Foundation",
+                "stageOrder": 6,
+                "required": "must",
+                "status": "missing",
+                "weight": 4,
+                "whyItMatters": "OOP questions are standard in interviews and show up in how your project code is organised.",
+                "orderRationale": "Must-have in this job description (priority 4 of 5).",
+                "prerequisitesNeeded": [],
+                "unlocksSkills": [],
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "title": "Learn",
+                    "action": "Learn the four pillars with small code examples, then the SOLID principles."
+                  },
+                  {
+                    "stepNumber": 2,
+                    "title": "Build proof",
+                    "action": "Refactor one of your projects to use clear classes and interfaces, and explain one design decision in the README."
+                  },
+                  {
+                    "stepNumber": 3,
+                    "title": "Add it to your resume",
+                    "action": "Refactored [project] into [N] classes/modules using [pattern], [result: e.g. [X%] less duplicated code, only if measured]"
+                  }
+                ],
+                "exampleBullet": "[What you did] with OOP for [the place, people or amount], checked with [a known value, a drawing or a senior]",
+                "evidenceOfDone": [
+                  "Before/after code in a public repository.",
+                  "README section explaining the design."
+                ],
+                "topics": [
+                  "Classes, objects and encapsulation",
+                  "Inheritance vs composition",
+                  "Polymorphism and interfaces",
+                  "SOLID principles with examples"
+                ],
+                "resources": [
+                  {
+                    "title": "roadmap.sh: Backend",
+                    "url": "https://roadmap.sh/backend"
+                  }
+                ],
+                "effort": "Medium"
+              },
+              {
                 "skillId": "git",
                 "canonical": "Git",
                 "category": "core_engineering",
                 "stage": "Foundation",
-                "stageOrder": 6,
+                "stageOrder": 7,
                 "required": "must",
                 "status": "weak",
                 "weight": 3,
@@ -36774,7 +37456,7 @@
                 "canonical": "Caching Strategies",
                 "category": "backend",
                 "stage": "Core Role Skills",
-                "stageOrder": 7,
+                "stageOrder": 8,
                 "required": "must",
                 "status": "missing",
                 "weight": 4,
@@ -36824,7 +37506,7 @@
                 "canonical": "Redis",
                 "category": "databases",
                 "stage": "Core Role Skills",
-                "stageOrder": 8,
+                "stageOrder": 9,
                 "required": "must",
                 "status": "weak",
                 "weight": 4,
@@ -36876,7 +37558,7 @@
                 "canonical": "Microservices Architecture",
                 "category": "backend",
                 "stage": "Differentiators",
-                "stageOrder": 9,
+                "stageOrder": 10,
                 "required": "must",
                 "status": "weak",
                 "weight": 4,
@@ -36920,8 +37602,8 @@
               }
             ]
           },
-          "totalSkillsToAcquire": 9,
-          "mustHaveCount": 8,
+          "totalSkillsToAcquire": 10,
+          "mustHaveCount": 9,
           "niceToHaveCount": 1,
           "rewrites": []
         },
@@ -36993,6 +37675,13 @@
               "inTaxonomy": true
             },
             {
+              "id": "oop",
+              "text": "OOP",
+              "category": "must",
+              "confidence": 1,
+              "inTaxonomy": true
+            },
+            {
               "id": "caching_strategies",
               "text": "Caching Strategies",
               "category": "must",
@@ -37054,7 +37743,7 @@
             "label": "Requirement Coverage",
             "applicable": true,
             "rawInputs": {
-              "totalRequirements": 11,
+              "totalRequirements": 12,
               "demonstratedRequirements": 10,
               "impliedRequirements": 0,
               "req_evidenced_microservices": "skillsBlockOnly",
@@ -37067,6 +37756,8 @@
               "req_credit_or_cpp_or_go_or_java": 0.35,
               "req_evidenced_dsa": "skillsBlockOnly",
               "req_credit_dsa": 0.35,
+              "req_evidenced_oop": "none",
+              "req_credit_oop": 0,
               "req_evidenced_caching_strategies": "skillsBlockOnly",
               "req_credit_caching_strategies": 0.35,
               "req_evidenced_sql": "skillsBlockOnly",
@@ -37080,24 +37771,24 @@
               "req_evidenced_communication_skills": "none",
               "req_credit_communication_skills": 0
             },
-            "rawScore": 32,
+            "rawScore": 29,
             "nominalWeight": 40,
             "effectiveWeight": 0.4,
-            "contribution": 12.8,
+            "contribution": 11.6,
             "subScores": [
               {
                 "id": "sub_must_have_skills",
                 "label": "Mandatory / Must-Have Requirements",
-                "score": 32,
+                "score": 29,
                 "weight": 75,
-                "contribution": 23.86363636363636
+                "contribution": 21.875
               },
               {
                 "id": "sub_preferred_skills",
                 "label": "Preferred / Nice-to-Have Skills",
-                "score": 32,
+                "score": 29,
                 "weight": 25,
-                "contribution": 7.954545454545454
+                "contribution": 7.291666666666668
               }
             ],
             "flags": []
@@ -37119,7 +37810,7 @@
             "contribution": 3.3,
             "rawContribution": 8.25,
             "relevanceFactor": 0.4,
-            "relevanceReason": "scaled by domain relevance 0.40: 0 of 11 required skills evidenced",
+            "relevanceReason": "scaled by domain relevance 0.40: 0 of 12 required skills evidenced",
             "subScores": [
               {
                 "id": "sub_action_verbs",
@@ -37169,7 +37860,7 @@
             "contribution": 0.5,
             "rawContribution": 1.2,
             "relevanceFactor": 0.4,
-            "relevanceReason": "scaled by domain relevance 0.40: 0 of 11 required skills evidenced",
+            "relevanceReason": "scaled by domain relevance 0.40: 0 of 12 required skills evidenced",
             "subScores": [
               {
                 "id": "sub_architecture_depth",
@@ -37258,7 +37949,7 @@
             "contribution": 0,
             "rawContribution": 0,
             "relevanceFactor": 0.4,
-            "relevanceReason": "scaled by domain relevance 0.40: 0 of 11 required skills evidenced",
+            "relevanceReason": "scaled by domain relevance 0.40: 0 of 12 required skills evidenced",
             "subScores": [],
             "flags": []
           }
@@ -37273,32 +37964,32 @@
             "cause": "extreme_keyword_stuffing"
           }
         ],
-        "composite": 22,
-        "compositeDisplay": 22,
+        "composite": 20,
+        "compositeDisplay": 20,
         "band": {
-          "low": 20,
-          "high": 24,
+          "low": 18,
+          "high": 22,
           "width": 4,
           "label": "Stable"
         },
         "confidence": 0.9,
         "warnings": [
-          "Low mandatory coverage: 0 of 11 required skills evidenced"
+          "Low mandatory coverage: 0 of 12 required skills evidenced"
         ],
         "advisories": [
           "Word count (136) is outside the recommended 250-1200 range (advisory only; no deduction)."
         ],
-        "rawSubtotal": 31.6,
+        "rawSubtotal": 30.4,
         "totalBonuses": 0,
         "totalDeductions": 10,
-        "preClampScore": 21.6,
+        "preClampScore": 20.4,
         "wasClamped": false,
         "borderline": false,
         "overqualified": false
       },
       "bandDetails": {
-        "low": 20,
-        "high": 24,
+        "low": 18,
+        "high": 22,
         "width": 4,
         "label": "Stable"
       },
@@ -37312,14 +38003,14 @@
   "ats_weak_backend": {
     "success": true,
     "result": {
-      "score": 21,
+      "score": 20,
       "band": "Weak match",
       "confidence": "High",
       "confidenceReason": "Word count (104) outside recommended 250-1200 advisory range (no deduction)",
       "confidenceFactors": [
         "Word count (104) outside recommended 250-1200 advisory range (no deduction)"
       ],
-      "headline": "Low must-have coverage (0/11 evidenced) · overall Weak match",
+      "headline": "Low must-have coverage (0/12 evidenced) · overall Weak match",
       "candidateName": "AMIT KUMAR",
       "employerName": null,
       "targetRoleTitle": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
@@ -37433,6 +38124,16 @@
             "confidence": 1
           },
           {
+            "skillId": "oop",
+            "canonical": "OOP",
+            "category": "backend",
+            "required": "must",
+            "weight": 4,
+            "sourceType": "explicit",
+            "sourceSentence": "- Solid understanding of Data Structures, Algorithms, and Object-Oriented Design.",
+            "confidence": 1
+          },
+          {
             "skillId": "caching_strategies",
             "canonical": "Caching Strategies",
             "category": "backend",
@@ -37523,14 +38224,6 @@
           }
         ],
         "inferredRecommendations": [
-          {
-            "skillId": "oop",
-            "canonical": "OOP",
-            "category": "backend",
-            "weight": 4,
-            "sourceRole": "Software Engineer",
-            "reason": "Commonly expected for Software Engineer roles, but not explicitly stated in this posting."
-          },
           {
             "skillId": "python",
             "canonical": "Python",
@@ -37642,7 +38335,8 @@
             "text": "- Solid understanding of Data Structures, Algorithms, and Object-Oriented Design.",
             "section": "requirements",
             "mappedSkillIds": [
-              "dsa"
+              "dsa",
+              "oop"
             ],
             "excludedSkillIds": []
           },
@@ -39180,6 +39874,10 @@
             "reason": "Required skill \"DSA\" has no validated supporting citations in the source document."
           },
           {
+            "competencyId": "oop",
+            "reason": "Required skill \"OOP\" has no validated supporting citations in the source document."
+          },
+          {
             "competencyId": "caching_strategies",
             "reason": "Required skill \"Caching Strategies\" has no validated supporting citations in the source document."
           },
@@ -39219,7 +39917,7 @@
           "ambiguousCount": 0,
           "unresolvedCount": 0,
           "duplicateCount": 0,
-          "claimsWithoutCitationCount": 10,
+          "claimsWithoutCitationCount": 11,
           "citationAccuracyPct": 100,
           "claimSupportAccuracyPct": 33.3
         }
@@ -39377,6 +40075,21 @@
           "confidence": 0.95
         },
         {
+          "requirementId": "oop",
+          "canonical": "OOP",
+          "status": "NOT_DEMONSTRATED",
+          "matchMethod": null,
+          "evidenceIds": [],
+          "citationIds": [],
+          "competencyIds": [],
+          "evidenceContexts": [],
+          "limitations": [
+            "No qualifying evidence found in resume for \"OOP\"."
+          ],
+          "explanation": "No verified evidence was found for \"OOP\" in the resume.",
+          "confidence": 0.95
+        },
+        {
           "requirementId": "caching_strategies",
           "canonical": "Caching Strategies",
           "status": "NOT_DEMONSTRATED",
@@ -39509,9 +40222,9 @@
           "confidence": 0.95
         }
       ],
-      "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 21% fit score in the Weak match band with 0/11 must-have competencies verified. Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (45/100 pts).",
+      "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 20% fit score in the Weak match band with 0/12 must-have competencies verified. Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (45/100 pts).",
       "subscores": {
-        "requirement_coverage": 4,
+        "requirement_coverage": 3.6,
         "evidence_quality": 1.2,
         "project_readiness": 0.5,
         "parser_friendliness": 15,
@@ -39895,6 +40608,36 @@
               "No qualifying evidence found in resume for \"DSA\"."
             ],
             "explanation": "No verified evidence was found for \"DSA\" in the resume.",
+            "confidence": 0.95
+          },
+          "claimSupport": "NOT_SUPPORTED",
+          "validatedCitations": []
+        },
+        {
+          "skillId": "oop",
+          "canonical": "OOP",
+          "category": "backend",
+          "required": "must",
+          "weight": 4,
+          "found": false,
+          "evidence": [],
+          "proficiency": 0,
+          "status": "missing",
+          "evidenceScore": 0,
+          "bm25Score": 0,
+          "matchResult": {
+            "requirementId": "oop",
+            "canonical": "OOP",
+            "status": "NOT_DEMONSTRATED",
+            "matchMethod": null,
+            "evidenceIds": [],
+            "citationIds": [],
+            "competencyIds": [],
+            "evidenceContexts": [],
+            "limitations": [
+              "No qualifying evidence found in resume for \"OOP\"."
+            ],
+            "explanation": "No verified evidence was found for \"OOP\" in the resume.",
             "confidence": 0.95
           },
           "claimSupport": "NOT_SUPPORTED",
@@ -40408,9 +41151,9 @@
           "validatedCitations": []
         }
       ],
-      "mustHavesMet": "0/11",
+      "mustHavesMet": "0/12",
       "mustHavesMetRatio": 0,
-      "missingKeywordsCount": 8,
+      "missingKeywordsCount": 9,
       "bestFitTier": "Top Product",
       "seniorityFit": {
         "candidateYears": 0,
@@ -40596,10 +41339,10 @@
       ],
       "reportState": {
         "schemaVersion": "2.5.0",
-        "scanId": "scan_7e31a6e35868",
+        "scanId": "scan_7cea1fdb4e70",
         "parentScanId": null,
         "resumeHash": "6a748b237e13",
-        "jdHash": "790da564d2dd",
+        "jdHash": "ae14919d5fa7",
         "appliedProfile": {
           "profileId": "entry",
           "displayName": "Entry-Level / Fresher",
@@ -40679,6 +41422,16 @@
             "linkedLedgerFactor": "requirement_coverage",
             "linkedEvidenceIds": [],
             "ruleOrSkillId": "dsa"
+          },
+          {
+            "id": "fnd_eba1202ebda8",
+            "type": "skill_gap",
+            "confidence": "verified",
+            "title": "Missing Must-Have: OOP",
+            "explanation": "Target role requires \"OOP\". No matching keyword or project bullet was detected.",
+            "linkedLedgerFactor": "requirement_coverage",
+            "linkedEvidenceIds": [],
+            "ruleOrSkillId": "oop"
           },
           {
             "id": "fnd_9893386d6993",
@@ -41081,6 +41834,15 @@
             "weight": 5
           },
           {
+            "id": "oop",
+            "canonicalName": "OOP",
+            "category": "backend",
+            "importance": "must",
+            "groupId": null,
+            "sourceQuote": "OOP",
+            "weight": 4
+          },
+          {
             "id": "caching_strategies",
             "canonicalName": "Caching Strategies",
             "category": "backend",
@@ -41266,6 +42028,18 @@
             "weight": 5
           },
           {
+            "skillId": "oop",
+            "canonicalName": "OOP",
+            "category": "backend",
+            "importance": "must",
+            "groupId": null,
+            "status": "missing",
+            "proficiency": 0,
+            "label": "Missing / Not Detected",
+            "evidence": [],
+            "weight": 4
+          },
+          {
             "skillId": "caching_strategies",
             "canonicalName": "Caching Strategies",
             "category": "backend",
@@ -41357,11 +42131,11 @@
             {
               "factor": "requirement_coverage",
               "factorLabel": "Requirement Coverage",
-              "earned": 4,
+              "earned": 3.6,
               "max": 40,
-              "formula": "raw(10) * effectiveWeight(40.0%)",
+              "formula": "raw(9) * effectiveWeight(40.0%)",
               "inputs": {
-                "count": 4
+                "count": 3.6
               }
             },
             {
@@ -41405,12 +42179,12 @@
               }
             }
           ],
-          "totalEarned": 20.7,
+          "totalEarned": 20.3,
           "totalBonuses": 0,
           "totalDeductions": 0,
-          "preClampScore": 20.7,
+          "preClampScore": 20.3,
           "wasClamped": false,
-          "roundedScore": 21
+          "roundedScore": 20
         },
         "penalties": [],
         "fixes": [
@@ -41758,11 +42532,52 @@
             ]
           },
           {
+            "skillId": "oop",
+            "canonicalName": "OOP",
+            "category": "backend",
+            "stage": "foundation",
+            "priority": 6,
+            "whyItMatters": "OOP questions are standard in interviews and show up in how your project code is organised.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "title": "Learn",
+                "action": "Learn the four pillars with small code examples, then the SOLID principles."
+              },
+              {
+                "stepNumber": 2,
+                "title": "Build proof",
+                "action": "Refactor one of your projects to use clear classes and interfaces, and explain one design decision in the README."
+              },
+              {
+                "stepNumber": 3,
+                "title": "Add it to your resume",
+                "action": "Refactored [project] into [N] classes/modules using [pattern], [result: e.g. [X%] less duplicated code, only if measured]"
+              }
+            ],
+            "miniProject": {
+              "title": "OOP Verification Project",
+              "acceptanceCriteria": [
+                "Before/after code in a public repository.",
+                "README section explaining the design."
+              ]
+            },
+            "exampleBullet": "Refactored [project] into [N] classes/modules using [pattern], [result: e.g. [X%] less duplicated code, only if measured]",
+            "evidenceOfDone": [
+              "Before/after code in a public repository.",
+              "README section explaining the design."
+            ],
+            "estimatedHours": 15,
+            "resources": [
+              "OOP"
+            ]
+          },
+          {
             "skillId": "or_cpp_or_go_or_java",
             "canonicalName": "Java OR Go OR C++",
             "category": "languages",
             "stage": "foundation",
-            "priority": 6,
+            "priority": 7,
             "whyItMatters": "You list Java OR Go OR C++, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Coding rounds and the job itself happen in Java OR Go OR C++; it is listed as a requirement.",
             "steps": [
               {
@@ -41803,7 +42618,7 @@
             "canonicalName": "Git",
             "category": "core_engineering",
             "stage": "foundation",
-            "priority": 7,
+            "priority": 8,
             "whyItMatters": "Every team ships through Git; interviewers check that you can branch, review and recover from a mistake without help.",
             "steps": [
               {
@@ -41844,7 +42659,7 @@
             "canonicalName": "Microservices Architecture",
             "category": "backend",
             "stage": "core role skills",
-            "priority": 8,
+            "priority": 9,
             "whyItMatters": "Decoupled services allow independent scaling, localized deployments, and clear domain boundaries.",
             "steps": [
               {
@@ -41887,7 +42702,7 @@
             "canonicalName": "Caching Strategies",
             "category": "backend",
             "stage": "core role skills",
-            "priority": 9,
+            "priority": 10,
             "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
             "steps": [
               {
@@ -41928,7 +42743,7 @@
             "canonicalName": "Communication Skills",
             "category": "product_analytics",
             "stage": "core role skills",
-            "priority": 10,
+            "priority": 11,
             "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) interviews judge communication from how you explain your own work, so the proof is a clear written or spoken account, not the phrase on a resume.",
             "steps": [
               {
@@ -41969,7 +42784,7 @@
             "canonicalName": "Redis",
             "category": "databases",
             "stage": "core role skills",
-            "priority": 11,
+            "priority": 12,
             "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Redis to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
             "steps": [
               {
@@ -42008,8 +42823,8 @@
         ],
         "verdict": {
           "band": "Weak match",
-          "headline": "Low must-have coverage (0/11 evidenced) · overall Weak match",
-          "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 21% fit score in the Weak match band."
+          "headline": "Low must-have coverage (0/12 evidenced) · overall Weak match",
+          "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 20% fit score in the Weak match band."
         },
         "meta": {
           "detectedRequiredLevel": "entry",
@@ -42091,8 +42906,8 @@
         }
       },
       "quickRoast": {
-        "finalScore": 21,
-        "oneLineVerdict": "Weak match (21%) for REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) (0/11 must-haves met); significant skill and experience gaps remain.",
+        "finalScore": 20,
+        "oneLineVerdict": "Weak match (20%) for REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) (0/12 must-haves met); significant skill and experience gaps remain.",
         "strengths": [],
         "gaps": [
           {
@@ -42129,8 +42944,8 @@
         "bestFitRoles": [
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
-            "fitStatus": "Low current fit · Grade D · Required shown 2/9",
-            "score": 9
+            "fitStatus": "Low current fit · Grade D · Required shown 2/10",
+            "score": 8
           }
         ],
         "strongestEvidence": [],
@@ -42142,8 +42957,8 @@
         "missingCompetencies": [
           "Redis",
           "DSA",
-          "Caching Strategies",
-          "Git"
+          "OOP",
+          "Caching Strategies"
         ],
         "bestFitCompanyGroups": [
           "Early Career & Incubator Programs"
@@ -42151,7 +42966,7 @@
         "mainRisk": "Missing evidence for core mandatory skill: Microservices Architecture",
         "threeNextActions": [
           "Add a work or project bullet that uses each of these: Java and SQL.",
-          "Not found in your resume: Redis, DSA, Caching Strategies, Git, Docker and Linux. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them.",
+          "Not found in your resume: Redis, DSA, OOP, Caching Strategies, Git, Docker and Linux. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them.",
           "Length suits your experience: 104 words; 200 to 750 suits a fresher (one page)."
         ]
       },
@@ -42435,11 +43250,60 @@
             "effort": "Small"
           },
           {
+            "skillId": "oop",
+            "canonical": "OOP",
+            "category": "backend",
+            "stage": "Foundation",
+            "stageOrder": 6,
+            "required": "must",
+            "status": "missing",
+            "weight": 4,
+            "whyItMatters": "OOP questions are standard in interviews and show up in how your project code is organised.",
+            "orderRationale": "Must-have in this job description (priority 4 of 5).",
+            "prerequisitesNeeded": [],
+            "unlocksSkills": [],
+            "steps": [
+              {
+                "stepNumber": 1,
+                "title": "Learn",
+                "action": "Learn the four pillars with small code examples, then the SOLID principles."
+              },
+              {
+                "stepNumber": 2,
+                "title": "Build proof",
+                "action": "Refactor one of your projects to use clear classes and interfaces, and explain one design decision in the README."
+              },
+              {
+                "stepNumber": 3,
+                "title": "Add it to your resume",
+                "action": "Refactored [project] into [N] classes/modules using [pattern], [result: e.g. [X%] less duplicated code, only if measured]"
+              }
+            ],
+            "exampleBullet": "[What you did] with OOP for [the place, people or amount], checked with [a known value, a drawing or a senior]",
+            "evidenceOfDone": [
+              "Before/after code in a public repository.",
+              "README section explaining the design."
+            ],
+            "topics": [
+              "Classes, objects and encapsulation",
+              "Inheritance vs composition",
+              "Polymorphism and interfaces",
+              "SOLID principles with examples"
+            ],
+            "resources": [
+              {
+                "title": "roadmap.sh: Backend",
+                "url": "https://roadmap.sh/backend"
+              }
+            ],
+            "effort": "Medium"
+          },
+          {
             "skillId": "git",
             "canonical": "Git",
             "category": "core_engineering",
             "stage": "Foundation",
-            "stageOrder": 6,
+            "stageOrder": 7,
             "required": "must",
             "status": "missing",
             "weight": 3,
@@ -42489,7 +43353,7 @@
             "canonical": "Caching Strategies",
             "category": "backend",
             "stage": "Core Role Skills",
-            "stageOrder": 7,
+            "stageOrder": 8,
             "required": "must",
             "status": "missing",
             "weight": 4,
@@ -42539,7 +43403,7 @@
             "canonical": "Redis",
             "category": "databases",
             "stage": "Core Role Skills",
-            "stageOrder": 8,
+            "stageOrder": 9,
             "required": "must",
             "status": "missing",
             "weight": 4,
@@ -42589,7 +43453,7 @@
             "canonical": "Microservices Architecture",
             "category": "backend",
             "stage": "Differentiators",
-            "stageOrder": 9,
+            "stageOrder": 10,
             "required": "must",
             "status": "missing",
             "weight": 4,
@@ -42882,11 +43746,60 @@
               "effort": "Small"
             },
             {
+              "skillId": "oop",
+              "canonical": "OOP",
+              "category": "backend",
+              "stage": "Foundation",
+              "stageOrder": 6,
+              "required": "must",
+              "status": "missing",
+              "weight": 4,
+              "whyItMatters": "OOP questions are standard in interviews and show up in how your project code is organised.",
+              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "prerequisitesNeeded": [],
+              "unlocksSkills": [],
+              "steps": [
+                {
+                  "stepNumber": 1,
+                  "title": "Learn",
+                  "action": "Learn the four pillars with small code examples, then the SOLID principles."
+                },
+                {
+                  "stepNumber": 2,
+                  "title": "Build proof",
+                  "action": "Refactor one of your projects to use clear classes and interfaces, and explain one design decision in the README."
+                },
+                {
+                  "stepNumber": 3,
+                  "title": "Add it to your resume",
+                  "action": "Refactored [project] into [N] classes/modules using [pattern], [result: e.g. [X%] less duplicated code, only if measured]"
+                }
+              ],
+              "exampleBullet": "[What you did] with OOP for [the place, people or amount], checked with [a known value, a drawing or a senior]",
+              "evidenceOfDone": [
+                "Before/after code in a public repository.",
+                "README section explaining the design."
+              ],
+              "topics": [
+                "Classes, objects and encapsulation",
+                "Inheritance vs composition",
+                "Polymorphism and interfaces",
+                "SOLID principles with examples"
+              ],
+              "resources": [
+                {
+                  "title": "roadmap.sh: Backend",
+                  "url": "https://roadmap.sh/backend"
+                }
+              ],
+              "effort": "Medium"
+            },
+            {
               "skillId": "git",
               "canonical": "Git",
               "category": "core_engineering",
               "stage": "Foundation",
-              "stageOrder": 6,
+              "stageOrder": 7,
               "required": "must",
               "status": "missing",
               "weight": 3,
@@ -42938,7 +43851,7 @@
               "canonical": "Caching Strategies",
               "category": "backend",
               "stage": "Core Role Skills",
-              "stageOrder": 7,
+              "stageOrder": 8,
               "required": "must",
               "status": "missing",
               "weight": 4,
@@ -42988,7 +43901,7 @@
               "canonical": "Redis",
               "category": "databases",
               "stage": "Core Role Skills",
-              "stageOrder": 8,
+              "stageOrder": 9,
               "required": "must",
               "status": "missing",
               "weight": 4,
@@ -43040,7 +43953,7 @@
               "canonical": "Microservices Architecture",
               "category": "backend",
               "stage": "Differentiators",
-              "stageOrder": 9,
+              "stageOrder": 10,
               "required": "must",
               "status": "missing",
               "weight": 4,
@@ -43084,8 +43997,8 @@
             }
           ]
         },
-        "totalSkillsToAcquire": 9,
-        "mustHaveCount": 8,
+        "totalSkillsToAcquire": 10,
+        "mustHaveCount": 9,
         "niceToHaveCount": 1,
         "rewrites": [
           {
@@ -43278,9 +44191,9 @@
         "modelVersion": "6.1.0-start",
         "calibrated": false,
         "fit": {
-          "value": 9,
-          "low": 9,
-          "high": 9,
+          "value": 8,
+          "low": 8,
+          "high": 8,
           "grade": "D",
           "notEligible": false,
           "withheld": false,
@@ -43297,7 +44210,7 @@
             "work": 0,
             "project": 0,
             "listed": 2,
-            "missing": 6,
+            "missing": 7,
             "contradicted": 0
           },
           "preferred": {
@@ -43368,6 +44281,21 @@
             "unsure": false,
             "advice": [],
             "fix": "Not found in your resume. If you have used DSA, add a bullet that shows where; if not, plan a small project that uses it."
+          },
+          {
+            "id": "required:oop",
+            "tag": "required",
+            "jdQuote": "- Solid understanding of Data Structures, Algorithms, and Object-Oriented Design.",
+            "skillIds": [
+              "oop"
+            ],
+            "label": "OOP",
+            "level": "missing",
+            "resumeQuote": null,
+            "source": "rules",
+            "unsure": false,
+            "advice": [],
+            "fix": "Not found in your resume. If you have used OOP, add a bullet that shows where; if not, plan a small project that uses it."
           },
           {
             "id": "required:caching_strategies",
@@ -43595,7 +44523,7 @@
           },
           {
             "rule": "build_it",
-            "text": "Not found in your resume: Redis, DSA, Caching Strategies, Git, Docker and Linux. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them.",
+            "text": "Not found in your resume: Redis, DSA, OOP, Caching Strategies, Git, Docker and Linux. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them.",
             "rowId": "required:redis"
           },
           {
@@ -43604,7 +44532,7 @@
           }
         ],
         "jdKind": "standard",
-        "summary": "Shows 2 of 8 Required items, 0 in work or projects; 2 only listed, 6 not found.",
+        "summary": "Shows 2 of 9 Required items, 0 in work or projects; 2 only listed, 7 not found.",
         "learning": {
           "items": [
             {
@@ -43855,11 +44783,60 @@
               "effort": "Small"
             },
             {
+              "skillId": "oop",
+              "canonical": "OOP",
+              "category": "backend",
+              "stage": "Foundation",
+              "stageOrder": 6,
+              "required": "must",
+              "status": "missing",
+              "weight": 4,
+              "whyItMatters": "OOP questions are standard in interviews and show up in how your project code is organised.",
+              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "prerequisitesNeeded": [],
+              "unlocksSkills": [],
+              "steps": [
+                {
+                  "stepNumber": 1,
+                  "title": "Learn",
+                  "action": "Learn the four pillars with small code examples, then the SOLID principles."
+                },
+                {
+                  "stepNumber": 2,
+                  "title": "Build proof",
+                  "action": "Refactor one of your projects to use clear classes and interfaces, and explain one design decision in the README."
+                },
+                {
+                  "stepNumber": 3,
+                  "title": "Add it to your resume",
+                  "action": "Refactored [project] into [N] classes/modules using [pattern], [result: e.g. [X%] less duplicated code, only if measured]"
+                }
+              ],
+              "exampleBullet": "[What you did] with OOP for [the place, people or amount], checked with [a known value, a drawing or a senior]",
+              "evidenceOfDone": [
+                "Before/after code in a public repository.",
+                "README section explaining the design."
+              ],
+              "topics": [
+                "Classes, objects and encapsulation",
+                "Inheritance vs composition",
+                "Polymorphism and interfaces",
+                "SOLID principles with examples"
+              ],
+              "resources": [
+                {
+                  "title": "roadmap.sh: Backend",
+                  "url": "https://roadmap.sh/backend"
+                }
+              ],
+              "effort": "Medium"
+            },
+            {
               "skillId": "git",
               "canonical": "Git",
               "category": "core_engineering",
               "stage": "Foundation",
-              "stageOrder": 6,
+              "stageOrder": 7,
               "required": "must",
               "status": "missing",
               "weight": 3,
@@ -43909,7 +44886,7 @@
               "canonical": "Caching Strategies",
               "category": "backend",
               "stage": "Core Role Skills",
-              "stageOrder": 7,
+              "stageOrder": 8,
               "required": "must",
               "status": "missing",
               "weight": 4,
@@ -43959,7 +44936,7 @@
               "canonical": "Redis",
               "category": "databases",
               "stage": "Core Role Skills",
-              "stageOrder": 8,
+              "stageOrder": 9,
               "required": "must",
               "status": "missing",
               "weight": 4,
@@ -44009,7 +44986,7 @@
               "canonical": "Microservices Architecture",
               "category": "backend",
               "stage": "Differentiators",
-              "stageOrder": 9,
+              "stageOrder": 10,
               "required": "must",
               "status": "missing",
               "weight": 4,
@@ -44302,11 +45279,60 @@
                 "effort": "Small"
               },
               {
+                "skillId": "oop",
+                "canonical": "OOP",
+                "category": "backend",
+                "stage": "Foundation",
+                "stageOrder": 6,
+                "required": "must",
+                "status": "missing",
+                "weight": 4,
+                "whyItMatters": "OOP questions are standard in interviews and show up in how your project code is organised.",
+                "orderRationale": "Must-have in this job description (priority 4 of 5).",
+                "prerequisitesNeeded": [],
+                "unlocksSkills": [],
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "title": "Learn",
+                    "action": "Learn the four pillars with small code examples, then the SOLID principles."
+                  },
+                  {
+                    "stepNumber": 2,
+                    "title": "Build proof",
+                    "action": "Refactor one of your projects to use clear classes and interfaces, and explain one design decision in the README."
+                  },
+                  {
+                    "stepNumber": 3,
+                    "title": "Add it to your resume",
+                    "action": "Refactored [project] into [N] classes/modules using [pattern], [result: e.g. [X%] less duplicated code, only if measured]"
+                  }
+                ],
+                "exampleBullet": "[What you did] with OOP for [the place, people or amount], checked with [a known value, a drawing or a senior]",
+                "evidenceOfDone": [
+                  "Before/after code in a public repository.",
+                  "README section explaining the design."
+                ],
+                "topics": [
+                  "Classes, objects and encapsulation",
+                  "Inheritance vs composition",
+                  "Polymorphism and interfaces",
+                  "SOLID principles with examples"
+                ],
+                "resources": [
+                  {
+                    "title": "roadmap.sh: Backend",
+                    "url": "https://roadmap.sh/backend"
+                  }
+                ],
+                "effort": "Medium"
+              },
+              {
                 "skillId": "git",
                 "canonical": "Git",
                 "category": "core_engineering",
                 "stage": "Foundation",
-                "stageOrder": 6,
+                "stageOrder": 7,
                 "required": "must",
                 "status": "missing",
                 "weight": 3,
@@ -44358,7 +45384,7 @@
                 "canonical": "Caching Strategies",
                 "category": "backend",
                 "stage": "Core Role Skills",
-                "stageOrder": 7,
+                "stageOrder": 8,
                 "required": "must",
                 "status": "missing",
                 "weight": 4,
@@ -44408,7 +45434,7 @@
                 "canonical": "Redis",
                 "category": "databases",
                 "stage": "Core Role Skills",
-                "stageOrder": 8,
+                "stageOrder": 9,
                 "required": "must",
                 "status": "missing",
                 "weight": 4,
@@ -44460,7 +45486,7 @@
                 "canonical": "Microservices Architecture",
                 "category": "backend",
                 "stage": "Differentiators",
-                "stageOrder": 9,
+                "stageOrder": 10,
                 "required": "must",
                 "status": "missing",
                 "weight": 4,
@@ -44504,8 +45530,8 @@
               }
             ]
           },
-          "totalSkillsToAcquire": 9,
-          "mustHaveCount": 8,
+          "totalSkillsToAcquire": 10,
+          "mustHaveCount": 9,
           "niceToHaveCount": 1,
           "rewrites": [
             {
@@ -44777,6 +45803,13 @@
               "inTaxonomy": true
             },
             {
+              "id": "oop",
+              "text": "OOP",
+              "category": "must",
+              "confidence": 1,
+              "inTaxonomy": true
+            },
+            {
               "id": "caching_strategies",
               "text": "Caching Strategies",
               "category": "must",
@@ -44837,7 +45870,7 @@
             "label": "Requirement Coverage",
             "applicable": true,
             "rawInputs": {
-              "totalRequirements": 11,
+              "totalRequirements": 12,
               "demonstratedRequirements": 3,
               "impliedRequirements": 0,
               "req_evidenced_microservices": "none",
@@ -44850,6 +45883,8 @@
               "req_credit_or_cpp_or_go_or_java": 0.35,
               "req_evidenced_dsa": "none",
               "req_credit_dsa": 0,
+              "req_evidenced_oop": "none",
+              "req_credit_oop": 0,
               "req_evidenced_caching_strategies": "none",
               "req_credit_caching_strategies": 0,
               "req_evidenced_sql": "skillsBlockOnly",
@@ -44863,24 +45898,24 @@
               "req_evidenced_communication_skills": "none",
               "req_credit_communication_skills": 0
             },
-            "rawScore": 10,
+            "rawScore": 9,
             "nominalWeight": 40,
             "effectiveWeight": 0.4,
-            "contribution": 4,
+            "contribution": 3.6,
             "subScores": [
               {
                 "id": "sub_must_have_skills",
                 "label": "Mandatory / Must-Have Requirements",
-                "score": 10,
+                "score": 9,
                 "weight": 75,
-                "contribution": 7.159090909090909
+                "contribution": 6.5625
               },
               {
                 "id": "sub_preferred_skills",
                 "label": "Preferred / Nice-to-Have Skills",
-                "score": 10,
+                "score": 9,
                 "weight": 25,
-                "contribution": 2.3863636363636362
+                "contribution": 2.1874999999999996
               }
             ],
             "flags": []
@@ -44902,7 +45937,7 @@
             "contribution": 1.2,
             "rawContribution": 3,
             "relevanceFactor": 0.4,
-            "relevanceReason": "scaled by domain relevance 0.40: 0 of 11 required skills evidenced",
+            "relevanceReason": "scaled by domain relevance 0.40: 0 of 12 required skills evidenced",
             "subScores": [
               {
                 "id": "sub_action_verbs",
@@ -44952,7 +45987,7 @@
             "contribution": 0.5,
             "rawContribution": 1.2,
             "relevanceFactor": 0.4,
-            "relevanceReason": "scaled by domain relevance 0.40: 0 of 11 required skills evidenced",
+            "relevanceReason": "scaled by domain relevance 0.40: 0 of 12 required skills evidenced",
             "subScores": [
               {
                 "id": "sub_architecture_depth",
@@ -45041,38 +46076,38 @@
             "contribution": 0,
             "rawContribution": 0,
             "relevanceFactor": 0.4,
-            "relevanceReason": "scaled by domain relevance 0.40: 0 of 11 required skills evidenced",
+            "relevanceReason": "scaled by domain relevance 0.40: 0 of 12 required skills evidenced",
             "subScores": [],
             "flags": []
           }
         ],
         "adjustments": [],
-        "composite": 21,
-        "compositeDisplay": 21,
+        "composite": 20,
+        "compositeDisplay": 20,
         "band": {
-          "low": 19,
-          "high": 23,
+          "low": 18,
+          "high": 22,
           "width": 4,
           "label": "Stable"
         },
         "confidence": 0.9,
         "warnings": [
-          "Low mandatory coverage: 0 of 11 required skills evidenced"
+          "Low mandatory coverage: 0 of 12 required skills evidenced"
         ],
         "advisories": [
           "Word count (104) is outside the recommended 250-1200 range (advisory only; no deduction)."
         ],
-        "rawSubtotal": 20.7,
+        "rawSubtotal": 20.3,
         "totalBonuses": 0,
         "totalDeductions": 0,
-        "preClampScore": 20.7,
+        "preClampScore": 20.3,
         "wasClamped": false,
         "borderline": false,
         "overqualified": false
       },
       "bandDetails": {
-        "low": 19,
-        "high": 23,
+        "low": 18,
+        "high": 22,
         "width": 4,
         "label": "Stable"
       },
@@ -45086,14 +46121,14 @@
   "ats_strong_backend": {
     "success": true,
     "result": {
-      "score": 57,
+      "score": 54,
       "band": "Needs work",
       "confidence": "High",
       "confidenceReason": "Word count (237) outside recommended 250-1200 advisory range (no deduction)",
       "confidenceFactors": [
         "Word count (237) outside recommended 250-1200 advisory range (no deduction)"
       ],
-      "headline": "Low must-have coverage (4/11 evidenced) · overall Needs work",
+      "headline": "Low must-have coverage (4/12 evidenced) · overall Needs work",
       "candidateName": "SNEHA PATEL",
       "employerName": null,
       "targetRoleTitle": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
@@ -45207,6 +46242,16 @@
             "confidence": 1
           },
           {
+            "skillId": "oop",
+            "canonical": "OOP",
+            "category": "backend",
+            "required": "must",
+            "weight": 4,
+            "sourceType": "explicit",
+            "sourceSentence": "- Solid understanding of Data Structures, Algorithms, and Object-Oriented Design.",
+            "confidence": 1
+          },
+          {
             "skillId": "caching_strategies",
             "canonical": "Caching Strategies",
             "category": "backend",
@@ -45297,14 +46342,6 @@
           }
         ],
         "inferredRecommendations": [
-          {
-            "skillId": "oop",
-            "canonical": "OOP",
-            "category": "backend",
-            "weight": 4,
-            "sourceRole": "Software Engineer",
-            "reason": "Commonly expected for Software Engineer roles, but not explicitly stated in this posting."
-          },
           {
             "skillId": "python",
             "canonical": "Python",
@@ -45416,7 +46453,8 @@
             "text": "- Solid understanding of Data Structures, Algorithms, and Object-Oriented Design.",
             "section": "requirements",
             "mappedSkillIds": [
-              "dsa"
+              "dsa",
+              "oop"
             ],
             "excludedSkillIds": []
           },
@@ -46104,12 +47142,14 @@
             "tcp_ip",
             "distributed_systems",
             "dbms_fundamentals",
+            "operating_systems",
             "dsa"
           ],
           "matchedTerminology": [
             "Computer Networks",
             "Distributed Systems",
             "DBMS",
+            "OS",
             "Data Structures"
           ],
           "candidateContribution": "FAMILIARITY_ONLY",
@@ -47270,6 +48310,7 @@
           "Computer Networks",
           "Distributed Systems",
           "DBMS",
+          "OS",
           "Data Structures"
         ],
         "coursework": [
@@ -47906,12 +48947,14 @@
               "tcp_ip",
               "distributed_systems",
               "dbms_fundamentals",
+              "operating_systems",
               "dsa"
             ],
             "matchedTerminology": [
               "Computer Networks",
               "Distributed Systems",
               "DBMS",
+              "OS",
               "Data Structures"
             ],
             "candidateContribution": "FAMILIARITY_ONLY",
@@ -48697,7 +49740,7 @@
           {
             "id": "cit_26",
             "evidenceId": "ev_12",
-            "competencyId": "dsa",
+            "competencyId": "operating_systems",
             "originalQuotation": "- Core Concepts: Data Structures & Algorithms, Distributed Systems, OS, DBMS, Computer Networks",
             "charStart": 1635,
             "charEnd": 1730,
@@ -48723,6 +49766,33 @@
           },
           {
             "id": "cit_27",
+            "evidenceId": "ev_12",
+            "competencyId": "dsa",
+            "originalQuotation": "- Core Concepts: Data Structures & Algorithms, Distributed Systems, OS, DBMS, Computer Networks",
+            "charStart": 1635,
+            "charEnd": 1730,
+            "lineStart": 30,
+            "lineEnd": 30,
+            "sectionId": "sec_skills_0",
+            "statementId": "stmt_skills_12",
+            "sourceType": "SKILLS_SECTION",
+            "environmentMaturity": "UNKNOWN",
+            "candidateContribution": "FAMILIARITY_ONLY",
+            "claimType": "DIRECT_TECHNOLOGY_USAGE",
+            "validationStatus": "VERIFIED_EXACT",
+            "claimSupport": "RELATED_ONLY",
+            "validationReasons": [
+              "Quotation matches verbatim at exact character offsets.",
+              "Listed in skills inventory only."
+            ],
+            "validationConfidence": 1,
+            "limitations": [
+              "Mentioned in skills inventory list without contextual deliverables or engineering metrics."
+            ],
+            "version": "5.0.0"
+          },
+          {
+            "id": "cit_28",
             "evidenceId": "ev_13",
             "competencyId": "distributed_systems",
             "originalQuotation": "Honors in Distributed Computing | Dean's Academic List (All Semesters)",
@@ -49430,7 +50500,7 @@
               "version": "5.0.0"
             },
             {
-              "id": "cit_27",
+              "id": "cit_28",
               "evidenceId": "ev_13",
               "competencyId": "distributed_systems",
               "originalQuotation": "Honors in Distributed Computing | Dean's Academic List (All Semesters)",
@@ -49486,9 +50556,38 @@
               "version": "5.0.0"
             }
           ],
-          "dsa": [
+          "operating_systems": [
             {
               "id": "cit_26",
+              "evidenceId": "ev_12",
+              "competencyId": "operating_systems",
+              "originalQuotation": "- Core Concepts: Data Structures & Algorithms, Distributed Systems, OS, DBMS, Computer Networks",
+              "charStart": 1635,
+              "charEnd": 1730,
+              "lineStart": 30,
+              "lineEnd": 30,
+              "sectionId": "sec_skills_0",
+              "statementId": "stmt_skills_12",
+              "sourceType": "SKILLS_SECTION",
+              "environmentMaturity": "UNKNOWN",
+              "candidateContribution": "FAMILIARITY_ONLY",
+              "claimType": "DIRECT_TECHNOLOGY_USAGE",
+              "validationStatus": "VERIFIED_EXACT",
+              "claimSupport": "RELATED_ONLY",
+              "validationReasons": [
+                "Quotation matches verbatim at exact character offsets.",
+                "Listed in skills inventory only."
+              ],
+              "validationConfidence": 1,
+              "limitations": [
+                "Mentioned in skills inventory list without contextual deliverables or engineering metrics."
+              ],
+              "version": "5.0.0"
+            }
+          ],
+          "dsa": [
+            {
+              "id": "cit_27",
               "evidenceId": "ev_12",
               "competencyId": "dsa",
               "originalQuotation": "- Core Concepts: Data Structures & Algorithms, Distributed Systems, OS, DBMS, Computer Networks",
@@ -49528,6 +50627,10 @@
             "reason": "Required skill \"Java OR Go OR C++\" has no validated supporting citations in the source document."
           },
           {
+            "competencyId": "oop",
+            "reason": "Required skill \"OOP\" has no validated supporting citations in the source document."
+          },
+          {
             "competencyId": "caching_strategies",
             "reason": "Required skill \"Caching Strategies\" has no validated supporting citations in the source document."
           },
@@ -49537,8 +50640,8 @@
           }
         ],
         "metrics": {
-          "totalCandidates": 27,
-          "exactValidCount": 27,
+          "totalCandidates": 28,
+          "exactValidCount": 28,
           "contextualValidCount": 0,
           "partiallySupportedCount": 0,
           "invalidQuoteCount": 0,
@@ -49551,9 +50654,9 @@
           "ambiguousCount": 0,
           "unresolvedCount": 0,
           "duplicateCount": 0,
-          "claimsWithoutCitationCount": 4,
+          "claimsWithoutCitationCount": 5,
           "citationAccuracyPct": 100,
-          "claimSupportAccuracyPct": 33.3
+          "claimSupportAccuracyPct": 32.1
         }
       },
       "requirementMatches": [
@@ -49699,13 +50802,14 @@
             "ev_12"
           ],
           "citationIds": [
-            "cit_26"
+            "cit_27"
           ],
           "competencyIds": [
             "dsa",
             "tcp_ip",
             "distributed_systems",
-            "dbms_fundamentals"
+            "dbms_fundamentals",
+            "operating_systems"
           ],
           "evidenceContexts": [
             "SKILLS_SECTION::UNKNOWN"
@@ -49715,6 +50819,21 @@
           ],
           "explanation": "Listed in skills section only without contextual deliverables or implementation statements.",
           "confidence": 0.5
+        },
+        {
+          "requirementId": "oop",
+          "canonical": "OOP",
+          "status": "NOT_DEMONSTRATED",
+          "matchMethod": null,
+          "evidenceIds": [],
+          "citationIds": [],
+          "competencyIds": [],
+          "evidenceContexts": [],
+          "limitations": [
+            "No qualifying evidence found in resume for \"OOP\"."
+          ],
+          "explanation": "No verified evidence was found for \"OOP\" in the resume.",
+          "confidence": 0.95
         },
         {
           "requirementId": "caching_strategies",
@@ -49897,11 +51016,11 @@
           "confidence": 0.95
         }
       ],
-      "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 57% fit score in the Needs work band with 4/11 must-have competencies verified. Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (100/100 pts).",
+      "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 54% fit score in the Needs work band with 4/12 must-have competencies verified. Entry-Level / Fresher mode (~0 YOE): Inferred from detected experience span. Evaluated 4 core level signals (100/100 pts).",
       "subscores": {
-        "requirement_coverage": 20.8,
-        "evidence_quality": 14.6,
-        "project_readiness": 6.5,
+        "requirement_coverage": 19.2,
+        "evidence_quality": 14,
+        "project_readiness": 6.2,
         "parser_friendliness": 15,
         "experience_fit": 0
       },
@@ -50337,13 +51456,14 @@
               "ev_12"
             ],
             "citationIds": [
-              "cit_26"
+              "cit_27"
             ],
             "competencyIds": [
               "dsa",
               "tcp_ip",
               "distributed_systems",
-              "dbms_fundamentals"
+              "dbms_fundamentals",
+              "operating_systems"
             ],
             "evidenceContexts": [
               "SKILLS_SECTION::UNKNOWN"
@@ -50357,7 +51477,7 @@
           "isSubstituteMatch": false,
           "validatedCitations": [
             {
-              "id": "cit_26",
+              "id": "cit_27",
               "evidenceId": "ev_12",
               "competencyId": "dsa",
               "originalQuotation": "- Core Concepts: Data Structures & Algorithms, Distributed Systems, OS, DBMS, Computer Networks",
@@ -50388,6 +51508,36 @@
           "citationValidity": "VERIFIED_EXACT",
           "provenance": "SKILLS_SECTION",
           "attribution": "FAMILIARITY_ONLY"
+        },
+        {
+          "skillId": "oop",
+          "canonical": "OOP",
+          "category": "backend",
+          "required": "must",
+          "weight": 4,
+          "found": false,
+          "evidence": [],
+          "proficiency": 0,
+          "status": "missing",
+          "evidenceScore": 0,
+          "bm25Score": 0,
+          "matchResult": {
+            "requirementId": "oop",
+            "canonical": "OOP",
+            "status": "NOT_DEMONSTRATED",
+            "matchMethod": null,
+            "evidenceIds": [],
+            "citationIds": [],
+            "competencyIds": [],
+            "evidenceContexts": [],
+            "limitations": [
+              "No qualifying evidence found in resume for \"OOP\"."
+            ],
+            "explanation": "No verified evidence was found for \"OOP\" in the resume.",
+            "confidence": 0.95
+          },
+          "claimSupport": "NOT_SUPPORTED",
+          "validatedCitations": []
         },
         {
           "skillId": "caching_strategies",
@@ -50987,9 +52137,9 @@
           "validatedCitations": []
         }
       ],
-      "mustHavesMet": "4/11",
-      "mustHavesMetRatio": 0.36363636363636365,
-      "missingKeywordsCount": 2,
+      "mustHavesMet": "4/12",
+      "mustHavesMetRatio": 0.3333333333333333,
+      "missingKeywordsCount": 3,
       "bestFitTier": "Top Product",
       "seniorityFit": {
         "candidateYears": 0,
@@ -51169,19 +52319,19 @@
           "skillId": "microservices"
         },
         {
-          "title": "Align Evidence for DSA",
-          "reason": "Skill \"DSA\" is mentioned but lacks depth or metric evidence.",
+          "title": "Add Verifiable Evidence for OOP",
+          "reason": "Missing requirement: OOP. Add a concrete project or work experience bullet.",
           "expectedScoreGain": 1,
-          "type": "weak_evidence",
-          "skillId": "dsa"
+          "type": "missing_must_have",
+          "skillId": "oop"
         }
       ],
       "reportState": {
         "schemaVersion": "2.5.0",
-        "scanId": "scan_c6486b63b239",
+        "scanId": "scan_76351874d581",
         "parentScanId": null,
         "resumeHash": "2078776dfddd",
-        "jdHash": "790da564d2dd",
+        "jdHash": "ae14919d5fa7",
         "appliedProfile": {
           "profileId": "entry",
           "displayName": "Entry-Level / Fresher",
@@ -51229,6 +52379,16 @@
               "- Core Concepts: Dat"
             ],
             "ruleOrSkillId": "dsa"
+          },
+          {
+            "id": "fnd_eba1202ebda8",
+            "type": "skill_gap",
+            "confidence": "verified",
+            "title": "Missing Must-Have: OOP",
+            "explanation": "Target role requires \"OOP\". No matching keyword or project bullet was detected.",
+            "linkedLedgerFactor": "requirement_coverage",
+            "linkedEvidenceIds": [],
+            "ruleOrSkillId": "oop"
           },
           {
             "id": "fnd_ee40e934311e",
@@ -51657,6 +52817,15 @@
             "weight": 5
           },
           {
+            "id": "oop",
+            "canonicalName": "OOP",
+            "category": "backend",
+            "importance": "must",
+            "groupId": null,
+            "sourceQuote": "OOP",
+            "weight": 4
+          },
+          {
             "id": "caching_strategies",
             "canonicalName": "Caching Strategies",
             "category": "backend",
@@ -51961,6 +53130,18 @@
             "weight": 5
           },
           {
+            "skillId": "oop",
+            "canonicalName": "OOP",
+            "category": "backend",
+            "importance": "must",
+            "groupId": null,
+            "status": "missing",
+            "proficiency": 0,
+            "label": "Missing / Not Detected",
+            "evidence": [],
+            "weight": 4
+          },
+          {
             "skillId": "caching_strategies",
             "canonicalName": "Caching Strategies",
             "category": "backend",
@@ -52121,31 +53302,31 @@
             {
               "factor": "requirement_coverage",
               "factorLabel": "Requirement Coverage",
-              "earned": 20.8,
+              "earned": 19.2,
               "max": 40,
-              "formula": "raw(52) * effectiveWeight(40.0%)",
+              "formula": "raw(48) * effectiveWeight(40.0%)",
               "inputs": {
-                "count": 20.8
+                "count": 19.2
               }
             },
             {
               "factor": "evidence_quality",
               "factorLabel": "Evidence Quality",
-              "earned": 14.6,
+              "earned": 14,
               "max": 25,
               "formula": "raw(70) * effectiveWeight(25.0%)",
               "inputs": {
-                "count": 14.6
+                "count": 14
               }
             },
             {
               "factor": "project_readiness",
               "factorLabel": "Project & Practical Readiness",
-              "earned": 6.5,
+              "earned": 6.2,
               "max": 20,
               "formula": "raw(39) * effectiveWeight(20.0%)",
               "inputs": {
-                "count": 6.5
+                "count": 6.2
               }
             },
             {
@@ -52169,12 +53350,12 @@
               }
             }
           ],
-          "totalEarned": 56.9,
+          "totalEarned": 54.4,
           "totalBonuses": 0,
           "totalDeductions": 0,
-          "preClampScore": 56.9,
+          "preClampScore": 54.4,
           "wasClamped": false,
-          "roundedScore": 57
+          "roundedScore": 54
         },
         "penalties": [],
         "fixes": [
@@ -52197,13 +53378,13 @@
             "targetSkillId": "microservices"
           },
           {
-            "id": "fix-dsa",
-            "title": "Align Evidence for DSA",
-            "reason": "Skill \"DSA\" is mentioned but lacks depth or metric evidence.",
+            "id": "fix-oop",
+            "title": "Add Verifiable Evidence for OOP",
+            "reason": "Missing requirement: OOP. Add a concrete project or work experience bullet.",
             "gain": 1,
-            "effort": "wording_fix",
-            "type": "weak_evidence",
-            "targetSkillId": "dsa"
+            "effort": "small_addition",
+            "type": "missing_must_have",
+            "targetSkillId": "oop"
           }
         ],
         "bullets": [
@@ -52494,11 +53675,52 @@
             ]
           },
           {
+            "skillId": "oop",
+            "canonicalName": "OOP",
+            "category": "backend",
+            "stage": "foundation",
+            "priority": 5,
+            "whyItMatters": "OOP questions are standard in interviews and show up in how your project code is organised.",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "title": "Learn",
+                "action": "Learn the four pillars with small code examples, then the SOLID principles."
+              },
+              {
+                "stepNumber": 2,
+                "title": "Build proof",
+                "action": "Refactor one of your projects to use clear classes and interfaces, and explain one design decision in the README."
+              },
+              {
+                "stepNumber": 3,
+                "title": "Add it to your resume",
+                "action": "Refactored [project] into [N] classes/modules using [pattern], [result: e.g. [X%] less duplicated code, only if measured]"
+              }
+            ],
+            "miniProject": {
+              "title": "OOP Verification Project",
+              "acceptanceCriteria": [
+                "Before/after code in a public repository.",
+                "README section explaining the design."
+              ]
+            },
+            "exampleBullet": "Refactored [project] into [N] classes/modules using [pattern], [result: e.g. [X%] less duplicated code, only if measured]",
+            "evidenceOfDone": [
+              "Before/after code in a public repository.",
+              "README section explaining the design."
+            ],
+            "estimatedHours": 15,
+            "resources": [
+              "OOP"
+            ]
+          },
+          {
             "skillId": "git",
             "canonicalName": "Git",
             "category": "core_engineering",
             "stage": "foundation",
-            "priority": 5,
+            "priority": 6,
             "whyItMatters": "You list Git, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Every team ships through Git; interviewers check that you can branch, review and recover from a mistake without help.",
             "steps": [
               {
@@ -52539,7 +53761,7 @@
             "canonicalName": "Microservices Architecture",
             "category": "backend",
             "stage": "core role skills",
-            "priority": 6,
+            "priority": 7,
             "whyItMatters": "Decoupled services allow independent scaling, localized deployments, and clear domain boundaries.",
             "steps": [
               {
@@ -52582,7 +53804,7 @@
             "canonicalName": "Communication Skills",
             "category": "product_analytics",
             "stage": "core role skills",
-            "priority": 7,
+            "priority": 8,
             "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) interviews judge communication from how you explain your own work, so the proof is a clear written or spoken account, not the phrase on a resume.",
             "steps": [
               {
@@ -52621,8 +53843,8 @@
         ],
         "verdict": {
           "band": "Needs work",
-          "headline": "Low must-have coverage (4/11 evidenced) · overall Needs work",
-          "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 57% fit score in the Needs work band."
+          "headline": "Low must-have coverage (4/12 evidenced) · overall Needs work",
+          "oneParagraphSummary": "Evaluation against target REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) role: Candidate achieves a 54% fit score in the Needs work band."
         },
         "meta": {
           "detectedRequiredLevel": "entry",
@@ -52689,8 +53911,8 @@
         }
       },
       "quickRoast": {
-        "finalScore": 57,
-        "oneLineVerdict": "Needs work (57%) for REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) (4/11 must-haves met); address priority skill and evidence gaps.",
+        "finalScore": 54,
+        "oneLineVerdict": "Needs work (54%) for REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) (4/12 must-haves met); address priority skill and evidence gaps.",
         "strengths": [
           {
             "title": "Demonstrated Java",
@@ -52711,12 +53933,12 @@
             "gapType": "missing_required"
           },
           {
-            "title": "Missing Communication Skills",
+            "title": "Missing OOP",
             "gapType": "missing_required"
           },
           {
-            "title": "Weak evidence for DSA",
-            "gapType": "weak_evidence"
+            "title": "Missing Communication Skills",
+            "gapType": "missing_required"
           }
         ],
         "prioritizedActions": [
@@ -52729,8 +53951,8 @@
             "action": "Missing requirement: Microservices Architecture. Add a concrete project or work experience bullet."
           },
           {
-            "title": "Align Evidence for DSA",
-            "action": "Skill \"DSA\" is mentioned but lacks depth or metric evidence."
+            "title": "Add Verifiable Evidence for OOP",
+            "action": "Missing requirement: OOP. Add a concrete project or work experience bullet."
           }
         ]
       },
@@ -52740,8 +53962,8 @@
         "bestFitRoles": [
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
-            "fitStatus": "Potential fit with evidence gaps · Grade C · Required shown 7/9",
-            "score": 51
+            "fitStatus": "Potential fit with evidence gaps · Grade C · Required shown 7/10",
+            "score": 46
           }
         ],
         "strongestEvidence": [
@@ -52757,18 +53979,18 @@
           "Docker"
         ],
         "missingCompetencies": [
+          "OOP",
           "Caching Strategies",
           "Communication Skills"
         ],
         "bestFitCompanyGroups": [
-          "Tier B (Tech Enterprises)",
-          "Tier C (Consultancies)"
+          "Early Career & Incubator Programs"
         ],
         "mainRisk": "Missing evidence for core mandatory skill: Microservices Architecture",
         "threeNextActions": [
           "Your resume suggests Caching Strategies but never names it. Name it in the bullet where you used it.",
           "Add a work or project bullet that uses each of these: DSA, Docker and Linux.",
-          "Skills for this job that appear in a bullet: 4 of 7 are used in a work or project bullet."
+          "OOP was not found in your resume. If you have used it, add a bullet that shows where; if not, plan a small project that uses it."
         ]
       },
       "audit": {
@@ -52959,11 +54181,60 @@
             "effort": "Small"
           },
           {
+            "skillId": "oop",
+            "canonical": "OOP",
+            "category": "backend",
+            "stage": "Foundation",
+            "stageOrder": 4,
+            "required": "must",
+            "status": "missing",
+            "weight": 4,
+            "whyItMatters": "OOP questions are standard in interviews and show up in how your project code is organised.",
+            "orderRationale": "Must-have in this job description (priority 4 of 5).",
+            "prerequisitesNeeded": [],
+            "unlocksSkills": [],
+            "steps": [
+              {
+                "stepNumber": 1,
+                "title": "Learn",
+                "action": "Learn the four pillars with small code examples, then the SOLID principles."
+              },
+              {
+                "stepNumber": 2,
+                "title": "Build proof",
+                "action": "Refactor one of your projects to use clear classes and interfaces, and explain one design decision in the README."
+              },
+              {
+                "stepNumber": 3,
+                "title": "Add it to your resume",
+                "action": "Refactored [project] into [N] classes/modules using [pattern], [result: e.g. [X%] less duplicated code, only if measured]"
+              }
+            ],
+            "exampleBullet": "[What you did] with OOP for [the place, people or amount], checked with [a known value, a drawing or a senior]",
+            "evidenceOfDone": [
+              "Before/after code in a public repository.",
+              "README section explaining the design."
+            ],
+            "topics": [
+              "Classes, objects and encapsulation",
+              "Inheritance vs composition",
+              "Polymorphism and interfaces",
+              "SOLID principles with examples"
+            ],
+            "resources": [
+              {
+                "title": "roadmap.sh: Backend",
+                "url": "https://roadmap.sh/backend"
+              }
+            ],
+            "effort": "Medium"
+          },
+          {
             "skillId": "microservices",
             "canonical": "Microservices Architecture",
             "category": "backend",
             "stage": "Differentiators",
-            "stageOrder": 4,
+            "stageOrder": 5,
             "required": "must",
             "status": "missing",
             "weight": 4,
@@ -53160,6 +54431,55 @@
                 }
               ],
               "effort": "Small"
+            },
+            {
+              "skillId": "oop",
+              "canonical": "OOP",
+              "category": "backend",
+              "stage": "Foundation",
+              "stageOrder": 4,
+              "required": "must",
+              "status": "missing",
+              "weight": 4,
+              "whyItMatters": "OOP questions are standard in interviews and show up in how your project code is organised.",
+              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "prerequisitesNeeded": [],
+              "unlocksSkills": [],
+              "steps": [
+                {
+                  "stepNumber": 1,
+                  "title": "Learn",
+                  "action": "Learn the four pillars with small code examples, then the SOLID principles."
+                },
+                {
+                  "stepNumber": 2,
+                  "title": "Build proof",
+                  "action": "Refactor one of your projects to use clear classes and interfaces, and explain one design decision in the README."
+                },
+                {
+                  "stepNumber": 3,
+                  "title": "Add it to your resume",
+                  "action": "Refactored [project] into [N] classes/modules using [pattern], [result: e.g. [X%] less duplicated code, only if measured]"
+                }
+              ],
+              "exampleBullet": "[What you did] with OOP for [the place, people or amount], checked with [a known value, a drawing or a senior]",
+              "evidenceOfDone": [
+                "Before/after code in a public repository.",
+                "README section explaining the design."
+              ],
+              "topics": [
+                "Classes, objects and encapsulation",
+                "Inheritance vs composition",
+                "Polymorphism and interfaces",
+                "SOLID principles with examples"
+              ],
+              "resources": [
+                {
+                  "title": "roadmap.sh: Backend",
+                  "url": "https://roadmap.sh/backend"
+                }
+              ],
+              "effort": "Medium"
             }
           ],
           "core": [],
@@ -53169,7 +54489,7 @@
               "canonical": "Microservices Architecture",
               "category": "backend",
               "stage": "Differentiators",
-              "stageOrder": 4,
+              "stageOrder": 5,
               "required": "must",
               "status": "missing",
               "weight": 4,
@@ -53213,8 +54533,8 @@
             }
           ]
         },
-        "totalSkillsToAcquire": 4,
-        "mustHaveCount": 3,
+        "totalSkillsToAcquire": 5,
+        "mustHaveCount": 4,
         "niceToHaveCount": 1,
         "rewrites": []
       },
@@ -53222,9 +54542,9 @@
         "modelVersion": "6.1.0-start",
         "calibrated": false,
         "fit": {
-          "value": 51,
-          "low": 47,
-          "high": 60,
+          "value": 46,
+          "low": 42,
+          "high": 53,
           "grade": "C",
           "notEligible": false,
           "withheld": false,
@@ -53241,7 +54561,7 @@
             "work": 2,
             "project": 2,
             "listed": 3,
-            "missing": 1,
+            "missing": 2,
             "contradicted": 0
           },
           "preferred": {
@@ -53314,6 +54634,21 @@
             "unsure": false,
             "advice": [],
             "fix": "Only listed. Add one work or project bullet that shows where you used DSA."
+          },
+          {
+            "id": "required:oop",
+            "tag": "required",
+            "jdQuote": "- Solid understanding of Data Structures, Algorithms, and Object-Oriented Design.",
+            "skillIds": [
+              "oop"
+            ],
+            "label": "OOP",
+            "level": "missing",
+            "resumeQuote": null,
+            "source": "rules",
+            "unsure": false,
+            "advice": [],
+            "fix": "Not found in your resume. If you have used OOP, add a bullet that shows where; if not, plan a small project that uses it."
           },
           {
             "id": "required:caching_strategies",
@@ -53548,12 +54883,13 @@
             "rowId": "required:dsa"
           },
           {
-            "rule": "quality",
-            "text": "Skills for this job that appear in a bullet: 4 of 7 are used in a work or project bullet."
+            "rule": "build_it",
+            "text": "OOP was not found in your resume. If you have used it, add a bullet that shows where; if not, plan a small project that uses it.",
+            "rowId": "required:oop"
           }
         ],
         "jdKind": "standard",
-        "summary": "Shows 7 of 8 Required items, 4 in work or projects; 3 only listed, 1 not found.",
+        "summary": "Shows 7 of 9 Required items, 4 in work or projects; 3 only listed, 2 not found.",
         "learning": {
           "items": [
             {
@@ -53710,11 +55046,60 @@
               "effort": "Small"
             },
             {
+              "skillId": "oop",
+              "canonical": "OOP",
+              "category": "backend",
+              "stage": "Foundation",
+              "stageOrder": 4,
+              "required": "must",
+              "status": "missing",
+              "weight": 4,
+              "whyItMatters": "OOP questions are standard in interviews and show up in how your project code is organised.",
+              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "prerequisitesNeeded": [],
+              "unlocksSkills": [],
+              "steps": [
+                {
+                  "stepNumber": 1,
+                  "title": "Learn",
+                  "action": "Learn the four pillars with small code examples, then the SOLID principles."
+                },
+                {
+                  "stepNumber": 2,
+                  "title": "Build proof",
+                  "action": "Refactor one of your projects to use clear classes and interfaces, and explain one design decision in the README."
+                },
+                {
+                  "stepNumber": 3,
+                  "title": "Add it to your resume",
+                  "action": "Refactored [project] into [N] classes/modules using [pattern], [result: e.g. [X%] less duplicated code, only if measured]"
+                }
+              ],
+              "exampleBullet": "[What you did] with OOP for [the place, people or amount], checked with [a known value, a drawing or a senior]",
+              "evidenceOfDone": [
+                "Before/after code in a public repository.",
+                "README section explaining the design."
+              ],
+              "topics": [
+                "Classes, objects and encapsulation",
+                "Inheritance vs composition",
+                "Polymorphism and interfaces",
+                "SOLID principles with examples"
+              ],
+              "resources": [
+                {
+                  "title": "roadmap.sh: Backend",
+                  "url": "https://roadmap.sh/backend"
+                }
+              ],
+              "effort": "Medium"
+            },
+            {
               "skillId": "microservices",
               "canonical": "Microservices Architecture",
               "category": "backend",
               "stage": "Differentiators",
-              "stageOrder": 4,
+              "stageOrder": 5,
               "required": "must",
               "status": "missing",
               "weight": 4,
@@ -53911,6 +55296,55 @@
                   }
                 ],
                 "effort": "Small"
+              },
+              {
+                "skillId": "oop",
+                "canonical": "OOP",
+                "category": "backend",
+                "stage": "Foundation",
+                "stageOrder": 4,
+                "required": "must",
+                "status": "missing",
+                "weight": 4,
+                "whyItMatters": "OOP questions are standard in interviews and show up in how your project code is organised.",
+                "orderRationale": "Must-have in this job description (priority 4 of 5).",
+                "prerequisitesNeeded": [],
+                "unlocksSkills": [],
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "title": "Learn",
+                    "action": "Learn the four pillars with small code examples, then the SOLID principles."
+                  },
+                  {
+                    "stepNumber": 2,
+                    "title": "Build proof",
+                    "action": "Refactor one of your projects to use clear classes and interfaces, and explain one design decision in the README."
+                  },
+                  {
+                    "stepNumber": 3,
+                    "title": "Add it to your resume",
+                    "action": "Refactored [project] into [N] classes/modules using [pattern], [result: e.g. [X%] less duplicated code, only if measured]"
+                  }
+                ],
+                "exampleBullet": "[What you did] with OOP for [the place, people or amount], checked with [a known value, a drawing or a senior]",
+                "evidenceOfDone": [
+                  "Before/after code in a public repository.",
+                  "README section explaining the design."
+                ],
+                "topics": [
+                  "Classes, objects and encapsulation",
+                  "Inheritance vs composition",
+                  "Polymorphism and interfaces",
+                  "SOLID principles with examples"
+                ],
+                "resources": [
+                  {
+                    "title": "roadmap.sh: Backend",
+                    "url": "https://roadmap.sh/backend"
+                  }
+                ],
+                "effort": "Medium"
               }
             ],
             "core": [],
@@ -53920,7 +55354,7 @@
                 "canonical": "Microservices Architecture",
                 "category": "backend",
                 "stage": "Differentiators",
-                "stageOrder": 4,
+                "stageOrder": 5,
                 "required": "must",
                 "status": "missing",
                 "weight": 4,
@@ -53964,8 +55398,8 @@
               }
             ]
           },
-          "totalSkillsToAcquire": 4,
-          "mustHaveCount": 3,
+          "totalSkillsToAcquire": 5,
+          "mustHaveCount": 4,
           "niceToHaveCount": 1,
           "rewrites": []
         },
@@ -53979,7 +55413,7 @@
         "uncheckedAsks": [],
         "listedCap": {
           "evidenced": 12,
-          "listedOnly": 14,
+          "listedOnly": 15,
           "allowance": 28,
           "uncounted": 0
         },
@@ -54060,6 +55494,13 @@
               "inTaxonomy": true
             },
             {
+              "id": "oop",
+              "text": "OOP",
+              "category": "must",
+              "confidence": 1,
+              "inTaxonomy": true
+            },
+            {
               "id": "caching_strategies",
               "text": "Caching Strategies",
               "category": "must",
@@ -54120,7 +55561,7 @@
             "label": "Requirement Coverage",
             "applicable": true,
             "rawInputs": {
-              "totalRequirements": 11,
+              "totalRequirements": 12,
               "demonstratedRequirements": 9,
               "impliedRequirements": 0,
               "req_evidenced_microservices": "none",
@@ -54133,6 +55574,8 @@
               "req_credit_or_cpp_or_go_or_java": 1,
               "req_evidenced_dsa": "skillsBlockOnly",
               "req_credit_dsa": 0.35,
+              "req_evidenced_oop": "none",
+              "req_credit_oop": 0,
               "req_evidenced_caching_strategies": "experience",
               "req_credit_caching_strategies": 1,
               "req_evidenced_sql": "skillsBlockOnly",
@@ -54146,24 +55589,24 @@
               "req_evidenced_communication_skills": "none",
               "req_credit_communication_skills": 0
             },
-            "rawScore": 52,
+            "rawScore": 48,
             "nominalWeight": 40,
             "effectiveWeight": 0.4,
-            "contribution": 20.8,
+            "contribution": 19.2,
             "subScores": [
               {
                 "id": "sub_must_have_skills",
                 "label": "Mandatory / Must-Have Requirements",
-                "score": 52,
+                "score": 48,
                 "weight": 75,
-                "contribution": 39.20454545454545
+                "contribution": 35.9375
               },
               {
                 "id": "sub_preferred_skills",
                 "label": "Preferred / Nice-to-Have Skills",
-                "score": 52,
+                "score": 48,
                 "weight": 25,
-                "contribution": 13.06818181818182
+                "contribution": 11.979166666666668
               }
             ],
             "flags": []
@@ -54182,10 +55625,10 @@
             "rawScore": 70,
             "nominalWeight": 25,
             "effectiveWeight": 0.25,
-            "contribution": 14.6,
+            "contribution": 14,
             "rawContribution": 17.5,
-            "relevanceFactor": 0.836,
-            "relevanceReason": "scaled by domain relevance 0.84: 4 of 11 required skills evidenced",
+            "relevanceFactor": 0.8,
+            "relevanceReason": "scaled by domain relevance 0.80: 4 of 12 required skills evidenced",
             "subScores": [
               {
                 "id": "sub_action_verbs",
@@ -54232,10 +55675,10 @@
             "rawScore": 39,
             "nominalWeight": 20,
             "effectiveWeight": 0.2,
-            "contribution": 6.5,
+            "contribution": 6.2,
             "rawContribution": 7.8,
-            "relevanceFactor": 0.836,
-            "relevanceReason": "scaled by domain relevance 0.84: 4 of 11 required skills evidenced",
+            "relevanceFactor": 0.8,
+            "relevanceReason": "scaled by domain relevance 0.80: 4 of 12 required skills evidenced",
             "subScores": [
               {
                 "id": "sub_architecture_depth",
@@ -54323,39 +55766,39 @@
             "effectiveWeight": 0,
             "contribution": 0,
             "rawContribution": 0,
-            "relevanceFactor": 0.836,
-            "relevanceReason": "scaled by domain relevance 0.84: 4 of 11 required skills evidenced",
+            "relevanceFactor": 0.8,
+            "relevanceReason": "scaled by domain relevance 0.80: 4 of 12 required skills evidenced",
             "subScores": [],
             "flags": []
           }
         ],
         "adjustments": [],
-        "composite": 57,
-        "compositeDisplay": 57,
+        "composite": 54,
+        "compositeDisplay": 54,
         "band": {
-          "low": 55,
-          "high": 59,
+          "low": 52,
+          "high": 56,
           "width": 4,
           "label": "Stable"
         },
         "confidence": 0.9,
         "warnings": [
-          "Low mandatory coverage: 4 of 11 required skills evidenced"
+          "Low mandatory coverage: 4 of 12 required skills evidenced"
         ],
         "advisories": [
           "Word count (237) is outside the recommended 250-1200 range (advisory only; no deduction)."
         ],
-        "rawSubtotal": 56.9,
+        "rawSubtotal": 54.4,
         "totalBonuses": 0,
         "totalDeductions": 0,
-        "preClampScore": 56.9,
+        "preClampScore": 54.4,
         "wasClamped": false,
         "borderline": false,
         "overqualified": false
       },
       "bandDetails": {
-        "low": 55,
-        "high": 59,
+        "low": 52,
+        "high": 56,
         "width": 4,
         "label": "Stable"
       },

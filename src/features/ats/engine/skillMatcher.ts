@@ -58,15 +58,11 @@ function escapeRegex(str: string): string {
 }
 
 import { scanSkillMentions } from './jdSpecification';
+import { nameRegex } from './skillName';
 import { isNegatedUsageText, analyzeStatement } from './statementExtractor';
 import { SINGLE_PARENT_IMPLICATIONS } from '../../../config/impliedSkills';
 
-function buildAliasRegex(alias: string): RegExp {
-  const escaped = escapeRegex(alias);
-  // Allow trailing sentence punctuation (e.g. "Kotlin.", "C++.", "Node.js.") while
-  // preventing dot-continuation false positives ("Node" inside "Node.js", "Java" inside "JavaScript").
-  return new RegExp(`(?<![A-Za-z0-9+#.])${escaped}(?![A-Za-z0-9+#]|\\.[A-Za-z0-9])`, 'i');
-}
+const buildAliasRegex = (alias: string): RegExp => nameRegex(alias, 'i');
 
 function resolveCanonicalSkillName(skillId: string, fallback?: string): string {
   const tax = SKILL_BY_ID.get(skillId);

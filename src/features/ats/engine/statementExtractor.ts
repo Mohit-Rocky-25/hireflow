@@ -4,6 +4,7 @@
 // candidate contribution, environment maturity, and metrics.
 // ============================================================
 
+import { nameRegex } from './skillName';
 import {
   CandidateContribution,
   CompetencyPolarity,
@@ -29,8 +30,7 @@ const TOKEN_REGEX_CACHE = new Map<string, RegExp>();
 export function buildTokenRegex(term: string): RegExp {
   const cached = TOKEN_REGEX_CACHE.get(term);
   if (cached) return cached;
-  const escaped = escapeRegex(term);
-  const re = new RegExp(`(?<![A-Za-z0-9+#.])${escaped}(?![A-Za-z0-9+#]|\\.[A-Za-z0-9])`, 'i');
+  const re = nameRegex(term, 'i');
   TOKEN_REGEX_CACHE.set(term, re);
   return re;
 }

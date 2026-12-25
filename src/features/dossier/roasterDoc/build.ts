@@ -193,7 +193,7 @@ function nextSection(s: Suggestions | null | undefined, hasNeeds: boolean, site:
       const hrs = getBriefHoursRange(pr.brief);
       const one: Block[] = [label(pr.reason), p(pr.brief.title, { bold: true, big: true })];
       const push = (...b: Block[]) => one.push(...b);
-      push(p(`${LEVEL_NAME[pr.brief.difficulty] ?? pr.brief.difficulty}, about ${hrs.min} to ${hrs.max} hours`, { tone: 'muted' }));
+      push(p(`${LEVEL_NAME[pr.brief.difficulty] ?? pr.brief.difficulty}, ~${hrs.min} to ${hrs.max} hours`, { tone: 'muted' }));
       const about = pr.brief.summary || pr.brief.problemStatement;
       if (about) push(p(about));
       // Two projects that show or use the same skills: the second says so in fewer words, so no sentence repeats.

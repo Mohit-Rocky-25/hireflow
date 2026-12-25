@@ -1,7 +1,7 @@
 {
   "resumeId": "inconsistent_dates",
   "roleId": "razorpay-sde-2-payments-core",
-  "score": 13,
+  "score": 11,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -54,9 +54,9 @@
         "Node.js",
         "Application Security"
       ],
-      "beforeScore": 13,
-      "afterScore": 31,
-      "delta": 18
+      "beforeScore": 11,
+      "afterScore": 28,
+      "delta": 17
     }
   ],
   "first3Rewrites": [
