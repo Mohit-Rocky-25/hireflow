@@ -10,7 +10,8 @@ import { buildStructuredRewrite } from '../engine/bulletRewriter';
 import type { SkillResult, WeakBulletRewrite } from '../engine/types';
 import { isAboutPerson, isBare, readBullet, type BulletProof } from './bulletProof';
 import { fieldReader } from './fieldOfLine';
-import { DID_LEAD, HIDES_ACTION, RESULT_LEAD, withAnswer } from './joinAnswer';
+import { DID_LEAD, HIDES_ACTION, PLAIN_RESULT, RESULT_LEAD, draftChanges, fillDraft, withAnswer, type DraftPart } from './joinAnswer';
+import { draftFor } from './lineDraft';
 
 /** Enough to act on; the rest of the resume is not nagged about. */
 export const MAX_REWRITES = 6;
@@ -20,8 +21,11 @@ const NEEDS_WORK = 0.6;
 const COURSE = /\b(?:certificat\w+|certified|nptel|coursera|udemy|webinars?|(?:online|zoom|crash|short)\s+course|coursework)\b/i;
 const STORY = /^(?:he|she|it|they|this|that|these|those|there|when|while|if|because|since|as|so|but|now|then|later|still|nobody|somebody|people|everyone|one\s+(?:of|day|time|person|operator)|no\s|none\b|a\s+(?:thing|complaint)|(?:my\s+)?(?:guide|senior|boss|sir)\s+(?:said|told|asked)|i\s+(?:have\s+never|still|never|thought|think|asked)|before|after\s+(?:this|that|one)|in\s+(?:my|our|the\s+present|first)\b|both|first\s+(?:day|month|week)|we\s+(?:did\s+not|didn't|thought|think)|the\s+(?:others?|result|reason|problem))\b|\?\s*$/i;
 const JOB_HEADING = /^(?:[\w/&().+-]+\s+){0,4}(?:engineer|developer|analyst|officer|executive|manager|technician|assistant|supervisor|intern|trainee|apprentice|operator|designer|teacher|nurse)\b[^.]{0,80}\b(?:\d+\s+(?:months?|weeks?|years?)|(?:19|20)\d\d)\b/i;
+/** Two sentences or more tell a story; a numbered title names a project. Neither is one line to reword. */
+const SENTENCES = /\w{2}[.!?]\s+[A-Z][a-z]*\s+\w+\s+\w+/;
+const NUMBERED_TITLE = /^\d{1,2}[.)]\s/;
 const nothingToAsk = (line: string, p: BulletProof): boolean =>
-  isAboutPerson(line) || (!p.bareNumber && (STORY.test(line) || JOB_HEADING.test(line) || (COURSE.test(line) && !/\b(?:built|made|designed|developed|taught|wrote|prepared)\b/i.test(line))));
+  isAboutPerson(line) || SENTENCES.test(line) || NUMBERED_TITLE.test(line) || (!p.bareNumber && (STORY.test(line) || JOB_HEADING.test(line) || (COURSE.test(line) && !/\b(?:built|made|designed|developed|taught|wrote|prepared)\b/i.test(line))));
 
 /** What to ask first: a check or a result says most, then size, then method. A bare few words first need their size. */
 function partToAsk(p: BulletProof, line: string): AskPart {
@@ -88,6 +92,11 @@ export function rewriteWeakLines(lines: readonly string[], context: RewriteConte
   // Read only when some line is weak.
   const headings = once(() => context.headings?.());
   const reader = once(() => fieldReader({ resume: context.resumeText ?? lines.join('\n'), about: context.about?.(), role: context.jdText.split(/\r?\n/).slice(0, 2).join('\n') }));
+  // The resume's own kind of work, from its headline and headings, for lines that do not say.
+  const sector = once(() => {
+    const f = reader()(context.about?.() ?? '');
+    return f.id === 'any' ? undefined : f.sector;
+  });
   const seen = new Set<string>();
   return lines
     .map((line) => ({ line: line.trim(), proof: readBullet(line) }))
@@ -104,25 +113,32 @@ export function rewriteWeakLines(lines: readonly string[], context: RewriteConte
       const proof = HIDES_ACTION.test(line) && !HIDES_ACTION.test(text) ? readBullet(text) : first;
       const field = reader()(line, headings()?.get(line));
       const part: AskPart = proof.bareNumber ? 'check' : partToAsk(proof, text);
-      const ask = proof.bareNumber
+      const order: DraftPart[] = [part, ...(isBare(line) ? ['scope', 'how', 'check', 'outcome'] : proof.shown.includes('how') ? ['check', 'outcome', 'scope', 'how'] : ['how', 'check', 'scope', 'outcome'])] as DraftPart[];
+      const draft = draftFor({ line, base: text, proof, field, order, sectorHint: sector() });
+      const issues = whatIsWrong(line, proof, part);
+      const first0 = draft.slots[0];
+      const ask = first0 ?? (proof.bareNumber
         ? { ...field.parts.check, ask: `Where does this number come from? ${field.parts.check.ask}` }
         : !proof.shown.includes('did')
           ? { ask: 'What did you do yourself here? Start with a verb.', lead: proof.shown.includes('outcome') && !HIDES_ACTION.test(line) ? RESULT_LEAD : DID_LEAD, hint: field.did }
-          : field.parts[part];
-      const issues = whatIsWrong(line, proof, part);
+          : field.parts[part]);
+      const own = fillDraft(draft);
       return {
         originalBullet: line,
         score: Math.round(first.score * 100),
         weakness: issues[0],
-        templateRewrite: text,
-        structuredRewrite: text,
+        templateRewrite: own,
+        structuredRewrite: own,
         suggestedVerb: '',
-        placeholders: [],
+        placeholders: draft.slots.map((x) => x.label),
         issues,
         keywordSwaps: swaps,
         toolHints: [],
-        ...(proof.clear ? {} : { question: ask.ask, questionLead: ask.lead, questionHint: ask.hint }),
+        ...(proof.clear || !ask ? {} : { question: ask.ask, questionLead: first0 ? (first0.part === 'did' ? (PLAIN_RESULT.test(own) && !HIDES_ACTION.test(line) ? RESULT_LEAD : DID_LEAD) : first0.lead) : ask.lead, questionHint: ask.hint }),
         field: field.id,
+        draft,
       };
-    });
+    })
+    // A "new line" that says what the old one said is no help (owner report, 24 Dec 2026).
+    .filter((rw) => draftChanges(rw.originalBullet, rw.draft));
 }

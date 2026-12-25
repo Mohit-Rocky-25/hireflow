@@ -11,6 +11,7 @@ import { readSpan } from './experienceDates';
 import { HIDES_ACTION, PLAIN_RESULT } from './joinAnswer';
 import { PAST_ACTION, saysWhatWasDone, type ReadLine } from './lineContext';
 import { readSubstance, showsItsNumber, showsResult, substanceFeatures } from './substance';
+import { withoutFiller } from './lineDraft';
 
 export type ProofPart = 'did' | 'how' | 'scope' | 'check' | 'outcome';
 export const PROOF_PARTS: readonly ProofPart[] = ['did', 'how', 'scope', 'check', 'outcome'];
@@ -80,7 +81,8 @@ export function readBullet(raw: string): BulletProof {
   let known = READ.get(raw);
   if (!known) {
     if (READ.size >= READ_MAX) READ.clear();
-    READ.set(raw, (known = judge(raw)));
+    // "with great team work", "using latest technologies": filler says nothing, so it shows nothing (owner report, 24 Dec 2026).
+    READ.set(raw, (known = judge(withoutFiller(raw))));
   }
   return known;
 }

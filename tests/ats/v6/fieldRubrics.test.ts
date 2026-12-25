@@ -57,7 +57,9 @@ describe('the right question for every kind of work', () => {
         asked++;
         const f = byId.get(r.field)!;
         expect([id, byId.get(id)!.sector, 'any'], `${heading}: ${r.originalBullet}`).toContain(r.field);
-        if (r.question && !/yourself|come from/.test(r.question)) expect(PARTS.map((p) => f.parts[p].ask)).toContain(r.question);
+        // The field's own question, perhaps naming the line's own thing in place of "it" (owner request, 24 Dec 2026).
+        const own = (ask: string) => new RegExp(`^${ask.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\b(?:it|them)\b/, '(?:it|them|the [^?]+)')}$`);
+        if (r.question && !/yourself|come from|refer to|measure to get|change to get/.test(r.question)) expect(PARTS.some((p) => own(f.parts[p].ask).test(r.question)), r.question).toBe(true);
       }
     }
     expect(asked).toBeGreaterThan(180);

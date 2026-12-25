@@ -5,6 +5,7 @@
 // ============================================================
 
 import type { AtsEngineResult, WeakBulletRewrite } from '@/features/ats/engine/types';
+import { fillDraft } from '@/features/ats/v6/joinAnswer';
 import type { AuditEntry, PlanItem } from '@/domain/types';
 import type { RoasterReportV6 } from '@/features/ats/v6/types';
 import type { Suggestions } from '@/features/suggest/suggest';
@@ -84,12 +85,19 @@ export function rewriteBlocks(rw: WeakBulletRewrite): Block[] {
   const base = rw.structuredRewrite || rw.templateRewrite;
   const issues = (rw.issues?.length ? rw.issues : [rw.weakness]).filter(Boolean).slice(0, 2);
   const out: Block[] = [label('Your line'), quote(rw.originalBullet), ...list(issues)];
-  if (rw.question) {
-    out.push(p(rw.question, { bold: true }));
-    if (rw.questionHint) out.push(p(`For example: ${rw.questionHint}`, { tone: 'muted' }));
+  if (rw.draft && rw.draft.slots.length) {
+    // The same draft and boxes the screen shows, written out for paper.
+    out.push(label('The shape it can take'), p(fillDraft(rw.draft, [], 'show'), { bold: true }));
+    out.push(...list(rw.draft.slots.map((x) => `${x.ask} For example: ${x.hint}.`)));
+    out.push(p('Fill each blank with what you did; leave out any you did not do.', { tone: 'muted' }));
+  } else {
+    if (rw.question) {
+      out.push(p(rw.question, { bold: true }));
+      if (rw.questionHint) out.push(p(`For example: ${rw.questionHint}`, { tone: 'muted' }));
+    }
+    if (base !== rw.originalBullet) out.push(label('New line, your words only'), p(base, { bold: true }));
+    if (!rw.question && rw.rewriteIfTrue) out.push(p(`Stronger, only if you did this yourself: ${rw.rewriteIfTrue}`));
   }
-  if (base !== rw.originalBullet) out.push(label('New line, your words only'), p(base, { bold: true }));
-  if (!rw.question && rw.rewriteIfTrue) out.push(p(`Stronger, only if you did this yourself: ${rw.rewriteIfTrue}`));
   if (rw.keywordSwaps?.length) out.push(p(`The post says ${rw.keywordSwaps.map((k) => `${k.to} (you wrote ${k.from})`).join(', ')}.`, { tone: 'muted' }));
   return [card(...out)];
 }
