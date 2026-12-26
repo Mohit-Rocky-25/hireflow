@@ -26,7 +26,7 @@ const APART_MIN = 6;
 function humps(name: string): string[] | null {
   if (name.length < APART_MIN || NEVER_APART.has(name) || !/^(?:[A-Z][a-z]+)(?:[A-Z][a-z]+|[A-Z]{2,})+$/.test(name)) return null;
   const parts = name.match(/[A-Z][a-z]+|[A-Z]{2,}/g)!;
-  return parts.length > 1 && parts.every((x) => x.length > 1) ? parts : null;
+  return parts.length > 1 && parts.every((x) => x.length > 1) && parts.join('') === name ? parts : null;
 }
 
 function lastWord(word: string, manyWords: boolean): string {

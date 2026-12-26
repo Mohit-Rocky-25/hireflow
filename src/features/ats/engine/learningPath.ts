@@ -14,6 +14,9 @@ import { getCatalogPlaybook, getResources, getEffort } from '../knowledge/learni
 import { SKILL_PLANS } from '../knowledge/learningSkillPlans';
 import { getKindPlaybook } from '../knowledge/learningKinds';
 import { cardPlan, GO_FURTHER } from '../knowledge/cards/plan';
+import { askedName, isAskedName } from '../v6/askedNames';
+import { fieldOfSkill, planForName } from '../knowledge/names/namePlans';
+import { SKILL_BY_ID } from '../knowledge/taxonomy';
 import {
   SkillResult,
   BulletAnalysis,
@@ -190,10 +193,11 @@ export function generateLearningPath(params: GenerateLearningPathParams): Learni
     // playbook, then the category template, then the neutral fallback. Topics, steps and evidence always
     // come from the same plan, so a cache never gets SQL "joins" and Git never gets an engineering template.
     // A plan written for this exact skill (knowledge/learningSkillPlans.ts) comes first of all.
-    const ownPlan = card ?? SKILL_PLANS[skill.skillId]?.(skill.canonical, roleTitle);
+    const ownPlan = card ?? (isAskedName(skill.skillId) ? planForName(askedName(skill.skillId)?.field, skill.canonical) : undefined) ?? SKILL_PLANS[skill.skillId]?.(skill.canonical, roleTitle);
     const kindPlan = ownPlan ?? getKindPlaybook(skill.skillId, skill.canonical, roleTitle);
     const handPlan = kindPlan ? undefined : SKILL_PLAYBOOKS[skill.skillId];
-    const catalog = kindPlan || handPlan ? undefined : getCatalogPlaybook(skill.skillId, skill.category, skill.canonical, roleTitle);
+    const field = kindPlan || handPlan ? undefined : fieldOfSkill([skill.canonical, ...(SKILL_BY_ID.get(skill.skillId)?.aliases ?? [])]);
+    const catalog = kindPlan || handPlan ? undefined : field ? planForName(field, skill.canonical) : getCatalogPlaybook(skill.skillId, skill.category, skill.canonical, roleTitle);
     const playbook = kindPlan || handPlan || catalog || getGenericPlaybook(skill.canonical, roleTitle);
     const planTopics = (kindPlan || catalog)?.topics;
     const planEffort = (kindPlan || catalog)?.effort;
@@ -256,7 +260,7 @@ export function generateLearningPath(params: GenerateLearningPathParams): Learni
       exampleBullet,
       evidenceOfDone: playbook.evidence,
       topics: planTopics,
-      resources: card?.resources ?? getResources(skill.skillId, skill.category),
+      resources: card?.resources ?? (isAskedName(skill.skillId) ? [] : getResources(skill.skillId, skill.category)),
       effort: listedOnly ? 'Small' : planEffort || getEffort(skill.category),
     };
   });

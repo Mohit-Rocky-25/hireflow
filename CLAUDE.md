@@ -39,6 +39,11 @@ except where this file overrides them.
 - Learning plans, projects, certificates and open source come from one card per skill (`knowledge/cards/skills/`), checked by
   `tests/ats/v6/skillCards.test.ts`. No day, week or hour promises; free links only.
   Done: backend and CS basics, frontend and full stack. Next: data and ML, cloud and DevOps, testing, mobile, security.
+- Any name a CS post asks for gets a row, whatever the field (`v6/askedNames.ts`). Names come from `knowledge/names/wideNames.ts`; a name
+  on no list needs company (a list with known tools, or "Experience with X"). Never add whole fields ("Web Development") to the list.
+  Products that share an entry of the skill list are matched by their own name (`config/productGroups.ts`): Nagios is not Zabbix.
+- Accuracy is measured on public resumes and posts kept outside the repo, split into a half to learn from and a half opened once.
+  Never put their text in the repo, and never quote a score from resumes that were used to fix the engine.
 - Measure on new pairs written before the engine sees them; a set that was used to fix mistakes is a regression test, not a score.
 - `tests/fixtures/cs-pack/pairs.locked.json` is for the last check of a release only. Never tune on it.
 - Keep the 4 Truth Gates, deterministic evidence matching and the AI/deterministic boundary intact.

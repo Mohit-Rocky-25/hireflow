@@ -1,7 +1,7 @@
 {
   "resumeId": "tables_symbols_bullets",
   "roleId": "walmart_global_tech-data-engineer",
-  "score": 14,
+  "score": 12,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -54,9 +54,9 @@
         "Python",
         "AWS"
       ],
-      "beforeScore": 14,
-      "afterScore": 31,
-      "delta": 17
+      "beforeScore": 12,
+      "afterScore": 26,
+      "delta": 14
     }
   ],
   "first3Rewrites": [

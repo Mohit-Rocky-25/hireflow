@@ -9184,29 +9184,6 @@
             "fix": "Not found in your resume. If you have used Caching Strategies, add a bullet that shows where; if not, plan a small project that uses it."
           },
           {
-            "id": "required:mysql|postgresql|sql",
-            "tag": "required",
-            "jdQuote": "- Familiarity with relational databases (PostgreSQL/MySQL) and caching (Redis).",
-            "skillIds": [
-              "sql",
-              "postgresql",
-              "mysql"
-            ],
-            "label": "SQL",
-            "options": [
-              "SQL",
-              "PostgreSQL",
-              "MySQL"
-            ],
-            "level": "work",
-            "resumeQuote": "Reduced PostgreSQL query latency by 38% through composite indexing and query plan restructuring.",
-            "source": "rules",
-            "unsure": false,
-            "advice": [],
-            "fix": null,
-            "experience": "internship"
-          },
-          {
             "id": "required:git",
             "tag": "required",
             "jdQuote": "- Hands-on experience with Git, Docker, and Linux environments.",
@@ -9267,6 +9244,29 @@
             "advice": [],
             "fix": "Interviews judge this, not resume lines, so it is not counted in Fit. Be ready to show it.",
             "notScored": true
+          },
+          {
+            "id": "required:name:mysql|postgresql|sql",
+            "tag": "required",
+            "jdQuote": "- Familiarity with relational databases (PostgreSQL/MySQL) and caching (Redis).",
+            "skillIds": [
+              "sql",
+              "postgresql",
+              "mysql"
+            ],
+            "label": "SQL",
+            "options": [
+              "SQL",
+              "PostgreSQL",
+              "MySQL"
+            ],
+            "level": "work",
+            "resumeQuote": "Reduced PostgreSQL query latency by 38% through composite indexing and query plan restructuring.",
+            "source": "rules",
+            "unsure": false,
+            "advice": [],
+            "fix": null,
+            "experience": "internship"
           },
           {
             "id": "duties:microservices",
@@ -19271,8 +19271,8 @@
         "bestFitRoles": [
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
-            "fitStatus": "Potential fit with evidence gaps · Grade C · Required shown 6/10",
-            "score": 39
+            "fitStatus": "Potential fit with evidence gaps · Grade C · Required shown 6/11",
+            "score": 35
           }
         ],
         "strongestEvidence": [
@@ -19296,7 +19296,7 @@
         ],
         "mainRisk": "Seniority shortfall: 0m qualifying experience vs 12m required",
         "threeNextActions": [
-          "Not found in your resume: Testing Library, Caching Strategies, RESTful APIs and GraphQL. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them.",
+          "Not found in your resume: Testing Library, Caching Strategies, RESTful APIs, GraphQL and DOM. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them.",
           "Projects that show real work: 3 of 3 projects show real work: what you did, how, and what came of it or how you checked it."
         ]
       },
@@ -19569,11 +19569,55 @@
             "effort": "Medium"
           },
           {
+            "skillId": "name:dom_manipulation",
+            "canonical": "DOM",
+            "category": "frontend",
+            "stage": "Core Role Skills",
+            "stageOrder": 5,
+            "required": "must",
+            "status": "missing",
+            "weight": 4,
+            "whyItMatters": "The post names DOM, so expect to be asked what you built with it and why it was the right choice.",
+            "orderRationale": "Required in this job post.",
+            "prerequisitesNeeded": [],
+            "unlocksSkills": [],
+            "steps": [
+              {
+                "stepNumber": 1,
+                "title": "Learn",
+                "action": "Learn DOM: Setting DOM up in a small page; Its main ideas, in your own words; Loading, empty and error states; Speed and phone screens."
+              },
+              {
+                "stepNumber": 2,
+                "title": "Build proof",
+                "action": "Build one real page with DOM, such as an event list with search. Done when: it works on a phone, on a slow connection and with no results."
+              },
+              {
+                "stepNumber": 3,
+                "title": "Add it to your resume",
+                "action": "Built [page] with DOM for [who], working on [phones, slow connections]"
+              }
+            ],
+            "exampleBullet": "[What you did] with DOM for [the place, people or amount], checked with [a test, a review or a friend trying it]",
+            "evidenceOfDone": [
+              "The live page",
+              "The code with a short note on why you used it"
+            ],
+            "topics": [
+              "Setting DOM up in a small page",
+              "Its main ideas, in your own words",
+              "Loading, empty and error states",
+              "Speed and phone screens"
+            ],
+            "resources": [],
+            "effort": "Medium"
+          },
+          {
             "skillId": "accessibility",
             "canonical": "Accessibility",
             "category": "frontend",
             "stage": "Differentiators",
-            "stageOrder": 5,
+            "stageOrder": 6,
             "required": "must",
             "status": "missing",
             "weight": 4,
@@ -19638,7 +19682,7 @@
             "canonical": "Design Systems",
             "category": "design_ux",
             "stage": "Differentiators",
-            "stageOrder": 6,
+            "stageOrder": 7,
             "required": "must",
             "status": "missing",
             "weight": 4,
@@ -19683,7 +19727,7 @@
             "canonical": "Zustand",
             "category": "frontend",
             "stage": "Differentiators",
-            "stageOrder": 7,
+            "stageOrder": 8,
             "required": "must",
             "status": "missing",
             "weight": 4,
@@ -19974,6 +20018,50 @@
                 }
               ],
               "effort": "Medium"
+            },
+            {
+              "skillId": "name:dom_manipulation",
+              "canonical": "DOM",
+              "category": "frontend",
+              "stage": "Core Role Skills",
+              "stageOrder": 5,
+              "required": "must",
+              "status": "missing",
+              "weight": 4,
+              "whyItMatters": "The post names DOM, so expect to be asked what you built with it and why it was the right choice.",
+              "orderRationale": "Required in this job post.",
+              "prerequisitesNeeded": [],
+              "unlocksSkills": [],
+              "steps": [
+                {
+                  "stepNumber": 1,
+                  "title": "Learn",
+                  "action": "Learn DOM: Setting DOM up in a small page; Its main ideas, in your own words; Loading, empty and error states; Speed and phone screens."
+                },
+                {
+                  "stepNumber": 2,
+                  "title": "Build proof",
+                  "action": "Build one real page with DOM, such as an event list with search. Done when: it works on a phone, on a slow connection and with no results."
+                },
+                {
+                  "stepNumber": 3,
+                  "title": "Add it to your resume",
+                  "action": "Built [page] with DOM for [who], working on [phones, slow connections]"
+                }
+              ],
+              "exampleBullet": "[What you did] with DOM for [the place, people or amount], checked with [a test, a review or a friend trying it]",
+              "evidenceOfDone": [
+                "The live page",
+                "The code with a short note on why you used it"
+              ],
+              "topics": [
+                "Setting DOM up in a small page",
+                "Its main ideas, in your own words",
+                "Loading, empty and error states",
+                "Speed and phone screens"
+              ],
+              "resources": [],
+              "effort": "Medium"
             }
           ],
           "differentiators": [
@@ -19982,7 +20070,7 @@
               "canonical": "Accessibility",
               "category": "frontend",
               "stage": "Differentiators",
-              "stageOrder": 5,
+              "stageOrder": 6,
               "required": "must",
               "status": "missing",
               "weight": 4,
@@ -20047,7 +20135,7 @@
               "canonical": "Design Systems",
               "category": "design_ux",
               "stage": "Differentiators",
-              "stageOrder": 6,
+              "stageOrder": 7,
               "required": "must",
               "status": "missing",
               "weight": 4,
@@ -20092,7 +20180,7 @@
               "canonical": "Zustand",
               "category": "frontend",
               "stage": "Differentiators",
-              "stageOrder": 7,
+              "stageOrder": 8,
               "required": "must",
               "status": "missing",
               "weight": 4,
@@ -20148,8 +20236,8 @@
             }
           ]
         },
-        "totalSkillsToAcquire": 7,
-        "mustHaveCount": 4,
+        "totalSkillsToAcquire": 8,
+        "mustHaveCount": 5,
         "niceToHaveCount": 3,
         "rewrites": []
       },
@@ -20157,9 +20245,9 @@
         "modelVersion": "6.2.0-start",
         "calibrated": false,
         "fit": {
-          "value": 39,
-          "low": 39,
-          "high": 39,
+          "value": 35,
+          "low": 35,
+          "high": 35,
           "grade": "C",
           "notEligible": false,
           "withheld": false,
@@ -20177,7 +20265,7 @@
             "project": 6,
             "listed": 0,
             "learning": 0,
-            "missing": 4,
+            "missing": 5,
             "contradicted": 0
           },
           "preferred": {
@@ -20386,6 +20474,21 @@
             "fix": "Not found in your resume. If you have used GraphQL, add a bullet that shows where; if not, plan a small project that uses it."
           },
           {
+            "id": "required:name:dom_manipulation",
+            "tag": "required",
+            "jdQuote": "- Deep knowledge of CSS, Tailwind CSS, DOM APIs, and responsive layout.",
+            "skillIds": [
+              "name:dom_manipulation"
+            ],
+            "label": "DOM",
+            "level": "missing",
+            "resumeQuote": null,
+            "source": "rules",
+            "unsure": false,
+            "advice": [],
+            "fix": "Not found in your resume. If you have used DOM, add a bullet that shows where; if not, plan a small project that uses it."
+          },
+          {
             "id": "duties:design_systems",
             "tag": "duties",
             "jdQuote": "Join our design systems and web application team building responsive, highly accessible user interfaces for our flagship analytics product.",
@@ -20532,7 +20635,7 @@
         "fixFirst": [
           {
             "rule": "build_it",
-            "text": "Not found in your resume: Testing Library, Caching Strategies, RESTful APIs and GraphQL. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them.",
+            "text": "Not found in your resume: Testing Library, Caching Strategies, RESTful APIs, GraphQL and DOM. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them.",
             "rowId": "required:react_testing_library|vitest"
           },
           {
@@ -20541,7 +20644,7 @@
           }
         ],
         "jdKind": "standard",
-        "summary": "Shows 6 of 10 Required items, 6 in work or projects; 0 only listed, 4 not found.",
+        "summary": "Shows 6 of 11 Required items, 6 in work or projects; 0 only listed, 5 not found.",
         "learning": {
           "items": [
             {
@@ -20778,11 +20881,55 @@
               "effort": "Medium"
             },
             {
+              "skillId": "name:dom_manipulation",
+              "canonical": "DOM",
+              "category": "frontend",
+              "stage": "Core Role Skills",
+              "stageOrder": 5,
+              "required": "must",
+              "status": "missing",
+              "weight": 4,
+              "whyItMatters": "The post names DOM, so expect to be asked what you built with it and why it was the right choice.",
+              "orderRationale": "Required in this job post.",
+              "prerequisitesNeeded": [],
+              "unlocksSkills": [],
+              "steps": [
+                {
+                  "stepNumber": 1,
+                  "title": "Learn",
+                  "action": "Learn DOM: Setting DOM up in a small page; Its main ideas, in your own words; Loading, empty and error states; Speed and phone screens."
+                },
+                {
+                  "stepNumber": 2,
+                  "title": "Build proof",
+                  "action": "Build one real page with DOM, such as an event list with search. Done when: it works on a phone, on a slow connection and with no results."
+                },
+                {
+                  "stepNumber": 3,
+                  "title": "Add it to your resume",
+                  "action": "Built [page] with DOM for [who], working on [phones, slow connections]"
+                }
+              ],
+              "exampleBullet": "[What you did] with DOM for [the place, people or amount], checked with [a test, a review or a friend trying it]",
+              "evidenceOfDone": [
+                "The live page",
+                "The code with a short note on why you used it"
+              ],
+              "topics": [
+                "Setting DOM up in a small page",
+                "Its main ideas, in your own words",
+                "Loading, empty and error states",
+                "Speed and phone screens"
+              ],
+              "resources": [],
+              "effort": "Medium"
+            },
+            {
               "skillId": "accessibility",
               "canonical": "Accessibility",
               "category": "frontend",
               "stage": "Differentiators",
-              "stageOrder": 5,
+              "stageOrder": 6,
               "required": "must",
               "status": "missing",
               "weight": 4,
@@ -20847,7 +20994,7 @@
               "canonical": "Design Systems",
               "category": "design_ux",
               "stage": "Differentiators",
-              "stageOrder": 6,
+              "stageOrder": 7,
               "required": "must",
               "status": "missing",
               "weight": 4,
@@ -20892,7 +21039,7 @@
               "canonical": "Zustand",
               "category": "frontend",
               "stage": "Differentiators",
-              "stageOrder": 7,
+              "stageOrder": 8,
               "required": "must",
               "status": "missing",
               "weight": 4,
@@ -21183,6 +21330,50 @@
                   }
                 ],
                 "effort": "Medium"
+              },
+              {
+                "skillId": "name:dom_manipulation",
+                "canonical": "DOM",
+                "category": "frontend",
+                "stage": "Core Role Skills",
+                "stageOrder": 5,
+                "required": "must",
+                "status": "missing",
+                "weight": 4,
+                "whyItMatters": "The post names DOM, so expect to be asked what you built with it and why it was the right choice.",
+                "orderRationale": "Required in this job post.",
+                "prerequisitesNeeded": [],
+                "unlocksSkills": [],
+                "steps": [
+                  {
+                    "stepNumber": 1,
+                    "title": "Learn",
+                    "action": "Learn DOM: Setting DOM up in a small page; Its main ideas, in your own words; Loading, empty and error states; Speed and phone screens."
+                  },
+                  {
+                    "stepNumber": 2,
+                    "title": "Build proof",
+                    "action": "Build one real page with DOM, such as an event list with search. Done when: it works on a phone, on a slow connection and with no results."
+                  },
+                  {
+                    "stepNumber": 3,
+                    "title": "Add it to your resume",
+                    "action": "Built [page] with DOM for [who], working on [phones, slow connections]"
+                  }
+                ],
+                "exampleBullet": "[What you did] with DOM for [the place, people or amount], checked with [a test, a review or a friend trying it]",
+                "evidenceOfDone": [
+                  "The live page",
+                  "The code with a short note on why you used it"
+                ],
+                "topics": [
+                  "Setting DOM up in a small page",
+                  "Its main ideas, in your own words",
+                  "Loading, empty and error states",
+                  "Speed and phone screens"
+                ],
+                "resources": [],
+                "effort": "Medium"
               }
             ],
             "differentiators": [
@@ -21191,7 +21382,7 @@
                 "canonical": "Accessibility",
                 "category": "frontend",
                 "stage": "Differentiators",
-                "stageOrder": 5,
+                "stageOrder": 6,
                 "required": "must",
                 "status": "missing",
                 "weight": 4,
@@ -21256,7 +21447,7 @@
                 "canonical": "Design Systems",
                 "category": "design_ux",
                 "stage": "Differentiators",
-                "stageOrder": 6,
+                "stageOrder": 7,
                 "required": "must",
                 "status": "missing",
                 "weight": 4,
@@ -21301,7 +21492,7 @@
                 "canonical": "Zustand",
                 "category": "frontend",
                 "stage": "Differentiators",
-                "stageOrder": 7,
+                "stageOrder": 8,
                 "required": "must",
                 "status": "missing",
                 "weight": 4,
@@ -21357,8 +21548,8 @@
               }
             ]
           },
-          "totalSkillsToAcquire": 7,
-          "mustHaveCount": 4,
+          "totalSkillsToAcquire": 8,
+          "mustHaveCount": 5,
           "niceToHaveCount": 3,
           "rewrites": []
         },
@@ -35853,7 +36044,7 @@
         ],
         "mainRisk": "Missing evidence for core mandatory skill: OOP",
         "threeNextActions": [
-          "Add a work or project bullet that uses each of these: Java, Redis, DSA, SQL, Git, Docker and Linux.",
+          "Add a work or project bullet that uses each of these: Java, Redis, DSA, Git, Docker, Linux and SQL.",
           "Not found in your resume: OOP and Caching Strategies. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them.",
           "Skills for this job that appear in a bullet: 0 of 8 are used in a work or project bullet."
         ]
@@ -37227,28 +37418,6 @@
             "fix": "Not found in your resume. If you have used Caching Strategies, add a bullet that shows where; if not, plan a small project that uses it."
           },
           {
-            "id": "required:mysql|postgresql|sql",
-            "tag": "required",
-            "jdQuote": "- Familiarity with relational databases (PostgreSQL/MySQL) and caching (Redis).",
-            "skillIds": [
-              "sql",
-              "postgresql",
-              "mysql"
-            ],
-            "label": "SQL",
-            "options": [
-              "SQL",
-              "PostgreSQL",
-              "MySQL"
-            ],
-            "level": "listed",
-            "resumeQuote": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
-            "source": "rules",
-            "unsure": false,
-            "advice": [],
-            "fix": "Only listed. Add one work or project bullet that shows where you used SQL."
-          },
-          {
             "id": "required:git",
             "tag": "required",
             "jdQuote": "- Hands-on experience with Git, Docker, and Linux environments.",
@@ -37308,6 +37477,28 @@
             "advice": [],
             "fix": "Interviews judge this, not resume lines, so it is not counted in Fit. Be ready to show it.",
             "notScored": true
+          },
+          {
+            "id": "required:name:mysql|postgresql|sql",
+            "tag": "required",
+            "jdQuote": "- Familiarity with relational databases (PostgreSQL/MySQL) and caching (Redis).",
+            "skillIds": [
+              "sql",
+              "postgresql",
+              "mysql"
+            ],
+            "label": "SQL",
+            "options": [
+              "SQL",
+              "PostgreSQL",
+              "MySQL"
+            ],
+            "level": "listed",
+            "resumeQuote": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
+            "source": "rules",
+            "unsure": false,
+            "advice": [],
+            "fix": "Only listed. Add one work or project bullet that shows where you used SQL."
           },
           {
             "id": "duties:microservices",
@@ -37414,10 +37605,10 @@
               "Java",
               "Redis",
               "DSA",
-              "SQL",
               "Git",
               "Docker",
               "Linux",
+              "SQL",
               "Microservices Architecture"
             ]
           },
@@ -37435,7 +37626,7 @@
         "fixFirst": [
           {
             "rule": "use_it",
-            "text": "Add a work or project bullet that uses each of these: Java, Redis, DSA, SQL, Git, Docker and Linux.",
+            "text": "Add a work or project bullet that uses each of these: Java, Redis, DSA, Git, Docker, Linux and SQL.",
             "rowId": "required:go|java"
           },
           {
@@ -38662,7 +38853,7 @@
         "uncheckedAsks": [],
         "listedCap": {
           "evidenced": 3,
-          "listedOnly": 65,
+          "listedOnly": 66,
           "allowance": 10,
           "uncounted": 0
         },
@@ -45649,28 +45840,6 @@
             "fix": "Not found in your resume. If you have used Caching Strategies, add a bullet that shows where; if not, plan a small project that uses it."
           },
           {
-            "id": "required:mysql|postgresql|sql",
-            "tag": "required",
-            "jdQuote": "- Familiarity with relational databases (PostgreSQL/MySQL) and caching (Redis).",
-            "skillIds": [
-              "sql",
-              "postgresql",
-              "mysql"
-            ],
-            "label": "SQL",
-            "options": [
-              "SQL",
-              "PostgreSQL",
-              "MySQL"
-            ],
-            "level": "listed",
-            "resumeQuote": "C, C++, Java, HTML, CSS, JavaScript, MySQL",
-            "source": "rules",
-            "unsure": false,
-            "advice": [],
-            "fix": "Only listed. Add one work or project bullet that shows where you used SQL."
-          },
-          {
             "id": "required:git",
             "tag": "required",
             "jdQuote": "- Hands-on experience with Git, Docker, and Linux environments.",
@@ -45730,6 +45899,28 @@
             "advice": [],
             "fix": "Interviews judge this, not resume lines, so it is not counted in Fit. Be ready to show it.",
             "notScored": true
+          },
+          {
+            "id": "required:name:mysql|postgresql|sql",
+            "tag": "required",
+            "jdQuote": "- Familiarity with relational databases (PostgreSQL/MySQL) and caching (Redis).",
+            "skillIds": [
+              "sql",
+              "postgresql",
+              "mysql"
+            ],
+            "label": "SQL",
+            "options": [
+              "SQL",
+              "PostgreSQL",
+              "MySQL"
+            ],
+            "level": "listed",
+            "resumeQuote": "C, C++, Java, HTML, CSS, JavaScript, MySQL",
+            "source": "rules",
+            "unsure": false,
+            "advice": [],
+            "fix": "Only listed. Add one work or project bullet that shows where you used SQL."
           },
           {
             "id": "duties:microservices",
@@ -47326,7 +47517,7 @@
         "uncheckedAsks": [],
         "listedCap": {
           "evidenced": 4,
-          "listedOnly": 4,
+          "listedOnly": 5,
           "allowance": 12,
           "uncounted": 0
         },
@@ -56491,29 +56682,6 @@
             "fix": "Not found in your resume. If you have used Caching Strategies, add a bullet that shows where; if not, plan a small project that uses it."
           },
           {
-            "id": "required:mysql|postgresql|sql",
-            "tag": "required",
-            "jdQuote": "- Familiarity with relational databases (PostgreSQL/MySQL) and caching (Redis).",
-            "skillIds": [
-              "sql",
-              "postgresql",
-              "mysql"
-            ],
-            "label": "SQL",
-            "options": [
-              "SQL",
-              "PostgreSQL",
-              "MySQL"
-            ],
-            "level": "project",
-            "resumeQuote": "Full-Stack Realtime Collab Tool | TypeScript, Next.js 15, WebSockets, PostgreSQL, Tailwind",
-            "source": "rules",
-            "projectDepth": 0.7445031971968719,
-            "unsure": false,
-            "advice": [],
-            "fix": null
-          },
-          {
             "id": "required:git",
             "tag": "required",
             "jdQuote": "- Hands-on experience with Git, Docker, and Linux environments.",
@@ -56574,6 +56742,29 @@
             "advice": [],
             "fix": "Interviews judge this, not resume lines, so it is not counted in Fit. Be ready to show it.",
             "notScored": true
+          },
+          {
+            "id": "required:name:mysql|postgresql|sql",
+            "tag": "required",
+            "jdQuote": "- Familiarity with relational databases (PostgreSQL/MySQL) and caching (Redis).",
+            "skillIds": [
+              "sql",
+              "postgresql",
+              "mysql"
+            ],
+            "label": "SQL",
+            "options": [
+              "SQL",
+              "PostgreSQL",
+              "MySQL"
+            ],
+            "level": "project",
+            "resumeQuote": "Full-Stack Realtime Collab Tool | TypeScript, Next.js 15, WebSockets, PostgreSQL, Tailwind",
+            "source": "rules",
+            "projectDepth": 0.7445031971968719,
+            "unsure": false,
+            "advice": [],
+            "fix": null
           },
           {
             "id": "duties:microservices",

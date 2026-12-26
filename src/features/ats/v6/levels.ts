@@ -11,6 +11,7 @@ import type { SkillResult, EvidenceQuote } from '../engine/types';
 import { analyzeStatement } from '../engine/statementExtractor';
 import type { EvidenceLevel, RequirementAdvice } from './types';
 import { scanSkillMentions } from '../engine/jdSpecification';
+import { namesOf } from './askedNames';
 import { isOnlyEverydayUse } from '../engine/everydayWords';
 import { provenBy } from '../../../config/impliedSkills';
 import { SKILL_BY_ID } from '../knowledge/taxonomy';
@@ -131,7 +132,7 @@ const REPLACED_WITH = /\breplac(?:ed|ing)\b.+?\s(?:with|by)\s+(.+)$/i;
 export function isNotUsageOf(skillIds: ReadonlySet<string>, line: string): boolean {
   // "Python, Pandas, SQL (learning)": the bracket speaks about SQL alone.
   if (/\((?:currently\s+)?(?:learning|in\s+progress)\)/i.test(line)) {
-    const mine = scanSkillMentions(line, undefined, { keepBrandTails: true }).filter((m) => skillIds.has(m.skill.id));
+    const mine = namesOf(line, skillIds);
     if (mine.length > 0 && mine.every((m) => /^\s*\((?:currently\s+)?(?:learning|in\s+progress)\)/i.test(line.slice(m.end)))) return true;
     line = line.replace(/\((?:currently\s+)?(?:learning|in\s+progress)\)/gi, '');
   }
@@ -143,8 +144,7 @@ export function isNotUsageOf(skillIds: ReadonlySet<string>, line: string): boole
   return notUsageHere(line, mentionsIn(line, skillIds), skillIds);
 }
 
-const mentionsIn = (text: string, skillIds: ReadonlySet<string>) =>
-  scanSkillMentions(text, undefined, { keepBrandTails: true }).filter((m) => skillIds.has(m.skill.id));
+const mentionsIn = namesOf;
 
 const SHORT_SENTENCE_WORDS = 4;
 /** Sentences of a line; "Not used." and other short ones that name no skill belong to what comes before them. */
@@ -181,7 +181,7 @@ function notUsageHere(text: string, at: Array<{ start: number; end: number }>, s
 function usedInReplacement(line: string, skillIds: ReadonlySet<string>): boolean {
   const newSide = REPLACED_WITH.exec(line)?.[1];
   if (!newSide || isNotUsage(newSide)) return false;
-  return scanSkillMentions(newSide, undefined, { keepBrandTails: true }).some((m) => skillIds.has(m.skill.id));
+  return namesOf(newSide, skillIds).length > 0;
 }
 
 const IMPLIED_METHODS = new Set(['ONTOLOGY_RELATIONSHIP', 'INFERRED']);

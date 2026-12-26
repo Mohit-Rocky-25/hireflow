@@ -192,7 +192,7 @@ Requirements
 // Owner decision, 25 Dec 2026: the AI reads the whole post. A post whose rules read six or more rows still
 // gets a row for every further requirement the AI read, and those lines leave "The post also asks for".
 describe('the AI reads the whole post', () => {
-  const unknown = ['Zorbix', 'Quillon', 'Pelanor', 'Turvane', 'Kestrin', 'Morvath', 'Ellisande', 'Brannoch'].map((t) => `Hands-on experience with ${t}`);
+  const unknown = ['Zorbix', 'Quillon', 'Pelanor', 'Turvane', 'Kestrin', 'Morvath', 'Ellisande', 'Brannoch'].map((t) => `Comfortable keeping a busy ${t} cluster healthy at night`);
   const POST = ['Backend Engineer', '', 'Requirements', ...['Python', 'Django', 'PostgreSQL', 'Docker', 'Git', 'REST APIs', ...unknown].map((l) => `- ${l}`)].join('\n');
   const RES = `Asha Rao
 asha@example.com
@@ -208,7 +208,7 @@ Python, Django, PostgreSQL, Docker, Git, REST APIs
 EDUCATION
 B.Tech Computer Science, 2022`;
   const zorbixLine = 'Built settlement jobs in Python and Django on PostgreSQL, exported daily through Zorbix';
-  const ai = reading(unknown.map((q): Row => [q, q, q.endsWith('Zorbix') ? 'demonstrated' : 'missing', q.endsWith('Zorbix') ? zorbixLine : null]));
+  const ai = reading(unknown.map((q): Row => [q, q, q.includes('Zorbix') ? 'demonstrated' : 'missing', q.includes('Zorbix') ? zorbixLine : null]));
 
   it('every requirement line of the post gets a row, past the old cap of six AI rows', () => {
     const v6 = scan(RES, POST, ai);
@@ -217,9 +217,16 @@ B.Tech Computer Science, 2022`;
     expect(v6.uncheckedAsks ?? []).toEqual([]);
   });
 
+  it('a tool the rules already gave a row does not get a second one from the AI (26 Dec 2026)', () => {
+    const asks = ['Hands-on experience with Quillon', 'Experience with Zabbix'];
+    const post = ['Backend Engineer', '', 'Requirements', '- Python', '- Django', ...asks.map((l) => `- ${l}`)].join('\n');
+    const v6 = scan(RES, post, reading(asks.map((q): Row => [q, q, 'missing', null])));
+    for (const re of [/Quillon/, /Zabbix/]) expect(v6.requirements.filter((r) => re.test(r.jdQuote))).toHaveLength(1);
+  });
+
   it('a line the AI read is no longer listed as one HireFlow cannot check', () => {
-    expect((scan(RES, POST).uncheckedAsks ?? []).map((a) => a.text)).toContain('Hands-on experience with Quillon');
-    expect((scan(RES, POST, ai).uncheckedAsks ?? []).map((a) => a.text)).not.toContain('Hands-on experience with Quillon');
+    expect((scan(RES, POST).uncheckedAsks ?? []).map((a) => a.text)).toContain('Comfortable keeping a busy Quillon cluster healthy at night');
+    expect((scan(RES, POST, ai).uncheckedAsks ?? []).map((a) => a.text)).not.toContain('Comfortable keeping a busy Quillon cluster healthy at night');
   });
 
   it('still checks every quote: the named tool is credited, the rest stay missing', () => {

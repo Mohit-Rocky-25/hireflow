@@ -7,6 +7,8 @@
 
 export const CS_SKILL_NAMES: Readonly<Record<string, readonly string[]>> = {
   java: ['J2SE', 'Java SE'],
+  angular: ['Angular.js'],
+  etl: ['Extract Transform Load', 'Extract, Transform, Load', 'Extract, Transform, and Load'],
   cpp: ['C plus plus'],
   csharp: ['Dot Net', 'DotNet'],
   aspnet_core: ['Dot Net Core', 'DotNet Core', 'ASP Dot Net'],

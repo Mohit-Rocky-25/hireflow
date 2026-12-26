@@ -127,12 +127,16 @@ describe('Skills the list does not know', () => {
 Requirements:
 - Must have experience with Python, Django and PostgreSQL
 - Must have experience with Temporal.io and NATS
+- You must keep our long running payment jobs healthy with ZorbFlow every single day
 `);
+    // A name where a post names its tools gets a row of its own (26 Dec 2026) ...
+    for (const name of ['Temporal.io', 'NATS']) expect(v6.requirements.find((r) => r.label === name)).toMatchObject({ tag: 'required', level: 'missing' });
+    // ... and one met only inside a sentence is still said out loud.
     const terms = v6.unrecognized.map((u) => u.term);
-    expect(terms).toEqual(expect.arrayContaining(['Temporal.io', 'NATS']));
+    expect(terms).toEqual(['ZorbFlow']);
     expect(v6.unrecognized.every((u) => u.tag === 'required' && !u.inResume)).toBe(true);
     expect(v6.fit.low).toBeLessThan(v6.fit.value);
-    expect(v6.limits.some((l) => l.includes('Temporal.io') && l.includes('cannot score yet'))).toBe(true);
+    expect(v6.limits.some((l) => l.includes('ZorbFlow') && l.includes('cannot score yet'))).toBe(true);
     expect(v6.guidance).not.toBe('Ready to apply');
   });
 

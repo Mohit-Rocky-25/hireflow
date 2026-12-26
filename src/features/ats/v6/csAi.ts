@@ -9,6 +9,7 @@ import { quoteAppearsIn } from '../../../lib/ai/extractionContract';
 import { skillIdsFor } from '../engine/aiEvidenceMerge';
 import { ELIGIBILITY_LINE_REGEX } from '../engine/jdTagger';
 import { norm, placeInPost, toolWords, type AiReadingInput } from './aiRows';
+import { askedSpans, isAskedName } from './askedNames';
 import { isCsSkill } from './csPost';
 import { levelOfMention, isNotUsage, LEVEL_RANK, type DirectMention } from './levels';
 import { MAY_SHOW } from './labels';
@@ -50,7 +51,7 @@ export function applyCsAiReading(input: CsAiInput): RequirementRow[] {
   for (const req of input.reading.jdRequirements) {
     if (req.priority === 'context' || req.kind === 'soft' || !quoteAppearsIn(req.jdQuote, input.jdText)) continue;
     const ids = skillIdsFor(req.requirement, req.jdQuote).map((s) => s.id).filter((id) => isCsSkill(id) && !NOT_SCORED_SKILLS.has(id));
-    const known = [...rows, ...added].filter((r) => r.skillIds.some((id) => ids.includes(id)));
+    const known = [...rows, ...added].filter((r) => r.skillIds.some((id) => ids.includes(id) || (isAskedName(id) && askedSpans(req.requirement, id).length > 0)));
     if (known.length > 0) {
       // Advice only: the level of a known row is already decided by the resume's own words.
       const quote = matchOf.get(req.requirement.toLowerCase())?.resumeQuote;

@@ -8,9 +8,9 @@
 // ============================================================
 
 import { provenBy, USED_THROUGH } from '../../../config/impliedSkills';
-import { scanSkillMentions } from '../engine/jdSpecification';
 import { SKILL_BY_ID } from '../knowledge/taxonomy';
 import { SHOWN_BY } from '../knowledge/taxonomy/engineeringPack';
+import { askedName, namesOf } from './askedNames';
 import { bestClueLine, CLUES_WHEN_UNNAMED } from './clues';
 import { usedThoughOnlyListed } from './corroborate';
 import { isNotUsageOf, levelOfMention, LEVEL_RANK, sentencesOf, type DirectMention, type LevelResult } from './levels';
@@ -45,7 +45,7 @@ export function stanceOf(ids: ReadonlySet<string>, m: DirectMention): Stance {
   const opens = /^(?:currently\s+|now\s+|also\s+)?(?:learning|studying|exploring)\s+(?!to\b|platform|management)/i.test(m.line);
   if (opens) return 'learning';
   // Only the sentences that name the skill speak for it.
-  const own = sentencesOf(m.line).filter((t) => scanSkillMentions(t, undefined, { keepBrandTails: true }).some((x) => ids.has(x.skill.id)));
+  const own = sentencesOf(m.line).filter((t) => namesOf(t, ids).length > 0);
   if (own.length > 0 && own.every((t) => ONLY_SEEN.test(t) || (NOT_USED.test(t) && isNotUsageOf(ids, t)))) return 'denied';
   if (own.length > 0 && own.every((t) => WANTS.test(t))) return 'learning';
   if (!isNotUsageOf(ids, m.line)) return 'claims';
@@ -127,6 +127,6 @@ function nameItHere(ids: readonly string[], index: ReadonlyMap<string, DirectMen
   const shown = listed ? usedThoughOnlyListed(ids, index) : null;
   const told = shown ? shown.mention : listed ? null : bestClueLine(ids, doneLines, CLUES_WHEN_UNNAMED);
   if (!told || (!shown && isNotUsageOf(new Set(ids), told.line))) return [];
-  const name = shown ? SKILL_BY_ID.get(shown.id)?.canonical : label;
+  const name = shown ? (SKILL_BY_ID.get(shown.id)?.canonical ?? askedName(shown.id)?.label) : label;
   return name ? [{ kind: 'implied', text: `If you used ${name} here, name it in the line: "${short(told.line)}"` }] : [];
 }

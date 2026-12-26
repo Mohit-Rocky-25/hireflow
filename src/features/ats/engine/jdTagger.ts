@@ -32,7 +32,7 @@ export const PLUS_LINE_REGEX =
 
 /** Hard conditions a screener checks before reading further (years, degree, CGPA, batch, ...). */
 export const ELIGIBILITY_LINE_REGEX =
-  /\b(?:\d+\s*\+?\s*(?:-|to|–)?\s*\d*\s*(?:years?|yrs?)\b|cgpa|gpa|percentage|\d{2}\s*%\s*(?:aggregate|throughout|in)|backlogs?|arrears?|batch|pass[\s-]*outs?|graduat(?:ing|ion)\s+(?:year|in)|b\.\s?tech|btech|b\.\s?e\.|m\.\s?tech|mtech|mca|bca|b\.\s?sc|m\.\s?sc|bachelor|master'?s|degree|relocat|work\s+authori[sz]ation|authori[sz]ed\s+to\s+work|visa|notice\s+period|licen[cs]e)/i;
+  /\b(?:\d+\s*\+?\s*(?:-|to|–)?\s*\d*\s*(?:years?|yrs?)\b|cgpa|gpa|percentage|\d{2}\s*%\s*(?:aggregate|throughout|in)|backlogs?|arrears?|(?<!\b(?:spring|micro|sql|aws|azure|windows)[\s-])batch(?!\s*(?:files?|jobs?|process\w*|scripts?|scripting|apex|data|pipelines?|loads?|inference))|pass[\s-]*outs?|graduat(?:ing|ion)\s+(?:year|in)|b\.\s?tech|btech|b\.\s?e\.|m\.\s?tech|mtech|mca\b|bca\b|b\.\s?sc|m\.\s?sc|bachelor|master'?s|degree|relocat|work\s+authori[sz]ation|authori[sz]ed\s+to\s+work|visa|notice\s+period|licen[cs]e)/i;
 
 const DEGREE_LINE_REGEX =
   /^[\s\-*•▪●]*(?:an?\s+)?(?:bachelor|master|b\.\s?tech|btech|b\.\s?e\.|m\.\s?tech|mtech|mca|bca|b\.\s?sc|m\.\s?sc|degree|graduate\s+degree|undergraduate\s+degree)\b/i;

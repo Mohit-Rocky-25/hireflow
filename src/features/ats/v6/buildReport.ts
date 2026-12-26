@@ -17,7 +17,8 @@ import { countedListedRows, countLevels, fitFromLevels, fitWithRange, gradeFor, 
 import { SKILL_CARDS } from '../knowledge/cards';
 import { stepLevel } from './levels';
 import { isCsPost, isCsSkill } from './csPost';
-import { findUnrecognizedTerms, uncheckedAsks, unreadRequiredItems, unreadShare, type UnrecognizedTerm } from './unrecognized';
+import { wideCsNames, withAskedNames } from './askedNames';
+import { employerNamesIn, findUnrecognizedTerms, uncheckedAsks, unreadRequiredItems, unreadShare, type UnrecognizedTerm } from './unrecognized';
 import { skillLine } from './skillLine';
 import { renamed } from './postNames';
 import { rewriteWeakLines } from './rewrites';
@@ -276,14 +277,20 @@ export function buildRoasterReportV6(given: BuildReportInput): RoasterReportV6 {
   const raw = { ...given, sections: withExperienceSections(readableSections(given.sections ?? [])) };
   // Lines copied from the post into the resume are not evidence of anything.
   const copied = copiedResumeLines(raw.sections ?? [], raw.jdText);
-  const input = copied.length > 0 ? { ...raw, ...withoutCopiedEvidence(raw.sections, raw.skillResults, copied) } : raw;
-  const lines = tagJdLines(input.jd.specification);
+  const own = copied.length > 0 ? { ...raw, ...withoutCopiedEvidence(raw.sections, raw.skillResults, copied) } : raw;
+  const plainLines = tagJdLines(own.jd.specification);
+  const askedIds = own.skillResults.flatMap((r) => [r.skillId, ...(r.orAlternatives ?? [])]);
+  const computerScience = isCsPost(askedIds, own.jd.roleTitle ?? '', wideCsNames(plainLines));
+  // A CS post may name any tool there is: the names the skill list does not hold get their rows here.
+  const asked = computerScience ? withAskedNames(own.skillResults, plainLines, employerNamesIn(plainLines, false)) : { results: own.skillResults, lines: plainLines, ids: [], covered: new Map() };
+  const input = { ...own, skillResults: asked.results };
+  const lines = asked.lines;
   const yearsReading = readYearsAsk(input.jdText, lines);
   const fresherRole = yearsReading.fresherRole;
   const roleParams = paramsForRole(input.params ?? V6_PARAMS, fresherRole);
   const resumeLines = readResumeLines(input.sections ?? []);
   const experience = readExperience(resumeLines, input.today ?? new Date());
-  const mentionIndex = indexResumeMentions(input.sections ?? []);
+  const mentionIndex = indexResumeMentions(input.sections ?? [], asked.ids);
   const profile = resumeSkillProfile(
     mentionIndex,
     input.skillResults.some((r) => PROFESSIONAL_SKILL_IDS.has(r.skillId))
@@ -292,9 +299,7 @@ export function buildRoasterReportV6(given: BuildReportInput): RoasterReportV6 {
   const stuffed = profile.evidenced === 0 && profile.listedOnly >= roleParams.stuffedListMin;
   const p: V6Params = stuffed ? { ...roleParams, thetaPastCap: 0 } : roleParams;
   const allowance = listedAllowanceFor(profile.evidenced, p, profile.listedOnly);
-  const askedIds = input.skillResults.flatMap((r) => [r.skillId, ...(r.orAlternatives ?? [])]);
-  const computerScience = isCsPost(askedIds, input.jd.roleTitle ?? '');
-  const ruleRows = buildRequirementRows(input.skillResults, input.jd, lines, input.sections);
+  const ruleRows = buildRequirementRows(input.skillResults, input.jd, lines, input.sections, computerScience ? asked : null);
   const readAi = (x: AiReadingInput) =>
     computerScience
       ? applyCsAiReading({ ...x, index: mentionIndex, doneLines: doneLinesOf(mentionIndex), resumeLines: resumeLines.map((l) => ({ line: l.line, section: l.kind === kindOfSection(l.section) ? l.section : PLACE_OF[l.kind] })) })
@@ -435,7 +440,7 @@ export function buildRoasterReportV6(given: BuildReportInput): RoasterReportV6 {
     fixFirst: orderFixFirst(rows, eligibility, checks, input.jd.jdKind ?? 'standard'),
     jdKind: input.jd.jdKind ?? 'standard',
     summary: withheld ? withheldReason : summaryLine(scoredRows),
-    learning: { ...withOwnLines(orderLearningByTag(reconcileLearning(coverRows(input.learning, rows, input.skillResults, input.jd.roleTitle), rows), rows), rows, computerScience), rewrites: rewriteWeakLines(workLines, { computerScience, jdText: input.jdText, skillResults: input.skillResults, headings: () => headingsOf(resumeLines), about: () => aboutPerson(resumeLines), resumeText: input.resumeText }) },
+    learning: { ...withOwnLines(orderLearningByTag(reconcileLearning(coverRows(input.learning, rows, [...own.skillResults, ...asked.results], input.jd.roleTitle), rows), rows), rows, computerScience), rewrites: rewriteWeakLines(workLines, { computerScience, jdText: input.jdText, skillResults: input.skillResults, headings: () => headingsOf(resumeLines), about: () => aboutPerson(resumeLines), resumeText: input.resumeText }) },
     readMode: input.usedAi ? 'rules_plus_ai' : 'rules',
     jdCoverage: coverage,
     jdUnsectioned: unsectioned,

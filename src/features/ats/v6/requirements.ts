@@ -24,7 +24,8 @@ import { SKILL_BY_ID } from '../knowledge/taxonomy';
 import { NAMES_INSIDE } from '../knowledge/taxonomy/csSkillNames';
 import { askAbout } from './questions';
 import { postName } from './postNames';
-import { isCsPost, isCsSkill } from './csPost';
+import { isCsSkill } from './csPost';
+import { askedName, askedSpans, rowIdOf } from './askedNames';
 import { LEARNING_LABEL, namedLevel } from './named';
 import type { EvidenceLevel, RequirementRow, ScoredTag, UseQuestion } from './types';
 
@@ -77,8 +78,8 @@ const FAULT_TRACING = 'root_cause_analysis';
 
 export const doneLinesOf = (index: ReadonlyMap<string, DirectMention[]>): DirectMention[] => DONE_LINES.get(index) ?? [];
 
-/** Every resume line that names a taxonomy skill directly, keyed by skill id. */
-export function indexResumeMentions(sections: ParsedSection[]): Map<string, DirectMention[]> {
+/** Every resume line that names a skill directly, keyed by skill id. `asked`: names the post asks for that the skill list does not hold. */
+export function indexResumeMentions(sections: ParsedSection[], asked: readonly string[] = []): Map<string, DirectMention[]> {
   const out = new Map<string, DirectMention[]>();
   const unclear = new Map<string, DirectMention[]>();
   const unread: Array<{ line: string; place: string; project?: { level: number } }> = [];
@@ -95,7 +96,8 @@ export function indexResumeMentions(sections: ParsedSection[]): Map<string, Dire
     else if (learningIn !== null && (learningIn !== (sec ?? -1) || kind !== 'listed')) learningIn = null;
     const learning = learningIn !== null || LEARNING_LABEL.test(line) || LEARNING_LABEL.test((heading ?? '').trim());
     const found = scanSkillMentions(line, undefined, { keepBrandTails: true });
-    const bareList = isBareSkillList(line, found);
+    const askedHere = asked.map((id) => ({ id, spans: askedSpans(line, id) })).filter((x) => x.spans.length > 0);
+    const bareList = isBareSkillList(line, [...found, ...askedHere.flatMap((x) => x.spans)]);
     // The line's own reading wins over the heading above it.
     const place = kind === kindOfSection(section) ? section : PLACE_OF[kind];
     const project = block === undefined ? undefined : projects.get(block);
@@ -112,9 +114,13 @@ export function indexResumeMentions(sections: ParsedSection[]): Map<string, Dire
         if (m.skill.id !== id && inside.test(line.slice(m.start, m.end)) && !found.some((x) => x.skill.id === id)) found.push({ ...m, skill: SKILL_BY_ID.get(id)! });
       }
     }
-    for (const m of found) {
+    const names = [
+      ...found.map((m) => ({ id: m.skill.id, start: m.start, end: m.end, uncertain: m.uncertain })),
+      ...askedHere.map((x) => ({ id: x.id, ...x.spans[0], uncertain: false })),
+    ];
+    for (const m of names) {
       const into = m.uncertain ? unclear : out;
-      const list = into.get(m.skill.id) ?? [];
+      const list = into.get(m.id) ?? [];
       if (!list.some((x) => x.line === line)) {
         list.push({
           section: place,
@@ -128,7 +134,7 @@ export function indexResumeMentions(sections: ParsedSection[]): Map<string, Dire
           ...(kind !== 'listed' && doneByOthers(line, m.start, m.end) ? { byOthers: true } : {}),
         });
       }
-      into.set(m.skill.id, list);
+      into.set(m.id, list);
     }
     // Finding out why something fails is root cause analysis, whether or not the line calls it that.
     if (kind !== 'listed' && !claimOnly && !found.some((m) => m.skill.id === FAULT_TRACING) && tracesFault(line)) {
@@ -233,9 +239,12 @@ export function buildRequirementRows(
   skillResults: SkillResult[],
   jd: JdAnalysis,
   lines: TaggedLine[],
-  sections: ParsedSection[] = []
+  sections: ParsedSection[] = [],
+  /** On a CS post, the names it asks for that the skill list does not hold (askedNames.ts). */
+  csNames: { ids: readonly string[]; covered: ReadonlyMap<string, ReadonlySet<string>> } | null = null
 ): RequirementRow[] {
-  const mentionIndex = indexResumeMentions(sections);
+  const cs = csNames !== null;
+  const mentionIndex = indexResumeMentions(sections, csNames?.ids ?? []);
   const { bareLines } = resumeSkillProfile(mentionIndex);
   // A line that was read as a list, a bare claim or someone else's work is no better when the V5 matcher quotes it.
   for (const list of mentionIndex.values()) for (const m of list) if (m.claimOnly || m.byOthers || levelOfSection(m.section) === 'listed') bareLines.add(m.line);
@@ -255,8 +264,6 @@ export function buildRequirementRows(
     }
   }
 
-  const cs = isCsPost(skillResults.flatMap((r) => [r.skillId, ...(r.orAlternatives ?? [])]), jd.roleTitle ?? '');
-
   const rows: RequirementRow[] = [];
   const seen = new Set<string>();
   for (const sr of skillResults) {
@@ -267,7 +274,9 @@ export function buildRequirementRows(
     if (!isGroup && groupMembers.has(sr.skillId) && groupMembers.get(sr.skillId) === (src?.sourceSentence ?? '')) {
       continue;
     }
-    const { tag, jdQuote } = tagForSkills(ids, lines, src?.sourceSentence, [sr.canonical]);
+    // "Windows Server" was first read on the Active Directory line, which now asks for Active Directory by its own name.
+    const movedOff = src && ids.every((id) => csNames?.covered.get(id)?.has(src.sourceSentence ?? ''));
+    const { tag, jdQuote } = tagForSkills(ids, lines, movedOff ? undefined : src?.sourceSentence, [sr.canonical]);
     if (tag === 'eligibility' || tag === 'context') continue;
 
     const key = `${tag}:${[...ids].sort().join('|')}`;
@@ -343,9 +352,9 @@ export function buildRequirementRows(
       id: key,
       tag,
       jdQuote,
-      skillIds: ids,
+      skillIds: ids.map(rowIdOf),
       label,
-      ...(isGroup ? { options: ids.map((id) => SKILL_BY_ID.get(id)?.canonical ?? id) } : {}),
+      ...(isGroup ? { options: ids.map((id) => SKILL_BY_ID.get(id)?.canonical ?? askedName(id)?.label ?? id) } : {}),
       level: lv.level,
       resumeQuote: lv.quote,
       source: lv.source,
