@@ -8,7 +8,7 @@ export const stateManagementCard: SkillCard = {
   steps: [
     { learn: 'Local, shared, server and address bar state', read: { title: 'React: Managing state', url: 'https://react.dev/learn/managing-state' } },
     { learn: 'Lifting state and context', read: { title: 'React: Managing state', url: 'https://react.dev/learn/managing-state' } },
-    { learn: 'A store: Redux Toolkit or Zustand', read: { title: 'Redux Toolkit: Getting started', url: 'https://redux-toolkit.js.org/introduction/getting-started' } },
+    { learn: 'A store: Redux Toolkit or Zustand', read: { title: 'Redux Toolkit: Getting started', url: 'https://redux.js.org/toolkit/introduction/getting-started' } },
     { learn: 'Server data with a query library', read: { title: 'TanStack Query: Overview', url: 'https://tanstack.com/query/latest/docs/framework/react/overview' } },
   ],
   easy: {

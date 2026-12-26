@@ -6,8 +6,8 @@ export const bashCard: SkillCard = {
   proof: 'A script you wrote and what it runs or checks.',
   learnFirst: ['linux'],
   steps: [
-    { learn: 'Variables, loops and exit codes', read: { title: 'GNU Bash manual', url: 'https://www.gnu.org/software/bash/manual/' } },
-    { learn: 'Text tools: grep, sed, awk', read: { title: 'GNU Bash manual', url: 'https://www.gnu.org/software/bash/manual/' } },
+    { learn: 'Variables, loops and exit codes', read: { title: 'MIT Missing Semester (free)', url: 'https://missing.csail.mit.edu/' } },
+    { learn: 'Text tools: grep, sed, awk', read: { title: 'MIT Missing Semester (free)', url: 'https://missing.csail.mit.edu/' } },
     { learn: 'Safe scripts: quoting and stopping on errors' },
   ],
   easy: {

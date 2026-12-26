@@ -7,8 +7,8 @@ export const reduxCard: SkillCard = {
   learnFirst: ['react'],
   steps: [
     { learn: 'Store, actions and reducers', read: { title: 'Redux Essentials', url: 'https://redux.js.org/tutorials/essentials/part-1-overview-concepts' } },
-    { learn: 'Redux Toolkit slices', read: { title: 'Redux Toolkit: Getting started', url: 'https://redux-toolkit.js.org/introduction/getting-started' } },
-    { learn: 'Loading server data', read: { title: 'Redux Toolkit: Getting started', url: 'https://redux-toolkit.js.org/introduction/getting-started' } },
+    { learn: 'Redux Toolkit slices', read: { title: 'Redux Toolkit: Getting started', url: 'https://redux.js.org/toolkit/introduction/getting-started' } },
+    { learn: 'Loading server data', read: { title: 'Redux Toolkit: Getting started', url: 'https://redux.js.org/toolkit/introduction/getting-started' } },
     { learn: 'What should not go in the store' },
   ],
   easy: {

@@ -7,10 +7,10 @@ export const dbmsFundamentalsCard: SkillCard = {
   notThis: 'Knowing SQL syntax is not the same as DBMS theory; interviews ask both.',
   learnFirst: [],
   steps: [
-    { learn: 'Keys, normal forms and relationships', read: { title: 'CMU 15-445 lectures and notes (free)', url: 'https://15445.courses.cs.cmu.edu/fall2025/schedule.html' } },
+    { learn: 'Keys, normal forms and relationships', read: { title: 'PostgreSQL: keys and constraints', url: 'https://www.postgresql.org/docs/current/ddl-constraints.html' } },
     { learn: 'Transactions and isolation', read: { title: 'PostgreSQL: transaction isolation', url: 'https://www.postgresql.org/docs/current/mvcc-intro.html' } },
     { learn: 'Indexes: how a B-tree helps', read: { title: 'Use The Index, Luke', url: 'https://use-the-index-luke.com/' } },
-    { learn: 'Joins and query plans', read: { title: 'CMU 15-445 lectures and notes (free)', url: 'https://15445.courses.cs.cmu.edu/fall2025/schedule.html' } },
+    { learn: 'Joins and query plans', read: { title: 'Use The Index, Luke: joins and query plans', url: 'https://use-the-index-luke.com/' } },
   ],
   easy: {
     title: 'Schema with reasons',

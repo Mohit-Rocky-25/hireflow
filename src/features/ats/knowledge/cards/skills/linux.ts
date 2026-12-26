@@ -6,10 +6,10 @@ export const linuxCard: SkillCard = {
   proof: 'What you set up, fixed or automated on a Linux machine.',
   learnFirst: [],
   steps: [
-    { learn: 'Files, permissions and processes', read: { title: 'Linux Journey', url: 'https://linuxjourney.com/' } },
-    { learn: 'Services, logs and disk space', read: { title: 'Linux Journey', url: 'https://linuxjourney.com/' } },
-    { learn: 'Networking commands', read: { title: 'Linux Journey', url: 'https://linuxjourney.com/' } },
-    { learn: 'Shell scripts', read: { title: 'GNU Bash manual', url: 'https://www.gnu.org/software/bash/manual/' } },
+    { learn: 'Files, permissions and processes', read: { title: 'MIT Missing Semester (free)', url: 'https://missing.csail.mit.edu/' } },
+    { learn: 'Services, logs and disk space', read: { title: 'MIT Missing Semester (free)', url: 'https://missing.csail.mit.edu/' } },
+    { learn: 'Networking commands', read: { title: 'MIT Missing Semester (free)', url: 'https://missing.csail.mit.edu/' } },
+    { learn: 'Shell scripts', read: { title: 'MIT Missing Semester (free)', url: 'https://missing.csail.mit.edu/' } },
   ],
   easy: {
     title: 'A server you look after',
