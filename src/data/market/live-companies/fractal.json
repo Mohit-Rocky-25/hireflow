@@ -7,9 +7,408 @@
   "sector": "Artificial Intelligence & Enterprise Decision Science",
   "headquarters": "Mumbai / Bengaluru",
   "website": "",
-  "lastSyncedAt": "1970-01-01T00:00:00.000Z",
-  "liveRoleCount": 0,
+  "lastSyncedAt": "2026-12-26T05:57:24.847Z",
+  "liveRoleCount": 9,
   "status": "verified",
   "confidence": "high",
-  "roles": []
+  "roles": [
+    {
+      "id": "wd-fractal-SR-27599",
+      "title": "Principal/Lead Data Scientist",
+      "level": "Principal",
+      "location": "Bengaluru, Pune, Mumbai, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://fractal.wd1.myworkdayjobs.com/Careers/job/Bengaluru/Principal-Lead-Data-Scientist_SR-27599",
+      "firstSeen": "2026-12-26T05:57:24.847Z",
+      "contentHash": "60af2b8b3cb3795370d9affdd1fec81d32340d3b345e3665491774bf508aeeaf",
+      "competencies": [
+        "python",
+        "aws",
+        "ml",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Concurrency & Multithreading",
+        "MLOps",
+        "Machine Learning",
+        "Deep Learning",
+        "Python",
+        "Apache Spark",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Algorithms",
+        "Generative AI",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 11,
+        "yearsMax": 15,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-fractal-SR-43477-1",
+      "title": "Support Engineer L3",
+      "level": "Unspecified",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://fractal.wd1.myworkdayjobs.com/Careers/job/Bengaluru/Support-Engineer-L3_SR-43477-1",
+      "firstSeen": "2026-12-26T05:57:24.847Z",
+      "contentHash": "cbb8b70cc0acecc53a78e8c9c3d3a540c78d54f8707b1e3dd40cf124a939c636",
+      "competencies": [
+        "python",
+        "aws",
+        "devops",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "GCP",
+        "ETL Pipelines",
+        "System Design",
+        "Grafana",
+        "AWS",
+        "Apache Spark",
+        "Big Data Technologies",
+        "Python",
+        "Shell Scripting",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "CI/CD Pipelines"
+      ],
+      "facts": {
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-fractal-SR-41075-1",
+      "title": "Fullstack Architect",
+      "level": "Staff",
+      "location": "Bengaluru, Mumbai, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://fractal.wd1.myworkdayjobs.com/Careers/job/Bengaluru/Fullstack-Architect_SR-41075-1",
+      "firstSeen": "2026-12-26T05:57:24.847Z",
+      "contentHash": "86a288ae5a040e655fa769c8ccd5b354e15745891357ff8fc79f924eab30a9de",
+      "competencies": [
+        "python",
+        "react",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "REST APIs",
+        "JavaScript",
+        "HTML5",
+        "CSS3",
+        "React",
+        "Vue.js",
+        "Python",
+        "FastAPI",
+        "Django",
+        "Flask",
+        "System Design",
+        "DBMS",
+        "MySQL",
+        "MongoDB"
+      ],
+      "preferredSkills": [
+        "Azure",
+        "AWS",
+        "Docker",
+        "GCP",
+        "Microservices",
+        "Nginx",
+        "GitHub Actions",
+        "CI/CD Pipelines",
+        "Jenkins",
+        "Jira"
+      ],
+      "facts": {
+        "yearsMin": 9,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-fractal-SR-33240",
+      "title": "Lead Architect",
+      "level": "Staff",
+      "location": "Bengaluru, Pune, Mumbai, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://fractal.wd1.myworkdayjobs.com/Careers/job/Bengaluru/Lead-Architect_SR-33240",
+      "firstSeen": "2026-12-26T05:57:24.847Z",
+      "contentHash": "881dfc841d469099d2b0f52d7fcd41b7dc526ce45c40e49c3e76520c50d1f296",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "ml",
+        "devops",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Generative AI",
+        "Machine Learning",
+        "Feature Engineering",
+        "Prometheus",
+        "Python",
+        "FastAPI",
+        "Natural Language Processing",
+        "LangChain",
+        "LlamaIndex",
+        "MLOps",
+        "Kubernetes",
+        "Terraform",
+        "AWS",
+        "GCP",
+        "Azure"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "yearsMax": 14,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-fractal-SR-41571",
+      "title": "Senior Full Stack (React + Python ) Developer Role",
+      "level": "Senior",
+      "location": "Bengaluru, Pune, Mumbai, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://fractal.wd1.myworkdayjobs.com/Careers/job/Bengaluru/Senior-Full-Stack--React---Python---Developer-Role_SR-41571",
+      "firstSeen": "2026-12-26T05:57:24.847Z",
+      "contentHash": "c47cb27ca35af99a38f36b3dab7c72bc9e1c086401a153d226d5840055da34da",
+      "competencies": [
+        "python",
+        "react",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "React",
+        "Python",
+        "Generative AI",
+        "CI/CD Pipelines",
+        "Prometheus",
+        "JavaScript",
+        "TypeScript",
+        "HTML5",
+        "CSS3",
+        "FastAPI",
+        "Django",
+        "Flask",
+        "System Design",
+        "Object-Oriented Design",
+        "REST APIs"
+      ],
+      "preferredSkills": [
+        "LangChain",
+        "MLOps"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-fractal-SR-27908",
+      "title": "Full Stack Senior Engineer (React+Python)",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://fractal.wd1.myworkdayjobs.com/Careers/job/Bengaluru/Full-Stack-Senior-Engineer--React-Python-_SR-27908",
+      "firstSeen": "2026-12-26T05:57:24.847Z",
+      "contentHash": "41bb935b2eb2d7fdd007951a6dfba78842954e4b0608e6aec6e7d6389e87aaaa",
+      "competencies": [
+        "java",
+        "python",
+        "nodejs",
+        "react",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "Machine Learning",
+        "REST APIs",
+        "JavaScript",
+        "HTML5",
+        "CSS3",
+        "React",
+        "Vue.js",
+        "Node.js",
+        "Django",
+        "Flask",
+        "Java",
+        "DBMS",
+        "MySQL",
+        "MongoDB"
+      ],
+      "preferredSkills": [
+        "Azure",
+        "AWS",
+        "Docker",
+        "GCP",
+        "Microservices",
+        "RabbitMQ",
+        "Nginx",
+        "GitHub Actions",
+        "CI/CD Pipelines",
+        "Jenkins"
+      ],
+      "facts": {
+        "yearsMin": 7,
+        "yearsMax": 12,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-fractal-SR-28434-1",
+      "title": "Azure Data Engineer",
+      "level": "Unspecified",
+      "location": "Bengaluru, Pune, Mumbai, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://fractal.wd1.myworkdayjobs.com/Careers/job/Bengaluru/GCP_SR-28434-1",
+      "firstSeen": "2026-12-26T05:57:24.847Z",
+      "contentHash": "431834aed10e8d6a7114787c2ba3e19b5117436e2c17912132b568072e3f8e68",
+      "competencies": [
+        "python",
+        "aws",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Azure",
+        "ETL Pipelines",
+        "Distributed Systems",
+        "Python",
+        "Apache Spark"
+      ],
+      "facts": {
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-fractal-SR12870",
+      "title": "Senior Java Fullstack Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, Gurugram, Mumbai, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://fractal.wd1.myworkdayjobs.com/Careers/job/Bengaluru/Fullstack-Engineer_SR12870",
+      "firstSeen": "2026-12-26T05:57:24.847Z",
+      "contentHash": "ff2f8be7c2091c6dad3bab77640a3580c70bafe121017858d806ce0b10836fad",
+      "competencies": [
+        "java",
+        "react",
+        "typescript",
+        "aws",
+        "ml",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "React",
+        "Machine Learning",
+        "REST APIs",
+        "JavaScript",
+        "HTML5",
+        "CSS3",
+        "Vue.js",
+        "Spring Boot",
+        "DBMS",
+        "MySQL",
+        "MongoDB",
+        "Data Warehousing",
+        "Cross-Browser Compatibility",
+        "Jest"
+      ],
+      "preferredSkills": [
+        "Azure",
+        "AWS",
+        "GCP",
+        "Microservices",
+        "RabbitMQ",
+        "Nginx",
+        "GitHub Actions",
+        "CI/CD Pipelines",
+        "Jenkins",
+        "Jira"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "yearsMax": 8,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-fractal-SR-31778-1",
+      "title": "Kafka Engineer",
+      "level": "Unspecified",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://fractal.wd1.myworkdayjobs.com/Careers/job/Bengaluru/Kafka-Engineer_SR-31778-1",
+      "firstSeen": "2026-12-26T05:57:24.847Z",
+      "contentHash": "95bceac8f519f81dd8fdbacf51f4e1d58f64300c9263bf6910d1f6309dfdc0b6",
+      "competencies": [
+        "java",
+        "python",
+        "aws",
+        "kubernetes",
+        "devops",
+        "security",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Kafka",
+        "Feature Engineering",
+        "High Availability & Fault Tolerance",
+        "OAuth2 & JWT",
+        "CI/CD Pipelines",
+        "Git",
+        "Jenkins",
+        "Scalable Logging & Monitoring",
+        "Java",
+        "Python",
+        "Real-Time Analytics",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Helm"
+      ],
+      "preferredSkills": [
+        "Terraform"
+      ],
+      "facts": {
+        "employment": "Full time"
+      }
+    }
+  ]
 }

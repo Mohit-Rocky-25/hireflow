@@ -7,9 +7,175 @@
   "sector": "Semiconductors & Systems",
   "headquarters": "Bengaluru / Hyderabad",
   "website": "https://jobs.intel.com",
-  "lastSyncedAt": "1970-01-01T00:00:00.000Z",
-  "liveRoleCount": 0,
+  "lastSyncedAt": "2026-12-26T05:57:24.847Z",
+  "liveRoleCount": 7,
+  "noSkillIds": [
+    "wd-intel-JR0286727"
+  ],
   "status": "verified",
   "confidence": "high",
-  "roles": []
+  "roles": [
+    {
+      "id": "wd-intel-JR0284056-1",
+      "title": "IP RTL Senior Design Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://intel.wd1.myworkdayjobs.com/External/job/India-Bangalore/IP-RTL-Senior-Design-Engineer_JR0284056-1",
+      "firstSeen": "2026-12-26T05:57:24.847Z",
+      "contentHash": "eccf070e446f43580ce1830a3f2ad7f8f50e2d5b2ba788521207f710f07469db",
+      "competencies": [
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Grafana",
+        "Prometheus"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-intel-JR0286525",
+      "title": "PDK Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://intel.wd1.myworkdayjobs.com/External/job/India-Bangalore/PDK-Engineer_JR0286525",
+      "firstSeen": "2026-12-26T05:57:24.847Z",
+      "contentHash": "874ed181570624448f3e28bb13d5d0bbd36bbbc7b48d953a3b71446c9ed1fad2",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Python",
+        "Shell Scripting"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-intel-JR0286523",
+      "title": "PDK Engineer",
+      "level": "Mid-Level",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://intel.wd1.myworkdayjobs.com/External/job/India-Bangalore/PDK-Engineer_JR0286523",
+      "firstSeen": "2026-12-26T05:57:24.847Z",
+      "contentHash": "0d3f81bd8555122e0f80c31eb402c55b55093cdab237ba29bcc9dafd334c4f0b",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Python",
+        "Shell Scripting"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-intel-JR0286602",
+      "title": "PERC Rule Deck Development Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://intel.wd1.myworkdayjobs.com/External/job/India-Bangalore/PERC-Rule-Deck-Development-Engineer_JR0286602",
+      "firstSeen": "2026-12-26T05:57:24.847Z",
+      "contentHash": "8a5afd36c8bc4f3b419646f65eaa2833bb51169f5252471f044f58a984480797",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "Linux",
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-intel-JR0286746-1",
+      "title": "LVS Runset Development Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://intel.wd1.myworkdayjobs.com/External/job/India-Bangalore/LVS-Runset-Development-Engineer_JR0286746-1",
+      "firstSeen": "2026-12-26T05:57:24.847Z",
+      "contentHash": "2f93ae62d57aa46f4afad436b035ccbd3b450c2a4b3c798046b6f11140347c7b",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "Linux",
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-intel-JR0287501",
+      "title": "SoC Design Verification Engineer",
+      "level": "Unspecified",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://intel.wd1.myworkdayjobs.com/External/job/India-Bangalore/SoC-Design-Verification-Engineer_JR0287501",
+      "firstSeen": "2026-12-26T05:57:24.847Z",
+      "contentHash": "1d42e58df6fcf91812763e4d96a9df600685fbf40720a66ea5a81bac4d31d6b3",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-intel-JR0287882",
+      "title": "Chassis IP Design Engineer",
+      "level": "Mid-Level",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://intel.wd1.myworkdayjobs.com/External/job/India-Bangalore/Chassis-IP-Design-Engineer_JR0287882",
+      "firstSeen": "2026-12-26T05:57:24.847Z",
+      "contentHash": "2be11a6e1924b32da6d6cb17396cda38dbcec9bfaa78ecf63c8bd969077dda55",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "System Design"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    }
+  ]
 }

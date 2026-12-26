@@ -7,10 +7,46 @@
   "sector": "Analytics Software",
   "headquarters": "Bozeman, USA",
   "website": "https://www.fico.com",
-  "lastSyncedAt": "1970-01-01T00:00:00.000Z",
-  "liveRoleCount": 0,
+  "lastSyncedAt": "2026-12-26T05:57:24.847Z",
+  "liveRoleCount": 1,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
-  "roles": []
+  "roles": [
+    {
+      "id": "wd-fico-32315",
+      "title": "Senior Principal Architect, Platform & AI (Customer Engineering)",
+      "level": "Principal",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://fico.wd1.myworkdayjobs.com/External/job/Bangalore-India/Senior-Principal-Architect--Platform---AI--Customer-Engineering-_32315",
+      "firstSeen": "2026-12-26T05:57:24.847Z",
+      "contentHash": "27cb394ce7a1d7fc7b69941ec8ccdd34dae3e25dd95e4908ce4912b2ba5f3b4b",
+      "competencies": [
+        "aws",
+        "kubernetes",
+        "ml",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cloud Architecture",
+        "High Availability & Fault Tolerance",
+        "Site Reliability Engineering",
+        "Distributed Systems",
+        "AWS",
+        "Serverless",
+        "Kubernetes",
+        "Grafana",
+        "Natural Language Processing",
+        "Machine Learning",
+        "MLOps"
+      ],
+      "facts": {
+        "yearsMin": 15,
+        "employment": "Full time"
+      }
+    }
+  ]
 }

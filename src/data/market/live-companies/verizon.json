@@ -7,8 +7,8 @@
   "sector": "Telecom",
   "headquarters": "New York, USA",
   "website": "https://www.verizon.com",
-  "lastSyncedAt": "2026-12-25T06:06:43.113Z",
-  "liveRoleCount": 8,
+  "lastSyncedAt": "2026-12-26T05:57:24.847Z",
+  "liveRoleCount": 6,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -45,83 +45,6 @@
         "Cross-Functional Collaboration"
       ],
       "facts": {
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-verizon-R-1095617",
-      "title": "Network Security Engineer",
-      "level": "Unspecified",
-      "location": "Hyderabad, Chennai, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://verizon.wd12.myworkdayjobs.com/verizon-careers/job/Chennai-India/Network-Security-Engineer_R-1095617",
-      "firstSeen": "2026-12-24T06:10:43.788Z",
-      "contentHash": "43bf858a9614c772b2a3d9f563b700d8b316bc71c9b71d8f5004f23ddce2db52",
-      "competencies": [
-        "python",
-        "aws",
-        "ml",
-        "devops",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Cybersecurity",
-        "Networking Protocols",
-        "Load Balancing",
-        "CI/CD Pipelines",
-        "System Design",
-        "AWS",
-        "Performance & Load Testing",
-        "Python",
-        "Ansible",
-        "Feature Engineering",
-        "Machine Learning",
-        "Scalable Logging & Monitoring",
-        "Operating Systems",
-        "Linux",
-        "Root Cause Analysis & Debugging"
-      ],
-      "facts": {
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-verizon-R-1097661",
-      "title": "DNS-GSLB Security Engineer",
-      "level": "Unspecified",
-      "location": "Bengaluru, Hyderabad, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://verizon.wd12.myworkdayjobs.com/verizon-careers/job/Hyderabad-India/DNS-GSLB-Security-Engineer_R-1097661",
-      "firstSeen": "2026-12-24T06:10:43.788Z",
-      "contentHash": "298cfa55de060de398c8cf8a580af40a186a821897f4dd3cd53e205d896557e8",
-      "competencies": [
-        "python",
-        "aws",
-        "ml",
-        "devops",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Networking Protocols",
-        "Cybersecurity",
-        "High Availability & Fault Tolerance",
-        "Grafana",
-        "Ansible",
-        "Load Balancing",
-        "Cloud Architecture",
-        "Linux",
-        "Python",
-        "Shell Scripting",
-        "AWS",
-        "Azure",
-        "GCP",
-        "CI/CD Pipelines",
-        "Machine Learning"
-      ],
-      "facts": {
-        "degree": "Bachelor’s degree",
         "employment": "Full time"
       }
     },

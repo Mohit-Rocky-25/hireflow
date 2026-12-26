@@ -7,10 +7,288 @@
   "sector": "Computer Hardware",
   "headquarters": "Palo Alto, USA",
   "website": "https://www.hp.com",
-  "lastSyncedAt": "1970-01-01T00:00:00.000Z",
-  "liveRoleCount": 0,
+  "lastSyncedAt": "2026-12-26T05:57:24.847Z",
+  "liveRoleCount": 8,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
-  "roles": []
+  "roles": [
+    {
+      "id": "wd-hp-3172116-1",
+      "title": "APJ AI CoE & Agentic AI Transformation Lead",
+      "level": "Lead",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://hp.wd5.myworkdayjobs.com/ExternalCareerSite/job/Bengaluru-Karnataka-India/APJ-AI-CoE---Agentic-AI-Transformation-Lead_3172116-1",
+      "firstSeen": "2026-12-26T05:57:24.847Z",
+      "contentHash": "6e2cda4aedd7c260d467d4ed9e74a4a40bba5876018a0892f42815951d10faea",
+      "competencies": [
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Grafana",
+        "Root Cause Analysis & Debugging",
+        "Cross-Functional Collaboration"
+      ],
+      "preferredSkills": [
+        "SQL"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 5,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-hp-3172115",
+      "title": "AI Exposure Manager",
+      "level": "Engineering Manager",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://hp.wd5.myworkdayjobs.com/ExternalCareerSite/job/Bengaluru-Karnataka-India/AI-Exposure-Manager_3172115",
+      "firstSeen": "2026-12-26T05:57:24.847Z",
+      "contentHash": "1d835b8631b10c7de72f09503eb36eff206e960f1b92fcf16fbe4684cd8b5e95",
+      "competencies": [
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Grafana",
+        "Root Cause Analysis & Debugging",
+        "Cross-Functional Collaboration"
+      ],
+      "preferredSkills": [
+        "SQL"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 5,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-hp-3169042-1",
+      "title": "Principal Contact Center Architect",
+      "level": "Principal",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://hp.wd5.myworkdayjobs.com/ExternalCareerSite/job/Bengaluru-Karnataka-India/Principal-Contact-Center-Architect_3169042-1",
+      "firstSeen": "2026-12-26T05:57:24.847Z",
+      "contentHash": "73cca99a8520d7217ca9f0e7939d1f71232839e7420196705bcbd92ea80156e5",
+      "competencies": [
+        "aws",
+        "ml",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cloud Architecture",
+        "Cybersecurity",
+        "Generative AI",
+        "System Design",
+        "High Availability & Fault Tolerance",
+        "OAuth2 & JWT",
+        "Ansible",
+        "Grafana",
+        "REST APIs"
+      ],
+      "preferredSkills": [
+        "Azure",
+        "AWS",
+        "CI/CD Pipelines"
+      ],
+      "facts": {
+        "yearsMin": 15,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-hp-3165932-1",
+      "title": "SAP Signavio Platform & Process Lead",
+      "level": "Lead",
+      "location": "Bengaluru, Chennai, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://hp.wd5.myworkdayjobs.com/ExternalCareerSite/job/Bengaluru-Karnataka-India/SAP-Signavio---Business-Process---Lead_3165932-1",
+      "firstSeen": "2026-12-26T05:57:24.847Z",
+      "contentHash": "0e3be2526dc5d71e84de58625e6b973da1c4e9410904fc655a821a659a7f2663",
+      "competencies": [
+        "python",
+        "aws",
+        "databases",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity",
+        "OAuth2 & JWT",
+        "SQL",
+        "SQL Server",
+        "Azure",
+        "Python",
+        "Release Management",
+        "Cross-Functional Collaboration",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-hp-3170449-1",
+      "title": "AI and Automation Developer",
+      "level": "Mid-Level",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://hp.wd5.myworkdayjobs.com/ExternalCareerSite/job/Bengaluru-Karnataka-India/AI-and-Automation-Developer_3170449-1",
+      "firstSeen": "2026-12-26T05:57:24.847Z",
+      "contentHash": "b094cbdd08a641560dad79f6b19946ef027c55a7aee82e6007d1191286662de9",
+      "competencies": [
+        "python",
+        "aws",
+        "ml",
+        "databases",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Integration Testing",
+        "Git",
+        "CI/CD Pipelines",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Python",
+        "Generative AI",
+        "Natural Language Processing",
+        "SQL",
+        "Azure",
+        "AWS",
+        "Security Compliance"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 5,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-hp-3170490-1",
+      "title": "Database Engineering SME, Global Database Administration",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://hp.wd5.myworkdayjobs.com/ExternalCareerSite/job/Tlaquepaque-Jalisco-Mexico/Database-Engineering-SME--Global-Database-Administration_3170490-1",
+      "firstSeen": "2026-12-26T05:57:24.847Z",
+      "contentHash": "69d4991593593de25799df45b9b29ecb5d9f8531b14681e62fb5c9bee264a80b",
+      "competencies": [
+        "python",
+        "aws",
+        "databases",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity",
+        "Prometheus",
+        "Ansible",
+        "SQL",
+        "Linux",
+        "Python",
+        "Shell Scripting",
+        "PostgreSQL",
+        "MongoDB",
+        "MySQL",
+        "Azure",
+        "High Availability & Fault Tolerance",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "SQL Server",
+        "Cloud Architecture",
+        "AWS",
+        "REST APIs",
+        "Git",
+        "CI/CD Pipelines",
+        "Grafana"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-hp-3170576-1",
+      "title": "AI Technical Program Manager",
+      "level": "Engineering Manager",
+      "location": "Bengaluru, Chennai, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://hp.wd5.myworkdayjobs.com/ExternalCareerSite/job/Bengaluru-Karnataka-India/AI-Technical-Program-Manager_3170576-1",
+      "firstSeen": "2026-12-26T05:57:24.847Z",
+      "contentHash": "9bbe3a41b57904a5d03c04f43119673b87b579c2cc1185b8824831cdeba5ca93",
+      "competencies": [
+        "aws",
+        "ml",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Natural Language Processing",
+        "Generative AI",
+        "CI/CD Pipelines",
+        "Azure",
+        "Jira & Agile"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-hp-3169349-1",
+      "title": "Principal Data Scientist",
+      "level": "Principal",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://hp.wd5.myworkdayjobs.com/ExternalCareerSite/job/Bengaluru-Karnataka-India/Principal---Data-and-AI_3169349-1",
+      "firstSeen": "2026-12-26T05:57:24.847Z",
+      "contentHash": "fcecab6ebe5212e8112db958ebe28c63f540df707b8babb5397e7a76342f0c88",
+      "competencies": [
+        "python",
+        "aws",
+        "ml",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "SQL",
+        "Python",
+        "Apache Spark",
+        "Azure",
+        "Feature Engineering",
+        "Natural Language Processing",
+        "Generative AI",
+        "Algorithms",
+        "CI/CD Pipelines",
+        "Prometheus"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "degree": "Master’s degree",
+        "employment": "Full time"
+      }
+    }
+  ]
 }

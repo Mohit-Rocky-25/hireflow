@@ -7,8 +7,8 @@
   "sector": "IT Services",
   "headquarters": "India",
   "website": "",
-  "lastSyncedAt": "2026-12-25T06:06:43.113Z",
-  "liveRoleCount": 11,
+  "lastSyncedAt": "2026-12-26T05:57:24.847Z",
+  "liveRoleCount": 10,
   "noSkillIds": [
     "orc-fa-etvl-saasfaprod1-154074"
   ],
@@ -124,26 +124,6 @@
         ".NET"
       ],
       "facts": {}
-    },
-    {
-      "id": "orc-fa-etvl-saasfaprod1-154441_3",
-      "title": "Sr Java Developer ||6-9 Yrs || India",
-      "level": "Senior",
-      "location": "India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://fa-etvl-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/154441_3",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "c41eca047e4e94ef7c9f2a5c1b79fbd045f9ffa8c246f0e86cc4da06f1818cea",
-      "competencies": [
-        "java",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Java"
-      ],
-      "facts": {
-        "yearsMin": 6
-      }
     },
     {
       "id": "orc-fa-etvl-saasfaprod1-154974",

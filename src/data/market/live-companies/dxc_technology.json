@@ -7,9 +7,249 @@
   "sector": "IT Services",
   "headquarters": "India",
   "website": "",
-  "lastSyncedAt": "1970-01-01T00:00:00.000Z",
-  "liveRoleCount": 0,
+  "lastSyncedAt": "2026-12-26T05:57:24.847Z",
+  "liveRoleCount": 10,
+  "noSkillIds": [
+    "wd-dxctechnology-51595126",
+    "wd-dxctechnology-51587303"
+  ],
   "status": "verified",
   "confidence": "high",
-  "roles": []
+  "roles": [
+    {
+      "id": "wd-dxctechnology-51586693",
+      "title": "Associate Manager Software Engineering (Project management)",
+      "level": "Engineering Manager",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://dxctechnology.wd1.myworkdayjobs.com/DXCJobs/job/IND---KA---BANGALORE/Associate-Manager-Software-Engineering--Project-management-_51586693",
+      "firstSeen": "2026-12-26T05:57:24.847Z",
+      "contentHash": "5c426cb28315ba9b4ad9adfadc7f66e38b829a398b959fc8a6edba185615813b",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Jira"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-dxctechnology-51590358",
+      "title": "Associate Manager Cloud Architecture",
+      "level": "Engineering Manager",
+      "location": "Mumbai, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://dxctechnology.wd1.myworkdayjobs.com/DXCJobs/job/IND---MH---MUMBAI/Associate-Manager-Cloud-Architecture_51590358",
+      "firstSeen": "2026-12-26T05:57:24.847Z",
+      "contentHash": "97c93dbb9266c6ee3678765e393f50da8709bf4cf83f72a00ce01776f0d92132",
+      "competencies": [
+        "aws",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cloud Architecture",
+        "Terraform",
+        "CI/CD Pipelines",
+        "System Design",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Root Cause Analysis & Debugging",
+        "Cross-Functional Collaboration"
+      ],
+      "preferredSkills": [
+        "Site Reliability Engineering"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-dxctechnology-51588242",
+      "title": "Associate Manager Infrastructure Services",
+      "level": "Engineering Manager",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://dxctechnology.wd1.myworkdayjobs.com/DXCJobs/job/IND---AP---HYDERABAD/Associate-Manager-Infrastructure-Services_51588242",
+      "firstSeen": "2026-12-26T05:57:24.847Z",
+      "contentHash": "3e622503188fd4d71087328348fae4d71d9e889c8b9290b1abcbd3154df986a5",
+      "competencies": [
+        "aws",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Azure",
+        "AWS",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-dxctechnology-51584817",
+      "title": "Associate Manager Software Engineering",
+      "level": "Engineering Manager",
+      "location": "Chennai, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://dxctechnology.wd1.myworkdayjobs.com/DXCJobs/job/IND---TN---CHENNAI/Associate-Manager-Software-Engineering_51584817",
+      "firstSeen": "2026-12-26T05:57:24.847Z",
+      "contentHash": "2e03d79f9a33c78fe39ad9642d8e89f1a4dead1cc5018083bdd4c34dde38250b",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Technical Leadership & Mentorship",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-dxctechnology-51592442",
+      "title": "Associate Manager Software Engineering",
+      "level": "Engineering Manager",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://dxctechnology.wd1.myworkdayjobs.com/DXCJobs/job/IND---KA---BANGALORE/Associate-Manager-Software-Engineering_51592442",
+      "firstSeen": "2026-12-26T05:57:24.847Z",
+      "contentHash": "2e03d79f9a33c78fe39ad9642d8e89f1a4dead1cc5018083bdd4c34dde38250b",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Technical Leadership & Mentorship",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-dxctechnology-51590796",
+      "title": "Associate Manager Infrastructure Services",
+      "level": "Engineering Manager",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://dxctechnology.wd1.myworkdayjobs.com/DXCJobs/job/IND---KA---BANGALORE/Associate-Manager-Infrastructure-Services_51590796",
+      "firstSeen": "2026-12-26T05:57:24.847Z",
+      "contentHash": "3e622503188fd4d71087328348fae4d71d9e889c8b9290b1abcbd3154df986a5",
+      "competencies": [
+        "aws",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Azure",
+        "AWS",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-dxctechnology-51590853-1",
+      "title": "Associate Manager Solution Architecture (RR-0455914)",
+      "level": "Engineering Manager",
+      "location": "Noida, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://dxctechnology.wd1.myworkdayjobs.com/DXCJobs/job/IND---HR---NOIDA/Associate-Manager-Solution-Architecture--RR-0455914-_51590853-1",
+      "firstSeen": "2026-12-26T05:57:24.847Z",
+      "contentHash": "2cbcb64d7a6835f58073985da2b73943eb53edddbf70a7e18b9c070e9a45d03c",
+      "competencies": [
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "End-to-End Testing",
+        "SQL"
+      ],
+      "facts": {
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-dxctechnology-51590904",
+      "title": "Associate Manager Solution Architecture",
+      "level": "Engineering Manager",
+      "location": "Noida, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://dxctechnology.wd1.myworkdayjobs.com/DXCJobs/job/IND---HR---NOIDA/Associate-Manager-Solution-Architecture_51590904",
+      "firstSeen": "2026-12-26T05:57:24.847Z",
+      "contentHash": "615cd55e73a8fe3acb008095bdb9daf787ccc53fc458d8568e253710d7f9fd88",
+      "competencies": [
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Algorithms",
+        "SQL",
+        "Jira & Agile"
+      ],
+      "facts": {
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-dxctechnology-51590859",
+      "title": "Associate Manager Solution Architecture (RR-0455912)",
+      "level": "Engineering Manager",
+      "location": "Noida, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://dxctechnology.wd1.myworkdayjobs.com/DXCJobs/job/IND---HR---NOIDA/Associate-Manager-Solution-Architecture--RR-0455912-_51590859",
+      "firstSeen": "2026-12-26T05:57:24.847Z",
+      "contentHash": "08fff84d89db850183d272a2680d96dc028ffa6afc41bbe8c4d931dd90e63f34",
+      "competencies": [
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Algorithms",
+        "SQL",
+        "Jira & Agile"
+      ],
+      "facts": {
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-dxctechnology-51590862",
+      "title": "Associate Manager Solution Architecture",
+      "level": "Engineering Manager",
+      "location": "Noida, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://dxctechnology.wd1.myworkdayjobs.com/DXCJobs/job/IND---HR---NOIDA/Associate-Manager-Solution-Architecture_51590862",
+      "firstSeen": "2026-12-26T05:57:24.847Z",
+      "contentHash": "783374b3267649bc7d2b559d006e6ec58c75ddd41a325f0fad19a6a9b8415be9",
+      "competencies": [
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Algorithms",
+        "SQL",
+        "Jira & Agile"
+      ],
+      "facts": {
+        "employment": "Full time"
+      }
+    }
+  ]
 }

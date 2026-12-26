@@ -7,14 +7,324 @@
   "sector": "Consulting",
   "headquarters": "India",
   "website": "",
-  "lastSyncedAt": "2026-12-25T06:06:43.113Z",
-  "liveRoleCount": 56,
+  "lastSyncedAt": "2026-12-26T05:57:24.847Z",
+  "liveRoleCount": 68,
   "noSkillIds": [
     "wd-genpact-JR10034943"
   ],
   "status": "verified",
   "confidence": "high",
   "roles": [
+    {
+      "id": "wd-genpact-JR10043109",
+      "title": "Sr. Analyst, Domain Analytics, SCM 4A",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-GIPL-Prestige-Technology-Park-IV-Bangalore/Sr-Analyst--Domain-Analytics--SCM-4A_JR10043109",
+      "firstSeen": "2026-12-25T06:06:43.113Z",
+      "contentHash": "c57c9360716577408cd4cdffebe53a1f21be0e322a1ac4e84d49cfbf4e8b44d5",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "C++",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-genpact-JR10043054-1",
+      "title": "Sr. Engineer, Application Development 4B",
+      "level": "Senior",
+      "location": "Pune, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-1st-floor-Nyati-tech-park-Pune/Sr-Engineer--Application-Development-4B_JR10043054-1",
+      "firstSeen": "2026-12-25T06:06:43.113Z",
+      "contentHash": "d89301e09fdec3b34db80b8a044635a3246e7129638e9db246a64c29232619b9",
+      "competencies": [
+        "java",
+        "python",
+        "aws",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "AWS",
+        "SQL",
+        "Python",
+        "Technical Leadership & Mentorship",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-genpact-JR10043052",
+      "title": "Sr. Engineer, Testing & QA 4B",
+      "level": "Senior",
+      "location": "Hyderabad, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-Floor-1-to-12-Hafeezpet-Phoenix-Hyderabad/Sr-Engineer--Testing---QA-4B_JR10043052",
+      "firstSeen": "2026-12-25T06:06:43.113Z",
+      "contentHash": "bdef9fb5f2f59c46be7216ad1292da3b269f0f7e6d2f46c8748bc7c42fce4731",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-genpact-JR10043051",
+      "title": "Sr. Engineer, Testing & QA 4B",
+      "level": "Senior",
+      "location": "Mumbai, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-7th-fl-Raiaskaran-Tech-Park-Sakinaka-Mumbai/Sr-Engineer--Testing---QA-4B_JR10043051",
+      "firstSeen": "2026-12-25T06:06:43.113Z",
+      "contentHash": "87122a3d5623c865a636c58cf3cc839bc184fb997d2028ccb59378d150297452",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Integration Testing",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-genpact-JR10041599",
+      "title": "Sr. Engineer, Automation 4B",
+      "level": "Senior",
+      "location": "Hyderabad, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-14-45-Uppal-STPI-Hyderabad/Sr-Engineer--Automation-4B_JR10041599",
+      "firstSeen": "2026-12-25T06:06:43.113Z",
+      "contentHash": "488815bc6dcfb1a2b880089ebd09b50960080a68da4fae32b8a91e8f7733189b",
+      "competencies": [
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "SQL",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-genpact-JR10043028",
+      "title": "Sr. Architect, SAP 3",
+      "level": "Staff",
+      "location": "Hyderabad, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-Floor-1-to-12-Hafeezpet-Phoenix-Hyderabad/Sr-Architect--SAP-3_JR10043028",
+      "firstSeen": "2026-12-25T06:06:43.113Z",
+      "contentHash": "aaadb178df4c5ea52f16764773b8207444b2aeee79360a8a482d4e00d859f55f",
+      "competencies": [
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Security Compliance",
+        "Jira & Agile",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-genpact-JR10043024",
+      "title": "Sr. Architect, SAP 3",
+      "level": "Staff",
+      "location": "Hyderabad, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-Floor-1-to-12-Hafeezpet-Phoenix-Hyderabad/Sr-Architect--SAP-3_JR10043024",
+      "firstSeen": "2026-12-25T06:06:43.113Z",
+      "contentHash": "bed661c166243aec05ae07b6277f8c37249772af97bc48f4892c1d0c2af681e5",
+      "competencies": [
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Security Compliance",
+        "Jira & Agile",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-genpact-JR10042972",
+      "title": "Lead Data Engineer 4C",
+      "level": "Lead",
+      "location": "Bengaluru, India",
+      "workplaceType": "remote",
+      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-GIPL-Prestige-Technology-Park-IV-Bangalore/Lead-Data-Engineer-4C_JR10042972",
+      "firstSeen": "2026-12-25T06:06:43.113Z",
+      "contentHash": "92ede4586af3c26b4764c3bd5aa7bf4a6fd60062cfbe271d85bfba9eea5f46e9",
+      "competencies": [
+        "python",
+        "aws",
+        "ml",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Snowflake",
+        "Grafana",
+        "Azure",
+        "Python",
+        "Natural Language Processing",
+        "SQL",
+        "ETL Pipelines",
+        "Apache Spark",
+        "Airflow",
+        "Kafka",
+        "AWS",
+        "CI/CD Pipelines",
+        "Data Modeling",
+        "Git",
+        "Terraform"
+      ],
+      "preferredSkills": [
+        "Generative AI"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-genpact-JR10042971",
+      "title": "Sr. AI Engineer 4B",
+      "level": "Senior",
+      "location": "Noida, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-Stellar-STPI-Noida/Sr-AI-Engineer-4B_JR10042971",
+      "firstSeen": "2026-12-25T06:06:43.113Z",
+      "contentHash": "28288bd6645712f03c077e66c6757efd3c03a3236bf344b46f16295ee28777c5",
+      "competencies": [
+        "python",
+        "aws",
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "System Design",
+        "Feature Engineering",
+        "Statistical Analysis & A/B Testing",
+        "Generative AI",
+        "Python",
+        "Deep Learning",
+        "Natural Language Processing",
+        "Algorithms",
+        "GCP",
+        "PyTorch",
+        "TensorFlow",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-genpact-JR10026446",
+      "title": "Databricks Infrastructure Solution Architect 4D",
+      "level": "Staff",
+      "location": "Hyderabad, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-14-45-Uppal-STPI-Hyderabad/Databricks-Infrastructure-Solution-Architect-4D_JR10026446",
+      "firstSeen": "2026-12-25T06:06:43.113Z",
+      "contentHash": "11df84c1dd08fd05be9daec2c58869052f20eeb1a906d04d41adfd819975a703",
+      "competencies": [
+        "python",
+        "aws",
+        "databases",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS",
+        "Azure",
+        "GCP",
+        "Serverless",
+        "System Design",
+        "OAuth2 & JWT",
+        "Terraform",
+        "Apache Spark",
+        "Kafka",
+        "Data Modeling",
+        "Data Governance & Quality",
+        "Python",
+        "Snowflake",
+        "SQL",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Cloud Architecture"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-genpact-JR10042947",
+      "title": "Tech Lead, Application Support 4C",
+      "level": "Lead",
+      "location": "Noida, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-Pegasus-2-Plot-A-8A-Noida-UP/Tech-Lead--Application-Support-4C_JR10042947",
+      "firstSeen": "2026-12-25T06:06:43.113Z",
+      "contentHash": "af312441f80ed054e329be2d89602ff8c1824a657cba12d197026b0b3c4e6ca2",
+      "competencies": [
+        "aws",
+        "kubernetes",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS",
+        "Kubernetes",
+        "Cloud Architecture",
+        "Shell Scripting",
+        "Technical Leadership & Mentorship",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
     {
       "id": "wd-genpact-JR10039211-6",
       "title": "Sr. Technical Architect 3",
@@ -1390,238 +1700,25 @@
       }
     },
     {
-      "id": "wd-genpact-JR10043109",
-      "title": "Sr. Analyst, Domain Analytics, SCM 4A",
-      "level": "Senior",
-      "location": "Bengaluru, India",
-      "workplaceType": "hybrid",
-      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-GIPL-Prestige-Technology-Park-IV-Bangalore/Sr-Analyst--Domain-Analytics--SCM-4A_JR10043109",
-      "firstSeen": "2026-12-25T06:06:43.113Z",
-      "contentHash": "c57c9360716577408cd4cdffebe53a1f21be0e322a1ac4e84d49cfbf4e8b44d5",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "C++",
-        "Computer Science Fundamentals"
-      ],
-      "facts": {
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-genpact-JR10043054-1",
-      "title": "Sr. Engineer, Application Development 4B",
-      "level": "Senior",
-      "location": "Pune, India",
-      "workplaceType": "hybrid",
-      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-1st-floor-Nyati-tech-park-Pune/Sr-Engineer--Application-Development-4B_JR10043054-1",
-      "firstSeen": "2026-12-25T06:06:43.113Z",
-      "contentHash": "d89301e09fdec3b34db80b8a044635a3246e7129638e9db246a64c29232619b9",
-      "competencies": [
-        "java",
-        "python",
-        "aws",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Java",
-        "AWS",
-        "SQL",
-        "Python",
-        "Technical Leadership & Mentorship",
-        "Computer Science Fundamentals"
-      ],
-      "facts": {
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-genpact-JR10043052",
-      "title": "Sr. Engineer, Testing & QA 4B",
-      "level": "Senior",
-      "location": "Hyderabad, India",
-      "workplaceType": "hybrid",
-      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-Floor-1-to-12-Hafeezpet-Phoenix-Hyderabad/Sr-Engineer--Testing---QA-4B_JR10043052",
-      "firstSeen": "2026-12-25T06:06:43.113Z",
-      "contentHash": "bdef9fb5f2f59c46be7216ad1292da3b269f0f7e6d2f46c8748bc7c42fce4731",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "Computer Science Fundamentals"
-      ],
-      "facts": {
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-genpact-JR10043051",
-      "title": "Sr. Engineer, Testing & QA 4B",
-      "level": "Senior",
-      "location": "Mumbai, India",
-      "workplaceType": "hybrid",
-      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-7th-fl-Raiaskaran-Tech-Park-Sakinaka-Mumbai/Sr-Engineer--Testing---QA-4B_JR10043051",
-      "firstSeen": "2026-12-25T06:06:43.113Z",
-      "contentHash": "87122a3d5623c865a636c58cf3cc839bc184fb997d2028ccb59378d150297452",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "Integration Testing",
-        "Computer Science Fundamentals"
-      ],
-      "facts": {
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-genpact-JR10041599",
+      "id": "wd-genpact-JR10043148",
       "title": "Sr. Engineer, Automation 4B",
       "level": "Senior",
-      "location": "Hyderabad, India",
-      "workplaceType": "hybrid",
-      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-14-45-Uppal-STPI-Hyderabad/Sr-Engineer--Automation-4B_JR10041599",
-      "firstSeen": "2026-12-25T06:06:43.113Z",
-      "contentHash": "488815bc6dcfb1a2b880089ebd09b50960080a68da4fae32b8a91e8f7733189b",
+      "location": "Gurugram, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-Ph-V--STPI-Gurgaon/Sr-Engineer--Automation-4B_JR10043148",
+      "firstSeen": "2026-12-26T05:57:24.847Z",
+      "contentHash": "8c8b353bb246aaf30219a5c1561ae600081768bb2a27babae35b81ceeb9e25f5",
       "competencies": [
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "SQL",
-        "Computer Science Fundamentals"
-      ],
-      "facts": {
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-genpact-JR10043028",
-      "title": "Sr. Architect, SAP 3",
-      "level": "Staff",
-      "location": "Hyderabad, India",
-      "workplaceType": "hybrid",
-      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-Floor-1-to-12-Hafeezpet-Phoenix-Hyderabad/Sr-Architect--SAP-3_JR10043028",
-      "firstSeen": "2026-12-25T06:06:43.113Z",
-      "contentHash": "aaadb178df4c5ea52f16764773b8207444b2aeee79360a8a482d4e00d859f55f",
-      "competencies": [
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Security Compliance",
-        "Jira & Agile",
-        "Computer Science Fundamentals"
-      ],
-      "facts": {
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-genpact-JR10043024",
-      "title": "Sr. Architect, SAP 3",
-      "level": "Staff",
-      "location": "Hyderabad, India",
-      "workplaceType": "hybrid",
-      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-Floor-1-to-12-Hafeezpet-Phoenix-Hyderabad/Sr-Architect--SAP-3_JR10043024",
-      "firstSeen": "2026-12-25T06:06:43.113Z",
-      "contentHash": "bed661c166243aec05ae07b6277f8c37249772af97bc48f4892c1d0c2af681e5",
-      "competencies": [
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Security Compliance",
-        "Jira & Agile",
-        "Computer Science Fundamentals"
-      ],
-      "facts": {
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-genpact-JR10042972",
-      "title": "Lead Data Engineer 4C",
-      "level": "Lead",
-      "location": "Bengaluru, India",
-      "workplaceType": "remote",
-      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-GIPL-Prestige-Technology-Park-IV-Bangalore/Lead-Data-Engineer-4C_JR10042972",
-      "firstSeen": "2026-12-25T06:06:43.113Z",
-      "contentHash": "92ede4586af3c26b4764c3bd5aa7bf4a6fd60062cfbe271d85bfba9eea5f46e9",
-      "competencies": [
-        "python",
-        "aws",
-        "ml",
-        "databases",
         "devops",
-        "concurrency",
+        "databases",
         "systemdesign"
       ],
       "requiredSkills": [
         "Snowflake",
         "Grafana",
-        "Azure",
-        "Python",
-        "Natural Language Processing",
-        "SQL",
-        "ETL Pipelines",
-        "Apache Spark",
-        "Airflow",
-        "Kafka",
-        "AWS",
-        "CI/CD Pipelines",
-        "Data Modeling",
-        "Git",
-        "Terraform"
-      ],
-      "preferredSkills": [
-        "Generative AI"
-      ],
-      "facts": {
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-genpact-JR10042971",
-      "title": "Sr. AI Engineer 4B",
-      "level": "Senior",
-      "location": "Noida, India",
-      "workplaceType": "hybrid",
-      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-Stellar-STPI-Noida/Sr-AI-Engineer-4B_JR10042971",
-      "firstSeen": "2026-12-25T06:06:43.113Z",
-      "contentHash": "28288bd6645712f03c077e66c6757efd3c03a3236bf344b46f16295ee28777c5",
-      "competencies": [
-        "python",
-        "aws",
-        "ml",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Machine Learning",
-        "System Design",
-        "Feature Engineering",
-        "Statistical Analysis & A/B Testing",
-        "Generative AI",
-        "Python",
-        "Deep Learning",
-        "Natural Language Processing",
-        "Algorithms",
-        "GCP",
-        "PyTorch",
-        "TensorFlow",
+        "Root Cause Analysis & Debugging",
+        "Jira",
+        "Jira & Agile",
         "Computer Science Fundamentals"
       ],
       "facts": {
@@ -1630,57 +1727,14 @@
       }
     },
     {
-      "id": "wd-genpact-JR10026446",
-      "title": "Databricks Infrastructure Solution Architect 4D",
-      "level": "Staff",
-      "location": "Hyderabad, India",
-      "workplaceType": "hybrid",
-      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-14-45-Uppal-STPI-Hyderabad/Databricks-Infrastructure-Solution-Architect-4D_JR10026446",
-      "firstSeen": "2026-12-25T06:06:43.113Z",
-      "contentHash": "11df84c1dd08fd05be9daec2c58869052f20eeb1a906d04d41adfd819975a703",
-      "competencies": [
-        "python",
-        "aws",
-        "databases",
-        "devops",
-        "security",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "AWS",
-        "Azure",
-        "GCP",
-        "Serverless",
-        "System Design",
-        "OAuth2 & JWT",
-        "Terraform",
-        "Apache Spark",
-        "Kafka",
-        "Data Modeling",
-        "Data Governance & Quality",
-        "Python",
-        "Snowflake",
-        "SQL",
-        "Root Cause Analysis & Debugging"
-      ],
-      "preferredSkills": [
-        "Cloud Architecture"
-      ],
-      "facts": {
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-genpact-JR10042947",
-      "title": "Tech Lead, Application Support 4C",
-      "level": "Lead",
+      "id": "wd-genpact-JR10042944",
+      "title": "Sr. Engineer, Application Support 4B",
+      "level": "Senior",
       "location": "Noida, India",
       "workplaceType": "hybrid",
-      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-Pegasus-2-Plot-A-8A-Noida-UP/Tech-Lead--Application-Support-4C_JR10042947",
-      "firstSeen": "2026-12-25T06:06:43.113Z",
-      "contentHash": "af312441f80ed054e329be2d89602ff8c1824a657cba12d197026b0b3c4e6ca2",
+      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-Pegasus-2-Plot-A-8A-Noida-UP/Sr-Engineer--Application-Support-4B_JR10042944",
+      "firstSeen": "2026-12-26T05:57:24.847Z",
+      "contentHash": "d895c30044748bed98edbe967d5e68bc972bcfeefab5eb2e6f6fcbe1df7b2ff2",
       "competencies": [
         "aws",
         "kubernetes",
@@ -1691,7 +1745,250 @@
         "Kubernetes",
         "Cloud Architecture",
         "Shell Scripting",
+        "Root Cause Analysis & Debugging",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-genpact-JR10042942",
+      "title": "Sr. Engineer, Application Support 4B",
+      "level": "Senior",
+      "location": "Noida, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-Pegasus-2-Plot-A-8A-Noida-UP/Sr-Engineer--Application-Support-4B_JR10042942",
+      "firstSeen": "2026-12-26T05:57:24.847Z",
+      "contentHash": "7b13e1ee7fe59b5f2ff3e558a851689682b24035a1086f20274c76ea2a80ecd2",
+      "competencies": [
+        "aws",
+        "kubernetes",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS",
+        "Kubernetes",
+        "Cloud Architecture",
+        "Release Management",
+        "Shell Scripting",
+        "Root Cause Analysis & Debugging",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-genpact-JR10042940",
+      "title": "Sr. Engineer, Application Support 4B",
+      "level": "Senior",
+      "location": "Noida, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-Pegasus-2-Plot-A-8A-Noida-UP/Sr-Engineer--Application-Support-4B_JR10042940",
+      "firstSeen": "2026-12-26T05:57:24.847Z",
+      "contentHash": "fd937e6e0a957b5bfa5d58c3fab206ba67218f3148c67195b01c4393f8565f9f",
+      "competencies": [
+        "aws",
+        "kubernetes",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS",
+        "Kubernetes",
+        "Cloud Architecture",
+        "Root Cause Analysis & Debugging",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-genpact-JR10042937",
+      "title": "Engineer, Application Support 4A",
+      "level": "Unspecified",
+      "location": "Noida, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-Pegasus-2-Plot-A-8A-Noida-UP/Engineer--Application-Support-4A_JR10042937",
+      "firstSeen": "2026-12-26T05:57:24.847Z",
+      "contentHash": "23b8f84bc0b9aea5419ed11f779ddc4450c0e38ec6d1a8960f8a786c4a10af6b",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-genpact-JR10042935",
+      "title": "Engineer, Application Support 4A",
+      "level": "Unspecified",
+      "location": "Noida, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-Pegasus-2-Plot-A-8A-Noida-UP/Engineer--Application-Support-4A_JR10042935",
+      "firstSeen": "2026-12-26T05:57:24.847Z",
+      "contentHash": "23b8f84bc0b9aea5419ed11f779ddc4450c0e38ec6d1a8960f8a786c4a10af6b",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-genpact-JR10042933",
+      "title": "Engineer, Application Support 4A",
+      "level": "Unspecified",
+      "location": "Noida, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-Pegasus-2-Plot-A-8A-Noida-UP/Engineer--Application-Support-4A_JR10042933",
+      "firstSeen": "2026-12-26T05:57:24.847Z",
+      "contentHash": "23b8f84bc0b9aea5419ed11f779ddc4450c0e38ec6d1a8960f8a786c4a10af6b",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-genpact-JR10042932",
+      "title": "Engineer, Application Support 4A",
+      "level": "Unspecified",
+      "location": "Noida, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-Pegasus-2-Plot-A-8A-Noida-UP/Engineer--Application-Support-4A_JR10042932",
+      "firstSeen": "2026-12-26T05:57:24.847Z",
+      "contentHash": "23b8f84bc0b9aea5419ed11f779ddc4450c0e38ec6d1a8960f8a786c4a10af6b",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-genpact-JR10042931-1",
+      "title": "Full stack Tech Lead 4C",
+      "level": "Lead",
+      "location": "Noida, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-Pegasus-2-Plot-A-8A-Noida-UP/Full-stack-Tech-Lead-4C_JR10042931-1",
+      "firstSeen": "2026-12-26T05:57:24.847Z",
+      "contentHash": "206cd57a6b72827f3906203ae67076a31093775a91b1197c33d048d5b47b9097",
+      "competencies": [
+        "java",
+        "nodejs",
+        "react",
+        "typescript",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Object-Oriented Design",
+        "CI/CD Pipelines",
+        "Java",
+        "JavaScript",
+        "Spring Boot",
+        "Angular",
+        "Node.js",
+        "PHP",
+        "TypeScript",
         "Technical Leadership & Mentorship",
+        "Jira & Agile",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-genpact-JR10042930",
+      "title": "Sr. Engineer, Application Development 4B",
+      "level": "Senior",
+      "location": "Noida, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-Pegasus-2-Plot-A-8A-Noida-UP/Sr-Engineer--Application-Development-4B_JR10042930",
+      "firstSeen": "2026-12-26T05:57:24.847Z",
+      "contentHash": "82da2bf2dcc8a433833368d67898be9e1a70f1278b08679eb00f5e66a71b71cb",
+      "competencies": [
+        "java",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "SQL",
+        "SQL Server",
+        "Technical Leadership & Mentorship",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-genpact-JR10042929",
+      "title": "Sr. Engineer, Automation 4B",
+      "level": "Senior",
+      "location": "Noida, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-Pegasus-2-Plot-A-8A-Noida-UP/Sr-Engineer--Automation-4B_JR10042929",
+      "firstSeen": "2026-12-26T05:57:24.847Z",
+      "contentHash": "29ca08a0fd62a314e9c8c5c24c56a46ccd19d5b71b4f2181c037b77c6418ee9d",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-genpact-JR10042928",
+      "title": "Sr. Engineer, Automation 4B",
+      "level": "Senior",
+      "location": "Noida, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-Pegasus-2-Plot-A-8A-Noida-UP/Sr-Engineer--Automation-4B_JR10042928",
+      "firstSeen": "2026-12-26T05:57:24.847Z",
+      "contentHash": "29ca08a0fd62a314e9c8c5c24c56a46ccd19d5b71b4f2181c037b77c6418ee9d",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
         "Computer Science Fundamentals"
       ],
       "facts": {

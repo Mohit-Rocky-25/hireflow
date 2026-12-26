@@ -7,8 +7,8 @@
   "sector": "IT Services",
   "headquarters": "Munich, Germany",
   "website": "https://www.nagarro.com",
-  "lastSyncedAt": "2026-12-25T06:06:43.113Z",
-  "liveRoleCount": 34,
+  "lastSyncedAt": "2026-12-26T05:57:24.847Z",
+  "liveRoleCount": 33,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -197,42 +197,6 @@
         "Root Cause Analysis & Debugging",
         "Technical Leadership & Mentorship",
         "Jira & Agile"
-      ],
-      "facts": {
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000166925230",
-      "title": "Associate Staff Engineer (Cloud Infra)",
-      "level": "Staff",
-      "location": "Mumbai, India",
-      "workplaceType": "unspecified",
-      "department": "Engineering",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Nagarro1/744000166925230",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "5f9ecde1f69160c224eb9292fd1bd51a870ad41be438fb0b044b3608135b57f2",
-      "competencies": [
-        "python",
-        "aws",
-        "kubernetes",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Kubernetes",
-        "GitHub Actions",
-        "Jenkins",
-        "CI/CD Pipelines",
-        "Git",
-        "Python",
-        "Shell Scripting",
-        "Azure",
-        "AWS",
-        "Docker",
-        "Microservices",
-        "Unit Testing",
-        "Technical Leadership & Mentorship"
       ],
       "facts": {
         "employment": "Full-time"

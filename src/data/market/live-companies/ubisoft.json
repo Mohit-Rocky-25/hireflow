@@ -7,8 +7,8 @@
   "sector": "Gaming",
   "headquarters": "Saint-Mandé, France",
   "website": "https://www.ubisoft.com",
-  "lastSyncedAt": "2026-12-25T06:06:43.113Z",
-  "liveRoleCount": 2,
+  "lastSyncedAt": "2026-12-26T05:57:24.847Z",
+  "liveRoleCount": 1,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -51,41 +51,6 @@
       ],
       "facts": {
         "yearsMin": 12,
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000158789335",
-      "title": "R&D Engineer (GEN AI/ ML)",
-      "level": "Unspecified",
-      "location": "Pune, MH, India",
-      "workplaceType": "unspecified",
-      "department": "Ubisoft",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Ubisoft2/744000158789335",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "11233002a12e9139f8192b868ef08daed6b6129b32d6fd7703c8bb0605e7cdd9",
-      "competencies": [
-        "python",
-        "ml",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Machine Learning",
-        "Generative AI",
-        "ETL Pipelines",
-        "Ansible",
-        "CI/CD Pipelines",
-        "Git",
-        "Python",
-        "Jenkins",
-        "C++",
-        "C#",
-        "Computer Science Fundamentals",
-        "Root Cause Analysis & Debugging"
-      ],
-      "facts": {
-        "degree": "Bachelor’s or Master’s degree",
         "employment": "Full-time"
       }
     }

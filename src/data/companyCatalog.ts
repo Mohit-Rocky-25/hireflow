@@ -6671,6 +6671,41 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     ]
   },
   {
+    "id": "fico",
+    "name": "FICO",
+    "tier": "MNC",
+    "industry": "Analytics Software",
+    "hq": "Bozeman, USA",
+    "indiaOffices": [],
+    "logo": "F",
+    "gradient": "from-rose-600 to-pink-700",
+    "dataStatus": "live_verified",
+    "sourceUrl": "https://www.fico.com",
+    "openRoles": 1,
+    "depth": "deep",
+    "roles": [
+      {
+        "title": "Senior Principal Architect, Platform & AI (Customer Engineering)",
+        "level": "Lead / Staff",
+        "experienceLevel": "15+ years",
+        "desc": "Senior Principal Architect, Platform & AI (Customer Engineering) at FICO (Bengaluru, India). The posting centres on Cloud Architecture, High Availability & Fault Tolerance, Site Reliability Engineering and Distributed Systems, plus 7 more skills. It asks for 15+ years of experience.",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "aws",
+          "kubernetes",
+          "ml",
+          "devops",
+          "concurrency",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "15+ years of relevant experience",
+          "Hands-on with Cloud Architecture, High Availability & Fault Tolerance, Site Reliability Engineering, Distributed Systems, AWS and Serverless"
+        ]
+      }
+    ]
+  },
+  {
     "id": "fivetran",
     "name": "Fivetran",
     "tier": "MNC",
@@ -8452,6 +8487,173 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     ]
   },
   {
+    "id": "hp",
+    "name": "HP",
+    "tier": "MNC",
+    "industry": "Computer Hardware",
+    "hq": "Palo Alto, USA",
+    "indiaOffices": [],
+    "logo": "H",
+    "gradient": "from-blue-600 to-indigo-700",
+    "dataStatus": "live_verified",
+    "sourceUrl": "https://www.hp.com",
+    "openRoles": 8,
+    "depth": "deep",
+    "roles": [
+      {
+        "title": "APJ AI CoE & Agentic AI Transformation Lead",
+        "level": "Lead / Staff",
+        "experienceLevel": "3–5 years",
+        "desc": "APJ AI CoE & Agentic AI Transformation Lead at HP (Bengaluru, India). The posting centres on Grafana, Root Cause Analysis & Debugging and Cross-Functional Collaboration. It asks for 3–5 years of experience and a bachelor's degree.",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "databases",
+          "devops",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "3–5 years of relevant experience",
+          "Bachelor’s degree",
+          "Hands-on with Grafana, Root Cause Analysis & Debugging and Cross-Functional Collaboration",
+          "Nice to have: SQL"
+        ]
+      },
+      {
+        "title": "AI Exposure Manager",
+        "level": "Manager",
+        "experienceLevel": "3–5 years",
+        "desc": "AI Exposure Manager at HP (Bengaluru, India). The posting centres on Grafana, Root Cause Analysis & Debugging and Cross-Functional Collaboration. It asks for 3–5 years of experience and a bachelor's degree.",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "databases",
+          "devops",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "3–5 years of relevant experience",
+          "Bachelor’s degree",
+          "Hands-on with Grafana, Root Cause Analysis & Debugging and Cross-Functional Collaboration",
+          "Nice to have: SQL"
+        ]
+      },
+      {
+        "title": "Principal Contact Center Architect",
+        "level": "Lead / Staff",
+        "experienceLevel": "15+ years",
+        "desc": "Principal Contact Center Architect at HP (Bengaluru, India). The posting centres on Cloud Architecture, Cybersecurity, Generative AI and System Design, plus 5 more skills. It asks for 15+ years of experience and a bachelor's degree.",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "aws",
+          "ml",
+          "devops",
+          "security",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "15+ years of relevant experience",
+          "Bachelor’s degree",
+          "Hands-on with Cloud Architecture, Cybersecurity, Generative AI, System Design, High Availability & Fault Tolerance and OAuth2 & JWT",
+          "Nice to have: Azure, AWS and CI/CD Pipelines"
+        ]
+      },
+      {
+        "title": "SAP Signavio Platform & Process Lead",
+        "level": "Lead / Staff",
+        "experienceLevel": "Lead / Staff",
+        "desc": "SAP Signavio Platform & Process Lead at HP (Bengaluru, Chennai, India). The posting centres on Cybersecurity, OAuth2 & JWT, SQL and SQL Server, plus 5 more skills.",
+        "location": "Bengaluru, Chennai, India",
+        "competencies": [
+          "python",
+          "aws",
+          "databases",
+          "security",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Hands-on with Cybersecurity, OAuth2 & JWT, SQL, SQL Server, Azure and Python"
+        ]
+      },
+      {
+        "title": "AI and Automation Developer",
+        "level": "Mid-Level",
+        "experienceLevel": "3–5 years",
+        "desc": "AI and Automation Developer at HP (Bengaluru, India). The posting centres on Integration Testing, Git, CI/CD Pipelines and Root Cause Analysis & Debugging. It asks for 3–5 years of experience.",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "python",
+          "aws",
+          "ml",
+          "databases",
+          "devops",
+          "security"
+        ],
+        "requiredQualifications": [
+          "3–5 years of relevant experience",
+          "Hands-on with Integration Testing, Git, CI/CD Pipelines and Root Cause Analysis & Debugging",
+          "Nice to have: Python, Generative AI, Natural Language Processing, SQL and Azure"
+        ]
+      },
+      {
+        "title": "Database Engineering SME, Global Database Administration",
+        "level": "Senior",
+        "experienceLevel": "8+ years",
+        "desc": "Database Engineering SME, Global Database Administration at HP (Bengaluru, India). The posting centres on Cybersecurity, Prometheus, Ansible and SQL, plus 9 more skills. It asks for 8+ years of experience.",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "python",
+          "aws",
+          "databases",
+          "devops",
+          "security",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "8+ years of relevant experience",
+          "Hands-on with Cybersecurity, Prometheus, Ansible, SQL, Linux and Python",
+          "Nice to have: SQL Server, Cloud Architecture, AWS, REST APIs and Git"
+        ]
+      },
+      {
+        "title": "AI Technical Program Manager",
+        "level": "Manager",
+        "experienceLevel": "8+ years",
+        "desc": "AI Technical Program Manager at HP (Bengaluru, Chennai, India). The posting centres on Machine Learning, Natural Language Processing, Generative AI and CI/CD Pipelines, plus 2 more skills. It asks for 8+ years of experience and a bachelor's or master's degree.",
+        "location": "Bengaluru, Chennai, India",
+        "competencies": [
+          "aws",
+          "ml",
+          "devops",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "8+ years of relevant experience",
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Machine Learning, Natural Language Processing, Generative AI, CI/CD Pipelines, Azure and Jira & Agile"
+        ]
+      },
+      {
+        "title": "Principal Data Scientist",
+        "level": "Lead / Staff",
+        "experienceLevel": "10+ years",
+        "desc": "Principal Data Scientist at HP (Bengaluru, India). The posting centres on Machine Learning, SQL, Python and Apache Spark, plus 7 more skills. It asks for 10+ years of experience and a master's degree.",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "python",
+          "aws",
+          "ml",
+          "databases",
+          "devops",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "10+ years of relevant experience",
+          "Master’s degree",
+          "Hands-on with Machine Learning, SQL, Python, Apache Spark, Azure and Feature Engineering"
+        ]
+      }
+    ]
+  },
+  {
     "id": "imc",
     "name": "IMC Trading",
     "tier": "MNC",
@@ -9088,7 +9290,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "gradient": "from-cyan-600 to-blue-700",
     "dataStatus": "live_verified",
     "sourceUrl": "https://www.nagarro.com",
-    "openRoles": 34,
+    "openRoles": 33,
     "depth": "deep",
     "roles": [
       {
@@ -9183,23 +9385,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         ],
         "requiredQualifications": [
           "Hands-on with Web Security & OWASP, OAuth2 & JWT, Root Cause Analysis & Debugging, Technical Leadership & Mentorship and Jira & Agile"
-        ]
-      },
-      {
-        "title": "Associate Staff Engineer (Cloud Infra)",
-        "level": "Lead / Staff",
-        "experienceLevel": "Lead / Staff",
-        "desc": "Associate Staff Engineer (Cloud Infra) at Nagarro, Engineering (Mumbai, India). The posting centres on Kubernetes, GitHub Actions, Jenkins and CI/CD Pipelines, plus 9 more skills.",
-        "location": "Mumbai, India",
-        "competencies": [
-          "python",
-          "aws",
-          "kubernetes",
-          "devops",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Hands-on with Kubernetes, GitHub Actions, Jenkins, CI/CD Pipelines, Git and Python"
         ]
       },
       {
@@ -12119,7 +12304,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "gradient": "from-cyan-600 to-blue-700",
     "dataStatus": "live_verified",
     "sourceUrl": "https://www.ubisoft.com",
-    "openRoles": 2,
+    "openRoles": 1,
     "depth": "deep",
     "roles": [
       {
@@ -12141,23 +12326,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "Hands-on with Generative AI, System Design, Machine Learning, Statistical Analysis & A/B Testing, C++ and C#",
           "Nice to have: Natural Language Processing, Computer Vision, Distributed Systems, Docker and CI/CD Pipelines"
         ]
-      },
-      {
-        "title": "R&D Engineer (GEN AI/ ML)",
-        "level": "Unspecified",
-        "experienceLevel": "Unspecified",
-        "desc": "R&D Engineer (GEN AI/ ML) at Ubisoft, Ubisoft (Pune, MH, India). The posting centres on Machine Learning, Generative AI, ETL Pipelines and Ansible, plus 8 more skills. It asks for a bachelor's or master's degree.",
-        "location": "Pune, MH, India",
-        "competencies": [
-          "python",
-          "ml",
-          "devops",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with Machine Learning, Generative AI, ETL Pipelines, Ansible, CI/CD Pipelines and Git"
-        ]
       }
     ]
   },
@@ -12172,7 +12340,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "gradient": "from-emerald-600 to-teal-700",
     "dataStatus": "live_verified",
     "sourceUrl": "https://www.verizon.com",
-    "openRoles": 8,
+    "openRoles": 6,
     "depth": "deep",
     "roles": [
       {
@@ -12190,43 +12358,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         ],
         "requiredQualifications": [
           "Hands-on with Cybersecurity, Grafana, Web Security & OWASP, Networking Protocols, Scalable Logging & Monitoring and Elasticsearch"
-        ]
-      },
-      {
-        "title": "Network Security Engineer",
-        "level": "Unspecified",
-        "experienceLevel": "Unspecified",
-        "desc": "Network Security Engineer at Verizon (Hyderabad, Chennai, India). The posting centres on Cybersecurity, Networking Protocols, Load Balancing and CI/CD Pipelines, plus 11 more skills.",
-        "location": "Hyderabad, Chennai, India",
-        "competencies": [
-          "python",
-          "aws",
-          "ml",
-          "devops",
-          "security",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Hands-on with Cybersecurity, Networking Protocols, Load Balancing, CI/CD Pipelines, System Design and AWS"
-        ]
-      },
-      {
-        "title": "DNS-GSLB Security Engineer",
-        "level": "Unspecified",
-        "experienceLevel": "Unspecified",
-        "desc": "DNS-GSLB Security Engineer at Verizon (Bengaluru, Hyderabad, India). The posting centres on Networking Protocols, Cybersecurity, High Availability & Fault Tolerance and Grafana, plus 11 more skills. It asks for a bachelor's degree.",
-        "location": "Bengaluru, Hyderabad, India",
-        "competencies": [
-          "python",
-          "aws",
-          "ml",
-          "devops",
-          "security",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s degree",
-          "Hands-on with Networking Protocols, Cybersecurity, High Availability & Fault Tolerance, Grafana, Ansible and Load Balancing"
         ]
       },
       {
@@ -48743,7 +48874,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹3.5-12 LPA",
-    "openRoles": 11,
+    "openRoles": 10,
     "depth": "deep",
     "roles": [
       {
@@ -49090,22 +49221,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         ],
         "requiredQualifications": [
           "Hands-on with Machine Learning, Python, Azure, OAuth2 & JWT, C# and .NET"
-        ]
-      },
-      {
-        "title": "Sr Java Developer ||6-9 Yrs || India",
-        "level": "Senior",
-        "experienceLevel": "6+ years",
-        "desc": "Sr Java Developer ||6-9 Yrs || India at Zensar (India). The posting centres on Java. It asks for 6+ years of experience.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "India",
-        "competencies": [
-          "java",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "6+ years of relevant experience",
-          "Hands-on with Java"
         ]
       },
       {
@@ -52296,7 +52411,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹3.5-12 LPA",
-    "openRoles": 280,
+    "openRoles": 10,
     "depth": "deep",
     "roles": [
       {
@@ -52563,6 +52678,168 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "Understanding of common vulnerabilities (OWASP), identity and network security",
           "Clear written and spoken communication with engineers and non-engineers"
         ]
+      },
+      {
+        "title": "Associate Manager Software Engineering (Project management)",
+        "level": "Manager",
+        "experienceLevel": "10+ years",
+        "desc": "Associate Manager Software Engineering (Project management) at DXC Technology (Bengaluru, India). The posting centres on Jira. It asks for 10+ years of experience.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "systemdesign",
+          "dsa"
+        ],
+        "requiredQualifications": [
+          "10+ years of relevant experience",
+          "Hands-on with Jira"
+        ]
+      },
+      {
+        "title": "Associate Manager Cloud Architecture",
+        "level": "Manager",
+        "experienceLevel": "10+ years",
+        "desc": "Associate Manager Cloud Architecture at DXC Technology (Mumbai, India). The posting centres on Cloud Architecture, Terraform, CI/CD Pipelines and System Design, plus 5 more skills. It asks for 10+ years of experience.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Mumbai, India",
+        "competencies": [
+          "aws",
+          "devops",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "10+ years of relevant experience",
+          "Hands-on with Cloud Architecture, Terraform, CI/CD Pipelines, System Design, AWS and Azure",
+          "Nice to have: Site Reliability Engineering"
+        ]
+      },
+      {
+        "title": "Associate Manager Infrastructure Services",
+        "level": "Manager",
+        "experienceLevel": "6+ years",
+        "desc": "Associate Manager Infrastructure Services at DXC Technology (Hyderabad, India). The posting centres on Azure, AWS and Root Cause Analysis & Debugging. It asks for 6+ years of experience and a bachelor's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Hyderabad, India",
+        "competencies": [
+          "aws",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "6+ years of relevant experience",
+          "Bachelor’s degree",
+          "Hands-on with Azure, AWS and Root Cause Analysis & Debugging"
+        ]
+      },
+      {
+        "title": "Associate Manager Software Engineering",
+        "level": "Manager",
+        "experienceLevel": "6+ years",
+        "desc": "Associate Manager Software Engineering at DXC Technology (Chennai, India). The posting centres on Technical Leadership & Mentorship and Computer Science Fundamentals. It asks for 6+ years of experience and a bachelor's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Chennai, India",
+        "competencies": [
+          "systemdesign",
+          "dsa"
+        ],
+        "requiredQualifications": [
+          "6+ years of relevant experience",
+          "Bachelor’s degree",
+          "Hands-on with Technical Leadership & Mentorship and Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Associate Manager Software Engineering",
+        "level": "Manager",
+        "experienceLevel": "6+ years",
+        "desc": "Associate Manager Software Engineering at DXC Technology (Bengaluru, India). The posting centres on Technical Leadership & Mentorship and Computer Science Fundamentals. It asks for 6+ years of experience and a bachelor's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "systemdesign",
+          "dsa"
+        ],
+        "requiredQualifications": [
+          "6+ years of relevant experience",
+          "Bachelor’s degree",
+          "Hands-on with Technical Leadership & Mentorship and Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Associate Manager Infrastructure Services",
+        "level": "Manager",
+        "experienceLevel": "6+ years",
+        "desc": "Associate Manager Infrastructure Services at DXC Technology (Bengaluru, India). The posting centres on Azure, AWS and Root Cause Analysis & Debugging. It asks for 6+ years of experience and a bachelor's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "aws",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "6+ years of relevant experience",
+          "Bachelor’s degree",
+          "Hands-on with Azure, AWS and Root Cause Analysis & Debugging"
+        ]
+      },
+      {
+        "title": "Associate Manager Solution Architecture (RR-0455914)",
+        "level": "Manager",
+        "experienceLevel": "Manager",
+        "desc": "Associate Manager Solution Architecture (RR-0455914) at DXC Technology (Noida, India). The posting centres on End-to-End Testing and SQL.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Noida, India",
+        "competencies": [
+          "databases",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Hands-on with End-to-End Testing and SQL"
+        ]
+      },
+      {
+        "title": "Associate Manager Solution Architecture",
+        "level": "Manager",
+        "experienceLevel": "Manager",
+        "desc": "Associate Manager Solution Architecture at DXC Technology (Noida, India). The posting centres on Algorithms, SQL and Jira & Agile.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Noida, India",
+        "competencies": [
+          "databases",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Hands-on with Algorithms, SQL and Jira & Agile"
+        ]
+      },
+      {
+        "title": "Associate Manager Solution Architecture (RR-0455912)",
+        "level": "Manager",
+        "experienceLevel": "Manager",
+        "desc": "Associate Manager Solution Architecture (RR-0455912) at DXC Technology (Noida, India). The posting centres on Algorithms, SQL and Jira & Agile.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Noida, India",
+        "competencies": [
+          "databases",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Hands-on with Algorithms, SQL and Jira & Agile"
+        ]
+      },
+      {
+        "title": "Associate Manager Solution Architecture",
+        "level": "Manager",
+        "experienceLevel": "Manager",
+        "desc": "Associate Manager Solution Architecture at DXC Technology (Noida, India). The posting centres on Algorithms, SQL and Jira & Agile.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Noida, India",
+        "competencies": [
+          "databases",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Hands-on with Algorithms, SQL and Jira & Agile"
+        ]
       }
     ]
   },
@@ -52578,7 +52855,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "dataStatus": "legacy_unaudited",
     "sourceUrl": null,
     "avgPackage": "₹3.5-12 LPA",
-    "openRoles": 56,
+    "openRoles": 68,
     "depth": "deep",
     "roles": [
       {
@@ -52844,6 +53121,198 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "Hands-on experience with Python, SQL, REST APIs and CI/CD",
           "Understanding of common vulnerabilities (OWASP), identity and network security",
           "Clear written and spoken communication with engineers and non-engineers"
+        ]
+      },
+      {
+        "title": "Sr. Analyst, Domain Analytics, SCM 4A",
+        "level": "Senior",
+        "experienceLevel": "Senior",
+        "desc": "Sr. Analyst, Domain Analytics, SCM 4A at Genpact (hybrid, Bengaluru, India). The posting centres on C++ and Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "systemdesign",
+          "dsa"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with C++ and Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Sr. Engineer, Application Development 4B",
+        "level": "Senior",
+        "experienceLevel": "Senior",
+        "desc": "Sr. Engineer, Application Development 4B at Genpact (hybrid, Pune, India). The posting centres on Java, AWS, SQL and Python, plus 2 more skills. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Pune, India",
+        "competencies": [
+          "java",
+          "python",
+          "aws",
+          "databases",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Java, AWS, SQL, Python, Technical Leadership & Mentorship and Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Sr. Engineer, Testing & QA 4B",
+        "level": "Senior",
+        "experienceLevel": "Senior",
+        "desc": "Sr. Engineer, Testing & QA 4B at Genpact (hybrid, Hyderabad, India). The posting centres on Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Hyderabad, India",
+        "competencies": [
+          "systemdesign",
+          "dsa"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Sr. Engineer, Testing & QA 4B",
+        "level": "Senior",
+        "experienceLevel": "Senior",
+        "desc": "Sr. Engineer, Testing & QA 4B at Genpact (hybrid, Mumbai, India). The posting centres on Integration Testing and Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Mumbai, India",
+        "competencies": [
+          "systemdesign",
+          "dsa"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Integration Testing and Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Sr. Engineer, Automation 4B",
+        "level": "Senior",
+        "experienceLevel": "Senior",
+        "desc": "Sr. Engineer, Automation 4B at Genpact (hybrid, Hyderabad, India). The posting centres on SQL and Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Hyderabad, India",
+        "competencies": [
+          "databases",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with SQL and Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Sr. Architect, SAP 3",
+        "level": "Lead / Staff",
+        "experienceLevel": "Lead / Staff",
+        "desc": "Sr. Architect, SAP 3 at Genpact (hybrid, Hyderabad, India). The posting centres on Security Compliance, Jira & Agile and Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Hyderabad, India",
+        "competencies": [
+          "security",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Security Compliance, Jira & Agile and Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Sr. Architect, SAP 3",
+        "level": "Lead / Staff",
+        "experienceLevel": "Lead / Staff",
+        "desc": "Sr. Architect, SAP 3 at Genpact (hybrid, Hyderabad, India). The posting centres on Security Compliance, Jira & Agile and Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Hyderabad, India",
+        "competencies": [
+          "security",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Security Compliance, Jira & Agile and Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Lead Data Engineer 4C",
+        "level": "Lead / Staff",
+        "experienceLevel": "Lead / Staff",
+        "desc": "Lead Data Engineer 4C at Genpact (remote, open to India). The posting centres on Snowflake, Grafana, Azure and Python, plus 11 more skills. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "python",
+          "aws",
+          "ml",
+          "databases",
+          "devops",
+          "concurrency"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Snowflake, Grafana, Azure, Python, Natural Language Processing and SQL",
+          "Nice to have: Generative AI"
+        ]
+      },
+      {
+        "title": "Sr. AI Engineer 4B",
+        "level": "Senior",
+        "experienceLevel": "Senior",
+        "desc": "Sr. AI Engineer 4B at Genpact (hybrid, Noida, India). The posting centres on Machine Learning, System Design, Feature Engineering and Statistical Analysis & A/B Testing, plus 9 more skills. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Noida, India",
+        "competencies": [
+          "python",
+          "aws",
+          "ml",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Machine Learning, System Design, Feature Engineering, Statistical Analysis & A/B Testing, Generative AI and Python"
+        ]
+      },
+      {
+        "title": "Databricks Infrastructure Solution Architect 4D",
+        "level": "Lead / Staff",
+        "experienceLevel": "Lead / Staff",
+        "desc": "Databricks Infrastructure Solution Architect 4D at Genpact (hybrid, Hyderabad, India). The posting centres on AWS, Azure, GCP and Serverless, plus 11 more skills. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Hyderabad, India",
+        "competencies": [
+          "python",
+          "aws",
+          "databases",
+          "devops",
+          "security",
+          "concurrency"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with AWS, Azure, GCP, Serverless, System Design and OAuth2 & JWT",
+          "Nice to have: Cloud Architecture"
+        ]
+      },
+      {
+        "title": "Tech Lead, Application Support 4C",
+        "level": "Lead / Staff",
+        "experienceLevel": "Lead / Staff",
+        "desc": "Tech Lead, Application Support 4C at Genpact (hybrid, Noida, India). The posting centres on AWS, Kubernetes, Cloud Architecture and Shell Scripting, plus 2 more skills. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Noida, India",
+        "competencies": [
+          "aws",
+          "kubernetes",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with AWS, Kubernetes, Cloud Architecture, Shell Scripting, Technical Leadership & Mentorship and Computer Science Fundamentals"
         ]
       },
       {
@@ -53651,47 +54120,80 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         ]
       },
       {
-        "title": "Sr. Analyst, Domain Analytics, SCM 4A",
+        "title": "Sr. Engineer, Automation 4B",
         "level": "Senior",
         "experienceLevel": "Senior",
-        "desc": "Sr. Analyst, Domain Analytics, SCM 4A at Genpact (hybrid, Bengaluru, India). The posting centres on C++ and Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
+        "desc": "Sr. Engineer, Automation 4B at Genpact (Gurugram, India). The posting centres on Snowflake, Grafana, Root Cause Analysis & Debugging and Jira, plus 2 more skills. It asks for a bachelor's or master's degree.",
         "compensation": "₹3.5-12 LPA",
-        "location": "Bengaluru, India",
+        "location": "Gurugram, India",
         "competencies": [
-          "systemdesign",
-          "dsa"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with C++ and Computer Science Fundamentals"
-        ]
-      },
-      {
-        "title": "Sr. Engineer, Application Development 4B",
-        "level": "Senior",
-        "experienceLevel": "Senior",
-        "desc": "Sr. Engineer, Application Development 4B at Genpact (hybrid, Pune, India). The posting centres on Java, AWS, SQL and Python, plus 2 more skills. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Pune, India",
-        "competencies": [
-          "java",
-          "python",
-          "aws",
+          "devops",
           "databases",
           "systemdesign"
         ],
         "requiredQualifications": [
           "Bachelor’s or Master’s degree",
-          "Hands-on with Java, AWS, SQL, Python, Technical Leadership & Mentorship and Computer Science Fundamentals"
+          "Hands-on with Snowflake, Grafana, Root Cause Analysis & Debugging, Jira, Jira & Agile and Computer Science Fundamentals"
         ]
       },
       {
-        "title": "Sr. Engineer, Testing & QA 4B",
+        "title": "Sr. Engineer, Application Support 4B",
         "level": "Senior",
         "experienceLevel": "Senior",
-        "desc": "Sr. Engineer, Testing & QA 4B at Genpact (hybrid, Hyderabad, India). The posting centres on Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
+        "desc": "Sr. Engineer, Application Support 4B at Genpact (hybrid, Noida, India). The posting centres on AWS, Kubernetes, Cloud Architecture and Shell Scripting, plus 2 more skills. It asks for a bachelor's or master's degree.",
         "compensation": "₹3.5-12 LPA",
-        "location": "Hyderabad, India",
+        "location": "Noida, India",
+        "competencies": [
+          "aws",
+          "kubernetes",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with AWS, Kubernetes, Cloud Architecture, Shell Scripting, Root Cause Analysis & Debugging and Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Sr. Engineer, Application Support 4B",
+        "level": "Senior",
+        "experienceLevel": "Senior",
+        "desc": "Sr. Engineer, Application Support 4B at Genpact (hybrid, Noida, India). The posting centres on AWS, Kubernetes, Cloud Architecture and Release Management, plus 3 more skills. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Noida, India",
+        "competencies": [
+          "aws",
+          "kubernetes",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with AWS, Kubernetes, Cloud Architecture, Release Management, Shell Scripting and Root Cause Analysis & Debugging"
+        ]
+      },
+      {
+        "title": "Sr. Engineer, Application Support 4B",
+        "level": "Senior",
+        "experienceLevel": "Senior",
+        "desc": "Sr. Engineer, Application Support 4B at Genpact (hybrid, Noida, India). The posting centres on AWS, Kubernetes, Cloud Architecture and Root Cause Analysis & Debugging, plus 1 more skill. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Noida, India",
+        "competencies": [
+          "aws",
+          "kubernetes",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with AWS, Kubernetes, Cloud Architecture, Root Cause Analysis & Debugging and Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Engineer, Application Support 4A",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
+        "desc": "Engineer, Application Support 4A at Genpact (hybrid, Noida, India). The posting centres on Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Noida, India",
         "competencies": [
           "systemdesign",
           "dsa"
@@ -53702,144 +54204,120 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         ]
       },
       {
-        "title": "Sr. Engineer, Testing & QA 4B",
-        "level": "Senior",
-        "experienceLevel": "Senior",
-        "desc": "Sr. Engineer, Testing & QA 4B at Genpact (hybrid, Mumbai, India). The posting centres on Integration Testing and Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
+        "title": "Engineer, Application Support 4A",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
+        "desc": "Engineer, Application Support 4A at Genpact (hybrid, Noida, India). The posting centres on Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
         "compensation": "₹3.5-12 LPA",
-        "location": "Mumbai, India",
+        "location": "Noida, India",
         "competencies": [
           "systemdesign",
           "dsa"
         ],
         "requiredQualifications": [
           "Bachelor’s or Master’s degree",
-          "Hands-on with Integration Testing and Computer Science Fundamentals"
+          "Hands-on with Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Engineer, Application Support 4A",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
+        "desc": "Engineer, Application Support 4A at Genpact (hybrid, Noida, India). The posting centres on Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Noida, India",
+        "competencies": [
+          "systemdesign",
+          "dsa"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Engineer, Application Support 4A",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
+        "desc": "Engineer, Application Support 4A at Genpact (hybrid, Noida, India). The posting centres on Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Noida, India",
+        "competencies": [
+          "systemdesign",
+          "dsa"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Full stack Tech Lead 4C",
+        "level": "Lead / Staff",
+        "experienceLevel": "Lead / Staff",
+        "desc": "Full stack Tech Lead 4C at Genpact (hybrid, Noida, India). The posting centres on System Design, Object-Oriented Design, CI/CD Pipelines and Java, plus 9 more skills. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Noida, India",
+        "competencies": [
+          "java",
+          "nodejs",
+          "react",
+          "typescript",
+          "devops",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with System Design, Object-Oriented Design, CI/CD Pipelines, Java, JavaScript and Spring Boot"
+        ]
+      },
+      {
+        "title": "Sr. Engineer, Application Development 4B",
+        "level": "Senior",
+        "experienceLevel": "Senior",
+        "desc": "Sr. Engineer, Application Development 4B at Genpact (hybrid, Noida, India). The posting centres on Java, SQL, SQL Server and Technical Leadership & Mentorship, plus 1 more skill. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Noida, India",
+        "competencies": [
+          "java",
+          "databases",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Java, SQL, SQL Server, Technical Leadership & Mentorship and Computer Science Fundamentals"
         ]
       },
       {
         "title": "Sr. Engineer, Automation 4B",
         "level": "Senior",
         "experienceLevel": "Senior",
-        "desc": "Sr. Engineer, Automation 4B at Genpact (hybrid, Hyderabad, India). The posting centres on SQL and Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
+        "desc": "Sr. Engineer, Automation 4B at Genpact (hybrid, Noida, India). The posting centres on Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
         "compensation": "₹3.5-12 LPA",
-        "location": "Hyderabad, India",
+        "location": "Noida, India",
         "competencies": [
-          "databases",
-          "systemdesign"
+          "systemdesign",
+          "dsa"
         ],
         "requiredQualifications": [
           "Bachelor’s or Master’s degree",
-          "Hands-on with SQL and Computer Science Fundamentals"
+          "Hands-on with Computer Science Fundamentals"
         ]
       },
       {
-        "title": "Sr. Architect, SAP 3",
-        "level": "Lead / Staff",
-        "experienceLevel": "Lead / Staff",
-        "desc": "Sr. Architect, SAP 3 at Genpact (hybrid, Hyderabad, India). The posting centres on Security Compliance, Jira & Agile and Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Hyderabad, India",
-        "competencies": [
-          "security",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with Security Compliance, Jira & Agile and Computer Science Fundamentals"
-        ]
-      },
-      {
-        "title": "Sr. Architect, SAP 3",
-        "level": "Lead / Staff",
-        "experienceLevel": "Lead / Staff",
-        "desc": "Sr. Architect, SAP 3 at Genpact (hybrid, Hyderabad, India). The posting centres on Security Compliance, Jira & Agile and Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Hyderabad, India",
-        "competencies": [
-          "security",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with Security Compliance, Jira & Agile and Computer Science Fundamentals"
-        ]
-      },
-      {
-        "title": "Lead Data Engineer 4C",
-        "level": "Lead / Staff",
-        "experienceLevel": "Lead / Staff",
-        "desc": "Lead Data Engineer 4C at Genpact (remote, open to India). The posting centres on Snowflake, Grafana, Azure and Python, plus 11 more skills. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Bengaluru, India",
-        "competencies": [
-          "python",
-          "aws",
-          "ml",
-          "databases",
-          "devops",
-          "concurrency"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with Snowflake, Grafana, Azure, Python, Natural Language Processing and SQL",
-          "Nice to have: Generative AI"
-        ]
-      },
-      {
-        "title": "Sr. AI Engineer 4B",
+        "title": "Sr. Engineer, Automation 4B",
         "level": "Senior",
         "experienceLevel": "Senior",
-        "desc": "Sr. AI Engineer 4B at Genpact (hybrid, Noida, India). The posting centres on Machine Learning, System Design, Feature Engineering and Statistical Analysis & A/B Testing, plus 9 more skills. It asks for a bachelor's or master's degree.",
+        "desc": "Sr. Engineer, Automation 4B at Genpact (hybrid, Noida, India). The posting centres on Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
         "compensation": "₹3.5-12 LPA",
         "location": "Noida, India",
         "competencies": [
-          "python",
-          "aws",
-          "ml",
-          "systemdesign"
+          "systemdesign",
+          "dsa"
         ],
         "requiredQualifications": [
           "Bachelor’s or Master’s degree",
-          "Hands-on with Machine Learning, System Design, Feature Engineering, Statistical Analysis & A/B Testing, Generative AI and Python"
-        ]
-      },
-      {
-        "title": "Databricks Infrastructure Solution Architect 4D",
-        "level": "Lead / Staff",
-        "experienceLevel": "Lead / Staff",
-        "desc": "Databricks Infrastructure Solution Architect 4D at Genpact (hybrid, Hyderabad, India). The posting centres on AWS, Azure, GCP and Serverless, plus 11 more skills. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Hyderabad, India",
-        "competencies": [
-          "python",
-          "aws",
-          "databases",
-          "devops",
-          "security",
-          "concurrency"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with AWS, Azure, GCP, Serverless, System Design and OAuth2 & JWT",
-          "Nice to have: Cloud Architecture"
-        ]
-      },
-      {
-        "title": "Tech Lead, Application Support 4C",
-        "level": "Lead / Staff",
-        "experienceLevel": "Lead / Staff",
-        "desc": "Tech Lead, Application Support 4C at Genpact (hybrid, Noida, India). The posting centres on AWS, Kubernetes, Cloud Architecture and Shell Scripting, plus 2 more skills. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Noida, India",
-        "competencies": [
-          "aws",
-          "kubernetes",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with AWS, Kubernetes, Cloud Architecture, Shell Scripting, Technical Leadership & Mentorship and Computer Science Fundamentals"
+          "Hands-on with Computer Science Fundamentals"
         ]
       }
     ]
@@ -62427,7 +62905,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "dataStatus": "sourced",
     "sourceUrl": "https://jobs.intel.com",
     "avgPackage": "₹18-42 LPA",
-    "openRoles": 14,
+    "openRoles": 7,
     "depth": "deep",
     "roles": [
       {
@@ -62502,6 +62980,124 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "requiredQualifications": [
           "5+ years architecting enterprise systems software, virtualization hypervisors, or AI runtimes.",
           "Track record of technical leadership and cross-functional hardware-software delivery."
+        ]
+      },
+      {
+        "title": "IP RTL Senior Design Engineer",
+        "level": "Senior",
+        "experienceLevel": "8+ years",
+        "desc": "IP RTL Senior Design Engineer at Intel India (Bengaluru, India). The posting centres on Grafana and Prometheus. It asks for 8+ years of experience and a bachelor's or master's degree.",
+        "compensation": "₹18-42 LPA",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "devops",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "8+ years of relevant experience",
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Grafana and Prometheus"
+        ]
+      },
+      {
+        "title": "PDK Engineer",
+        "level": "Senior",
+        "experienceLevel": "10+ years",
+        "desc": "PDK Engineer at Intel India (Bengaluru, India). The posting centres on System Design, Python and Shell Scripting. It asks for 10+ years of experience and a bachelor's or master's degree.",
+        "compensation": "₹18-42 LPA",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "python",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "10+ years of relevant experience",
+          "Bachelor’s or Master’s degree",
+          "Hands-on with System Design, Python and Shell Scripting"
+        ]
+      },
+      {
+        "title": "PDK Engineer",
+        "level": "Mid-Level",
+        "experienceLevel": "4+ years",
+        "desc": "PDK Engineer at Intel India (Bengaluru, India). The posting centres on System Design, Python and Shell Scripting. It asks for 4+ years of experience and a bachelor's or master's degree.",
+        "compensation": "₹18-42 LPA",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "python",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "4+ years of relevant experience",
+          "Bachelor’s or Master’s degree",
+          "Hands-on with System Design, Python and Shell Scripting"
+        ]
+      },
+      {
+        "title": "PERC Rule Deck Development Engineer",
+        "level": "Senior",
+        "experienceLevel": "10+ years",
+        "desc": "PERC Rule Deck Development Engineer at Intel India (Bengaluru, India). The posting centres on Python, Linux and Cross-Functional Collaboration. It asks for 10+ years of experience and a bachelor's or master's degree.",
+        "compensation": "₹18-42 LPA",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "python",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "10+ years of relevant experience",
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Python, Linux and Cross-Functional Collaboration"
+        ]
+      },
+      {
+        "title": "LVS Runset Development Engineer",
+        "level": "Senior",
+        "experienceLevel": "10+ years",
+        "desc": "LVS Runset Development Engineer at Intel India (Bengaluru, India). The posting centres on Python, Linux and Cross-Functional Collaboration. It asks for 10+ years of experience and a bachelor's or master's degree.",
+        "compensation": "₹18-42 LPA",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "python",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "10+ years of relevant experience",
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Python, Linux and Cross-Functional Collaboration"
+        ]
+      },
+      {
+        "title": "SoC Design Verification Engineer",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
+        "desc": "SoC Design Verification Engineer at Intel India (Bengaluru, India). The posting centres on Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
+        "compensation": "₹18-42 LPA",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "systemdesign",
+          "dsa"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Chassis IP Design Engineer",
+        "level": "Mid-Level",
+        "experienceLevel": "4+ years",
+        "desc": "Chassis IP Design Engineer at Intel India (Bengaluru, India). The posting centres on System Design. It asks for 4+ years of experience and a bachelor's or master's degree.",
+        "compensation": "₹18-42 LPA",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "systemdesign",
+          "dsa"
+        ],
+        "requiredQualifications": [
+          "4+ years of relevant experience",
+          "Bachelor’s or Master’s degree",
+          "Hands-on with System Design"
         ]
       },
       {
@@ -66803,9 +67399,185 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "openRoles": 0,
+    "openRoles": 9,
     "depth": "deep",
-    "roles": []
+    "roles": [
+      {
+        "title": "Principal/Lead Data Scientist",
+        "level": "Lead / Staff",
+        "experienceLevel": "11–15 years",
+        "desc": "Principal/Lead Data Scientist at Fractal Analytics Private Limited (Bengaluru, Pune, Mumbai, India). The posting centres on Concurrency & Multithreading, MLOps, Machine Learning and Deep Learning, plus 8 more skills. It asks for 11–15 years of experience and a bachelor's or master's degree.",
+        "location": "Bengaluru, Pune, Mumbai, India",
+        "competencies": [
+          "python",
+          "aws",
+          "ml",
+          "databases",
+          "concurrency",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "11–15 years of relevant experience",
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Concurrency & Multithreading, MLOps, Machine Learning, Deep Learning, Python and Apache Spark"
+        ]
+      },
+      {
+        "title": "Support Engineer L3",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
+        "desc": "Support Engineer L3 at Fractal Analytics Private Limited (Bengaluru, India). The posting centres on GCP, ETL Pipelines, System Design and Grafana, plus 6 more skills.",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "python",
+          "aws",
+          "devops",
+          "databases",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Hands-on with GCP, ETL Pipelines, System Design, Grafana, AWS and Apache Spark",
+          "Nice to have: CI/CD Pipelines"
+        ]
+      },
+      {
+        "title": "Fullstack Architect",
+        "level": "Lead / Staff",
+        "experienceLevel": "9+ years",
+        "desc": "Fullstack Architect at Fractal Analytics Private Limited (Bengaluru, Mumbai, India). The posting centres on Machine Learning, REST APIs, JavaScript and HTML5, plus 11 more skills. It asks for 9+ years of experience.",
+        "location": "Bengaluru, Mumbai, India",
+        "competencies": [
+          "python",
+          "react",
+          "typescript",
+          "aws",
+          "kubernetes",
+          "ml"
+        ],
+        "requiredQualifications": [
+          "9+ years of relevant experience",
+          "Hands-on with Machine Learning, REST APIs, JavaScript, HTML5, CSS3 and React",
+          "Nice to have: Azure, AWS, Docker, GCP and Microservices"
+        ]
+      },
+      {
+        "title": "Lead Architect",
+        "level": "Lead / Staff",
+        "experienceLevel": "10–14 years",
+        "desc": "Lead Architect at Fractal Analytics Private Limited (Bengaluru, Pune, Mumbai, India). The posting centres on Generative AI, Machine Learning, Feature Engineering and Prometheus, plus 11 more skills. It asks for 10–14 years of experience.",
+        "location": "Bengaluru, Pune, Mumbai, India",
+        "competencies": [
+          "python",
+          "aws",
+          "kubernetes",
+          "ml",
+          "devops",
+          "databases"
+        ],
+        "requiredQualifications": [
+          "10–14 years of relevant experience",
+          "Hands-on with Generative AI, Machine Learning, Feature Engineering, Prometheus, Python and FastAPI"
+        ]
+      },
+      {
+        "title": "Senior Full Stack (React + Python ) Developer Role",
+        "level": "Senior",
+        "experienceLevel": "6+ years",
+        "desc": "Senior Full Stack (React + Python ) Developer Role at Fractal Analytics Private Limited (Bengaluru, Pune, Mumbai, India). The posting centres on React, Python, Generative AI and CI/CD Pipelines, plus 11 more skills. It asks for 6+ years of experience.",
+        "location": "Bengaluru, Pune, Mumbai, India",
+        "competencies": [
+          "python",
+          "react",
+          "typescript",
+          "aws",
+          "kubernetes",
+          "ml"
+        ],
+        "requiredQualifications": [
+          "6+ years of relevant experience",
+          "Hands-on with React, Python, Generative AI, CI/CD Pipelines, Prometheus and JavaScript",
+          "Nice to have: LangChain and MLOps"
+        ]
+      },
+      {
+        "title": "Full Stack Senior Engineer (React+Python)",
+        "level": "Senior",
+        "experienceLevel": "7–12 years",
+        "desc": "Full Stack Senior Engineer (React+Python) at Fractal Analytics Private Limited (Bengaluru, India). The posting centres on Python, Machine Learning, REST APIs and JavaScript, plus 11 more skills. It asks for 7–12 years of experience and a bachelor's or master's degree.",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "java",
+          "python",
+          "nodejs",
+          "react",
+          "typescript",
+          "aws"
+        ],
+        "requiredQualifications": [
+          "7–12 years of relevant experience",
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Python, Machine Learning, REST APIs, JavaScript, HTML5 and CSS3",
+          "Nice to have: Azure, AWS, Docker, GCP and Microservices"
+        ]
+      },
+      {
+        "title": "Azure Data Engineer",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
+        "desc": "Azure Data Engineer at Fractal Analytics Private Limited (Bengaluru, Pune, Mumbai, India). The posting centres on Azure, ETL Pipelines, Distributed Systems and Python, plus 1 more skill.",
+        "location": "Bengaluru, Pune, Mumbai, India",
+        "competencies": [
+          "python",
+          "aws",
+          "databases",
+          "concurrency",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Hands-on with Azure, ETL Pipelines, Distributed Systems, Python and Apache Spark"
+        ]
+      },
+      {
+        "title": "Senior Java Fullstack Engineer",
+        "level": "Senior",
+        "experienceLevel": "5–8 years",
+        "desc": "Senior Java Fullstack Engineer at Fractal Analytics Private Limited (Bengaluru, Gurugram, Mumbai, India). The posting centres on Java, React, Machine Learning and REST APIs, plus 11 more skills. It asks for 5–8 years of experience and a bachelor's or master's degree.",
+        "location": "Bengaluru, Gurugram, Mumbai, India",
+        "competencies": [
+          "java",
+          "react",
+          "typescript",
+          "aws",
+          "ml",
+          "databases"
+        ],
+        "requiredQualifications": [
+          "5–8 years of relevant experience",
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Java, React, Machine Learning, REST APIs, JavaScript and HTML5",
+          "Nice to have: Azure, AWS, GCP, Microservices and RabbitMQ"
+        ]
+      },
+      {
+        "title": "Kafka Engineer",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
+        "desc": "Kafka Engineer at Fractal Analytics Private Limited (Bengaluru, India). The posting centres on Kafka, Feature Engineering, High Availability & Fault Tolerance and OAuth2 & JWT, plus 11 more skills.",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "java",
+          "python",
+          "aws",
+          "kubernetes",
+          "devops",
+          "security"
+        ],
+        "requiredQualifications": [
+          "Hands-on with Kafka, Feature Engineering, High Availability & Fault Tolerance, OAuth2 & JWT, CI/CD Pipelines and Git",
+          "Nice to have: Terraform"
+        ]
+      }
+    ]
   },
   {
     "id": "latentview",
