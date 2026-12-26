@@ -86,7 +86,8 @@ export const WRITTEN_IN: Readonly<Record<string, readonly string[]>> = {
   python: ['fastapi', 'django', 'flask', 'pytorch', 'scikit_learn', 'pandas', 'pandas_numpy', 'numpy', 'pytest', 'celery', 'apache_airflow', 'airflow', 'dagster', 'prefect', 'great_expectations', 'transformers_hf', 'data_visualization_py', 'pybullet'],
   javascript: ['typescript', 'react', 'next_js', 'vue', 'nuxtjs', 'angular', 'svelte', 'solidjs', 'jquery', 'node_js', 'express', 'nestjs', 'fastify', 'redux', 'remix', 'react_native', 'd3js', 'threejs', 'jest', 'vitest', 'zustand', 'mobx', 'rxjs', 'shadcn_ui', 'react_testing_library'],
   typescript: ['angular', 'nestjs', 'typeorm'],
-  java: ['hibernate', 'java_ee', 'java_app_servers', 'junit', 'mockito', 'testng', 'java_build_tools'],
+  // Not Maven or Tomcat: a DevOps or support engineer runs both and may never write Java (real resumes, 26 Dec 2026).
+  java: ['hibernate', 'java_ee', 'junit', 'mockito', 'testng'],
   kotlin: ['jetpack_compose', 'kotlin_coroutines', 'ktor', 'kotlin_multiplatform'],
   swift: ['swiftui'],
   dart: ['flutter'],

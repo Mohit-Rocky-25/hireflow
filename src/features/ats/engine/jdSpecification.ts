@@ -337,6 +337,11 @@ const ALWAYS_GUARDED: ReadonlySet<string> = new Set(['linux_sysadmin']);
 const isDistinctiveName = (m: SkillMention) =>
   !ALWAYS_GUARDED.has(m.skill.id) && !COMMON_SHORT_NAMES.has(m.alias.toLowerCase());
 
+/** "Salesforce.com, Confluence, Sublime Text": as an entry of a list, with its capital, the name is the product. */
+const LISTED_PRODUCTS: ReadonlySet<string> = new Set(['confluence', 'hive', 'impala', 'maven']);
+const isListedProduct = (m: SkillMention, clause: string) =>
+  LISTED_PRODUCTS.has(m.alias.toLowerCase()) && /^[A-Z]/.test(clause.slice(m.start, m.end)) && /[,;|]/.test(clause) && isWholeItem(clause, m.start, m.end);
+
 /** Alias positions by the first letters of the name, so a line is checked against the few names it could hold. */
 const START_LETTERS = 3;
 const ALIASES_BY_START: ReadonlyMap<string, readonly number[]> = (() => {
@@ -526,7 +531,7 @@ function scanClause(
 
   // A stack name or a practice phrase carries its own proof; only a bare name needs the guard.
   const passesGuards = (m: SkillMention) =>
-    (m.ambiguousAccepted || isDistinctiveName(m) || verifyAmbiguityGuard(m.skill, clause)) && (!validate || validate(m.alias, clause, m.skill.id));
+    (m.ambiguousAccepted || isDistinctiveName(m) || isListedProduct(m, clause) || verifyAmbiguityGuard(m.skill, clause)) && (!validate || validate(m.alias, clause, m.skill.id));
 
   const accepted: SkillMention[] = [];
   const deferred: SkillMention[] = [];
@@ -713,7 +718,8 @@ export function groupMentionsByDisjunction(clause: string, allMentions: SkillMen
     if (isOr || isAnd || isComma) {
       run.push(cur);
       if (gapNorm === '/') slashAfter.add(prev);
-      if (gapNorm === ',') commaAfter.add(prev);
+      // A forgotten comma ("jQuery JSP/Servlets") must not turn the whole list into one either/or.
+      if (gapNorm === ',' || (gapNorm === '' && cur.start > prev.end)) commaAfter.add(prev);
       if (isOr && gapNorm !== '/') orAfter.add(prev);
       if (isOr) runHasOr = true;
       if (isAnd) runHasAnd = true;

@@ -37,10 +37,30 @@ function namesReactTheTool(clause: string, start: number, end: number): boolean 
   return clause.slice(start, end) === 'React' && /(?:,|\/|\+|&|\band)\s*$/i.test(before) && /\b(?:html5?|css3?|javascript|typescript|node(?:\.?js)?|next(?:\.?js)?|redux|tailwind|bootstrap|express|mongodb|firebase|vite|java|python)\b/i.test(before);
 }
 
+const FIELD_ALGORITHMS =
+  /\b(?:machine\s+learning|deep\s+learning|ml|ai|nlp|heuristics?|genetic|clustering|classification|regression|supervised|unsupervised|ranking|recommendation|encryption|cryptograph\w*|security|routing|scheduling|control|vision|image\s+processing|signal\s+processing|optimi[sz]ation|consensus|pseudo[\s-]?code|trading|prediction|predictive|forecasting|matching|compression|hashing|detection|tracking|bidding|pricing)\s+$/i;
+
 /** Everyday English or a company name that happens to spell a skill: "React quickly to issues", "Apex Auto Parts". */
 export function isEverydayUse(skillId: string, clause: string, start: number, end: number): boolean {
   const after = clause.slice(end);
   if (isSoftwareSubject(skillId, clause, start, end)) return true;
+  // "Machine learning algorithms", "heuristic algorithms", "routing algorithms": the algorithms of a field, not data structures.
+  if (skillId === 'dsa' && /^algorithms?$/i.test(clause.slice(start, end))) return FIELD_ALGORITHMS.test(clause.slice(0, start));
+  // "Supervised, unsupervised, NLP": a kind of machine learning, not a team.
+  if (skillId === 'people_management' && /^supervis/i.test(clause.slice(start, end))) return /\bun-?supervised\b|\bmachine\s+learning\b|\bml\b/i.test(clause) || /^\s+(?:learning|classification|algorithms?|models?|ml)\b/i.test(after);
+  // IAM is Amazon's name for its access control, and everyone's short form for identity and access management.
+  if (skillId === 'aws' && clause.slice(start, end) === 'IAM') return !/\b(?:aws|amazon|ec2|s3|lambda|vpc|cloudwatch|rds)\b/i.test(clause);
+  // "Send your updated CV to ...": a resume, except where the line is about images or models.
+  if (skillId === 'computer_vision' && clause.slice(start, end) === 'CV') return !/\b(?:nlp|vision|opencv|images?|video|deep\s+learning|machine\s+learning|ml|ai|yolo|cnns?|pytorch|tensorflow|models?)\b/i.test(clause);
+  // SoC is a system on a chip; SOC is a security operations center.
+  if (/^(?:siem_soc|incident_response|cybersecurity)$/.test(skillId) && clause.slice(start, end) === 'SoC') return true;
+  // Runbooks are also what Microsoft System Center and Azure Automation call their scripts.
+  if (skillId === 'incident_management' && /^run\s?books?$/i.test(clause.slice(start, end))) return !/\b(?:incidents?|on-?call|outages?|alerts?|sre|escalat\w*|post-?mortems?)\b/i.test(clause);
+  // "Automation of test cases" is the opposite of testing by hand.
+  if (skillId === 'manual_testing' && /^test\s+(?:cases?|scripts?|scenarios?)$/i.test(clause.slice(start, end))) return /\bautomat(?:ion|ed|ing|e)\s+(?:of\s+)?(?:the\s+)?(?:manual\s+)?$/i.test(clause.slice(0, start));
+  if (skillId === 'supply_chain') return /\bdata\s+$/i.test(clause.slice(0, start));
+  // "Validated using Java Scripting": JavaScript with a space in it.
+  if (skillId === 'java' && /^\s?script(?:s|ing)?\b/i.test(after)) return true;
   if (skillId === 'react') {
     if (namesReactTheTool(clause, start, end)) return false;
     return /^\s+(?:to|quickly|fast|calmly|swiftly|promptly|well|positively|immediately|appropriately|under\s+pressure)\b/i.test(after);

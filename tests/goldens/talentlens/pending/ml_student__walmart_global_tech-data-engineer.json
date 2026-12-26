@@ -1,7 +1,7 @@
 {
   "resumeId": "ml_student",
   "roleId": "walmart_global_tech-data-engineer",
-  "score": 33,
+  "score": 28,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -54,9 +54,9 @@
         "Databases & SQL",
         "AWS"
       ],
-      "beforeScore": 33,
-      "afterScore": 40,
-      "delta": 7
+      "beforeScore": 28,
+      "afterScore": 33,
+      "delta": 5
     }
   ],
   "first3Rewrites": [

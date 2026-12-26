@@ -89,10 +89,12 @@ export function appearsInText(term: string, text: string): boolean {
 }
 
 /** Names the post uses for the company: "At NVIDIA, we", "IDEMIA is", "join Quizlet". */
-function employerNamesIn(lines: TaggedLine[]): Set<string> {
+export function employerNamesIn(lines: TaggedLine[], afterWith = true): Set<string> {
   const out = new Set<string>();
   for (const l of lines) {
-    for (const m of l.text.matchAll(/\b(?:At|at|join|Join|About|with)\s+([A-Z][A-Za-z0-9&]+)\b(?=\s*(?:,|we\b|you\b|is\b|as\b|and\b|$))|\b([A-Z][A-Za-z0-9&]+)\s+(?:is\s+(?:a|an|the|one|looking|seeking|leading|widely|committed)|offers|pride)\b/g)) out.add((m[1] ?? m[2]).toLowerCase());
+    // "Experience with Quillon" names a tool as often as "a career with Quillon" names a company: the caller decides.
+    const text = afterWith ? l.text : l.text.replace(/\bwith\b/g, '-');
+    for (const m of text.matchAll(/\b(?:At|at|join|Join|About|with)\s+([A-Z][A-Za-z0-9&]+)\b(?=\s*(?:,|we\b|you\b|is\b|as\b|and\b|$))|\b([A-Z][A-Za-z0-9&]+)\s+(?:is\s+(?:a|an|the|one|looking|seeking|leading|widely|committed)|offers|pride)\b/g)) out.add((m[1] ?? m[2]).toLowerCase());
   }
   return out;
 }

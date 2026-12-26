@@ -45,7 +45,7 @@ const CASE_OR_CONTEXT_SENSITIVE_ALIASES = new Map<string, string[]>([
   ['swift', ['Swift', 'iOS', 'Xcode', 'SwiftUI', 'Cocoa']],
   ['excel', ['Microsoft Excel', 'MS Excel', 'spreadsheets', 'VBA', 'pivot tables', 'VLOOKUP']],
   ['git', ['Git', 'GitHub', 'GitLab', 'Bitbucket', 'version control']],
-  ['rest', ['REST API', 'RESTful', 'HTTP', 'GraphQL', 'JSON']],
+  ['rest', ['REST API', 'RESTful', 'HTTP', 'GraphQL', 'JSON', 'rest service', 'rest web']],
 ]);
 
 export interface GovernedSkillResolution {

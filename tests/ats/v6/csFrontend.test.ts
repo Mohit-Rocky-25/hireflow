@@ -2,6 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import pairs from '../../fixtures/cs-pack/pairs.frontend.json';
 import { runAtsEngine } from '../../../src/features/ats/engine';
+import { askedName } from '../../../src/features/ats/v6/askedNames';
 import { inputFromReport } from '../../../src/features/suggest/input';
 import { suggestFor } from '../../../src/features/suggest/suggest';
 
@@ -12,8 +13,10 @@ const report = (resume: string, post: string) => {
   if (!res.success || !res.result.v6) throw new Error('engine failed');
   return res.result.v6;
 };
+/** A product matched by its own name (WordPress) still belongs to the entry the answers were written with. */
+const idsOf = (ids: readonly string[]) => ids.flatMap((id) => [id, askedName(id)?.group ?? id]);
 const levelOf = (v6: ReturnType<typeof report>, skills: readonly string[]) =>
-  v6.requirements.filter((r) => r.skillIds.some((s) => skills.includes(s))).map((r) => (r.level === 'contradicted' ? 'missing' : r.level)).sort((a, b) => RANK[b] - RANK[a])[0];
+  v6.requirements.filter((r) => idsOf(r.skillIds).some((s) => skills.includes(s))).map((r) => (r.level === 'contradicted' ? 'missing' : r.level)).sort((a, b) => RANK[b] - RANK[a])[0];
 
 /** A workshop on Angular is read as a list line that also names TypeScript. */
 const KNOWN_MISS = new Set(['Y01 typescript']);

@@ -20,7 +20,27 @@ export const CS_EXTRA_SKILLS: ReadonlySet<string> = new Set([
 export const CS_POST = { minSkills: 3, minSkillsWithTitle: 2, share: 0.75, shareWithTitle: 0.5 } as const;
 
 export const CS_TITLE =
-  /\b(?:software|developer|programmer|sde|sdet|full[\s-]?stack|front[\s-]?end|back[\s-]?end|web|mobile\s+app|android|ios|flutter|react|java|python|\.net|node|devops|sre|site\s+reliability|cloud|platform\s+engineer|data\s+(?:engineer|scientist|analyst)|machine\s+learning|ml\s+engineer|ai\s+engineer|generative\s+ai|cyber|soc\s+analyst|security\s+(?:analyst|engineer)|qa|test(?:er|\s+engineer)|automation\s+engineer|database\s+administrator|it\s+(?:engineer|support))\b/i;
+  /\b(?:software|developer|programmer|sde|sdet|full[\s-]?stack|front[\s-]?end|back[\s-]?end|web|mobile\s+app|android|ios|flutter|react|java|python|\.net|node|devops|sre|site\s+reliability|cloud|platform\s+engineer|data\s+(?:engineer|scientist|analyst)|machine\s+learning|ml\s+engineer|ai\s+engineer|generative\s+ai|cyber|soc\s+analyst|security\s+(?:analyst|engineer)|qa|test(?:er|\s+engineer)|automation\s+engineer|(?:database|system|network|linux|unix|windows|aws|azure)\s+administrator|dba|it\s+(?:engineer|support)|(?:desktop|application|production|technical)\s+support|network\s+engineer|dot\s?net|php|sql|abap|openstack|sharepoint|informatica|etl|mainframe|hadoop|big\s+data|(?:sap|oracle|salesforce|sfdc|servicenow|peoplesoft|siebel|pega|hyperion|tibco|mulesoft|dynamics|liferay)\b[^\n]{0,40}\b(?:consultant|architect|admin|expert|functional|technical|lead|trainee))\b/i;
 
 /** "Embedded Software Engineer" and "Hardware Engineer" are electronics jobs, whatever else the title says. */
 export const NOT_CS_TITLE = /\b(?:embedded|firmware|hardware|vlsi|rtl|fpga|electrical|electronics|mechanical|civil|automotive|plc|marketing|sales|hr|recruit\w*|accountant|teacher|nurse)\b/i;
+
+/**
+ * Words an IT post uses in passing: the recruiter's own trade ("payroll of our client", "recruitment"), and names that
+ * mean something else in IT ("log shipping", "power BI for HVAC"). On a CS post they are never an ask (owner rule: CS only).
+ */
+export const NEVER_ON_CS_POST: ReadonlySet<string> = new Set([
+  'recruitment', 'payroll', 'logistics', 'electrical_design', 'hvac', 'event_management', 'mechanical_maintenance', 'hotel_operations', 'civil_site',
+  'legal_drafting', 'negotiation', 'administration', 'performance_management', 'sales', 'merchandising', 'warehouse_operations', 'manufacturing_production',
+]);
+
+/**
+ * What a job title may ask for by itself. "Java Developer" and "Cloud OpenStack Architect" name the one thing the job is
+ * about, and many Indian posts name it nowhere else. A field of work ("Machine Learning Engineer") is not one skill.
+ */
+export const TITLE_SKILL_CATEGORIES: ReadonlySet<string> = new Set(['languages', 'frontend', 'backend', 'databases', 'mobile', 'cloud_devops']);
+export const NOT_A_TITLE_SKILL: ReadonlySet<string> = new Set([
+  'rest_apis', 'microservices', 'system_design', 'distributed_systems', 'ci_cd', 'sql_optimization', 'dbms_fundamentals', 'monitoring_observability', 'infra_monitoring',
+  'responsive_design', 'web_accessibility', 'web_performance', 'cloud_networking', 'cloud_architecture', 'cloud_security', 'message_queues', 'mobile_architecture', 'data_modeling',
+  'database_design', 'data_warehousing', 'etl', 'etl_pipelines', 'big_data', 'incident_management', 'graphics_programming',
+]);

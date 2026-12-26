@@ -5,6 +5,7 @@
 // under a project, or as a plain list. Sections the resume names clearly keep their meaning.
 // ============================================================
 
+import { PRODUCT_COMPANIES } from '../../../config/productCompanies';
 import { scanSkillMentions } from '../engine/jdSpecification';
 import type { ParsedSection } from '../engine/types';
 
@@ -21,6 +22,10 @@ export interface ReadLine {
   heading?: string;
   sec?: number;
   bullet?: boolean;
+  /** Part of the "Environment: ..." of a job or a project, also when it wraps: its tools were used there. */
+  stack?: boolean;
+  /** The line only says who the employer was ("Oracle - Bengaluru"): the company, not its product. */
+  employer?: boolean;
 }
 
 const WORK_TYPES = new Set(['experience', 'internship', 'internships', 'work', 'employment']);
@@ -82,7 +87,7 @@ export function saysWhatWasDone(line: string): boolean {
 }
 
 /** "I know C, Python", "Knows MS Excel", "Embedded C | 90%": a claim to know, not a use. */
-const KNOWS = /^(?:i\s+)?(?:also\s+)?(?:knows?|can\s+use|familiar\s+with|good\s+(?:at|in|with)|aware\s+of)\b/i;
+const KNOWS = /^i(?:['\u2019]m|\s+am)\s+trained\s+(?:in|on)\b|^(?:i\s+)?(?:also\s+)?(?:knows?|can\s+use|familiar\s+with|good\s+(?:at|in|with)|aware\s+of)\b/i;
 const RATING = /^[|\s]*[^|]{2,30}[|:\s-]+\d{1,3}\s?%\s*\|?$/;
 /** "I take measurement every 15 day": a routine is a job, whatever stands above it. */
 const ROUTINE = /\b(?:every|each)\s+(?:\w+\s+)?(?:day|week|month|shift|morning|evening|night|hour|batch)\b|\b(?:daily|weekly|monthly)\b|\bcompany\s+project\b/i;
@@ -116,13 +121,44 @@ function looksLikeList(line: string): boolean {
 const isShortHeading = (raw: string, line: string) =>
   line.length <= 60 && line.split(/\s+/).length <= 9 && !/[.,;]$/.test(line) && !/^\s*[-*\u2022]/.test(raw) && /^[A-Z][A-Z0-9\s&/'(),.:-]+$/.test(line);
 
+const COMPANY_LINE = /^[A-Z][^:;]{2,70}\b(?:pvt|private\s+limited|ltd|limited|inc|llp)\b/i;
 const PLACE_OF_WORK = /\b(?:weeks?|months?|plant|factory|substation|site|workshop|depot|company|industry|training|works?|mill|refinery|laborator(?:y|ies))\b/i;
 
 /** Inside a job, "Project: Billing portal" is part of that job; only a student's own project is not. */
 const STUDENT_PROJECT = /^(?:my\s+)?(?:final|college|academic|course|degree|diploma|mini|semester|sem\b|b\.?\s?(?:tech|e|sc)\b|m\.?\s?(?:tech|e|sc)\b|mca|bca|thesis|dissertation|personal|practice|own)/i;
 
+/** Bullets of Word and of Indian resume templates too: arrows, ticks, diamonds and the symbol font's own codes. */
+const BULLET_MARKS = /^[\s\-*\u2022\u25aa\u25ab\u25cf\u25cb\u25e6\u00b7\u25a0\u25a1\u25b6\u25b8\u25ba\u25c6\u25c7\u2605\u2606\u2713\u2714\u2756\u2794\u279c\u27a2\u27a4\uf000-\uf0ff+>#^~.]+(?=[^\s])/;
+
+/** "Good knowledge of Core Java", "Extensive experience in Selenium" outside a job: a claim, with nothing said about where. Years make it more. */
+const CLAIMS =
+  /^(?:i\s+)?(?:(?:have|having|has|possess(?:es|ing)?|with|good|strong|sound|extensive(?:ly)?|excellent|proven|hands[\s-]?on|in[\s-]?depth|basic|working|practical|vast|rich|thorough|comprehensive|solid|fair|great|deep|technical)\s+){1,4}(?:knowledge|expertise|experience|exposure|understanding|command|proficiency|familiarity|skills?)\s+(?:in|of|on|with|about|over|using)\b/i;
+const YEARS_SAID = /\b\d+(?:\.\d+)?\s*\+?\s*(?:years?|yrs?|months?)\b/i;
+
 /** Under a project or a job, "Tools: Java" is its stack; "Interests: ..." and "Software: ..." are the resume's own lists. */
-const STACK_LABEL = /^(?:(?:my|key|used|development|working|operating)\s+)?(?:tools?|technolog(?:y|ies)|(?:tech(?:nology)?\s+)?stack|environment|languages?)\b/i;
+const STACK_LABEL = /^(?:(?:my|key|used|development|working|operating|technical|project|hardware\s*(?:\/|and|&)\s*software|software)\s+)?(?:tools?|technolog(?:y|ies)|(?:tech(?:nology)?\s+)?stack|environment|languages?|frameworks?|databases?|(?:front|back)[\s-]?end)\b|^(?:project\s+specific\s+skills?|(?:skills?|software|technical\s+skills?)\s+used|used\s+skills?)\b/i;
+/** The label alone on its line, its tools below: "Technology/Tools used". */
+const STACK_HEAD = /^(?:(?:development|technical|project|key)\s+)?(?:(?:tools?|technolog(?:y|ies)|environment|languages?|platforms?|frameworks?|software)(?:\s*(?:\/|&|and|,)\s*(?:tools?|technolog(?:y|ies)|environment|languages?|platforms?|frameworks?|software))*|tech(?:nology)?\s+stack|skills?\s+used)(?:\s+(?:used|worked\s+on|involved))?\s*:?\s*-?$/i;
+const RUNS_ON = /(?:,|&|\/|\band)\s*$/i;
+/** Lines that open a job or its description again, after a list of skills in the middle of it. */
+const JOB_GOES_ON = /^(?:roles?\s*(?:and|&|\/)\s*responsibilit(?:y|ies)|(?:key\s+)?responsibilit(?:y|ies)|(?:project\s+)?description|project\s*(?:name|title|details|profile|\d+)|client|role|duration|designation|organi[sz]ation|company)\b/i;
+/** "Experience in Oracle Database, SQL queries, SQL*Plus" as a bullet of a job says what the job used. */
+const JOB_EXPERIENCE = /^(?:(?:good|strong|vast|extensive|hands[\s-]?on)\s+)?experience\s+(?:in|with|on|of|using)\b/i;
+
+const EMPLOYERS = new RegExp(`^(?:${PRODUCT_COMPANIES.map((n) => n.replace(/ /g, '\\s?')).join('|')})\\b`, 'i');
+const AFTER_EMPLOYER = /^\s*(?:$|[-\u2013\u2014,|(:]|(?:india|corporation|corp|inc|ltd|limited|pvt|private|labs?|technologies|solutions|systems|software|consulting|financial|global|r\s?&\s?d|idc|gsc)\b)/i;
+const MAX_EMPLOYER_WORDS = 10;
+
+function namesTheEmployer(line: string, before: ReadLine | undefined, after: ReadLine | undefined): boolean {
+  const name = EMPLOYERS.exec(line)?.[0];
+  if (!name || line.split(/\s+/).length > MAX_EMPLOYER_WORDS || !AFTER_EMPLOYER.test(line.slice(name.length)) || saysWhatWasDone(line)) return false;
+  // "Oracle, MySQL, Linux" is a list of tools.
+  if (/^\s*[,|/]/.test(line.slice(name.length)) && scanSkillMentions(line.slice(name.length)).length > 0) return false;
+  const dated = (t: string) => MONTHS_SPAN.test(t) || SPAN_OF_TIME.test(t) || DATED_SPAN.test(t);
+  const title = (l: ReadLine | undefined) => !!l && l.line.split(/\s+/).length <= 9 && JOB_TITLE.test(l.line) && !/[.;]$/.test(l.line);
+  return dated(line) || (!!after && after.line.split(/\s+/).length <= 9 && dated(after.line)) || title(before) || (title(after) && !!before && dated(before.line));
+}
+
 
 /** Two thousand words with no line break: longer than any resume, so the rest is not read over and over. */
 const MAX_LINE = 12_000;
@@ -147,12 +183,33 @@ function readLines(sections: ParsedSection[]): ReadLine[] {
     let now: LineKind = named;
     /** What the block so far has been about, in a section that does not say. */
     let run: LineKind = 'listed';
+    /** Inside the tools of a job or a project that go on over the next line. */
+    let stack = false;
+    let headed = false;
+    const holdsJobs = WORK_TYPES.has(sec.type) || sec.type === 'projects' || sec.type === 'project';
     for (const raw of (sec.content || '').split(/\r?\n/)) {
-      const numbered = /^\s*(?:\(?\d{1,2}[.)]|[-*\u2022\u25aa\u25cf\u25e6\u00b7])\s/.test(raw);
-      const line = raw.replace(/^[\s\-*\u2022\u25aa\u25cf\u25e6+>#^~.]+(?=[^\s])/, '').trim().slice(0, MAX_LINE);
+      const numbered = /^\s*(?:\(?\d{1,2}[.)]|[-*\u2022\u25aa\u25cf\u25e6\u00b7\u25ba\u25b6\u2756\u2794\u27a2\u27a4\u2713\u2714\u25a0\u25a1\u25c6\u25c7\uf0a7\uf0b7\uf0d8\uf0fc])\s/.test(raw);
+      const line = raw.replace(BULLET_MARKS, '').trim().slice(0, MAX_LINE);
       if (line.length < 2) continue;
-      const push = (kind: LineKind) => out.push({ line, section: sec.type, kind, heading: sec.rawTitle, sec: secIndex, ...(numbered ? { bullet: true } : {}) });
+      const push = (kind: LineKind, more: Partial<ReadLine> = {}) => out.push({ line, section: sec.type, kind, heading: sec.rawTitle, sec: secIndex, ...(numbered ? { bullet: true } : {}), ...more });
       const alone = !/[:|]\s*\S/.test(line);
+
+      if (holdsJobs) {
+        if (now === 'listed' && (JOB_GOES_ON.test(line) || ((MONTHS_SPAN.test(line) || DATED_SPAN.test(line)) && !DEGREE.test(line)))) now = named;
+        if (now !== 'listed') {
+          if (STACK_HEAD.test(line)) { stack = headed = true; push(now); continue; }
+          if (stack && (!numbered || headed) && !JOB_GOES_ON.test(line) && !LIST_LABEL.test(line) && (looksLikeList(line) || line.split(/\s+/).length <= 3) && !JOB_TITLE.test(line)) {
+            // Under a heading every bullet is one more tool; a wrapped line ends where its commas do.
+            stack = headed ? numbered || RUNS_ON.test(line) : RUNS_ON.test(line);
+            headed &&= stack;
+            push(now, { stack: true });
+            continue;
+          }
+          headed = false;
+          stack = STACK_LABEL.test(line) && RUNS_ON.test(line);
+          if (named === 'work' && JOB_EXPERIENCE.test(line)) { push(now); continue; }
+        }
+      }
 
       if (KNOWS.test(line) || (RATING.test(line) && !PAST_ACTION.test(line))) { push('listed'); continue; }
       if (LIST_LABEL.test(line)) {
@@ -213,7 +270,15 @@ function readLines(sections: ParsedSection[]): ReadLine[] {
         push('listed');
         continue;
       }
+      // A company under a job title opens that job, even where the export put it under Skills or Additional information.
+      if (titleAbove && !/[,:;|]/.test(out[out.length - 1].line) && COMPANY_LINE.test(line) && line.split(/\s+/).length <= 10 && !student) {
+        now = 'work';
+        push('work');
+        continue;
+      }
+      if (CLAIMS.test(line) && !YEARS_SAID.test(line) && now !== 'work') { push('listed'); continue; }
       if (DEGREE.test(line) && !saysWhatWasDone(line.replace(/^[^,:]*[,:]/, ''))) { push('listed'); continue; }
+      if (now === 'work' && /^technolog(?:y|ies)\s+used\b/i.test(line)) { push(now); continue; }
       if (NOT_DONE.test(line) || looksLikeList(line)) { push('listed'); continue; }
       if (ROUTINE.test(line) && !isSkills && saysWhatWasDone(line)) { run = 'work'; push('work'); continue; }
       if (now !== 'listed') { push(now); continue; }
@@ -229,6 +294,10 @@ function readLines(sections: ParsedSection[]): ReadLine[] {
       if (loose && numbered && words >= 10) run = looseWork ? 'work' : 'project';
       push(words >= 5 ? run : 'listed');
     }
+  });
+  out.forEach((l, i) => {
+    const beside = (o: ReadLine | undefined) => (o && o.sec === l.sec ? o : undefined);
+    if (l.kind === 'work' && namesTheEmployer(l.line, beside(out[i - 1]), beside(out[i + 1]))) l.employer = true;
   });
   return numberProjects(out);
 }

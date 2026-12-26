@@ -3,6 +3,7 @@ import data from '../fixtures/resume-variety/cases.json';
 import { runAtsEngine } from '../../src/features/ats/engine';
 import { quickSummaryFromV6 } from '../../src/pages/tools/resumeReportModel';
 import { SKILL_BY_ID } from '../../src/features/ats/knowledge/taxonomy';
+import { askedName } from '../../src/features/ats/v6/askedNames';
 import { repairBrokenLines } from '../../src/features/ats/engine/lineRepair';
 
 type Row = { skillIds: string[]; label: string; options?: string[]; level: string; resumeQuote: string | null };
@@ -16,7 +17,7 @@ const report = (text: string, jd: string) => {
 const find = (rows: Row[], key: string) =>
   rows.find((r) =>
     key.toLowerCase().split('|').some((k) =>
-      EXACT.has(k) ? r.label.toLowerCase() === k : [r.label, ...(r.options ?? []), ...r.skillIds.map((id) => SKILL_BY_ID.get(id)?.canonical ?? '')].join(' ').toLowerCase().includes(k)
+      EXACT.has(k) ? r.label.toLowerCase() === k : [r.label, ...(r.options ?? []), ...r.skillIds.map((id) => SKILL_BY_ID.get(id)?.canonical ?? SKILL_BY_ID.get(askedName(id)?.group ?? '')?.canonical ?? '')].join(' ').toLowerCase().includes(k)
     )
   );
 const flat = (t: string) => t.toLowerCase().replace(/[^a-z0-9%+#.]+/g, ' ').trim();

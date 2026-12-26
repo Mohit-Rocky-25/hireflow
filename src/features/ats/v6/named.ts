@@ -8,12 +8,13 @@
 // ============================================================
 
 import { provenBy, USED_THROUGH } from '../../../config/impliedSkills';
-import { scanSkillMentions } from '../engine/jdSpecification';
 import { SKILL_BY_ID } from '../knowledge/taxonomy';
 import { SHOWN_BY } from '../knowledge/taxonomy/engineeringPack';
+import { askedName, namesOf } from './askedNames';
 import { bestClueLine, CLUES_WHEN_UNNAMED } from './clues';
 import { usedThoughOnlyListed } from './corroborate';
 import { isNotUsageOf, levelOfMention, LEVEL_RANK, sentencesOf, type DirectMention, type LevelResult } from './levels';
+import { saysWhatWasDone } from './lineContext';
 import type { EvidenceLevel } from './types';
 
 /** Says the person has not done it. Being on the way to learn it is a different thing. */
@@ -32,6 +33,8 @@ export const LEARNING_LABEL =
 /** "Full Stack Python training at Naresh Tech (ongoing) - Django, React". */
 const ONGOING_COURSE = /\b(?:courses?|trainings?|certifications?|bootcamp|classes)\b[^.;]{0,80}\(?\b(?:ongoing|in\s+progress|pursuing|not\s+(?:yet\s+)?(?:finished|completed?))\b|\b(?:pursuing|ongoing)\s+(?:\w+\s+){0,4}(?:course|training|certification|bootcamp)\b/i;
 
+const ATTENDED = /\b(?:attended|participated\s+in|undergone|underwent|completed)\b[^.;]{0,60}\b(?:workshop|seminar|webinar|training|course|session|boot\s?camp|programme?)\b/i;
+
 type Stance = 'claims' | 'learning' | 'denied';
 
 /** "Flutter (one course, not used at work)": known, only not on a job. */
@@ -45,13 +48,14 @@ export function stanceOf(ids: ReadonlySet<string>, m: DirectMention): Stance {
   const opens = /^(?:currently\s+|now\s+|also\s+)?(?:learning|studying|exploring)\s+(?!to\b|platform|management)/i.test(m.line);
   if (opens) return 'learning';
   // Only the sentences that name the skill speak for it.
-  const own = sentencesOf(m.line).filter((t) => scanSkillMentions(t, undefined, { keepBrandTails: true }).some((x) => ids.has(x.skill.id)));
+  const own = sentencesOf(m.line).filter((t) => namesOf(t, ids).length > 0);
   if (own.length > 0 && own.every((t) => ONLY_SEEN.test(t) || (NOT_USED.test(t) && isNotUsageOf(ids, t)))) return 'denied';
   if (own.length > 0 && own.every((t) => WANTS.test(t))) return 'learning';
   if (!isNotUsageOf(ids, m.line)) return 'claims';
   const sentence = m.line.split(/(?<=[a-z0-9)][.;!?])\s+/i).find((t) => DENIED.test(t));
   if (sentence) return 'denied';
-  return LEARNING.test(m.line) ? 'learning' : 'denied';
+  // "Attended a one-day workshop on Java" says neither that it was used nor that it was not.
+  return LEARNING.test(m.line) || ATTENDED.test(m.line) ? 'learning' : 'denied';
 }
 
 interface Named {
@@ -64,7 +68,10 @@ const better = (a: Named, b: Named | null): boolean => {
   const step = LEVEL_RANK[a.level] - LEVEL_RANK[b.level];
   if (step !== 0) return step > 0;
   const proof = (a.mention.proof ?? 1) - (b.mention.proof ?? 1);
-  return proof > 0 || (proof === 0 && (a.mention.depth ?? 0) > (b.mention.depth ?? 0));
+  if (proof !== 0) return proof > 0;
+  const depth = (a.mention.depth ?? 0) - (b.mention.depth ?? 0);
+  // Of two equal lines, the one that tells what was done is the better proof to show ("ASHA RAO (.Net Developer)" is not).
+  return depth > 0 || (depth === 0 && saysWhatWasDone(a.mention.line) && !saysWhatWasDone(b.mention.line));
 };
 
 /**
@@ -127,6 +134,6 @@ function nameItHere(ids: readonly string[], index: ReadonlyMap<string, DirectMen
   const shown = listed ? usedThoughOnlyListed(ids, index) : null;
   const told = shown ? shown.mention : listed ? null : bestClueLine(ids, doneLines, CLUES_WHEN_UNNAMED);
   if (!told || (!shown && isNotUsageOf(new Set(ids), told.line))) return [];
-  const name = shown ? SKILL_BY_ID.get(shown.id)?.canonical : label;
+  const name = shown ? (SKILL_BY_ID.get(shown.id)?.canonical ?? askedName(shown.id)?.label) : label;
   return name ? [{ kind: 'implied', text: `If you used ${name} here, name it in the line: "${short(told.line)}"` }] : [];
 }
