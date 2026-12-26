@@ -26,6 +26,14 @@ export const CLOUD_DEVOPS_INFRA: TaxonomySkill[] = [
     weight: 5,
   },
   {
+    id: 'azure_devops',
+    canonical: 'Azure DevOps',
+    category: 'cloud_devops',
+    aliases: ['Azure DevOps', 'Azure Boards', 'Azure Repos'],
+    substitutes: [{ id: 'jenkins', similarity: 0.6 }, { id: 'github_actions', similarity: 0.6 }],
+    weight: 4,
+  },
+  {
     id: 'docker',
     canonical: 'Docker',
     category: 'cloud_devops',

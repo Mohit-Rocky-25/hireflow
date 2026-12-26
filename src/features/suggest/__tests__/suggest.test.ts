@@ -32,8 +32,8 @@ describe('suggestions follow the job post', () => {
   it('two different posts give one person different projects, courses and open source', () => {
     const a = suggestFor(backend(JAVA));
     const b = suggestFor(dataPost(JAVA));
-    expect(a.projects).toHaveLength(3);
-    expect(b.projects).toHaveLength(3);
+    // A student gets fewer than three when fewer are within reach (26 Dec 2026).
+    for (const s of [a, b]) expect(s.projects.length).toBeGreaterThanOrEqual(2);
     expect(a.projects.map((p) => p.brief.id).filter((x) => b.projects.some((p) => p.brief.id === x))).toEqual([]);
     expect(a.openSource.map((o) => o.project.id)).not.toEqual(b.openSource.map((o) => o.project.id));
     expect(a.certificates.map((c) => c.record.id)).not.toEqual(b.certificates.map((c) => c.record.id));

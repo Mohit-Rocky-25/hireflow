@@ -8309,12 +8309,8 @@
             ],
             "resources": [
               {
-                "title": "Linux Journey",
-                "url": "https://linuxjourney.com/"
-              },
-              {
-                "title": "GNU Bash manual",
-                "url": "https://www.gnu.org/software/bash/manual/"
+                "title": "MIT Missing Semester (free)",
+                "url": "https://missing.csail.mit.edu/"
               },
               {
                 "title": "Certificate: Linux Foundation Certified System Administrator (LFCS)",
@@ -8736,12 +8732,8 @@
               ],
               "resources": [
                 {
-                  "title": "Linux Journey",
-                  "url": "https://linuxjourney.com/"
-                },
-                {
-                  "title": "GNU Bash manual",
-                  "url": "https://www.gnu.org/software/bash/manual/"
+                  "title": "MIT Missing Semester (free)",
+                  "url": "https://missing.csail.mit.edu/"
                 },
                 {
                   "title": "Certificate: Linux Foundation Certified System Administrator (LFCS)",
@@ -9518,12 +9510,8 @@
               ],
               "resources": [
                 {
-                  "title": "Linux Journey",
-                  "url": "https://linuxjourney.com/"
-                },
-                {
-                  "title": "GNU Bash manual",
-                  "url": "https://www.gnu.org/software/bash/manual/"
+                  "title": "MIT Missing Semester (free)",
+                  "url": "https://missing.csail.mit.edu/"
                 },
                 {
                   "title": "Certificate: Linux Foundation Certified System Administrator (LFCS)",
@@ -9945,12 +9933,8 @@
                 ],
                 "resources": [
                   {
-                    "title": "Linux Journey",
-                    "url": "https://linuxjourney.com/"
-                  },
-                  {
-                    "title": "GNU Bash manual",
-                    "url": "https://www.gnu.org/software/bash/manual/"
+                    "title": "MIT Missing Semester (free)",
+                    "url": "https://missing.csail.mit.edu/"
                   },
                   {
                     "title": "Certificate: Linux Foundation Certified System Administrator (LFCS)",
@@ -18741,7 +18725,7 @@
             "category": "languages",
             "stage": "foundation",
             "priority": 3,
-            "whyItMatters": "You list CSS3, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Front-end roles check that you can lay out a responsive page without fighting the CSS.",
+            "whyItMatters": "You list CSS3, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. CSS is where frontend tests are often lost: layout, spacing and screens of every size.",
             "steps": [
               {
                 "stepNumber": 1,
@@ -18751,25 +18735,25 @@
               {
                 "stepNumber": 2,
                 "title": "If you have not used it yet",
-                "action": "Rebuild a page from a site you like with Flexbox and Grid, make it work on phone and desktop, and use CSS variables for colours and spacing."
+                "action": "Rebuild one page. Pick a public page you like and rebuild its layout with your own words and pictures, without a framework. Done when: It holds from a small phone to a wide screen with no sideways scroll."
               },
               {
                 "stepNumber": 3,
                 "title": "Add it to your resume",
-                "action": "Built responsive layouts for [pages] with [Flexbox, Grid], [result, only if measured]"
+                "action": "Built the layout for [page or app] in CSS grid and flexbox, working from [smallest] to [largest] screens"
               }
             ],
             "miniProject": {
               "title": "CSS3 Verification Project",
               "acceptanceCriteria": [
-                "The page online and screenshots at two screen sizes.",
-                "A bullet on your resume that names CSS3 and says what you did with it."
+                "The live page.",
+                "Screenshots at three widths."
               ]
             },
-            "exampleBullet": "Built responsive layouts for [pages] with [Flexbox, Grid], [result, only if measured]",
+            "exampleBullet": "Built the layout for [page or app] in CSS grid and flexbox, working from [smallest] to [largest] screens",
             "evidenceOfDone": [
-              "The page online and screenshots at two screen sizes.",
-              "A bullet on your resume that names CSS3 and says what you did with it."
+              "The live page.",
+              "Screenshots at three widths."
             ],
             "estimatedHours": 15,
             "resources": [
@@ -18823,7 +18807,7 @@
             "category": "frontend",
             "stage": "core role skills",
             "priority": 5,
-            "whyItMatters": "You list React, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Declarative component architecture drives modern user interfaces across top product organizations.",
+            "whyItMatters": "You list React, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. React is the most asked frontend skill, and interviews go to state, effects and why a screen renders again.",
             "steps": [
               {
                 "stepNumber": 1,
@@ -18833,27 +18817,25 @@
               {
                 "stepNumber": 2,
                 "title": "If you have not used it yet",
-                "action": "Build a high-performance responsive web dashboard featuring optimistic UI updates and custom hooks."
+                "action": "Canteen menu board. A React page that loads the menu from a file or API, filters veg and price, and keeps the chosen filters in the web address. Done when: A shared link opens with the same filters, and slow, empty and failed loads each show their own message."
               },
               {
                 "stepNumber": 3,
                 "title": "Add it to your resume",
-                "action": "Detail interactive component libraries developed, bundle optimization, and client-side rendering speedups."
+                "action": "Built [screen or app] in React where [who] can [do what], [result, only if measured]"
               }
             ],
             "miniProject": {
               "title": "React Verification Project",
               "acceptanceCriteria": [
-                "Responsive web application deployed live on Vercel or Netlify with high Lighthouse score.",
-                "Modular component hierarchy isolating stateful logic into reusable custom hooks.",
-                "Demonstrated memoization preventing redundant component re-renders."
+                "A live link and its code.",
+                "A short note on one render or state bug you fixed."
               ]
             },
-            "exampleBullet": "[What you did] with React in project \"Distributed KV Store\" [how you used it], [result: e.g. [X%] or [N] items, only if measured]",
+            "exampleBullet": "Built [screen or app] in React where [who] can [do what], [result, only if measured]",
             "evidenceOfDone": [
-              "Responsive web application deployed live on Vercel or Netlify with high Lighthouse score.",
-              "Modular component hierarchy isolating stateful logic into reusable custom hooks.",
-              "Demonstrated memoization preventing redundant component re-renders."
+              "A live link and its code.",
+              "A short note on one render or state bug you fixed."
             ],
             "estimatedHours": 15,
             "resources": [
@@ -18866,35 +18848,40 @@
             "category": "frontend",
             "stage": "core role skills",
             "priority": 6,
-            "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) screens look for a working interface you built with Accessibility, not the name in a skills list.",
+            "whyItMatters": "Public and global products must work for people who use a keyboard or a screen reader, and few freshers can show it.",
             "steps": [
               {
                 "stepNumber": 1,
                 "title": "Learn",
-                "action": "Learn Accessibility: core ideas, state and data flow, API calls with loading and error states, responsive layout and accessibility."
+                "action": "Learn in this order: Structure, labels and focus; Colour contrast and motion; Using your page by keyboard and screen reader; The rules behind it."
               },
               {
                 "stepNumber": 2,
                 "title": "Build proof",
-                "action": "Build a small app with Accessibility that uses real data from a public API, handles loading and error states, works on mobile, and is deployed on a free host (Vercel, Netlify or GitHub Pages)."
+                "action": "Fix one public form. Check a form with a keyboard and a screen reader, list what blocks people, and build a version that works. Done when: You can complete it without a mouse, and the README lists each problem and fix."
               },
               {
                 "stepNumber": 3,
+                "title": "Go further",
+                "action": "Accessible menu and dialog. Build a menu, a dialog and tabs that behave as the web standards describe. Done when: Focus goes in, stays in and comes back, shown in a short recording with a screen reader. Certificate: None is needed for a developer role. Open source: a11yproject/a11yproject.com. Written for newcomers; add or correct a short article or checklist item."
+              },
+              {
+                "stepNumber": 4,
                 "title": "Add it to your resume",
-                "action": "Built [what] with Accessibility [how: key feature], [result: e.g. [N] users or [X%] faster load, only if measured]"
+                "action": "Fixed [N] accessibility problems on [page], so it works by keyboard and screen reader"
               }
             ],
             "miniProject": {
               "title": "Accessibility Verification Project",
               "acceptanceCriteria": [
-                "Live link and public repository with a README and screenshots.",
-                "A Lighthouse or accessibility report you can show."
+                "The list of problems and fixes.",
+                "A recording of the page used without a mouse."
               ]
             },
-            "exampleBullet": "Built [what] with Accessibility [how: key feature], [result: e.g. [N] users or [X%] faster load, only if measured]",
+            "exampleBullet": "Fixed [N] accessibility problems on [page], so it works by keyboard and screen reader",
             "evidenceOfDone": [
-              "Live link and public repository with a README and screenshots.",
-              "A Lighthouse or accessibility report you can show."
+              "The list of problems and fixes.",
+              "A recording of the page used without a mouse."
             ],
             "estimatedHours": 15,
             "resources": [
@@ -19035,7 +19022,7 @@
             "category": "frontend",
             "stage": "core role skills",
             "priority": 10,
-            "whyItMatters": "You list Tailwind CSS, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) screens look for a working interface you built with Tailwind CSS, not the name in a skills list.",
+            "whyItMatters": "You list Tailwind CSS, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Many React and Next.js teams style with Tailwind, so posts name it next to them.",
             "steps": [
               {
                 "stepNumber": 1,
@@ -19045,25 +19032,25 @@
               {
                 "stepNumber": 2,
                 "title": "If you have not used it yet",
-                "action": "Build a small app with Tailwind CSS that uses real data from a public API, handles loading and error states, works on mobile, and is deployed on a free host (Vercel, Netlify or GitHub Pages)."
+                "action": "Club landing page. A one-page site for a college club with your own colours, not the default look. Done when: It works on a phone, and no class list is copied more than twice."
               },
               {
                 "stepNumber": 3,
                 "title": "Add it to your resume",
-                "action": "Built [what] with Tailwind CSS [how: key feature], [result: e.g. [N] users or [X%] faster load, only if measured]"
+                "action": "Styled [project] with Tailwind CSS, with a shared theme for [N] screens"
               }
             ],
             "miniProject": {
               "title": "Tailwind CSS Verification Project",
               "acceptanceCriteria": [
-                "Live link and public repository with a README and screenshots.",
-                "A Lighthouse or accessibility report you can show."
+                "The live page.",
+                "The theme file."
               ]
             },
-            "exampleBullet": "Built [what] with Tailwind CSS [how: key feature], [result: e.g. [N] users or [X%] faster load, only if measured]",
+            "exampleBullet": "Styled [project] with Tailwind CSS, with a shared theme for [N] screens",
             "evidenceOfDone": [
-              "Live link and public repository with a README and screenshots.",
-              "A Lighthouse or accessibility report you can show."
+              "The live page.",
+              "The theme file."
             ],
             "estimatedHours": 15,
             "resources": [
@@ -19076,35 +19063,40 @@
             "category": "frontend",
             "stage": "core role skills",
             "priority": 11,
-            "whyItMatters": "Frontend teams check that you test components the way a user uses them: by role and text, not by implementation details.",
+            "whyItMatters": "React teams test screens the way a person uses them, and this is the usual tool.",
             "steps": [
               {
                 "stepNumber": 1,
                 "title": "Learn",
-                "action": "Learn React Testing Library queries, user-event, async assertions and mocking the network with MSW."
+                "action": "Learn in this order: Finding things by role and label; Typing, clicking and waiting; Faking the server, not the component."
               },
               {
                 "stepNumber": 2,
                 "title": "Build proof",
-                "action": "Write Testing Library tests for one form and one data-loading screen in your app: the happy path, a validation error and a failed API call (mocked with MSW), running in CI."
+                "action": "Test a sign-up form. Cover wrong email, slow server and success from the point of view of a user. Done when: The tests still pass after you rename every class and component."
               },
               {
                 "stepNumber": 3,
+                "title": "Go further",
+                "action": "Test a list with paging. Cover empty, loading, failed and full lists. Done when: Each state has a test that fails when you remove that state. Certificate: None is needed. Open source: testing-library/testing-library-docs. The documentation takes small fixes and examples."
+              },
+              {
+                "stepNumber": 4,
                 "title": "Add it to your resume",
-                "action": "Tested [components] with React Testing Library and Jest, covering [cases], [result, only if measured]"
+                "action": "Tested [screens] of [app] with React Testing Library, covering [empty, failed, slow] states"
               }
             ],
             "miniProject": {
               "title": "Testing Library Verification Project",
               "acceptanceCriteria": [
-                "The test files and a passing CI run.",
-                "A bullet on your resume that names Testing Library and says what you did with it."
+                "The test files.",
+                "A run on GitHub."
               ]
             },
-            "exampleBullet": "Tested [components] with React Testing Library and Jest, covering [cases], [result, only if measured]",
+            "exampleBullet": "Tested [screens] of [app] with React Testing Library, covering [empty, failed, slow] states",
             "evidenceOfDone": [
-              "The test files and a passing CI run.",
-              "A bullet on your resume that names Testing Library and says what you did with it."
+              "The test files.",
+              "A run on GitHub."
             ],
             "estimatedHours": 15,
             "resources": [
@@ -19117,35 +19109,40 @@
             "category": "frontend",
             "stage": "core role skills",
             "priority": 12,
-            "whyItMatters": "Teams on Zustand look for small, typed stores and selectors that avoid needless re-renders; if you know Redux, say how it carries over.",
+            "whyItMatters": "Newer React projects pick Zustand when Redux feels too heavy.",
             "steps": [
               {
                 "stepNumber": 1,
                 "title": "Learn",
-                "action": "Learn Zustand stores, selectors and middleware, and how they map to what you know from Redux."
+                "action": "Learn in this order: A store and selectors; Saving to the browser; Testing a store without a screen."
               },
               {
                 "stepNumber": 2,
                 "title": "Build proof",
-                "action": "Rewrite one Redux slice of a project as a Zustand store with persist middleware, and note what got simpler and what you had to add."
+                "action": "Quiz with a shared timer. Questions, score and timer in one store, read by separate parts of the page. Done when: Only the timer renders again on each tick, shown with the React profiler."
               },
               {
                 "stepNumber": 3,
+                "title": "Go further",
+                "action": "Offline drafts. A notes store saved in the browser, with a version so old saved data still opens. Done when: Data saved by the old version opens in the new one. Certificate: None is needed. Open source: pmndrs/zustand. A small codebase; read it, then improve an example or the docs."
+              },
+              {
+                "stepNumber": 4,
                 "title": "Add it to your resume",
-                "action": "Built [feature] state with Zustand [how: selectors, persist], [result, only if measured]"
+                "action": "Built the shared state of [app] with Zustand for [N] screens"
               }
             ],
             "miniProject": {
               "title": "Zustand Verification Project",
               "acceptanceCriteria": [
-                "The repository with the store and the before-and-after note.",
-                "A bullet on your resume that names Zustand and says what you did with it."
+                "The store with tests.",
+                "A profiler picture of what renders."
               ]
             },
-            "exampleBullet": "Built [feature] state with Zustand [how: selectors, persist], [result, only if measured]",
+            "exampleBullet": "Built the shared state of [app] with Zustand for [N] screens",
             "evidenceOfDone": [
-              "The repository with the store and the before-and-after note.",
-              "A bullet on your resume that names Zustand and says what you did with it."
+              "The store with tests.",
+              "A profiler picture of what renders."
             ],
             "estimatedHours": 15,
             "resources": [
@@ -19520,46 +19517,56 @@
             "required": "must",
             "status": "missing",
             "weight": 4,
-            "whyItMatters": "Frontend teams check that you test components the way a user uses them: by role and text, not by implementation details.",
-            "orderRationale": "Required in this job post.",
-            "prerequisitesNeeded": [],
+            "whyItMatters": "React teams test screens the way a person uses them, and this is the usual tool.",
+            "orderRationale": "Builds on React, Jest.",
+            "prerequisitesNeeded": [
+              "react",
+              "jest"
+            ],
             "unlocksSkills": [],
             "steps": [
               {
                 "stepNumber": 1,
                 "title": "Learn",
-                "action": "Learn React Testing Library queries, user-event, async assertions and mocking the network with MSW."
+                "action": "Learn in this order: Finding things by role and label; Typing, clicking and waiting; Faking the server, not the component."
               },
               {
                 "stepNumber": 2,
                 "title": "Build proof",
-                "action": "Write Testing Library tests for one form and one data-loading screen in your app: the happy path, a validation error and a failed API call (mocked with MSW), running in CI."
+                "action": "Test a sign-up form. Cover wrong email, slow server and success from the point of view of a user. Done when: The tests still pass after you rename every class and component."
               },
               {
                 "stepNumber": 3,
+                "title": "Go further",
+                "action": "Test a list with paging. Cover empty, loading, failed and full lists. Done when: Each state has a test that fails when you remove that state. Certificate: None is needed. Open source: testing-library/testing-library-docs. The documentation takes small fixes and examples."
+              },
+              {
+                "stepNumber": 4,
                 "title": "Add it to your resume",
-                "action": "Tested [components] with React Testing Library and Jest, covering [cases], [result, only if measured]"
+                "action": "Tested [screens] of [app] with React Testing Library, covering [empty, failed, slow] states"
               }
             ],
-            "exampleBullet": "[What you did] with Testing Library for [the place, people or amount], checked with [a test, a review or a friend trying it]",
+            "exampleBullet": "Tested [screens] of [app] with React Testing Library, covering [empty, failed, slow] states",
             "evidenceOfDone": [
-              "The test files and a passing CI run.",
-              "A bullet on your resume that names Testing Library and says what you did with it."
+              "The test files.",
+              "A run on GitHub."
             ],
             "topics": [
-              "Rendering a component and querying by role, label and text",
-              "User events with user-event",
-              "Waiting for async UI with findBy and waitFor",
-              "Mocking API calls with MSW",
-              "What not to test"
+              "Finding things by role and label",
+              "Typing, clicking and waiting",
+              "Faking the server, not the component"
             ],
             "resources": [
               {
-                "title": "Testing Library: React docs",
+                "title": "React Testing Library",
                 "url": "https://testing-library.com/docs/react-testing-library/intro/"
+              },
+              {
+                "title": "Open source: testing-library/testing-library-docs",
+                "url": "https://github.com/testing-library/testing-library-docs"
               }
             ],
-            "effort": "Small"
+            "effort": "Medium"
           },
           {
             "skillId": "accessibility",
@@ -19570,43 +19577,58 @@
             "required": "must",
             "status": "missing",
             "weight": 4,
-            "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) screens look for a working interface you built with Accessibility, not the name in a skills list.",
-            "orderRationale": "Part of the duties in this job post.",
-            "prerequisitesNeeded": [],
+            "whyItMatters": "Public and global products must work for people who use a keyboard or a screen reader, and few freshers can show it.",
+            "orderRationale": "Builds on HTML, CSS3.",
+            "prerequisitesNeeded": [
+              "html",
+              "css"
+            ],
             "unlocksSkills": [],
             "steps": [
               {
                 "stepNumber": 1,
                 "title": "Learn",
-                "action": "Learn Accessibility: core ideas, state and data flow, API calls with loading and error states, responsive layout and accessibility."
+                "action": "Learn in this order: Structure, labels and focus; Colour contrast and motion; Using your page by keyboard and screen reader; The rules behind it."
               },
               {
                 "stepNumber": 2,
                 "title": "Build proof",
-                "action": "Build a small app with Accessibility that uses real data from a public API, handles loading and error states, works on mobile, and is deployed on a free host (Vercel, Netlify or GitHub Pages)."
+                "action": "Fix one public form. Check a form with a keyboard and a screen reader, list what blocks people, and build a version that works. Done when: You can complete it without a mouse, and the README lists each problem and fix."
               },
               {
                 "stepNumber": 3,
+                "title": "Go further",
+                "action": "Accessible menu and dialog. Build a menu, a dialog and tabs that behave as the web standards describe. Done when: Focus goes in, stays in and comes back, shown in a short recording with a screen reader. Certificate: None is needed for a developer role. Open source: a11yproject/a11yproject.com. Written for newcomers; add or correct a short article or checklist item."
+              },
+              {
+                "stepNumber": 4,
                 "title": "Add it to your resume",
-                "action": "Built [what] with Accessibility [how: key feature], [result: e.g. [N] users or [X%] faster load, only if measured]"
+                "action": "Fixed [N] accessibility problems on [page], so it works by keyboard and screen reader"
               }
             ],
-            "exampleBullet": "[What you did] with Accessibility for [the place, people or amount], checked with [a test, a review or a friend trying it]",
+            "exampleBullet": "Fixed [N] accessibility problems on [page], so it works by keyboard and screen reader",
             "evidenceOfDone": [
-              "Live link and public repository with a README and screenshots.",
-              "A Lighthouse or accessibility report you can show."
+              "The list of problems and fixes.",
+              "A recording of the page used without a mouse."
             ],
             "topics": [
-              "Core ideas and syntax of Accessibility",
-              "State and data flow between components",
-              "Fetching API data with loading and error states",
-              "Responsive layout and basic accessibility",
-              "Testing one component"
+              "Structure, labels and focus",
+              "Colour contrast and motion",
+              "Using your page by keyboard and screen reader",
+              "The rules behind it"
             ],
             "resources": [
               {
                 "title": "web.dev: Learn Accessibility",
                 "url": "https://web.dev/learn/accessibility"
+              },
+              {
+                "title": "WCAG 2.2 quick reference",
+                "url": "https://www.w3.org/WAI/WCAG22/quickref/"
+              },
+              {
+                "title": "Open source: a11yproject/a11yproject.com",
+                "url": "https://github.com/a11yproject/a11yproject.com"
               }
             ],
             "effort": "Medium"
@@ -19665,46 +19687,55 @@
             "required": "must",
             "status": "missing",
             "weight": 4,
-            "whyItMatters": "Teams on Zustand look for small, typed stores and selectors that avoid needless re-renders; if you know Redux, say how it carries over.",
-            "orderRationale": "Part of the duties in this job post.",
-            "prerequisitesNeeded": [],
+            "whyItMatters": "Newer React projects pick Zustand when Redux feels too heavy.",
+            "orderRationale": "Builds on React.",
+            "prerequisitesNeeded": [
+              "react"
+            ],
             "unlocksSkills": [],
             "steps": [
               {
                 "stepNumber": 1,
                 "title": "Learn",
-                "action": "Learn Zustand stores, selectors and middleware, and how they map to what you know from Redux."
+                "action": "Learn in this order: A store and selectors; Saving to the browser; Testing a store without a screen."
               },
               {
                 "stepNumber": 2,
                 "title": "Build proof",
-                "action": "Rewrite one Redux slice of a project as a Zustand store with persist middleware, and note what got simpler and what you had to add."
+                "action": "Quiz with a shared timer. Questions, score and timer in one store, read by separate parts of the page. Done when: Only the timer renders again on each tick, shown with the React profiler."
               },
               {
                 "stepNumber": 3,
+                "title": "Go further",
+                "action": "Offline drafts. A notes store saved in the browser, with a version so old saved data still opens. Done when: Data saved by the old version opens in the new one. Certificate: None is needed. Open source: pmndrs/zustand. A small codebase; read it, then improve an example or the docs."
+              },
+              {
+                "stepNumber": 4,
                 "title": "Add it to your resume",
-                "action": "Built [feature] state with Zustand [how: selectors, persist], [result, only if measured]"
+                "action": "Built the shared state of [app] with Zustand for [N] screens"
               }
             ],
-            "exampleBullet": "[What you did] with Zustand for [the place, people or amount], checked with [a test, a review or a friend trying it]",
+            "exampleBullet": "Built the shared state of [app] with Zustand for [N] screens",
             "evidenceOfDone": [
-              "The repository with the store and the before-and-after note.",
-              "A bullet on your resume that names Zustand and says what you did with it."
+              "The store with tests.",
+              "A profiler picture of what renders."
             ],
             "topics": [
-              "Creating a store and typed actions",
-              "Selectors and shallow comparison",
-              "Middleware: persist and devtools",
-              "Splitting stores by feature",
-              "Moving a Redux slice to Zustand"
+              "A store and selectors",
+              "Saving to the browser",
+              "Testing a store without a screen"
             ],
             "resources": [
               {
-                "title": "Zustand documentation",
-                "url": "https://zustand.docs.pmnd.rs/"
+                "title": "Zustand README",
+                "url": "https://github.com/pmndrs/zustand"
+              },
+              {
+                "title": "Open source: pmndrs/zustand",
+                "url": "https://github.com/pmndrs/zustand"
               }
             ],
-            "effort": "Small"
+            "effort": "Medium"
           }
         ],
         "byStage": {
@@ -19893,46 +19924,56 @@
               "required": "must",
               "status": "missing",
               "weight": 4,
-              "whyItMatters": "Frontend teams check that you test components the way a user uses them: by role and text, not by implementation details.",
-              "orderRationale": "Required in this job post.",
-              "prerequisitesNeeded": [],
+              "whyItMatters": "React teams test screens the way a person uses them, and this is the usual tool.",
+              "orderRationale": "Builds on React, Jest.",
+              "prerequisitesNeeded": [
+                "react",
+                "jest"
+              ],
               "unlocksSkills": [],
               "steps": [
                 {
                   "stepNumber": 1,
                   "title": "Learn",
-                  "action": "Learn React Testing Library queries, user-event, async assertions and mocking the network with MSW."
+                  "action": "Learn in this order: Finding things by role and label; Typing, clicking and waiting; Faking the server, not the component."
                 },
                 {
                   "stepNumber": 2,
                   "title": "Build proof",
-                  "action": "Write Testing Library tests for one form and one data-loading screen in your app: the happy path, a validation error and a failed API call (mocked with MSW), running in CI."
+                  "action": "Test a sign-up form. Cover wrong email, slow server and success from the point of view of a user. Done when: The tests still pass after you rename every class and component."
                 },
                 {
                   "stepNumber": 3,
+                  "title": "Go further",
+                  "action": "Test a list with paging. Cover empty, loading, failed and full lists. Done when: Each state has a test that fails when you remove that state. Certificate: None is needed. Open source: testing-library/testing-library-docs. The documentation takes small fixes and examples."
+                },
+                {
+                  "stepNumber": 4,
                   "title": "Add it to your resume",
-                  "action": "Tested [components] with React Testing Library and Jest, covering [cases], [result, only if measured]"
+                  "action": "Tested [screens] of [app] with React Testing Library, covering [empty, failed, slow] states"
                 }
               ],
-              "exampleBullet": "[What you did] with Testing Library for [the place, people or amount], checked with [a test, a review or a friend trying it]",
+              "exampleBullet": "Tested [screens] of [app] with React Testing Library, covering [empty, failed, slow] states",
               "evidenceOfDone": [
-                "The test files and a passing CI run.",
-                "A bullet on your resume that names Testing Library and says what you did with it."
+                "The test files.",
+                "A run on GitHub."
               ],
               "topics": [
-                "Rendering a component and querying by role, label and text",
-                "User events with user-event",
-                "Waiting for async UI with findBy and waitFor",
-                "Mocking API calls with MSW",
-                "What not to test"
+                "Finding things by role and label",
+                "Typing, clicking and waiting",
+                "Faking the server, not the component"
               ],
               "resources": [
                 {
-                  "title": "Testing Library: React docs",
+                  "title": "React Testing Library",
                   "url": "https://testing-library.com/docs/react-testing-library/intro/"
+                },
+                {
+                  "title": "Open source: testing-library/testing-library-docs",
+                  "url": "https://github.com/testing-library/testing-library-docs"
                 }
               ],
-              "effort": "Small"
+              "effort": "Medium"
             }
           ],
           "differentiators": [
@@ -19945,43 +19986,58 @@
               "required": "must",
               "status": "missing",
               "weight": 4,
-              "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) screens look for a working interface you built with Accessibility, not the name in a skills list.",
-              "orderRationale": "Part of the duties in this job post.",
-              "prerequisitesNeeded": [],
+              "whyItMatters": "Public and global products must work for people who use a keyboard or a screen reader, and few freshers can show it.",
+              "orderRationale": "Builds on HTML, CSS3.",
+              "prerequisitesNeeded": [
+                "html",
+                "css"
+              ],
               "unlocksSkills": [],
               "steps": [
                 {
                   "stepNumber": 1,
                   "title": "Learn",
-                  "action": "Learn Accessibility: core ideas, state and data flow, API calls with loading and error states, responsive layout and accessibility."
+                  "action": "Learn in this order: Structure, labels and focus; Colour contrast and motion; Using your page by keyboard and screen reader; The rules behind it."
                 },
                 {
                   "stepNumber": 2,
                   "title": "Build proof",
-                  "action": "Build a small app with Accessibility that uses real data from a public API, handles loading and error states, works on mobile, and is deployed on a free host (Vercel, Netlify or GitHub Pages)."
+                  "action": "Fix one public form. Check a form with a keyboard and a screen reader, list what blocks people, and build a version that works. Done when: You can complete it without a mouse, and the README lists each problem and fix."
                 },
                 {
                   "stepNumber": 3,
+                  "title": "Go further",
+                  "action": "Accessible menu and dialog. Build a menu, a dialog and tabs that behave as the web standards describe. Done when: Focus goes in, stays in and comes back, shown in a short recording with a screen reader. Certificate: None is needed for a developer role. Open source: a11yproject/a11yproject.com. Written for newcomers; add or correct a short article or checklist item."
+                },
+                {
+                  "stepNumber": 4,
                   "title": "Add it to your resume",
-                  "action": "Built [what] with Accessibility [how: key feature], [result: e.g. [N] users or [X%] faster load, only if measured]"
+                  "action": "Fixed [N] accessibility problems on [page], so it works by keyboard and screen reader"
                 }
               ],
-              "exampleBullet": "[What you did] with Accessibility for [the place, people or amount], checked with [a test, a review or a friend trying it]",
+              "exampleBullet": "Fixed [N] accessibility problems on [page], so it works by keyboard and screen reader",
               "evidenceOfDone": [
-                "Live link and public repository with a README and screenshots.",
-                "A Lighthouse or accessibility report you can show."
+                "The list of problems and fixes.",
+                "A recording of the page used without a mouse."
               ],
               "topics": [
-                "Core ideas and syntax of Accessibility",
-                "State and data flow between components",
-                "Fetching API data with loading and error states",
-                "Responsive layout and basic accessibility",
-                "Testing one component"
+                "Structure, labels and focus",
+                "Colour contrast and motion",
+                "Using your page by keyboard and screen reader",
+                "The rules behind it"
               ],
               "resources": [
                 {
                   "title": "web.dev: Learn Accessibility",
                   "url": "https://web.dev/learn/accessibility"
+                },
+                {
+                  "title": "WCAG 2.2 quick reference",
+                  "url": "https://www.w3.org/WAI/WCAG22/quickref/"
+                },
+                {
+                  "title": "Open source: a11yproject/a11yproject.com",
+                  "url": "https://github.com/a11yproject/a11yproject.com"
                 }
               ],
               "effort": "Medium"
@@ -20040,46 +20096,55 @@
               "required": "must",
               "status": "missing",
               "weight": 4,
-              "whyItMatters": "Teams on Zustand look for small, typed stores and selectors that avoid needless re-renders; if you know Redux, say how it carries over.",
-              "orderRationale": "Part of the duties in this job post.",
-              "prerequisitesNeeded": [],
+              "whyItMatters": "Newer React projects pick Zustand when Redux feels too heavy.",
+              "orderRationale": "Builds on React.",
+              "prerequisitesNeeded": [
+                "react"
+              ],
               "unlocksSkills": [],
               "steps": [
                 {
                   "stepNumber": 1,
                   "title": "Learn",
-                  "action": "Learn Zustand stores, selectors and middleware, and how they map to what you know from Redux."
+                  "action": "Learn in this order: A store and selectors; Saving to the browser; Testing a store without a screen."
                 },
                 {
                   "stepNumber": 2,
                   "title": "Build proof",
-                  "action": "Rewrite one Redux slice of a project as a Zustand store with persist middleware, and note what got simpler and what you had to add."
+                  "action": "Quiz with a shared timer. Questions, score and timer in one store, read by separate parts of the page. Done when: Only the timer renders again on each tick, shown with the React profiler."
                 },
                 {
                   "stepNumber": 3,
+                  "title": "Go further",
+                  "action": "Offline drafts. A notes store saved in the browser, with a version so old saved data still opens. Done when: Data saved by the old version opens in the new one. Certificate: None is needed. Open source: pmndrs/zustand. A small codebase; read it, then improve an example or the docs."
+                },
+                {
+                  "stepNumber": 4,
                   "title": "Add it to your resume",
-                  "action": "Built [feature] state with Zustand [how: selectors, persist], [result, only if measured]"
+                  "action": "Built the shared state of [app] with Zustand for [N] screens"
                 }
               ],
-              "exampleBullet": "[What you did] with Zustand for [the place, people or amount], checked with [a test, a review or a friend trying it]",
+              "exampleBullet": "Built the shared state of [app] with Zustand for [N] screens",
               "evidenceOfDone": [
-                "The repository with the store and the before-and-after note.",
-                "A bullet on your resume that names Zustand and says what you did with it."
+                "The store with tests.",
+                "A profiler picture of what renders."
               ],
               "topics": [
-                "Creating a store and typed actions",
-                "Selectors and shallow comparison",
-                "Middleware: persist and devtools",
-                "Splitting stores by feature",
-                "Moving a Redux slice to Zustand"
+                "A store and selectors",
+                "Saving to the browser",
+                "Testing a store without a screen"
               ],
               "resources": [
                 {
-                  "title": "Zustand documentation",
-                  "url": "https://zustand.docs.pmnd.rs/"
+                  "title": "Zustand README",
+                  "url": "https://github.com/pmndrs/zustand"
+                },
+                {
+                  "title": "Open source: pmndrs/zustand",
+                  "url": "https://github.com/pmndrs/zustand"
                 }
               ],
-              "effort": "Small"
+              "effort": "Medium"
             }
           ]
         },
@@ -20661,46 +20726,56 @@
               "required": "must",
               "status": "missing",
               "weight": 4,
-              "whyItMatters": "Frontend teams check that you test components the way a user uses them: by role and text, not by implementation details.",
-              "orderRationale": "Required in this job post.",
-              "prerequisitesNeeded": [],
+              "whyItMatters": "React teams test screens the way a person uses them, and this is the usual tool.",
+              "orderRationale": "Builds on React, Jest.",
+              "prerequisitesNeeded": [
+                "react",
+                "jest"
+              ],
               "unlocksSkills": [],
               "steps": [
                 {
                   "stepNumber": 1,
                   "title": "Learn",
-                  "action": "Learn React Testing Library queries, user-event, async assertions and mocking the network with MSW."
+                  "action": "Learn in this order: Finding things by role and label; Typing, clicking and waiting; Faking the server, not the component."
                 },
                 {
                   "stepNumber": 2,
                   "title": "Build proof",
-                  "action": "Write Testing Library tests for one form and one data-loading screen in your app: the happy path, a validation error and a failed API call (mocked with MSW), running in CI."
+                  "action": "Test a sign-up form. Cover wrong email, slow server and success from the point of view of a user. Done when: The tests still pass after you rename every class and component."
                 },
                 {
                   "stepNumber": 3,
+                  "title": "Go further",
+                  "action": "Test a list with paging. Cover empty, loading, failed and full lists. Done when: Each state has a test that fails when you remove that state. Certificate: None is needed. Open source: testing-library/testing-library-docs. The documentation takes small fixes and examples."
+                },
+                {
+                  "stepNumber": 4,
                   "title": "Add it to your resume",
-                  "action": "Tested [components] with React Testing Library and Jest, covering [cases], [result, only if measured]"
+                  "action": "Tested [screens] of [app] with React Testing Library, covering [empty, failed, slow] states"
                 }
               ],
-              "exampleBullet": "[What you did] with Testing Library for [the place, people or amount], checked with [a test, a review or a friend trying it]",
+              "exampleBullet": "Tested [screens] of [app] with React Testing Library, covering [empty, failed, slow] states",
               "evidenceOfDone": [
-                "The test files and a passing CI run.",
-                "A bullet on your resume that names Testing Library and says what you did with it."
+                "The test files.",
+                "A run on GitHub."
               ],
               "topics": [
-                "Rendering a component and querying by role, label and text",
-                "User events with user-event",
-                "Waiting for async UI with findBy and waitFor",
-                "Mocking API calls with MSW",
-                "What not to test"
+                "Finding things by role and label",
+                "Typing, clicking and waiting",
+                "Faking the server, not the component"
               ],
               "resources": [
                 {
-                  "title": "Testing Library: React docs",
+                  "title": "React Testing Library",
                   "url": "https://testing-library.com/docs/react-testing-library/intro/"
+                },
+                {
+                  "title": "Open source: testing-library/testing-library-docs",
+                  "url": "https://github.com/testing-library/testing-library-docs"
                 }
               ],
-              "effort": "Small"
+              "effort": "Medium"
             },
             {
               "skillId": "accessibility",
@@ -20711,43 +20786,58 @@
               "required": "must",
               "status": "missing",
               "weight": 4,
-              "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) screens look for a working interface you built with Accessibility, not the name in a skills list.",
-              "orderRationale": "Part of the duties in this job post.",
-              "prerequisitesNeeded": [],
+              "whyItMatters": "Public and global products must work for people who use a keyboard or a screen reader, and few freshers can show it.",
+              "orderRationale": "Builds on HTML, CSS3.",
+              "prerequisitesNeeded": [
+                "html",
+                "css"
+              ],
               "unlocksSkills": [],
               "steps": [
                 {
                   "stepNumber": 1,
                   "title": "Learn",
-                  "action": "Learn Accessibility: core ideas, state and data flow, API calls with loading and error states, responsive layout and accessibility."
+                  "action": "Learn in this order: Structure, labels and focus; Colour contrast and motion; Using your page by keyboard and screen reader; The rules behind it."
                 },
                 {
                   "stepNumber": 2,
                   "title": "Build proof",
-                  "action": "Build a small app with Accessibility that uses real data from a public API, handles loading and error states, works on mobile, and is deployed on a free host (Vercel, Netlify or GitHub Pages)."
+                  "action": "Fix one public form. Check a form with a keyboard and a screen reader, list what blocks people, and build a version that works. Done when: You can complete it without a mouse, and the README lists each problem and fix."
                 },
                 {
                   "stepNumber": 3,
+                  "title": "Go further",
+                  "action": "Accessible menu and dialog. Build a menu, a dialog and tabs that behave as the web standards describe. Done when: Focus goes in, stays in and comes back, shown in a short recording with a screen reader. Certificate: None is needed for a developer role. Open source: a11yproject/a11yproject.com. Written for newcomers; add or correct a short article or checklist item."
+                },
+                {
+                  "stepNumber": 4,
                   "title": "Add it to your resume",
-                  "action": "Built [what] with Accessibility [how: key feature], [result: e.g. [N] users or [X%] faster load, only if measured]"
+                  "action": "Fixed [N] accessibility problems on [page], so it works by keyboard and screen reader"
                 }
               ],
-              "exampleBullet": "[What you did] with Accessibility for [the place, people or amount], checked with [a test, a review or a friend trying it]",
+              "exampleBullet": "Fixed [N] accessibility problems on [page], so it works by keyboard and screen reader",
               "evidenceOfDone": [
-                "Live link and public repository with a README and screenshots.",
-                "A Lighthouse or accessibility report you can show."
+                "The list of problems and fixes.",
+                "A recording of the page used without a mouse."
               ],
               "topics": [
-                "Core ideas and syntax of Accessibility",
-                "State and data flow between components",
-                "Fetching API data with loading and error states",
-                "Responsive layout and basic accessibility",
-                "Testing one component"
+                "Structure, labels and focus",
+                "Colour contrast and motion",
+                "Using your page by keyboard and screen reader",
+                "The rules behind it"
               ],
               "resources": [
                 {
                   "title": "web.dev: Learn Accessibility",
                   "url": "https://web.dev/learn/accessibility"
+                },
+                {
+                  "title": "WCAG 2.2 quick reference",
+                  "url": "https://www.w3.org/WAI/WCAG22/quickref/"
+                },
+                {
+                  "title": "Open source: a11yproject/a11yproject.com",
+                  "url": "https://github.com/a11yproject/a11yproject.com"
                 }
               ],
               "effort": "Medium"
@@ -20806,46 +20896,55 @@
               "required": "must",
               "status": "missing",
               "weight": 4,
-              "whyItMatters": "Teams on Zustand look for small, typed stores and selectors that avoid needless re-renders; if you know Redux, say how it carries over.",
-              "orderRationale": "Part of the duties in this job post.",
-              "prerequisitesNeeded": [],
+              "whyItMatters": "Newer React projects pick Zustand when Redux feels too heavy.",
+              "orderRationale": "Builds on React.",
+              "prerequisitesNeeded": [
+                "react"
+              ],
               "unlocksSkills": [],
               "steps": [
                 {
                   "stepNumber": 1,
                   "title": "Learn",
-                  "action": "Learn Zustand stores, selectors and middleware, and how they map to what you know from Redux."
+                  "action": "Learn in this order: A store and selectors; Saving to the browser; Testing a store without a screen."
                 },
                 {
                   "stepNumber": 2,
                   "title": "Build proof",
-                  "action": "Rewrite one Redux slice of a project as a Zustand store with persist middleware, and note what got simpler and what you had to add."
+                  "action": "Quiz with a shared timer. Questions, score and timer in one store, read by separate parts of the page. Done when: Only the timer renders again on each tick, shown with the React profiler."
                 },
                 {
                   "stepNumber": 3,
+                  "title": "Go further",
+                  "action": "Offline drafts. A notes store saved in the browser, with a version so old saved data still opens. Done when: Data saved by the old version opens in the new one. Certificate: None is needed. Open source: pmndrs/zustand. A small codebase; read it, then improve an example or the docs."
+                },
+                {
+                  "stepNumber": 4,
                   "title": "Add it to your resume",
-                  "action": "Built [feature] state with Zustand [how: selectors, persist], [result, only if measured]"
+                  "action": "Built the shared state of [app] with Zustand for [N] screens"
                 }
               ],
-              "exampleBullet": "[What you did] with Zustand for [the place, people or amount], checked with [a test, a review or a friend trying it]",
+              "exampleBullet": "Built the shared state of [app] with Zustand for [N] screens",
               "evidenceOfDone": [
-                "The repository with the store and the before-and-after note.",
-                "A bullet on your resume that names Zustand and says what you did with it."
+                "The store with tests.",
+                "A profiler picture of what renders."
               ],
               "topics": [
-                "Creating a store and typed actions",
-                "Selectors and shallow comparison",
-                "Middleware: persist and devtools",
-                "Splitting stores by feature",
-                "Moving a Redux slice to Zustand"
+                "A store and selectors",
+                "Saving to the browser",
+                "Testing a store without a screen"
               ],
               "resources": [
                 {
-                  "title": "Zustand documentation",
-                  "url": "https://zustand.docs.pmnd.rs/"
+                  "title": "Zustand README",
+                  "url": "https://github.com/pmndrs/zustand"
+                },
+                {
+                  "title": "Open source: pmndrs/zustand",
+                  "url": "https://github.com/pmndrs/zustand"
                 }
               ],
-              "effort": "Small"
+              "effort": "Medium"
             }
           ],
           "byStage": {
@@ -21034,46 +21133,56 @@
                 "required": "must",
                 "status": "missing",
                 "weight": 4,
-                "whyItMatters": "Frontend teams check that you test components the way a user uses them: by role and text, not by implementation details.",
-                "orderRationale": "Required in this job post.",
-                "prerequisitesNeeded": [],
+                "whyItMatters": "React teams test screens the way a person uses them, and this is the usual tool.",
+                "orderRationale": "Builds on React, Jest.",
+                "prerequisitesNeeded": [
+                  "react",
+                  "jest"
+                ],
                 "unlocksSkills": [],
                 "steps": [
                   {
                     "stepNumber": 1,
                     "title": "Learn",
-                    "action": "Learn React Testing Library queries, user-event, async assertions and mocking the network with MSW."
+                    "action": "Learn in this order: Finding things by role and label; Typing, clicking and waiting; Faking the server, not the component."
                   },
                   {
                     "stepNumber": 2,
                     "title": "Build proof",
-                    "action": "Write Testing Library tests for one form and one data-loading screen in your app: the happy path, a validation error and a failed API call (mocked with MSW), running in CI."
+                    "action": "Test a sign-up form. Cover wrong email, slow server and success from the point of view of a user. Done when: The tests still pass after you rename every class and component."
                   },
                   {
                     "stepNumber": 3,
+                    "title": "Go further",
+                    "action": "Test a list with paging. Cover empty, loading, failed and full lists. Done when: Each state has a test that fails when you remove that state. Certificate: None is needed. Open source: testing-library/testing-library-docs. The documentation takes small fixes and examples."
+                  },
+                  {
+                    "stepNumber": 4,
                     "title": "Add it to your resume",
-                    "action": "Tested [components] with React Testing Library and Jest, covering [cases], [result, only if measured]"
+                    "action": "Tested [screens] of [app] with React Testing Library, covering [empty, failed, slow] states"
                   }
                 ],
-                "exampleBullet": "[What you did] with Testing Library for [the place, people or amount], checked with [a test, a review or a friend trying it]",
+                "exampleBullet": "Tested [screens] of [app] with React Testing Library, covering [empty, failed, slow] states",
                 "evidenceOfDone": [
-                  "The test files and a passing CI run.",
-                  "A bullet on your resume that names Testing Library and says what you did with it."
+                  "The test files.",
+                  "A run on GitHub."
                 ],
                 "topics": [
-                  "Rendering a component and querying by role, label and text",
-                  "User events with user-event",
-                  "Waiting for async UI with findBy and waitFor",
-                  "Mocking API calls with MSW",
-                  "What not to test"
+                  "Finding things by role and label",
+                  "Typing, clicking and waiting",
+                  "Faking the server, not the component"
                 ],
                 "resources": [
                   {
-                    "title": "Testing Library: React docs",
+                    "title": "React Testing Library",
                     "url": "https://testing-library.com/docs/react-testing-library/intro/"
+                  },
+                  {
+                    "title": "Open source: testing-library/testing-library-docs",
+                    "url": "https://github.com/testing-library/testing-library-docs"
                   }
                 ],
-                "effort": "Small"
+                "effort": "Medium"
               }
             ],
             "differentiators": [
@@ -21086,43 +21195,58 @@
                 "required": "must",
                 "status": "missing",
                 "weight": 4,
-                "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) screens look for a working interface you built with Accessibility, not the name in a skills list.",
-                "orderRationale": "Part of the duties in this job post.",
-                "prerequisitesNeeded": [],
+                "whyItMatters": "Public and global products must work for people who use a keyboard or a screen reader, and few freshers can show it.",
+                "orderRationale": "Builds on HTML, CSS3.",
+                "prerequisitesNeeded": [
+                  "html",
+                  "css"
+                ],
                 "unlocksSkills": [],
                 "steps": [
                   {
                     "stepNumber": 1,
                     "title": "Learn",
-                    "action": "Learn Accessibility: core ideas, state and data flow, API calls with loading and error states, responsive layout and accessibility."
+                    "action": "Learn in this order: Structure, labels and focus; Colour contrast and motion; Using your page by keyboard and screen reader; The rules behind it."
                   },
                   {
                     "stepNumber": 2,
                     "title": "Build proof",
-                    "action": "Build a small app with Accessibility that uses real data from a public API, handles loading and error states, works on mobile, and is deployed on a free host (Vercel, Netlify or GitHub Pages)."
+                    "action": "Fix one public form. Check a form with a keyboard and a screen reader, list what blocks people, and build a version that works. Done when: You can complete it without a mouse, and the README lists each problem and fix."
                   },
                   {
                     "stepNumber": 3,
+                    "title": "Go further",
+                    "action": "Accessible menu and dialog. Build a menu, a dialog and tabs that behave as the web standards describe. Done when: Focus goes in, stays in and comes back, shown in a short recording with a screen reader. Certificate: None is needed for a developer role. Open source: a11yproject/a11yproject.com. Written for newcomers; add or correct a short article or checklist item."
+                  },
+                  {
+                    "stepNumber": 4,
                     "title": "Add it to your resume",
-                    "action": "Built [what] with Accessibility [how: key feature], [result: e.g. [N] users or [X%] faster load, only if measured]"
+                    "action": "Fixed [N] accessibility problems on [page], so it works by keyboard and screen reader"
                   }
                 ],
-                "exampleBullet": "[What you did] with Accessibility for [the place, people or amount], checked with [a test, a review or a friend trying it]",
+                "exampleBullet": "Fixed [N] accessibility problems on [page], so it works by keyboard and screen reader",
                 "evidenceOfDone": [
-                  "Live link and public repository with a README and screenshots.",
-                  "A Lighthouse or accessibility report you can show."
+                  "The list of problems and fixes.",
+                  "A recording of the page used without a mouse."
                 ],
                 "topics": [
-                  "Core ideas and syntax of Accessibility",
-                  "State and data flow between components",
-                  "Fetching API data with loading and error states",
-                  "Responsive layout and basic accessibility",
-                  "Testing one component"
+                  "Structure, labels and focus",
+                  "Colour contrast and motion",
+                  "Using your page by keyboard and screen reader",
+                  "The rules behind it"
                 ],
                 "resources": [
                   {
                     "title": "web.dev: Learn Accessibility",
                     "url": "https://web.dev/learn/accessibility"
+                  },
+                  {
+                    "title": "WCAG 2.2 quick reference",
+                    "url": "https://www.w3.org/WAI/WCAG22/quickref/"
+                  },
+                  {
+                    "title": "Open source: a11yproject/a11yproject.com",
+                    "url": "https://github.com/a11yproject/a11yproject.com"
                   }
                 ],
                 "effort": "Medium"
@@ -21181,46 +21305,55 @@
                 "required": "must",
                 "status": "missing",
                 "weight": 4,
-                "whyItMatters": "Teams on Zustand look for small, typed stores and selectors that avoid needless re-renders; if you know Redux, say how it carries over.",
-                "orderRationale": "Part of the duties in this job post.",
-                "prerequisitesNeeded": [],
+                "whyItMatters": "Newer React projects pick Zustand when Redux feels too heavy.",
+                "orderRationale": "Builds on React.",
+                "prerequisitesNeeded": [
+                  "react"
+                ],
                 "unlocksSkills": [],
                 "steps": [
                   {
                     "stepNumber": 1,
                     "title": "Learn",
-                    "action": "Learn Zustand stores, selectors and middleware, and how they map to what you know from Redux."
+                    "action": "Learn in this order: A store and selectors; Saving to the browser; Testing a store without a screen."
                   },
                   {
                     "stepNumber": 2,
                     "title": "Build proof",
-                    "action": "Rewrite one Redux slice of a project as a Zustand store with persist middleware, and note what got simpler and what you had to add."
+                    "action": "Quiz with a shared timer. Questions, score and timer in one store, read by separate parts of the page. Done when: Only the timer renders again on each tick, shown with the React profiler."
                   },
                   {
                     "stepNumber": 3,
+                    "title": "Go further",
+                    "action": "Offline drafts. A notes store saved in the browser, with a version so old saved data still opens. Done when: Data saved by the old version opens in the new one. Certificate: None is needed. Open source: pmndrs/zustand. A small codebase; read it, then improve an example or the docs."
+                  },
+                  {
+                    "stepNumber": 4,
                     "title": "Add it to your resume",
-                    "action": "Built [feature] state with Zustand [how: selectors, persist], [result, only if measured]"
+                    "action": "Built the shared state of [app] with Zustand for [N] screens"
                   }
                 ],
-                "exampleBullet": "[What you did] with Zustand for [the place, people or amount], checked with [a test, a review or a friend trying it]",
+                "exampleBullet": "Built the shared state of [app] with Zustand for [N] screens",
                 "evidenceOfDone": [
-                  "The repository with the store and the before-and-after note.",
-                  "A bullet on your resume that names Zustand and says what you did with it."
+                  "The store with tests.",
+                  "A profiler picture of what renders."
                 ],
                 "topics": [
-                  "Creating a store and typed actions",
-                  "Selectors and shallow comparison",
-                  "Middleware: persist and devtools",
-                  "Splitting stores by feature",
-                  "Moving a Redux slice to Zustand"
+                  "A store and selectors",
+                  "Saving to the browser",
+                  "Testing a store without a screen"
                 ],
                 "resources": [
                   {
-                    "title": "Zustand documentation",
-                    "url": "https://zustand.docs.pmnd.rs/"
+                    "title": "Zustand README",
+                    "url": "https://github.com/pmndrs/zustand"
+                  },
+                  {
+                    "title": "Open source: pmndrs/zustand",
+                    "url": "https://github.com/pmndrs/zustand"
                   }
                 ],
-                "effort": "Small"
+                "effort": "Medium"
               }
             ]
           },
@@ -35991,12 +36124,8 @@
             ],
             "resources": [
               {
-                "title": "Linux Journey",
-                "url": "https://linuxjourney.com/"
-              },
-              {
-                "title": "GNU Bash manual",
-                "url": "https://www.gnu.org/software/bash/manual/"
+                "title": "MIT Missing Semester (free)",
+                "url": "https://missing.csail.mit.edu/"
               },
               {
                 "title": "Certificate: Linux Foundation Certified System Administrator (LFCS)",
@@ -36591,12 +36720,8 @@
               ],
               "resources": [
                 {
-                  "title": "Linux Journey",
-                  "url": "https://linuxjourney.com/"
-                },
-                {
-                  "title": "GNU Bash manual",
-                  "url": "https://www.gnu.org/software/bash/manual/"
+                  "title": "MIT Missing Semester (free)",
+                  "url": "https://missing.csail.mit.edu/"
                 },
                 {
                   "title": "Certificate: Linux Foundation Certified System Administrator (LFCS)",
@@ -37553,12 +37678,8 @@
               ],
               "resources": [
                 {
-                  "title": "Linux Journey",
-                  "url": "https://linuxjourney.com/"
-                },
-                {
-                  "title": "GNU Bash manual",
-                  "url": "https://www.gnu.org/software/bash/manual/"
+                  "title": "MIT Missing Semester (free)",
+                  "url": "https://missing.csail.mit.edu/"
                 },
                 {
                   "title": "Certificate: Linux Foundation Certified System Administrator (LFCS)",
@@ -38153,12 +38274,8 @@
                 ],
                 "resources": [
                   {
-                    "title": "Linux Journey",
-                    "url": "https://linuxjourney.com/"
-                  },
-                  {
-                    "title": "GNU Bash manual",
-                    "url": "https://www.gnu.org/software/bash/manual/"
+                    "title": "MIT Missing Semester (free)",
+                    "url": "https://missing.csail.mit.edu/"
                   },
                   {
                     "title": "Certificate: Linux Foundation Certified System Administrator (LFCS)",
@@ -44199,12 +44316,8 @@
             ],
             "resources": [
               {
-                "title": "Linux Journey",
-                "url": "https://linuxjourney.com/"
-              },
-              {
-                "title": "GNU Bash manual",
-                "url": "https://www.gnu.org/software/bash/manual/"
+                "title": "MIT Missing Semester (free)",
+                "url": "https://missing.csail.mit.edu/"
               },
               {
                 "title": "Certificate: Linux Foundation Certified System Administrator (LFCS)",
@@ -44829,12 +44942,8 @@
               ],
               "resources": [
                 {
-                  "title": "Linux Journey",
-                  "url": "https://linuxjourney.com/"
-                },
-                {
-                  "title": "GNU Bash manual",
-                  "url": "https://www.gnu.org/software/bash/manual/"
+                  "title": "MIT Missing Semester (free)",
+                  "url": "https://missing.csail.mit.edu/"
                 },
                 {
                   "title": "Certificate: Linux Foundation Certified System Administrator (LFCS)",
@@ -46003,12 +46112,8 @@
               ],
               "resources": [
                 {
-                  "title": "Linux Journey",
-                  "url": "https://linuxjourney.com/"
-                },
-                {
-                  "title": "GNU Bash manual",
-                  "url": "https://www.gnu.org/software/bash/manual/"
+                  "title": "MIT Missing Semester (free)",
+                  "url": "https://missing.csail.mit.edu/"
                 },
                 {
                   "title": "Certificate: Linux Foundation Certified System Administrator (LFCS)",
@@ -46633,12 +46738,8 @@
                 ],
                 "resources": [
                   {
-                    "title": "Linux Journey",
-                    "url": "https://linuxjourney.com/"
-                  },
-                  {
-                    "title": "GNU Bash manual",
-                    "url": "https://www.gnu.org/software/bash/manual/"
+                    "title": "MIT Missing Semester (free)",
+                    "url": "https://missing.csail.mit.edu/"
                   },
                   {
                     "title": "Certificate: Linux Foundation Certified System Administrator (LFCS)",
@@ -55690,12 +55791,8 @@
             ],
             "resources": [
               {
-                "title": "Linux Journey",
-                "url": "https://linuxjourney.com/"
-              },
-              {
-                "title": "GNU Bash manual",
-                "url": "https://www.gnu.org/software/bash/manual/"
+                "title": "MIT Missing Semester (free)",
+                "url": "https://missing.csail.mit.edu/"
               },
               {
                 "title": "Certificate: Linux Foundation Certified System Administrator (LFCS)",
@@ -56057,12 +56154,8 @@
               ],
               "resources": [
                 {
-                  "title": "Linux Journey",
-                  "url": "https://linuxjourney.com/"
-                },
-                {
-                  "title": "GNU Bash manual",
-                  "url": "https://www.gnu.org/software/bash/manual/"
+                  "title": "MIT Missing Semester (free)",
+                  "url": "https://missing.csail.mit.edu/"
                 },
                 {
                   "title": "Certificate: Linux Foundation Certified System Administrator (LFCS)",
@@ -56783,12 +56876,8 @@
               ],
               "resources": [
                 {
-                  "title": "Linux Journey",
-                  "url": "https://linuxjourney.com/"
-                },
-                {
-                  "title": "GNU Bash manual",
-                  "url": "https://www.gnu.org/software/bash/manual/"
+                  "title": "MIT Missing Semester (free)",
+                  "url": "https://missing.csail.mit.edu/"
                 },
                 {
                   "title": "Certificate: Linux Foundation Certified System Administrator (LFCS)",
@@ -57150,12 +57239,8 @@
                 ],
                 "resources": [
                   {
-                    "title": "Linux Journey",
-                    "url": "https://linuxjourney.com/"
-                  },
-                  {
-                    "title": "GNU Bash manual",
-                    "url": "https://www.gnu.org/software/bash/manual/"
+                    "title": "MIT Missing Semester (free)",
+                    "url": "https://missing.csail.mit.edu/"
                   },
                   {
                     "title": "Certificate: Linux Foundation Certified System Administrator (LFCS)",

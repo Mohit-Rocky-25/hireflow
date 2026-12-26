@@ -264,6 +264,8 @@ function scoreProjects(r: Reading): Scored[] {
   const out: Scored[] = [];
   /** Right kind of work, but none of the post's named skills: used only when there is little else. */
   const nearby: Scored[] = [];
+  /** More than this student can start on: shown only when nothing else fits the post. */
+  const stretch: Scored[] = [];
   for (const { f, sim } of raw) {
     if (sim < (r.role ? P.minSharedWords : P.minSharedWordsOtherFields)) continue;
     // A second need answered by the same ids ("REST APIs", "API design") still counts, but less.
@@ -303,10 +305,13 @@ function scoreProjects(r: Reading): Scored[] {
     if (size && r.shownWords.some((line) => [...f.titleWords].filter((w) => line.has(w)).length / size >= 0.6)) total *= 0.45;
     // A first job seeker cannot finish these, and an unfinished project proves nothing (26 Dec 2026).
     if (r.stage === 'student' && f.brief.difficulty === 'advanced') continue;
+    // Someone still learning React starts with the card's own small project, not a multi-tenant app in Next.js.
+    const tooFar = r.stage === 'student' && f.brief.difficulty === 'intermediate' && knownShare < P.studentKnownShare;
     const near = needs < P.minProjectNeeds || lab;
-    if (total >= (!r.role ? P.minProjectScoreOtherFields : near ? P.minNearbyScore : P.minProjectScore)) (near ? nearby : out).push({ f, hits, needs, job: sim / best, background, total });
+    if (total >= (!r.role ? P.minProjectScoreOtherFields : near ? P.minNearbyScore : P.minProjectScore)) (tooFar ? stretch : near ? nearby : out).push({ f, hits, needs, job: sim / best, background, total });
   }
   const order = (a: Scored, b: Scored) => b.total - a.total || a.f.brief.id.localeCompare(b.f.brief.id);
+  if (out.length === 0 && stretch.length > 0) return stretch.sort(order);
   return [...out.sort(order), ...(out.length < P.projects ? nearby.sort(order).slice(0, P.projects * 2) : [])];
 }
 

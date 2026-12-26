@@ -38,6 +38,8 @@ except where this file overrides them.
 - AI on CS posts (`v6/csAi.ts`) may add an ask it read in the post and may point at a line. It never sets a level or adds points.
 - Learning plans, projects, certificates and open source come from one card per skill (`knowledge/cards/skills/`), checked by
   `tests/ats/v6/skillCards.test.ts`. No day, week or hour promises; free links only.
+  Done: backend and CS basics, frontend and full stack. Next: data and ML, cloud and DevOps, testing, mobile, security.
+- Measure on new pairs written before the engine sees them; a set that was used to fix mistakes is a regression test, not a score.
 - `tests/fixtures/cs-pack/pairs.locked.json` is for the last check of a release only. Never tune on it.
 - Keep the 4 Truth Gates, deterministic evidence matching and the AI/deterministic boundary intact.
   The boundary (owner decision, 22 Dec 2026): the AI may raise or add rows only through `v6/aiRows.ts` and its checks;

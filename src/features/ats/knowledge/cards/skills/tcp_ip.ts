@@ -9,7 +9,7 @@ export const tcpIpCard: SkillCard = {
   steps: [
     { learn: 'Layers, addresses and routing', read: { title: 'Computer Networking: online lectures', url: 'https://gaia.cs.umass.edu/kurose_ross/online_lectures.htm' } },
     { learn: 'TCP, UDP, DNS and HTTP', read: { title: 'Computer Networking: online lectures', url: 'https://gaia.cs.umass.edu/kurose_ross/online_lectures.htm' } },
-    { learn: 'TLS and what a browser checks', read: { title: 'Cloudflare Learning Center', url: 'https://www.cloudflare.com/learning/' } },
+    { learn: 'TLS and what a browser checks', read: { title: 'MDN: Transport Layer Security', url: 'https://developer.mozilla.org/en-US/docs/Web/Security/Transport_Layer_Security' } },
     { learn: 'Writing to a socket', read: { title: 'Beej\'s Guides (free)', url: 'https://beej.us/guide/' } },
   ],
   easy: {

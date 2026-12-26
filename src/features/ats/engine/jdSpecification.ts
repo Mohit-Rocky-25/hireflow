@@ -273,6 +273,8 @@ export interface ScanOptions {
    * that says "Redis caching" shows both.
    */
   keepBrandTails?: boolean;
+  /** Tools this resume names plainly elsewhere: "Cypress runs for login" is the tool when Cypress is under Skills. */
+  known?: ReadonlySet<string>;
 }
 
 /** A list entry of its own ("Python, Spark, Hive"; a bullet that says only "Spark"). */
@@ -282,8 +284,12 @@ function isWholeItem(clause: string, start: number, end: number): boolean {
   return /(?:^|[,;|/•(:])\s*(?:[-*]\s*)?$/.test(before) && /^\s*(?:\d+(?:\.\w+)*\s*)?(?:$|[,;|/•)]|(?:and|or|&)\s)/i.test(after);
 }
 
+/** Whether a line holds a tool name that is also an ordinary word ("Cypress", "Flask"). */
+const EVERYDAY_TOOLS: ReadonlySet<string> = new Set(Object.entries(EVERYDAY_NAMES).filter(([, r]) => r.tool).map(([name]) => name.split(' ')[0]));
+export const holdsEverydayTool = (line: string): boolean => (line.match(/\b[A-Z][a-z]+\b/g) ?? []).some((w) => EVERYDAY_TOOLS.has(w.toLowerCase()));
+
 /** Drops names that are only ordinary words in this line ("Fluent in English", "shipping containers"). */
-function dropEverydayNames(raw: SkillMention[], clause: string): SkillMention[] {
+function dropEverydayNames(raw: SkillMention[], clause: string, known?: ReadonlySet<string>): SkillMention[] {
   const plain = (m: SkillMention) =>
     hasRiskyRule(m.skill.id, clause.slice(m.start, m.end)) ? undefined : EVERYDAY_NAMES[clause.slice(m.start, m.end).toLowerCase()];
   if (!raw.some(plain)) return raw;
@@ -294,6 +300,7 @@ function dropEverydayNames(raw: SkillMention[], clause: string): SkillMention[] 
     const name = clause.slice(m.start, m.end);
     if (rule.exact && name === rule.exact) return true;
     if (rule.hint.test(clause)) return true;
+    if (rule.tool && known?.has(m.skill.id) && /^[A-Z]/.test(name)) return true;
     if (rule.tool && namedAsTool(clause, m.start, m.end, { person: rule.person })) return true;
     // "moved the service to Flask": a capital inside a sentence.
     if (rule.cased && /^[A-Z]/.test(name) && /[a-z0-9,/&(]\s*$/.test(clause.slice(0, m.start))) return true;
@@ -361,7 +368,7 @@ export function scanSkillMentions(
   validate?: (alias: string, clause: string, skillId: string) => boolean,
   opts: ScanOptions = {}
 ): SkillMention[] {
-  if (validate) return scanClause(clause, validate, opts);
+  if (validate || opts.known) return scanClause(clause, validate, opts);
   const key = `${opts.keepBrandTails ? 1 : 0}${clause}`;
   let hit = SCAN_CACHE.get(key);
   if (!hit) {
@@ -391,7 +398,7 @@ function scanClause(
       if (m[0].length === 0) re.lastIndex++;
     }
   }
-  raw = dropRiskyNames(dropEverydayNames(raw, clause), clause);
+  raw = dropRiskyNames(dropEverydayNames(raw, clause, opts.known), clause);
   for (const m of clause.matchAll(STACK_NAME)) {
     for (const id of STACKS[(m[1] ?? m[2]).toUpperCase()] ?? []) {
       const skill = SKILL_BY_ID.get(id);

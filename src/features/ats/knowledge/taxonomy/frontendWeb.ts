@@ -98,6 +98,15 @@ export const FRONTEND_WEB: TaxonomySkill[] = [
     weight: 4,
   },
   {
+    id: 'pinia',
+    canonical: 'Pinia',
+    category: 'frontend',
+    aliases: ['Pinia', 'Vuex'],
+    implies: ['vue'],
+    substitutes: [{ id: 'redux', similarity: 0.6 }],
+    weight: 4,
+  },
+  {
     id: 'mobx',
     canonical: 'MobX',
     category: 'frontend',
@@ -298,6 +307,14 @@ export const FRONTEND_WEB: TaxonomySkill[] = [
     category: 'frontend',
     aliases: ['Jest', 'Jest.js'],
     substitutes: [{ id: 'vitest', similarity: 0.85 }],
+    weight: 4,
+  },
+  {
+    id: 'jasmine',
+    canonical: 'Jasmine',
+    category: 'frontend',
+    aliases: ['Jasmine', 'Jasmine/Karma', 'Karma/Jasmine', 'Jasmine and Karma'],
+    substitutes: [{ id: 'jest', similarity: 0.85 }],
     weight: 4,
   },
   {
