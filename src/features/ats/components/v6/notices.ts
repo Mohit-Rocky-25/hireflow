@@ -12,13 +12,14 @@ export function roasterNotices(result: AtsEngineResult): RoasterNotice[] {
   const limited =
     (result.domainCapability && result.domainCapability.tier !== 'supported') ||
     (result.jdState && result.jdState !== 'supported_technical');
-  const lowRead = result.confidence !== 'High' && Boolean(result.confidenceReason);
+  // Only a file that was hard to read: the evidence layer's other doubts are about its own score, which is not shown.
+  const lowRead = Boolean(result.parseQuality) && result.parseQuality !== 'High';
   // AI reading was asked for but did not run (quota, outage, no key): say so next to the score.
   const pipeline = (result as any).evidencePipeline as { mode?: string; reason?: string } | undefined;
   const aiFellBack = Boolean(pipeline && pipeline.mode !== 'ai+rules' && pipeline.reason);
   const out: RoasterNotice[] = [];
   if (aiFellBack) out.push({ id: 'ai_fallback', title: 'Rule engine only for this scan: ', text: pipeline!.reason!, extra: [] });
-  if (lowRead) out.push({ id: 'low_read', title: `Reading notice (${result.confidence} confidence): `, text: result.confidenceReason!, extra: [] });
+  if (lowRead) out.push({ id: 'low_read', title: 'Parts of your resume were hard to read: ', text: 'the layout may have mixed up some lines, so a skill can show as not found when it is there. Use one column without tables or text boxes, or paste the text, and check again.', extra: [] });
   if (limited) {
     const extra: string[] = [];
     if (result.applicationGuidance === 'Insufficient evidence to evaluate') extra.push('Insufficient evidence to evaluate this post reliably; treat the Fit score as a rough guide.');

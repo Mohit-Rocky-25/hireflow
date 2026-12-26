@@ -13,6 +13,8 @@ import {
 import { ExtractedRequirement } from '../../../lib/ats/types';
 
 export interface ConfirmedRequirement {
+  /** The report row it stands for; one added here has none. */
+  id?: string;
   text: string;
   type: 'must' | 'nice';
   source?: string;
@@ -25,6 +27,8 @@ interface ConfirmRequirementsModalProps {
   onConfirm: (confirmed: ConfirmedRequirement[], hasCustomizations?: boolean) => void;
   extractedRequirements: ExtractedRequirement[];
   unrecognizedRequirements: ExtractedRequirement[];
+  /** The box opens on a list the person already changed, so leaving it as it is keeps those changes. */
+  edited?: boolean;
 }
 
 export const ConfirmRequirementsModal: React.FC<ConfirmRequirementsModalProps> = ({
@@ -33,11 +37,13 @@ export const ConfirmRequirementsModal: React.FC<ConfirmRequirementsModalProps> =
   onConfirm,
   extractedRequirements,
   unrecognizedRequirements,
+  edited = false,
 }) => {
   const [mustHaves, setMustHaves] = useState<ConfirmedRequirement[]>(() =>
     extractedRequirements
       .filter((r) => r.type === 'must')
       .map((r) => ({
+        id: r.id || undefined,
         text: r.canonical || r.text,
         type: 'must',
         source: r.sourceSentence,
@@ -49,6 +55,7 @@ export const ConfirmRequirementsModal: React.FC<ConfirmRequirementsModalProps> =
     extractedRequirements
       .filter((r) => r.type === 'nice')
       .map((r) => ({
+        id: r.id || undefined,
         text: r.canonical || r.text,
         type: 'nice',
         source: r.sourceSentence,
@@ -59,27 +66,27 @@ export const ConfirmRequirementsModal: React.FC<ConfirmRequirementsModalProps> =
   const [unrecognized, setUnrecognized] = useState<ExtractedRequirement[]>(() => unrecognizedRequirements);
   const [newSkillText, setNewSkillText] = useState('');
   const [newSkillType, setNewSkillType] = useState<'must' | 'nice'>('must');
-  const [isModified, setIsModified] = useState(false);
+  const [isModified, setIsModified] = useState(edited);
 
   if (!isOpen) return null;
 
   const handleFlip = (item: ConfirmedRequirement, from: 'must' | 'nice') => {
     setIsModified(true);
     if (from === 'must') {
-      setMustHaves((prev) => prev.filter((i) => i.text !== item.text));
+      setMustHaves((prev) => prev.filter((i) => i !== item));
       setNiceToHaves((prev) => [...prev, { ...item, type: 'nice' }]);
     } else {
-      setNiceToHaves((prev) => prev.filter((i) => i.text !== item.text));
+      setNiceToHaves((prev) => prev.filter((i) => i !== item));
       setMustHaves((prev) => [...prev, { ...item, type: 'must' }]);
     }
   };
 
-  const handleDelete = (text: string, from: 'must' | 'nice') => {
+  const handleDelete = (item: ConfirmedRequirement, from: 'must' | 'nice') => {
     setIsModified(true);
     if (from === 'must') {
-      setMustHaves((prev) => prev.filter((i) => i.text !== text));
+      setMustHaves((prev) => prev.filter((i) => i !== item));
     } else {
-      setNiceToHaves((prev) => prev.filter((i) => i.text !== text));
+      setNiceToHaves((prev) => prev.filter((i) => i !== item));
     }
   };
 
@@ -146,7 +153,7 @@ export const ConfirmRequirementsModal: React.FC<ConfirmRequirementsModalProps> =
               </h2>
             </div>
             <p className="text-[14px] text-silver mt-1">
-              Check the requirements we pulled from the job description. Move or remove any that look wrong, then run the check.
+              These are the skills your report will check. Move or remove any that look wrong, then run the check.
             </p>
           </div>
           <DialogNav onClose={onClose} closeLabel="Close modal" />
@@ -173,7 +180,7 @@ export const ConfirmRequirementsModal: React.FC<ConfirmRequirementsModalProps> =
               <div className="grid grid-cols-[minmax(0,1fr)] gap-2">
                 {mustHaves.map((item) => (
                   <div
-                    key={item.text}
+                    key={item.id ?? item.text}
                     className="flex flex-row items-center justify-between min-w-0 p-3 rounded bg-black border border-charcoal hover:border-sky/50 transition-colors gap-2"
                   >
                     <div className="space-y-0.5 min-w-0">
@@ -204,7 +211,7 @@ export const ConfirmRequirementsModal: React.FC<ConfirmRequirementsModalProps> =
                         <span className="md:hidden">Optional</span>
                       </button>
                       <button
-                        onClick={() => handleDelete(item.text, 'must')}
+                        onClick={() => handleDelete(item, 'must')}
                         className="p-1.5 rounded text-silver hover:text-danger hover:bg-black transition-colors"
                         title="Remove requirement"
                         aria-label={`Remove ${item.text}`}
@@ -237,7 +244,7 @@ export const ConfirmRequirementsModal: React.FC<ConfirmRequirementsModalProps> =
               <div className="grid grid-cols-[minmax(0,1fr)] gap-2">
                 {niceToHaves.map((item) => (
                   <div
-                    key={item.text}
+                    key={item.id ?? item.text}
                     className="flex flex-row items-center justify-between min-w-0 p-3 rounded bg-black border border-charcoal hover:border-sky/50 transition-colors gap-2"
                   >
                     <div className="space-y-0.5 min-w-0">
@@ -268,7 +275,7 @@ export const ConfirmRequirementsModal: React.FC<ConfirmRequirementsModalProps> =
                         <span className="md:hidden">Required</span>
                       </button>
                       <button
-                        onClick={() => handleDelete(item.text, 'nice')}
+                        onClick={() => handleDelete(item, 'nice')}
                         className="p-1.5 rounded text-silver hover:text-danger hover:bg-black transition-colors"
                         title="Remove requirement"
                         aria-label={`Remove ${item.text}`}
@@ -288,10 +295,10 @@ export const ConfirmRequirementsModal: React.FC<ConfirmRequirementsModalProps> =
               <div className="flex items-start gap-2">
                 <div>
                   <h4 className="text-xs font-bold text-white uppercase tracking-[1.4px]">
-                    Terms we don't recognise yet ({unrecognized.length})
+                    Words we don't know yet ({unrecognized.length})
                   </h4>
                   <p className="text-[11px] text-silver mt-1">
-                    These terms were highlighted in cue phrases like "must have" or "experience with" but are not yet in the standard skills taxonomy. Adopt them if they are genuine requirements:
+                    These words in the post look like skills, but HireFlow does not know them, so they are not scored. Add the ones that are real skills:
                   </p>
                 </div>
               </div>
@@ -374,7 +381,7 @@ export const ConfirmRequirementsModal: React.FC<ConfirmRequirementsModalProps> =
             onClick={handleSubmit}
             className="px-5 py-2.5 text-[14px] font-bold rounded-lg bg-black !text-white max-md:!text-[#12120e] border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 hover:bg-hover-gray transition-colors"
           >
-            Run the check ({mustHaves.length} must-haves)
+            Run the check ({mustHaves.length} {mustHaves.length === 1 ? 'must-have' : 'must-haves'})
           </button>
         </div>
       </div>

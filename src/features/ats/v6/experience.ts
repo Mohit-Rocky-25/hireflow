@@ -172,6 +172,9 @@ export interface ExperienceReading {
 }
 
 /** Groups the lines that were read as work into entries, and says what each one is. */
+/** "Data analyst with 3 years of experience" above the jobs is their total, not one more job. */
+const TOTAL_OF_ALL = /\b\d{1,2}(?:\.\d)?\s*\+?\s*(?:years?|yrs?|months?)\b[^.\n]{0,40}\bexperience\b/i;
+
 export function readExperience(lines: readonly ReadLine[], asOf: Date): ExperienceReading {
   const entries: ExperienceEntry[] = [];
   const typeOfLine = new Map<string, ExperienceType>();
@@ -198,6 +201,7 @@ export function readExperience(lines: readonly ReadLine[], asOf: Date): Experien
   };
   let prev: ReadLine | null = null;
   for (const l of lines) {
+    if (l.kind === 'work' && l.section !== 'experience' && TOTAL_OF_ALL.test(l.line)) continue;
     if (l.kind === 'work') {
       if (prev && (prev.sec !== l.sec || prev.kind !== 'work') && !(prev.sec === l.sec && run.length > 0 && prev.kind === 'listed')) close();
       run.push(l);

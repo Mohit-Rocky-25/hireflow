@@ -181,11 +181,10 @@ export default function ResumeReport(props: ResumeReportProps) {
               }
             : baseAudit;
 
+          const startingOut = Boolean(v6?.fresherRole) || (engineResult.seniorityFit?.candidateYears ?? 0) < 2;
           const editRequirements = () => {
-            const pj = previewJdRequirementsForModal(
-              jobText,
-              confirmedRequirements ? confirmedRequirements.map((r) => ({ text: r.text, type: r.type })) : undefined
-            );
+            const pj = previewJdRequirementsForModal(resumeText, jobText, confirmedRequirements);
+            if (!pj) return;
             setParsedJdData(pj);
             setIsConfirmModalOpen(true);
           };
@@ -235,9 +234,11 @@ export default function ResumeReport(props: ResumeReportProps) {
                       <V6FirstLook report={v6} variant="classic" />
                       <V6PostTerms report={v6} variant="classic" />
                       <AuditTab result={engineResult} />
-                      <More title="Checks for freshers">
-                        <FresherChecksPanel resumeText={resumeText} />
-                      </More>
+                      {startingOut && (
+                        <More title="Checks for freshers">
+                          <FresherChecksPanel resumeText={resumeText} />
+                        </More>
+                      )}
                       <More title="What else decides an interview">
                         <RealityFactorsPanel />
                       </More>
@@ -722,8 +723,8 @@ export default function ResumeReport(props: ResumeReportProps) {
                 {/* Reality Factors (Stage 3D, Unscored) */}
                 <RealityFactorsPanel className="mb-6" />
 
-                {/* Fresher & Student Checks (Stage 4) */}
-                <FresherChecksPanel resumeText={resumeText} className="mb-6" />
+                {/* Fresher & Student Checks (Stage 4): advice for someone starting out, so not for a person with years at work */}
+                {startingOut && <FresherChecksPanel resumeText={resumeText} className="mb-6" />}
 
                 {/* Layout Section B: Fix These First */}
                 {v6 ? (

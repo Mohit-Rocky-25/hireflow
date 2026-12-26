@@ -13,13 +13,13 @@ test.describe('E5: Historical Resume Inspector', () => {
     await expect(page).toHaveURL(/\/my-space\/scans/);
     await expect(page.getByRole('heading', { name: /Scans & Audits/i })).toBeVisible();
 
-    await page.getByText('Inspect →').first().click();
+    await page.getByText('Inspect', { exact: true }).first().click();
     await expect(page).toHaveURL(/\/my-space\/scans\?audit=/);
 
     // Score header + export
     await expect(page.getByText(/Fit:\s*\d+\s*\/100/i).first()).toBeVisible();
-    await expect(page.getByRole('button', { name: /Download Complete Report/i })).toBeVisible();
-    await expect(page.getByText(/Compare with past audit/i)).toBeVisible();
+    await expect(page.getByRole('button', { name: /Download report/i })).toBeVisible();
+    await expect(page.getByText(/Compare with an earlier scan/i)).toBeVisible();
 
     // Left pane: frozen resume text; right pane: findings legend
     await expect(page.getByText(/Improved p99 latency/i).first()).toBeVisible();

@@ -8,7 +8,7 @@
 import type { AskPart } from '../../../config/fieldProof';
 import { buildStructuredRewrite } from '../engine/bulletRewriter';
 import type { SkillResult, WeakBulletRewrite } from '../engine/types';
-import { isAboutPerson, isBare, readBullet, type BulletProof } from './bulletProof';
+import { isAboutPerson, isBare, NAMES_NONE, readBullet, type BulletProof } from './bulletProof';
 import { fieldReader } from './fieldOfLine';
 import { DID_LEAD, HIDES_ACTION, PLAIN_RESULT, RESULT_LEAD, draftChanges, fillDraft, withAnswer, type DraftPart } from './joinAnswer';
 import { draftFor } from './lineDraft';
@@ -60,9 +60,11 @@ const NAME: Record<AskPart, string> = {
 function whatIsWrong(line: string, p: BulletProof, part: AskPart): string[] {
   const out: string[] = [];
   if (p.bareNumber) out.push('The number stands alone: it does not say what was measured or against what. Say that, or leave the number out.');
+  const none = p.clear || p.bareNumber ? null : NAMES_NONE.exec(line)?.[0];
+  if (none) out.push(`It says "${none}" and names none of them.`);
   if (HIDES_ACTION.test(line)) out.push('It says you were near the work, not what you did in it.');
   else if (!p.bareNumber && !p.shown.includes('did')) out.push('It names the topic, not what you did.');
-  else if (!p.bareNumber) out.push(`It does not say ${NAME[part]}.`);
+  else if (!p.bareNumber && !none) out.push(`It does not say ${NAME[part]}.`);
   return out;
 }
 
@@ -74,6 +76,12 @@ function opensWithOwnVerb(line: string, text: string): boolean {
   return Boolean(own) && !text.includes('[') && text.toLowerCase().startsWith(own!);
 }
 
+const stem = (w: string) => w.toLowerCase().replace(/(?:ied|ying|ies|ing|ed|es|[eys])$/, '').replace(/([b-df-hj-np-tv-z])\1$/, '$1');
+function opensInTheirWords(line: string, text: string): boolean {
+  const first = /^[A-Za-z]+/.exec(text)?.[0];
+  return !first || (line.match(/[A-Za-z]+/g) ?? []).some((w) => stem(w) === stem(first));
+}
+
 /** The same line with its pronoun and filler gone. A line that hides the action stays as it is unless it names the verb itself. */
 function reworded(line: string, skillResults: SkillResult[]): { text: string; swaps: WeakBulletRewrite['keywordSwaps'] } {
   if (HIDES_ACTION.test(line)) {
@@ -83,7 +91,8 @@ function reworded(line: string, skillResults: SkillResult[]): { text: string; sw
   }
   const s = buildStructuredRewrite(line, { hasMetric: true, skillResults });
   const text = tidy(s.structuredRewrite.replace(NO_BLANKS, ''));
-  return /\[|^Contributed\b/.test(text) ? { text: tidy(line), swaps: s.keywordSwaps } : { text, swaps: s.keywordSwaps };
+  // "Handled frontend tasks" is not "Built frontend tasks": the first verb stays theirs.
+  return /\[|^Contributed\b/.test(text) || !opensInTheirWords(line, text) ? { text: tidy(line), swaps: s.keywordSwaps } : { text, swaps: s.keywordSwaps };
 }
 
 /** The title and tools above a line, without contact lines and "Responsibilities:". */

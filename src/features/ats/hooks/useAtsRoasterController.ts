@@ -513,7 +513,8 @@ export function useAtsRoasterController() {
           level: mappedLevel,
           resumeSource,
           jdSource: jobSource,
-          confirmedRequirements: activeRequirements ? activeRequirements.map((r: any) => ({ text: r.text, type: r.type })) : undefined,
+          confirmedRequirements: activeRequirements ? activeRequirements.map((r) => ({ id: r.id, text: r.text, type: r.type })) : undefined,
+          confirmedInBox: Boolean(activeRequirements),
         };
         const response = runAtsEngine(normalizedResume, normalizedJd, engineOptions);
 
@@ -666,7 +667,10 @@ export function useAtsRoasterController() {
     if (!resumeText.trim() || !jobText.trim()) return;
     if (!confirmedRequirements) {
       void import('./jdPreview').then(({ previewJdRequirementsForModal }) => {
-        setParsedJdData(previewJdRequirementsForModal(jobText));
+        const preview = previewJdRequirementsForModal(resumeText, jobText);
+        // Text that cannot be read: the scan itself says what is wrong with it.
+        if (!preview) return executeAnalysis();
+        setParsedJdData(preview);
         setIsConfirmModalOpen(true);
       });
       return;

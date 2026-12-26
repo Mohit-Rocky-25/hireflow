@@ -36,7 +36,7 @@ export const NOT_SKILLS: ReadonlySet<string> = new Set(
     'vi', 'sr', 'jr', 'mr', 'mrs', 'dr', 'id', 'ok', 'am', 'pm', 'asap', 'tech', 'btech', 'mtech', 'mca', 'bca', 'bsc',
     'msc', 'bcom', 'mcom', 'cs', 'cse', 'ece', 'eee', 'ee', 'iit', 'nit', 'iiit', 'iits', 'nits', 'ssc', 'hsc', 'cbse', 'icse',
     'ats', 'ai', 'ui', 'ux', 'qa', 'sde', 'swe', 'sdet', 'fe', 'be', 'llc', 'inc', 'ltd', 'pvt', 'plc', 'p2p', 'o2c', 'co', 'hq', 'ny',
-    'nyc', 'sf', 'la', 'ca', 'tx', 'wa', 'pdf', 'doc', 'url', 'www', 'com', 'saas', 'paas', 'iaas', 'fintech', 'edtech',
+    'nyc', 'sf', 'la', 'ca', 'tx', 'wa', 'pdf', 'doc', 'url', 'www', 'com', 'saas', 'paas', 'iaas', 'fintech', 'edtech', 'fmcg', 'bfsi', 'nbfc', 'agritech', 'martech', 'proptech', 'q-commerce',
     'healthtech', 'linkedin', 'youtube', 'whatsapp', 'iphone', 'ipad', 'ecommerce', 'mcdonalds', 'mckinsey', 'covid',
     'esop', 'esops', 'gst', 'tds', 'pf', 'pan', 'gdpr' /* GDPR is a regulation; handled as compliance elsewhere */,
   ]
@@ -94,7 +94,7 @@ export function employerNamesIn(lines: TaggedLine[], afterWith = true): Set<stri
   for (const l of lines) {
     // "Experience with Quillon" names a tool as often as "a career with Quillon" names a company: the caller decides.
     const text = afterWith ? l.text : l.text.replace(/\bwith\b/g, '-');
-    for (const m of text.matchAll(/\b(?:At|at|join|Join|About|with)\s+([A-Z][A-Za-z0-9&]+)\b(?=\s*(?:,|we\b|you\b|is\b|as\b|and\b|$))|\b([A-Z][A-Za-z0-9&]+)\s+(?:is\s+(?:a|an|the|one|looking|seeking|leading|widely|committed)|offers|pride)\b/g)) out.add((m[1] ?? m[2]).toLowerCase());
+    for (const m of text.matchAll(/\b(?:At|at|join|Join|About|with)\s+([A-Z][A-Za-z0-9&]+)\b(?=\s*(?:,|we\b|you\b|is\b|as\b|and\b|$))|\b([A-Z][A-Za-z0-9&]+)\s+(?:is\s+(?:a|an|the|one|looking|seeking|leading|widely|committed)|offers|runs|operates|builds|provides|serves|has\s+(?:over|more|been|a|\d)|was\s+founded|pride)\b/g)) out.add((m[1] ?? m[2]).toLowerCase());
   }
   return out;
 }

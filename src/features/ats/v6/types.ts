@@ -88,7 +88,9 @@ export interface QualityCheck {
     | 'measured_results'
     | 'project_substance'
     | 'skills_used'
-    | 'boilerplate';
+    | 'boilerplate'
+    /** Shown only when a word is misspelled, and never part of the score. */
+    | 'spelling';
   label: string;
   /** 0 to 1. Pass/fail checks are 0 or 1; ratio checks are the ratio itself. */
   score: number;

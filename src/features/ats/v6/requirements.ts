@@ -16,10 +16,11 @@ import { COURSE_AS_PROJECT_DEPTH, PROOF_CREDIT } from '../../../config/experienc
 import { readExperience } from './experience';
 import { databaseRow } from './databases';
 import { misspelledMentions } from './spelling';
+import { FOR_OUTPUT } from '../../../config/productGroups';
 import { provenBy, USED_THROUGH } from '../../../config/impliedSkills';
 import { usedThoughOnlyListed } from './corroborate';
 import { bestClueLine, CLUES_WHEN_LISTED, CLUES_WHEN_UNNAMED } from './clues';
-import { NEVER_ON_CS_POST, NOT_AN_ASK } from '../../../config/computerScience';
+import { NEVER_A_GAP, NEVER_ON_CS_POST, NOT_AN_ASK } from '../../../config/computerScience';
 import { SHOWN_BY } from '../knowledge/taxonomy/engineeringPack';
 import { SKILL_BY_ID } from '../knowledge/taxonomy';
 import { NAMES_INSIDE } from '../knowledge/taxonomy/csSkillNames';
@@ -315,7 +316,7 @@ export function buildRequirementRows(
     const movedOff = src && ids.every((id) => csNames?.covered.get(id)?.has(src.sourceSentence ?? ''));
     // "Resolve within the SLA" files the post under reliability work without asking for it.
     const naming = cs && !isGroup && !isAskedName(ids[0]) ? lines.filter((l) => l.skillIds.includes(ids[0])) : [];
-    const onlyInPassing = naming.length > 0 && naming.every((l) => asksNothing(postName(ids[0], sr.canonical, l.text)));
+    const onlyInPassing = (cs && !isGroup && NEVER_A_GAP.has(ids[0])) || naming.length > 0 && naming.every((l) => asksNothing(postName(ids[0], sr.canonical, l.text)));
     const { tag, jdQuote } = tagForSkills(ids, lines, movedOff ? undefined : src?.sourceSentence, [sr.canonical]);
     if (tag === 'eligibility' || tag === 'context') continue;
 
@@ -439,6 +440,11 @@ export function buildRequirementRows(
     // A kid is one tool row ("Redux") or an either/or row of tools ("Redux or Zustand").
     const kids = merged.filter((r) => r !== parent && r.tag === parent.tag && r.jdQuote === parent.jdQuote && r.skillIds.every((id) => tools.includes(id)));
     if (kids.length === 0) continue;
+    // "Power BI or Tableau for dashboards": the tools are asked for, so a line about "dashboards" does not meet it.
+    if (FOR_OUTPUT.test(parent.jdQuote) && !kids.some((k) => k.skillIds.includes(parent.skillIds[0]))) {
+      merged.splice(merged.indexOf(parent), 1);
+      continue;
+    }
     const best = [parent, ...kids].reduce((a, b) => (RANKS[b.level] > RANKS[a.level] ? b : a));
     const kidLabels = kids.flatMap((k) => (k.options?.length === k.skillIds.length ? k.options : [k.label]));
     Object.assign(parent, {

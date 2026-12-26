@@ -16,40 +16,37 @@ export const InspectorHeader: React.FC<InspectorHeaderProps> = ({
   resumeText,
   jdText,
 }) => {
-  const company = audit.jd.company || 'Unknown Company';
+  const company = audit.jd.company && !/^unknown company$/i.test(audit.jd.company) ? audit.jd.company : null;
   const role = audit.jd.roleTitle || 'Target Role';
+  const KIND: Partial<Record<AuditEntry['kind'], string>> = { ats_roast: 'Resume check' };
   const score = audit.overallScore;
   const delta = audit.delta?.overallDeltaPts ?? null;
 
   return (
-    <header className="border-b border-[var(--ms-border)] bg-[var(--ms-surface)] px-6 py-4 font-mono text-xs">
+    <header className="border-b border-[var(--ms-border)] bg-[var(--ms-surface)] px-4 sm:px-6 py-4 font-mono text-xs">
       <div className="flex flex-wrap items-center justify-between gap-4">
         {/* Left: Back button & Target info */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-start sm:items-center gap-3 min-w-0 max-w-full">
           <button
             type="button"
             onClick={onClose}
-            className="flex items-center gap-1 px-2.5 py-1 rounded border border-[var(--ms-border-strong)] bg-[var(--ms-surface)] text-[var(--ms-body)] hover:text-[var(--ms-accent-text)] hover:bg-[var(--ms-surface-2)] transition-colors cursor-pointer"
+            className="shrink-0 flex items-center gap-1 px-2.5 py-1 rounded border border-[var(--ms-border-strong)] bg-[var(--ms-surface)] text-[var(--ms-body)] hover:text-[var(--ms-accent-text)] hover:bg-[var(--ms-surface-2)] transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Portal</span>
+            <span>Scans</span>
           </button>
 
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="font-bold text-[var(--ms-ink)] text-sm">
-                {company}
-              </span>
-              <span className="text-[var(--ms-muted)]">/</span>
-              <span className="text-[var(--ms-body)] text-sm">
-                {role}
-              </span>
-              <span className="px-2 py-0.5 rounded text-[10px] font-semibold uppercase bg-[var(--ms-surface-2)] text-[var(--ms-muted)] border border-[var(--ms-border-strong)]">
-                {audit.kind.replace('_', ' ')}
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span className="font-bold text-[var(--ms-ink)] text-sm">{role}</span>
+              {company && <span className="text-[var(--ms-body)] text-sm">{company}</span>}
+              <span className="whitespace-nowrap px-2 py-0.5 rounded text-[10px] font-semibold uppercase bg-[var(--ms-surface-2)] text-[var(--ms-muted)] border border-[var(--ms-border-strong)]">
+                {KIND[audit.kind] ?? audit.kind.replace(/_/g, ' ')}
               </span>
             </div>
             <div className="text-[11px] text-[var(--ms-muted)] mt-0.5">
-              Evaluated on {new Date(audit.createdAt).toLocaleString()} • Engine v{audit.engineVersion}
+              Checked on {new Date(audit.createdAt).toLocaleString()}
+              <span className="max-sm:hidden"> • Engine v{audit.engineVersion}</span>
             </div>
           </div>
         </div>
@@ -70,7 +67,7 @@ export const InspectorHeader: React.FC<InspectorHeaderProps> = ({
         </div>
 
         {/* Right: Score Chip & Close */}
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 max-sm:w-full max-sm:justify-between">
           <div className="flex items-baseline gap-1.5">
             <span className="text-xs text-[var(--ms-muted)] uppercase font-semibold">Fit:</span>
             <span className="text-xl font-bold text-[var(--ms-ink)]">{score}</span>
@@ -83,7 +80,7 @@ export const InspectorHeader: React.FC<InspectorHeaderProps> = ({
                     : 'bg-[var(--ms-danger)]/10 text-[var(--ms-danger)] border border-[var(--ms-danger)]/40'
                 }`}
               >
-                {delta > 0 ? `+${delta}` : delta}%
+                {delta > 0 ? `+${delta}` : delta} pts
               </span>
             )}
           </div>
@@ -93,7 +90,7 @@ export const InspectorHeader: React.FC<InspectorHeaderProps> = ({
             resumeText={resumeText}
             jdText={jdText}
             highlighted={true}
-            label="Download Complete Report"
+            label="Download report"
           />
 
           <button

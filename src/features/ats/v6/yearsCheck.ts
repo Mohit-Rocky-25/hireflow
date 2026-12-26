@@ -24,6 +24,8 @@ export interface YearsResult {
   /** Entries whose dates are missing or cannot be read. */
   undated: string[];
   fresherRole: boolean;
+  /** The summary's own total, when it and the dates do not agree. */
+  saysInstead?: { said: string; dated: number };
 }
 
 const round1 = (n: number) => Math.round(n * 10) / 10;
@@ -50,6 +52,17 @@ function countMonths(entries: readonly ExperienceEntry[], share: (t: ExperienceT
   return [...best.values()].reduce((a, b) => a + b, 0) + loose;
 }
 
+/** "2 years and 6 months of experience", "3 years of professional experience". A field between them ("3 years of Java experience") counts something else, and "2+" may be any more. */
+const OWN_TOTAL = /\b(\d{1,2}(?:\.\d)?)\s*(?:years?|yrs?)(?:\s*(?:,|and|&)?\s*(\d{1,2})\s*months?)?\s+of\s+(?:(?:total|overall|professional|work|working|industry|hands-on|full-time)\s+){0,2}experience\b/i;
+const TOTALS_APART = 0.75;
+function totalApart(resumeText: string, dated: readonly number[]): YearsResult['saysInstead'] {
+  const m = OWN_TOTAL.exec(resumeText);
+  if (!m) return undefined;
+  const said = Number(m[1]) + Number(m[2] ?? 0) / 12;
+  // With and without internships: either way of counting is fair.
+  return dated.every((d) => d > 0 && Math.abs(said - d) >= TOTALS_APART) ? { said: m[0].replace(/\s+of\b.*$/i, ''), dated: dated[0] } : undefined;
+}
+
 const needsDates = (e: ExperienceEntry) => !e.span && YEARS_SHARE[e.type].otherRole > 0;
 
 export function measureYears(entries: readonly ExperienceEntry[], reading: YearsReading, resumeText: string): YearsResult | null {
@@ -68,14 +81,17 @@ export function measureYears(entries: readonly ExperienceEntry[], reading: Years
       return { type, years: round1(countMonths(own, () => 1) / 12), counted: round1(countMonths(own, share) / 12) };
     })
     .filter((p) => entries.some((e) => e.type === p.type && e.span));
+  const undated = entries.filter(needsDates).map((e) => e.title);
+  const saysInstead = undated.length === 0 ? totalApart(resumeText, [countMonths(entries, () => 1) / 12, countMonths(entries, (t) => (TRAINING_TYPES.has(t) || t === 'internship' ? 0 : 1)) / 12]) : undefined;
   return {
     asked: ask?.min ?? 0,
     askedMax: ask?.max ?? null,
     shown: Math.max(months / 12, stated),
     possible: Math.max(possibleMonths / 12, stated),
     parts,
-    undated: entries.filter(needsDates).map((e) => e.title),
+    undated,
     fresherRole,
+    ...(saysInstead ? { saysInstead } : {}),
   };
 }
 
@@ -93,7 +109,14 @@ export function workedIn(field: string, entries: readonly ExperienceEntry[], job
   return [...words(jobTitle)].some((w) => !GENERAL.has(w) && titles.has(w));
 }
 
-export function yearsCheck(result: YearsResult | null, reading: YearsReading, entries: readonly ExperienceEntry[], requiredShownAtWork: number, jobTitle = ''): EligibilityCheck | null {
+/** The gap against the post, and a word when the summary and the dates tell two stories. */
+export function yearsCheck(...args: Parameters<typeof againstPost>): EligibilityCheck | null {
+  const row = againstPost(...args);
+  const said = args[0]?.saysInstead;
+  return row && said ? { ...row, status: row.status === 'pass' ? 'check' : row.status, note: `${row.note} Your resume says ${said.said}, but its dates add up to about ${say(said.dated)}: make the two agree.` } : row;
+}
+
+function againstPost(result: YearsResult | null, reading: YearsReading, entries: readonly ExperienceEntry[], requiredShownAtWork: number, jobTitle = ''): EligibilityCheck | null {
   const ask = reading.ask;
   if (!result || !ask || ask.min <= 0) return null;
   const need = ask.min;

@@ -39,13 +39,10 @@ export function FresherChecksPanel({ resumeText, className = '' }: FresherChecks
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h3 className="text-sm font-bold text-white uppercase tracking-tight">Fresher &amp; Student Quality Checks</h3>
-              <span className="px-2 py-0.5 rounded text-[10px] font-semibold uppercase tracking-[1px] bg-black text-silver border border-charcoal">
-                Fresher checks
-              </span>
+              <h3 className="text-sm font-bold text-white uppercase tracking-tight">Checks for students and freshers</h3>
             </div>
             <p className="text-xs text-silver mt-0.5">
-              Indian campus conventions, space-saving recommendations, and project elevation tips.
+              What to remove, what to link, and how to make your projects stand out.
             </p>
           </div>
         </div>
@@ -65,15 +62,11 @@ export function FresherChecksPanel({ resumeText, className = '' }: FresherChecks
             <div className="flex items-center justify-between">
               <span className="font-bold text-white flex items-center gap-1.5 uppercase tracking-[1px]">
                 <FileCheck2 className="w-3.5 h-3.5 text-volt stroke-[1.5px]" />
-                Parser-Friendliness Heuristics (Text-Extracted)
-              </span>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-near-black border border-charcoal text-silver uppercase">
-                ParseConfidence: High
+                Check your PDF by eye
               </span>
             </div>
             <p className="text-[11px] text-silver leading-relaxed">
-              <strong className="text-white">Layout Honesty Note:</strong> Text-only scanning can inspect word density and heading markers, but cannot physically confirm multi-column layout or text-box coordinates.
-              {' '}<strong className="text-white">Manual Check:</strong> Open your PDF file directly and ensure single-column layout, zero floating text boxes, and that text can be highlighted and copied cleanly with your cursor.
+              We read the text, so we cannot see columns or text boxes. Open your PDF: it should have one column, and you should be able to select and copy the text.
             </p>
           </div>
 
@@ -82,10 +75,10 @@ export function FresherChecksPanel({ resumeText, className = '' }: FresherChecks
             <div className="bg-black border border-pale-yellow/60 rounded p-3.5 space-y-2">
               <div className="flex items-center gap-2 text-pale-yellow font-bold uppercase tracking-[1px]">
                 <Trash2 className="w-3.5 h-3.5 shrink-0 stroke-[1.5px]" />
-                <span>Space-Saving Opportunities: Traditional Details Detected ({auditResult.omittableItemsFound.length})</span>
+                <span>You can remove these ({auditResult.omittableItemsFound.length})</span>
               </div>
               <p className="text-[11px] text-silver">
-                The following traditional conventions consume vertical space without providing engineering evaluation points:
+                They take up space and do not help with a tech job:
               </p>
               <ul className="space-y-1.5 pl-1">
                 {auditResult.checks
@@ -103,7 +96,7 @@ export function FresherChecksPanel({ resumeText, className = '' }: FresherChecks
           ) : (
             <div className="bg-black border border-volt/60 rounded p-3 text-[11px] text-volt flex items-center gap-2">
               <CheckCircle2 className="w-3.5 h-3.5 text-volt shrink-0 stroke-[1.5px]" />
-              <span>Clean layout: No outdated campus declaration blocks or extraneous personal details detected.</span>
+              <span>No declaration or extra personal details found. Good.</span>
             </div>
           )}
 
@@ -111,12 +104,12 @@ export function FresherChecksPanel({ resumeText, className = '' }: FresherChecks
           <div className="bg-black border border-charcoal rounded p-3.5 space-y-2">
             <div className="flex items-center gap-2 font-bold text-white uppercase tracking-[1px]">
               <Code2 className="w-3.5 h-3.5 text-volt shrink-0 stroke-[1.5px]" />
-              <span>Project Artifacts &amp; Live Links</span>
+              <span>Project links</span>
             </div>
             {auditResult.liveLinksDetected.length > 0 ? (
               <div className="space-y-1.5">
                 <p className="text-[11px] text-silver">
-                  Detected live links in document text (advisory verification):
+                  Links found in your resume. Open each one to be sure it works:
                 </p>
                 {auditResult.liveLinksDetected.map((l, idx) => (
                   <div key={idx} className="flex items-center justify-between bg-near-black p-2 rounded border border-charcoal font-mono text-[11px]">
@@ -127,7 +120,7 @@ export function FresherChecksPanel({ resumeText, className = '' }: FresherChecks
               </div>
             ) : (
               <p className="text-[11px] text-silver leading-relaxed">
-                No GitHub profile or live project link detected. For students and freshers, linking to an active GitHub profile is the single strongest signal of genuine coding initiative.
+                No GitHub or live project link found. For a student, a link to code you wrote is one of the best things to add.
               </p>
             )}
           </div>
@@ -137,10 +130,10 @@ export function FresherChecksPanel({ resumeText, className = '' }: FresherChecks
             <div className="bg-black border border-charcoal rounded p-3.5 space-y-2">
               <div className="flex items-center gap-2 text-white font-bold uppercase tracking-[1px]">
                 <Lightbulb className="w-3.5 h-3.5 text-volt shrink-0 stroke-[1.5px]" />
-                <span>Elevating Starter Projects into Standout Portfolio Items</span>
+                <span>Make common projects stand out</span>
               </div>
               <p className="text-[11px] text-silver">
-                Common starter projects were identified. You are not penalized, but adding these production signals will elevate them above standard tutorial clones:
+                Many students have these projects. You lose nothing for them, but these additions set yours apart:
               </p>
               <div className="space-y-2 pt-1">
                 {auditResult.distinctiveSuggestions.map((sug, i) => {

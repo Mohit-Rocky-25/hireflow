@@ -129,13 +129,14 @@ export const QUALITY_FIX: Record<import('./types').QualityCheck['id'], { action:
   sections: { action: 'Use standard headings an ATS recognises: Education, Experience, Projects, Skills.', examplesLabel: 'Missing' },
   extractable: { action: 'Write experience as one bullet per line so it can be read line by line.', examplesLabel: 'Example' },
   layout: { action: 'Use one column, no tables or text boxes, and export a text-based PDF.', examplesLabel: 'Example' },
-  length: { action: 'Trim or expand to the suggested length; cut lines that do not support this job.', examplesLabel: 'Example' },
+  length: { action: 'Too short: add what you did, how, and what came of it. Too long: cut the lines that do not support this job.', examplesLabel: 'Example' },
   action_verbs: { action: 'Start each of these with what you did yourself: Built, Designed, Fixed, Tested, Wrote, Led.', examplesLabel: 'Hides what you did' },
   clear_bullets: { action: 'Add one thing only you know: the tool or method, the size or place, the standard or check, or what came of it. No percentage is needed.', examplesLabel: 'Says too little' },
   measured_results: { action: 'For two or three lines, add what came of it: how you checked it, who used it, what was handed over, or a number you measured. A percentage on its own earns nothing.', examplesLabel: 'No result or check yet' },
   project_substance: { action: 'For each project say what you did yourself, how, and how you checked it or what came of it. The problem behind it makes it stronger.', examplesLabel: 'Says the least' },
   skills_used: { action: 'Move these skills into a work or project bullet that shows where you used them.', examplesLabel: 'Only in your skills list' },
   boilerplate: { action: 'Delete these blocks; recruiters skip them and they push your projects down the page.', examplesLabel: 'Blocks to cut' },
+  spelling: { action: 'Correct these words', examplesLabel: 'Found' },
 };
 
 /** Required items the resume shows or lists, out of all Required items. One being learned is counted beside them, not among them. */
@@ -165,3 +166,6 @@ export const FIX_RULE_LABEL: Record<RoasterReportV6['fixFirst'][number]['rule'],
   build_it: 'Build proof',
   quality: 'Resume quality',
 };
+
+/** A line of the post without its bullet mark, for quoting. */
+export const quoteLine = (line: string): string => line.replace(/^[\s\-*\u2022\u25AA\u25CF\u25E6\u2013\u2014]+/, '').trim();

@@ -57,6 +57,8 @@ const LORA = { id: 'llm_finetuning', re: /\bQ?LoRA\b(?!WAN)(?=[^\n]*\b(?:tun\w+|
 
 export const SOFTWARE_TOLD: ReadonlyArray<Phrase> = [
   LORA,
+  // "Cleaned 18 months of sales records": data cleaning, named by its verb.
+  p('data_quality', String.raw`\bclean(?:ed|ing|s)?\s+(?:up\s+)?(?:[\w.,()-]+\s+){0,6}(?:data|datasets?|records|rows|entries|logs)\b|\bdata\s+clean(?:ed|ing|up)\b`),
   p('infra_monitoring', String.raw`\bmails?\s+(?:me\s+|us\s+)?free\s+disk\s+space\b|\bdisk\s+(?:space\s+)?alerts?\b`),
   p('unified_endpoint_management', String.raw`\bpatch(?:es|ed)?\b[^.\n]{0,40}\b(?:PCs?|laptops?|rings|office)\b`),
   p('high_availability', String.raw`\b(?:second\s+(?:internet\s+)?(?:line|server)\b[^\n]{0,60}\b(?:change\s+over|takes?\s+over|cut\s+test|switch)|fail(?:ed)?[\s-]?over|cut\s+test\s+took)`),

@@ -105,6 +105,8 @@ export const V6_QUALITY_WEIGHTS = Object.freeze({
   layout: 0.75,
   length: 0.5,
   boilerplate: 0.25,
+  /** Told, not scored: one slip says nothing about the work. */
+  spelling: 0,
 });
 /** Lines with a result that are enough for a whole resume, however long it is. */
 export const ENOUGH_RESULTS = 3;

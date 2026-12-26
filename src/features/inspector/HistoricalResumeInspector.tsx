@@ -76,7 +76,7 @@ export const InspectorView: React.FC<HistoricalResumeInspectorProps> = ({
     <div className="min-h-screen bg-[var(--ms-canvas)] text-[var(--ms-ink)] flex flex-col">
       <InspectorHeader audit={audit} onClose={handleClose} resumeText={resumeText ?? undefined} jdText={jdText ?? undefined} />
 
-      <main className="max-w-[1600px] w-full mx-auto p-6 flex-1 flex flex-col space-y-4">
+      <main className="max-w-[1600px] w-full mx-auto p-3 sm:p-6 flex-1 flex flex-col space-y-4">
         {/* Comparison Toolbar */}
         <CompareControls
           availableAudits={availableCompareAudits}

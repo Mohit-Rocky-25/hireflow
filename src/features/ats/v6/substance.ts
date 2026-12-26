@@ -26,6 +26,8 @@ const PERCENT = /\b\d[\d.,]*\s?(?:%|percent|per\s+cent)/gi;
 const HYPE = /\b(?:revolutionary|spearhead\w*|pioneer\w*|champion(?:ed|ing)|invented|novel|perfect\w*|guaranteeing|military[\s-]grade|flagship|visionary|transform(?:ed|ing|ative)|expertly|disrupt\w+|next[\s-]?gen(?:eration)?|cutting[\s-]edge|state[\s-]of[\s-]the[\s-]art|world[\s-]class|intelligent|ai[\s-](?:powered|based|driven|enabled)|advanced|autonomous|comprehensive|enterprise[\s-]?(?:grade|level)?|premium|expert|innovative|futuristic|holistic|industry\s+4\.0|digital\s+twin|blockchain|self[\s-](?:learning|healing)|breakthrough|unmatched|exceptional|outperform\w*|superior|high[\s-](?:end|fidelity)|full(?:y)?\s+automat\w+|mission[\s-]critical)\b/gi;
 const EXTREME = /\b(?:100\s?(?:%|percent)|99(?:\.\d+)?\s?(?:%|percent)|zero[\s-](?:\w+[\s-])?(?:errors?|defects?|failures?|downtime|emission\w*|accidents?|incidents?|loss(?:es)?|leakage|maintenance|latency|energy|waste|preservatives|false)|[2-9]\d{2,}\s?%|\d+x\b|\d+\s+times\s+(?:faster|better|higher|stronger|more)|\d[\d,.]*\s?\+?\s?(?:lakhs?|crores?|million|billion|tb)\b|\d{1,3}(?:,\d{2,3})*,000\s+(?:users|applications|devices|customers|nodes|hectares|people|suppliers|vehicles|homes)|all\s+(?:attacks?|conditions|cases|experiments|speeds)|entire\s+(?:city|plant|district|industrial|state)|better\s+than|(?:doubl|tripl|quadrupl)(?:ed|ing)|\d[\d,]*\s?\+|every\s+condition)(?=\W|$)/gi;
 const UPLIFT = /\b(?:improv|increas|reduc|cut|boost|enhanc|sav|slash|optimi[sz]|decreas|lower|achiev|rais|grow|accelerat|minimi[sz]|maximi[sz])\w*\b[^.]{0,70}?\bby\s+(?:up\s+to\s+|over\s+|more\s+than\s+)?\d+\s?(?:%|percent)|\b\d+\s?(?:%|percent)\s+(?:higher|lower|faster|better|less|more|improvement|reduction|increase|saving|efficien\w+)/gi;
+/** "2.3 lakh rows", "a public dataset (7,000 customers)": the size of what was worked on, which boasts of nothing. */
+const DATA_SIZE = /\b\d[\d,.]*\s*(?:k|lakhs?|crores?|million|billion)?\s?\+?\s*(?:rows?|records|entries|images|photos|reviews|tweets|comments|samples|transactions|data\s?points|documents|articles|sentences)\b|\b(?:data\s?sets?|data|records)\s*\([^)]*\d[^)]*\)/gi;
 const TAUGHT = /\b(?:as\s+(?:taught|per\s+the\s+(?:lab|manual|record)|given|shown)|tutorial|youtube|playlist|online\s+kit|kit|lab\s+(?:sheet|manual|record|experiment)|manual|udemy|course\s+(?:project|example)|from\s+(?:the\s+)?internet|record\s+book|downloaded|kaggle)\b/gi;
 const REPORTED = /\b(?:is|are|was|were|has\s+been|have\s+been|can\s+be)\s+(?:then\s+|also\s+|successfully\s+)?(?:designed|developed|made|used|created|plotted|displayed|shown|simulated|analy[sz]ed|studied|selected|calculated|implemented|connected|stored|observed|obtained|discussed|assigned|meshed|modelled|modeled|applied|varied|prepared|found\s+(?:to|safe)|given|written|saved|sent|controlled|based)\b/gi;
 const VERB = /\b(?!(?:need|speed|feed|embedded|advanced|based|limited)\b)(?:[a-z]{2,}ed|is|are|was|were|has|had|made|built|wrote|drew|ran|found|led|took|kept|set|cut|gave|did|got|put|came|went|fell|works?|runs?|reads?|shows?)\b/i;
@@ -67,7 +69,7 @@ export function substanceFeatures(text: string): Record<SubstanceFeature, number
     firstPerson: cap(count(text, FIRST), 3),
     units: cap(count(text, UNITS), 4),
     hype: cap(count(text, HYPE), 3),
-    extreme: cap(count(text, EXTREME), 2),
+    extreme: cap(count(text.replace(DATA_SIZE, ' '), EXTREME), 2),
     uplift: cap(count(text, UPLIFT), 2),
     barePercent: percent > 0 && beforeAfter === 0 && check === 0 ? 1 : 0,
     taught: cap(count(text, TAUGHT), 2),

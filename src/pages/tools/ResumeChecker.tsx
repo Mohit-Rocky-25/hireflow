@@ -468,7 +468,7 @@ export function ResumeChecker() {
           <div className="flex items-center gap-2.5">
             <span className="w-2 h-2 rounded-full bg-volt flex-shrink-0"></span>
             <span>
-              <strong>Deterministic Matching & Fair Use:</strong> Scoring executes purely on lexical & token boundaries with zero generative hallucinations. All company benchmarks and role titles are processed under Nominative Fair Use and Section 52(1)(a) of the Indian Copyright Act (Educational research & private study).
+              <strong>How this works:</strong> the score comes from fixed rules. AI reads and rewords, and every quote it gives is checked against your resume. Company and product names belong to their owners.
             </span>
           </div>
           <DataProvenanceModal
@@ -486,6 +486,7 @@ export function ResumeChecker() {
           onConfirm={handleConfirmRequirements}
           extractedRequirements={parsedJdData.extractedRequirements || []}
           unrecognizedRequirements={parsedJdData.unrecognizedRequirements || []}
+          edited={Boolean(confirmedRequirements)}
         />
       )}
 

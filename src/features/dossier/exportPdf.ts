@@ -1255,14 +1255,14 @@ export async function generatePdfDossier(rawModel: DossierModel): Promise<Uint8A
       borderColor: rgb(0.88, 0.9, 0.94),
       borderWidth: 0.5,
     });
-    page.drawText(`• Deterministic Evaluation: Evaluated against public career intake criteria for ${model.target.company || 'Unspecified Employer'} (${model.target.roleTitle || 'Selected Role'}).`, {
+    page.drawText(`• Checked with fixed rules against public career information for ${model.target.company || 'Unspecified Employer'} (${model.target.roleTitle || 'Selected Role'}).`, {
       x: margin + 8,
       y: y - 12,
       size: 7,
       font: fontRegular,
       color: rgb(0.2, 0.25, 0.35),
     });
-    page.drawText(`• Fair Use & IP: Indian Copyright Act §52 & Nominative Fair Use. All company trademarks belong to their respective owners.`, {
+    page.drawText(`• Company names belong to their owners. HireFlow is not connected to any employer named here.`, {
       x: margin + 8,
       y: y - 22,
       size: 7,
@@ -2103,7 +2103,7 @@ export async function generatePdfDossier(rawModel: DossierModel): Promise<Uint8A
       font: fontRegular,
       color: rgb(0.45, 0.5, 0.55),
     });
-    p.drawText(`Deterministic Evaluation • Indian Copyright Act §52 & Nominative Fair Use`, {
+    p.drawText('Company names belong to their owners', {
       x: margin + contentWidth - 230,
       y: margin + 4,
       size: 7,

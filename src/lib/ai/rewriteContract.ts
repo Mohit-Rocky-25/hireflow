@@ -3,8 +3,10 @@
 // The AI sees the weak lines, the job or project title above each one, and what the post asks for. It offers two
 // ways to say the same thing. It may never add a tool, number, result or claim: every version is checked word by
 // word against the person's own text, on the server and again in the browser, and dropped when it adds something.
-// No import: this file runs in both.
+// It runs in both, so what it imports must need nothing else, and end in .js for the server.
 // ============================================================
+
+import { RESUME_SLIPS } from '../../config/resumeSpelling.js';
 
 export const REWRITE_TASK = 'rewrite_lines';
 export const REWRITE_PROMPT_VERSION = 'rewrite-lines-4';
@@ -212,8 +214,12 @@ function namesIn(line: string): string[] {
 const listOf = (items: string[]): string => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`);
 
 /** What the person has to confirm before using a version, or null when it holds something they never wrote. */
+const withoutSlips = (t: string): string => t.replace(/[A-Za-z]{3,}/g, (w) => RESUME_SLIPS.get(w.toLowerCase()) ?? w);
+
 export function checkVersion(text: string, target: RewriteTarget): string[] | null {
-  const { line, heading } = target;
+  // The person wrote "deployement": "deployment" and "deployed" are their own word, spelled right.
+  const line = withoutSlips(target.line);
+  const { heading } = target;
   const count = text.split(' ').length;
   if (count < (line.split(/\s+/).length <= 4 ? 2 : REWRITE_LIMITS.minWords) || count > Math.max(REWRITE_LIMITS.maxWords, Math.min(48, line.split(/\s+/).length))) return null;
   const holders = line.match(/\[[A-Z]+(?:_\d+)?\]/g) ?? [];

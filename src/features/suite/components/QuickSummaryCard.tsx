@@ -196,7 +196,7 @@ export function QuickSummaryCard({
 
       {/* Cross-Tool Next Actions */}
       <div className="pt-3.5 mt-3.5 border-t border-charcoal flex flex-wrap items-center justify-between gap-2 text-xs">
-        <span className="text-silver text-[11px] font-semibold uppercase tracking-[1.4px]">Recommended Next Action:</span>
+        <span className="text-silver text-[11px] font-semibold uppercase tracking-[1.4px]">Next, try:</span>
         <div className="flex items-center gap-2">
           <Link
             to="/tools/resume-checker"

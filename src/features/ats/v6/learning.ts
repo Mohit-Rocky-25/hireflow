@@ -37,8 +37,19 @@ export function orderLearningByTag(lp: LearningPathResult, rows: RequirementRow[
     return t ? TAG_RANK[t] : UNSCORED;
   };
 
+  // "A prerequisite for Microservices" helps only when the report itself asks for microservices.
+  const labels = new Set(rows.flatMap((r) => [r.label, ...(r.options ?? [])]).map((l) => l.toLowerCase()));
+  const askedOnly = (i: LearningPathItem): LearningPathItem => {
+    const m = /^(Learn this first: it is a prerequisite for )(.+)\.$/.exec(i.orderRationale);
+    if (!m) return i;
+    const named = m[2].split(', ').filter((n) => labels.has(n.toLowerCase()));
+    const t = tags.get(i.skillId);
+    return { ...i, orderRationale: named.length > 0 ? `${m[1]}${named.join(', ')}.` : t ? RATIONALE[t] : 'It helps with the other skills in this plan.' };
+  };
   const retag = (i: LearningPathItem): LearningPathItem => {
     const t = tags.get(i.skillId);
+    // "Must-have" on the card means the post's Required list, not the evidence layer's guess.
+    if (t) i = { ...i, required: t === 'required' ? 'must' : 'nice' };
     if (i.stage === 'Foundation') return i;
     const stage = t === 'required' ? 'Core Role Skills' : 'Differentiators';
     // Only the generic must-have / preferred lines are replaced; prerequisite reasons stay.
@@ -46,7 +57,7 @@ export function orderLearningByTag(lp: LearningPathResult, rows: RequirementRow[
     return { ...i, stage, orderRationale: t && generic ? RATIONALE[t] : i.orderRationale };
   };
 
-  const items = lp.items.map(retag);
+  const items = lp.items.map(askedOnly).map(retag);
   const foundation = items.filter((i) => i.stage === 'Foundation');
   const rest = items
     .filter((i) => i.stage !== 'Foundation')

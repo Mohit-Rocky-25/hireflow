@@ -62,8 +62,8 @@ describe('Stage 7: Historical Resume Inspector', () => {
       expect(html).toContain('Software Engineer III');
       expect(html).toContain('88');
       expect(html).toContain('Fit:');
-      expect(html).toMatch(/\+6.*%/);
-      expect(html).toContain('ats roast');
+      expect(html).toMatch(/\+6.*pts/);
+      expect(html).toContain('Resume check');
       expect(html).toContain(sampleAudit.resume.snapshotHash.slice(0, 8));
       expect(html).toContain(sampleAudit.jd.snapshotHash.slice(0, 8));
     });
@@ -79,7 +79,7 @@ describe('Stage 7: Historical Resume Inspector', () => {
         />
       );
 
-      expect(html).toContain('Single evaluation on file for this target');
+      expect(html).toContain('This is your only scan for this job');
     });
 
     it('renders comparison select when past audits are available', () => {
@@ -98,7 +98,7 @@ describe('Stage 7: Historical Resume Inspector', () => {
         />
       );
 
-      expect(html).toContain('Compare with past audit:');
+      expect(html).toContain('Compare with an earlier scan:');
       expect(html).toContain('v0: Initial');
     });
   });
@@ -198,7 +198,7 @@ describe('Stage 7: Historical Resume Inspector', () => {
         />
       );
 
-      expect(html).toContain('Exact Frozen Target JD');
+      expect(html).toContain('The job post you checked');
       expect(html).toContain('Exact Google L4 JD text snippet');
     });
   });
