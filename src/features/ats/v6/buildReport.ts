@@ -17,7 +17,7 @@ import { countedListedRows, countLevels, fitFromLevels, fitWithRange, gradeFor, 
 import { SKILL_CARDS } from '../knowledge/cards';
 import { stepLevel } from './levels';
 import { isCsPost, isCsSkill } from './csPost';
-import { wideCsNames, withAskedNames } from './askedNames';
+import { titleAsk, wideCsNames, withAskedNames } from './askedNames';
 import { employerNamesIn, findUnrecognizedTerms, uncheckedAsks, unreadRequiredItems, unreadShare, type UnrecognizedTerm } from './unrecognized';
 import { skillLine } from './skillLine';
 import { renamed } from './postNames';
@@ -278,13 +278,16 @@ export function buildRoasterReportV6(given: BuildReportInput): RoasterReportV6 {
   // Lines copied from the post into the resume are not evidence of anything.
   const copied = copiedResumeLines(raw.sections ?? [], raw.jdText);
   const own = copied.length > 0 ? { ...raw, ...withoutCopiedEvidence(raw.sections, raw.skillResults, copied) } : raw;
-  const plainLines = tagJdLines(own.jd.specification);
-  const askedIds = own.skillResults.flatMap((r) => [r.skillId, ...(r.orAlternatives ?? [])]);
+  const postLines = tagJdLines(own.jd.specification);
+  const title = titleAsk(own.jdText, postLines);
+  const plainLines = title ? [...postLines, title.line] : postLines;
+  const askedIds = [...own.skillResults.flatMap((r) => [r.skillId, ...(r.orAlternatives ?? [])]), ...(title?.ids ?? [])];
   const computerScience = isCsPost(askedIds, own.jd.roleTitle ?? '', wideCsNames(plainLines));
   // A CS post may name any tool there is: the names the skill list does not hold get their rows here.
   const asked = computerScience ? withAskedNames(own.skillResults, plainLines, employerNamesIn(plainLines, false)) : { results: own.skillResults, lines: plainLines, ids: [], covered: new Map() };
   const input = { ...own, skillResults: asked.results };
   const lines = asked.lines;
+  const bodyLines = title ? lines.filter((l) => l.section !== 'title' || l.tag !== 'required') : lines;
   const yearsReading = readYearsAsk(input.jdText, lines);
   const fresherRole = yearsReading.fresherRole;
   const roleParams = paramsForRole(input.params ?? V6_PARAMS, fresherRole);
@@ -334,7 +337,7 @@ export function buildRoasterReportV6(given: BuildReportInput): RoasterReportV6 {
     r.fix = `Only listed, and past the ${allowance} listed-only skill${allowance === 1 ? '' : 's'} that count${allowance === 1 ? 's' : ''} in full for this resume, so ${stuffed ? 'it earns nothing yet' : 'it earns a small part'}. Add one work or project bullet that shows where you used ${r.label}.`;
   });
   const listedCap: ListedCap = { evidenced: profile.evidenced, listedOnly: profile.listedOnly, allowance, uncounted };
-  const unrecognized = findUnrecognizedTerms(lines, rows, input.resumeText);
+  const unrecognized = findUnrecognizedTerms(bodyLines, rows, input.resumeText);
   const unknownRequired = unrecognized.filter((u) => u.tag === 'required');
   const unknownRequiredMissing = unknownRequired.some((u) => !u.inResume);
   const requiredRowCount = scoredRows.filter((r) => r.tag === 'required').length;
@@ -365,7 +368,7 @@ export function buildRoasterReportV6(given: BuildReportInput): RoasterReportV6 {
     rows: scoredRows,
     resumeText: input.resumeText,
   });
-  const coverage = jdCoverage(lines);
+  const coverage = jdCoverage(bodyLines);
   const unsectioned = !jdHasSections(input.jd.specification);
 
   const limits: string[] = [];
@@ -408,8 +411,8 @@ export function buildRoasterReportV6(given: BuildReportInput): RoasterReportV6 {
     rowCount: rows.length,
     requiredRowCount,
     unknownRequired,
-    unreadRequired: unreadRequiredItems(lines, rows),
-    unreadShare: unreadShare(lines, rows),
+    unreadRequired: unreadRequiredItems(bodyLines, rows),
+    unreadShare: unreadShare(bodyLines, rows),
     namesOnlyMiss: namesOnlyMiss(scoredRows),
     scoredRowCount: scoredRows.length,
     postWords: input.jdText.split(/\s+/).filter(Boolean).length,
@@ -445,7 +448,7 @@ export function buildRoasterReportV6(given: BuildReportInput): RoasterReportV6 {
     jdCoverage: coverage,
     jdUnsectioned: unsectioned,
     unrecognized,
-    uncheckedAsks: uncheckedAsks(lines, rows, input.resumeText ?? ''),
+    uncheckedAsks: uncheckedAsks(bodyLines, rows, input.resumeText ?? ''),
     listedCap,
     ...(copied.length > 0 ? { copiedLines: copied } : {}),
     questions,

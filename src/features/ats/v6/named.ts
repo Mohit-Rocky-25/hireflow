@@ -14,6 +14,7 @@ import { askedName, namesOf } from './askedNames';
 import { bestClueLine, CLUES_WHEN_UNNAMED } from './clues';
 import { usedThoughOnlyListed } from './corroborate';
 import { isNotUsageOf, levelOfMention, LEVEL_RANK, sentencesOf, type DirectMention, type LevelResult } from './levels';
+import { saysWhatWasDone } from './lineContext';
 import type { EvidenceLevel } from './types';
 
 /** Says the person has not done it. Being on the way to learn it is a different thing. */
@@ -31,6 +32,8 @@ export const LEARNING_LABEL =
 
 /** "Full Stack Python training at Naresh Tech (ongoing) - Django, React". */
 const ONGOING_COURSE = /\b(?:courses?|trainings?|certifications?|bootcamp|classes)\b[^.;]{0,80}\(?\b(?:ongoing|in\s+progress|pursuing|not\s+(?:yet\s+)?(?:finished|completed?))\b|\b(?:pursuing|ongoing)\s+(?:\w+\s+){0,4}(?:course|training|certification|bootcamp)\b/i;
+
+const ATTENDED = /\b(?:attended|participated\s+in|undergone|underwent|completed)\b[^.;]{0,60}\b(?:workshop|seminar|webinar|training|course|session|boot\s?camp|programme?)\b/i;
 
 type Stance = 'claims' | 'learning' | 'denied';
 
@@ -51,7 +54,8 @@ export function stanceOf(ids: ReadonlySet<string>, m: DirectMention): Stance {
   if (!isNotUsageOf(ids, m.line)) return 'claims';
   const sentence = m.line.split(/(?<=[a-z0-9)][.;!?])\s+/i).find((t) => DENIED.test(t));
   if (sentence) return 'denied';
-  return LEARNING.test(m.line) ? 'learning' : 'denied';
+  // "Attended a one-day workshop on Java" says neither that it was used nor that it was not.
+  return LEARNING.test(m.line) || ATTENDED.test(m.line) ? 'learning' : 'denied';
 }
 
 interface Named {
@@ -64,7 +68,10 @@ const better = (a: Named, b: Named | null): boolean => {
   const step = LEVEL_RANK[a.level] - LEVEL_RANK[b.level];
   if (step !== 0) return step > 0;
   const proof = (a.mention.proof ?? 1) - (b.mention.proof ?? 1);
-  return proof > 0 || (proof === 0 && (a.mention.depth ?? 0) > (b.mention.depth ?? 0));
+  if (proof !== 0) return proof > 0;
+  const depth = (a.mention.depth ?? 0) - (b.mention.depth ?? 0);
+  // Of two equal lines, the one that tells what was done is the better proof to show ("ASHA RAO (.Net Developer)" is not).
+  return depth > 0 || (depth === 0 && saysWhatWasDone(a.mention.line) && !saysWhatWasDone(b.mention.line));
 };
 
 /**

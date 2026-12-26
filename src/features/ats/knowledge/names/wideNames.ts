@@ -17,6 +17,9 @@ export type NameField =
 
 const FIELDS: Record<NameField, string> = {
   languages: `
+MUMPS|InterSystems Cache|Cache ObjectScript
+Progress 4GL|Progress OpenEdge|OpenEdge ABL
+WML
 J2EE|Java EE|Java EE Applications|JEE|Java Enterprise Edition|Jakarta EE
 JSP|JavaServer Pages|Java Server Pages
 Servlets|Java Servlets|Servlet
@@ -117,7 +120,8 @@ JTA
 RMI
 Java Multithreading|Multithreading|Multi-threading|Multi Threading
 Concurrency
-Design Patterns
+Design Patterns|Factory Pattern|Singleton Pattern|DAO Pattern
+Object-Relational Mapping|ORM|ORM Frameworks|ORM Tools
 `,
   web: `
 WordPress|Word Press
@@ -257,6 +261,7 @@ jQuery Mobile
 JSON-LD
 `,
   backend: `
+IBM DataPower|DataPower|Data Power
 Tomcat|Apache Tomcat
 Maven|Apache Maven
 Gradle
@@ -406,7 +411,7 @@ Domain Driven Design|DDD
 Event Driven Architecture|EDA
 CQRS
 Event Sourcing
-Service Oriented Architecture|SOA
+Service Oriented Architecture|SOA|Service Oriented
 Distributed Systems
 High Availability
 Load Balancing|Load Balancers
@@ -462,7 +467,11 @@ Supabase
 PlanetScale
 Microsoft Access|MS Access|Access!
 Oracle
-Oracle RAC|Real Application Clusters
+Oracle RAC|RAC|Real Application Clusters
+SQL Server Always On|Always On|AlwaysOn|Always On Availability Groups
+BTEQ
+Attunity|Attunity Replicate
+Robo 3T|Robomongo
 RMAN|Recovery Manager
 Data Guard|Oracle Data Guard|Dataguard
 Oracle Data Pump|Data Pump|Datapump
@@ -575,7 +584,7 @@ Metadata Management
 Business Intelligence|BI
 Crystal Reports|Crystal Report|SAP Crystal Reports
 Cognos|IBM Cognos
-BusinessObjects|SAP BusinessObjects|SAP BO|Business Objects
+BusinessObjects|SAP BusinessObjects|SAP BO|Business Objects|BO XI|BO XI R3|BOXI
 MicroStrategy
 QlikView
 Qlik Sense
@@ -872,6 +881,8 @@ CVS
 Perforce
 Mercurial!
 ClearCase|Clear Case|Rational ClearCase|IBM ClearCase
+SCCS
+ChangeMan|Changeman ZMF
 ClearQuest|Rational ClearQuest
 Visual SourceSafe|VSS
 PVCS
@@ -992,7 +1003,8 @@ Structured Cabling|Network Cabling
 Wireless Networking|Wireless Networks|Wi-Fi|Wifi
 `,
   systems: `
-Unix|UNIX/Linux
+Unix
+UNIX/Linux|Linux/Unix|Unix or Linux|Linux or Unix
 Windows!|Microsoft Windows|MS Windows|Windows OS
 Windows Server|Microsoft Server|Windows Servers
 Windows 10
@@ -1012,7 +1024,8 @@ FreeBSD
 Solaris|Sun Solaris|Oracle Solaris
 AIX|IBM AIX
 HP-UX
-z/OS|ZOS
+z/OS|ZOS|MVS
+REXX
 AS/400|AS400|iSeries|IBM i
 JCL
 CICS
@@ -1108,6 +1121,7 @@ Kaseya
 Altiris
 LANDesk
 Tivoli|IBM Tivoli
+Tivoli Storage Manager|TSM|IBM TSM|IBM Spectrum Protect
 Control-M
 Autosys|AutoSys
 Cron Jobs|Cron
@@ -1226,7 +1240,7 @@ Auth0
 Keycloak
 SAML
 OAuth|OAuth 2.0|OAuth2
-OpenID Connect|OIDC
+OpenID Connect|OIDC|Open ID Connect|OpenID|Open ID
 JWT|JSON Web Tokens
 Kerberos
 Single Sign-On|SSO|Single Sign On
@@ -1245,7 +1259,7 @@ FedRAMP
 RMF
 COBIT
 GRC
-RSA Archer|Archer!
+RSA Archer|Archer!|eGRC
 OWASP Top 10|OWASP
 Secure Coding
 Information Assurance
@@ -1344,11 +1358,13 @@ Exploratory Testing
 Ad Hoc Testing
 Test Cases|Test Case Design|Test Case Writing
 Test Plans|Test Planning|Test Plan
-Test Automation Frameworks
+Test Automation|Automated Testing|Automated Tests|Automation Testing|Test Automation Frameworks
 Defect Tracking|Bug Tracking|Defect Management|Defect Life Cycle
 STLC|Software Testing Life Cycle
 `,
   mobile: `
+DDMS|Dalvik Debug Monitor
+Logcat|Log Cat
 Android SDK
 Android Studio
 Android NDK
@@ -1421,6 +1437,7 @@ Autodesk Maya|Maya
 AR/VR|Augmented Reality|Virtual Reality
 `,
   enterprise: `
+FileMaker|FileMaker Pro|File Maker Pro|File Maker
 SAP ECC
 SAP PP
 SAP FI/CO
@@ -1454,7 +1471,7 @@ Salesforce.com|SFDC
 Salesforce Administration|Salesforce Admin
 Salesforce Lightning|Lightning Web Components|LWC
 Apex!
-Visualforce
+Visualforce|Visual Force|Visualforce Pages|Visual Force Pages
 Force.com
 SOQL
 Salesforce Marketing Cloud
@@ -1565,6 +1582,7 @@ Motion Graphics
 Responsive Web Design|Responsive Design
 `,
   practices: `
+Enterprise Architect|Sparx Enterprise Architect
 Visual Studio|Microsoft Visual Studio|MS Visual Studio
 Visual Studio Code|VS Code|VSCode
 Eclipse!|Eclipse IDE

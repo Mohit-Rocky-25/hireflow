@@ -554,6 +554,11 @@ function mapLevelToken(raw: string): 'entry' | 'mid' | 'senior' | 'lead' | undef
   const REQUIREMENT_CUE_REGEX =
     /\b(?:experience|proficien\w*|knowledge|skills?|familiar\w*|must|should|required|requirement|looking\s+for|you\s+(?:will|have|bring)|you['’]ll|ability|able\s+to|understanding|expertise|strong|solid|hands[\s-]*on|background|degree|graduate)\b/i;
 
+  // A recruiter's mail often has no headings: "Conducts data analysis ... using SAP BW, Informatica, Tableau" and a job
+  // board's "Keyskills Java Spring Hibernate" are the whole ask. Prose about the company ("we", "our clients") is not.
+  const listsTheTools = (line: string) =>
+    /^key\s?skills\b/i.test(line) || (!/\b(?:we|our|us|company\s+profile|founded|established|headquarter\w*|clients?)\b/i.test(line) && scanSkillMentions(line).filter((m) => !m.uncertain).length >= 3);
+
   // What the post's own headings say about it decides how its other lines are read.
   const headerKinds = lines.map((l) => classifyJdHeader(l)?.kind ?? null);
   const hasRequirementHeading = headerKinds.includes('requirements');
@@ -633,7 +638,8 @@ function mapLevelToken(raw: string): 'entry' | 'mid' | 'senior' | 'lead' | undef
       currentSection === 'unknown' &&
       !isBulletLine &&
       line.split(/\s+/).length > 25 &&
-      !REQUIREMENT_CUE_REGEX.test(line)
+      !REQUIREMENT_CUE_REGEX.test(line) &&
+      !(!hasRequirementHeading && listsTheTools(line))
     ) {
       specification.push({ text: line, section: 'context', mappedSkillIds: [], excludedSkillIds: [] });
       continue;

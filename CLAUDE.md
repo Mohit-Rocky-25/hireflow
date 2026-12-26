@@ -42,6 +42,9 @@ except where this file overrides them.
 - Any name a CS post asks for gets a row, whatever the field (`v6/askedNames.ts`). Names come from `knowledge/names/wideNames.ts`; a name
   on no list needs company (a list with known tools, or "Experience with X"). Never add whole fields ("Web Development") to the list.
   Products that share an entry of the skill list are matched by their own name (`config/productGroups.ts`): Nagios is not Zabbix.
+- India is the market: test with Indian resumes and Naukri-style posts first. The form around a post (pay, `UG:`/`PG:` codes, `Current CTC:`) is
+  removed in `engine/jobBoardForm.ts`; a job's `Environment:` lines, employer lines ("Oracle - Hyderabad") and arrow bullets are read in
+  `v6/lineContext.ts`. A post's title asks for the products and languages it names (`titleAsk`), never for the company or the kind of work.
 - Accuracy is measured on public resumes and posts kept outside the repo, split into a half to learn from and a half opened once.
   Never put their text in the repo, and never quote a score from resumes that were used to fix the engine.
 - Measure on new pairs written before the engine sees them; a set that was used to fix mistakes is a regression test, not a score.

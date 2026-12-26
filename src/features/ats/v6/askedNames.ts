@@ -7,8 +7,9 @@
 // The resume is searched for exactly these names, in any common spelling, and the rules of named.ts decide the level.
 // ============================================================
 
+import { CS_TITLE, NOT_A_TITLE_SKILL, NOT_CS_TITLE, TITLE_SKILL_CATEGORIES } from '../../../config/computerScience';
 import { ORDINARY_WORDS } from '../../../config/ordinaryWords';
-import { ALSO_NAMES, GROUP_NAMES, OWN_NAMES, PRODUCT_GROUPS, SAME_JOB } from '../../../config/productGroups';
+import { ALSO_NAMES, ALSO_WRITTEN, GROUP_NAMES, OWN_NAMES, PRODUCT_GROUPS, SAME_JOB } from '../../../config/productGroups';
 import type { SkillResult } from '../engine/types';
 import type { TaggedLine } from '../engine/jdTagger';
 import { classifyJdHeader, groupMentionsByDisjunction, scanSkillMentions, type SkillMention } from '../engine/jdSpecification';
@@ -75,12 +76,15 @@ const USE_BEFORE = /\b(?:in|with|using|via|on|like|including|as|of|know(?:s|n)?|
 /** "word, excel, outlook" is a list of names; "harden identity, access and secrets management" is a sentence. */
 const listOfNames = (text: string) => text.replace(/^[^:]{0,40}:/, '').split(/[,;|/]/).every((x) => x.trim().split(/\s+/).length <= 3);
 
+/** Short forms whose small letters spell a word or a name. "xml", "jdbc" and "dhcp" can only be the skill. */
+const SHORT_WORDS = new Set('san com rip sap ant aim sage dos ram pic mac fox pos spa bee cad cam gem map ace arc ada bit bun age sat des via man less basis radius wins toad dom orc rapids soar maui rad pam gan ann ros nat mitre alm hana ado add'.split(' '));
+
 /** Whether the letters found are the name and not an ordinary word or another short form. */
 function isTheName(s: Spelling, text: string, start: number, end: number): boolean {
   const said = text.slice(start, end);
   if (!s.word) {
     // "SAN", "COM", "RIP": a short form keeps its capitals, or stands in a list.
-    if (/^[A-Z]{2,}$/.test(s.text) && said !== s.text) return isItem(text, start, end);
+    if (/^[A-Z]{2,}$/.test(s.text) && said !== s.text) return isItem(text, start, end) || (said.length > 2 && !SHORT_WORDS.has(said.toLowerCase()) && !ORDINARY_WORDS.has(said.toLowerCase()));
     return true;
   }
   // "Experience with hive", "word, excel": small letters are fine where only a name can stand.
@@ -114,6 +118,10 @@ function spansOf(forms: readonly Spelling[], text: string, lower: string, asked 
 const OTHER_PRODUCT: Readonly<Record<string, RegExp>> = {
   'visual studio': /^\s*code\b/i,
   slack: /^\s+time\b/i,
+  // Pages of the web are not a claim to know HTTP, and "Oracle University" is a school.
+  http: /^s?:\/\//i,
+  https: /^:\/\//i,
+  oracle: /^\s+(?:university|eloqua|campus|india|academy|house)\b/i,
   json: /^\s*web\s+token/i,
   c: /^\s*[#+]/,
 };
@@ -147,7 +155,7 @@ function register(id: string, label: string, category: AskedName['category'], sp
   return n;
 }
 
-const formsWithParts = (w: WideEntry): readonly Spelling[] => [...w.forms, ...(ALSO_NAMES[w.name] ?? []).flatMap((n) => WIDE_BY_NAME.get(n)?.forms ?? [])];
+const formsWithParts = (w: WideEntry): readonly Spelling[] => [...w.forms, ...(ALSO_NAMES[w.name] ?? []).flatMap((n) => WIDE_BY_NAME.get(n)?.forms ?? []), ...(ALSO_WRITTEN[w.name] ?? []).map((n) => spelling(n, false))];
 
 // ---- Names on no list -------------------------------------------------------------------------
 
@@ -297,10 +305,38 @@ function knownAs(said: string): string[] {
  */
 function spokenFor(x: Span & { w: WideEntry }, all: ReadonlyArray<Span & { w: WideEntry }>, text: string): boolean {
   const parts = ALSO_NAMES[x.w.name] ?? [];
+  // "SVN or any other version control tool": here the wider name is a choice of its own.
+  if (all.some((o) => o.end <= x.start && OR_ANY_OTHER.test(text.slice(o.end, x.start)))) return false;
   return all.some((o) => o !== x && parts.includes(o.w.name) && !(ALSO_NAMES[o.w.name] ?? []).includes(x.w.name) && /^[^.;]*$/.test(text.slice(Math.min(x.end, o.end), Math.max(x.start, o.start))));
 }
 
+const OR_ANY_OTHER = /^\s*(?:,\s*)?(?:or|\/)\s+(?:any\s+)?(?:an?\s+)?(?:other|another|similar|equivalent|any)\b/i;
 const scored = (l: TaggedLine) => (l.tag === 'required' || l.tag === 'preferred' || l.tag === 'duties') && !classifyJdHeader(l.text);
+
+/** The job title as a line of its own that asks for what it names, when no other line of the post does. */
+export function titleAsk(jdText: string, lines: readonly TaggedLine[]): { line: TaggedLine; ids: string[] } | null {
+  const text = (jdText.split(/\r?\n/).find((l) => l.trim()) ?? '').trim();
+  if (text.length > MAX_TITLE_CHARS || !(CS_TITLE.test(text) || JOB_WORD.test(text)) || NOT_CS_TITLE.test(text)) return null;
+  // "Engineer at Oracle", "SDE @ SAP Labs": where the job is, not what it asks for.
+  const own = text.replace(/\s(?:at|@)\s.*$/i, '').replace(LEVEL_CODES, ' ').replace(/\([^()]*(?:pvt|ltd|limited|technologies|solutions|services|labs)[^()]*\)/gi, '');
+  const elsewhere = lines.filter((l) => l.tag !== 'context' && l.text !== text);
+  // "Solutions Engineer, Okta" where the post says "at Okta India": the company again.
+  const isEmployer = (name: string) => new RegExp(`\\b(?:at|join|joining|about)\\s+${escapeName(name)}\\b|\\b${escapeName(name)}(?:'s)?\\s+(?:india|is|was|offers|employees|careers)\\b`, 'i').test(jdText);
+  const said = new Set(elsewhere.flatMap((l) => scanSkillMentions(l.text).map((m) => m.skill.id)));
+  const wideSaid = new Set(elsewhere.flatMap((l) => wideOn(l.text).map((x) => x.w.id)));
+  const names = [
+    ...scanSkillMentions(own).filter((m) => !m.uncertain && TITLE_SKILL_CATEGORIES.has(m.skill.category) && !NOT_A_TITLE_SKILL.has(m.skill.id) && !said.has(m.skill.id) && !isEmployer(own.slice(m.start, m.end))).map((m) => m.skill.id),
+    ...wideOn(own).filter((x) => titleProduct(x.w) && !isEmployer(x.said) && !GROUP_NAMES.has(x.w.name.toLowerCase()) && !wideSaid.has(x.w.id) && !knownAs(x.said).some((id) => said.has(id))).map((x) => x.w.id),
+  ];
+  return names.length > 0 ? { line: { text: own, tag: 'required', skillIds: [], fromHeading: false, section: 'title' }, ids: names } : null;
+}
+const MAX_TITLE_CHARS = 120;
+const escapeName = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+/** "IT Support Engineer", "System Administrator", "Scrum Master": the job itself, which is not a skill to look for. */
+const KIND_OF_WORK = /\b(?:support|administrat\w*|admin|testing|networking|management|master|design|development|engineering|security|architecture|analysis|analytics|operations|programming|scripting|dba|monitoring|detection|learning|vision|processing|modell?ing|quality|integration|automation|delivery|intelligence|recognition|mining|visuali[sz]ation)\b/i;
+const titleProduct = (w: WideEntry) => w.field !== 'practices' && w.field !== 'certificates' && !KIND_OF_WORK.test(w.name);
+/** Indian titles write the grade in short: "SE/SSE/TL" is Software Engineer, Senior Software Engineer, Team Lead. */
+const LEVEL_CODES = /\b(?:SSE|SE|TL|PL|PM|ASE|TA)\b(?=\s*(?:[/,|&-]|$))/g;
 
 /** How many CS names the skill list does not hold the post uses: they also show what kind of job it is. */
 export function wideCsNames(lines: readonly TaggedLine[]): number {
@@ -327,7 +363,7 @@ export function askedOn(lines: readonly TaggedLine[], employer: ReadonlySet<stri
     // "Take part in code reviews" is a duty of the job, not a skill to show.
     const all = wideOn(text);
     const spoken = all.filter((x) => spokenFor(x, all, text));
-    const wide = all.filter((x) => !spoken.includes(x) && (line.tag !== 'duties' || x.w.field !== 'practices')).map((x) => ({ ...x, known: knownAs(x.said) }));
+    const wide = all.filter((x) => !spoken.includes(x) && (line.section !== 'title' || titleProduct(x.w)) && (line.tag !== 'duties' || x.w.field !== 'practices')).map((x) => ({ ...x, known: knownAs(x.said) }));
     // The line without its products: what is still read there is named as a kind ("Performance testing (JMeter, k6)").
     const kinds = [...wide.filter((x) => !GROUP_NAMES.has(x.w.name.toLowerCase())), ...spoken];
     const bare = kinds.reduce((t, x) => t.slice(0, x.start) + ' '.repeat(x.end - x.start) + t.slice(x.end), text);
@@ -336,6 +372,8 @@ export function askedOn(lines: readonly TaggedLine[], employer: ReadonlySet<stri
       // Read on this line, and carried into the results: an earlier step can drop a name it finds too ordinary.
       const here = x.known.filter((id) => hasResult.has(id) && listed.some((m) => m.skill.id === id && !m.uncertain));
       const isKind = GROUP_NAMES.has(x.w.name.toLowerCase());
+      // "SVN or any other version control tool": the whole kind is asked for, and Git answers it.
+      if (here.length > 0 && OR_ANY_OTHER.test(text.slice(x.end))) continue;
       if (isKind && here.length > 0) continue;
       const ownEntry = OWN_NAMES.has(x.w.name) ? undefined : x.known.find((id) => !PRODUCT_GROUPS.has(id));
       // "Tableau" has its own entry and is also filed under Business Intelligence: its own entry answers.
@@ -357,13 +395,13 @@ export function askedOn(lines: readonly TaggedLine[], employer: ReadonlySet<stri
     const said = [...found, ...spoken];
     // "Oracle" or "CN" with nothing else on the line: on a CS post it is the CS meaning.
     const unclear = listed.filter((m) => m.uncertain && isCsSkill(m.skill.id) && !said.some((f) => overlaps(f, m)));
-    if (line.tag !== 'duties' && fresh < MAX_NEW_NAMES) {
+    if (line.tag !== 'duties' && line.section !== 'title' && fresh < MAX_NEW_NAMES) {
       const extra = newNames(text, [...listed.filter((m) => isCsSkill(m.skill.id)), ...said]).filter((f) => !employer.has(f.name.label.toLowerCase().split(' ')[0]));
       fresh += extra.length;
       found.push(...extra);
       said.push(...extra);
     }
-    if (found.length === 0 && unclear.length === 0) continue;
+    if (found.length === 0 && unclear.length === 0 && line.section !== 'title') continue;
     const kept = listed.filter((m) => !said.some((f) => overlaps(f, m)));
     for (const m of listed) {
       if (kept.includes(m)) continue;
@@ -375,8 +413,11 @@ export function askedOn(lines: readonly TaggedLine[], employer: ReadonlySet<stri
     }
     const pseudo = (f: Found): SkillMention => ({ skill: { id: f.name.id, canonical: f.name.label, category: f.name.category, aliases: [], weight: 4 } as TaxonomySkill, alias: f.name.label, start: f.start, end: f.end, ambiguousAccepted: true });
     const mentions = [...kept.filter((m) => !m.uncertain || unclear.includes(m)), ...found.map(pseudo)].sort((a, b) => a.start - b.start);
-    const groups = sameKindTogether(groupMentionsByDisjunction(text, mentions));
-    const mine = groups.filter((g) => g.some((m) => isAskedName(m.skill.id) || unclear.includes(m)));
+    // "Developer - Node.js / Python / Ruby": the slashes of a title list what the job uses, they offer no choice.
+    const groups = line.section === 'title' ? mentions.map((m) => [m]) : sameKindTogether(groupMentionsByDisjunction(text, mentions));
+    // Nothing else of the post was read into a row for a skill only its title names ("Java Developer").
+    const onlyInTitle = (m: SkillMention) => line.section === 'title' && !hasResult.has(m.skill.id) && TITLE_SKILL_CATEGORIES.has(m.skill.category) && !NOT_A_TITLE_SKILL.has(m.skill.id);
+    const mine = groups.filter((g) => g.some((m) => isAskedName(m.skill.id) || unclear.includes(m) || onlyInTitle(m)));
     if (mine.length > 0) asked.push({ line, groups: mine.map((g) => g.map((m) => ({ id: m.skill.id, label: ASKED.get(m.skill.id)?.label ?? m.skill.canonical, category: m.skill.category }))) });
   }
   return { asked, covered };

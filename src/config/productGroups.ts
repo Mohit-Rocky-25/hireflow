@@ -79,3 +79,13 @@ export const ALSO_NAMES: Readonly<Record<string, readonly string[]>> = {
   'UX Design': ['UI/UX'],
   'UI Design': ['UI/UX'],
 };
+
+/**
+ * The same, for names the wide list leaves to the skill list (Linux, Selenium) or that are only a way of writing it
+ * ("SAP: ECC 6.0"). Keys are names of the wide list, values are written as a resume writes them.
+ */
+export const ALSO_WRITTEN: Readonly<Record<string, readonly string[]>> = {
+  'UNIX/Linux': ['Unix', 'Linux', 'Ubuntu', 'Red Hat', 'RHEL', 'CentOS', 'Debian', 'Solaris', 'AIX', 'HP-UX'],
+  'SAP ECC': ['SAP: ECC', 'ECC 6.0', 'ECC 5.0', 'ECC6', 'ECC6.0'],
+  'Test Automation': ['Selenium', 'Selenium WebDriver', 'QTP', 'Appium', 'Katalon', 'Cypress', 'Playwright', 'TestComplete', 'Ranorex', 'Protractor', 'Robot Framework', 'TestNG'],
+};

@@ -19,6 +19,7 @@ import { misspelledMentions } from './spelling';
 import { provenBy, USED_THROUGH } from '../../../config/impliedSkills';
 import { usedThoughOnlyListed } from './corroborate';
 import { bestClueLine, CLUES_WHEN_LISTED, CLUES_WHEN_UNNAMED } from './clues';
+import { NEVER_ON_CS_POST } from '../../../config/computerScience';
 import { SHOWN_BY } from '../knowledge/taxonomy/engineeringPack';
 import { SKILL_BY_ID } from '../knowledge/taxonomy';
 import { NAMES_INSIDE } from '../knowledge/taxonomy/csSkillNames';
@@ -74,6 +75,9 @@ const DONE_LINES = new WeakMap<ReadonlyMap<string, DirectMention[]>, DirectMenti
 const COURSE_TITLE = /\b(?:course|training|certificat\w*|boot\s?camp|specialization|nptel|udemy|coursera)\b/i;
 const COURSE_TITLE_WORDS = 10;
 
+/** "Served clients such as Microsoft, Cisco, Oracle": companies, not tools. */
+const CLIENT_LIST = /\b(?:clients?|customers?|companies|brands)\s+(?:such\s+as\b|like\b|including\b|include\b|are\b|were\b|:)/i;
+
 const FAULT_TRACING = 'root_cause_analysis';
 
 export const doneLinesOf = (index: ReadonlyMap<string, DirectMention[]>): DirectMention[] => DONE_LINES.get(index) ?? [];
@@ -90,14 +94,15 @@ export function indexResumeMentions(sections: ParsedSection[], asked: readonly s
   const projects = new Map([...projectTexts(lines)].map(([block, text]) => [block, readProject(text)]));
   // "LEARNING" on a line of its own speaks for the lines under it, up to the next part of the resume.
   let learningIn: number | null = null;
-  for (const { line, section, kind, block, heading, sec } of lines) {
+  for (const { line, section, kind, block, heading, sec, stack, employer } of lines) {
+    if (employer || CLIENT_LIST.test(line)) continue;
     const alone = LEARNING_LABEL.test(line) && !/:\s*\S/.test(line);
     if (alone) learningIn = sec ?? -1;
     else if (learningIn !== null && (learningIn !== (sec ?? -1) || kind !== 'listed')) learningIn = null;
     const learning = learningIn !== null || LEARNING_LABEL.test(line) || LEARNING_LABEL.test((heading ?? '').trim());
     const found = scanSkillMentions(line, undefined, { keepBrandTails: true });
     const askedHere = asked.map((id) => ({ id, spans: askedSpans(line, id) })).filter((x) => x.spans.length > 0);
-    const bareList = isBareSkillList(line, [...found, ...askedHere.flatMap((x) => x.spans)]);
+    const bareList = !stack && isBareSkillList(line, [...found, ...askedHere.flatMap((x) => x.spans)]);
     // The line's own reading wins over the heading above it.
     const place = kind === kindOfSection(section) ? section : PLACE_OF[kind];
     const project = block === undefined ? undefined : projects.get(block);
@@ -268,7 +273,7 @@ export function buildRequirementRows(
   const seen = new Set<string>();
   for (const sr of skillResults) {
     const ids = [sr.skillId, ...(sr.orAlternatives ?? [])];
-    if (cs && !ids.some((id) => isCsSkill(id) || PROFESSIONAL_SKILL_IDS.has(id))) continue;
+    if (cs && !ids.some((id) => isCsSkill(id) || (PROFESSIONAL_SKILL_IDS.has(id) && !NEVER_ON_CS_POST.has(id)))) continue;
     const src = sourceById.get(sr.skillId);
     const isGroup = ids.length > 1;
     if (!isGroup && groupMembers.has(sr.skillId) && groupMembers.get(sr.skillId) === (src?.sourceSentence ?? '')) {
