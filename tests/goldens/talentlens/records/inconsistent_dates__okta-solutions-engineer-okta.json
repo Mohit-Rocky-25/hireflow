@@ -1,7 +1,7 @@
 {
   "resumeId": "inconsistent_dates",
   "roleId": "okta-solutions-engineer-okta",
-  "score": 13,
+  "score": 15,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -54,16 +54,16 @@
         "AWS",
         "Machine Learning"
       ],
-      "beforeScore": 13,
-      "afterScore": 32,
-      "delta": 19
+      "beforeScore": 15,
+      "afterScore": 37,
+      "delta": 22
     },
     {
       "skills": [
         "Application Security"
       ],
-      "beforeScore": 32,
-      "afterScore": 32,
+      "beforeScore": 37,
+      "afterScore": 37,
       "delta": 0
     }
   ],

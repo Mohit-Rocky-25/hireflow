@@ -35,15 +35,15 @@ export const NOT_SKILLS: ReadonlySet<string> = new Set(
     'sla', 'slas', 'sop', 'sops', 'roi', 'yoe', 'fte', 'pto', 'nda', 'eeo', 'eoe', 'ada', 'dei', 'lgbtq', 'ii', 'iii', 'iv',
     'vi', 'sr', 'jr', 'mr', 'mrs', 'dr', 'id', 'ok', 'am', 'pm', 'asap', 'tech', 'btech', 'mtech', 'mca', 'bca', 'bsc',
     'msc', 'bcom', 'mcom', 'cs', 'cse', 'ece', 'eee', 'ee', 'iit', 'nit', 'iiit', 'iits', 'nits', 'ssc', 'hsc', 'cbse', 'icse',
-    'ats', 'ai', 'ui', 'ux', 'qa', 'sde', 'swe', 'sdet', 'fe', 'be', 'llc', 'inc', 'ltd', 'pvt', 'plc', 'co', 'hq', 'ny',
+    'ats', 'ai', 'ui', 'ux', 'qa', 'sde', 'swe', 'sdet', 'fe', 'be', 'llc', 'inc', 'ltd', 'pvt', 'plc', 'p2p', 'o2c', 'co', 'hq', 'ny',
     'nyc', 'sf', 'la', 'ca', 'tx', 'wa', 'pdf', 'doc', 'url', 'www', 'com', 'saas', 'paas', 'iaas', 'fintech', 'edtech',
     'healthtech', 'linkedin', 'youtube', 'whatsapp', 'iphone', 'ipad', 'ecommerce', 'mcdonalds', 'mckinsey', 'covid',
     'esop', 'esops', 'gst', 'tds', 'pf', 'pan', 'gdpr' /* GDPR is a regulation; handled as compliance elsewhere */,
   ]
 );
 
-/** Number-bearing tokens that are not tool names (years, counts, shifts, levels, quarters). */
-const NUMERIC_NOISE = /^(?:\d+|\d+(?:x\d+)?|\d+[kKmM]|\d+(?:st|nd|rd|th)|\d+(?:yrs?|years?|lpa|hrs?|days?|months?|weeks?|am|pm)|[qQhHlLpP]\d|[pP]\d+|19\d\d|20\d\d|24x7|b2b|b2c|d2c|covid-?19)$/i;
+/** Number-bearing tokens that are not tool names (years, counts, shifts, levels, quarters, switch models). */
+const NUMERIC_NOISE = /^(?:\d+|\d+(?:x\d+)?|\d+[kKmM]|\d+(?:st|nd|rd|th)|\d+(?:yrs?|years?|lpa|hrs?|days?|months?|weeks?|am|pm)|[qQhHlLpP]\d|[pP]\d+|19\d\d|20\d\d|24x7|\d{3,4}(?:gmt|ist|utc|est|hrs?)|\d{2,4}x{1,2}|b2b|b2c|d2c|covid-?19)$/i;
 
 const TOKEN = /(?<![A-Za-z0-9])(?:[A-Za-z][A-Za-z0-9]*(?:\.[A-Za-z][A-Za-z0-9]*)+|[A-Za-z][A-Za-z0-9]*(?:\+\+|#)|[A-Za-z0-9][A-Za-z0-9-]*[A-Za-z0-9]|[A-Za-z])(?![A-Za-z0-9])/g;
 
@@ -103,14 +103,17 @@ export function employerNamesIn(lines: TaggedLine[], afterWith = true): Set<stri
  * Tool-shaped words on Required and Preferred lines that no taxonomy skill (and no confirmed custom
  * requirement) covers. Conservative by design: plain English words are never reported.
  */
-export function findUnrecognizedTerms(lines: TaggedLine[], rows: RequirementRow[], resumeText: string): UnrecognizedTerm[] {
+export function findUnrecognizedTerms(lines: TaggedLine[], rows: RequirementRow[], resumeText: string, readOn: (line: TaggedLine) => ReadonlyArray<{ start: number; end: number }> = () => []): UnrecognizedTerm[] {
   const out = new Map<string, UnrecognizedTerm>();
   const employerNames = employerNamesIn(lines);
   const rowLabels = ` ${rows.map((r) => r.label).join(' | ').toLowerCase()} `;
   for (const line of lines) {
     if (line.tag !== 'required' && line.tag !== 'preferred') continue;
     const aliases = lineAliasText(line, rows);
-    const words = [...line.text.matchAll(TOKEN)].map((m) => m[0]);
+    // "GL" of an Oracle post is read as Oracle General Ledger, whose name does not hold it.
+    const read = readOn(line);
+    const text = read.reduce((t, s) => t.slice(0, s.start) + ' '.repeat(s.end - s.start) + t.slice(s.end), line.text);
+    const words = [...text.matchAll(TOKEN)].map((m) => m[0]);
     for (let i = 0; i < words.length; i++) {
       const token = words[i];
       const lower = token.toLowerCase();

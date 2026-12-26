@@ -59,6 +59,12 @@ export function isEverydayUse(skillId: string, clause: string, start: number, en
   // "Automation of test cases" is the opposite of testing by hand.
   if (skillId === 'manual_testing' && /^test\s+(?:cases?|scripts?|scenarios?)$/i.test(clause.slice(start, end))) return /\bautomat(?:ion|ed|ing|e)\s+(?:of\s+)?(?:the\s+)?(?:manual\s+)?$/i.test(clause.slice(0, start));
   if (skillId === 'supply_chain') return /\bdata\s+$/i.test(clause.slice(0, start));
+  // "SAP R/3", "R&D", "CCNP (R)": not the language R. "C/AL" is the language of Dynamics NAV.
+  if (skillId === 'r') return /^(?:\/[23]\b|\s?&\s?D\b)/.test(after) || /(?:\bM\/|\bCCN[AP]\s?\(|\bSAP\s)$/.test(clause.slice(0, start));
+  if (skillId === 'c' && /^\/(?:AL|SIDE)\b/i.test(after)) return true;
+  // Juniper's SSG firewalls, and Oracle's ADF: not web page rendering, not Azure Data Factory.
+  if (/^SS[GR]$/.test(clause.slice(start, end))) return /\b(?:juniper|firewalls?|cisco|srx|screenos)\b/i.test(clause);
+  if (skillId === 'microsoft_fabric' && clause.slice(start, end) === 'ADF') return !/\b(?:azure|microsoft|synapse|databricks|data\s+factory|fabric|power\s?bi|adls)\b/i.test(clause);
   // "Validated using Java Scripting": JavaScript with a space in it.
   if (skillId === 'java' && /^\s?script(?:s|ing)?\b/i.test(after)) return true;
   if (skillId === 'react') {

@@ -1,8 +1,8 @@
 {
   "resumeId": "backend_3yoe",
   "roleId": "okta-solutions-engineer-okta",
-  "score": 71,
-  "band": "Ready",
+  "score": 67,
+  "band": "Moderate",
   "perSkill": [
     {
       "id": "aws",
@@ -54,8 +54,8 @@
       "skills": [
         "Machine Learning"
       ],
-      "beforeScore": 71,
-      "afterScore": 71,
+      "beforeScore": 67,
+      "afterScore": 67,
       "delta": 0
     }
   ],
