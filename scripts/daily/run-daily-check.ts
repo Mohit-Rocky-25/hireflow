@@ -127,6 +127,12 @@ if (fs.existsSync(BRIEFS_PATH)) {
   }
 }
 
+/** Skill card links are checked as strictly: a plan that opens a dead page is worse than no link. */
+for (const card of SKILL_CARDS.values()) {
+  for (const step of card.steps) if (step.read) addBriefLink(step.read.url, `Skill card: ${card.id}`);
+  addBriefLink(card.openSource.url, `Skill card open source: ${card.id}`);
+}
+
 /** Waits before asking an unsure brief link again: long enough for a short outage to pass. */
 const BRIEF_RECHECK_SECONDS = [30, 90, 180];
 
