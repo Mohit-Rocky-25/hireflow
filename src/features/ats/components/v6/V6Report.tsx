@@ -29,6 +29,7 @@ import {
   firstName,
 } from '../../v6/labels';
 import { CopyLine, RewriteCard } from '../RewriteCard';
+import { GET_REWRITES, REWRITES_IDLE, REWRITES_LOADING, REWRITES_NOTE, type RewriteState } from '../../aiRewrites';
 import { skillLine } from '../../v6/skillLine';
 import { LEVEL_RANK } from '../../v6/levels';
 import { MAX_QUESTIONS } from '../../v6/questions';
@@ -530,12 +531,20 @@ export const V6QualityChecks: React.FC<BaseProps> = ({ report, variant }) => {
 const MAX_REWRITES = 3;
 const MAX_SKILL_CHANGES = 6;
 
-export const V6ChangesPanel: React.FC<BaseProps & { onShowAll?: (tab: 'skills' | 'audit' | 'learning_path') => void }> = ({
+/** Where a fresh scan's AI rewrites stand. Saved reports pass none and show what was saved. */
+export interface Rewriting extends RewriteState {
+  onGet: () => void;
+}
+
+export const V6ChangesPanel: React.FC<BaseProps & { onShowAll?: (tab: 'skills' | 'audit' | 'learning_path') => void; rewriting?: Rewriting; role?: string | null }> = ({
   report,
   variant,
   onShowAll,
+  rewriting,
+  role,
 }) => {
   const s = V6_STYLES[variant];
+  const [allLines, setAllLines] = React.useState(false);
   const rewrites = [...(report.learning.rewrites ?? [])].sort((a, b) => a.score - b.score);
   const exampleFor = new Map(report.learning.items.map((i) => [i.skillId, i.exampleBullet] as const));
   const tagRank: Record<ScoredTag, number> = { required: 0, preferred: 1, duties: 2 };
@@ -561,20 +570,26 @@ export const V6ChangesPanel: React.FC<BaseProps & { onShowAll?: (tab: 'skills' |
       {rewrites.length > 0 && (
         <div className="space-y-3" data-testid="v6-changes-rewrites">
           <div className={s.eyebrow}>Make these lines clearer</div>
-          {rewrites.slice(0, MAX_REWRITES).map((rw) => (
-            <RewriteCard key={rw.originalBullet} rewrite={rw} />
+          {rewriting?.status === 'loading' && <p className={s.body} role="status">{REWRITES_LOADING}</p>}
+          {(rewriting?.status === 'failed' || rewriting?.status === 'idle') && (
+            <div className="flex flex-wrap items-center gap-3" role={rewriting.status === 'failed' ? 'status' : undefined} data-testid="v6-get-rewrites">
+              <button type="button" className={s.quiet} onClick={rewriting.onGet}>
+                {GET_REWRITES}
+              </button>
+              <span className={s.muted}>{rewriting.message || REWRITES_IDLE}</span>
+            </div>
+          )}
+          {rewrites.slice(0, allLines ? undefined : MAX_REWRITES).map((rw) => (
+            <RewriteCard key={rw.originalBullet} rewrite={rw} role={role} waiting={rewriting && (rewriting.status === 'loading' ? 'loading' : 'stopped')} />
           ))}
           <p className={s.muted}>
-            Lines that already say what you did are left alone. A percentage is never needed; write only what is true.
-            {rewrites.length > MAX_REWRITES && onShowAll && (
-              <>
-                {' '}
-                <button type="button" className={s.link} onClick={() => onShowAll('learning_path')}>
-                  See all {rewrites.length} lines
-                </button>
-              </>
-            )}
+            {rewrites.some((rw) => rw.ai) ? REWRITES_NOTE : 'Lines that already say what you did are left alone. A percentage is never needed; write only what is true.'}
           </p>
+          {rewrites.length > MAX_REWRITES && !allLines && (
+            <button type="button" className={s.quiet} onClick={() => setAllLines(true)}>
+              Show all {rewrites.length} lines
+            </button>
+          )}
         </div>
       )}
 

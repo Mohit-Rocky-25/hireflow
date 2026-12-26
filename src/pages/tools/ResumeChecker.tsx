@@ -113,6 +113,7 @@ export function ResumeChecker() {
     shadowNormalizedReport,
     runShadowDiagnostics,
     aiPause,
+    rewriting,
     runRulesOnly,
     retryWithAi,
   } = useAtsRoasterController();
@@ -448,6 +449,7 @@ export function ResumeChecker() {
               setPresentationMode={setPresentationMode}
               setShowFullReport={setShowFullReport}
               retryWithAi={retryWithAi}
+              rewriting={rewriting}
               shadowNormalizedReport={shadowNormalizedReport}
               showFullReport={showFullReport}
               openDrawer={openDrawer}

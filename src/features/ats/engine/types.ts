@@ -447,6 +447,10 @@ export interface WeakBulletRewrite {
   field?: string;
   /** V6 draft: the person's own words with a blank for each missing part, and one question per blank (at most 3). */
   draft?: import('../v6/joinAnswer').LineDraft;
+  /** The job or project title above the line, with the tools named there. */
+  heading?: string;
+  /** What AI wrote for this line and this job post, after the fact check. */
+  ai?: { versions: Array<{ text: string; checks: string[] }>; tip: string };
 }
 
 export interface LearningPathResult {

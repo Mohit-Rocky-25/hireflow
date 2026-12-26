@@ -7,8 +7,9 @@
 // provider by provider, and finally to the rule engine alone.
 // ============================================================
 
+import { createHash } from 'node:crypto';
 import { redactPii } from '../lib/ai/piiRedaction.js';
-import { refundAiCall, reserveAiCall, redisConfig, type QuotaEnv } from './aiQuota.js';
+import { reserveAiCall, redisConfig, resetOwnQuota, scansUsedToday, type QuotaEnv, type ScanCount } from './aiQuota.js';
 import {
   AI_EXTRACTION_PROMPT_VERSION,
   AI_EXTRACTION_RESPONSE_SCHEMA,
@@ -23,6 +24,8 @@ import { readAiPipelineConfig } from './ai/config.js';
 import { routeAiRequest } from './ai/router.js';
 import { resetSlotState, upstashSlotStore } from './ai/slotState.js';
 import { IMPROVE_LINE_TASK } from '../lib/ai/improveLineContract.js';
+import { REWRITE_TASK } from '../lib/ai/rewriteContract.js';
+import { handleRewriteLines, type RewriteResponse } from './rewriteHandler.js';
 import { handleImproveLine, type ImproveLineResponse } from './improveLineHandler.js';
 import { DEFAULT_GEMINI_MODEL } from './ai/providers.js';
 
@@ -33,6 +36,7 @@ export const DEFAULT_GEMINI_EXTRACTION_MODEL = DEFAULT_GEMINI_MODEL;
 export type ExtractUnavailableReason =
   | 'not_configured'
   | 'rate_limited'
+  | 'daily_limit'
   | 'upstream_error'
   | 'invalid_model_output'
   | 'timeout';
@@ -48,8 +52,10 @@ export type AtsExtractResponse =
       extraction: AiExtraction;
       droppedClaims: number;
       downgradedClaims: number;
+      /** AI scans this person has used today, when it is known. */
+      scans?: ScanCount;
     }
-  | { available: false; reason: ExtractUnavailableReason; message: string }
+  | { available: false; reason: ExtractUnavailableReason; message: string; scans?: ScanCount }
   | { available: false; reason: 'bad_request'; message: string };
 
 export interface AtsExtractEnv extends QuotaEnv {
@@ -72,8 +78,8 @@ function badRequest(message: string): AtsExtractResult {
   return { status: 400, body: { available: false, reason: 'bad_request', message } };
 }
 
-function unavailable(reason: ExtractUnavailableReason, message: string): AtsExtractResult {
-  return { status: 200, body: { available: false, reason, message } };
+function unavailable(reason: ExtractUnavailableReason, message: string, scans?: ScanCount): AtsExtractResult {
+  return { status: 200, body: { available: false, reason, message, ...(scans ? { scans } : {}) } };
 }
 
 // ---- Per-instance cache and rate guard (protects the shared free-tier quota) -------------------
@@ -107,6 +113,7 @@ export function resetAtsExtractServerState(): void {
   serverCache.clear();
   callTimes.length = 0;
   resetSlotState();
+  resetOwnQuota();
 }
 
 /**
@@ -149,11 +156,11 @@ export async function handleAtsExtract(
   if (!takeCallSlot(Date.now(), config.instanceCallsPerMinute)) {
     return unavailable('rate_limited', 'HireFlow AI is busy right now, so this scan used the rule engine alone. Try again in a minute.');
   }
-  // Daily cap shared by every server (Upstash Redis). Cached answers above never count against it.
+  // Daily limits shared by every server (Upstash Redis). Cached answers above never count against them.
   const visitor = env.VISITOR_KEY ?? null;
-  const countedAt = new Date();
-  const quota = await reserveAiCall(env, { site: config.dailySiteLimit, person: config.dailyPersonLimit }, visitor, fetchImpl, countedAt);
-  if (!quota.allowed) return unavailable('rate_limited', quota.message);
+  const scanId = createHash('sha256').update(`${visitor}\u0000${safeResume}\u0000${safeJd}`).digest('hex').slice(0, 16);
+  const quota = await reserveAiCall(env, config.daily, visitor, { use: 'scan', scanId }, fetchImpl);
+  if (!quota.allowed) return unavailable(quota.scope === 'visitor' ? 'daily_limit' : 'rate_limited', quota.message, quota.scans);
 
   const routed = await routeAiRequest<VerifiedExtraction>(config, {
     prompt,
@@ -163,8 +170,9 @@ export async function handleAtsExtract(
     store: upstashSlotStore(redisConfig(env), fetchImpl),
   });
   if (!routed.ok) {
-    // No service answered, so nothing is counted. An answer that failed verification did use free quota, so it stays counted.
-    if (quota.shared && routed.reason !== 'invalid_model_output') await refundAiCall(env, visitor, fetchImpl, countedAt);
+    // A scan the AI did not read is never counted against the person. An answer that failed verification did use free
+    // quota, so the site's count keeps it.
+    await quota.refund(routed.reason === 'invalid_model_output' ? 'person' : 'both');
     return unavailable(routed.reason, routed.message);
   }
 
@@ -184,16 +192,23 @@ export async function handleAtsExtract(
   };
   if (serverCache.size >= SERVER_CACHE_ENTRIES) serverCache.delete(serverCache.keys().next().value as string);
   serverCache.set(key, result);
-  return result;
+  return quota.scans ? { status: 200, body: { ...(result.body as AtsExtractResponse & { available: true }), scans: quota.scans } } : result;
 }
 
-/** Everything POST /api/ats/extract answers: a full reading, or one line to improve. */
+export const SCANS_TASK = 'scans_today';
+
+/** Everything POST /api/ats/extract answers: a full reading, a scan's rewrites, one line to improve, or today's count. */
 export async function handleAiRequest(
   body: unknown,
   env: AtsExtractEnv,
   fetchImpl: typeof fetch = fetch
-): Promise<AtsExtractResult | { status: number; body: ImproveLineResponse }> {
+): Promise<AtsExtractResult | { status: number; body: ImproveLineResponse | RewriteResponse | { scans: ScanCount | null } }> {
   const payload = body && typeof body === 'object' && !Array.isArray(body) ? (body as Record<string, unknown>) : null;
   if (payload?.task === IMPROVE_LINE_TASK) return handleImproveLine(payload, env, (perMinute) => takeCallSlot(Date.now(), perMinute), fetchImpl);
+  if (payload?.task === REWRITE_TASK) return handleRewriteLines(payload, env, (perMinute) => takeCallSlot(Date.now(), perMinute), fetchImpl);
+  if (payload?.task === SCANS_TASK) {
+    const config = readAiPipelineConfig(env);
+    return { status: 200, body: { scans: config.slots.length > 0 ? await scansUsedToday(env, config.daily, env.VISITOR_KEY ?? null, fetchImpl) : null } };
+  }
   return handleAtsExtract(body, env, fetchImpl);
 }

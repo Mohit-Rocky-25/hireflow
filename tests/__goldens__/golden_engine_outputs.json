@@ -45527,6 +45527,7 @@
         "rewrites": [
           {
             "originalBullet": "Helped in connecting backend APIs.",
+            "heading": "Online Food Delivery Clone",
             "score": 0,
             "weakness": "It says you were near the work, not what you did in it.",
             "templateRewrite": "Helped connecting backend APIs",
@@ -45573,6 +45574,7 @@
           },
           {
             "originalBullet": "Responsible for doing the frontend part of the website.",
+            "heading": "Library Management System",
             "score": 25,
             "weakness": "It says you were near the work, not what you did in it.",
             "templateRewrite": "Responsible for doing the frontend part of the website",
@@ -45619,6 +45621,7 @@
           },
           {
             "originalBullet": "Handled database connections and worked on forms.",
+            "heading": "Library Management System",
             "score": 25,
             "weakness": "It does not say the tool or method.",
             "templateRewrite": "Handled database connections and worked on forms",
@@ -45665,6 +45668,7 @@
           },
           {
             "originalBullet": "Assisted team members in testing and bug fixing.",
+            "heading": "Library Management System",
             "score": 40,
             "weakness": "It says you were near the work, not what you did in it.",
             "templateRewrite": "Assisted team members in testing and bug fixing",
@@ -47323,6 +47327,7 @@
           "rewrites": [
             {
               "originalBullet": "Helped in connecting backend APIs.",
+              "heading": "Online Food Delivery Clone",
               "score": 0,
               "weakness": "It says you were near the work, not what you did in it.",
               "templateRewrite": "Helped connecting backend APIs",
@@ -47369,6 +47374,7 @@
             },
             {
               "originalBullet": "Responsible for doing the frontend part of the website.",
+              "heading": "Library Management System",
               "score": 25,
               "weakness": "It says you were near the work, not what you did in it.",
               "templateRewrite": "Responsible for doing the frontend part of the website",
@@ -47415,6 +47421,7 @@
             },
             {
               "originalBullet": "Handled database connections and worked on forms.",
+              "heading": "Library Management System",
               "score": 25,
               "weakness": "It does not say the tool or method.",
               "templateRewrite": "Handled database connections and worked on forms",
@@ -47461,6 +47468,7 @@
             },
             {
               "originalBullet": "Assisted team members in testing and bug fixing.",
+              "heading": "Library Management System",
               "score": 40,
               "weakness": "It says you were near the work, not what you did in it.",
               "templateRewrite": "Assisted team members in testing and bug fixing",

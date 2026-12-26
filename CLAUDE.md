@@ -36,6 +36,10 @@ except where this file overrides them.
   Listed and learning earn part of the points (`thetaListed`, `thetaLearning`); listed past the cap earns the learning part,
   except on stuffed lists, where it earns 0. No Yes/No questions on these posts. Other posts keep the older reading and say so.
 - AI on CS posts (`v6/csAi.ts`) may add an ask it read in the post and may point at a line. It never sets a level or adds points.
+- Rewrites (owner decision, 26 Dec 2026): AI (Flash Lite; Gemma 4 failed every trial call) writes them at scan time for that job post, one clear version per weak line and a second only when it differs (`src/server/rewriteHandler.ts`,
+  loaded after the score). Every version must pass `checkVersion` in `src/lib/ai/rewriteContract.ts`: nothing the person did not write, and never
+  a hint at work they did not mention. Do not loosen it to make more versions pass; test changes on real lines first. Without AI there is a
+  "Get rewrites" button, not a rule-made line. One person gets 5 AI scans a day across the Roaster and TalentLens (`AI_PIPELINE.dailyLimits`).
 - Learning plans, projects, certificates and open source come from one card per skill (`knowledge/cards/skills/`), checked by
   `tests/ats/v6/skillCards.test.ts`. No day, week or hour promises; free links only.
   Done: backend and CS basics, frontend and full stack. Next: data and ML, cloud and DevOps, testing, mobile, security.

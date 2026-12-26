@@ -7,7 +7,8 @@ import type { ExperienceLevel, TargetTier } from '../../ats/components/Segmented
 import { EXPERIENCE_LEVELS, TARGET_TIERS } from '../../ats/components/SegmentedSelectors';
 import { BottomSheet, CtaBar, DocumentSlot, Row } from '../ui';
 import type { AiReadingProps } from '../../ats/components/AiReadingToggle';
-import { AI_NOTICE, PAUSE_BODY, PAUSE_TITLE, RETRY_BUTTON, RULES_ONLY_BUTTON } from '../../ats/aiPause';
+import { AI_NOTICE, pauseBody, pauseTitle, RETRY_BUTTON, RULES_ONLY_BUTTON } from '../../ats/aiPause';
+import { ScansLeft } from '../../ats/components/AiReadingToggle';
 
 const FILES = '.pdf,.docx,.txt,.md';
 
@@ -80,11 +81,11 @@ export function CheckForm(p: CheckFormProps) {
 
       {p.ai?.pause ? (
         <section role="alert" className="hm-card" style={{ display: 'block', padding: 18 }} data-testid="ai-pause">
-          <span className="hm-row__title">{PAUSE_TITLE}</span>
+          <span className="hm-row__title">{pauseTitle(p.ai.pause)}</span>
           <span className="hm-note" style={{ display: 'block', marginTop: 8, color: '#fff' }}>{p.ai.pause.message}</span>
-          <span className="hm-note" style={{ display: 'block', marginTop: 6 }}>{PAUSE_BODY}</span>
+          <span className="hm-note" style={{ display: 'block', marginTop: 6 }}>{pauseBody(p.ai.pause)}</span>
           <span style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 14 }}>
-            <button type="button" className="hm-btn hm-btn--main" onClick={p.ai.onRetry}>{RETRY_BUTTON}</button>
+            {p.ai.pause.reason !== 'daily_limit' && <button type="button" className="hm-btn hm-btn--main" onClick={p.ai.onRetry}>{RETRY_BUTTON}</button>}
             <button type="button" className="hm-btn" onClick={p.ai.onRulesOnly}>{RULES_ONLY_BUTTON}</button>
           </span>
         </section>
@@ -92,6 +93,7 @@ export function CheckForm(p: CheckFormProps) {
         p.ai && (
           <p className="hm-card hm-note" style={{ display: 'block', padding: 18 }} data-testid="ai-reading-notice">
             {AI_NOTICE}
+            <ScansLeft className="block mt-2 font-semibold text-white" />
           </p>
         )
       )}

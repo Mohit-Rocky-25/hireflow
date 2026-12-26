@@ -4,6 +4,7 @@
 // ============================================================
 
 import { fillDraft, type LineDraft } from '@/features/ats/v6/joinAnswer';
+import type { WeakBulletRewrite } from '@/features/ats/engine/types';
 import type { RoasterReportV6 } from '@/features/ats/v6/types';
 import type { Suggestions } from '@/features/suggest/suggest';
 import { NEXT_STEPS_INTRO, NEXT_STEPS_TITLE, nextStepsBullets } from '@/features/suggest/doc';
@@ -25,7 +26,8 @@ import {
 } from '@/features/ats/v6/labels';
 
 /** A line to improve, in one sentence: the question for reports since 24 Dec 2026, the old rewrite before that. */
-export function afterText(rw: { structuredRewrite?: string; templateRewrite: string; weakness: string; question?: string; questionHint?: string; originalBullet: string; draft?: LineDraft }): string {
+export function afterText(rw: { structuredRewrite?: string; templateRewrite: string; weakness: string; question?: string; questionHint?: string; originalBullet: string; draft?: LineDraft; ai?: WeakBulletRewrite['ai'] }): string {
+  if (rw.ai?.versions.length) return rw.ai.versions.map((v, i) => `${rw.ai!.versions.length > 1 ? `Way ${i + 1}` : 'New line'}: ${v.text}.${v.checks.length ? ` (${v.checks.join(' ')})` : ''}`).join(' ');
   if (rw.draft?.slots.length) return `Shape: ${fillDraft(rw.draft, [], 'show')}. ${rw.draft.slots.map((x) => `${x.ask} (for example: ${x.hint})`).join(' ')}`;
   const text = rw.structuredRewrite || rw.templateRewrite;
   if (!rw.question) return `After (${rw.weakness}): ${text}`;

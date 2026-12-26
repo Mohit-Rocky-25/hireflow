@@ -127,7 +127,8 @@ function geminiBody(prompt: string, schema: unknown, legacy: boolean) {
 /** Gemma on the Gemini API: the schema goes in the prompt; JSON output is asked for first, plain text after. */
 const isGemma = (slot: AiSlot) => slot.provider.kind === 'gemini' && /^gemma-/i.test(slot.model);
 function gemmaBody(prompt: string, schema: unknown, plain: boolean, maxTokens: number) {
-  const generationConfig: Record<string, unknown> = { temperature: 0, maxOutputTokens: maxTokens };
+  // "minimal" turns Gemma 4's thinking off. Left on, one short answer can take more than a minute.
+  const generationConfig: Record<string, unknown> = { temperature: 0, maxOutputTokens: maxTokens, thinkingConfig: { thinkingLevel: 'minimal' } };
   if (!plain) generationConfig.responseMimeType = 'application/json';
   return { contents: [{ role: 'user', parts: [{ text: `${schemaInstruction(schema)}\n\n${prompt}` }] }], generationConfig };
 }
@@ -183,10 +184,11 @@ export async function callSlot(slot: AiSlot, prompt: string, opts: CallOptions):
   let body = '';
   try {
     res = await post(url, headers, requestBody(slot, prompt, opts.responseSchema, false, maxTokens), opts);
-    if (res.status === 400 || res.status === 422) {
+    // Gemma can also answer a JSON-mode request with a server error; the plain format gets one try.
+    if (res.status === 400 || res.status === 422 || (isGemma(slot) && res.status === 500)) {
       body = await bodyText(res);
       const first = classifyFailure(slot, res, body, opts.now());
-      if (first.kind !== 'bad_request') return first;
+      if (first.kind !== 'bad_request' && first.kind !== 'server') return first;
       // Older Gemini models want the legacy JSON fields; some OpenAI-compatible models reject JSON mode.
       res = await post(url, headers, requestBody(slot, prompt, opts.responseSchema, true, maxTokens), opts);
       body = '';

@@ -8,6 +8,7 @@ import { extractContactInfo } from '@/features/ats/engine/contactExtractor';
 import { redactPii, restorePii, type PiiReplacement } from './piiRedaction';
 import type { AiExtraction } from './extractionContract';
 import type { AtsExtractResponse } from '@/server/atsExtractHandler';
+import { noteScanCount } from './scanCount';
 import { AI_PIPELINE } from '@/config/aiPipeline';
 
 /** The signed-in user's Supabase access token, or null for a guest (AI reading needs sign-in). */
@@ -100,6 +101,8 @@ export async function requestAiEvidence(
       message: 'The AI service is not running on this deployment. Start the app with npm run dev, or deploy the /api function.',
     };
   }
+  // Every page that reads with AI shows the same count.
+  if ('scans' in body) noteScanCount(body.scans);
   if (!body.available) {
     return { ok: false, reason: body.reason, message: body.message };
   }

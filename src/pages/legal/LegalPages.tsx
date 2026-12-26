@@ -76,7 +76,7 @@ export function PrivacyPage() {
             <strong className="text-white">Error reports:</strong> when something breaks, the page address, error message and browser type. Error reports never include resume or job text.
           </li>
           <li>
-            <strong className="text-white">AI daily limit:</strong> to keep the free AI fair, our server counts AI readings per account per day using a scrambled code made from your account ID and the date. The ID itself isn&apos;t stored with the count, and the count is deleted after two days.
+            <strong className="text-white">AI daily limit:</strong> to keep the free AI fair, our server counts AI readings per account per day using a scrambled code made from your account ID and the date. To count the same resume and job only once, it also keeps a scrambled code of that pair, never the text. The ID itself isn&apos;t stored with the count, and the count is deleted after two days.
           </li>
         </ul>
       </S>
