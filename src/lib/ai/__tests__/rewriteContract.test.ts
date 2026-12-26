@@ -101,6 +101,29 @@ describe('fact check: what real AI answers got wrong (26 Dec 2026)', () => {
   });
 });
 
+describe('fact check: the 45-resume trial (26 Dec 2026)', () => {
+  it.each([
+    ['a place read as a tool', 'Blog Migration from TypePad to Amazon', 'Used Amazon to migrate a blog from TypePad'],
+    ['the thing that was set up read as the tool', 'Involved in setting up Jenkins in distributed environments', 'Used Jenkins to set up distributed environments'],
+    ['a "by" that was never said', 'Raising and reporting defects to dev team', 'Reported defects to dev team by raising them'],
+    ['the same word twice', 'Error handling is properly done in all the business processes', 'Handled error handling properly in all the business processes'],
+    ['a verb for a bare topic', 'Mobile Widget Disparity', 'Handled mobile widget disparity'],
+  ])('drops %s', (_n, line, text) => expect(passes(text, at(line))).toBe(false));
+  it('never takes the verb from the title above', () => {
+    expect(passes('Managed the day to day production', at('Looking after the day to day production', 'Production Manager, Sample Ltd'))).toBe(false);
+    expect(passes('Looked after the day to day production', at('Looking after the day to day production', 'Production Manager, Sample Ltd'))).toBe(true);
+  });
+  const read = (line: string, a: string, b: string, tip = '') => verifyRewrites({ lines: [{ id: 'L1', leave: false, a, b, tip }] }, { role: '', asks: [], targets: [at(line)] });
+  it('a second way must be different, not the same facts shuffled', () => {
+    expect(read('Computer assembling and maintenance.', 'Assembled and maintained computers', 'Maintained and assembled computers')![0].versions).toHaveLength(1);
+    expect(read('Used JUnit for testing services', 'Tested services using JUnit', 'Used JUnit to test services')![0].versions).toHaveLength(2);
+  });
+  it('a line the AI cannot better is already clear, unless it opens vaguely', () => {
+    expect(read('Automated 200 cases for the billing module', 'Automated 200 cases for the billing module', '')![0].leave).toBe(true);
+    expect(read('Worked on the fund transfer module', 'Worked on the fund transfer module', '', 'Which part of the module did you build?')![0]).toEqual({ id: 'L1', leave: false, versions: [], tip: 'Which part of the module did you build?' });
+  });
+});
+
 describe('reading a reply', () => {
   const request = { role: 'QA Engineer', asks: ['JIRA', 'Selenium'], targets: [at('Involved in defect tracking using JIRA'), { id: 'L2', heading: '', line: 'Test Analyst at Oracle, Hyderabad' }] };
   it('keeps what passes, drops the rest and leaves non-work lines alone', () => {

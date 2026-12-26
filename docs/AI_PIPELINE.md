@@ -152,13 +152,13 @@ logged or returned: logs and Redis use a 10-character SHA-256 fingerprint.
 
 After the score is on screen, the browser asks the same endpoint for rewrites (`task: rewrite_lines`, `src/server/rewriteHandler.ts`).
 One request holds up to ten weak lines, the job or project title above each, the job title and the skills the post asks for; never the
-whole resume, and never a name or contact detail. AI returns two ways to say each line and, where a line says too little, one question.
+whole resume, and never a name or contact detail. AI returns the clearest way to say each line, a second one where a tool the job wants can lead, and one question where a line says too little.
 
 `checkVersion` in `src/lib/ai/rewriteContract.ts` then checks every version word by word, on the server and again in the browser. A version is
 dropped when it holds a tool, number, result, benefit, adjective or bigger role the person did not write, or loses a number or tool they did.
 Two things are allowed but shown with a note to confirm: a plain action verb the line did not use ("built" for "worked on") and a tool from the
 title above the line. Rewrites never change a score. If AI cannot answer, the lines are listed with a "Get rewrites" button; no rule-made line
-takes their place.
+takes their place. The rules come from a 45-resume trial (26 Dec 2026).
 
 To compare the writing models on your own computer: `npm run ai:trial -- <cases.json>`.
 

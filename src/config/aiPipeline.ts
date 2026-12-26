@@ -74,7 +74,8 @@ export const AI_PIPELINE = {
   gemmaWritesPerMinute: 8,
   /** Rewrites load after the score is on screen, so they may take longer than a reading. */
   writeBudgetMs: 50_000,
-  writeAttemptMs: 35_000,
+  /** Flash Lite 3.5 answered within 5 s for all 45 trial resumes; 3.1 sometimes hangs, so a silent model is left early. */
+  writeAttemptMs: 15_000,
   writeClientTimeoutMs: 58_000,
   /** How long saving a scan to My Space waits for its rewrites. */
   saveWaitMs: 15_000,

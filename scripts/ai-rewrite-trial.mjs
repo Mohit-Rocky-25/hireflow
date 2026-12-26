@@ -17,7 +17,7 @@ if (!file || !existsSync(file)) {
   process.exit(1);
 }
 const quick = process.argv.includes('--quick');
-const WRITERS = ['gemini:gemini-3.5-flash-lite', 'gemini:gemini-3.1-flash-lite', 'gemini:gemma-4-31b-it'];
+const WRITERS = ['gemini:gemini-3.5-flash-lite'];
 /** Seconds between two calls to one model, inside every free per-minute limit. */
 const GAP_MS = { gemini: 6_000 };
 const outFile = file.replace(/\.json$/i, '') + '-results.json';

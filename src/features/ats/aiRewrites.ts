@@ -11,11 +11,11 @@ export interface RewriteState {
   message?: string;
 }
 
-export const REWRITES_NOTE = 'Weakest first. AI wrote two ways to say each line for this job, using only what your resume says. Pick the one that is true for you, or change it.';
+export const REWRITES_NOTE = 'Weakest first. AI wrote a clearer way to say each line for this job, and a second one where it helps, using only what your resume says. Use a line only if it is true for you, or change it.';
 export const REWRITES_LOADING = 'AI is writing these lines for this job. Your score is ready and will not change.';
-export const REWRITES_IDLE = 'AI can write two ways to say each line for this job, using only what your resume says.';
+export const REWRITES_IDLE = 'AI can write each line more clearly for this job, using only what your resume says.';
 export const GET_REWRITES = 'Get rewrites';
-export const NO_VERSION = 'AI could not reword this line without adding something you did not write.';
+export const NO_VERSION = 'This line says too little to reword without adding something you did not write.';
 export const TIP_LABEL = 'To make it stronger:';
 
 /** The lines still waiting for an AI version, worst first. */
@@ -33,7 +33,8 @@ export function withAiLines<T extends { v6?: RoasterReportV6 | null }>(result: T
   const rewrites = result.v6.learning.rewrites.flatMap((rw) => {
     const got = lines[rw.originalBullet];
     if (!got) return [rw];
-    return got.leave ? [] : [{ ...rw, ai: { versions: got.versions, tip: got.tip } }];
+    // A line with no version and no question has nothing to show.
+    return got.leave || (got.versions.length === 0 && !got.tip) ? [] : [{ ...rw, ai: { versions: got.versions, tip: got.tip } }];
   });
   return { ...result, v6: { ...result.v6, learning: { ...result.v6.learning, rewrites } } };
 }
