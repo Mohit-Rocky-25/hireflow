@@ -4,6 +4,9 @@
  * asks for Zabbix, and a resume that names only Nagios has not named it (owner decision, 26 Dec 2026: a skill counts
  * only when it is named). In these groups each product is therefore matched by its own name on CS posts.
  */
+/** "… for dashboards": what the tools before it are for. */
+export const FOR_OUTPUT = /\bfor\s+(?:\w+\s+){0,2}(?:dashboards?|reports?|reporting|charts?)\b/i;
+
 export const PRODUCT_GROUPS: ReadonlySet<string> = new Set([
   'actix_web', 'adobe_creative', 'agentic_ai', 'api_gateway', 'ar_vr_dev', 'artifact_management', 'aws', 'aws_ai_services', 'aws_data_services', 'aws_kinesis',
   'azure', 'azure_ai_services', 'bdd_cucumber', 'bi_visualization', 'big_data', 'bpm_lowcode', 'cassandra', 'cdn', 'chartjs_recharts', 'ci_servers', 'cloud_networking',

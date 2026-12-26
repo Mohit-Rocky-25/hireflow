@@ -32,7 +32,7 @@ const RULES: readonly Rule[] = [
   },
   {
     kind: 'shift',
-    post: /\b(?:night|rotational|rotating|us|uk)\s+shifts?\b|\bshift\s+(?:work|basis)\b|\b24\s?[x×*]\s?7\b/i,
+    post: /\b(?:night|rotational|rotating|us|uk)\s+(?:(?:mon|tues|wednes|thurs|fri|satur|sun)day\s+|week(?:end|ly)\s+)?shifts?\b|\bshift\s+(?:work|basis)\b|\b24\s?[x×*]\s?7\b/i,
     resume: /\b(?:night|rotational|rotating|general|day|morning|evening|us|uk)\s+shifts?\b|\bshift\s+(?:work|duty)\b|\b24\s?[x×*]\s?7\b/i,
     advice: 'If you have worked shifts or can, say so once, for example in your summary.',
   },

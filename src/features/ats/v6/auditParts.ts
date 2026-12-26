@@ -50,7 +50,8 @@ export function v6AuditParts(v6: RoasterReportV6): V6AuditParts {
       category: 'skill',
       label: r.level === 'listed' ? `${r.label} (only listed)` : r.label,
       severity: SEVERITY[r.tag] as 1 | 2 | 3,
-      detail: `${TAG_LABEL[r.tag]}: ${levelText(r)}. ${r.fix ?? ''}`.trim(),
+      // The fix opens with the level ("Not found in your resume."), so the level is not said twice.
+      detail: `${TAG_LABEL[r.tag]}: ${r.fix?.startsWith(levelText(r)) ? r.fix : `${levelText(r)}. ${r.fix ?? ''}`}`.trim(),
     });
   }
   for (const c of v6.qualityChecks.filter((q) => q.score < 1)) {

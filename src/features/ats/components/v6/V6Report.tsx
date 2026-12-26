@@ -27,6 +27,7 @@ import {
   requiredShown,
   requiredShownNote,
   firstName,
+  quoteLine,
 } from '../../v6/labels';
 import { CopyLine, RewriteCard } from '../RewriteCard';
 import { GET_REWRITES, REWRITES_IDLE, REWRITES_LOADING, REWRITES_NOTE, type RewriteState } from '../../aiRewrites';
@@ -194,7 +195,7 @@ export const V6EligibilityStrip: React.FC<BaseProps> = ({ report, variant }) => 
           <span
             key={`${e.kind}-${i}`}
             className={s.eligibility[e.status]}
-            title={[`Post: ${e.jdQuote}`, e.resumeQuote ? `Resume: ${e.resumeQuote}` : '', e.note].filter(Boolean).join('\n')}
+            title={[`Post: ${quoteLine(e.jdQuote)}`, e.resumeQuote ? `Resume: ${e.resumeQuote}` : '', e.note].filter(Boolean).join('\n')}
           >
             {e.headline ?? `${ELIGIBILITY_LABEL[e.kind]}: ${ELIGIBILITY_STATUS_LABEL[e.status]}`}
           </span>
@@ -304,7 +305,7 @@ export const V6PostTerms: React.FC<BaseProps> = ({ report, variant }) => {
         {terms.map((t) => (
           <li key={t.kind} className={`${s.inset} space-y-1`}>
             <span className={s.heading}>{POST_TERM_LABEL[t.kind]}</span>
-            <p className={s.muted}>The post says: &ldquo;{t.jdQuote}&rdquo;</p>
+            <p className={s.muted}>The post says: &ldquo;{quoteLine(t.jdQuote)}&rdquo;</p>
             {t.resumeQuote && <p className={s.muted}>Your resume says: &ldquo;{t.resumeQuote}&rdquo;</p>}
             <p className={s.body}>{t.advice}</p>
           </li>
@@ -463,7 +464,7 @@ const V6RequirementItem: React.FC<{ row: RequirementRow; variant: V6Variant; onA
           </span>
         </div>
       </div>
-      <p className={s.muted}>Post: &ldquo;{row.jdQuote}&rdquo;</p>
+      <p className={s.muted}>Post: &ldquo;{quoteLine(row.jdQuote)}&rdquo;</p>
       {row.resumeQuote && <p className={s.quote}>Your resume: &ldquo;{row.resumeQuote}&rdquo;</p>}
       {row.ask && onAnswer && (
         <div className="flex flex-wrap items-center gap-3">
@@ -536,6 +537,37 @@ export interface Rewriting extends RewriteState {
   onGet: () => void;
 }
 
+/** The weak lines of a resume with their AI versions; the Resume Checker and TalentLens show the same block. */
+export const V6RewriteLines: React.FC<BaseProps & { rewriting?: Rewriting; role?: string | null }> = ({ report, variant, rewriting, role }) => {
+  const s = V6_STYLES[variant];
+  const [allLines, setAllLines] = React.useState(false);
+  const rewrites = [...(report.learning.rewrites ?? [])].sort((a, b) => a.score - b.score);
+  return (
+    <>
+      {rewriting?.status === 'loading' && <p className={s.body} role="status">{REWRITES_LOADING}</p>}
+      {(rewriting?.status === 'failed' || rewriting?.status === 'idle') && (
+        <div className="flex flex-wrap items-center gap-3" role={rewriting.status === 'failed' ? 'status' : undefined} data-testid="v6-get-rewrites">
+          <button type="button" className={s.quiet} onClick={rewriting.onGet}>
+            {GET_REWRITES}
+          </button>
+          <span className={s.muted}>{rewriting.message || REWRITES_IDLE}</span>
+        </div>
+      )}
+      {rewrites.slice(0, allLines ? undefined : MAX_REWRITES).map((rw) => (
+        <RewriteCard key={rw.originalBullet} rewrite={rw} role={role} waiting={rewriting && (rewriting.status === 'loading' ? 'loading' : 'stopped')} />
+      ))}
+      <p className={s.muted}>
+        {rewrites.some((rw) => rw.ai) ? REWRITES_NOTE : 'Lines that already say what you did are left alone. A percentage is never needed; write only what is true.'}
+      </p>
+      {rewrites.length > MAX_REWRITES && !allLines && (
+        <button type="button" className={s.quiet} onClick={() => setAllLines(true)}>
+          Show all {rewrites.length} lines
+        </button>
+      )}
+    </>
+  );
+};
+
 export const V6ChangesPanel: React.FC<BaseProps & { onShowAll?: (tab: 'skills' | 'audit' | 'learning_path') => void; rewriting?: Rewriting; role?: string | null }> = ({
   report,
   variant,
@@ -544,7 +576,6 @@ export const V6ChangesPanel: React.FC<BaseProps & { onShowAll?: (tab: 'skills' |
   role,
 }) => {
   const s = V6_STYLES[variant];
-  const [allLines, setAllLines] = React.useState(false);
   const rewrites = [...(report.learning.rewrites ?? [])].sort((a, b) => a.score - b.score);
   const exampleFor = new Map(report.learning.items.map((i) => [i.skillId, i.exampleBullet] as const));
   const tagRank: Record<ScoredTag, number> = { required: 0, preferred: 1, duties: 2 };
@@ -570,26 +601,7 @@ export const V6ChangesPanel: React.FC<BaseProps & { onShowAll?: (tab: 'skills' |
       {rewrites.length > 0 && (
         <div className="space-y-3" data-testid="v6-changes-rewrites">
           <div className={s.eyebrow}>Make these lines clearer</div>
-          {rewriting?.status === 'loading' && <p className={s.body} role="status">{REWRITES_LOADING}</p>}
-          {(rewriting?.status === 'failed' || rewriting?.status === 'idle') && (
-            <div className="flex flex-wrap items-center gap-3" role={rewriting.status === 'failed' ? 'status' : undefined} data-testid="v6-get-rewrites">
-              <button type="button" className={s.quiet} onClick={rewriting.onGet}>
-                {GET_REWRITES}
-              </button>
-              <span className={s.muted}>{rewriting.message || REWRITES_IDLE}</span>
-            </div>
-          )}
-          {rewrites.slice(0, allLines ? undefined : MAX_REWRITES).map((rw) => (
-            <RewriteCard key={rw.originalBullet} rewrite={rw} role={role} waiting={rewriting && (rewriting.status === 'loading' ? 'loading' : 'stopped')} />
-          ))}
-          <p className={s.muted}>
-            {rewrites.some((rw) => rw.ai) ? REWRITES_NOTE : 'Lines that already say what you did are left alone. A percentage is never needed; write only what is true.'}
-          </p>
-          {rewrites.length > MAX_REWRITES && !allLines && (
-            <button type="button" className={s.quiet} onClick={() => setAllLines(true)}>
-              Show all {rewrites.length} lines
-            </button>
-          )}
+          <V6RewriteLines report={report} variant={variant} rewriting={rewriting} role={role} />
         </div>
       )}
 
@@ -680,7 +692,7 @@ export const V6ChangesPanel: React.FC<BaseProps & { onShowAll?: (tab: 'skills' |
                 <span className={s.heading}>
                   {e.headline ?? `${ELIGIBILITY_LABEL[e.kind]}: ${ELIGIBILITY_STATUS_LABEL[e.status]}`}
                 </span>
-                <p className={s.muted}>The post says: &ldquo;{e.jdQuote}&rdquo;</p>
+                <p className={s.muted}>The post says: &ldquo;{quoteLine(e.jdQuote)}&rdquo;</p>
                 {e.note && <p className={s.body}>{e.note}</p>}
               </li>
             ))}

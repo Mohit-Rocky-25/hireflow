@@ -174,8 +174,7 @@ Preferred Qualifications:
     }
     // Candidate evidence provenance (verbatim resume quote + explanation) & Fix-First recommendation parity
     expect(def.skillsBodyUpper).toContain('DEPLOYED DOCKERIZED REST APIS WITH REDIS CACHING');
-    // Explanation names where the work happened; it no longer claims the experience was "verified".
-    expect(def.skillsBodyUpper).toContain('DEMONSTRATED IN PROFESSIONAL WORK AT');
+    // The resume's own line is the proof; nothing claims the experience was "verified".
     expect(def.skillsBodyUpper).not.toContain('VERIFIED PRODUCTION EXPERIENCE');
   });
 
@@ -208,7 +207,7 @@ Required Qualifications:
     const def = await runThemeScenario(browser, 'neon-volt', SAMPLE_RESUME, jd);
 
     expect(def.guidance).toBe('Insufficient evidence to evaluate');
-    expect(def.bodyUpper).toContain('UNSUPPORTED');
+    expect(def.bodyUpper).toContain('NOT SCORED FOR THIS POST');
   });
 
   test('PARITY-04: Unrecognizable / insufficient JD surfaces Insufficient evidence to evaluate in both themes', async ({
@@ -231,7 +230,7 @@ Required Qualifications:
 - Python AND (PostgreSQL OR MySQL) AND (Docker OR Kubernetes)`;
     const def = await runThemeScenario(browser, 'neon-volt', COMPOUND_RESUME, jd);
 
-    for (const token of ['PYTHON', 'SATISFIED VIA MYSQL', 'SATISFIED VIA KUBERNETES', 'ENGINEERED PYTHON APIS BACKED BY MYSQL']) {
+    for (const token of ['PYTHON', 'ANY ONE OF POSTGRESQL, MYSQL', 'ANY ONE OF DOCKER, KUBERNETES', 'ENGINEERED PYTHON APIS BACKED BY MYSQL']) {
       expect(def.skillsBodyUpper).toContain(token);
     }
     // Fix first is the same list, in the same rule order, in both designs.

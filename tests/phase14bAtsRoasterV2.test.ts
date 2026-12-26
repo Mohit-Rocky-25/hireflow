@@ -17,6 +17,8 @@ import { ScoreHeader } from '../src/features/ats/components/ScoreHeader';
 import { SKILL_PLAYBOOKS } from '../src/features/ats/knowledge/learningData';
 import { ALL_TAXONOMY_SKILLS } from '../src/features/ats/knowledge/taxonomy';
 
+const RESUME = 'Asha Rao\nasha@example.com | 9000000000\nEXPERIENCE\nSoftware Engineer, Sample Labs, Jan 2023 - Present\n- Built a billing page in Python for 200 users.\nSKILLS\nPython, Git\nEDUCATION\nB.Tech, Sample Institute, 2022';
+
 describe('Phase 14B — ATS Resume Roaster Intelligence & Integrity', () => {
   it('GAP-02: aligns scoring-config.json bands (80/65/45) with getVerdictBand()', () => {
     const strongBand = scoringConfig.bands.find((b) => b.id === 'strong')!;
@@ -34,14 +36,14 @@ describe('Phase 14B — ATS Resume Roaster Intelligence & Integrity', () => {
     expect(getVerdictBand(44)).toBe('Weak match');
   });
 
-  it('GAP-04: previewJdRequirementsForModal uses canonical analyzeJobDescription()', () => {
+  it('GAP-04: the confirm box lists what the engine reads', () => {
     const jd = `
       Senior Backend Engineer
       Required:
       - Python (preferred: Docker)
       - PostgreSQL and Redis
     `;
-    const preview = previewJdRequirementsForModal(jd);
+    const preview = previewJdRequirementsForModal(RESUME, jd)!;
     const musts = preview.extractedRequirements.filter((r) => r.type === 'must').map((r) => r.canonical);
     const nices = preview.extractedRequirements.filter((r) => r.type === 'nice').map((r) => r.canonical);
 

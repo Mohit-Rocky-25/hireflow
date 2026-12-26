@@ -73,6 +73,18 @@ export function isBare(raw: string): boolean {
   return line.replace(BLAND_VERB, '').trim().split(/\s+/).every((w) => /[A-Z]/.test(w) || SAYS_NOTHING.test(w));
 }
 
+/** "Made weekly sales reports", "Wrote a report": a few words that name a kind of paper. */
+const PLAIN_VERB = /^(?:made|wrote|gave|did|prepared|created|presented|shared|handled|managed|completed|submitted)\b/i;
+const FEW_WORDS = 5;
+/** A kind of paper or picture, with no word on what it was about: "did patient counselling on inhalers" is short, and still says it. */
+const PLAIN_THING = /\b(?:reports?|charts?|graphs?|presentations?|slides|documents?|documentation|sheets?|notes|projects?|assignments?|tasks?|it)(?:\s+in\s+(?:the\s+)?(?:class|college|office))?$/i;
+const saysLittle = (line: string): boolean => {
+  const words = line.replace(/[.;,\s]+$/, '').split(/\s+/);
+  return PLAIN_VERB.test(line) && PLAIN_THING.test(words.join(' ')) && words.length <= FEW_WORDS && !/\d/.test(line) && !words.slice(1).some((w) => /[A-Z]/.test(w));
+};
+/** "various UI improvements", "many features using latest technologies": it says there was more than one thing, and names none. */
+export const NAMES_NONE = /\b(?:various|many|several|multiple|different|all\s+kinds\s+of)\s+(?:[\w/-]+\s+){0,2}(?:improvements?|features?|tasks?|activit(?:y|ies)|modules?|functionalit(?:y|ies)|things|works?|projects?|technologies|tools|issues|changes|operations)\b|\b(?:latest|modern|new|cutting[\s-]edge)\s+technolog(?:y|ies)\b|\b(?:tasks?|work)\s+(?:as\s+)?(?:assigned|given|allotted)\b/i;
+
 const READ = new Map<string, BulletProof>();
 const READ_MAX = 2000;
 const MAX_CHARS = 500;
@@ -82,12 +94,12 @@ export function readBullet(raw: string): BulletProof {
   if (!known) {
     if (READ.size >= READ_MAX) READ.clear();
     // "with great team work", "using latest technologies": filler says nothing, so it shows nothing (owner report, 24 Dec 2026).
-    READ.set(raw, (known = judge(withoutFiller(raw))));
+    READ.set(raw, (known = judge(withoutFiller(raw), NAMES_NONE.test(raw))));
   }
   return known;
 }
 
-function judge(raw: string): BulletProof {
+function judge(raw: string, namesNone = false): BulletProof {
   const line = raw.slice(0, MAX_CHARS).replace(/^[\s\-*•▪●◦·>–]+/, '').trim();
   const f = substanceFeatures(line);
   // "Cut false fraud flags by 35% by adding rule versioning" says what was done to get there.
@@ -111,14 +123,16 @@ function judge(raw: string): BulletProof {
   if (shown.has('outcome') && !shown.has('scope') && isBare(line) && !CAME_OF_IT.test(line)) shown.delete('outcome');
   const parts = PROOF_PARTS.filter((p) => shown.has(p));
   // "Worked on vehicle testing" names three things and still never says what was done.
-  const clear = !bareNumber && parts.length >= CLEAR_PARTS && !(hidden && !shown.has('did'));
+  // Naming none of the "various" things is fine in a line that goes on to show a check or a result.
+  const thin = saysLittle(line) || (namesNone && !shown.has('check') && !/\d/.test(line));
+  const clear = !bareNumber && !thin && parts.length >= CLEAR_PARTS && !(hidden && !shown.has('did'));
   return {
     shown: parts,
     missing: PROOF_PARTS.filter((p) => !shown.has(p)),
     bareNumber,
     clear,
     // Two of the five is halfway, unless it is a few bare words or never says what the person did.
-    score: bareNumber ? 0.1 : clear ? 1 : parts.length >= 2 ? (isBare(line) || !shown.has('did') ? 0.4 : 0.6) : parts.length === 1 ? 0.25 : 0,
+    score: bareNumber ? 0.1 : clear ? 1 : parts.length >= 2 ? (thin || isBare(line) || !shown.has('did') ? 0.4 : 0.6) : parts.length === 1 ? 0.25 : 0,
   };
 }
 
@@ -177,7 +191,7 @@ function findWork(lines: readonly ReadLine[]): ReadLine[] {
   return joinWrapped(lines).filter(({ line: full, ...l }) => {
     // The start of a line says what kind it is.
     const line = full.slice(0, MAX_CHARS);
-    if (l.kind === 'listed' || l.section === 'achievements' || line.split(/\s+/).length < (l.bullet ? MIN_BULLET_WORDS : MIN_WORDS) || TITLE_OR_STACK.test(line) || isAboutPerson(line)) return false;
+    if (l.kind === 'listed' || l.section === 'achievements' || line.split(/\s+/).length < (l.bullet ? (PAST_ACTION.test(line) || PLAIN_VERB.test(line) ? 2 : MIN_BULLET_WORDS) : MIN_WORDS) || TITLE_OR_STACK.test(line) || isAboutPerson(line)) return false;
     if (CONTACT.test(line) || (l.section === 'header' && !saysWhatWasDone(line)) || /\s{4,}/.test(line)) return false;
     if (l.bullet) return true;
     const header = line.length < 110 && !saysWhatWasDone(line) && !HIDES_ACTION.test(line);
@@ -210,6 +224,9 @@ export function headingsOf(lines: readonly ReadLine[]): Map<string, string> {
     if (work.has(l.line)) {
       if (!out.has(l.line)) out.set(l.line, heading.join('\n'));
       below = true;
+    } else if (l.bullet && below) {
+      // A bullet too short to be work ("UI fixes") still belongs to the job above it.
+      continue;
     } else {
       if (below) heading = [];
       below = false;

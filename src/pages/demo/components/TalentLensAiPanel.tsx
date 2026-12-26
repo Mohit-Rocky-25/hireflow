@@ -67,7 +67,7 @@ export function TalentLensAiPanel({ resumeText, jdText, roleTitle, score, onRead
             Read this match with AI
           </h3>
           <p className={`mt-1.5 text-[14px] leading-relaxed ${t.body}`}>
-            A free AI service (Google Gemini by default) reads your resume against every requirement of {roleTitle} and quotes the line that proves each one. Your name, email, phone and links are removed before sending. Your score is then worked out again with the lines it found.
+            A free AI service (Google Gemini by default) reads your resume against every requirement of {roleTitle} and quotes the line that proves each one. Your name, email, phone and links are removed before sending. Your score is then worked out again with the lines it found, and AI writes a clearer version of your weakest lines.
           </p>
           <ScansLeft className={`mt-2 block text-[13px] font-semibold ${t.title}`} />
         </div>
@@ -134,7 +134,7 @@ export function TalentLensAiPanel({ resumeText, jdText, roleTitle, score, onRead
           <p className={`mt-4 text-[12.5px] leading-relaxed ${t.body}`}>
             AI reading by {aiReadingSource(ok.provider, ok.model)}. Every quote was checked word for word against your resume
             {ok.droppedClaims > 0 ? `; ${ok.droppedClaims} claim${ok.droppedClaims > 1 ? 's' : ''} that didn't match were dropped` : ''}
-            {ok.downgradedClaims > 0 ? `, and ${ok.downgradedClaims} backed only by your skills list were marked "Listed only"` : ''}. AI can still misread, so a skill it found only in your wording earns part credit and is marked unsure. Name the skill in that line to earn the rest.
+            {ok.downgradedClaims > 0 ? `, and ${ok.downgradedClaims} backed only by your skills list were marked "Listed only"` : ''}. AI can still misread. On computer science roles a skill counts when your resume names it, so name each skill in the line where you used it.
           </p>
         </div>
       )}

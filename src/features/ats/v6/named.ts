@@ -33,6 +33,9 @@ export const LEARNING_LABEL =
 /** "Full Stack Python training at Naresh Tech (ongoing) - Django, React". */
 const ONGOING_COURSE = /\b(?:courses?|trainings?|certifications?|bootcamp|classes)\b[^.;]{0,80}\(?\b(?:ongoing|in\s+progress|pursuing|not\s+(?:yet\s+)?(?:finished|completed?))\b|\b(?:pursuing|ongoing)\s+(?:\w+\s+){0,4}(?:course|training|certification|bootcamp)\b/i;
 
+/** "Microsoft PL-300 Power BI Data Analyst - preparing, exam planned for March": not passed yet. */
+const EXAM_AHEAD = /[-–—(:,]\s*(?:currently\s+)?preparing\b|\bpreparing\s+for\b[^.;]{0,60}\b(?:exam|certif\w+)\b|\bexam\s+(?:is\s+)?(?:planned|scheduled|booked|due|in\s+\w+)\b/i;
+
 const ATTENDED = /\b(?:attended|participated\s+in|undergone|underwent|completed)\b[^.;]{0,60}\b(?:workshop|seminar|webinar|training|course|session|boot\s?camp|programme?)\b/i;
 
 type Stance = 'claims' | 'learning' | 'denied';
@@ -43,7 +46,7 @@ const NOT_AT_WORK = /\b(?:not|never)\s+(?:yet\s+)?used\s+(?:it\s+)?(?:(?:at|in)\
 export function stanceOf(ids: ReadonlySet<string>, m: DirectMention): Stance {
   if (m.learning) return 'learning';
   if (NOT_AT_WORK.test(m.line)) return 'claims';
-  if (ONGOING_COURSE.test(m.line)) return 'learning';
+  if (ONGOING_COURSE.test(m.line) || EXAM_AHEAD.test(m.line)) return 'learning';
   // "Learning Kafka and Docker from YouTube" opens with it, so it speaks for everything on the line.
   const opens = /^(?:currently\s+|now\s+|also\s+)?(?:learning|studying|exploring)\s+(?!to\b|platform|management)/i.test(m.line);
   if (opens) return 'learning';

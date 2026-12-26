@@ -44,6 +44,12 @@ export const NOT_AN_ASK: ReadonlySet<string> = new Set([
 ]);
 
 /**
+ * Skills read from words every post uses ("deployment", "UPI payments"). They say what the company does, so they count
+ * when the resume shows them and are never a gap.
+ */
+export const NEVER_A_GAP: ReadonlySet<string> = new Set(['application_deployment', 'payments_domain']);
+
+/**
  * What a job title may ask for by itself. "Java Developer" and "Cloud OpenStack Architect" name the one thing the job is
  * about, and many Indian posts name it nowhere else. A field of work ("Machine Learning Engineer") is not one skill.
  */

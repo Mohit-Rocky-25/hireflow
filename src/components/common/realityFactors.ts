@@ -40,22 +40,22 @@ export const setCurrentRealityFactors = (f: RealityFactorsState): void => {
 export function channelGuidance(factors: RealityFactorsState): string[] {
   const notes: string[] = [];
   if (factors.referral) {
-    notes.push('Primary Lever: With an active referral, you likely bypass automated initial screening. Focus your resume on clear architectural talking points for your 1:1 technical interview.');
+    notes.push('You have a referral: a person is likely to read your resume early. Be ready to explain every line of it.');
   }
   if (!factors.onlineTest) {
-    notes.push('Critical Bottleneck: For campus and service drives (TCS NQT, Infosys, GCCs), clearing the initial timed coding assessment is an absolute prerequisite before any human reads your resume.');
+    notes.push('Online test first: in campus and service company drives (TCS NQT, Infosys), a timed test usually comes before anyone reads your resume.');
   }
   if (!factors.campusAccess && !factors.referral) {
     notes.push('Off-campus: applications sent only through job portals often get no reply. Referrals, hackathons and open-source work give a person a reason to open your resume.');
   }
   if (factors.internship) {
-    notes.push('Strongest Evidence: Concrete internship deliverables outperform coursework projects. Ensure your internship bullets emphasize production outcomes and tech stack context.');
+    notes.push('Your internship counts most: say what you built there, with which tools, and who used it.');
   }
   if (factors.cpOrOss) {
-    notes.push('Algorithmic Signal: Strong competitive programming percentiles or GitHub contributions differentiate you for product scale-ups and quant execution tracks.');
+    notes.push('Your coding profile or open-source work helps with product companies: put the link near your name.');
   }
   if (notes.length === 0) {
-    notes.push('Recommendation: Check the hiring factors that apply to you above to receive realistic hiring channel guidance.');
+    notes.push('Tick what applies to you above to see what it changes.');
   }
   return notes;
 }

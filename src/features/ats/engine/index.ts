@@ -110,7 +110,10 @@ export interface AtsEngineOptions {
   resumeSource?: WordLimitSource;
   jdSource?: WordLimitSource;
   today?: Date;
-  confirmedRequirements?: Array<{ text: string; type: 'must' | 'nice' }>;
+  /** The list as the person left it in the confirm box. `id` is the report row it stands for; an entry without one was added by hand. */
+  confirmedRequirements?: Array<{ text: string; type: 'must' | 'nice'; id?: string }>;
+  /** The confirmed list came from the confirm box, also when every row was removed and only additions are left. */
+  confirmedInBox?: boolean;
   scoringEngine?: AtsScoringEngineMode;
   /** One verified AI reading of this resume + JD. When present it feeds the real score (see aiEvidenceMerge). */
   aiEvidence?: AiEvidenceInput | null;
@@ -610,7 +613,10 @@ export function runAtsEngine(
   const evidencePipeline: EvidencePipelineReport = ai
     ? { ...rulesOnlyReport(), mode: 'ai+rules', provider: ai.provider, model: ai.model }
     : rulesOnlyReport(options?.aiUnavailableReason);
-  const ruleJdAnalysis = analyzeJobDescription(jdText, options?.confirmedRequirements);
+  const confirmed = options?.confirmedRequirements;
+  // Entries that stand for a row are applied to the V6 rows; the analyser only has to learn what was added.
+  const fromBox = confirmed?.some((c) => c.id) || options?.confirmedInBox === true;
+  const ruleJdAnalysis = analyzeJobDescription(jdText, fromBox ? confirmed!.filter((c) => !c.id) : confirmed);
   const jdAnalysis = ai ? augmentJdWithAi(ruleJdAnalysis, jdText, ai, evidencePipeline) : ruleJdAnalysis;
   const employerExtraction = extractEmployerFromJd(jdText);
   const detectedEmployer = employerExtraction.companyName;
@@ -890,6 +896,7 @@ export function runAtsEngine(
     today: options?.today,
     answers: options?.useAnswers,
     aiExtraction: ai?.extraction ?? null,
+    confirmed: fromBox ? confirmed : undefined,
     evidenceGuidance: applicationGuidance,
     domainTier: domainCapability?.tier,
   });

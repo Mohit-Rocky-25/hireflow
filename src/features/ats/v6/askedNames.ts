@@ -10,7 +10,7 @@
 import { CS_TITLE, NOT_A_TITLE_SKILL, TITLE_SKILL_CATEGORIES } from '../../../config/computerScience';
 import { MODULE_CODES, MODULE_LIST_MIN, type ModuleCodes } from '../../../config/businessPackages';
 import { ORDINARY_WORDS } from '../../../config/ordinaryWords';
-import { ALSO_NAMES, ALSO_WRITTEN, GROUP_NAMES, OWN_NAMES, PRODUCT_GROUPS, SAME_JOB } from '../../../config/productGroups';
+import { ALSO_NAMES, ALSO_WRITTEN, FOR_OUTPUT, GROUP_NAMES, OWN_NAMES, PRODUCT_GROUPS, SAME_JOB } from '../../../config/productGroups';
 import type { SkillResult } from '../engine/types';
 import type { TaggedLine } from '../engine/jdTagger';
 import { classifyJdHeader, groupMentionsByDisjunction, scanSkillMentions, type SkillMention } from '../engine/jdSpecification';
@@ -408,7 +408,9 @@ export function askedOn(lines: readonly TaggedLine[], employer: ReadonlySet<stri
     // The line without its products: what is still read there is named as a kind ("Performance testing (JMeter, k6)").
     const kinds = [...wide.filter((x) => !GROUP_NAMES.has(x.w.name.toLowerCase())), ...spoken];
     const bare = kinds.reduce((t, x) => t.slice(0, x.start) + ' '.repeat(x.end - x.start) + t.slice(x.end), text);
-    const groupsNamed = new Set(kinds.length === 0 ? [] : scanSkillMentions(bare).map((m) => m.skill.id).filter((id) => PRODUCT_GROUPS.has(id)));
+    // "Power BI or Tableau for dashboards": what the tools are for, not an ask of its own.
+    const purpose = (m: SkillMention) => kinds.length > 0 && PRODUCT_GROUPS.has(m.skill.id) && kinds.some((x) => x.end < m.start && FOR_OUTPUT.test(text.slice(x.end, m.end)));
+    const groupsNamed = new Set(kinds.length === 0 ? [] : scanSkillMentions(bare).filter((m) => PRODUCT_GROUPS.has(m.skill.id) && !purpose(m)).map((m) => m.skill.id));
     for (const x of wide) {
       // Read on this line, and carried into the results: an earlier step can drop a name it finds too ordinary.
       const here = x.known.filter((id) => hasResult.has(id) && listed.some((m) => m.skill.id === id && !m.uncertain));
@@ -433,6 +435,12 @@ export function askedOn(lines: readonly TaggedLine[], employer: ReadonlySet<stri
       if (listed.some((m) => m.start <= x.start && m.end >= x.end && m.end - m.start > x.end - x.start && isCsSkill(m.skill.id))) continue;
       found.push({ start: x.start, end: x.end, name: named(x.w, x.said) });
     }
+    // Typed into the confirm box: a name on no list is still what the person wants checked.
+    if (line.added && found.length === 0 && !listed.some((m) => hasResult.has(m.skill.id) && isCsSkill(m.skill.id))) {
+      const start = text.search(/[A-Za-z0-9]/);
+      const own = text.slice(start).trim();
+      if (start >= 0 && own) found.push({ start, end: start + own.length, name: register(keyOf(own), own, 'core_engineering', [spelling(own, false)]) });
+    }
     // Said by a more exact name on the same line, so it asks for nothing of its own.
     const said = [...found, ...spoken];
     // "Oracle" or "CN" with nothing else on the line: on a CS post it is the CS meaning.
@@ -445,13 +453,13 @@ export function askedOn(lines: readonly TaggedLine[], employer: ReadonlySet<stri
     }
     const echo = (m: SkillMention) => PRODUCT_GROUPS.has(m.skill.id) && !groupsNamed.has(m.skill.id) && owned.some((o) => o.start === m.start && o.end === m.end && width(o.entry) < width(m.skill.id));
     if (found.length === 0 && unclear.length === 0 && line.section !== 'title' && !listed.some(echo)) continue;
-    const kept = listed.filter((m) => !echo(m) && !said.some((f) => overlaps(f, m)));
+    const kept = listed.filter((m) => !echo(m) && !(purpose(m) && !groupsNamed.has(m.skill.id)) && !said.some((f) => overlaps(f, m)));
     for (const m of listed) {
       if (kept.includes(m)) continue;
       // The scan reports a skill once per line: look again without the products, in case the line also names the group.
       const rest = [...said, ...owned].reduce((t, f) => t.slice(0, f.start) + ' '.repeat(f.end - f.start) + t.slice(f.end), text);
       const again = scanSkillMentions(rest).find((r) => r.skill.id === m.skill.id);
-      if (again) kept.push(again);
+      if (again && !purpose(again)) kept.push(again);
       else covered.set(m.skill.id, (covered.get(m.skill.id) ?? new Set()).add(text));
     }
     const pseudo = (f: Found): SkillMention => ({ skill: { id: f.name.id, canonical: f.name.label, category: f.name.category, aliases: [], weight: 4 } as TaxonomySkill, alias: f.name.label, start: f.start, end: f.end, ambiguousAccepted: true });

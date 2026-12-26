@@ -14,7 +14,7 @@ export function postName(id: string, canonical: string, jdQuote: string): string
     const m = scanSkillMentions(piece).find((x) => x.skill.id === id);
     if (!m) continue;
     // To the end of the word: "Unit test" inside "Unit testing".
-    const said = piece.slice(m.start, m.end + /^[a-z]*/i.exec(piece.slice(m.end))![0].length).replace(/\s+/g, ' ').trim();
+    const said = piece.slice(m.start, m.end + /^[a-z]*(?:\s+test(?:s|ing)\b)?/i.exec(piece.slice(m.end))![0].length).replace(/\s+/g, ' ').trim();
     if (said.length > 1 && !names.some((n) => n.toLowerCase() === said.toLowerCase())) names.push(said);
   }
   if (names.length === 0) return canonical;

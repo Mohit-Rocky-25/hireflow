@@ -16,6 +16,7 @@ import { ADD_DATES, measureYears, workedIn, yearsCheck } from './yearsCheck';
 import { countedListedRows, countLevels, fitFromLevels, fitWithRange, gradeFor, listedAllowanceFor, paramsForRole, type ListedCap } from './score';
 import { SKILL_CARDS } from '../knowledge/cards';
 import { stepLevel } from './levels';
+import { addedLines, withConfirmed, withoutRemoved, type ConfirmedAsk } from './confirmBox';
 import { isBusinessWord, isCsPost, isCsSkill, isPackageJob } from './csPost';
 import { readOnPost, titleAsk, wideCsNames, withAskedNames } from './askedNames';
 import { employerNamesIn, findUnrecognizedTerms, uncheckedAsks, unreadRequiredItems, unreadShare, type UnrecognizedTerm } from './unrecognized';
@@ -60,6 +61,8 @@ export interface BuildReportInput {
   evidenceGuidance?: ApplicationGuidance;
   /** Experimental or unsupported domains never get "Ready to apply". */
   domainTier?: 'supported' | 'experimental' | 'unsupported' | string;
+  /** What the person kept, moved, removed or added in the confirm box (confirmBox.ts). */
+  confirmed?: readonly ConfirmedAsk[];
   params?: V6Params;
 }
 
@@ -126,13 +129,16 @@ export function orderFixFirst(
   if (missing.length === 1) add({ rule: 'build_it', text: `${missing[0].label} was not found in your resume. If you have used it, add a bullet that shows where; if not, plan a small project that uses it.`, rowId: missing[0].id });
   else if (missing.length > 1) add({ rule: 'build_it', text: `Not found in your resume: ${names(missing)}. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them.`, rowId: missing[0].id });
   // 5. The weakest quality check.
-  const weakest = [...checks].filter((c) => c.score < 1).sort((a, b) => a.score - b.score)[0];
+  // "1 of 1 project shows real work" is good news, not a thing to fix first.
+  const weakest = [...checks].filter((c) => c.score < GOOD_CHECK && !(c.id === 'project_substance' && c.examples.length === 0)).sort((a, b) => a.score - b.score)[0];
   if (weakest) add({ rule: 'quality', text: `${weakest.label}: ${weakest.detail}` });
   // Boilerplate is the cheapest fix a fresher can make: always say what to cut.
   const boiler = checks.find((c) => c.id === 'boilerplate' && c.score < 1);
   if (boiler && boiler !== weakest) add({ rule: 'quality', text: boiler.detail });
   return out;
 }
+
+const GOOD_CHECK = 0.8;
 
 function listTerms(terms: UnrecognizedTerm[], max = 5): string {
   const names = terms.slice(0, max).map((t) => t.term);
@@ -280,7 +286,7 @@ export function buildRoasterReportV6(given: BuildReportInput): RoasterReportV6 {
   const own = copied.length > 0 ? { ...raw, ...withoutCopiedEvidence(raw.sections, raw.skillResults, copied) } : raw;
   const postLines = tagJdLines(own.jd.specification);
   const title = titleAsk(own.jdText, postLines);
-  const plainLines = title ? [...postLines, title.line] : postLines;
+  const plainLines = [...postLines, ...(title ? [title.line] : []), ...addedLines(own.confirmed ?? [])];
   const askedIds = [...own.skillResults.flatMap((r) => [r.skillId, ...(r.orAlternatives ?? [])]), ...(title?.ids ?? [])];
   const packageJob = isPackageJob(own.jd.roleTitle ?? '');
   const computerScience = isCsPost(askedIds, own.jd.roleTitle ?? '', wideCsNames(plainLines, packageJob));
@@ -303,7 +309,8 @@ export function buildRoasterReportV6(given: BuildReportInput): RoasterReportV6 {
   const stuffed = profile.evidenced === 0 && profile.listedOnly >= roleParams.stuffedListMin;
   const p: V6Params = stuffed ? { ...roleParams, thetaPastCap: 0 } : roleParams;
   const allowance = listedAllowanceFor(profile.evidenced, p, profile.listedOnly);
-  const ruleRows = buildRequirementRows(input.skillResults, input.jd, lines, input.sections, computerScience ? { ...asked, packageJob } : null);
+  const allRows = buildRequirementRows(input.skillResults, input.jd, lines, input.sections, computerScience ? { ...asked, packageJob } : null);
+  const ruleRows = own.confirmed ? withConfirmed(allRows, own.confirmed) : allRows;
   const readAi = (x: AiReadingInput) =>
     computerScience
       ? applyCsAiReading({ ...x, index: mentionIndex, doneLines: doneLinesOf(mentionIndex), resumeLines: resumeLines.map((l) => ({ line: l.line, section: l.kind === kindOfSection(l.section) ? l.section : PLACE_OF[l.kind] })) })
@@ -311,7 +318,7 @@ export function buildRoasterReportV6(given: BuildReportInput): RoasterReportV6 {
   const read = input.aiExtraction
     ? readAi({ rows: ruleRows, reading: input.aiExtraction, lines, sections: input.sections, jd: input.jd, jdText: input.jdText, resumeText: input.resumeText })
     : ruleRows;
-  const settled = settleAnswers(read, input.answers);
+  const settled = settleAnswers(own.confirmed ? withoutRemoved(read, allRows, ruleRows) : read, input.answers);
   // "2+ years of experience in site supervision" is answered by those years, so it is not asked a second time as a skill.
   const { ask } = yearsReading;
   const jobTitle = input.jdText.split(/\r?\n/).find((l) => l.trim()) ?? '';

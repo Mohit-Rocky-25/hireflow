@@ -528,7 +528,7 @@ function aboutSection(i: RoasterDocInput): DocSection {
       p(ai
         ? `Evidence source: AI reading (${r.evidencePipeline?.model}) plus HireFlow's rule engine. Each quote the AI gave was checked word for word against your resume before it counted. The score itself is computed by HireFlow's fixed rules, not written by the AI.`
         : "Evidence source: HireFlow's rule engine only (no AI reading for this scan). The same inputs always give the same result."),
-      p('Deterministic Matching & Fair Use: Scoring executes purely on lexical & token boundaries with zero generative hallucinations. All company benchmarks and role titles are processed under Nominative Fair Use and Section 52(1)(a) of the Indian Copyright Act (Educational research & private study).', { tone: 'muted' }),
+      p('Company and product names belong to their owners. HireFlow is not connected to any employer named here.', { tone: 'muted' }),
       p("The Fit score is computed by HireFlow's V6 rules from the resume and job post you provided; the AI never writes a number. Rewrites and resume lines are templates built from your own words: check every fact before you use them. Real hiring is done by people and ATS systems differ; treat this as a structured self-review, not a hiring prediction.", { tone: 'muted' }),
     ],
   };

@@ -46,24 +46,27 @@ export const FindingsPane: React.FC<FindingsPaneProps> = ({
     setAddedGapIds((prev) => new Set([...prev, gapId]));
   };
 
+  // Scans saved before 27 Dec 2026 say the level twice: "Required: Not found. Not found in your resume."
+  const once = (detail: string) => detail.replace(/: (Not found|Only listed)\. (?=\1)/, ': ');
+
   const tabs: Array<{ id: 'breakdown' | 'gaps' | 'strengths' | 'jd' | 'raw'; label: string; count?: number }> = [
-    { id: 'breakdown', label: 'Breakdown' },
+    { id: 'breakdown', label: 'Score' },
     { id: 'gaps', label: 'Gaps', count: audit.gaps.length },
     { id: 'strengths', label: 'Strengths', count: audit.strengths.length },
-    { id: 'jd', label: 'Job Description' },
-    { id: 'raw', label: 'Raw Audit' },
+    { id: 'jd', label: 'Job post' },
+    { id: 'raw', label: 'Raw data' },
   ];
 
   return (
     <div className="w-full lg:w-[480px] bg-[var(--ms-surface)] border border-[var(--ms-border)] rounded flex flex-col min-h-[500px]">
       {/* Tabs */}
-      <div className="p-2 border-b border-[var(--ms-border)] flex items-center gap-1 font-mono text-xs overflow-x-auto">
+      <div className="p-2 border-b border-[var(--ms-border)] flex flex-wrap items-center gap-1 font-mono text-xs">
         {tabs.map((tab) => (
           <button
             key={tab.id}
             type="button"
             onClick={() => onTabChange(tab.id)}
-            className={`px-3 py-1.5 rounded transition-colors cursor-pointer shrink-0 flex items-center gap-1.5 ${
+            className={`px-2.5 sm:px-3 py-1.5 max-md:min-h-10 rounded transition-colors cursor-pointer shrink-0 flex items-center gap-1.5 ${
               activeTab === tab.id
                 ? 'bg-[var(--ms-surface)] text-[var(--ms-accent-text)] border border-[var(--ms-accent)]/30 font-semibold'
                 : 'text-[var(--ms-muted)] hover:text-[var(--ms-ink)]'
@@ -83,10 +86,10 @@ export const FindingsPane: React.FC<FindingsPaneProps> = ({
         {activeTab === 'breakdown' && (
           <div className="space-y-4">
             <div className="text-[11px] text-[var(--ms-muted)] uppercase tracking-wider mb-2">
-              Dimensional Subscores
+              Score by group
             </div>
             {audit.breakdown.length === 0 ? (
-              <div className="text-[var(--ms-muted)] py-6 text-center">No dimension breakdown available</div>
+              <div className="text-[var(--ms-muted)] py-6 text-center">No score breakdown available</div>
             ) : (
               audit.breakdown.map((item) => {
                 const pct = Math.min(100, Math.max(0, item.score));
@@ -130,9 +133,9 @@ export const FindingsPane: React.FC<FindingsPaneProps> = ({
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <div className="flex items-center gap-2 min-w-0">
+                      <div className="flex items-start gap-2 min-w-0">
                         <span
-                          className={`px-1.5 py-0.5 rounded text-[10px] uppercase font-semibold ${
+                          className={`shrink-0 px-1.5 py-0.5 rounded text-[10px] uppercase font-semibold ${
                             gap.severity === 3
                               ? 'bg-[var(--ms-danger)]/10 text-[var(--ms-danger)] border border-[var(--ms-danger)]/40'
                               : gap.severity === 2
@@ -142,7 +145,7 @@ export const FindingsPane: React.FC<FindingsPaneProps> = ({
                         >
                           {gap.severity === 3 ? 'High' : gap.severity === 2 ? 'Medium' : 'Low'}
                         </span>
-                        <span className="font-semibold text-[var(--ms-ink)] truncate">
+                        <span className="font-semibold text-[var(--ms-ink)] min-w-0 break-words">
                           {gap.label}
                         </span>
                       </div>
@@ -176,7 +179,7 @@ export const FindingsPane: React.FC<FindingsPaneProps> = ({
 
                     {gap.detail && (
                       <p className="text-[11px] text-[var(--ms-muted)] leading-relaxed">
-                        {gap.detail}
+                        {once(gap.detail)}
                       </p>
                     )}
                   </div>
@@ -211,14 +214,14 @@ export const FindingsPane: React.FC<FindingsPaneProps> = ({
         {activeTab === 'jd' && (
           <div className="space-y-3">
             <div className="text-[11px] text-[var(--ms-muted)] uppercase tracking-wider mb-1">
-              Exact Frozen Target JD
+              The job post you checked
             </div>
             {jdText ? (
               <div className="p-3 bg-[var(--ms-canvas)] border border-[var(--ms-border)] rounded text-[var(--ms-body)] text-[11px] whitespace-pre-wrap leading-relaxed max-h-[600px] overflow-y-auto custom-scrollbar">
                 {jdText}
               </div>
             ) : (
-              <div className="text-[var(--ms-muted)] py-6 text-center">Job description snapshot unavailable</div>
+              <div className="text-[var(--ms-muted)] py-6 text-center">The job post was not saved with this scan</div>
             )}
           </div>
         )}
@@ -227,7 +230,7 @@ export const FindingsPane: React.FC<FindingsPaneProps> = ({
         {activeTab === 'raw' && (
           <div className="space-y-2">
             <div className="text-[11px] text-[var(--ms-muted)] uppercase tracking-wider mb-1">
-              Raw Audit Payload
+              Everything saved with this scan
             </div>
             <pre className="p-3 bg-[var(--ms-canvas)] border border-[var(--ms-border)] rounded text-[var(--ms-muted)] text-[10px] overflow-x-auto max-h-[600px] custom-scrollbar font-mono">
               {JSON.stringify(audit.findingsJson, null, 2)}

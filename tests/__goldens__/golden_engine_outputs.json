@@ -8557,7 +8557,7 @@
             "category": "backend",
             "stage": "Differentiators",
             "stageOrder": 7,
-            "required": "must",
+            "required": "nice",
             "status": "missing",
             "weight": 4,
             "whyItMatters": "Posts ask for microservices to learn whether you have dealt with several services failing in different ways.",
@@ -8984,7 +8984,7 @@
               "category": "backend",
               "stage": "Differentiators",
               "stageOrder": 7,
-              "required": "must",
+              "required": "nice",
               "status": "missing",
               "weight": 4,
               "whyItMatters": "Posts ask for microservices to learn whether you have dealt with several services failing in different ways.",
@@ -9068,9 +9068,9 @@
         },
         "guidance": "Significant gaps to address",
         "quality": {
-          "value": 88,
-          "low": 88,
-          "high": 88
+          "value": 89,
+          "low": 89,
+          "high": 89
         },
         "counts": {
           "required": {
@@ -9356,8 +9356,8 @@
             "id": "project_substance",
             "label": "Projects that show real work",
             "kind": "ratio",
-            "score": 0.7999999999999999,
-            "detail": "3 of 3 projects show real work: what you did, how, and what came of it or how you checked it.",
+            "score": 0.85,
+            "detail": "2 of 2 projects show real work: what you did, how, and what came of it or how you checked it.",
             "examples": []
           },
           {
@@ -9758,7 +9758,7 @@
               "category": "backend",
               "stage": "Differentiators",
               "stageOrder": 7,
-              "required": "must",
+              "required": "nice",
               "status": "missing",
               "weight": 4,
               "whyItMatters": "Posts ask for microservices to learn whether you have dealt with several services failing in different ways.",
@@ -10185,7 +10185,7 @@
                 "category": "backend",
                 "stage": "Differentiators",
                 "stageOrder": 7,
-                "required": "must",
+                "required": "nice",
                 "status": "missing",
                 "weight": 4,
                 "whyItMatters": "Posts ask for microservices to learn whether you have dealt with several services failing in different ways.",
@@ -19272,7 +19272,7 @@
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
             "fitStatus": "Potential fit with evidence gaps · Grade C · Required shown 6/11",
-            "score": 35
+            "score": 36
           }
         ],
         "strongestEvidence": [
@@ -19296,8 +19296,7 @@
         ],
         "mainRisk": "Seniority shortfall: 0m qualifying experience vs 12m required",
         "threeNextActions": [
-          "Not found in your resume: Testing Library, Caching Strategies, RESTful APIs, GraphQL and DOM. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them.",
-          "Projects that show real work: 3 of 3 projects show real work: what you did, how, and what came of it or how you checked it."
+          "Not found in your resume: Testing Library, Caching Strategies, RESTful APIs, GraphQL and DOM. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them."
         ]
       },
       "audit": {
@@ -19618,7 +19617,7 @@
             "category": "frontend",
             "stage": "Differentiators",
             "stageOrder": 6,
-            "required": "must",
+            "required": "nice",
             "status": "missing",
             "weight": 4,
             "whyItMatters": "Public and global products must work for people who use a keyboard or a screen reader, and few freshers can show it.",
@@ -19683,7 +19682,7 @@
             "category": "design_ux",
             "stage": "Differentiators",
             "stageOrder": 7,
-            "required": "must",
+            "required": "nice",
             "status": "missing",
             "weight": 4,
             "whyItMatters": "For a frontend role, a design system means reusable, accessible components with tokens and documentation, not UX research.",
@@ -19728,7 +19727,7 @@
             "category": "frontend",
             "stage": "Differentiators",
             "stageOrder": 8,
-            "required": "must",
+            "required": "nice",
             "status": "missing",
             "weight": 4,
             "whyItMatters": "Newer React projects pick Zustand when Redux feels too heavy.",
@@ -20071,7 +20070,7 @@
               "category": "frontend",
               "stage": "Differentiators",
               "stageOrder": 6,
-              "required": "must",
+              "required": "nice",
               "status": "missing",
               "weight": 4,
               "whyItMatters": "Public and global products must work for people who use a keyboard or a screen reader, and few freshers can show it.",
@@ -20136,7 +20135,7 @@
               "category": "design_ux",
               "stage": "Differentiators",
               "stageOrder": 7,
-              "required": "must",
+              "required": "nice",
               "status": "missing",
               "weight": 4,
               "whyItMatters": "For a frontend role, a design system means reusable, accessible components with tokens and documentation, not UX research.",
@@ -20181,7 +20180,7 @@
               "category": "frontend",
               "stage": "Differentiators",
               "stageOrder": 8,
-              "required": "must",
+              "required": "nice",
               "status": "missing",
               "weight": 4,
               "whyItMatters": "Newer React projects pick Zustand when Redux feels too heavy.",
@@ -20245,9 +20244,9 @@
         "modelVersion": "6.2.0-start",
         "calibrated": false,
         "fit": {
-          "value": 35,
-          "low": 35,
-          "high": 35,
+          "value": 36,
+          "low": 36,
+          "high": 36,
           "grade": "C",
           "notEligible": false,
           "withheld": false,
@@ -20255,9 +20254,9 @@
         },
         "guidance": "Significant gaps to address",
         "quality": {
-          "value": 94,
-          "low": 94,
-          "high": 94
+          "value": 95,
+          "low": 95,
+          "high": 95
         },
         "counts": {
           "required": {
@@ -20371,7 +20370,7 @@
             "level": "project",
             "resumeQuote": "Automated client-side performance audits achieving 100/100 Lighthouse score with zero external telemetry.",
             "source": "rules",
-            "projectDepth": 0.502203274800906,
+            "projectDepth": 1.0285442084136562,
             "unsure": false,
             "advice": [],
             "fix": null
@@ -20611,8 +20610,8 @@
             "id": "project_substance",
             "label": "Projects that show real work",
             "kind": "ratio",
-            "score": 0.7999999999999999,
-            "detail": "3 of 3 projects show real work: what you did, how, and what came of it or how you checked it.",
+            "score": 0.85,
+            "detail": "2 of 2 projects show real work: what you did, how, and what came of it or how you checked it.",
             "examples": []
           },
           {
@@ -20637,10 +20636,6 @@
             "rule": "build_it",
             "text": "Not found in your resume: Testing Library, Caching Strategies, RESTful APIs, GraphQL and DOM. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them.",
             "rowId": "required:react_testing_library|vitest"
-          },
-          {
-            "rule": "quality",
-            "text": "Projects that show real work: 3 of 3 projects show real work: what you did, how, and what came of it or how you checked it."
           }
         ],
         "jdKind": "standard",
@@ -20930,7 +20925,7 @@
               "category": "frontend",
               "stage": "Differentiators",
               "stageOrder": 6,
-              "required": "must",
+              "required": "nice",
               "status": "missing",
               "weight": 4,
               "whyItMatters": "Public and global products must work for people who use a keyboard or a screen reader, and few freshers can show it.",
@@ -20995,7 +20990,7 @@
               "category": "design_ux",
               "stage": "Differentiators",
               "stageOrder": 7,
-              "required": "must",
+              "required": "nice",
               "status": "missing",
               "weight": 4,
               "whyItMatters": "For a frontend role, a design system means reusable, accessible components with tokens and documentation, not UX research.",
@@ -21040,7 +21035,7 @@
               "category": "frontend",
               "stage": "Differentiators",
               "stageOrder": 8,
-              "required": "must",
+              "required": "nice",
               "status": "missing",
               "weight": 4,
               "whyItMatters": "Newer React projects pick Zustand when Redux feels too heavy.",
@@ -21383,7 +21378,7 @@
                 "category": "frontend",
                 "stage": "Differentiators",
                 "stageOrder": 6,
-                "required": "must",
+                "required": "nice",
                 "status": "missing",
                 "weight": 4,
                 "whyItMatters": "Public and global products must work for people who use a keyboard or a screen reader, and few freshers can show it.",
@@ -21448,7 +21443,7 @@
                 "category": "design_ux",
                 "stage": "Differentiators",
                 "stageOrder": 7,
-                "required": "must",
+                "required": "nice",
                 "status": "missing",
                 "weight": 4,
                 "whyItMatters": "For a frontend role, a design system means reusable, accessible components with tokens and documentation, not UX research.",
@@ -21493,7 +21488,7 @@
                 "category": "frontend",
                 "stage": "Differentiators",
                 "stageOrder": 8,
-                "required": "must",
+                "required": "nice",
                 "status": "missing",
                 "weight": 4,
                 "whyItMatters": "Newer React projects pick Zustand when Redux feels too heavy.",
@@ -36624,7 +36619,7 @@
             "category": "backend",
             "stage": "Differentiators",
             "stageOrder": 10,
-            "required": "must",
+            "required": "nice",
             "status": "weak",
             "weight": 4,
             "whyItMatters": "You list Microservices Architecture, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Posts ask for microservices to learn whether you have dealt with several services failing in different ways.",
@@ -37224,7 +37219,7 @@
               "category": "backend",
               "stage": "Differentiators",
               "stageOrder": 10,
-              "required": "must",
+              "required": "nice",
               "status": "weak",
               "weight": 4,
               "whyItMatters": "You list Microservices Architecture, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Posts ask for microservices to learn whether you have dealt with several services failing in different ways.",
@@ -37303,9 +37298,9 @@
         },
         "guidance": "Significant gaps to address",
         "quality": {
-          "value": 71,
-          "low": 71,
-          "high": 71
+          "value": 75,
+          "low": 75,
+          "high": 75
         },
         "counts": {
           "required": {
@@ -37554,7 +37549,7 @@
             "label": "Length suits your experience",
             "kind": "pass_fail",
             "score": 0.5,
-            "detail": "136 words; 200 to 750 suits a fresher (one page).",
+            "detail": "136 words, too short; 200 to 750 suits a fresher (one page).",
             "examples": []
           },
           {
@@ -37589,11 +37584,9 @@
             "id": "project_substance",
             "label": "Projects that show real work",
             "kind": "ratio",
-            "score": 0.55,
-            "detail": "1 of 2 projects show real work: what you did, how, and what came of it or how you checked it. Weakest one: the resume does not show how it was checked. Say what you compared it with, or how many times you tested it.",
-            "examples": [
-              "Attended 2-day workshop on Cloud Computing."
-            ]
+            "score": 0.85,
+            "detail": "1 of 1 project shows real work: what you did, how, and what came of it or how you checked it.",
+            "examples": []
           },
           {
             "id": "skills_used",
@@ -38178,7 +38171,7 @@
               "category": "backend",
               "stage": "Differentiators",
               "stageOrder": 10,
-              "required": "must",
+              "required": "nice",
               "status": "weak",
               "weight": 4,
               "whyItMatters": "You list Microservices Architecture, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Posts ask for microservices to learn whether you have dealt with several services failing in different ways.",
@@ -38778,7 +38771,7 @@
                 "category": "backend",
                 "stage": "Differentiators",
                 "stageOrder": 10,
-                "required": "must",
+                "required": "nice",
                 "status": "weak",
                 "weight": 4,
                 "whyItMatters": "You list Microservices Architecture, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Posts ask for microservices to learn whether you have dealt with several services failing in different ways.",
@@ -44231,7 +44224,7 @@
         "threeNextActions": [
           "Add a work or project bullet that uses each of these: Java and SQL.",
           "Not found in your resume: Redis, DSA, OOP, Caching Strategies, Git, Docker and Linux. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them.",
-          "Length suits your experience: 104 words; 200 to 750 suits a fresher (one page)."
+          "Length suits your experience: 104 words, too short; 200 to 750 suits a fresher (one page)."
         ]
       },
       "audit": {
@@ -44826,7 +44819,7 @@
             "category": "backend",
             "stage": "Differentiators",
             "stageOrder": 10,
-            "required": "must",
+            "required": "nice",
             "status": "missing",
             "weight": 4,
             "whyItMatters": "Posts ask for microservices to learn whether you have dealt with several services failing in different ways.",
@@ -45456,7 +45449,7 @@
               "category": "backend",
               "stage": "Differentiators",
               "stageOrder": 10,
-              "required": "must",
+              "required": "nice",
               "status": "missing",
               "weight": 4,
               "whyItMatters": "Posts ask for microservices to learn whether you have dealt with several services failing in different ways.",
@@ -45980,7 +45973,7 @@
             "label": "Length suits your experience",
             "kind": "pass_fail",
             "score": 0,
-            "detail": "104 words; 200 to 750 suits a fresher (one page).",
+            "detail": "104 words, too short; 200 to 750 suits a fresher (one page).",
             "examples": []
           },
           {
@@ -46059,7 +46052,7 @@
           },
           {
             "rule": "quality",
-            "text": "Length suits your experience: 104 words; 200 to 750 suits a fresher (one page)."
+            "text": "Length suits your experience: 104 words, too short; 200 to 750 suits a fresher (one page)."
           }
         ],
         "jdKind": "standard",
@@ -46626,7 +46619,7 @@
               "category": "backend",
               "stage": "Differentiators",
               "stageOrder": 10,
-              "required": "must",
+              "required": "nice",
               "status": "missing",
               "weight": 4,
               "whyItMatters": "Posts ask for microservices to learn whether you have dealt with several services failing in different ways.",
@@ -47256,7 +47249,7 @@
                 "category": "backend",
                 "stage": "Differentiators",
                 "stageOrder": 10,
-                "required": "must",
+                "required": "nice",
                 "status": "missing",
                 "weight": 4,
                 "whyItMatters": "Posts ask for microservices to learn whether you have dealt with several services failing in different ways.",
@@ -56122,7 +56115,7 @@
             "category": "backend",
             "stage": "Differentiators",
             "stageOrder": 6,
-            "required": "must",
+            "required": "nice",
             "status": "missing",
             "weight": 4,
             "whyItMatters": "Posts ask for microservices to learn whether you have dealt with several services failing in different ways.",
@@ -56489,7 +56482,7 @@
               "category": "backend",
               "stage": "Differentiators",
               "stageOrder": 6,
-              "required": "must",
+              "required": "nice",
               "status": "missing",
               "weight": 4,
               "whyItMatters": "Posts ask for microservices to learn whether you have dealt with several services failing in different ways.",
@@ -57207,7 +57200,7 @@
               "category": "backend",
               "stage": "Differentiators",
               "stageOrder": 6,
-              "required": "must",
+              "required": "nice",
               "status": "missing",
               "weight": 4,
               "whyItMatters": "Posts ask for microservices to learn whether you have dealt with several services failing in different ways.",
@@ -57574,7 +57567,7 @@
                 "category": "backend",
                 "stage": "Differentiators",
                 "stageOrder": 6,
-                "required": "must",
+                "required": "nice",
                 "status": "missing",
                 "weight": 4,
                 "whyItMatters": "Posts ask for microservices to learn whether you have dealt with several services failing in different ways.",

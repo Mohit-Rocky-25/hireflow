@@ -41,7 +41,7 @@ export const AuditTab: React.FC<Props> = ({ result }) => {
 
   const standardSections = [
     { id: 'experience', label: 'Work Experience' },
-    { id: 'projects', label: 'Projects & Engineering Artifacts' },
+    { id: 'projects', label: 'Projects' },
     { id: 'education', label: 'Education & Academics' },
     { id: 'skills', label: 'Technical Skills' },
     { id: 'summary', label: 'Summary / Profile' },
@@ -56,43 +56,37 @@ export const AuditTab: React.FC<Props> = ({ result }) => {
       <div className="bg-near-black rounded-lg p-6 sm:p-8 border border-charcoal shadow-level-1 space-y-4">
         <div>
           <h3 className="text-[20px] sm:text-[22px] font-bold text-white uppercase tracking-tight flex items-center gap-2">
-            <Hash className="w-5 h-5 text-volt stroke-[1.5px]" /> What the ATS Parsed From Your Document
+            <Hash className="w-5 h-5 text-volt stroke-[1.5px]" /> What we read from your resume
           </h3>
           <p className="text-xs text-silver mt-1">
-            Exact structural counts extracted by the deterministic document reader.
+            If a count looks wrong, the layout of the file is hiding something.
           </p>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pt-1">
           <div className="p-4 rounded bg-black border border-charcoal shadow-level-1">
-            <div className="text-xs font-semibold text-silver uppercase tracking-[1.4px]">Total Word Count</div>
+            <div className="text-xs font-semibold text-silver uppercase tracking-[1.4px]">Words</div>
             <div className="text-2xl font-bold font-mono text-white mt-1">{audit.wordCount}</div>
-            <div className="text-[11px] text-silver mt-0.5">Recommended: 250 - 1,200</div>
           </div>
 
           <div className="p-4 rounded bg-black border border-charcoal shadow-level-1">
-            <div className="text-xs font-semibold text-silver uppercase tracking-[1.4px]">Experience Roles</div>
+            <div className="text-xs font-semibold text-silver uppercase tracking-[1.4px]">Jobs</div>
             <div className="text-2xl font-bold font-mono text-white mt-1">{audit.experienceEntriesCount}</div>
-            <div className="text-[11px] text-silver mt-0.5">Parsed job tenures</div>
           </div>
 
           <div className="p-4 rounded bg-black border border-charcoal shadow-level-1">
-            <div className="text-xs font-semibold text-silver uppercase tracking-[1.4px]">Projects Detected</div>
+            <div className="text-xs font-semibold text-silver uppercase tracking-[1.4px]">Projects</div>
             <div className="text-2xl font-bold font-mono text-white mt-1">{audit.projectsCount}</div>
-            <div className="text-[11px] text-silver mt-0.5">Independent systems</div>
           </div>
 
           <div className="p-4 rounded bg-black border border-charcoal shadow-level-1">
-            <div className="text-xs font-semibold text-silver uppercase tracking-[1.4px]">Achievement Bullets</div>
+            <div className="text-xs font-semibold text-silver uppercase tracking-[1.4px]">Bullet points</div>
             <div className="text-2xl font-bold font-mono text-white mt-1">{audit.bulletsCount}</div>
-            <div className="text-[11px] text-silver mt-0.5">
-              {(audit.metricsRatio * 100).toFixed(0)}% with credited impact metrics
-            </div>
           </div>
         </div>
 
-        {/* Phase 07: Seniority & Calibrated Tenure Breakdown */}
-        {result.seniorityMatchResult && (
+        {/* Old saved scans only: today's report counts the years itself, at the top. */}
+        {!result.v6 && result.seniorityMatchResult && (
           <div className="mt-6 p-4 rounded bg-black border border-charcoal space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
@@ -145,7 +139,7 @@ export const AuditTab: React.FC<Props> = ({ result }) => {
         {/* Contact Info Verification */}
         <div className="bg-near-black rounded-lg p-6 sm:p-8 border border-charcoal shadow-level-1 space-y-4">
           <h3 className="text-[18px] sm:text-[20px] font-bold text-white uppercase tracking-tight flex items-center gap-2">
-            <Mail className="w-5 h-5 text-volt stroke-[1.5px]" /> Recruiter Contact Channels
+            <Mail className="w-5 h-5 text-volt stroke-[1.5px]" /> Your contact details
           </h3>
           <div className="space-y-2.5">
             {contactsList.map((c, i) => {
@@ -178,7 +172,7 @@ export const AuditTab: React.FC<Props> = ({ result }) => {
         {/* Section Checklist */}
         <div className="bg-near-black rounded-lg p-6 sm:p-8 border border-charcoal shadow-level-1 space-y-4">
           <h3 className="text-[18px] sm:text-[20px] font-bold text-white uppercase tracking-tight flex items-center gap-2">
-            <ListChecks className="w-5 h-5 text-volt stroke-[1.5px]" /> Standard Section Check (heuristic)
+            <ListChecks className="w-5 h-5 text-volt stroke-[1.5px]" /> Section headings
           </h3>
           <div className="space-y-2.5">
             {standardSections.map((sec) => {
@@ -191,11 +185,11 @@ export const AuditTab: React.FC<Props> = ({ result }) => {
                   <span className="font-medium text-white">{sec.label}</span>
                   {isPresent ? (
                     <span className="text-volt font-semibold flex items-center gap-1.5 uppercase tracking-[1px] text-[11px]">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-volt stroke-[1.5px]" /> Header Detected
+                      <CheckCircle2 className="w-3.5 h-3.5 text-volt stroke-[1.5px]" /> Found
                     </span>
                   ) : (
                     <span className="text-pale-yellow font-semibold flex items-center gap-1.5 uppercase tracking-[1px] text-[11px]">
-                      <AlertTriangle className="w-3.5 h-3.5 text-pale-yellow stroke-[1.5px]" /> Missing Header
+                      <AlertTriangle className="w-3.5 h-3.5 text-pale-yellow stroke-[1.5px]" /> Not found
                     </span>
                   )}
                 </div>

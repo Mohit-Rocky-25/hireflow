@@ -23,6 +23,8 @@ const CANDIDATE_JAVA_SQL_RESUME = `
   Java, SQL
 `;
 
+const RESUME = 'Asha Rao\nasha@example.com | 9000000000\nEXPERIENCE\nSoftware Engineer, Sample Labs, Jan 2023 - Present\n- Built a billing page in Python for 200 users.\nSKILLS\nPython, Git\nEDUCATION\nB.Tech, Sample Institute, 2022';
+
 describe('Priority 4: Eliminate Role-Archetype Hallucination & Unsupported JD Seeding', () => {
   it('1 & 7 & 8. JD with 2 explicit must-haves (Java, SQL) and 1 preferred (Spring Boot) retains exact counts and classifications without seeding Docker/Kubernetes/AWS', () => {
     const jd = `
@@ -45,9 +47,9 @@ describe('Priority 4: Eliminate Role-Archetype Hallucination & Unsupported JD Se
       expect(analysis.requiredSkills.some((r) => r.skillId === rec.skillId)).toBe(false);
     }
 
-    const preview = previewJdRequirementsForModal(jd);
-    expect(preview.extractedRequirements.filter((r) => r.type === 'must').map((r) => r.id).sort()).toEqual(['java', 'sql']);
-    expect(preview.extractedRequirements.filter((r) => r.type === 'nice').map((r) => r.id)).toEqual(['spring_boot']);
+    const preview = previewJdRequirementsForModal(RESUME, jd)!;
+    expect(preview.extractedRequirements.filter((r) => r.type === 'must').map((r) => r.text).sort()).toEqual(['Java', 'SQL']);
+    expect(preview.extractedRequirements.filter((r) => r.type === 'nice').map((r) => r.text)).toEqual(['Spring Boot']);
   });
 
   it('2. JD with 1 explicit mandatory requirement is not expanded to an artificial minimum of 4', () => {

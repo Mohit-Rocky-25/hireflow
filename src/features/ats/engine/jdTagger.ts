@@ -19,6 +19,8 @@ export interface TaggedLine {
   fromHeading: boolean;
   /** The post section the line sits in, as read from its headings. */
   section?: string;
+  /** The person added this ask in the confirm box: it is a requirement whatever it says. */
+  added?: true;
 }
 
 type SpecLine = NonNullable<JdAnalysis['specification']>[number];

@@ -2,7 +2,7 @@ import { inputFromReport } from '../../../features/suggest/input';
 import React, { useState, useMemo } from 'react';
 import { ChevronUp, ChevronDown } from 'lucide-react';
 import type { Company, Role, AnalysisResult } from '../talentLensEngine';
-import { STATUS_CONFIG, formatCompetencyName, roleJdText } from '../talentLensEngine';
+import { STATUS_CONFIG, formatCompetencyName, rewriteFromV6, roleJdText } from '../talentLensEngine';
 import type { AiEvidenceInput } from '../../../features/ats/engine/aiEvidenceMerge';
 import { TalentLensAiPanel } from './TalentLensAiPanel';
 import { buildSkillStates, extractResumeParseSummary, type SkillState } from '../engine/skillStateEngine';
@@ -25,9 +25,9 @@ import { slug } from '@/domain/ids';
 import { Building2, CircleHelp, ListChecks, RotateCcw } from 'lucide-react';
 import { useIsPhone } from '../../../features/mobile/useIsPhone';
 import { ReportScreen } from '../../../features/mobile/screens/ReportScreen';
-import { RewriteCard } from '../../../features/ats/components/RewriteCard';
+import { useRewrites } from '../../../features/ats/hooks/useRewrites';
 import { tidyPlans } from '../../../features/dossier/tidyPlans';
-import { V6FitHeader, V6FixFirst, V6QualityChecks, V6Questions, V6RequirementTable, type AnswerUse } from '../../../features/ats/components/v6/V6Report';
+import { V6FitHeader, V6FixFirst, V6QualityChecks, V6Questions, V6RequirementTable, V6RewriteLines, type AnswerUse } from '../../../features/ats/components/v6/V6Report';
 
 const JobSuggestions = React.lazy(() => import('../../../features/suggest/JobSuggestions').then((m) => ({ default: m.JobSuggestions })));
 
@@ -50,7 +50,7 @@ export interface AnalysisResultViewProps {
 }
 
 export function AnalysisResultView({
-  result,
+  result: scored,
   selectedRole,
   company,
   audit,
@@ -64,6 +64,25 @@ export function AnalysisResultView({
   onAiReading,
 }: AnalysisResultViewProps) {
   const phone = useIsPhone();
+  // The same AI rewrites as the Resume Checker. The report on screen and every download carry them.
+  const { report: v6WithLines, rewriting, ask: askForRewrites } = useRewrites({
+    report: scored.v6,
+    resumeText: resumeText || '',
+    role: selectedRole.title,
+    scan: `${company.id}|${selectedRole.title}|${resumeText ?? ''}`,
+    signInFor: 'talentlens_score',
+  });
+  const result = useMemo(
+    () => (v6WithLines && v6WithLines !== scored.v6 ? { ...scored, v6: v6WithLines, bulletRewrites: v6WithLines.learning.rewrites.map(rewriteFromV6) } : scored),
+    [scored, v6WithLines],
+  );
+  // An AI reading goes on to ask for the rewrites, as a scan in the Resume Checker does.
+  const readWithAi = onAiReading
+    ? (reading: AiEvidenceInput) => {
+        onAiReading(reading);
+        askForRewrites();
+      }
+    : undefined;
   const savedToAccount = useAuthStore((a) => a.status === 'authenticated' && !a.isDemo);
   // "Deepen Java", "Deepen AWS"... are one action, said once.
   const plans = useMemo(() => tidyPlans(result.plans), [result.plans]);
@@ -152,7 +171,9 @@ export function AnalysisResultView({
     () => (result.v6 && !isInvalid ? inputFromReport(result.v6, { roleTitle: selectedRole.title, jobText: effectiveJdText, resumeText: resumeText || '', about: company.industry }) : null),
     [result.v6, isInvalid, selectedRole.title, effectiveJdText, resumeText, company.industry],
   );
-  const effectiveAudit: AuditEntry = audit || {
+  // The saved scan as it was, with the rewrites that arrived after it was saved.
+  const saved = audit?.findingsJson as { result?: object } | undefined;
+  const effectiveAudit: AuditEntry = (audit && result !== scored && saved?.result ? { ...audit, findingsJson: { ...saved, result: { ...saved.result, bulletRewrites: result.bulletRewrites } } } : audit) || {
     schemaVersion: 1,
     id: 'tl-audit-' + Date.now(),
     targetKey: `tl:${company.id || slug(company.name)}:${slug(selectedRole.title)}`,
@@ -315,9 +336,7 @@ export function AnalysisResultView({
                   {plan.detail}
                 </p>
                 {/What Came of It/i.test(plan.title) && result.v6 && result.v6.learning.rewrites.length > 0 ? (
-                  <div className="mt-3 mb-4 space-y-3">
-                    {result.v6.learning.rewrites.slice(0, 3).map((rw) => <RewriteCard key={rw.originalBullet} rewrite={rw} role={selectedRole.title} />)}
-                  </div>
+                  <p className="mt-3 mb-4 text-sm text-silver">Your lines, with a clearer way to say each, are under "Lines to make clearer" in this report.</p>
                 ) : /Quantify|What Came of It/i.test(plan.title) && result.bulletRewrites && result.bulletRewrites.length > 0 ? (
                   <div className="mt-3 mb-4 pt-3 border-t border-charcoal/60 space-y-3">
                     <div className="text-xs font-bold text-volt uppercase tracking-wider">
@@ -418,11 +437,12 @@ export function AnalysisResultView({
               jdText={roleJdText(selectedRole, company.name)}
               roleTitle={selectedRole.title}
               score={result.v6.fit.withheld ? null : result.score}
-              onReading={onAiReading}
+              onReading={readWithAi!}
             />
           ) : null
         }
         onAnswer={onAnswer}
+        rewriting={rewriting}
         skills={<V6RequirementTable report={result.v6} variant="classic" onAnswer={onAnswer} />}
         projects={
           <>
@@ -906,7 +926,7 @@ export function AnalysisResultView({
           jdText={roleJdText(selectedRole, company.name)}
           roleTitle={selectedRole.title}
           score={result.v6?.fit.withheld ? null : result.score}
-          onReading={onAiReading}
+          onReading={readWithAi!}
         />
       )}
       {/* Parse Transparency Summary Block (Stage 5) */}
@@ -1216,6 +1236,12 @@ export function AnalysisResultView({
           <V6RequirementTable report={result.v6} variant="classic" onAnswer={onAnswer} />
         </div>
       )}
+      {useV6View && result.v6 && result.v6.learning.rewrites.length > 0 && (
+        <section className="mb-5 space-y-3 rounded-lg border border-charcoal bg-near-black p-5 sm:p-6" aria-labelledby="tl-lines-heading" data-testid="tl-rewrites">
+          <h3 id="tl-lines-heading" className="text-[22px] text-white">Lines to make clearer</h3>
+          <V6RewriteLines report={result.v6} variant="classic" rewriting={rewriting} role={selectedRole.title} />
+        </section>
+      )}
       {projectsBlock}
 
       {planBlock}
@@ -1372,7 +1398,7 @@ export function AnalysisResultView({
         <div className="flex items-center gap-3">
           <span className="w-2 h-2 rounded-full bg-volt flex-shrink-0" />
           <span>
-            <strong>Deterministic Evaluation:</strong> Evaluated against public career criteria for {company.name} ({selectedRole.title}). Indian Copyright Act §52 & Nominative Fair Use. All trademarks belong to their respective owners.
+            <strong>How this works:</strong> your resume was checked against public career information for {company.name} ({selectedRole.title}), with fixed rules. Company names belong to their owners, and HireFlow is not connected to them.
           </span>
         </div>
         <DataProvenanceModal

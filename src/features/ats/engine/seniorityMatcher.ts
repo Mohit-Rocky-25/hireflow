@@ -513,7 +513,7 @@ export function evaluateSeniorityFit(
       scoreFactor: 1.00,
       penaltyDeduction: 0,
       shouldRedistributeWeight: true,
-      explanation: 'No experience requirement specified in job description. Mandatory seniority gate is inactive.',
+      explanation: 'The post does not say how many years it wants.',
       parsedRequirements,
     };
   }

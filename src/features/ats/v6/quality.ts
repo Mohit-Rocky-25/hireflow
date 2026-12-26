@@ -9,6 +9,7 @@ import { readBullet, showsOutcome } from './bulletProof';
 import { ENOUGH_RESULTS, V6_LENGTH_WORDS, V6_QUALITY_WEIGHTS } from './params';
 import { readSubstance, type SubstancePart } from './substance';
 import type { QualityCheck, RequirementRow, ScoreWithRange } from './types';
+import { RESUME_SLIPS } from '../../../config/resumeSpelling';
 
 export interface QualityInput {
   contactInfo: ContactInfo;
@@ -59,6 +60,20 @@ export function boilerplateBlocks(resumeText: string): Array<{ name: 'Career Obj
   return out;
 }
 
+/** Ranked after a failed check and before a nearly clear one in "Fix first"; its weight in the score is zero. */
+const SLIP_SCORE = 0.5;
+const MAX_SLIPS = 5;
+/** Common words written wrongly, each once, as the resume writes them. */
+export function spellingSlips(resumeText: string): Array<{ wrote: string; right: string }> {
+  const found = new Map<string, string>();
+  // Part of a link, an address or a code name is left alone.
+  for (const m of resumeText.matchAll(/(?<![\w@./-])[A-Za-z]{3,}(?![\w@/]|\.\w)/g)) {
+    const right = RESUME_SLIPS.get(m[0].toLowerCase());
+    if (right && !found.has(m[0].toLowerCase())) found.set(m[0].toLowerCase(), right);
+  }
+  return [...found].map(([wrote, right]) => ({ wrote, right }));
+}
+
 export function qualityChecks(q: QualityInput): QualityCheck[] {
   const checks: QualityCheck[] = [];
   const hasContact = Boolean(q.contactInfo.email || q.contactInfo.phone || q.contactInfo.linkedin);
@@ -105,7 +120,7 @@ export function qualityChecks(q: QualityInput): QualityCheck[] {
     label: 'Length suits your experience',
     kind: 'pass_fail',
     score: lengthOk ? 1 : q.wordCount >= V6_LENGTH_WORDS.min * 0.6 && q.wordCount <= max * 1.3 ? 0.5 : 0,
-    detail: `${q.wordCount} words; ${V6_LENGTH_WORDS.min} to ${max} suits ${q.isFresher ? 'a fresher (one page)' : 'your experience (two pages)'}.`,
+    detail: `${q.wordCount} words${lengthOk ? '' : q.wordCount < V6_LENGTH_WORDS.min ? ', too short' : ', too long'}; ${V6_LENGTH_WORDS.min} to ${max} suits ${q.isFresher ? 'a fresher (one page)' : 'your experience (two pages)'}.`,
     examples: [],
   });
 
@@ -191,6 +206,17 @@ export function qualityChecks(q: QualityInput): QualityCheck[] {
         : `Cut the ${blocks.map((b) => b.name).join(' and ')} ${blocks.length > 1 ? 'blocks' : 'block'} first; use the space for one more project bullet with a result.`,
     examples: blocks.map((b) => b.line),
   });
+  const slips = spellingSlips(q.resumeText ?? '');
+  if (slips.length > 0) {
+    checks.push({
+      id: 'spelling',
+      label: 'Spelling',
+      kind: 'pass_fail',
+      score: SLIP_SCORE,
+      detail: `Correct ${slips.slice(0, MAX_SLIPS).map((x) => `"${x.wrote}" to "${x.right}"`).join(', ')}.`,
+      examples: [],
+    });
+  }
   return checks;
 }
 

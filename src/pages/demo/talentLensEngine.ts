@@ -1878,16 +1878,17 @@ export function v6Band(
 }
 
 /** The Resume Checker's own line and question, in the shape saved TalentLens reports use. */
-function rewriteFromV6(rw: RoasterReportV6['learning']['rewrites'][number], i: number): BulletRewrite {
+export function rewriteFromV6(rw: RoasterReportV6['learning']['rewrites'][number], i: number): BulletRewrite {
   return {
     id: `v6-line-${i + 1}`,
     originalBullet: rw.originalBullet,
-    rewrittenBullet: rw.structuredRewrite || rw.templateRewrite,
+    // An AI version when the report has one. A line AI could not reword stays as it is, with its question.
+    rewrittenBullet: rw.ai ? rw.ai.versions.map((v) => v.text).join('\n') || rw.originalBullet : rw.structuredRewrite || rw.templateRewrite,
     qualityClass: 'improvable',
     signals: { hasActionVerb: false, hasArtifact: false, hasTechnology: false, hasOutcomeOrMetric: false, matchedTechs: [] },
     reasons: rw.issues ?? [],
     isNoChangeNeeded: false,
-    defendPrompt: rw.question,
+    defendPrompt: rw.ai ? rw.ai.tip || undefined : rw.question,
   };
 }
 

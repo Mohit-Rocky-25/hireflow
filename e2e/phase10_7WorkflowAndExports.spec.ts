@@ -208,18 +208,18 @@ test.describe('Phase 10.7 Workstream A: End-to-End Workflows, Semantics, Isolati
     await expect(candidateNameRow).toBeVisible();
     const auditText = (await page.locator('#main-content, main, body').first().textContent()) || '';
     // Candidate Identity section specifically must NOT display 'Mohit'
-    const contactSectionText = (await page.locator('div', { hasText: 'Recruiter Contact Channels' }).last().textContent()) || '';
+    const contactSectionText = (await page.locator('div', { hasText: 'Your contact details' }).last().textContent()) || '';
     expect(contactSectionText).toContain(CANDIDATE_A_NAME);
     expect(contactSectionText).toContain(CANDIDATE_A_EMAIL);
     expect(contactSectionText).not.toContain('Mohit');
 
     // Extracted Experience Roles (2: FinCore Clearing + ByteBridge Labs) & Projects (1: OpenStream)
-    const expTile = await page.locator('div', { hasText: 'Experience Roles' }).filter({ hasText: 'Parsed job tenures' }).last().textContent();
+    const expTile = await page.locator('div', { hasText: /^Jobs\s*\d+$/ }).last().textContent();
     expect(expTile).toContain('2');
-    const projTile = await page.locator('div', { hasText: 'Projects Detected' }).filter({ hasText: 'Independent systems' }).last().textContent();
+    const projTile = await page.locator('div', { hasText: /^Projects\s*\d+$/ }).last().textContent();
     expect(projTile).toContain('1');
-    // Seniority & Tenure Analysis
-    await expect(page.getByText(/Seniority & Tenure Analysis/i)).toBeVisible();
+    // The years are counted once, at the top of the report; the old second count is gone.
+    await expect(page.getByText(/Seniority & Tenure Analysis/i)).toHaveCount(0);
     await expect(page.getByText(/MEETS REQUIREMENT|EXCEEDS REQUIREMENT/i).first()).toBeVisible();
 
     // 4. Verify Quick Roast mode: Strengths, Gaps, Prioritized Actions
@@ -376,7 +376,7 @@ test.describe('Phase 10.7 Workstream A: End-to-End Workflows, Semantics, Isolati
     await page.getByRole('button', { name: /Run the check/i }).click();
     await expect(page.getByTestId('v6-fit-score')).toBeVisible({ timeout: 15_000 });
     await page.getByRole('button', { name: /3\. Resume Audit/i }).click();
-    await expect(page.locator('div', { hasText: 'Recruiter Contact Channels' }).last()).toContainText(CANDIDATE_B_NAME);
+    await expect(page.locator('div', { hasText: 'Your contact details' }).last()).toContainText(CANDIDATE_B_NAME);
 
     // Return to inputs
     await page.getByRole('button', { name: /Try Another Job/i }).click();
@@ -398,7 +398,7 @@ test.describe('Phase 10.7 Workstream A: End-to-End Workflows, Semantics, Isolati
     await page.getByRole('button', { name: /Run the check/i }).click();
     await expect(page.getByTestId('v6-fit-score')).toBeVisible({ timeout: 15_000 });
     await page.getByRole('button', { name: /3\. Resume Audit/i }).click();
-    await expect(page.locator('div', { hasText: 'Recruiter Contact Channels' }).last()).toContainText(CANDIDATE_C_NAME);
+    await expect(page.locator('div', { hasText: 'Your contact details' }).last()).toContainText(CANDIDATE_C_NAME);
 
     // 3. Error isolation: return to input, clear, upload corrupt .docx & >5 MB file
     await page.getByRole('button', { name: /Try Another Job/i }).click();
@@ -429,7 +429,7 @@ test.describe('Phase 10.7 Workstream A: End-to-End Workflows, Semantics, Isolati
     await expect(page.getByTestId('v6-fit-score')).toBeVisible({ timeout: 15_000 });
 
     await page.getByRole('button', { name: /3\. Resume Audit/i }).click();
-    const noContactPanel = await page.locator('div', { hasText: 'Recruiter Contact Channels' }).last().textContent();
+    const noContactPanel = await page.locator('div', { hasText: 'Your contact details' }).last().textContent();
     expect(noContactPanel).not.toContain('Mohit');
     expect(noContactPanel).toContain('Missing');
 
@@ -444,7 +444,7 @@ test.describe('Phase 10.7 Workstream A: End-to-End Workflows, Semantics, Isolati
     await page.getByRole('button', { name: /Run the check/i }).click();
     await expect(page.getByTestId('v6-fit-score')).toBeVisible({ timeout: 15_000 });
     await page.getByRole('button', { name: /3\. Resume Audit/i }).click();
-    await expect(page.locator('div', { hasText: 'Recruiter Contact Channels' }).last()).toContainText('Neha Verma');
+    await expect(page.locator('div', { hasText: 'Your contact details' }).last()).toContainText('Neha Verma');
 
     expect(telemetry.consoleErrors).toHaveLength(0);
     expect(telemetry.pageErrors).toHaveLength(0);
@@ -568,7 +568,7 @@ test.describe('Phase 10.7 Workstream A: End-to-End Workflows, Semantics, Isolati
     // Scan 1: Candidate A
     await runClassicScanViaInputs(page, CANDIDATE_A_RESUME, CANDIDATE_A_JD);
     await page.getByRole('button', { name: /3\. Resume Audit/i }).click();
-    await expect(page.locator('div', { hasText: 'Recruiter Contact Channels' }).last()).toContainText(CANDIDATE_A_NAME);
+    await expect(page.locator('div', { hasText: 'Your contact details' }).last()).toContainText(CANDIDATE_A_NAME);
 
     // Scan 2: Candidate B
     await page.getByRole('button', { name: /Try Another Job/i }).click();
@@ -577,7 +577,7 @@ test.describe('Phase 10.7 Workstream A: End-to-End Workflows, Semantics, Isolati
     await expect(page.getByText('Terraform').first()).toBeVisible();
     await expect(page.getByText('Apache Airflow')).toHaveCount(0);
     await page.getByRole('button', { name: /3\. Resume Audit/i }).click();
-    const scan2Contact = (await page.locator('div', { hasText: 'Recruiter Contact Channels' }).last().textContent()) || '';
+    const scan2Contact = (await page.locator('div', { hasText: 'Your contact details' }).last().textContent()) || '';
     expect(scan2Contact).toContain(CANDIDATE_B_NAME);
     expect(scan2Contact).not.toContain(CANDIDATE_A_NAME);
 
@@ -588,7 +588,7 @@ test.describe('Phase 10.7 Workstream A: End-to-End Workflows, Semantics, Isolati
     await expect(page.getByText('Playwright').first()).toBeVisible();
     await expect(page.getByText('Terraform')).toHaveCount(0);
     await page.getByRole('button', { name: /3\. Resume Audit/i }).click();
-    const scan3Contact = (await page.locator('div', { hasText: 'Recruiter Contact Channels' }).last().textContent()) || '';
+    const scan3Contact = (await page.locator('div', { hasText: 'Your contact details' }).last().textContent()) || '';
     expect(scan3Contact).toContain(CANDIDATE_C_NAME);
     expect(scan3Contact).not.toContain(CANDIDATE_B_NAME);
     expect(scan3Contact).not.toContain(CANDIDATE_A_NAME);
@@ -597,7 +597,7 @@ test.describe('Phase 10.7 Workstream A: End-to-End Workflows, Semantics, Isolati
     await page.getByRole('button', { name: /Try Another Job/i }).click();
     await runClassicScanViaInputs(page, CANDIDATE_A_RESUME, CANDIDATE_A_ALT_JD);
     await page.getByRole('button', { name: /3\. Resume Audit/i }).click();
-    const scan4Contact = (await page.locator('div', { hasText: 'Recruiter Contact Channels' }).last().textContent()) || '';
+    const scan4Contact = (await page.locator('div', { hasText: 'Your contact details' }).last().textContent()) || '';
     expect(scan4Contact).toContain(CANDIDATE_A_NAME);
     expect(scan4Contact).not.toContain(CANDIDATE_C_NAME);
 

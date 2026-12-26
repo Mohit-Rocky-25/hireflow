@@ -39,7 +39,7 @@ function titleOf(heading: string): string {
 }
 
 export function firstLook(resumeLines: readonly ReadLine[]): FirstLookEntry[] {
-  const work = workBullets(resumeLines).filter((l) => l.section === 'experience' || l.section === 'projects' || l.kind === 'work' || l.kind === 'project');
+  const work = workBullets(resumeLines).filter((l) => l.section !== 'certifications' && (l.section === 'experience' || l.section === 'projects' || l.kind === 'work' || l.kind === 'project'));
   if (!work.length) return [];
   const headings = headingsOf(resumeLines);
   const groups = new Map<string, string[]>();

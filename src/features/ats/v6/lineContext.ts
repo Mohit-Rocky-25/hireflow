@@ -309,14 +309,20 @@ function numberProjects(lines: ReadLine[]): ReadLine[] {
   let block = 0;
   let prev: ReadLine | null = null;
   let reported = false;
+  let reportedByBullet = false;
   for (const l of lines) {
     if (l.kind === 'project') {
-      const title = l.line.split(/\s+/).length <= MAX_TITLE_WORDS && !saysWhatWasDone(l.line);
+      // "- Made charts" under a project's own bullets is one more line of it, not the next project.
+      const title = l.line.split(/\s+/).length <= MAX_TITLE_WORDS && !saysWhatWasDone(l.line) && !(l.bullet && l.section === 'projects' && prev?.kind === 'project' && reportedByBullet);
       if (!prev || prev.kind !== 'project' || prev.section !== l.section || PROJECT_LABEL.test(l.line) || (title && reported)) {
         block++;
         reported = false;
+        reportedByBullet = false;
       }
-      if (!title) reported = true;
+      if (!title) {
+        reported = true;
+        reportedByBullet ||= Boolean(l.bullet);
+      }
       l.block = block;
     }
     prev = l;
