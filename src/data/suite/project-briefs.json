@@ -20199,11 +20199,11 @@
           "httpStatus": 200
         },
         {
-          "title": "A comprehensive study of Convergent and Commutative Replicated Data Types (Shapiro et al., INRIA)",
-          "url": "https://inria.hal.science/inria-00555588",
-          "publisher": "INRIA",
+          "title": "Conflict-free Replicated Data Types (Preguiça, Baquero, Shapiro)",
+          "url": "https://arxiv.org/abs/1805.06358",
+          "publisher": "arXiv",
           "type": "paper",
-          "checkedAt": "2026-12-22",
+          "checkedAt": "2026-12-26",
           "httpStatus": 200
         },
         {
@@ -20221,11 +20221,11 @@
         "concept": "Implementing CRDTs (LWW-register map, OR-set, and optionally a sequence CRDT) that converge regardless of message order or duplication",
         "sources": [
           {
-            "title": "A comprehensive study of Convergent and Commutative Replicated Data Types (Shapiro et al., INRIA)",
-            "url": "https://inria.hal.science/inria-00555588",
-            "publisher": "INRIA",
+            "title": "Conflict-free Replicated Data Types (Preguiça, Baquero, Shapiro)",
+            "url": "https://arxiv.org/abs/1805.06358",
+            "publisher": "arXiv",
             "type": "paper",
-            "checkedAt": "2026-12-22",
+            "checkedAt": "2026-12-26",
             "httpStatus": 200
           }
         ]
@@ -38408,11 +38408,11 @@
       "howThisMirrorsIt": "You rebuild a validator like Ajv for Draft-07: $ref with JSON Pointers, every error with a precise path, checked against the official JSON-Schema-Test-Suite. You leave out code generation and newer drafts.",
       "sources": [
         {
-          "title": "JSON Schema Specification",
-          "url": "https://json-schema.org/specification",
-          "publisher": "JSON Schema",
+          "title": "JSON Schema Validation, Draft-07 (IETF Internet-Draft)",
+          "url": "https://datatracker.ietf.org/doc/html/draft-handrews-json-schema-validation-01",
+          "publisher": "IETF",
           "type": "spec-rfc",
-          "checkedAt": "2026-12-22",
+          "checkedAt": "2026-12-26",
           "httpStatus": 200
         },
         {
@@ -38464,11 +38464,11 @@
         "concept": "JSON-specific semantics",
         "sources": [
           {
-            "title": "JSON Schema Specification",
-            "url": "https://json-schema.org/specification",
-            "publisher": "JSON Schema",
+            "title": "JSON Schema Validation, Draft-07 (IETF Internet-Draft)",
+            "url": "https://datatracker.ietf.org/doc/html/draft-handrews-json-schema-validation-01",
+            "publisher": "IETF",
             "type": "spec-rfc",
-            "checkedAt": "2026-12-22",
+            "checkedAt": "2026-12-26",
             "httpStatus": 200
           }
         ]
@@ -51615,10 +51615,10 @@
         "sources": [
           {
             "title": "Polars User Guide: Lazy API and streaming",
-            "url": "https://docs.pola.rs/user-guide/lazy/",
+            "url": "https://docs.polars.io/user-guide/lazy/",
             "publisher": "Polars",
             "type": "official-docs",
-            "checkedAt": "2026-12-22",
+            "checkedAt": "2026-12-26",
             "httpStatus": 200
           }
         ]
