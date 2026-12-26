@@ -1,7 +1,7 @@
 {
   "resumeId": "inconsistent_dates",
   "roleId": "google-software-engineer-l3",
-  "score": 44,
+  "score": 47,
   "band": "Developing",
   "perSkill": [
     {
@@ -59,17 +59,17 @@
       "skills": [
         "DSA"
       ],
-      "beforeScore": 44,
-      "afterScore": 61,
+      "beforeScore": 47,
+      "afterScore": 64,
       "delta": 17
     },
     {
       "skills": [
         "Python"
       ],
-      "beforeScore": 61,
-      "afterScore": 61,
-      "delta": 0
+      "beforeScore": 64,
+      "afterScore": 65,
+      "delta": 1
     }
   ],
   "first3Rewrites": [

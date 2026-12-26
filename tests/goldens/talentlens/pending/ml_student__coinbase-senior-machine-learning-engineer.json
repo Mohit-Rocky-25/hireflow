@@ -1,7 +1,7 @@
 {
   "resumeId": "ml_student",
   "roleId": "coinbase-senior-machine-learning-engineer",
-  "score": 35,
+  "score": 36,
   "band": "Developing",
   "perSkill": [
     {
@@ -58,16 +58,16 @@
       "skills": [
         "AWS"
       ],
-      "beforeScore": 35,
-      "afterScore": 39,
+      "beforeScore": 36,
+      "afterScore": 40,
       "delta": 4
     },
     {
       "skills": [
         "Application Security"
       ],
-      "beforeScore": 39,
-      "afterScore": 39,
+      "beforeScore": 40,
+      "afterScore": 40,
       "delta": 0
     }
   ],

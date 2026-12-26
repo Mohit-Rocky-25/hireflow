@@ -21,6 +21,7 @@ import { HARDWARE_SKILLS, PROFESSIONAL_SKILLS } from './professionalSkills';
 import { ENGINEERING_SKILLS, withoutPackNames } from './engineeringPack';
 import { DOMAIN_COMPETENCIES } from '../ontology/competencies';
 import { CompetencyNode } from '../ontology/types';
+import { CS_SKILL_NAMES } from './csSkillNames';
 import legacySkillsJson from '../skills.json';
 
 export * from './types';
@@ -539,7 +540,12 @@ const TAXONOMY_SOURCE_ENTRIES: TaxonomySourceEntry[] = [
   }),
 ];
 
-const FEDERATED = federateTaxonomySources(TAXONOMY_SOURCE_ENTRIES);
+const withMoreNames = (e: TaxonomySourceEntry): TaxonomySourceEntry => {
+  const more = CS_SKILL_NAMES[e.skill.id];
+  return more ? { ...e, skill: { ...e.skill, aliases: [...(e.skill.aliases || []), ...more] } } : e;
+};
+
+const FEDERATED = federateTaxonomySources(TAXONOMY_SOURCE_ENTRIES.map(withMoreNames));
 
 // 2. Export federated canonical map and complete list
 export const SKILL_BY_ID = FEDERATED.skillById;

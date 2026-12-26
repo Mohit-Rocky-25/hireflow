@@ -58,23 +58,23 @@
         "AWS"
       ],
       "beforeScore": 16,
-      "afterScore": 20,
-      "delta": 4
+      "afterScore": 21,
+      "delta": 5
     },
     {
       "skills": [
         "System Design"
       ],
-      "beforeScore": 20,
-      "afterScore": 20,
+      "beforeScore": 21,
+      "afterScore": 21,
       "delta": 0
     },
     {
       "skills": [
         "Application Security"
       ],
-      "beforeScore": 20,
-      "afterScore": 20,
+      "beforeScore": 21,
+      "afterScore": 21,
       "delta": 0
     }
   ],

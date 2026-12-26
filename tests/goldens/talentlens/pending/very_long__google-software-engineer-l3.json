@@ -1,7 +1,7 @@
 {
   "resumeId": "very_long",
   "roleId": "google-software-engineer-l3",
-  "score": 44,
+  "score": 47,
   "band": "Developing",
   "perSkill": [
     {
@@ -59,16 +59,16 @@
       "skills": [
         "DSA"
       ],
-      "beforeScore": 44,
-      "afterScore": 60,
+      "beforeScore": 47,
+      "afterScore": 63,
       "delta": 16
     },
     {
       "skills": [
         "Python"
       ],
-      "beforeScore": 60,
-      "afterScore": 61,
+      "beforeScore": 63,
+      "afterScore": 64,
       "delta": 1
     }
   ],

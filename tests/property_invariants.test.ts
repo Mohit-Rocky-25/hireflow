@@ -97,7 +97,9 @@ describe('ATS Engine Stage 0 Property & Invariant Test Suite (C1 - C14)', () => 
         // If 4 language alternatives are in the JD, they should not produce 4 separate must-have requirement units
         const jdAnalysis = analyzeJobDescription(pair.jdText);
         const mustCount = jdAnalysis.requiredSkills.filter(r => r.required === 'must').length;
-        if (mustCount >= 6 && pair.id === '02_entry_non_cs_fresher') {
+        const languages = ['python', 'java', 'cpp', 'csharp'];
+        const languageRows = jdAnalysis.requiredSkills.filter(r => r.required === 'must' && [r.skillId, ...(r.orAlternatives ?? [])].some(id => languages.includes(id))).length;
+        if (languageRows > 1 && pair.id === '02_entry_non_cs_fresher') {
           violationCount++;
           violations.push(`${pair.id}: 4 languages expanded to 4 separate must-haves (${mustCount} total musts)`);
         }

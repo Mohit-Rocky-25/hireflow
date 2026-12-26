@@ -1,7 +1,7 @@
 {
   "resumeId": "minimal_thin",
   "roleId": "razorpay-sde-2-payments-core",
-  "score": 9,
+  "score": 8,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -52,16 +52,16 @@
         "Node.js",
         "Databases & SQL"
       ],
-      "beforeScore": 9,
-      "afterScore": 18,
-      "delta": 9
+      "beforeScore": 8,
+      "afterScore": 16,
+      "delta": 8
     },
     {
       "skills": [
         "Application Security"
       ],
-      "beforeScore": 18,
-      "afterScore": 18,
+      "beforeScore": 16,
+      "afterScore": 16,
       "delta": 0
     }
   ],

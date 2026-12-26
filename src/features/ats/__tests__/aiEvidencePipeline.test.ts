@@ -11,7 +11,8 @@ import type { AiExtraction } from '../../../lib/ai/extractionContract';
 
 const FIXTURES = join(__dirname, 'fixtures', 'eval-pairs');
 const read = (n: string) => readFileSync(join(FIXTURES, `${n}.txt`), 'utf8');
-const RESUME = read('04_Resume_soc_analyst');
+// Without its "IOC enrichment" entry, which names threat intelligence: these tests need a skill the rules cannot see.
+const RESUME = read('04_Resume_soc_analyst').replace(', IOC enrichment', '');
 const JD = read('04_JD_soc_analyst');
 
 const run = (extraction?: AiExtraction, reason?: string) => {
