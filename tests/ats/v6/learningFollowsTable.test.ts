@@ -37,7 +37,7 @@ describe('the learning path follows the skills table', () => {
     const [jest] = reconcileLearning(lp([item('jest', 'weak')]), [row('jest', 'missing')]).items;
     expect(jest.status).toBe('missing');
     expect(jest.whyItMatters).toBe('Teams use it.');
-    expect(jest.steps.map((s) => s.title)).toEqual(['Learn', 'Build proof', 'Add it to your resume']);
+    expect(jest.steps.map((s) => s.title)).toEqual(['Learn', 'Build proof', 'Go further', 'Add it to your resume']);
   });
   it('keeps a skill with no row only as the foundation of one it unlocks', () => {
     const base = item('javascript', 'missing', { stage: 'Foundation', unlocksSkills: ['react'] });

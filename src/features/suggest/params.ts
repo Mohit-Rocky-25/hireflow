@@ -14,6 +14,8 @@ export const SUGGEST_PARAMS = {
   sameKindCredit: 0.5,
   /** Projects whose scores are this close are treated as equal. */
   tieWindow: 0.035,
+  /** An intermediate project is offered to a student only when their resume already shows this share of its tools. */
+  studentKnownShare: 0.25,
   /** Wider for students, who choose from the projects a beginner can finish, so classmates get different ones. */
   tieWindowStudent: 0.1,
   /** Below these a suggestion is not shown at all. */

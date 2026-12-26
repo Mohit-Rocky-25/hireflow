@@ -5,6 +5,7 @@
 // under a project, or as a plain list. Sections the resume names clearly keep their meaning.
 // ============================================================
 
+import { scanSkillMentions } from '../engine/jdSpecification';
 import type { ParsedSection } from '../engine/types';
 
 export type LineKind = 'work' | 'project' | 'listed';
@@ -94,6 +95,12 @@ const ORGANISATION = /\b(?:company|firm|plant|factory|unit|works|workshop|mill|y
 const MONTHS_SPAN = /\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s*(?:\d{4})?\s*(?:[-\u2013\u2014]|to|till)\s*(?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*|present|now)\b/i;
 
 /** "MATLAB, Proteus, Excel" or "ARM | RTOS | CAN": short pieces and no verb. */
+/** "Alumni directory with search, HTML, CSS, PHP": what was made comes first, then its tools. */
+function namesTheProject(line: string): boolean {
+  const first = line.replace(/^[\s>•●▪*\-–\d.)]+/, '').split(/[,|]/)[0].trim();
+  return first.split(/\s+/).length >= 3 && !/:/.test(first) && scanSkillMentions(first).length === 0;
+}
+
 function looksLikeList(line: string): boolean {
   // "Installation and administration of Windows Server, DNS, DHCP, Linux" is work written as a noun.
   if (/\b(?:installation|configuration|administration|maintenance|testing|development|implementation|support|commissioning|calibration|preparation|operation)\s+(?:of|for)\b|^(?:working|worked|using|hands[\s-]on)\b/i.test(line)) return false;
@@ -179,7 +186,7 @@ function readLines(sections: ParsedSection[]): ReadLine[] {
         continue;
       }
       // Tools listed under a job or a project with nothing said about them are still only a list.
-      if (trusted) { push(!STACK_LABEL.test(line) && !/^[A-Z][^|:,]{2,60}\s*[|:]/.test(line) && looksLikeList(line) && line.replace(/(\d),(?=\d{2,3}\b)/g, '$1').split(/[,|]/).length >= 4 && !(JOB_TITLE.test(line) && (SPAN_OF_TIME.test(line) || MONTHS_SPAN.test(line))) && !saysWhatWasDone(line) ? 'listed' : now); continue; }
+      if (trusted) { push(!STACK_LABEL.test(line) && !/^[A-Z][^|:,]{2,60}\s*[|:]/.test(line) && looksLikeList(line) && line.replace(/(\d),(?=\d{2,3}\b)/g, '$1').split(/[,|]/).length >= 4 && !(JOB_TITLE.test(line) && (SPAN_OF_TIME.test(line) || MONTHS_SPAN.test(line))) && !saysWhatWasDone(line) && !namesTheProject(line) ? 'listed' : now); continue; }
 
       // "Cloud Support Engineer" and, under it, "Zenith Infotech, Nagpur, Sept 2024 till now".
       const titleAbove = out.length > 0 && out[out.length - 1].sec === secIndex && out[out.length - 1].line.split(/\s+/).length <= 7 && JOB_TITLE.test(out[out.length - 1].line);

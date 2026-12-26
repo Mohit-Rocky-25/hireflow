@@ -1,0 +1,1697 @@
+[
+ {
+  "id": "W01",
+  "branch": "frontend",
+  "resume": "Aditi Kulkarni\nPune | aditi.k@example.com | 9000011111\nEDUCATION\nB.E. Information Technology, SPPU, 2026, CGPA 8.4\nSKILLS\nLanguages: JavaScript (ES6+), TypeScript, HTML5, CSS3\nLibraries: React.js, Redux Toolkit, Tailwind\nTools: Git, VS Code, Figma\nPROJECTS\nMess Menu Tracker (React.js, Tailwind CSS)                         Aug 2025\n• Students see the menu of 3 hostels and rate each meal\n• Kept filters in Redux Toolkit so list and chart stay in step\nPortfolio\n• Hand written HTML and CSS, scores 98 on Lighthouse\nINTERNSHIP\nFrontend Intern, Kettle Labs                                       Jan 2026 - Mar 2026\n• Moved 14 screens from JavaScript to TypeScript\n• Wrote Jest tests for the checkout form",
+  "post": "Frontend Developer (Fresher)\nWhat you will need:\n- Strong HTML5, CSS3 and JavaScript\n- React.js with Redux\n- TypeScript\n- Unit testing using Jest\n- REST API integration\n- Git\nNice to have:\n- Next.js\n- Figma",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "html"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "css"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "javascript"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "react"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "redux"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "typescript"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "jest",
+     "unit_testing"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "rest_apis"
+    ],
+    "level": "missing",
+    "required": true
+   },
+   {
+    "skills": [
+     "git"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "next_js"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "figma"
+    ],
+    "level": "listed",
+    "required": false
+   }
+  ]
+ },
+ {
+  "id": "W02",
+  "branch": "frontend",
+  "resume": "RAHUL SHARMA\nFull Stack Developer (MERN) | Noida | rahul.s@example.com\nProfile: Full stack developer with 2 years of experience in web products.\nWork Experience\nSoftware Engineer - Brightcart Technologies, Noida (07/2024 - Present)\n- Developed seller dashboard using ReactJS and Material UI for 1,800 sellers\n- Created REST APIs in NodeJS and ExpressJS, data in MongoDB\n- Added Socket.IO order alerts, support calls fell from 40 to 12 a day\n- Deployed with Docker on AWS EC2\nProjects\nRoom finder - Next.js, PostgreSQL, Prisma\n- Rooms near a college with map search, server rendered pages\nSkills\nReact, Node.js, Express, MongoDB, Next.js, PostgreSQL, Redis, Docker, AWS, Jest, GitHub Actions\nEducation\nB.Tech CSE, AKTU, 2024",
+  "post": "Full Stack Engineer\nMust have\n- 2+ years with React and Node.js\n- Express.js, RESTful APIs\n- MongoDB or PostgreSQL\n- Docker and CI/CD\n- Redis for caching\nPreferred\n- Next.js\n- GraphQL\n- AWS\n- Kubernetes",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "react"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "node_js"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "express"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "rest_apis"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "mongodb",
+     "postgresql"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "docker"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "ci_cd",
+     "github_actions"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "redis",
+     "caching"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "next_js"
+    ],
+    "level": "project",
+    "required": false
+   },
+   {
+    "skills": [
+     "graphql"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "aws"
+    ],
+    "level": "work",
+    "required": false
+   },
+   {
+    "skills": [
+     "kubernetes"
+    ],
+    "level": "missing",
+    "required": false
+   }
+  ]
+ },
+ {
+  "id": "W03",
+  "branch": "frontend",
+  "resume": "Mohammed Irfan\nirfan@example.com Hyderabad\nObjective: To work as Angular developer in a good company.\nExperience: 3 years\nCompany: Softline Infotech, Hyderabad. Designation: Software Developer. Duration: Mar 2023 to till date.\nProject: Loan Origination System. Client: a private bank.\nRoles and Responsibilities:\n* Developing components, services and reactive forms in Angular 16.\n* Using RxJS operators for search and polling.\n* Writing unit tests using Jasmine and Karma.\n* Integrating Web API with HttpClient.\nTechnical skills: Angular 16, TypeScript, RxJS, NgRx, HTML, CSS, Bootstrap, SCSS, SQL Server, C#\nEducation: B.Tech (ECE) JNTUH 2022",
+  "post": "Angular Developer\nSkills required:\n- Angular 14 or above, TypeScript\n- RxJS, NgRx\n- HTML, SCSS, Bootstrap\n- Unit testing (Jasmine/Karma)\nGood to have:\n- .NET Core\n- Azure DevOps",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "angular"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "typescript"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "rxjs"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "ngrx",
+     "state_management"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "html"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "sass"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "bootstrap"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "jasmine",
+     "unit_testing",
+     "jasmine_karma",
+     "karma"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "aspnet_core",
+     "dotnet",
+     "csharp"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "azure_devops"
+    ],
+    "level": "missing",
+    "required": false
+   }
+  ]
+ },
+ {
+  "id": "W04",
+  "branch": "frontend",
+  "resume": "Sneha Pillai\nsneha.p@example.com | Kochi\nBCA final year student, 2026\nSkills\nHTML, CSS, basic JavaScript\nCurrently learning: React, Git\nProjects\n1. Temple festival website\nMade with HTML, CSS. Shows programme list and photos. Works on mobile.\n2. To-do list\nMade with JavaScript.\nCourses\nThe Complete Web Developer course (Udemy) - in progress\nLanguages known\nEnglish, Malayalam, Hindi",
+  "post": "Junior Web Developer\nRequirements:\n- HTML, CSS, JavaScript\n- React basics\n- Git\n- Bootstrap\n- Good communication skills",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "html"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "css"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "javascript"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "react"
+    ],
+    "level": "learning",
+    "required": true
+   },
+   {
+    "skills": [
+     "git"
+    ],
+    "level": "learning",
+    "required": true
+   },
+   {
+    "skills": [
+     "bootstrap"
+    ],
+    "level": "missing",
+    "required": true
+   },
+   {
+    "skills": [
+     "communication_skills"
+    ],
+    "level": "missing",
+    "required": true
+   }
+  ]
+ },
+ {
+  "id": "W05",
+  "branch": "frontend",
+  "resume": "Karthik Subramanian | Chennai | karthik.s@example.com\nSenior Frontend Engineer\nSUMMARY\n6 years building web apps. Lead a team of 4.\nEXPERIENCE\nSenior Software Engineer, Payrail, Chennai — Apr 2022 to Present\n• Lead the checkout page used by 3 million people a month; brought LCP from 4.1s to 1.9s\n• Split the app with Webpack Module Federation into 5 micro frontends\n• Set up Storybook design system with 42 components\n• Playwright tests on every pull request in GitHub Actions\nSoftware Engineer, Zentro, Chennai — Jul 2019 to Mar 2022\n• Built the admin panel in Vue.js, later moved it to React and TypeScript\nSKILLS\nReact, TypeScript, Next.js, Vue.js, GraphQL, Webpack, Vite, Playwright, Storybook, Web Vitals, WCAG\nEDUCATION\nB.E. CSE, Anna University, 2019",
+  "post": "Lead Frontend Engineer\nRequirements\n- 5+ years of frontend experience with React and TypeScript\n- Micro-frontend architecture\n- Web performance: Core Web Vitals\n- Design systems (Storybook)\n- End-to-end testing with Cypress or Playwright\n- Mentoring engineers\nGood to have\n- GraphQL\n- Accessibility (WCAG)\n- Micro frontends with Webpack Module Federation",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "react"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "typescript"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "microfrontends"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "web_vitals",
+     "web_performance"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "storybook",
+     "design_systems"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "cypress",
+     "playwright",
+     "browser_e2e_testing"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "graphql"
+    ],
+    "level": "listed",
+    "required": false
+   },
+   {
+    "skills": [
+     "web_accessibility",
+     "accessibility"
+    ],
+    "level": "listed",
+    "required": false
+   },
+   {
+    "skills": [
+     "webpack"
+    ],
+    "level": "work",
+    "required": false
+   }
+  ]
+ },
+ {
+  "id": "W06",
+  "branch": "frontend",
+  "resume": "PRIYANSHU VERMA\nJaipur | priyanshu@example.com | github.com/priyanshu-demo\nEducation\nB.Tech, Computer Science & Engineering | RTU | 2022-2026 | 7.8\nProjects\nChat app | React, Firebase, Tailwind CSS | Live link\n- Rooms, typing status and read receipts for my class of 60\nWeather dashboard | Vanilla JS, Chart.js\n- 5 day forecast for any Indian city using OpenWeather REST API\nQuiz platform | Next.js 14, MongoDB, NextAuth\n- Teachers make quizzes, 3 teachers used it for class tests\nTechnical Skills\nC++, JavaScript, React.js, Next.js, Tailwind CSS, Firebase, MongoDB, Git & GitHub\nAchievements\nSolved 350+ problems on LeetCode\nFinalist, college hackathon 2025",
+  "post": "SDE Intern - Frontend\nRequirements:\n- JavaScript, React\n- Next.js\n- Tailwind CSS\n- REST APIs\n- Data structures and algorithms\n- Git/GitHub\nBonus:\n- TypeScript\n- Firebase\n- WebSockets",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "javascript"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "react"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "next_js"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "tailwind_css"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "rest_apis"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "dsa"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "git",
+     "github"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "typescript"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "firebase"
+    ],
+    "level": "project",
+    "required": false
+   },
+   {
+    "skills": [
+     "websockets"
+    ],
+    "level": "missing",
+    "required": false
+   }
+  ]
+ },
+ {
+  "id": "W07",
+  "branch": "frontend",
+  "resume": "Farah Sheikh\nUI/UX & Frontend Developer\nMumbai, farah@example.com\nExperience\nUI Developer, Studio Peel (Oct 2023 – Present)\n– Design screens in Figma and build them in HTML, SCSS and jQuery for 9 client websites\n– Customise WordPress themes and WooCommerce shops\n– Made the clinic booking page work with screen readers (WCAG 2.1 AA)\nFreelance (2022 – 2023)\n– 6 landing pages in Bootstrap 5\nSkills\nFigma, Adobe XD, HTML5, CSS3, SCSS, JavaScript, jQuery, Bootstrap, WordPress, PHP (basic)\nEducation\nB.Des, 2022",
+  "post": "UI Developer\nWe need:\n- HTML5, CSS3, SASS/SCSS\n- JavaScript, jQuery\n- Bootstrap\n- Figma to HTML conversion\n- Responsive design and cross browser compatibility\n- WordPress\nPlus:\n- React.js\n- Accessibility standards (WCAG)",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "html"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "css"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "sass"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "javascript"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "jquery"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "bootstrap"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "figma"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "responsive_design"
+    ],
+    "level": "missing",
+    "required": true
+   },
+   {
+    "skills": [
+     "cross_browser"
+    ],
+    "level": "missing",
+    "required": true
+   },
+   {
+    "skills": [
+     "wordpress_cms"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "react"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "web_accessibility",
+     "accessibility"
+    ],
+    "level": "work",
+    "required": false
+   }
+  ]
+ },
+ {
+  "id": "W08",
+  "branch": "frontend",
+  "resume": "Vivek Yadav\nEmail: vivek.y@example.com\nTCS iON trained | Indore\nWORK HISTORY\nAssistant System Engineer, a large IT services company, Aug 2023 - Present\nProject 1: Insurance claims portal (Java, Spring Boot, Angular, Oracle)\n- Worked on claim screens in Angular and fixed 60+ defects\n- Wrote Spring Boot services for document upload\nProject 2: Internal support tool\n- Built with React and Spring Boot\nSKILLS\nJava 8, Spring Boot, Hibernate, Angular, React, TypeScript, JavaScript, HTML, CSS, Oracle, MySQL, Maven, Git, Jenkins, Jira\nEDUCATION\nB.E. (IT), RGPV, 2023",
+  "post": "Java Full Stack Developer\nMandatory skills:\n- Java, Spring Boot, Hibernate/JPA\n- Angular or React\n- RESTful web services\n- SQL (Oracle/MySQL)\n- Microservices\nDesirable:\n- Docker, Kubernetes\n- Jenkins\n- AWS",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "java"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "spring_boot"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "hibernate"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "angular",
+     "react"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "rest_apis"
+    ],
+    "level": "missing",
+    "required": true
+   },
+   {
+    "skills": [
+     "sql",
+     "oracle_db",
+     "mysql"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "microservices"
+    ],
+    "level": "missing",
+    "required": true
+   },
+   {
+    "skills": [
+     "docker"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "kubernetes"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "jenkins"
+    ],
+    "level": "listed",
+    "required": false
+   },
+   {
+    "skills": [
+     "aws"
+    ],
+    "level": "missing",
+    "required": false
+   }
+  ]
+ },
+ {
+  "id": "W09",
+  "branch": "frontend",
+  "resume": "Ananya Das\nKolkata | ananya.das@example.com\nSOFTWARE ENGINEER (VUE)\nExperience\nFrontend Developer, Lumo Health, Kolkata, Nov 2024 - now\n• Vue 3 and Pinia app for 70 clinics: appointments, bills, reports\n• Vitest and Vue Test Utils for the billing maths\n• Moved the build from webpack to Vite, build time 95s to 14s\nIntern, Lumo Health, May 2024 - Oct 2024\n• Fixed Nuxt pages and translations in Bengali and Hindi\nSkills: Vue.js, Nuxt.js, Pinia, TypeScript, Vite, Vitest, SCSS, Git\nHave not worked with React yet.\nEducation: B.Tech IT, MAKAUT, 2024",
+  "post": "Frontend Engineer\nRequirements:\n- Vue.js 3 with Pinia or Vuex\n- TypeScript\n- Vite\n- Automated tests (Vitest, Cypress)\n- CSS/SCSS\nGood to have:\n- Nuxt\n- React\n- Tailwind CSS",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "vue"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "pinia",
+     "state_management",
+     "vuex"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "typescript"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "vite"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "vitest"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "cypress"
+    ],
+    "level": "missing",
+    "required": true
+   },
+   {
+    "skills": [
+     "sass",
+     "css"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "nuxtjs"
+    ],
+    "level": "work",
+    "required": false
+   },
+   {
+    "skills": [
+     "react"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "tailwind_css"
+    ],
+    "level": "missing",
+    "required": false
+   }
+  ]
+ },
+ {
+  "id": "W10",
+  "branch": "frontend",
+  "resume": "Gurpreet Singh\ngurpreet@example.com, Chandigarh\nMCA 2025\nSkills: PHP, Laravel, MySQL, JavaScript, jQuery, AJAX, Bootstrap 4, HTML, CSS, Vue (learning)\nInternship\nWeb Developer Intern at Nexon Web, Mohali (Jan 2025 to Jun 2025)\nWorked on Laravel CRM. Added invoice PDF, role wise login and follow up reminder.\nMade Blade pages with Bootstrap and jQuery validation.\nAcademic Project\nOnline exam system in PHP and MySQL with timer and result\nPersonal\nCricket",
+  "post": "PHP Laravel Developer / Full Stack\nKey Skills:\n- PHP, Laravel, MySQL\n- HTML, CSS, JavaScript, jQuery, Ajax\n- Vue.js or React.js\n- REST API development\n- Git\nAdvantage:\n- Livewire\n- AWS",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "php"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "laravel"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "mysql"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "html"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "css"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "javascript"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "jquery"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "vue",
+     "react"
+    ],
+    "level": "learning",
+    "required": true
+   },
+   {
+    "skills": [
+     "rest_apis"
+    ],
+    "level": "missing",
+    "required": true
+   },
+   {
+    "skills": [
+     "git"
+    ],
+    "level": "missing",
+    "required": true
+   },
+   {
+    "skills": [
+     "aws"
+    ],
+    "level": "missing",
+    "required": false
+   }
+  ]
+ },
+ {
+  "id": "W11",
+  "branch": "frontend",
+  "resume": "Tanvi Shah\nAhmedabad · tanvi@example.com\nFrontend developer, 1 year\nWork\nJunior React Developer · Orbit Apps · Feb 2025 – Present\n· Build screens for a delivery app in React Native and a web panel in React with TanStack Query\n· Zustand store for live order state, WebSocket updates every few seconds\n· Cypress runs for login and refund\nSide projects\nRecipe PWA: works offline, Workbox, 200 installs from friends and family\nSkills\nReact, React Native, Zustand, TanStack Query, Cypress, PWA, CSS Modules, Styled Components, Git, Agile\nEducation\nB.Sc IT, GU, 2024",
+  "post": "React Developer\nRequirements:\n- React.js and state management (Redux, Zustand or Context API)\n- React Query or SWR\n- Styled Components or CSS Modules\n- E2E testing with Cypress\n- Agile/Scrum\n- Git\nGood to have:\n- React Native\n- PWA\n- WebSockets\n- Next.js",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "react"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "redux",
+     "zustand",
+     "state_management"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "tanstack_query",
+     "swr"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "styled_components",
+     "css_modules",
+     "css"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "cypress"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "scrum_agile",
+     "jira"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "git"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "react_native"
+    ],
+    "level": "work",
+    "required": false
+   },
+   {
+    "skills": [
+     "pwa"
+    ],
+    "level": "project",
+    "required": false
+   },
+   {
+    "skills": [
+     "websockets"
+    ],
+    "level": "work",
+    "required": false
+   },
+   {
+    "skills": [
+     "next_js"
+    ],
+    "level": "missing",
+    "required": false
+   }
+  ]
+ },
+ {
+  "id": "W12",
+  "branch": "frontend",
+  "resume": "Harsh Patel | harsh.p@example.com | Surat\nFresher - B.E. Computer 2025\nCore: OOP, DBMS, Computer Networks, Operating System\nWeb: HTML, CSS, JavaScript, React, Node, Express, MongoDB\nMini Projects\n> E-commerce site (MERN stack): product list, cart, Razorpay test payment\n> Blog with login: Node, Express, JWT, EJS\nMajor Project\n> Attendance by face, Python and OpenCV. I did the React front end.\nTraining\n> MERN Stack training, 45 sessions, Surat\nExtra\n> Hacktoberfest 2024: 4 pull requests merged",
+  "post": "MERN Stack Developer\nRequirements:\n- MongoDB, Express.js, React.js, Node.js\n- JavaScript ES6\n- JWT authentication\n- HTML & CSS\n- Git and GitHub\n- Basic knowledge of DBMS and OOPs\nGood to have:\n- TypeScript\n- Docker\n- Payment gateway integration",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "mongodb"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "express"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "react"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "node_js"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "javascript"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "jwt_auth",
+     "jwt",
+     "jwt_rbac"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "html"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "css"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "git",
+     "github"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "dbms_fundamentals"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "oop"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "typescript"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "docker"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "payments_domain"
+    ],
+    "level": "project",
+    "required": false
+   }
+  ]
+ },
+ {
+  "id": "Y01",
+  "branch": "frontend",
+  "resume": "Deepika Nair\ndeepika.n@example.com | Thiruvananthapuram\nCareer Objective\nLooking for a frontend role where I can use my React skills.\nAcademic Profile\nB.Tech CSE - KTU - 2026 - 8.0\nFinal Year Project\nCanteen pre-order system\nTechnologies: React.js, Node.js, Express.js, PostgreSQL\nStudents order before lunch, the canteen prints one list. 450 orders in the trial run.\nMini Project\nAlumni directory with search, HTML, CSS, JavaScript, PHP\nTechnical Proficiency\nFrontend - React.js, HTML5, CSS3, Tailwind CSS\nBackend - Node.js, Express.js\nVersion control - Git, GitHub\nWorkshops\nTwo day workshop on Angular",
+  "post": "Associate Frontend Developer\nRequirements:\n- React.js, JavaScript, HTML5, CSS3\n- Tailwind CSS\n- Node.js basics\n- Git\n- TypeScript\nPreferred:\n- Angular\n- Docker",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "react"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "javascript"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "html"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "css"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "tailwind_css"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "node_js"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "git"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "typescript"
+    ],
+    "level": "missing",
+    "required": true
+   },
+   {
+    "skills": [
+     "angular"
+    ],
+    "level": "listed",
+    "required": false
+   },
+   {
+    "skills": [
+     "docker"
+    ],
+    "level": "missing",
+    "required": false
+   }
+  ]
+ },
+ {
+  "id": "Y02",
+  "branch": "frontend",
+  "resume": "ROHIT BANSAL\nGurugram | rohit.b@example.com\nReact Developer, 3.5 yrs\nEMPLOYMENT\nFinlytic Pvt Ltd | Software Engineer II | Jan 2024 - Present\n  Own the statement screens in React 18 and TypeScript used by 90 relationship managers.\n  Replaced hand written loading code with React Query; error tickets dropped by half.\n  Unit and integration tests with Jest and React Testing Library, 80 percent coverage.\nWebhive | Frontend Developer | Jun 2022 - Dec 2023\n  Next.js marketing sites, styled with Sass modules.\nTECH\nReact, TypeScript, Redux Toolkit, React Query, Next.js, Sass, Jest, RTL, Webpack, Git, Figma\nEDUCATION\nBCA, IPU, 2022",
+  "post": "Senior React Developer\nMust have:\n- React, TypeScript, Redux\n- React Query\n- Next.js\n- Testing with Jest and React Testing Library\n- CSS preprocessors (SASS/LESS)\n- Performance optimization of web apps\nGood to have:\n- Micro frontends\n- Webpack\n- AWS",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "react"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "typescript"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "redux"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "tanstack_query"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "next_js"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "jest"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "react_testing_library"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "sass",
+     "less"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "web_performance"
+    ],
+    "level": "missing",
+    "required": true
+   },
+   {
+    "skills": [
+     "microfrontends"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "webpack"
+    ],
+    "level": "listed",
+    "required": false
+   },
+   {
+    "skills": [
+     "aws"
+    ],
+    "level": "missing",
+    "required": false
+   }
+  ]
+ },
+ {
+  "id": "Y03",
+  "branch": "frontend",
+  "resume": "Name: Lakshmi Prasanna\nMail: lakshmi@example.com\nLocation: Vijayawada\nQualification: B.Sc Computers 2025\nSkills known: HTML, CSS, JavaScript basics, C, Python basics\nTrainings: Full Stack Python training at Naresh Tech, Hyderabad (ongoing) - Django, React\nProject title: Student fee portal\nDescription: Admin adds students and fees, student sees dues. Used Django, HTML, CSS and SQLite. Worked alone.\nStrengths: Hard work, punctual",
+  "post": "Python Full Stack Trainee\nSkills:\n- Python, Django\n- HTML, CSS, JavaScript\n- React or Angular\n- SQL\n- REST API\n- Git",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "python"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "django"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "html"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "css"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "javascript"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "react",
+     "angular"
+    ],
+    "level": "learning",
+    "required": true
+   },
+   {
+    "skills": [
+     "sql"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "rest_apis"
+    ],
+    "level": "missing",
+    "required": true
+   },
+   {
+    "skills": [
+     "git"
+    ],
+    "level": "missing",
+    "required": true
+   }
+  ]
+ },
+ {
+  "id": "Y04",
+  "branch": "frontend",
+  "resume": "ARJUN MENON\narjun.m@example.com • Bengaluru\nFull-stack engineer (Node + React), 5 years\nRECENT WORK\nStaff Engineer (acting) — Quickhaul Logistics — 2023 to date\n→ Moved the driver portal from AngularJS to React\n→ GraphQL gateway in Node.js for 6 services\n→ Cut the first load from 9 s to 2.6 s with code splitting in Vite\nEngineer — Papertrail Labs — 2020 to 2023\n→ NestJS services with PostgreSQL and TypeORM\n→ GitHub Actions for tests and deploys to AWS ECS\nKNOW WELL\nTypeScript, React, Node.js, NestJS, GraphQL, PostgreSQL\nHAVE USED\nTerraform, Kafka, Vue\nSTUDIES\nB.Tech, NIT Calicut, 2020",
+  "post": "Senior Full Stack Engineer\nRequirements:\n- Node.js (NestJS preferred) and TypeScript\n- React.js\n- PostgreSQL\n- GraphQL\n- CI/CD\n- AWS\n- Kafka or RabbitMQ\nNice to have:\n- Terraform\n- Kubernetes\n- Vite",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "node_js"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "typescript"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "react"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "postgresql"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "graphql"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "ci_cd"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "aws"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "kafka",
+     "rabbitmq"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "nestjs"
+    ],
+    "level": "work",
+    "required": false
+   },
+   {
+    "skills": [
+     "terraform"
+    ],
+    "level": "listed",
+    "required": false
+   },
+   {
+    "skills": [
+     "kubernetes"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "vite"
+    ],
+    "level": "work",
+    "required": false
+   }
+  ]
+ },
+ {
+  "id": "Y05",
+  "branch": "frontend",
+  "resume": "Pooja Chauhan\nLucknow\npooja.c@example.com\nEducation: B.Tech (CS) from AKTU, 2025, 76%\nInternship: 3 months at Webkul type company as WordPress intern. Created 5 sites with Elementor, fixed CSS issues.\nProjects: 1) Personal blog in HTML CSS JS 2) Movie search using React and OMDB API\nSkills: HTML, CSS, JavaScript, React.js, WordPress, Canva, MS Office\nHobbies: Reading, badminton",
+  "post": "Web Designer / Developer\nRequirements:\n- HTML, CSS, JavaScript\n- WordPress with Elementor\n- Figma or Canva\n- SEO basics\nGood to have:\n- React.js\n- PHP",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "html"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "css"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "javascript"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "wordpress_cms"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "figma",
+     "canva"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "seo_growth",
+     "seo",
+     "technical_seo"
+    ],
+    "level": "missing",
+    "required": true
+   },
+   {
+    "skills": [
+     "react"
+    ],
+    "level": "project",
+    "required": false
+   },
+   {
+    "skills": [
+     "php"
+    ],
+    "level": "missing",
+    "required": false
+   }
+  ]
+ },
+ {
+  "id": "Y06",
+  "branch": "frontend",
+  "resume": "Sameer Khan | Bhopal | sameer.k@example.com\nSummary\nSelf taught developer. No degree. Two paid freelance projects.\nFreelance Work\nClinic queue board (Vue 3, Firebase) — patients see their turn on a phone; one clinic uses it daily\nTuition site (Astro, Tailwind CSS)\nOpen Source\nFixed 3 docs issues in vuejs/docs\nSkills\nVue.js, JavaScript, TypeScript (learning), Firebase, Tailwind CSS, HTML, CSS, Git\nCertificates\nResponsive Web Design, JavaScript Algorithms and Data Structures - freeCodeCamp",
+  "post": "Vue.js Developer\nRequirements\n- Vue 3\n- JavaScript and TypeScript\n- Firebase\n- Tailwind\n- Git\n- Responsive web design\nBonus\n- Nuxt\n- Vitest",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "vue"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "javascript"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "typescript"
+    ],
+    "level": "learning",
+    "required": true
+   },
+   {
+    "skills": [
+     "firebase"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "tailwind_css"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "git"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "responsive_design"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "nuxtjs"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "vitest"
+    ],
+    "level": "missing",
+    "required": false
+   }
+  ]
+ },
+ {
+  "id": "Y07",
+  "branch": "frontend",
+  "resume": "MEGHA JOSHI\nmegha.j@example.com | Pune | 2 years\nProfessional Experience\nSystem Engineer, big IT company, Pune (Sep 2024 - Present)\nClient: UK retail\nEnvironment: Angular 17, TypeScript, SCSS, Jasmine, Azure DevOps\n• Implemented the returns module with lazy loaded routes and guards\n• Fixed accessibility issues reported by the client audit\n• Took part in daily scrum and sprint planning\nAcademic Project\nCrop disease app - Python, TensorFlow, Flask\nSkills\nAngular, TypeScript, RxJS, SCSS, HTML5, Jasmine, Azure DevOps, Jira\nEducation\nB.E. E&TC, SPPU, 2024",
+  "post": "Angular Developer\nRequirements:\n- Angular 15+, TypeScript, RxJS\n- HTML5, SCSS\n- Unit testing with Jasmine\n- Accessibility\n- Agile/Scrum\nGood to have:\n- NgRx\n- Azure DevOps\n- Node.js",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "angular"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "typescript"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "rxjs"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "html"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "sass"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "unit_testing",
+     "jasmine",
+     "karma"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "web_accessibility",
+     "accessibility"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "scrum_agile",
+     "jira"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "state_management",
+     "ngrx"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "azure_devops"
+    ],
+    "level": "work",
+    "required": false
+   },
+   {
+    "skills": [
+     "node_js"
+    ],
+    "level": "missing",
+    "required": false
+   }
+  ]
+ },
+ {
+  "id": "Y08",
+  "branch": "frontend",
+  "resume": "Nikhil Reddy\nHyderabad, nikhil.r@example.com\nEDUCATION\nB.Tech IT, CVR College, 2023 to 2027 (3rd year), CGPA 8.9\nCORE SKILLS\nC, C++, Java, JavaScript, React, Next.js, SQL, Git\nPROJECTS & HACKATHONS\nSmart India Hackathon finalist: flood help map with React, Leaflet and Express; I built the map screen\nCodeBuddy, Next.js + Supabase + WebSockets: two people write code together in one editor\nCompiler for a toy language in C++\nCODING PROFILES\nLeetCode 1780, Codeforces specialist\nROLES\nWeb lead, college coding club: site in Next.js, 900 members",
+  "post": "Frontend Engineering Intern\nWhat we look for\n- JavaScript, React, Next.js\n- Data structures and algorithms\n- HTML/CSS\n- Git\n- TypeScript\nGood to have\n- WebSockets\n- Node.js/Express\n- UI testing with Playwright",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "javascript"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "react"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "next_js"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "dsa"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "html"
+    ],
+    "level": "missing",
+    "required": true
+   },
+   {
+    "skills": [
+     "css"
+    ],
+    "level": "missing",
+    "required": true
+   },
+   {
+    "skills": [
+     "git"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "typescript"
+    ],
+    "level": "missing",
+    "required": true
+   },
+   {
+    "skills": [
+     "websockets"
+    ],
+    "level": "project",
+    "required": false
+   },
+   {
+    "skills": [
+     "node_js",
+     "express"
+    ],
+    "level": "project",
+    "required": false
+   },
+   {
+    "skills": [
+     "playwright"
+    ],
+    "level": "missing",
+    "required": false
+   }
+  ]
+ }
+]

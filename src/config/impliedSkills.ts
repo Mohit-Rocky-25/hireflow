@@ -49,9 +49,9 @@ export const NAMED_BY_CHILD: Readonly<Record<string, readonly string[]>> = {
   big_data: ['hadoop', 'apache_spark', 'apache_flink'],
   realtime_analytics: ['clickhouse', 'apache_flink'],
   data_lake: ['databricks'],
-  state_management: ['redux', 'zustand', 'mobx', 'tanstack_query'],
+  state_management: ['redux', 'zustand', 'mobx', 'pinia', 'tanstack_query'],
   // A pipeline tool is CI/CD, Informatica is ETL, and running Linux servers is Linux administration.
-  ci_cd: ['github_actions', 'gitlab_ci', 'jenkins', 'argocd'],
+  ci_cd: ['github_actions', 'gitlab_ci', 'jenkins', 'argocd', 'azure_devops'],
   etl: ['etl_pipelines', 'etl_tools', 'airflow', 'apache_airflow', 'dbt'],
   etl_pipelines: ['etl', 'etl_tools', 'airflow', 'apache_airflow'],
   linux_sysadmin: ['linux', 'linux_cli'],
@@ -126,7 +126,7 @@ export const USED_THROUGH: Readonly<Record<string, readonly string[]>> = {
   jwt_rbac: ['jwt', 'jwt_auth'],
   jwt_auth: ['jwt', 'jwt_rbac', 'oauth'],
   // testing
-  unit_testing: ['junit', 'pytest', 'jest', 'vitest', 'mockito', 'react_testing_library', 'espresso'],
+  unit_testing: ['junit', 'pytest', 'jest', 'vitest', 'jasmine', 'mockito', 'react_testing_library', 'espresso'],
   browser_e2e_testing: ['selenium', 'cypress', 'playwright'],
   api_testing: ['postman'],
   // data and AI
@@ -135,7 +135,7 @@ export const USED_THROUGH: Readonly<Record<string, readonly string[]>> = {
   llms: ['rag', 'langchain', 'llm_finetuning', 'llm_evaluation', 'agentic_ai', 'prompt_engineering'],
   bi_visualization: ['power_bi', 'tableau'],
   // frontend: a store is how state management is shown (live re-test of 25 Dec 2026)
-  state_management: ['redux', 'zustand', 'mobx'],
+  state_management: ['redux', 'zustand', 'mobx', 'pinia'],
   // security
   cybersecurity: ['penetration_testing', 'siem_soc', 'application_security', 'digital_forensics', 'malware_analysis', 'red_teaming', 'security_log_analysis', 'vulnerability_management'],
   siem_soc: ['splunk', 'splunk_spl', 'kql', 'detection_engineering'],

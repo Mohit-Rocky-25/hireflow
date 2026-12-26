@@ -45,7 +45,8 @@ describe('Module 1 — Unified Governed Knowledge Graph', () => {
     // which used to be an alias of Jira.
     // 517 + 506 engineering skills of every branch (engineeringPack.json).
     // 1023 + 57 skills of healthcare, pharma, teaching, hotels, tax, insurance, trades and farming (serviceSkills.ts).
-    expect(diag1.sourcesLoaded.taxonomySkills).toBe(1080);
+    // 1080 + Pinia, Jasmine and Azure DevOps (26 Dec 2026).
+    expect(diag1.sourcesLoaded.taxonomySkills).toBe(1083);
     expect(diag1.sourcesLoaded.ontologyNodes).toBe(38);
 
     // Canonical IDs strictly unique and deterministic

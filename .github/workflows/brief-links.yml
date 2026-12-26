@@ -8,6 +8,7 @@ on:
   pull_request:
     paths:
       - 'src/data/suite/project-briefs.json'
+      - 'src/features/ats/knowledge/cards/**'
       - 'scripts/daily/run-daily-check.ts'
       - '.github/workflows/brief-links.yml'
   workflow_dispatch:

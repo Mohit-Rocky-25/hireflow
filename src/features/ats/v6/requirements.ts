@@ -6,7 +6,7 @@
 
 import type { JdAnalysis, ParsedSection, SkillResult } from '../engine/types';
 import { tagForSkills, type TaggedLine } from '../engine/jdTagger';
-import { scanSkillMentions } from '../engine/jdSpecification';
+import { holdsEverydayTool, scanSkillMentions } from '../engine/jdSpecification';
 import { settleUncertain } from '../engine/riskyMeaning';
 import { isBareSkillList, isNotUsageOf, LEVEL_RANK, levelForSkill, levelOfSection, resumeLinesFor, type DirectMention } from './levels';
 import { PROFESSIONAL_SKILL_IDS } from '../knowledge/taxonomy/professionalSkills';
@@ -81,6 +81,7 @@ export const doneLinesOf = (index: ReadonlyMap<string, DirectMention[]>): Direct
 export function indexResumeMentions(sections: ParsedSection[]): Map<string, DirectMention[]> {
   const out = new Map<string, DirectMention[]>();
   const unclear = new Map<string, DirectMention[]>();
+  const unread: Array<{ line: string; place: string; project?: { level: number } }> = [];
   const lines = readResumeLines(sections);
   const { typeOfLine } = readExperience(lines, new Date());
   const done: DirectMention[] = [];
@@ -103,6 +104,7 @@ export function indexResumeMentions(sections: ParsedSection[]): Map<string, Dire
     const proof = type && type !== 'job' && !ownWork ? { proof: PROOF_CREDIT[type].otherRole } : {};
     const courseTitle = (type === 'course' || type === 'industrial_training' || type === 'visit') && COURSE_TITLE.test(line) && (!saysWhatWasDone(line) || line.split(/\s+/).length <= COURSE_TITLE_WORDS);
     const claimOnly = Boolean(project?.claimOnly(line)) && !bareList;
+    if (kind !== 'listed' && !bareList && !claimOnly && !learning && !courseTitle && !proof.proof) unread.push({ line, place, project });
     if (kind !== 'listed' && !bareList && !claimOnly && !doneByOthers(line, 0, line.length)) done.push({ section: place, line, ...(project ? { depth: project.level } : {}) });
     // "AWS Lambda" is read as serverless, "Apex triggers" as Salesforce development: each names the other skill too.
     for (const m of [...found]) {
@@ -133,6 +135,17 @@ export function indexResumeMentions(sections: ParsedSection[]): Map<string, Dire
       out.set(FAULT_TRACING, [...(out.get(FAULT_TRACING) ?? []), { section: place, line, ...(project ? { depth: project.level } : {}) }]);
     }
   }
+  // A tool the resume names plainly once is the same tool on its other lines: "Cypress runs for login" with Cypress under
+  // Skills, "(Java, Oracle)" beside a project with Oracle under Skills.
+  const known = new Set(out.keys());
+  for (const { line, place, project } of unread) {
+    if (!holdsEverydayTool(line)) continue;
+    for (const m of scanSkillMentions(line, undefined, { keepBrandTails: true, known })) {
+      const list = out.get(m.skill.id);
+      if (list && !m.uncertain && !list.some((x) => x.line === line)) list.push({ section: place, line, ...(project ? { depth: project.level } : {}), ...(doneByOthers(line, m.start, m.end) ? { byOthers: true } : {}) });
+    }
+  }
+  for (const id of unclear.keys()) if (known.has(id)) out.get(id)!.push(...unclear.get(id)!);
   // "SCR" alone could be two things: it counts when the resume names other skills of that branch.
   for (const id of settleUncertain(unclear.keys(), out.keys())) out.set(id, [...(out.get(id) ?? []), ...unclear.get(id)!]);
   return out;

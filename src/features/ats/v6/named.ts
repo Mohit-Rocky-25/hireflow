@@ -29,6 +29,9 @@ const WANTS = /\b(?:eager|keen|excited|want|wants|would\s+like|like|hope|plan|pl
 export const LEARNING_LABEL =
   /^(?:(?:currently|now|also|presently)\s+)?(?:learning|studying|exploring|upskilling|(?:want|wish|plan(?:ning)?|like)\s+to\s+learn|to\s+learn|skills?\s+(?:i\s+am\s+)?(?:learning|in\s+progress))(?:\s+(?:now|currently|goals?|next))?\s*(?::|$)/i;
 
+/** "Full Stack Python training at Naresh Tech (ongoing) - Django, React". */
+const ONGOING_COURSE = /\b(?:courses?|trainings?|certifications?|bootcamp|classes)\b[^.;]{0,80}\(?\b(?:ongoing|in\s+progress|pursuing|not\s+(?:yet\s+)?(?:finished|completed?))\b|\b(?:pursuing|ongoing)\s+(?:\w+\s+){0,4}(?:course|training|certification|bootcamp)\b/i;
+
 type Stance = 'claims' | 'learning' | 'denied';
 
 /** "Flutter (one course, not used at work)": known, only not on a job. */
@@ -37,6 +40,7 @@ const NOT_AT_WORK = /\b(?:not|never)\s+(?:yet\s+)?used\s+(?:it\s+)?(?:(?:at|in)\
 export function stanceOf(ids: ReadonlySet<string>, m: DirectMention): Stance {
   if (m.learning) return 'learning';
   if (NOT_AT_WORK.test(m.line)) return 'claims';
+  if (ONGOING_COURSE.test(m.line)) return 'learning';
   // "Learning Kafka and Docker from YouTube" opens with it, so it speaks for everything on the line.
   const opens = /^(?:currently\s+|now\s+|also\s+)?(?:learning|studying|exploring)\s+(?!to\b|platform|management)/i.test(m.line);
   if (opens) return 'learning';

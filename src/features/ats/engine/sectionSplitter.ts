@@ -272,6 +272,11 @@ const EXTENDED_SECTION_MAP: Record<string, string> = {
   'present work': 'experience',
   'job before': 'experience',
   'freelance': 'experience',
+  'freelance work': 'experience',
+  'featured work': 'projects',
+  'things i built': 'projects',
+  'things i have built': 'projects',
+  'what i built': 'projects',
   'where i work': 'experience',
   'summer work': 'experience',
   'summer internship': 'experience',
@@ -292,7 +297,6 @@ const EXTENDED_SECTION_MAP: Record<string, string> = {
   'what i built at college': 'projects',
   'things i made': 'projects',
   'what i made': 'projects',
-  'what i built': 'projects',
   'certificate': 'certifications',
   'activities': 'achievements',
   'activity': 'achievements',
@@ -357,6 +361,10 @@ function cleanHeadingLabel(raw: string): string {
     .trim()
     .toLowerCase();
 }
+
+/** "Mini Projects", "Main Project", "Final Year Group Project": the kinds of project Indian colleges name. */
+const PROJECT_HEADING =
+  /^(?:(?:my|a|mini|minor|major|main|micro|capstone|self|own|web|app|software|coding|programming|hackathon|freelance|live|real[\s-]?time|real[\s-]?life|recent|latest|group|team|individual|solo|college|university|academic|course|coursework|semester|(?:pre[\s-]?)?final|year|sem|degree|diploma|training|internship|personal|technical|development|full[\s-]?stack|front[\s-]?end|back[\s-]?end|mern|java|python|android|data\s+science|ml|ai|(?:1st|2nd|3rd|4th|first|second|third|fourth))[\s/&-]+){1,4}projects?(?:\s+(?:work|details?|done|undertaken|completed|experience|summary|title))?$/;
 
 const HEADING_KEYWORD_RULES: Array<[RegExp, string]> = [
   [/\b(?:employment|experience|work history|career history)\b/, 'experience'],
@@ -437,6 +445,8 @@ function matchKnownHeadingType(
       }
     }
   }
+
+  if (PROJECT_HEADING.test(cleaned)) return { type: 'projects', confidence: 0.9 };
 
   // Keyword fallback for short ALL-CAPS headings ("SECURITY STACK", "TOOLS AND METHODS", "PRACTICAL LAB WORK").
   // Restricted to all-caps labels so project titles or sentences in Title Case are never read as headings.

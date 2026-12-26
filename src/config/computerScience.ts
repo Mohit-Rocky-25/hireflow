@@ -13,7 +13,7 @@ export const CS_EXTRA_SKILLS: ReadonlySet<string> = new Set([
   'manual_testing', 'selenium', 'testng', 'bdd_cucumber', 'mockito', 'tdd', 'code_quality_tools', 'error_tracking', 'java_build_tools',
   'npm', 'vscode', 'docker_compose', 'linux_cli', 'root_cause_analysis', 'requirements_analysis', 'technical_reporting', 'ms_excel',
   'ms_office', 'google_sheets', 'power_platform', 'rpa', 'salesforce', 'servicenow', 'itil_itsm', 'it_service_desk', 'game_engines',
-  'image_processing', 'sap_erp', 'project_management', 'statistical_software', 'crm_platforms',
+  'image_processing', 'sap_erp', 'project_management', 'statistical_software', 'crm_platforms', 'seo_growth',
 ]);
 
 /** A post is CS when at least this many of the skills it names are CS skills, and they make up this share of them. A CS job title needs less. */

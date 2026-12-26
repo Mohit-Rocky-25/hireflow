@@ -23,6 +23,9 @@ export const CS_SKILL_NAMES: Readonly<Record<string, readonly string[]>> = {
   contract_testing: ['Contract Tests'],
   performance_testing: ['J Meter'],
   junit: ['J Unit'],
+  sass: ['CSS Preprocessors', 'CSS Preprocessor'],
+  web_performance: ['Website Performance', 'Frontend Performance', 'Web App Performance', 'Web Application Performance', 'Page Speed', 'Performance Optimization of Web Apps', 'Performance Optimization of Web Applications'],
+  browser_e2e_testing: ['End to End Testing', 'End to End Tests', 'E2E Testing', 'E2E Tests'],
   application_security: ['SQL Injection', 'SQL Injections'],
   // One-word names people write as two; the everyday ones are checked by riskyNames.ts.
   playwright: ['Play Wright'],
