@@ -127,7 +127,8 @@ function geminiBody(prompt: string, schema: unknown, legacy: boolean) {
 /** Gemma on the Gemini API: the schema goes in the prompt; JSON output is asked for first, plain text after. */
 const isGemma = (slot: AiSlot) => slot.provider.kind === 'gemini' && /^gemma-/i.test(slot.model);
 function gemmaBody(prompt: string, schema: unknown, plain: boolean, maxTokens: number) {
-  const generationConfig: Record<string, unknown> = { temperature: 0, maxOutputTokens: maxTokens };
+  // "minimal" turns Gemma 4's thinking off. Left on, one short answer can take more than a minute.
+  const generationConfig: Record<string, unknown> = { temperature: 0, maxOutputTokens: maxTokens, thinkingConfig: { thinkingLevel: 'minimal' } };
   if (!plain) generationConfig.responseMimeType = 'application/json';
   return { contents: [{ role: 'user', parts: [{ text: `${schemaInstruction(schema)}\n\n${prompt}` }] }], generationConfig };
 }

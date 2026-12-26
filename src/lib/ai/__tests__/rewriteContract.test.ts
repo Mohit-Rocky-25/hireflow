@@ -79,6 +79,23 @@ describe('fact check: honest rewording passes', () => {
   });
 });
 
+describe('fact check: what real AI answers got wrong (26 Dec 2026)', () => {
+  it('drops a version that hides who did it', () => {
+    const t = at('Involved in defect tracking and reporting the bugs using JIRA');
+    expect(passes('JIRA was used for tracking and reporting bugs', t)).toBe(false);
+    expect(passes('Used JIRA to track defects and report bugs', t)).toBe(true);
+  });
+  it('knows "implement" and "implemented" are one word', () => {
+    expect(checkVersion('Defined and implemented test automation', at('Define & implement test automation'))).toEqual([]);
+    expect(rootOf('documentation')).toBe(rootOf('document'));
+  });
+  it('drops a version that only repeats the line', () => {
+    const r = { role: '', asks: [], targets: [at('Used ADF & MVC architecture for building application.')] };
+    const out = verifyRewrites({ lines: [{ id: 'L1', leave: false, a: 'Built the application using ADF and MVC architecture', b: 'Used ADF and MVC architecture for building the application', tip: '' }] }, r);
+    expect(out![0].versions.map((v) => v.text)).toEqual(['Built the application using ADF and MVC architecture']);
+  });
+});
+
 describe('reading a reply', () => {
   const request = { role: 'QA Engineer', asks: ['JIRA', 'Selenium'], targets: [at('Involved in defect tracking using JIRA'), { id: 'L2', heading: '', line: 'Test Analyst at Oracle, Hyderabad' }] };
   it('keeps what passes, drops the rest and leaves non-work lines alone', () => {

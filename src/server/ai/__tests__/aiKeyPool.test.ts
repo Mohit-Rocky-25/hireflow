@@ -340,6 +340,7 @@ describe('daily limits follow the keys', () => {
     const res = await handleAtsExtract(req, { GEMINI_API_KEY: KEY_A }, fetchImpl);
     expect(res.body).toMatchObject({ available: true, provider: 'gemini', model: 'gemma-4-31b-it' });
     const gemma = calls.find((c) => c.url.includes('gemma-4-31b-it'))!;
+    expect(gemma.body.generationConfig.thinkingConfig).toEqual({ thinkingLevel: 'minimal' });
     expect(gemma.body.generationConfig.responseSchema).toBeUndefined();
     expect(gemma.body.generationConfig.responseFormat).toBeUndefined();
     expect(gemma.body.contents[0].parts[0].text).toMatch(/^Reply with one JSON object only/);

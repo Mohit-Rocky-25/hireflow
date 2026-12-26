@@ -44,6 +44,7 @@ try {
   const safe = (t) => redactPii(t).text;
 
   await Promise.all(slots.map(async (slot) => {
+    let failedInARow = 0;
     for (const c of cases) {
       if (isDone(c.id, slot.model)) continue;
       const request = { role: safe(c.role), asks: c.asks, targets: c.targets.map((t, i) => ({ id: `L${i + 1}`, heading: safe(t.heading ?? ''), line: safe(t.line) })) };
@@ -51,10 +52,11 @@ try {
       let ms = 0;
       for (let attempt = 1; attempt <= 3; attempt++) {
         const t0 = Date.now();
-        out = await callSlot(slot, buildRewritePrompt(request), { fetchImpl: fetch, timeoutMs: 90_000, now: Date.now, responseSchema: REWRITE_SCHEMA, maxOutputTokens: 4_000 });
+        out = await callSlot(slot, buildRewritePrompt(request), { fetchImpl: fetch, timeoutMs: 45_000, now: Date.now, responseSchema: REWRITE_SCHEMA, maxOutputTokens: 4_000 });
         ms = Date.now() - t0;
         if (out.kind === 'ok' || (out.kind === 'rate_limited' && out.daily) || ['auth', 'model_missing', 'bad_request'].includes(out.kind)) break;
-        await wait(30_000);
+        console.log(`${slot.model}  ${c.id}  try ${attempt}: ${out.kind} after ${(ms / 1000).toFixed(0)}s${attempt < 3 ? ', trying again' : ''}`);
+        if (attempt < 3) await wait(20_000);
       }
       const checked = out.kind === 'ok' ? verifyRewrites(parseModelJson(out.text), request) : null;
       saved.results = saved.results.filter((r) => !(r.id === c.id && r.model === slot.model));
@@ -63,7 +65,12 @@ try {
       const kept = (checked ?? []).reduce((n, l) => n + l.versions.length, 0);
       console.log(`${slot.model}  ${c.id}  ${out.kind}  ${(ms / 1000).toFixed(1)}s  ${kept} of ${request.targets.length * 2} versions passed the fact check`);
       if (out.kind === 'auth' || out.kind === 'model_missing' || (out.kind === 'rate_limited' && out.daily)) {
-        console.log(`${slot.model}: stopped (${out.kind}). Run the same command later to carry on.`);
+        console.log(`${slot.model}: stopped (${out.kind === 'auth' ? 'the key was refused, check it in .env.local' : out.kind}). Run the same command later to carry on.`);
+        return;
+      }
+      failedInARow = out.kind === 'ok' ? 0 : failedInARow + 1;
+      if (failedInARow === 3) {
+        console.log(`${slot.model}: stopped after 3 resumes in a row without an answer (${out.kind}).`);
         return;
       }
       await wait(GAP_MS[slot.provider.id] ?? 10_000);
