@@ -141,7 +141,7 @@ const ENDINGS = ['izations', 'ization', 'ations', 'ation', 'ating', 'ated', 'ate
 /** Forms of one word share a root: "configuration", "configured", "configure". "Performance" and "performed" do not. */
 export function rootOf(word: string): string {
   let w = (IRREGULAR[word] ?? word).replace(/ys(?=(?:e|ed|es|ing|is)$)/, 'yz').replace(/is(?=(?:e|ed|es|ing|ation|ations)$)/, 'iz').replace(/our(?=$|ed$|ing$|s$)/, 'or');
-  if (w.length > 6) w = w.replace(/ly$/, '').replace(/ification(s?)$/, 'ify').replace(/ifi(?:ed|es)$/, 'ify');
+  if (w.length > 6) w = w.replace(/ically$/, 'ic').replace(/ly$/, '').replace(/ification(s?)$/, 'ify').replace(/ifi(?:ed|es)$/, 'ify');
   for (const end of ENDINGS) {
     if (!w.endsWith(end) || w.length - end.length < (end === 's' ? 2 : 3) || (end === 's' && w.endsWith('ss'))) continue;
     w = w.slice(0, -end.length);
@@ -181,6 +181,8 @@ function vocabulary(text: string): Set<string> {
   return out;
 }
 
+/** Nouns that turn the word before them into a name: "tracking tool", "automation framework". */
+const THING = '(?:tools?|systems?|software|applications?|frameworks?|engineers?|teams?|servers?|managers?)\\b';
 const HELPED = /\b(?:help(?:ed|ing|s)?|assist\w*|support(?:ed|ing)|contribut\w*|shadow\w*)\b/i;
 const NEAR_THE_WORK = /\b(?:involv\w+|participat\w+|part\s+of|exposure\s+to|knowledge\s+of|familiar\s+with|work(?:ed|ing)\s+(?:on|under))\b/i;
 const SAYS_SO_TOO = /\b(?:involv\w+|participat\w+|joined|attended|part\s+of|work(?:ed|ing)|exposure|knowledge|familiar)\b/i;
@@ -213,12 +215,12 @@ const listOf = (items: string[]): string => (items.length < 2 ? items.join('') :
 export function checkVersion(text: string, target: RewriteTarget): string[] | null {
   const { line, heading } = target;
   const count = text.split(' ').length;
-  if (count < REWRITE_LIMITS.minWords || count > Math.max(REWRITE_LIMITS.maxWords, Math.min(48, line.split(/\s+/).length))) return null;
+  if (count < (line.split(/\s+/).length <= 4 ? 2 : REWRITE_LIMITS.minWords) || count > Math.max(REWRITE_LIMITS.maxWords, Math.min(48, line.split(/\s+/).length))) return null;
   const holders = line.match(/\[[A-Z]+(?:_\d+)?\]/g) ?? [];
   const lineWords = new Set(wordsOf(line));
   let bare = holders.reduce((t, h) => t.split(h).join(' '), text);
   // "Test cases" where the line says "Testcases".
-  for (const m of [...bare.matchAll(/\b([A-Za-z]+)[ -](?=([A-Za-z]+)\b)/g)].reverse()) {
+  for (const m of [...bare.matchAll(/\b([A-Za-z]+)[ \-/](?=([A-Za-z]+)\b)/g)].reverse()) {
     if (lineWords.has((m[1] + m[2]).toLowerCase())) bare = bare.slice(0, m.index) + m[1] + m[2] + bare.slice(m.index + m[0].length + m[2].length);
   }
   if (/[[\]<>{}_|]|\bI\b|\bmy\b/.test(bare) || /\bresponsible for\b/i.test(bare) || (/%|per\s?cent/i.test(bare) && !/%|per\s?cent/i.test(line))) return null;
@@ -243,6 +245,10 @@ export function checkVersion(text: string, target: RewriteTarget): string[] | nu
   if (has.some((n) => !had.includes(n)) || had.some((n) => !has.includes(n))) return null;
 
   const own = vocabulary(line);
+  // And "WebLogic" where the line says "Web logic".
+  const inOrder = wordsOf(line);
+  const joined = inOrder.slice(1).map((w, i) => ({ word: inOrder[i] + w, parts: [inOrder[i], w] }));
+  joined.forEach((x) => own.add(x.word));
   const title = vocabulary(heading);
   const ownRoots = new Set([...own].map(rootOf));
   const titleRoots = new Set([...title].map(rootOf));
@@ -274,6 +280,8 @@ export function checkVersion(text: string, target: RewriteTarget): string[] | nu
 
   // Every tool and name the line has stays in it.
   const kept = vocabulary(bare);
+  const heldRoots = new Set([...kept].map(rootOf));
+  for (const x of joined) if (kept.has(x.word) || (x.word.length > 6 && heldRoots.has(rootOf(x.word)))) x.parts.forEach((w) => kept.add(w));
   const keptRoots = new Set([...kept].map(rootOf));
   // "Subversion (SVN)": the short form may go when the name stays.
   if (namesIn(plainLine.replace(/(?<=[A-Za-z])\s*\([A-Z]{2,6}\)/g, '')).some((n) => !kept.has(n.toLowerCase()) && !keptRoots.has(rootOf(n.toLowerCase())) && !(/^(?:used|worked|involved)$/i.test(n)))) return null;
@@ -281,7 +289,11 @@ export function checkVersion(text: string, target: RewriteTarget): string[] | nu
   // "Handled error handling", "Tracked schedule tracking": the opening verb said twice.
   const opening = rootOf(wordsOf(bare)[0] ?? '');
   if (wordsOf(bare).slice(1).some((w) => rootOf(w) === opening) && wordsOf(plainLine).filter((w) => rootOf(w) === opening).length < 2) return null;
-  if (wordsOf(bare).slice(1).some((w) => /ing$/.test(w) && rootOf(w) === opening)) return null;
+  const twice = [...bare.matchAll(new RegExp(`\\b(\\w+ing)\\b(?!\\s+(?:${THING}))`, 'gi'))].some((m) => m.index > 0 && rootOf(m[1].toLowerCase()) === opening);
+  if (twice) return null;
+  // "Configuration management applications" is a kind of application: nobody said they configured anything.
+  const sources = [...line.matchAll(/[A-Za-z][A-Za-z0-9+#]*/g)].filter((m) => rootOf(m[0].toLowerCase()) === opening);
+  if (sources.length > 0 && sources.every((m) => !/ing$/i.test(m[0]) && new RegExp(`^\\s+(?:management|${THING})`, 'i').test(line.slice(m.index + m[0].length)))) return null;
 
   // Most of what the line said is still there: "Worked as a Test Analyst" is not "Test Analyst at Oracle, Hyderabad".
   const meaning = [...new Set(wordsOf(plainLine).filter((w) => w.length > 2 && !JOINING.has(w) && !FILLER.test(w)).map(rootOf))];
@@ -302,6 +314,20 @@ export function checkVersion(text: string, target: RewriteTarget): string[] | nu
 }
 
 /** The words that carry the meaning, in order. Two texts with the same ones say it the same way. */
+/** Puts the capitals of names back when the AI wrote the whole version in small letters: "apache spark", "sap hana". */
+function ownCapitals(text: string, { line }: RewriteTarget, asks: string[]): string {
+  if (/[A-Z]/.test(text.slice(1))) return text;
+  const pairs = [...line.matchAll(/[A-Z][A-Za-z0-9+#]*(?:\s+[A-Z][A-Za-z0-9+#]*)+/g)].filter((m) => m.index > 0).flatMap((m) => m[0].split(/\s+/));
+  const marked = (line.match(/[A-Za-z][A-Za-z0-9+#]*/g) ?? []).filter((w) => /[A-Z].*[A-Z]|[a-z][A-Z]|[A-Z].*[+#]/.test(w));
+  const wanted = asks.filter((a) => /^[A-Z]/.test(a) && line.includes(a)).flatMap((a) => a.split(/\s+/));
+  // What follows "using", "in" or "with" in capitals is a tool or a place.
+  const after = [...line.matchAll(/\b(?:using|with|in|on|from|to)\s+([A-Z][A-Za-z0-9+#]*(?:(?:\s+|\s*,\s*|\s+and\s+)[A-Z][A-Za-z0-9+#]*)*)/g)].flatMap((m) => m[1].match(/[A-Z][A-Za-z0-9+#]*/g) ?? []);
+  // Small letters are right for ordinary words, so nothing changes unless a tool lost its capitals too.
+  const words = new Set(text.match(/[A-Za-z][A-Za-z0-9+#]*/g) ?? []);
+  if (![...marked, ...wanted, ...after].some((w) => words.has(w.toLowerCase()))) return text;
+  const names = new Map([...pairs, ...marked, ...wanted, ...after].map((n) => [n.toLowerCase(), n]));
+  return text.replace(/[A-Za-z][A-Za-z0-9+#]*/g, (w, at: number) => (at === 0 ? w : names.get(w) ?? w));
+}
 const plainOf = (t: string) => wordsOf(t).filter((w) => !JOINING.has(w) || w === 'used').join(' ');
 /** The same facts with only their order or a filler verb changed. "Used JUnit to test ..." is a real second way. */
 const factsOf = (t: string) => [...new Set(wordsOf(t).filter((w) => !JOINING.has(w) && !CARRIERS.has(w)).map(rootOf))].sort().join(' ');
@@ -338,7 +364,7 @@ export function verifyRewrites(raw: unknown, request: RewriteRequest): LineRewri
       continue;
     }
     for (const v of [got.a, got.b]) {
-      const text = clean(v).replace(/\.$/, '');
+      const text = ownCapitals(clean(v).replace(/\.$/, ''), target, request.asks);
       const same = plainOf(text);
       if (!text || same === plainOf(target.line) || versions.some((x) => plainOf(x.text) === same || onlyShuffled(x.text, text))) continue;
       const checks = checkVersion(text, target);

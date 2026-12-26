@@ -107,8 +107,20 @@ describe('fact check: the 45-resume trial (26 Dec 2026)', () => {
     ['the thing that was set up read as the tool', 'Involved in setting up Jenkins in distributed environments', 'Used Jenkins to set up distributed environments'],
     ['a "by" that was never said', 'Raising and reporting defects to dev team', 'Reported defects to dev team by raising them'],
     ['the same word twice', 'Error handling is properly done in all the business processes', 'Handled error handling properly in all the business processes'],
+    ['a kind of application read as an action', 'Worked in many configuration management applications for asset records', 'Configured management applications for asset records'],
     ['a verb for a bare topic', 'Mobile Widget Disparity', 'Handled mobile widget disparity'],
   ])('drops %s', (_n, line, text) => expect(passes(text, at(line))).toBe(false));
+  it.each([
+    ['Experience in deploying applications on Tomcat and Web logic servers', 'Deployed applications on Tomcat and WebLogic servers'],
+    ['Trouble Shooting the live customer network', 'Troubleshot the live customer network'],
+    ['Analyzing log files and periodic removal of them', 'Analyzed log files and periodically removed them'],
+    ['Track effort deviation tracking in internal tracking tool', 'Tracked effort deviation in internal tracking tool'],
+    ['Assessment of proposal', 'Assessed proposals'],
+  ])('keeps an honest version: %s', (line, text) => expect(passes(text, at(line))).toBe(true));
+  it('puts the capitals of names back', () => {
+    const out = verifyRewrites({ lines: [{ id: 'L1', leave: false, a: 'identified pick up points using apache spark and scala', b: '', tip: '' }] }, { role: '', asks: ['Scala'], targets: [at('Identifies pick up points using Apache Spark and Scala')] });
+    expect(out![0].versions[0].text).toBe('Identified pick up points using Apache Spark and Scala');
+  });
   it('never takes the verb from the title above', () => {
     expect(passes('Managed the day to day production', at('Looking after the day to day production', 'Production Manager, Sample Ltd'))).toBe(false);
     expect(passes('Looked after the day to day production', at('Looking after the day to day production', 'Production Manager, Sample Ltd'))).toBe(true);
