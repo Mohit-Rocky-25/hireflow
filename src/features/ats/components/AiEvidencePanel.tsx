@@ -10,13 +10,15 @@ import { Sparkles, ShieldCheck, AlertTriangle } from 'lucide-react';
 import type { MatchStatus } from '@/lib/ai/extractionContract';
 import type { EvidencePipelineReport } from '@/features/ats/engine/aiEvidenceMerge';
 import type { RequirementRow } from '@/features/ats/v6/types';
-import { levelText } from '@/features/ats/v6/labels';
+import { levelText, MAY_SHOW } from '@/features/ats/v6/labels';
 import { AI_STATUS_LABEL as STATUS_LABEL, AI_PRIORITY_LABEL as PRIORITY_LABEL, aiPrivacyLine, aiReadIntro, aiRowsOf } from './aiEvidenceText';
 
 export interface AiEvidencePanelProps {
   /** The scored requirement rows, to show exactly what the AI reading changed. */
   rows?: RequirementRow[];
   report?: EvidencePipelineReport;
+  /** The post is a computer science post: AI only reads the post and gives hints. */
+  computerScience?: boolean;
   /** Scan again with AI, offered after a scan the person ran on the rule engine alone. */
   onRescanWithAi?: () => void;
   /** Kept for callers; there is one design. */
@@ -58,10 +60,10 @@ const STYLES: Record<'classic', Styles> = {
   },
 };
 
-export const AiEvidencePanel: React.FC<AiEvidencePanelProps> = ({ report, rows = [], onRescanWithAi }) => {
+export const AiEvidencePanel: React.FC<AiEvidencePanelProps> = ({ report, rows = [], computerScience, onRescanWithAi }) => {
   const s = STYLES.classic;
   const usedAi = report?.mode === 'ai+rules';
-  const { reworded, readByAi, other } = aiRowsOf(report, rows);
+  const { reworded, hinted, readByAi, other } = aiRowsOf(report, rows);
 
   return (
     <section className={s.card} aria-labelledby="ai-evidence-title" data-testid="ai-evidence-panel">
@@ -71,7 +73,7 @@ export const AiEvidencePanel: React.FC<AiEvidencePanelProps> = ({ report, rows =
             <Sparkles className="w-4 h-4" aria-hidden="true" />
             How we read your resume
           </h3>
-          <p className={s.body}>{aiReadIntro(report)}</p>
+          <p className={s.body}>{aiReadIntro(report, computerScience)}</p>
           <p className={`${s.muted} flex items-center gap-1`}>
             <ShieldCheck className="w-3 h-3" aria-hidden="true" />
             {aiPrivacyLine(report)}
@@ -87,10 +89,26 @@ export const AiEvidencePanel: React.FC<AiEvidencePanelProps> = ({ report, rows =
       {usedAi && report && (
         <div className="space-y-4">
           <p className={s.muted}>
-            {reworded.length} skill{reworded.length === 1 ? '' : 's'} counted from your wording ·{' '}
+            {computerScience
+              ? `${hinted.length} line${hinted.length === 1 ? '' : 's'} that may show a skill you did not name`
+              : `${reworded.length} skill${reworded.length === 1 ? '' : 's'} counted from your wording`} ·{' '}
             {readByAi.length + report.addedRequirements.length} requirement{readByAi.length + report.addedRequirements.length === 1 ? '' : 's'} the rules missed ·{' '}
             {report.rejectedClaims} AI claim{report.rejectedClaims === 1 ? '' : 's'} thrown out (quote not in your resume)
           </p>
+
+          {hinted.length > 0 && (
+            <div>
+              <div className={s.tableHead}>Lines that may show a skill you did not name (not counted)</div>
+              <ul className="mt-1 space-y-2">
+                {hinted.map((r) => (
+                  <li key={r.id} className={s.body}>
+                    <span className={s.status.mentioned}>{r.label}</span>
+                    <div className={s.quote}>{r.advice.find((a) => a.text.startsWith(MAY_SHOW))?.text}</div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           {reworded.length > 0 && (
             <div>

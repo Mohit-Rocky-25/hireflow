@@ -29,6 +29,16 @@ except where this file overrides them.
 - The V5 engine (`src/features/ats/engine/`) is the evidence layer: parsing, taxonomy, negation, quote checks, AI merge.
   Its `score`/`band`/pillar numbers remain for old saved scans and internal comparison only; never show them for new scans.
 - `src/features/ats/v51/` is opt-in and shadow-only. It must never override or pose as V6 output.
+- Computer science posts (owner decisions, 26 Dec 2026): CS is the focus. `v6/csPost.ts` decides whether a post is CS.
+  On these posts one function, `v6/named.ts`, sets every level, and a skill counts only where the resume names it
+  (any common spelling, short form or version; a name that contains another skill counts, "MySQL" is SQL).
+  Work described without the name earns nothing and becomes advice ("If you used X here, name it").
+  Listed and learning earn part of the points (`thetaListed`, `thetaLearning`); listed past the cap earns the learning part,
+  except on stuffed lists, where it earns 0. No Yes/No questions on these posts. Other posts keep the older reading and say so.
+- AI on CS posts (`v6/csAi.ts`) may add an ask it read in the post and may point at a line. It never sets a level or adds points.
+- Learning plans, projects, certificates and open source come from one card per skill (`knowledge/cards/skills/`), checked by
+  `tests/ats/v6/skillCards.test.ts`. No day, week or hour promises; free links only.
+- `tests/fixtures/cs-pack/pairs.locked.json` is for the last check of a release only. Never tune on it.
 - Keep the 4 Truth Gates, deterministic evidence matching and the AI/deterministic boundary intact.
   The boundary (owner decision, 22 Dec 2026): the AI may raise or add rows only through `v6/aiRows.ts` and its checks;
   a tool must be named in the resume, quotes must be verbatim, AI-read rows stay marked unsure. See `docs/AI_PIPELINE.md`.

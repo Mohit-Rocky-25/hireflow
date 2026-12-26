@@ -47,7 +47,7 @@ export function QuickSummaryCard({
       `HireFlow Quick Summary`,
       `Verdict: ${summary.verdict} — ${summary.verdictReason}`,
       scoreText ? scoreText : score !== undefined ? `Match Score: ${score}%` : '',
-      `Skills to work on: ${summary.effortSplit.wording} only listed, ${summary.effortSplit.learn} not on the resume`,
+      `Skills to work on: ${summary.effortSplit.wording} only listed, ${summary.effortSplit.inProgress ? `${summary.effortSplit.inProgress} being learned, ` : ''}${summary.effortSplit.learn} not on the resume`,
       `Next Step: ${summary.nextStep}`,
       summary.topFixes.length > 0
         ? `Top Fixes:\n` +
@@ -136,6 +136,9 @@ export function QuickSummaryCard({
               {summary.effortSplit.wording} only listed
             </strong>
             ,{' '}
+            {!!summary.effortSplit.inProgress && (
+              <><strong className="text-white font-semibold">{summary.effortSplit.inProgress} being learned</strong>,{' '}</>
+            )}
             <strong className="text-white font-semibold">
               {summary.effortSplit.learn} not on your resume
             </strong>

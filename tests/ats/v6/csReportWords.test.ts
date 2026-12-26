@@ -8,6 +8,9 @@ import { roasterMarkdown } from '@/features/dossier/roasterDoc/text';
 import { skillsOf } from '@/features/suggest/jobText';
 import { inputFromReport } from '@/features/suggest/input';
 import { suggestFor } from '@/features/suggest/suggest';
+import { auditFresherText } from '@/lib/ats/fresherAuditor';
+import { quickSummaryFromV6 } from '@/pages/tools/resumeReportModel';
+import { addsNothing } from '@/lib/ai/improveLineContract';
 import { DEFAULT_FACTORS } from '@/components/common/realityFactors';
 
 const POST = `Backend Developer - Fresher
@@ -88,5 +91,32 @@ describe('short language names with a version', () => {
   });
   it.each(['Go 24x7 support', 'ready to go 24 hours', 'Drove a Swift 5-door for deliveries', 'Go 2 market plan'])('%s is not a language', (text) => {
     expect([...skillsOf([text])].filter((x) => ['go', 'swift'].includes(x))).toEqual([]);
+  });
+});
+
+describe('small statements on the screen', () => {
+  it('counts only skills the person has when it says how many are used in a bullet', () => {
+    const have = r.v6.requirements.filter((x) => ['work', 'project', 'listed'].includes(x.level)).length;
+    expect(r.v6.qualityChecks.find((c) => c.id === 'skills_used')?.detail).toContain(`of ${have} are used`);
+  });
+  it('does not call "search by pin code" a postal address', () => {
+    const names = (t: string) => auditFresherText(t).checks.map((c) => c.id);
+    expect(names('Projects\n- Donors register with blood group and pin code')).not.toContain('full_address');
+    for (const t of ['Flat No. 12, Rose Villa', 'Pin code: 411001', 'H.No 4-52, Main Road', '12 Mahatma Gandhi Street, Chennai']) expect(names(t), t).toContain('full_address');
+  });
+  it('says how many skills are being learned apart from the missing ones', () => {
+    const s = quickSummaryFromV6(r.v6);
+    expect(s.effortSplit.inProgress).toBe(1);
+    expect(s.effortSplit.learn).toBe(r.v6.requirements.filter((x) => x.level === 'missing').length);
+  });
+});
+
+describe('AI rewriting keeps to the words the person wrote', () => {
+  const input = { line: 'Made the login page for 60 students', answer: 'with React, checked on two phones' };
+  it('takes a version that only reorders them', () => {
+    expect(addsNothing('Made the login page in React for 60 students and checked it on two phones', input)).toBe(true);
+  });
+  it.each(['Made the login page with React and AWS for 60 students', 'Made the login page with SQL for 60 students', 'Led the login page for 60 students', 'Made the login page in Go for 60 students', 'Made the login page for 600 students', 'Made a scalable login page for 60 students'])('refuses "%s"', (v) => {
+    expect(addsNothing(v, input)).toBe(false);
   });
 });

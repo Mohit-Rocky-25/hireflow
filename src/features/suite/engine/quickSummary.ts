@@ -22,7 +22,7 @@ export interface QuickSummary {
     failedRules: string[];
   };
   topFixes: RankedFix[]; // max 3
-  effortSplit: { wording: number; learn: number };
+  effortSplit: { wording: number; learn: number; /** Being learned already. */ inProgress?: number };
   nextStep: string;
   counts: {
     exact: number;

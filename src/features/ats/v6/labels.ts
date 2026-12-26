@@ -145,6 +145,9 @@ export function requiredShown(report: RoasterReportV6): { shown: number; total: 
   return { shown: c.work + c.project + c.listed, total };
 }
 
+/** How the advice for a line that may show an unnamed skill begins (csAi.ts). */
+export const MAY_SHOW = 'This line may show';
+
 /** "Burp Suite, Nmap, Metasploit" is one row; a search takes one name. */
 export const firstName = (label: string): string => label.split(', ')[0];
 

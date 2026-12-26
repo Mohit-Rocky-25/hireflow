@@ -55,7 +55,8 @@ const INDIAN_SPECIFIC_PATTERNS = [
   {
     id: 'full_address',
     name: 'Full Street Address / Pincode',
-    regex: /\b(?:h(?:ouse)?\.?\s*no\.?|flat\s+no\.?|street|pin\s*code|pincode)\b/i,
+    // An address has its number: "Flat No. 12", "Pin code: 411001". "Search by pin code" is a feature of an app.
+    regex: /\b(?:h(?:ouse)?\.?\s*no|flat\s+no|door\s+no|plot\s+no)\b\.?\s*[:-]?\s*#?[A-Z]?-?\d|\bpin\s*code\s*[:-]?\s*\d{3}\s?\d{3}\b|\b\d+[\w/-]*,?\s+(?:\w+\s+){1,3}street\b/i,
     action: 'Shorten to City, State (e.g. "Bengaluru, Karnataka"). Full postal addresses waste space and create privacy exposure.',
   },
   {

@@ -11,6 +11,7 @@ import { ELIGIBILITY_LINE_REGEX } from '../engine/jdTagger';
 import { norm, placeInPost, toolWords, type AiReadingInput } from './aiRows';
 import { isCsSkill } from './csPost';
 import { levelOfMention, isNotUsage, LEVEL_RANK, type DirectMention } from './levels';
+import { MAY_SHOW } from './labels';
 import { namedLevel } from './named';
 import { fixFor, NOT_SCORED_SKILLS } from './requirements';
 import { AI_PIPELINE } from '../../../config/aiPipeline';
@@ -56,7 +57,7 @@ export function applyCsAiReading(input: CsAiInput): RequirementRow[] {
       const line = quote ? input.doneLines.find((l) => norm(l.line).includes(norm(quote)))?.line : undefined;
       for (const r of known) {
         if (line && r.advice.length === 0 && (r.level === 'missing' || r.level === 'listed') && line !== r.resumeQuote) {
-          r.advice = [{ kind: 'implied', text: `This line may show ${r.label}, but it does not name it, so it was not counted. If you used ${r.label} here, name it in the line: "${line.slice(0, 110)}"` }];
+          r.advice = [{ kind: 'implied', text: `${MAY_SHOW} ${r.label}, but it does not name it, so it was not counted. If you used ${r.label} here, name it in the line: "${line.slice(0, 110)}"` }];
         }
       }
       continue;

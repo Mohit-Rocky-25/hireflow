@@ -22,4 +22,4 @@ export const PAUSE_TITLE = 'AI reading is not available right now';
 export const PAUSE_BODY = 'Every scan is read by AI, so this one has stopped before scoring. You can try again, or run it on the rule engine alone, which can miss experience written in your own words.';
 export const RULES_ONLY_BUTTON = 'Scan with the rule engine only';
 export const RETRY_BUTTON = 'Try AI again';
-export const AI_NOTICE = 'AI reads every line of your resume against the job. Your name, email, phone and links are removed first, then the text goes to a free AI service (Google Gemini by default). Every quote it returns is checked against your resume before it counts.';
+export const AI_NOTICE = 'AI reads every line of your resume against the job. Your name, email, phone and links are removed first, then the text goes to a free AI service (Google Gemini by default). Every quote it returns is checked against your resume. AI never decides your score on a computer science post.';

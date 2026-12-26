@@ -45,7 +45,7 @@ export function quickSummaryFromV6(v6: RoasterReportV6, eligibility: QuickSummar
     verdictReason: v6.summary,
     eligibility,
     topFixes,
-    effortSplit: { wording: listed.length, learn: absent.length },
+    effortSplit: { wording: listed.length, learn: absent.filter((r) => r.level !== 'learning').length, inProgress: absent.filter((r) => r.level === 'learning').length || undefined },
     nextStep: v6.fixFirst[0]?.text ?? 'Nothing urgent to fix. Read it once more and send it.',
     counts: { exact: shown.length, alias: listed.length, implied: 0, related: 0, missing: absent.length },
   };

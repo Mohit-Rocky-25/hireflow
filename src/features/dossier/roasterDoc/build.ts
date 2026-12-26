@@ -271,11 +271,12 @@ function nextSection(s: Suggestions | null | undefined, hasNeeds: boolean, site:
 
 function readingSection(r: RoasterDocInput['result']): DocSection {
   const rep = r.evidencePipeline;
-  const blocks: Block[] = [p(aiReadIntro(rep)), p(aiPrivacyLine(rep), { tone: 'muted' })];
+  const blocks: Block[] = [p(aiReadIntro(rep, r.v6.computerScience)), p(aiPrivacyLine(rep), { tone: 'muted' })];
   if (rep?.mode === 'ai+rules') {
-    const { reworded, readByAi, other } = aiRowsOf(rep, r.v6.requirements);
+    const { reworded, hinted, readByAi, other } = aiRowsOf(rep, r.v6.requirements);
     const added = readByAi.length + rep.addedRequirements.length;
-    blocks.push(p(`${plural(reworded.length, 'skill')} counted from your wording · ${plural(added, 'requirement')} the rules missed · ${plural(rep.rejectedClaims, 'AI claim')} thrown out (quote not in your resume)`, { tone: 'muted' }));
+    blocks.push(p(`${r.v6.computerScience ? `${plural(hinted.length, 'line')} that may show a skill you did not name` : `${plural(reworded.length, 'skill')} counted from your wording`} · ${plural(added, 'requirement')} the rules missed · ${plural(rep.rejectedClaims, 'AI claim')} thrown out (quote not in your resume)`, { tone: 'muted' }));
+    if (hinted.length) blocks.push(label('Lines that may show a skill you did not name (not counted)'), ...list(hinted.map((x) => x.label)));
     if (reworded.length) blocks.push(label('Counted from your wording (part credit until you name the skill)'), ...list(reworded.map((x) => `${x.label}: ${levelText(x)}. "${x.resumeQuote}"`)));
     if (readByAi.length) blocks.push(label('Requirements only the AI could read (now scored)'), ...list(readByAi.map((x) => `${x.label}: ${levelText(x)}${x.resumeQuote ? `. "${x.resumeQuote}"` : ''}`)));
     if (rep.addedRequirements.length) blocks.push(label('JD requirements the rules missed (now scored)'), ...list(rep.addedRequirements.map((x) => `${x.canonical} (${x.required === 'must' ? 'must-have' : 'preferred'}) "${x.jdQuote}"`)));
