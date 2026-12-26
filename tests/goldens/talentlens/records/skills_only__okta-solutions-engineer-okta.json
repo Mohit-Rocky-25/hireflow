@@ -1,7 +1,7 @@
 {
   "resumeId": "skills_only",
   "roleId": "okta-solutions-engineer-okta",
-  "score": 4,
+  "score": 5,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -52,16 +52,16 @@
         "AWS",
         "Machine Learning"
       ],
-      "beforeScore": 4,
-      "afterScore": 9,
+      "beforeScore": 5,
+      "afterScore": 10,
       "delta": 5
     },
     {
       "skills": [
         "Application Security"
       ],
-      "beforeScore": 9,
-      "afterScore": 9,
+      "beforeScore": 10,
+      "afterScore": 10,
       "delta": 0
     }
   ],

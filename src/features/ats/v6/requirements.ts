@@ -23,6 +23,7 @@ import { SHOWN_BY } from '../knowledge/taxonomy/engineeringPack';
 import { SKILL_BY_ID } from '../knowledge/taxonomy';
 import { NAMES_INSIDE } from '../knowledge/taxonomy/csSkillNames';
 import { askAbout } from './questions';
+import { postName } from './postNames';
 import { isCsPost, isCsSkill } from './csPost';
 import { LEARNING_LABEL, namedLevel } from './named';
 import type { EvidenceLevel, RequirementRow, ScoredTag, UseQuestion } from './types';
@@ -191,6 +192,12 @@ const plainName = (t: string) => t.toLowerCase().replace(/[^a-z0-9+#]+/g, '').re
  * skill list, but the post asked for Celery and SwiftUI: the wider row would count the same word twice.
  */
 function dropEchoes(rows: RequirementRow[]): void {
+  // "JWT authentication" names two entries of our list and one skill of the post: the better reading stays.
+  for (const r of [...rows]) {
+    if (r.skillIds.length !== 1) continue;
+    const same = rows.find((o) => o !== r && o.skillIds.length === 1 && o.jdQuote === r.jdQuote && o.label.toLowerCase() === r.label.toLowerCase());
+    if (same && LEVEL_RANK[same.level] >= LEVEL_RANK[r.level]) rows.splice(rows.indexOf(r), 1);
+  }
   const spans = new Map<string, Array<{ start: number; end: number; own: boolean }>>();
   const spansOf = (r: RequirementRow, id: string) => {
     const key = `${id}|${r.jdQuote}`;
@@ -266,8 +273,9 @@ export function buildRequirementRows(
         }
       }
     }
+    const name = cs && !isGroup ? postName(sr.skillId, sr.canonical, jdQuote) : sr.canonical;
     const lv = cs
-      ? namedLevel(ids, sr.canonical, mentionIndex, DONE_LINES.get(mentionIndex) ?? [], misspelledMentions(ids, sections).filter((m) => !isNotUsageOf(new Set(ids), m.line)))
+      ? namedLevel(ids, name, mentionIndex, DONE_LINES.get(mentionIndex) ?? [], misspelledMentions(ids, sections).filter((m) => !isNotUsageOf(new Set(ids), m.line)))
       : levelForSkill(sr, mentions, bareLines, resumeLines);
     let ask: UseQuestion | undefined;
     // Python under Skills and a project that trained a model: the line that shows it is quoted, and the person is asked.
@@ -317,7 +325,7 @@ export function buildRequirementRows(
       const degree = campusDegreeLine(sections);
       if (degree) Object.assign(lv, { level: 'listed' as const, quote: degree, unsure: true });
     }
-    const label = sr.satisfiedByCanonical && lv.level !== 'missing' ? sr.satisfiedByCanonical : sr.canonical;
+    const label = sr.satisfiedByCanonical && sr.satisfiedByCanonical !== sr.canonical && lv.level !== 'missing' ? sr.satisfiedByCanonical : name;
     rows.push({
       id: key,
       tag,

@@ -25,6 +25,8 @@ import {
   NOT_SCORED,
   FIX_RULE_LABEL,
   requiredShown,
+  requiredShownNote,
+  firstName,
 } from '../../v6/labels';
 import { CopyLine, RewriteCard } from '../RewriteCard';
 import { skillLine } from '../../v6/skillLine';
@@ -135,7 +137,7 @@ export const V6FitHeader: React.FC<BaseProps & { children?: React.ReactNode; tar
             <div className={s.inset}>
               <div className={s.eyebrow}>Required shown</div>
               <div className={`${s.figure} text-2xl mt-1`}>{req.total ? `${req.shown} / ${req.total}` : '—'}</div>
-              <div className={s.muted}>{report.counts.required.work + report.counts.required.project} in work or projects</div>
+              <div className={s.muted}>{requiredShownNote(report)}</div>
             </div>
             <div className={s.inset}>
               <div className={s.eyebrow}>Preferred shown</div>
@@ -214,7 +216,7 @@ export const V6EligibilityStrip: React.FC<BaseProps> = ({ report, variant }) => 
 };
 
 // ── Project Brief links (D6): open in a new tab so the report is never lost ──
-const briefHref = (label: string) => `/tools/build-briefs?skill=${encodeURIComponent(label)}`;
+const briefHref = (label: string) => `/tools/build-briefs?skill=${encodeURIComponent(firstName(label))}`;
 const needsProof = (level: string) => level !== 'work' && level !== 'project';
 
 const BriefLink: React.FC<{ label: string; className: string }> = ({ label, className }) => (
@@ -588,7 +590,7 @@ export const V6ChangesPanel: React.FC<BaseProps & { onShowAll?: (tab: 'skills' |
           )}
           {skillChanges.slice(0, MAX_SKILL_CHANGES).map((r) => {
             const example =
-              r.skillIds.map((id) => exampleFor.get(id)).find(Boolean) ?? skillLine(r.label);
+              r.skillIds.map((id) => exampleFor.get(id)).find(Boolean) ?? skillLine(r.label, report.computerScience);
             const notUsedYet = r.level === 'missing' || r.level === 'learning' || r.level === 'contradicted';
             return (
               <div key={r.id} className={`${s.inset} space-y-1.5`} data-testid="v6-change-skill">

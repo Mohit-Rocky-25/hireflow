@@ -1,7 +1,7 @@
 {
   "resumeId": "keyword_stuffed_1",
   "roleId": "okta-solutions-engineer-okta",
-  "score": 4,
+  "score": 5,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -57,24 +57,24 @@
       "skills": [
         "Machine Learning"
       ],
-      "beforeScore": 4,
-      "afterScore": 16,
-      "delta": 12
+      "beforeScore": 5,
+      "afterScore": 19,
+      "delta": 14
     },
     {
       "skills": [
         "System Design"
       ],
-      "beforeScore": 16,
-      "afterScore": 16,
+      "beforeScore": 19,
+      "afterScore": 19,
       "delta": 0
     },
     {
       "skills": [
         "Application Security"
       ],
-      "beforeScore": 16,
-      "afterScore": 16,
+      "beforeScore": 19,
+      "afterScore": 19,
       "delta": 0
     }
   ],

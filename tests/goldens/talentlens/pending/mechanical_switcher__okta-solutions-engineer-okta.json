@@ -1,7 +1,7 @@
 {
   "resumeId": "mechanical_switcher",
   "roleId": "okta-solutions-engineer-okta",
-  "score": 15,
+  "score": 18,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -59,24 +59,24 @@
       "skills": [
         "Machine Learning"
       ],
-      "beforeScore": 15,
-      "afterScore": 20,
+      "beforeScore": 18,
+      "afterScore": 23,
       "delta": 5
     },
     {
       "skills": [
         "System Design"
       ],
-      "beforeScore": 20,
-      "afterScore": 20,
+      "beforeScore": 23,
+      "afterScore": 23,
       "delta": 0
     },
     {
       "skills": [
         "Application Security"
       ],
-      "beforeScore": 20,
-      "afterScore": 20,
+      "beforeScore": 23,
+      "afterScore": 23,
       "delta": 0
     }
   ],

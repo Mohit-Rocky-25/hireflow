@@ -14,6 +14,8 @@ export const SUGGEST_PARAMS = {
   sameKindCredit: 0.5,
   /** Projects whose scores are this close are treated as equal. */
   tieWindow: 0.035,
+  /** Wider for students, who choose from the projects a beginner can finish, so classmates get different ones. */
+  tieWindowStudent: 0.1,
   /** Below these a suggestion is not shown at all. */
   minProjectNeeds: 0.12,
   minProjectScore: 0.2,

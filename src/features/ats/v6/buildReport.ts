@@ -7,17 +7,19 @@ import { PROFESSIONAL_SKILL_IDS } from '../knowledge/taxonomy/professionalSkills
 import type { ApplicationGuidance, AtsEngineResult, BulletAnalysis, JdAnalysis, ParsedSection, SkillResult } from '../engine/types';
 import { tagJdLines, jdCoverage, jdHasSections } from '../engine/jdTagger';
 import { extractEligibility, type EligibilityCheck } from '../engine/eligibilityExtractor';
-import { orderLearningByTag, reconcileLearning } from './learning';
+import { coverRows, orderLearningByTag, reconcileLearning } from './learning';
 import { V6_PARAMS, type V6Params } from './params';
 import { buildRequirementRows, doneLinesOf, indexResumeMentions, PLACE_OF, resumeSkillProfile } from './requirements';
 import { withExperienceSections, readExperience } from './experience';
 import { readYearsAsk } from './yearsAsk';
 import { ADD_DATES, measureYears, workedIn, yearsCheck } from './yearsCheck';
 import { countedListedRows, countLevels, fitFromLevels, fitWithRange, gradeFor, listedAllowanceFor, paramsForRole, type ListedCap } from './score';
+import { SKILL_CARDS } from '../knowledge/cards';
 import { stepLevel } from './levels';
 import { isCsPost, isCsSkill } from './csPost';
 import { findUnrecognizedTerms, uncheckedAsks, unreadRequiredItems, unreadShare, type UnrecognizedTerm } from './unrecognized';
 import { skillLine } from './skillLine';
+import { renamed } from './postNames';
 import { rewriteWeakLines } from './rewrites';
 import { firstLook } from './firstLook';
 import { readPostTerms } from './postTerms';
@@ -257,10 +259,14 @@ function markExperience(rows: RequirementRow[], typeOfLine: ReadonlyMap<string, 
 }
 
 /** Example lines in the field's own terms, never "faster by [X%]". The same item object appears in more than one list. */
-function withOwnLines(l: AtsEngineResult['learningPath']): AtsEngineResult['learningPath'] {
+function withOwnLines(l: AtsEngineResult['learningPath'], rows: readonly RequirementRow[], computerScience: boolean): AtsEngineResult['learningPath'] {
+  const rowName = (id: string) => (computerScience ? rows.find((r) => r.skillIds.length === 1 && r.skillIds[0] === id)?.label : undefined);
   const known = new Map<unknown, (typeof l.items)[number]>();
   const own = (i: (typeof l.items)[number]) => {
-    if (!known.has(i)) known.set(i, { ...i, exampleBullet: skillLine(i.canonical) });
+    if (!known.has(i)) {
+      const item = renamed(i, i.canonical, rowName(i.skillId) ?? i.canonical);
+      known.set(i, { ...item, exampleBullet: SKILL_CARDS.get(i.skillId)?.line ?? skillLine(item.canonical, computerScience) });
+    }
     return known.get(i)!;
   };
   return { ...l, items: l.items.map(own), byStage: { foundation: l.byStage.foundation.map(own), core: l.byStage.core.map(own), differentiators: l.byStage.differentiators.map(own) } };
@@ -429,7 +435,7 @@ export function buildRoasterReportV6(given: BuildReportInput): RoasterReportV6 {
     fixFirst: orderFixFirst(rows, eligibility, checks, input.jd.jdKind ?? 'standard'),
     jdKind: input.jd.jdKind ?? 'standard',
     summary: withheld ? withheldReason : summaryLine(scoredRows),
-    learning: { ...withOwnLines(orderLearningByTag(reconcileLearning(input.learning, rows), rows)), rewrites: rewriteWeakLines(workLines, { jdText: input.jdText, skillResults: input.skillResults, headings: () => headingsOf(resumeLines), about: () => aboutPerson(resumeLines), resumeText: input.resumeText }) },
+    learning: { ...withOwnLines(orderLearningByTag(reconcileLearning(coverRows(input.learning, rows, input.skillResults, input.jd.roleTitle), rows), rows), rows, computerScience), rewrites: rewriteWeakLines(workLines, { computerScience, jdText: input.jdText, skillResults: input.skillResults, headings: () => headingsOf(resumeLines), about: () => aboutPerson(resumeLines), resumeText: input.resumeText }) },
     readMode: input.usedAi ? 'rules_plus_ai' : 'rules',
     jdCoverage: coverage,
     jdUnsectioned: unsectioned,

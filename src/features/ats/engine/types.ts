@@ -405,6 +405,8 @@ export interface LearningPathItem {
   stageOrder: number;
   required: 'must' | 'nice';
   status: 'missing' | 'weak';
+  /** The resume says it is being learned. */
+  inProgress?: boolean;
   weight: number;
   whyItMatters: string;
   orderRationale: string;

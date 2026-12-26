@@ -16,6 +16,8 @@ import type { OpportunityRecord } from '../suite/credentials/types';
 import openSourceData from '../../data/suite/open-source-projects.json';
 import briefSteps from '../../data/suite/project-briefs.steps.json';
 import { CERTIFICATE_SKILLS, COMMON_SKILLS, FIELD_BY_KIND, LANGUAGE_IDS, PROOF_BY_KIND, ROLE_FIELDS, SAME_KIND, SOFTWARE_KINDS, SUGGEST_PARAMS as P } from './params';
+import { WRITTEN_IN } from '../../config/impliedSkills';
+import { SKILL_CARDS } from '../ats/knowledge/cards';
 import { canon, careerStage, covers, industryOf, skillKind, skillName, skillsOf, stableNumber, wordsOf, workText, type CareerStage } from './jobText';
 
 export interface SuggestNeed {
@@ -61,7 +63,7 @@ export interface SuggestedCertificate { record: OpportunityRecord; reason: strin
 export interface SuggestedOpenSource { project: OpenSourceProject; reason: string; proves: string[]; youKnow: string[]; score: number }
 export interface SuggestedProgram { record: OpportunityRecord; reason: string }
 /** For work the project library does not cover: one sample of work built from the post itself. */
-export interface OwnProject { title: string; steps: string[] }
+export interface OwnProject { title: string; steps: string[]; /** Set when it comes from a skill card: why this one. */ reason?: string }
 
 export interface Suggestions {
   projects: SuggestedProject[];
@@ -82,7 +84,7 @@ const STEPS = briefSteps as Record<string, string[]>;
 /** Words like "error budget" or "scheduling" read as office skills in an engineering brief. */
 const OFFICE_KINDS = new Set(['business_ops', 'design_ux', 'core_engineering']);
 
-interface BriefFacts { brief: ProjectBrief; core: Set<string>; all: Set<string>; words: Map<string, number>; norm: number; titleWords: Set<string>; languages: string[] }
+interface BriefFacts { brief: ProjectBrief; core: Set<string>; all: Set<string>; words: Map<string, number>; norm: number; titleWords: Set<string>; languages: string[]; mainLanguages: string[] }
 
 let briefFacts: BriefFacts[] | null = null;
 let wordWeight: Map<string, number> = new Map();
@@ -92,6 +94,29 @@ function tally(words: string[]): Map<string, number> {
   const m = new Map<string, number>();
   for (const w of words) m.set(w, (m.get(w) ?? 0) + 1);
   return m;
+}
+
+/** The languages a set of skills is written in: Flutter is Dart even when the brief does not say so. */
+function languagesIn(ids: ReadonlySet<string>): string[] {
+  const out = new Set([...ids].filter((id) => LANGUAGE_IDS.has(id)));
+  for (const [language, tools] of Object.entries(WRITTEN_IN)) {
+    if (LANGUAGE_IDS.has(language) && !OPTIONAL_LANGUAGES.has(language) && tools.some((t) => ids.has(t))) out.add(language);
+  }
+  return [...out];
+}
+/** Every web project touches these, so using them does not make a project off-stack. */
+const OPTIONAL_LANGUAGES = new Set(['sql', 'html', 'css']);
+
+/** What the project is written in: the language its title names, or the first one in its tools. */
+function mainLanguagesOf(b: ProjectBrief): string[] {
+  const own = (xs: string[]) => languagesIn(skillsOf(xs)).filter((l) => !OPTIONAL_LANGUAGES.has(l));
+  const titled = own([b.title]);
+  if (titled.length > 0) return titled;
+  for (const t of b.techStack) {
+    const found = own([t]);
+    if (found.length > 0) return found;
+  }
+  return [];
 }
 
 function library(): BriefFacts[] {
@@ -104,7 +129,7 @@ function library(): BriefFacts[] {
     const core = clean(skillsOf(plain([...brief.techStack, brief.title, brief.domain])));
     const all = clean(new Set([...core, ...skillsOf(plain([...brief.coveredSkills, ...(brief.canonicalSkills ?? [])]))]));
     const text = [brief.title, brief.title, brief.domain, brief.summary, brief.problemStatement, ...brief.coveredSkills, ...brief.techStack, brief.realWorldAnchor?.system, ...(STEPS[brief.id] ?? [])].filter(Boolean).join(' ');
-    return { brief, core, all, tf: tally(wordsOf(text)), titleWords: new Set(wordsOf(brief.title)), languages: [...core].filter((id) => LANGUAGE_IDS.has(id)) };
+    return { brief, core, all, tf: tally(wordsOf(text)), titleWords: new Set(wordsOf(brief.title)), languages: languagesIn(core), mainLanguages: mainLanguagesOf(brief) };
   });
   const n = raw.length;
   const df = new Map<string, number>();
@@ -176,15 +201,18 @@ function read(input: SuggestInput): Reading {
   const tf = tally(wordsOf([input.roleTitle, input.roleTitle, work, ...input.needs.map((n) => `${n.label} ${n.quote}`)].join(' ')));
   const jobWords = new Map([...tf].filter(([w]) => wordWeight.has(w)).map(([w, c]) => [w, (1 + Math.log(c)) * wordWeight.get(w)!]));
   const lines = input.resumeText.split(/\r?\n/).filter((l) => l.trim());
+  const notYet = new Set(needs.filter((n) => n.level === 'learning' || n.level === 'contradicted').flatMap((n) => n.ids));
   return {
     needs,
     full: top.reduce((a, b) => a + b, 0) || 1,
     jobWords,
     jobNorm: Math.hypot(...jobWords.values()) || 1,
     jobSkills: new Set([...needs.flatMap((n) => n.ids), ...skillsOf(work.split('\n'))]),
-    known: skillsOf(lines),
+    // Named while being learned is not known yet: "Builds on your Kafka" would be wrong.
+    known: new Set([...skillsOf(lines)].filter((id) => !notYet.has(id))),
     shownWords: lines.map((l) => new Set(wordsOf(l))).filter((s) => s.size >= 2),
-    stage: careerStage(input.resumeText, input.year),
+    // Two years on a building site do not make someone experienced for a Java post.
+    stage: input.needs.length > 0 && !input.needs.some((n) => n.level === 'work') ? 'student' : careerStage(input.resumeText, input.year),
     industry: industryOf(`${input.roleTitle}\n${work}`, input.about),
     person: input.resumeText.toLowerCase().replace(/\s+/g, ' ').trim(),
     role: fieldFor(input.roleTitle, needs),
@@ -254,17 +282,17 @@ function scoreProjects(r: Reading): Scored[] {
     if (r.stage === 'student' && f.brief.difficulty === 'advanced') total *= 0.85;
     // Exam practice labs prove less than a project; the exam itself is suggested as a certificate.
     const lab = f.brief.id.startsWith('cert-');
-    if (lab) { if (!r.role) continue; total *= 0.5; }
+    if (lab) { if (!r.role || r.stage === 'student') continue; total *= 0.5; }
     if (r.industry?.tracks?.includes(f.brief.track ?? '')) total += 0.05;
     // A language that neither the person knows nor the post asks for makes a project unrealistic.
     // Evaluation of 25 Dec 2026: a Go reverse proxy for a Windows admin, Rust and Go builds for a C++ role. When the
     // post names a language, a project must use one of the post's languages. When it names none, a project in a
     // language the person does not know only ranks lower.
     if (f.languages.length) {
-      const postLanguages = [...r.jobSkills].filter((id) => LANGUAGE_IDS.has(id));
+      const postLanguages = languagesIn(r.jobSkills).filter((id) => !OPTIONAL_LANGUAGES.has(id));
       if (postLanguages.length > 0) {
         // The post's own languages decide; one the person knows from elsewhere is still off-stack here.
-        if (!f.languages.some((l) => r.jobSkills.has(l))) continue;
+        if (f.mainLanguages.length > 0 && !f.mainLanguages.some((l) => postLanguages.includes(l))) continue;
         // A language the post lists only as a plus ranks below one it requires.
         const required = new Set(r.needs.filter((n) => n.tag === 'required').flatMap((n) => n.ids).filter((id) => LANGUAGE_IDS.has(id)));
         if (required.size && !f.languages.some((l) => required.has(l))) total *= 0.5;
@@ -273,6 +301,8 @@ function scoreProjects(r: Reading): Scored[] {
     // Already on the resume: a project whose title words are nearly all in one resume line.
     const size = f.titleWords.size;
     if (size && r.shownWords.some((line) => [...f.titleWords].filter((w) => line.has(w)).length / size >= 0.6)) total *= 0.45;
+    // A first job seeker cannot finish these, and an unfinished project proves nothing (26 Dec 2026).
+    if (r.stage === 'student' && f.brief.difficulty === 'advanced') continue;
     const near = needs < P.minProjectNeeds || lab;
     if (total >= (!r.role ? P.minProjectScoreOtherFields : near ? P.minNearbyScore : P.minProjectScore)) (near ? nearby : out).push({ f, hits, needs, job: sim / best, background, total });
   }
@@ -281,10 +311,10 @@ function scoreProjects(r: Reading): Scored[] {
 }
 
 /** The best by a measure; near-equals are settled per person, always the same way for the same resume. */
-function choose(pool: Scored[], measure: (s: Scored) => number, person: string): Scored | null {
+function choose(pool: Scored[], measure: (s: Scored) => number, person: string, window: number = P.tieWindow): Scored | null {
   let best = -Infinity;
   for (const s of pool) best = Math.max(best, measure(s));
-  const equal = pool.filter((s) => measure(s) >= best - P.tieWindow);
+  const equal = pool.filter((s) => measure(s) >= best - window);
   return equal.sort((a, b) => stableNumber(person + a.f.brief.id) - stableNumber(person + b.f.brief.id))[0] ?? null;
 }
 
@@ -348,7 +378,7 @@ function pickProjects(r: Reading): { projects: SuggestedProject[]; more: Suggest
   const fresh = (s: Scored) => Math.min(1, s.hits.reduce((n, h) => n + (done.has(h.need) ? 0.25 : 1) * h.need.weight * h.credit, 0) / r.full);
   const apart = (s: Scored) => Math.max(0, ...used.map((u) => alike(u.f, s.f)));
   const take = (measure: (s: Scored) => number): Scored | null => {
-    const s = choose(pool.filter((x) => !used.includes(x)), (x) => measure(x) - 0.3 * apart(x), r.person);
+    const s = choose(pool.filter((x) => !used.includes(x)), (x) => measure(x) - 0.3 * apart(x), r.person, r.stage === 'student' ? P.tieWindowStudent : P.tieWindow);
     if (!s) return null;
     used.push(s);
     s.hits.forEach((h) => done.add(h.need));
@@ -424,9 +454,17 @@ function pickCertificates(r: Reading, input: SuggestInput): SuggestedCertificate
     const level = c.o.level ?? 'foundation';
     const fits = r.stage === 'experienced' ? (level === 'foundation' ? 0.45 : 1) : level === 'foundation' || level === 'associate' ? 1 : 0.4;
     const costly = r.stage !== 'experienced' && (c.o.flags ?? []).includes('high_cost');
+    // One narrow use of a skill (a healthcare imaging workshop for a data post) is not what the post asks for.
+    if (!named && level === 'specialty') return [];
     const field = !r.role ? 0.8 : r.role.fields.includes(c.o.category[0]) ? 1 : 0.5;
+    // The skill cards say, skill by skill, which certificate is worth taking and where none is (26 Dec 2026).
+    const verdictOf = (h: (typeof hits)[number]) => h.need.ids.map((id) => SKILL_CARDS.get(id)?.certificate).find((x) => x !== undefined);
+    const forRole = (roles?: string) => !roles || new RegExp(`\\b(?:${roles})`, 'i').test(input.roleTitle);
+    const advised = hits.some((h) => { const v = verdictOf(h); return v !== undefined && 'id' in v && v.id === c.o.id && forRole(v.roles) && !(r.stage === 'student' && level === 'professional'); });
+    // Not advised by a card: it must be about a skill that has no card yet, and be named after that skill.
+    if (!named && !advised && !hits.some((h) => verdictOf(h) === undefined && h.need.ids.some((id) => covers(c.core, id)))) return [];
     let score = 0.62 * need + 0.2 * Math.min(1, (dot / (all || 1)) * 6) + 0.18 * role;
-    score = score * field * (0.55 + 0.45 * fits) * (costly ? 0.75 : 1) + (named ? 0.6 : 0);
+    score = score * field * (0.55 + 0.45 * fits) * (costly ? 0.75 : 1) + (named ? 0.6 : 0) + (advised ? 0.2 : 0);
     if (score < P.minCertificate) return [];
     return [{ c, named, hits, score }];
   }).sort((a, b) => b.score - a.score || a.c.o.id.localeCompare(b.c.o.id));
@@ -456,6 +494,37 @@ function pickCertificates(r: Reading, input: SuggestInput): SuggestedCertificate
 
 let ossFacts: Array<{ p: OpenSourceProject; all: Set<string>; langs: Set<string>; words: Set<string> }> | null = null;
 
+/** Asked in interviews, not built: they never lead the list of things to make. */
+const THEORY = new Set(['tcp_ip', 'operating_systems', 'dbms_fundamentals', 'dsa', 'oop', 'design_patterns', 'communication_skills', 'git', 'github', 'jira']);
+
+/**
+ * For students and people early in their work: repositories the skill cards mark as a realistic first contribution, for
+ * what the post asks and the person already knows. Kafka's own source is not where a fresher starts.
+ */
+function firstRepositories(r: Reading): SuggestedOpenSource[] {
+  if (r.stage === 'experienced') return [];
+  const out: SuggestedOpenSource[] = [];
+  const first = (id: string) => SKILL_CARDS.has(id) && !SKILL_CARDS.get(id)!.openSource.later;
+  const knows = (n: Need) => n.ids.some((id) => r.known.has(id) && first(id));
+  // Reading and fixing code starts from what the person has used; interview subjects come last.
+  const rank = (n: Need) => (n.ids.every((id) => THEORY.has(id)) ? 0 : 4) + (isShown(n.level) && knows(n) ? 2 : 0) + (knows(n) ? 1 : 0);
+  const byWeight = [...r.needs].sort((a, b) => rank(b) - rank(a) || P.tag[b.tag] - P.tag[a.tag] || b.weight - a.weight);
+  for (const need of byWeight) {
+    if (out.length >= P.openSource) break;
+    if (need.ids.every((id) => THEORY.has(id) && id !== 'git' && id !== 'github')) continue;
+    const id = need.ids.find((x) => first(x) && r.known.has(x)) ?? need.ids.find(first);
+    if (!id) continue;
+    const repo = SKILL_CARDS.get(id)!.openSource;
+    if (out.some((o) => o.project.repo === repo.name)) continue;
+    const listed = OPEN_SOURCE.find((o) => o.repo === repo.name);
+    out.push({
+      project: listed ?? { id: `card-${id}`, repo: repo.name, name: repo.name.split('/')[1], what: repo.start.replace(/\.$/, ''), languages: [], skills: [skillName(id)], area: 'first', url: repo.url, guideUrl: repo.url, lastCommit: '', checkedOn: '' },
+      proves: [need.label], youKnow: r.known.has(id) ? [skillName(id)] : [], score: 1, reason: `A realistic first contribution, for ${need.label} in this post`,
+    });
+  }
+  return out;
+}
+
 function pickOpenSource(r: Reading): SuggestedOpenSource[] {
   ossFacts ??= OPEN_SOURCE.map((p) => ({ p, all: skillsOf(p.skills), langs: skillsOf(p.languages), words: new Set(wordsOf(`${p.name} ${p.what} ${p.skills.join(' ')}`)) }));
   const scored = ossFacts.flatMap((o) => {
@@ -483,10 +552,11 @@ function pickOpenSource(r: Reading): SuggestedOpenSource[] {
     }
     scored.sort((x, y) => y.score - x.score || x.o.p.id.localeCompare(y.o.p.id));
   }
-  const out: SuggestedOpenSource[] = [];
+  const out: SuggestedOpenSource[] = firstRepositories(r);
   const areas = new Set<string>();
   const pool = [...scored];
-  while (out.length < P.openSource && pool.length) {
+  // Two good first steps are enough; a student is not sent to a huge code base to fill a third place.
+  while ((r.stage === 'experienced' || out.length === 0) && out.length < P.openSource && pool.length) {
     const best = pool[0].score;
     const equal = pool.filter((x) => x.score >= best - P.tieWindow).sort((a, b) => stableNumber(r.person + a.o.p.id) - stableNumber(r.person + b.o.p.id));
     const s = equal[0];
@@ -541,6 +611,30 @@ function ownProjectFor(r: Reading, input: SuggestInput): OwnProject | null {
   return { title: `A small ${main.label} sample made for ${input.roleTitle || 'this job'}`, steps };
 }
 
+/**
+ * The project to start with, from the card of the biggest gap: the easy one for a student, the harder one for someone
+ * already working. The library's projects are bigger pieces of work.
+ */
+function cardProjectFor(r: Reading): OwnProject | null {
+  if (r.stage === 'experienced') return null;
+  const rank = (n: Need) => (n.tag === 'required' ? 4 : 0) + (n.level === 'learning' ? 3 : n.level === 'listed' ? 0 : 2);
+  const open = r.needs.filter((n) => !isShown(n.level) && !n.ids.every((id) => THEORY.has(id)));
+  const ready = (id: string) => SKILL_CARDS.get(id)!.learnFirst.every((x) => covers(r.known, x) || r.needs.some((n) => isShown(n.level) && n.ids.includes(x)));
+  const withCard = open.flatMap((need) => need.ids.filter((id) => SKILL_CARDS.has(id) && id !== 'communication_skills')
+    .slice(0, 1).map((id) => ({ need, id })))
+    .sort((a, b) => rank(b.need) - rank(a.need) || Number(ready(b.id)) - Number(ready(a.id)) || b.need.weight - a.need.weight);
+  const pick = withCard[0];
+  if (!pick) return null;
+  const c = SKILL_CARDS.get(pick.id)!;
+  const p = r.stage === 'student' ? c.easy : c.harder;
+  const rest = uniq(withCard.filter((x) => x !== pick).slice(0, 2).map((x) => x.need.label));
+  const steps = [p.make];
+  if (rest.length) steps.push(`Where it fits, use ${join(rest)} in it too, because this post asks for ${rest.length > 1 ? 'them' : 'it'}.`);
+  steps.push(`It is finished when: ${p.done}`);
+  steps.push(`Put the code online and link it on your resume. The Learning part has the steps, the line to add${r.stage === 'student' ? ' and a harder project for later' : ''}.`);
+  return { title: p.title, steps, reason: `Start here: it shows ${pick.need.label}, which this post asks for and your resume does not show yet` };
+}
+
 // ── All together ────────────────────────────────────────────
 
 export function suggestFor(input: SuggestInput): Suggestions {
@@ -550,7 +644,7 @@ export function suggestFor(input: SuggestInput): Suggestions {
   return {
     projects,
     moreProjects: more,
-    ownProject: projects.length < 2 ? ownProjectFor(r, input) : null,
+    ownProject: cardProjectFor(r) ?? (projects.length < 2 ? ownProjectFor(r, input) : null),
     certificates: pickCertificates(r, input),
     openSource: pickOpenSource(r),
     program: pickProgram(r),

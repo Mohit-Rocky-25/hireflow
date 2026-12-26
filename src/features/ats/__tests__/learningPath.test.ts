@@ -8,6 +8,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { runAtsEngine } from '../engine';
 import { generateLearningPath } from '../engine/learningPath';
+import { SKILL_CARDS } from '../knowledge/cards';
 import prerequisitesData from '../knowledge/prerequisites.json';
 
 const FIXTURES_DIR = path.resolve(__dirname, '../../../data/ats/fixtures');
@@ -124,7 +125,7 @@ describe('Stage 5 — Prerequisite-Ordered Learning Path & Bullet Rewrites', () 
   });
 
   // TEST 5: Verifies each skill has 1-sentence rationale, 3 concrete steps, example bullet, and evidence
-  it('Test 5: Each skill item has 3 concrete steps, recruiter evidence, and template bullet', () => {
+  it('Test 5: Each skill item has its concrete steps, recruiter evidence, and template bullet', () => {
     const res = runAtsEngine(reactFresherResume, fresherJd, { tier: 'top_product' });
     expect(res.success).toBe(true);
 
@@ -135,7 +136,8 @@ describe('Stage 5 — Prerequisite-Ordered Learning Path & Bullet Rewrites', () 
       for (const item of lp.items) {
         expect(item.whyItMatters.length).toBeGreaterThan(15);
         expect(item.orderRationale.length).toBeGreaterThan(10);
-        expect(item.steps).toHaveLength(3);
+        // A skill card adds "Go further" (harder project, certificate, open source) for a skill not used yet.
+        expect(item.steps).toHaveLength(item.steps.some((s) => s.title === 'Go further') ? 4 : 3);
         if (item.status === 'weak') {
           // Listed but never shown in work: the first job is to show existing experience, not to learn it.
           expect(item.whyItMatters).toMatch(/^You list /);
@@ -146,10 +148,11 @@ describe('Stage 5 — Prerequisite-Ordered Learning Path & Bullet Rewrites', () 
           expect(item.steps[0].title).toBe('Learn');
           expect(item.steps[1].title).toBe('Build proof');
         }
-        expect(item.steps[2].title).toBe('Add it to your resume');
+        expect(item.steps.at(-1)!.title).toBe('Add it to your resume');
         // Prerequisite notes name skills, never raw ids like "spring_boot".
         expect(item.orderRationale).not.toMatch(/[a-z]+_[a-z]+/);
-        expect(item.exampleBullet).toContain(item.canonical);
+        // A card's line may name the skill its own way ("REST endpoints" for RESTful APIs); it always says what was done.
+        if (!SKILL_CARDS.has(item.skillId)) expect(item.exampleBullet).toContain(item.canonical);
         // Blanks for what only the person knows, and never a percentage to fill in (owner decision, 24 Dec 2026).
         expect(item.exampleBullet).toMatch(/\[[^\]]+\]/);
         expect(item.exampleBullet).not.toMatch(/\[X%\]/);

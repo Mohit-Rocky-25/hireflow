@@ -189,7 +189,7 @@ export const LearningPathTab: React.FC<LearningPathTabProps> = ({ result }) => {
                                 ? 'bg-black text-danger border border-danger/60'
                                 : 'bg-black text-pale-yellow border border-pale-yellow/60'
                             }`}>
-                              {learnStatusText(item.status)}
+                              {learnStatusText(item.status, item.inProgress)}
                             </span>
                           </div>
                           <p className="text-xs text-silver truncate mt-0.5">

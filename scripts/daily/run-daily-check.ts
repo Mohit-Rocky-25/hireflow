@@ -19,6 +19,7 @@ import path from 'node:path';
 import { ALL_OPPORTUNITIES } from '../../src/features/suite/credentials/data/opportunitiesData';
 import { PLATFORM_FRESHER_PROGRAMS } from '../../src/careers-core/data/fresherPrograms';
 import { computeOpportunityWindows } from '../../src/features/suite/credentials/engine/timelineEngine';
+import { SKILL_CARDS } from '../../src/features/ats/knowledge/cards';
 import { DEFAULT_GEMINI_MODEL } from '../../src/server/ai/providers';
 import {
   dateLines,
@@ -93,6 +94,10 @@ for (const o of ALL_OPPORTUNITIES) {
 // Campus programs shown on company pages (careers-core, 60 programs): their cited source pages.
 for (const p of PLATFORM_FRESHER_PROGRAMS) {
   for (const src of p.provenance?.sources ?? []) addLink(src.url, `Company campus program: ${p.programName}`);
+}
+for (const card of SKILL_CARDS.values()) {
+  for (const s of card.steps) if (s.read) addLink(s.read.url, `Skill card: ${card.id}`);
+  addLink(card.openSource.url, `Skill card open source: ${card.id}`);
 }
 const BRIEFS_PATH = path.join(ROOT, 'src/data/suite/project-briefs.json');
 const BRIEFS_ONLY = process.argv.includes('--briefs-only');

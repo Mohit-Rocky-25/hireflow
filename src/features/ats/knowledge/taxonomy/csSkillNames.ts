@@ -50,6 +50,18 @@ export const CS_SKILL_NAMES: Readonly<Record<string, readonly string[]>> = {
 };
 
 /**
+ * Short names that are also ordinary words, written with a version number: "Go 1.22" can only be the language.
+ * Capitals are required, and "Swift 5-door" is a car.
+ */
+export const VERSIONED_NAMES: ReadonlyArray<{ id: string; re: RegExp }> = [
+  { id: 'go', re: /\bGo\s?(?:lang\s?)?\(?v?1\.\d{1,2}(?:\.\d+)?\b/g },
+  { id: 'c', re: /\bC(?:17|18|23)\b(?=\s*[,;/|)]|\s*$)/g },
+  { id: 'rust', re: /\bRust\s?\(?(?:v?1\.\d{1,2}\b|stable\b|20(?:18|21|24)\s+edition\b)/g },
+  { id: 'swift', re: /\bSwift\s?\(?[4-6](?:\.\d+)?\b(?!\s*-?\s*(?:door|seater))/g },
+  { id: 'r', re: /\bR\s?\(?[34]\.\d(?:\.\d+)?\b/g },
+];
+
+/**
  * A longer name read as one skill that plainly names another: "AWS Lambda" is serverless and it is AWS.
  * Only names that cannot mean anything else: "React Native" is not React, "Oracle Cloud" is not the Oracle database.
  */

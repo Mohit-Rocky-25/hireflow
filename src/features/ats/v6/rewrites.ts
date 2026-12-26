@@ -12,6 +12,8 @@ import { isAboutPerson, isBare, readBullet, type BulletProof } from './bulletPro
 import { fieldReader } from './fieldOfLine';
 import { DID_LEAD, HIDES_ACTION, PLAIN_RESULT, RESULT_LEAD, draftChanges, fillDraft, withAnswer, type DraftPart } from './joinAnswer';
 import { draftFor } from './lineDraft';
+import { scanSkillMentions } from '../engine/jdSpecification';
+import { isCsSkill } from './csPost';
 
 /** Enough to act on; the rest of the resume is not nagged about. */
 export const MAX_REWRITES = 6;
@@ -91,6 +93,8 @@ const once = <T>(make: () => T): (() => T) => {
 
 export interface RewriteContext {
   jdText: string;
+  /** The post is a computer science post. */
+  computerScience?: boolean;
   skillResults: SkillResult[];
   /** The job or project heading each line sits under. */
   headings?: () => ReadonlyMap<string, string>;
@@ -99,10 +103,20 @@ export interface RewriteContext {
   about?: () => string;
 }
 
+/** Whether a line opens with a technology, and whether that is all it says before its first pause. */
+function toolsFirst(line: string): 'only' | 'then more' | undefined {
+  const found = scanSkillMentions(line).filter((m) => isCsSkill(m.skill.id));
+  if (!found.some((m) => m.start === 0)) return undefined;
+  const pause = /[;.:]|,\s+(?=[a-z])|$/.exec(line)!.index;
+  let rest = line.slice(0, pause);
+  for (const m of [...found].sort((a, b) => b.start - a.start)) if (m.end <= pause) rest = rest.slice(0, m.start) + rest.slice(m.end);
+  return /[a-z]/i.test(rest.replace(/\b(?:and|with|plus|using)\b/gi, '')) ? 'then more' : 'only';
+}
+
 export function rewriteWeakLines(lines: readonly string[], context: RewriteContext): WeakBulletRewrite[] {
   // Read only when some line is weak.
   const headings = once(() => context.headings?.());
-  const reader = once(() => fieldReader({ resume: context.resumeText ?? lines.join('\n'), about: context.about?.(), role: context.jdText.split(/\r?\n/).slice(0, 2).join('\n') }));
+  const reader = once(() => fieldReader({ resume: context.resumeText ?? lines.join('\n'), about: context.about?.(), role: context.jdText.split(/\r?\n/).slice(0, 2).join('\n'), software: context.computerScience }));
   // The resume's own kind of work, from its headline and headings, for lines that do not say.
   const sector = once(() => {
     const f = reader()(context.about?.() ?? '');
@@ -128,7 +142,7 @@ export function rewriteWeakLines(lines: readonly string[], context: RewriteConte
       const field = reader()(line, headings()?.get(line));
       const part: AskPart = proof.bareNumber ? 'check' : partToAsk(proof, text);
       const order: DraftPart[] = [part, ...(isBare(line) ? ['scope', 'how', 'check', 'outcome'] : proof.shown.includes('how') ? ['check', 'outcome', 'scope', 'how'] : ['how', 'check', 'scope', 'outcome'])] as DraftPart[];
-      const draft = draftFor({ line, base: text, proof, field, order, sectorHint: sector() });
+      const draft = draftFor({ line, base: text, proof, field, order, sectorHint: sector(), opensWithTools: context.computerScience ? toolsFirst(text) : undefined });
       const issues = whatIsWrong(line, proof, part);
       const first0 = draft.slots[0];
       const ask = first0 ?? (proof.bareNumber
