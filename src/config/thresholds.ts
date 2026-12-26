@@ -123,10 +123,6 @@ export const PARSING_THRESHOLDS = {
   minLineYDeltaPt: 2.5,
   /** Horizontal space insertion factor (multiplied by glyph width / font size) */
   spaceGapWidthFactor: 0.25,
-  /** Minimum relative width of two-column gutter compared to page width */
-  columnGutterMinWidthRatio: 0.008,
-  /** Minimum page height share that column gutter must span */
-  columnGutterMinHeightShare: 0.15,
   /** Fraction of page height at top and bottom checked for repeating headers/footers */
   headerFooterMarginRatio: 0.06,
   /** Vertical alignment tolerance for repeating headers across pages in points */

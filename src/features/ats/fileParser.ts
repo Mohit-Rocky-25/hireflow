@@ -67,6 +67,7 @@ export function resolveV5CompatibleResumeText(
 }
 
 import { countWords } from '../../lib/wordCount';
+import { readingBlocks } from '../../lib/ats/pageLayout';
 import {
   MAX_EXTRACTED_TEXT_CHARS,
   MAX_FILE_SIZE_BYTES,
@@ -152,6 +153,7 @@ interface TextItemWithPos {
   x: number;
   y: number;
   width?: number;
+  fontSize: number;
 }
 
 /**
@@ -189,38 +191,10 @@ function assembleLinesFromItems(items: TextItemWithPos[]): string[] {
   return lines;
 }
 
-function assemblePdfPageLines(items: TextItemWithPos[], pageWidth: number, pageHeight: number): string[] {
-  if (items.length === 0) return [];
-  const midX = pageWidth * 0.5;
-  const leftMargin = pageWidth * 0.46; // spec-exempt: PDF column geometry
-  const rightMargin = pageWidth * 0.54; // spec-exempt: PDF column geometry
-
-  const leftColItems = items.filter(it => it.x < leftMargin);
-  const rightColItems = items.filter(it => it.x > rightMargin);
-  const bridgingItems = items.filter(it => it.x >= leftMargin && it.x <= rightMargin);
-
-  const isTwoColumn =
-    items.length >= 10 &&
-    leftColItems.length >= items.length * 0.25 &&
-    rightColItems.length >= items.length * 0.25 &&
-    bridgingItems.length <= items.length * 0.15;
-
-  if (isTwoColumn) {
-    const columnItems = items.filter(it => (it.x < leftMargin || it.x > rightMargin) && (it.width || 0) < pageWidth * 0.55);
-    const topColY = columnItems.length > 0 ? Math.max(...columnItems.map(it => it.y)) : pageHeight;
-
-    const headerItems = items.filter(it => it.y > topColY + 4 || (it.width || 0) >= pageWidth * 0.55);
-    const remainingItems = items.filter(it => !headerItems.includes(it));
-
-    const headerLines = assembleLinesFromItems(headerItems);
-    const col1Lines = assembleLinesFromItems(remainingItems.filter(it => it.x < midX));
-    const col2Lines = assembleLinesFromItems(remainingItems.filter(it => it.x >= midX));
-
-    return headerLines.length > 0
-      ? [...headerLines, '', ...col1Lines, '', ...col2Lines]
-      : [...col1Lines, '', ...col2Lines];
-  }
-  return assembleLinesFromItems(items);
+/** One page in reading order: columns one after the other, everything else row by row (see lib/ats/pageLayout.ts). */
+function assemblePdfPageLines(items: TextItemWithPos[]): string[] {
+  const placed = items.map((it) => ({ ...it, width: it.width ?? it.str.length * it.fontSize * 0.5 }));
+  return readingBlocks(placed).flatMap((block, i) => (i > 0 ? ['', ...assembleLinesFromItems(block)] : assembleLinesFromItems(block)));
 }
 
 /**
@@ -244,14 +218,13 @@ async function extractTextFromPdf(buffer: ArrayBuffer): Promise<{
   const pageTexts: string[] = [];
   const rawPageTexts: string[] = [];
   const removedHeadersFooters: Array<{ page: number; text: string; position: 'header' | 'footer' }> = [];
-  const rawPageItems: Array<{ pageNum: number; items: TextItemWithPos[]; pageWidth: number; pageHeight: number }> = [];
+  const rawPageItems: Array<{ pageNum: number; items: TextItemWithPos[]; pageHeight: number }> = [];
   let totalExtractedChars = 0;
 
   for (let pageNum = 1; pageNum <= pageCount; pageNum++) {
     const page = await pdf.getPage(pageNum);
     const viewport = page.getViewport({ scale: 1.0 });
     const textContent = await page.getTextContent();
-    const pageWidth = viewport.width || 612;
     const pageHeight = viewport.height || 792;
 
     const items: TextItemWithPos[] = [];
@@ -283,11 +256,12 @@ async function extractTextFromPdf(buffer: ArrayBuffer): Promise<{
           x: item.transform[4],
           y,
           width: 'width' in item ? (item.width as number) : undefined,
+          fontSize: Math.hypot(item.transform[0], item.transform[1]) || 9,
         });
       }
     }
-    rawPageItems.push({ pageNum, items, pageWidth, pageHeight });
-    rawPageTexts.push(assemblePdfPageLines(items, pageWidth, pageHeight).join('\n'));
+    rawPageItems.push({ pageNum, items, pageHeight });
+    rawPageTexts.push(assemblePdfPageLines(items).join('\n'));
   }
 
   // Detect repeated running headers/footers across multiple pages (top 7% or bottom 7% appearing on >= 2 pages)
@@ -331,9 +305,8 @@ async function extractTextFromPdf(buffer: ArrayBuffer): Promise<{
           return !isRepeated;
         })
       : p.items;
-    const { pageWidth, pageHeight } = p;
 
-    const pageLines = assemblePdfPageLines(items, pageWidth, pageHeight);
+    const pageLines = assemblePdfPageLines(items);
     pageTexts.push(pageLines.join('\n'));
   }
 
