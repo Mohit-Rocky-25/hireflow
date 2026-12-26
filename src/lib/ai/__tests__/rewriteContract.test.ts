@@ -89,6 +89,11 @@ describe('fact check: what real AI answers got wrong (26 Dec 2026)', () => {
     expect(checkVersion('Defined and implemented test automation', at('Define & implement test automation'))).toEqual([]);
     expect(rootOf('documentation')).toBe(rootOf('document'));
   });
+  it('drops a version that loses what the line was about', () => {
+    expect(passes('Worked as a Test Analyst', at('Test Analyst at Oracle, Hyderabad'))).toBe(false);
+    expect(passes('Conducted usability and user interface testing', at('Usability and User Interface Testing.'))).toBe(true);
+    expect(passes('Delivered DevOps readiness to the end customer', at('Readiness - Provide DevOps readiness to the end customer.'))).toBe(true);
+  });
   it('drops a version that only repeats the line', () => {
     const r = { role: '', asks: [], targets: [at('Used ADF & MVC architecture for building application.')] };
     const out = verifyRewrites({ lines: [{ id: 'L1', leave: false, a: 'Built the application using ADF and MVC architecture', b: 'Used ADF and MVC architecture for building the application', tip: '' }] }, r);

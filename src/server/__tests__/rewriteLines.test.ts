@@ -17,17 +17,17 @@ const recorder = (reply: (url: string) => Response) => {
 const GOOD = [{ id: 'L1', leave: false, a: 'Tracked defects using JIRA', b: 'Used JIRA to track defects', tip: '' }];
 
 describe('AI rewrites on the server', () => {
-  it('asks Gemma first, sends only the lines, and returns what passed the fact check', async () => {
+  it('asks Flash Lite first, sends only the lines, and returns what passed the fact check', async () => {
     const { sent, f } = recorder(() => answer([{ ...GOOD[0], b: 'Tracked 200 defects using JIRA and Selenium' }]));
     const out = await handleAiRequest(body, env, f);
     expect(sent).toHaveLength(1);
-    expect(sent[0].url).toContain('gemma-4-31b-it');
-    expect(out.body).toMatchObject({ available: true, model: 'gemma-4-31b-it', lines: [{ id: 'L1', versions: [{ text: 'Tracked defects using JIRA' }] }] });
+    expect(sent[0].url).toContain('gemini-3.5-flash-lite');
+    expect(out.body).toMatchObject({ available: true, model: 'gemini-3.5-flash-lite', lines: [{ id: 'L1', versions: [{ text: 'Tracked defects using JIRA' }] }] });
   });
   it('moves to the next writer when an answer adds facts, and says so when all do', async () => {
-    const { sent, f } = recorder((url) => (url.includes('groq') ? new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify({ lines: GOOD }) } }] })) : answer([{ id: 'L1', leave: false, a: 'Led QA for 10 apps', b: '', tip: '' }])));
-    expect((await handleAiRequest(body, env, f)).body).toMatchObject({ available: true, provider: 'groq' });
-    expect(sent.map((x) => /groq|gemma/.exec(x.url)![0])).toEqual(['gemma', 'groq']);
+    const { sent, f } = recorder((url) => (url.includes('gemini-3.1') ? answer(GOOD) : answer([{ id: 'L1', leave: false, a: 'Led QA for 10 apps', b: '', tip: '' }])));
+    expect((await handleAiRequest(body, env, f)).body).toMatchObject({ available: true, model: 'gemini-3.1-flash-lite' });
+    expect(sent.map((x) => /gemini-3\.\d/.exec(x.url)![0])).toEqual(['gemini-3.5', 'gemini-3.1']);
     const none = await handleAiRequest(body, { GEMINI_API_KEY: 'k' }, recorder(() => answer([{ id: 'L1', leave: false, a: 'Led QA for 10 apps', b: '', tip: '' }])).f);
     expect(none.body).toMatchObject({ available: false, reason: 'invalid_model_output' });
   });

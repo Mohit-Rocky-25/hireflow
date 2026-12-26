@@ -7,7 +7,7 @@
 // ============================================================
 
 export const REWRITE_TASK = 'rewrite_lines';
-export const REWRITE_PROMPT_VERSION = 'rewrite-lines-2';
+export const REWRITE_PROMPT_VERSION = 'rewrite-lines-3';
 
 export const REWRITE_LIMITS = {
   /** Lines one request may hold. */
@@ -78,7 +78,7 @@ export function buildRewritePrompt({ role, asks, targets }: RewriteRequest): str
     '5. If the line says helped, assisted, learned or not, keep that meaning.',
     '6. One sentence, at most 28 words, simple English, no brackets or blanks.',
     '7. Where the job spells the same thing another way (JS, JavaScript), use the job\'s spelling. Never mention something the job asks for that the line does not have.',
-    'If the text is not work a person did (a job title, a heading, what a company or product is), set leave to true and a, b and tip to "".',
+    'If the text is not work a person did, set leave to true and a, b and tip to "". That means a job title with or without the company ("Test Analyst at Oracle, Hyderabad", "Currently working as a Test Analyst"), a heading, or what a company or product is.',
     'tip: when the line says too little, one short question asking for the one detail that would help most and only this person knows. Do not name a tool, a number or a possible answer. Otherwise "".',
     `<<<JOB\nTitle: ${oneLine(role) || 'not given'}\nAsks for: ${asks.map(oneLine).join(', ') || 'not given'}\nJOB>>>`,
     `<<<RESUME\n${text.join('\n\n')}\nRESUME>>>`,
@@ -90,7 +90,7 @@ export function buildRewritePrompt({ role, asks, targets }: RewriteRequest): str
 
 /** Words that only join others. Words that widen a claim ("all", "every", "over", "only") are facts and are not here. */
 const JOINING = new Set(
-  `a an the and or but nor of on in to by at as is it its was were are be been so per via for off out up into onto from with within between across through during before after while when where which that this these those their them they there who whose what also both same such than then along about regarding using used use based including`.split(' ')
+  `a an the and or but nor of on in to by at as is it its was were are be been so per via for off out up into onto from with within between across through during before after while when where which that this these those their them they there who whose what also both same such than then along about regarding using used use based including involving`.split(' ')
 );
 /** Plain words that name nothing new about the work. */
 const PLAIN = new Set('project application app part feature module issue issues problem problems task tasks'.split(' '));
@@ -109,6 +109,8 @@ const SAME_ACTION: readonly string[][] = [
   ['installed', 'configured', 'set'],
   ['monitored', 'tracked', 'watched'],
   ['showed', 'displayed', 'presented'],
+  ['provided', 'gave', 'delivered'],
+  ['served', 'acted', 'worked'],
   ['connected', 'linked', 'integrated'],
   ['used', 'worked', 'applied', 'utilised'],
   ['fetched', 'retrieved', 'got', 'read', 'pulled'],
@@ -116,10 +118,10 @@ const SAME_ACTION: readonly string[][] = [
   ['explained', 'taught', 'trained', 'guided'],
 ];
 /** Honest action verbs a vague line ("worked on the login page") may be offered. The person is asked to confirm them. */
-const OFFERED = new Set('built developed created made wrote coded implemented tested checked fixed updated prepared performed ran gathered collected analysed reviewed handled maintained tracked documented used worked added followed served'.split(' '));
+const OFFERED = new Set('built developed created made wrote coded implemented tested checked fixed updated prepared performed ran gathered collected analysed reviewed handled maintained tracked documented used worked added followed served acted conducted'.split(' '));
 
 /** These carry an activity the line already names ("performed regression testing") and claim nothing more. */
-const CARRIERS = new Set('performed ran handled used worked followed served'.split(' '));
+const CARRIERS = new Set('performed conducted ran handled used worked followed served acted'.split(' '));
 
 const IRREGULAR: Record<string, string> = {
   wrote: 'write', written: 'write', built: 'build', made: 'make', ran: 'run', drew: 'draw', drawn: 'draw', taught: 'teach', led: 'lead', found: 'find', kept: 'keep',
@@ -175,19 +177,24 @@ const HELPED = /\b(?:help(?:ed|ing|s)?|assist\w*|support(?:ed|ing)|contribut\w*|
 const NEAR_THE_WORK = /\b(?:involv\w+|participat\w+|part\s+of|exposure\s+to|knowledge\s+of|familiar\s+with|work(?:ed|ing)\s+(?:on|under))\b/i;
 const SAYS_SO_TOO = /\b(?:involv\w+|participat\w+|joined|attended|part\s+of|work(?:ed|ing)|exposure|knowledge|familiar)\b/i;
 const LEARNING = /\b(?:learn\w*|stud(?:y|ied|ying)|train(?:ed|ing|ee)|course\w*|familiar\w*|exposure|knowledge|understand\w*)\b/i;
+/** Words a better line may drop. */
+const FILLER = /^(?:responsib\w+|involv\w+|experience\w*|able|currently|various|also|etc|work\w*|having|good|hands)$/;
 const NEGATIVE = /\b(?:not|never|no|without|cannot|yet)\b|n't\b/i;
 /** Ways to dress a line up. Allowed only when the person wrote them. */
 const isName = (raw: string, first: boolean): boolean => /[A-Z].*[A-Z]|[a-z][A-Z]|\d|[+#]/.test(raw) || (!first && /^[A-Z]/.test(raw));
 
 /** The tools and names a line holds. In A Line Written Like This, only marked names count. */
 function namesIn(line: string): string[] {
-  const raw = line.match(/[A-Za-z][A-Za-z0-9+#]*/g) ?? [];
+  const found = [...line.matchAll(/[A-Za-z][A-Za-z0-9+#]*/g)];
+  const raw = found.map((m) => m[0]);
+  // A word after "Readiness - " or a colon has a capital because it starts a phrase.
+  const starts = found.map((m) => /(?:^|[.:|]|\s[-–])\s*$/.test(line.slice(0, m.index)));
   const later = raw.slice(1).filter((w) => w.length > 3 && w !== w.toUpperCase());
   const capitals = later.filter((w) => /^[A-Z][a-z]+$/.test(w)).length;
   const titleCase = capitals >= 3 && capitals > later.length * 0.5;
   const shouting = line === line.toUpperCase();
   if (shouting) return [];
-  return raw.filter((w, i) => (titleCase ? /[A-Z].*[A-Z]|[a-z][A-Z]|[+#]/.test(w) : isName(w, i === 0)) && !JOINING.has(w.toLowerCase()));
+  return raw.filter((w, i) => (titleCase ? /[A-Z].*[A-Z]|[a-z][A-Z]|[+#]/.test(w) : isName(w, starts[i])) && !JOINING.has(w.toLowerCase()));
 }
 
 const listOf = (items: string[]): string => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`);
@@ -243,6 +250,11 @@ export function checkVersion(text: string, target: RewriteTarget): string[] | nu
   const kept = vocabulary(bare);
   const keptRoots = new Set([...kept].map(rootOf));
   if (namesIn(plainLine).some((n) => !kept.has(n.toLowerCase()) && !keptRoots.has(rootOf(n.toLowerCase())) && !(/^(?:used|worked|involved)$/i.test(n)))) return null;
+
+  // Most of what the line said is still there: "Worked as a Test Analyst" is not "Test Analyst at Oracle, Hyderabad".
+  const meaning = [...new Set(wordsOf(plainLine).filter((w) => w.length > 2 && !JOINING.has(w) && !FILLER.test(w)).map(rootOf))];
+  const lost = meaning.filter((x) => !keptRoots.has(x) && !SAME_ACTION.some((g) => g.some((v) => rootOf(v) === x)));
+  if (lost.length > 1 && lost.length > meaning.length * 0.3) return null;
 
   // What kind of claim it was stays the same.
   if (HELPED.test(line) && !HELPED.test(bare)) return null;

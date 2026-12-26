@@ -64,12 +64,13 @@ export const AI_PIPELINE = {
    */
   dailyLimits: { siteShare: 0.9, siteMin: 400, scans: 5, spareRewrites: 5, lines: 10 },
   /**
-   * Which model writes the rewrites, in this order (provider:model). Reading a resume needs Flash Lite's long context, so
-   * the writers are other models first and reading keeps its quota. Any other model that is set comes after these.
-   * AI_WRITER_ORDER replaces the list. Gemma's per-minute limit counts tokens, and a rewrite request is about a quarter
-   * of a reading, so it may be called more often for this.
+   * Which model writes the rewrites, in this order (provider:model). Flash Lite first: in the trial of 26 Dec 2026 it
+   * answered in 1 to 3 seconds, while Gemma 4 answered none of the 4 resumes it was given (Google's server failed each
+   * time). Any other model that is set comes after these. AI_WRITER_ORDER replaces the list.
+   * Gemma's per-minute limit counts tokens, and a rewrite request is about a quarter of a reading, so it may be called
+   * more often for this.
    */
-  writers: ['gemini:gemma-4-31b-it', 'groq:openai/gpt-oss-120b', 'gemini:gemma-4-26b-a4b-it', 'gemini:gemini-3.5-flash-lite'],
+  writers: ['gemini:gemini-3.5-flash-lite', 'gemini:gemini-3.1-flash-lite'],
   gemmaWritesPerMinute: 8,
   /** Rewrites load after the score is on screen, so they may take longer than a reading. */
   writeBudgetMs: 50_000,

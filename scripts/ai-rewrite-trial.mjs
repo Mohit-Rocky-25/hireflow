@@ -17,9 +17,9 @@ if (!file || !existsSync(file)) {
   process.exit(1);
 }
 const quick = process.argv.includes('--quick');
-const WRITERS = ['gemini:gemma-4-31b-it', 'gemini:gemma-4-26b-a4b-it', 'gemini:gemini-3.5-flash-lite', 'groq:openai/gpt-oss-120b'];
+const WRITERS = ['gemini:gemini-3.5-flash-lite', 'gemini:gemini-3.1-flash-lite', 'gemini:gemma-4-31b-it'];
 /** Seconds between two calls to one model, inside every free per-minute limit. */
-const GAP_MS = { gemini: 8_000, groq: 20_000 };
+const GAP_MS = { gemini: 6_000 };
 const outFile = file.replace(/\.json$/i, '') + '-results.json';
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
