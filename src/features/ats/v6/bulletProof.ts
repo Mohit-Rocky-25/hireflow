@@ -85,6 +85,17 @@ const saysLittle = (line: string): boolean => {
 /** "various UI improvements", "many features using latest technologies": it says there was more than one thing, and names none. */
 export const NAMES_NONE = /\b(?:various|many|several|multiple|different|all\s+kinds\s+of)\s+(?:[\w/-]+\s+){0,2}(?:improvements?|features?|tasks?|activit(?:y|ies)|modules?|functionalit(?:y|ies)|things|works?|projects?|technologies|tools|issues|changes|operations)\b|\b(?:latest|modern|new|cutting[\s-]edge)\s+technolog(?:y|ies)\b|\b(?:tasks?|work)\s+(?:as\s+)?(?:assigned|given|allotted)\b/i;
 
+const NEAR_WORK = /^[\s\-*•▪●◦·>–]*(?:i\s+)?(?:(?:was|am|have\s+been|been)\s+)?(?:actively\s+|closely\s+|mainly\s+|also\s+)?(?:responsible\s+for|worked\s+(?:closely\s+)?(?:on|with)|working\s+on|work\s+on|involved\s+(?:in|with)|engaged\s+in|participat(?:ed|ing)\s+in|(?:a\s+)?part\s+of|associated\s+with)\b/i;
+/** "Responsible for writing test cases", "Worked on building the login page": what was done comes right after. Being "involved in" it may be anyone's work. */
+const THEN_THE_ACT = /\b(?:responsible\s+for|work(?:ed|ing)?\s+on)\s+(?:the\s+)?(?:[a-z]+ly\s+)?(?!ensur|interact|coordinat|participat|assist|help|learn|support|work|involv|understand|gain|train(?:ing)\s+(?:on|in))[a-z]{2,}ing\s+(?!and\b|activit|work\b|team\b)\S+\s+\S+/i;
+/** The line puts the person near the work and never says what they did in it. */
+export const onlyNearWork = (line: string): boolean => NEAR_WORK.test(line) && !THEN_THE_ACT.test(line) && !readBullet(line).shown.includes('did');
+
+/** "Solved 420 problems on LeetCode", "Codeforces rating 1650": practice that is worth naming, not a project. */
+const PRACTICE_SITE = /\b(?:leet\s?code|code\s?forces|code\s?chef|hacker\s?rank|hacker\s?earth|geeks\s?for\s?geeks|gfg|at\s?coder|coding\s?ninjas|inter[vw]iew\s?bit)\b/i;
+const BUILT_FOR_IT = /\b(?:built|developed|created|designed|made|wrote|scrap\w+|clone|extension|bot|plugin|dashboard|tracker)\b/i;
+export const isCodingPractice = (line: string): boolean => PRACTICE_SITE.test(line) && !BUILT_FOR_IT.test(line);
+
 const READ = new Map<string, BulletProof>();
 const READ_MAX = 2000;
 const MAX_CHARS = 500;

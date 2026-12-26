@@ -201,14 +201,16 @@ export interface DirectMention {
   proof?: number;
   /** Someone else did it, or the candidate only watched: it counts as listed. */
   byOthers?: boolean;
+  /** Problems solved on LeetCode or a contest site: practice, so it counts as listed. */
+  practice?: boolean;
   /** "45 days training in Core Java": the title of a course, with nothing said about what was done. */
   courseTitle?: boolean;
   /** The line stands under "Learning" or "Want to learn". */
   learning?: boolean;
 }
 
-export function levelOfMention(m: Pick<DirectMention, 'section' | 'bareList' | 'claimOnly' | 'byOthers'>): EvidenceLevel {
-  return m.bareList || m.claimOnly || m.byOthers ? 'listed' : levelOfSection(m.section);
+export function levelOfMention(m: Pick<DirectMention, 'section' | 'bareList' | 'claimOnly' | 'byOthers' | 'practice'>): EvidenceLevel {
+  return m.practice || m.bareList || m.claimOnly || m.byOthers ? 'listed' : levelOfSection(m.section);
 }
 
 function normLine(text: string): string {

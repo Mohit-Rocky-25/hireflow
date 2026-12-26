@@ -227,7 +227,7 @@ test.describe('Phase 10.7 Workstream C: Live Production Build (dist/) Security &
         url: req.url(),
         resourceType: req.resourceType(),
         hasPostBody: postData.length > 0,
-        bodySnippet: postData.slice(0, 120),
+        bodySnippet: postData.slice(0, 20_000),
       });
     });
     page.on('websocket', (ws) => wsConnections.push(ws.url()));
@@ -347,10 +347,13 @@ Responsibilities:
       (r) =>
         r.url.includes(RESUME_SENTINEL) ||
         r.url.includes(JD_SENTINEL) ||
-        r.bodySnippet.includes(RESUME_SENTINEL) ||
-        r.bodySnippet.includes(JD_SENTINEL)
+        ((r.bodySnippet.includes(RESUME_SENTINEL) || r.bodySnippet.includes(JD_SENTINEL)) && !r.url.endsWith('/api/ats/extract'))
     );
     expect(sentinelLeaks).toEqual([]);
+    // Resume text goes to one place only, HireFlow's own AI reading, and never with contact details.
+    const readings = capturedRequests.filter((r) => r.url.endsWith('/api/ats/extract') && r.bodySnippet.includes('resumeText'));
+    expect(readings.length).toBeGreaterThan(0);
+    for (const r of capturedRequests) expect(r.bodySnippet).not.toMatch(/sentinel107@example\.com|9988776655/);
 
     // Log unique request destinations cleanly for audit output
     const uniqueDestinations = Array.from(new Set(capturedRequests.map((r) => `${r.method} ${new URL(r.url).origin}${new URL(r.url).pathname}`)));
@@ -445,14 +448,14 @@ Responsibilities:
     await dismissLoaderIfVisible(page);
 
     const pageText = await page.locator('body').innerText();
-    expect(pageText).toMatch(/Supabase RLS|Transient In-Memory/i);
+    expect(pageText).toMatch(/cleared when you close or reload the page/i);
     expect(pageText).not.toMatch(/\b(?:localStorage|IndexedDB|backups?)\s+(?:is|are)\s+encrypted\b/i);
     expect(pageText).not.toMatch(/\bencrypted\s+at\s+rest\b/i);
 
     // Export current session JSON via UI button
     const [sessionDownload] = await Promise.all([
       page.waitForEvent('download'),
-      page.getByRole('button', { name: /Export Session JSON/i }).click(),
+      page.getByRole('button', { name: /Export my data/i }).click(),
     ]);
     const downloadPath = await sessionDownload.path();
     expect(downloadPath).toBeTruthy();

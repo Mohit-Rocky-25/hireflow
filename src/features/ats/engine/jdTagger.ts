@@ -32,6 +32,10 @@ type SpecLine = NonNullable<JdAnalysis['specification']>[number];
 export const PLUS_LINE_REGEX =
   /\b(?:(?:is|are|will\s+be|would\s+be|be)\s+(?:a\s+|an\s+)?(?:big\s+|huge\s+|great\s+|strong\s+|definite\s+|nice\s+|real\s+)?(?:plus|advantage|bonus)|an?\s+(?:added\s+|additional\s+)?advantage|nice[\s-]*to[\s-]*have|good[\s-]*to[\s-]*have|(?:is\s+)?(?:desirable|preferable)|bonus\s+points?)\b/i;
 
+/** Says outright that the person has to have it. "Mandatory training" and "as required" say nothing about skills. */
+const MUST_LINE_REGEX =
+  /\b(?:is|are)\s+(?:a\s+)?(?:must|mandatory|compulsory)\b|\b(?:is|are)\s+a\s+must\b|\bmust[\s-]have\b|\b(?:candidate|you|applicants?)\s+must\s+(?:have|know|be\s+(?:proficient|strong|good|hands))\b|\((?:mandatory|must)\)|\bmandatory\s+skills?\b|\bhands[\s-]*on\s+(?:experience\s+)?(?:in|with)\b[^.]*\b(?:mandatory|must|required)\b/i;
+
 /** Hard conditions a screener checks before reading further (years, degree, CGPA, batch, ...). */
 export const ELIGIBILITY_LINE_REGEX =
   /\b(?:\d+\s*\+?\s*(?:-|to|–)?\s*\d*\s*(?:years?|yrs?)\b|cgpa|gpa|percentage|\d{2}\s*%\s*(?:aggregate|throughout|in)|backlogs?|arrears?|(?<!\b(?:spring|micro|sql|aws|azure|windows)[\s-])batch(?!\s*(?:files?|jobs?|process\w*|scripts?|scripting|apex|data|pipelines?|loads?|inference))|pass[\s-]*outs?|graduat(?:ing|ion)\s+(?:year|in)|b\.\s?tech|btech|b\.\s?e\.|m\.\s?tech|mtech|mca\b|bca\b|b\.\s?sc|m\.\s?sc|bachelor|master'?s|degree|relocat|work\s+authori[sz]ation|authori[sz]ed\s+to\s+work|visa|notice\s+period|licen[cs]e)/i;
@@ -65,6 +69,9 @@ export function tagJdLines(specification: JdAnalysis['specification']): TaggedLi
       // "Clear English communication; Telugu is a plus": the plus covers only its own clause, not the line.
       // A line that also says "must" ("Must have Java; Kotlin is a plus") keeps its must-have.
       tag = 'preferred';
+    } else if (tag === 'duties' && line.mappedSkillIds.length > 0 && MUST_LINE_REGEX.test(line.text)) {
+      // "Hands on in SAS, SQL is mandatory" is a must-have, whichever heading it stands under.
+      tag = 'required';
     }
     return {
       text: line.text,

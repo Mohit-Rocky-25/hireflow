@@ -62,7 +62,7 @@ export const SignInDialog: React.FC<SignInDialogProps> = ({ isOpen, onClose, ret
           >
             <div className="font-semibold flex items-center gap-1.5">
               <ShieldAlert className="w-4 h-4 text-warning-text shrink-0" />
-              <span>Supabase Cloud Authentication Not Configured</span>
+              <span>Sign-in is not available here</span>
             </div>
             <p className="text-warning-text/80 leading-relaxed">
               {configStatus.invalidReason ||

@@ -1,8 +1,8 @@
 {
   "resumeId": "inconsistent_dates",
   "roleId": "tcs-systems-engineer-fresher",
-  "score": 50,
-  "band": "Moderate",
+  "score": 40,
+  "band": "Developing",
   "perSkill": [
     {
       "id": "java",
@@ -52,8 +52,8 @@
       "skills": [
         "DSA"
       ],
-      "beforeScore": 50,
-      "afterScore": 70,
+      "beforeScore": 40,
+      "afterScore": 60,
       "delta": 20
     }
   ],

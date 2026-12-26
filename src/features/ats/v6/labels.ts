@@ -4,6 +4,7 @@
 // ============================================================
 
 import type { EligibilityKind, EvidenceLevel, Grade, RoasterReportV6, ScoredTag, RequirementRow } from './types';
+import { NEAR_WORK_CREDIT } from '../../../config/experienceRules';
 import { V6_PARAMS } from './params';
 
 export const LEVEL_LABEL: Record<EvidenceLevel, string> = {
@@ -28,9 +29,10 @@ const EXPERIENCE_LABEL: Partial<Record<NonNullable<RequirementRow['experience']>
   visit: 'Seen on a visit',
 };
 
-export function levelText(row: Pick<RequirementRow, 'level' | 'otherWords' | 'experience'>): string {
+export function levelText(row: Pick<RequirementRow, 'level' | 'otherWords' | 'experience' | 'nearWork'>): string {
   if (row.otherWords) return 'Shown in other words';
   const shown = row.level === 'work' || row.level === 'project';
+  if (shown && row.nearWork) return 'Named, not what you did';
   return (shown && row.experience && EXPERIENCE_LABEL[row.experience]) || LEVEL_LABEL[row.level];
 }
 
@@ -115,6 +117,7 @@ export function fitMethodLines(): string[] {
     'Each skill the job post asks for gets one evidence level, read from your resume and backed by a quoted line.',
     `Credit per level: used at work 1, used in a project ${p.thetaProjectThin} to ${p.thetaProjectDeep} depending on how much real work the project shows, only listed ${p.thetaListed}, learning ${p.thetaLearning}, not found or "not used" 0.`,
     `For posts open to freshers, projects earn ${p.fresher.thetaProjectThin} to ${p.fresher.thetaProjectDeep} and listed skills ${p.fresher.thetaListed}, because a fresher has projects, not jobs.`,
+    `A line that names a skill and not what you did with it ("Involved in …", "Worked on …") earns at most ${NEAR_WORK_CREDIT}. Problems solved on a practice site count as listed.`,
     'Trainee jobs, apprenticeships and articleships count like any job. Internships count fully for fresher posts and slightly less for others. Industrial training counts a little less than that, and courses, virtual internships and industrial visits count far less.',
     `Fit score = weighted average credit: Required ${pct(1 - p.wPreferred - p.wDuties)}, Preferred ${pct(p.wPreferred)}, Duties ${pct(p.wDuties)}. A group the post does not have is left out.`,
     `Grade: A from ${p.cutA}, B from ${p.cutB}, C from ${p.cutC}, otherwise D. Failing a stated eligibility condition makes it D. A gap in years makes it D only when it is large and certain; otherwise it is shown beside the score.`,

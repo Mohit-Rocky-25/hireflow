@@ -97,4 +97,16 @@ export const ALSO_WRITTEN: Readonly<Record<string, readonly string[]>> = {
   'UNIX/Linux': ['Unix', 'Linux', 'Ubuntu', 'Red Hat', 'RHEL', 'CentOS', 'Debian', 'Solaris', 'AIX', 'HP-UX'],
   'SAP ECC': ['SAP: ECC', 'ECC 6.0', 'ECC 5.0', 'ECC6', 'ECC6.0'],
   'Test Automation': ['Selenium', 'Selenium WebDriver', 'QTP', 'Appium', 'Katalon', 'Cypress', 'Playwright', 'TestComplete', 'Ranorex', 'Protractor', 'Robot Framework', 'TestNG'],
+  // What a kind of tool is, answered by naming one. Never the other way round: "a reverse proxy" does not name Nginx.
+  'Infrastructure as Code': ['Terraform', 'CloudFormation', 'Pulumi', 'Bicep', 'AWS CDK', 'OpenTofu'],
+  'Event Streaming': ['Kafka', 'Kinesis', 'Pulsar', 'Redpanda', 'Event Hubs'],
+  'Workflow Orchestration': ['Airflow', 'Prefect', 'Dagster', 'Luigi', 'Argo Workflows', 'Step Functions'],
+  'Reverse Proxy': ['Nginx', 'HAProxy', 'Traefik', 'Envoy'],
+  'Graph Database': ['Neo4j', 'Neptune', 'JanusGraph', 'ArangoDB', 'TigerGraph'],
+  'Time Series Database': ['TimescaleDB', 'InfluxDB', 'QuestDB'],
+  'Columnar Database': ['ClickHouse', 'Redshift', 'Vertica', 'BigQuery', 'DuckDB'],
+  'In-Memory Cache': ['Redis', 'Memcached', 'Hazelcast'],
+  'Key-Value Store': ['Redis', 'DynamoDB', 'RocksDB', 'LevelDB', 'etcd'],
+  'Smart Contracts': ['Solidity', 'Vyper'],
+  'Distributed Task Queue': ['Celery', 'Sidekiq', 'BullMQ'],
 };
