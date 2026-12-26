@@ -6,7 +6,7 @@
 // 4. Two kinds that fit equally give the sector's question, or the one that is true of every job.
 // ============================================================
 
-import { ANY_FIELD, FIELD_PROOF, type FieldProof } from '../../../config/fieldProof';
+import { ANY_FIELD, ANY_SOFTWARE, FIELD_PROOF, type FieldProof } from '../../../config/fieldProof';
 import type { Cue } from '../../../config/fieldProof/cue';
 import { wordStarts } from '../../../config/wordStarts';
 import { HIDES_ACTION } from './joinAnswer';
@@ -20,6 +20,8 @@ export interface AroundLine {
   about?: string;
   /** The first lines of the job post: where the person is going, so it says least. */
   role?: string;
+  /** A computer science post: examples come from that work, never from a building site or a village visit. */
+  software?: boolean;
 }
 
 const STRONG = 3;
@@ -92,7 +94,16 @@ function lineSays(line: string): { field: FieldProof; own: number }[] {
 }
 
 /** Reads the fields of many lines of one resume; what the resume says is worked out once per field. */
-export function fieldReader({ resume = '', about = '', role = '' }: Omit<AroundLine, 'heading'> = {}): (line: string, heading?: string) => FieldProof {
+export function fieldReader(around: Omit<AroundLine, 'heading'> = {}): (line: string, heading?: string) => FieldProof {
+  const read = readerFor(around);
+  if (!around.software) return read;
+  return (line, heading) => {
+    const field = read(line, heading);
+    return SOFTWARE_SECTORS.has(field.sector) || field.sector === 'design_media' ? field : ANY_SOFTWARE;
+  };
+}
+
+function readerFor({ resume = '', about = '', role = '' }: Omit<AroundLine, 'heading'>): (line: string, heading?: string) => FieldProof {
   const text = resume.slice(0, MAX_CONTEXT);
   // Worked out only when a line needs it: most resumes have few weak lines.
   let resumeTitles = NO_TITLES;

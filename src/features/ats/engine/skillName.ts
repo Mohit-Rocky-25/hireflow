@@ -3,6 +3,7 @@
 // "Operating System", "CI-CD" and "JUnit5" are read the same way everywhere.
 //   separators   "Machine Learning", "Machine-Learning", "MachineLearning"; "CI/CD", "CI-CD", "CI CD"
 //   one or many  "Data Structures" and "Data Structure", "LLMs" and "LLM"
+//   capitals     "FastAPI", "Fast API"; "BigQuery", "Big Query"
 //   versions     "JUnit5", "Angular17", "Python3.11"
 // Only the writing is loose. A different word is never the same skill: that needs its own name in the taxonomy.
 // ============================================================
@@ -17,6 +18,16 @@ const PLURAL_MIN = 4;
 const VERSION_MIN = 4;
 
 const VERSION = '(?:\\d{1,2}(?:\\.\\d+)*)?';
+
+/** Written as two words these are ordinary English ("in design", "test flight"). */
+const NEVER_APART = new Set(['InDesign', 'InVision', 'OneLake', 'TestFlight', 'LabWare', 'DataHub', 'DataStage', 'StateFlow', 'SharedFlow', 'AppScan', 'JavaScript']);
+const APART_MIN = 6;
+/** "FastAPI" -> Fast, API: a name whose capitals show where it may be split. */
+function humps(name: string): string[] | null {
+  if (name.length < APART_MIN || NEVER_APART.has(name) || !/^(?:[A-Z][a-z]+)(?:[A-Z][a-z]+|[A-Z]{2,})+$/.test(name)) return null;
+  const parts = name.match(/[A-Z][a-z]+|[A-Z]{2,}/g)!;
+  return parts.length > 1 && parts.every((x) => x.length > 1) ? parts : null;
+}
 
 function lastWord(word: string, manyWords: boolean): string {
   // LLMs, ANNs, APIs: a short form with a small s.
@@ -41,6 +52,8 @@ export function nameSource(name: string): string {
     const gap = joined ? '[\\s-]{0,2}' : '(?:\\s?-\\s?|\\s{1,2})';
     return [...words.slice(0, -1).map(escapeRegex), lastWord(words[words.length - 1], true)].join(gap);
   }
+  const parts = humps(name);
+  if (parts) return `${parts.slice(0, -1).map(escapeRegex).join('[\\s-]?')}[\\s-]?${lastWord(parts[parts.length - 1], false)}${VERSION}`;
   if (/^[A-Za-z]+$/.test(name) && name.length >= VERSION_MIN) return `${lastWord(name, false)}${VERSION}`;
   return lastWord(name, false);
 }
@@ -51,6 +64,8 @@ export const nameRegex = (name: string, flags: string): RegExp =>
 
 /** Lower-case pieces that must all be in a line for the name to be there: a cheap first check. */
 export function namePieces(name: string): string[] {
+  const apart = humps(name);
+  if (apart) return apart.map((p) => p.toLowerCase());
   const parts = name.toLowerCase().trim().split(/[\s/-]+/).filter(Boolean);
   return parts.length ? parts.map((p) => (p.length > 3 ? p.replace(/s$/, '') : p)) : [name.toLowerCase()];
 }

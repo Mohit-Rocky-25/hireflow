@@ -10,6 +10,7 @@ export const LEVEL_LABEL: Record<EvidenceLevel, string> = {
   work: 'Used at work',
   project: 'Used in a project',
   listed: 'Only listed',
+  learning: 'Learning',
   missing: 'Not found',
   contradicted: 'Says not used',
 };
@@ -37,8 +38,9 @@ export const LEVEL_HINT: Record<EvidenceLevel, string> = {
   work: 'A job or internship bullet shows you using it.',
   project: 'A project bullet shows you using it.',
   listed: 'Named in your skills or summary, but no bullet shows you using it.',
+  learning: 'Your resume says you are learning it. That earns a small part of the points.',
   missing: 'HireFlow found no line in your resume that shows it.',
-  contradicted: 'Your resume says you are still learning it or have not used it.',
+  contradicted: 'Your resume says you have not used it.',
 };
 
 export const TAG_LABEL: Record<ScoredTag, string> = {
@@ -73,7 +75,7 @@ export const ELIGIBILITY_LABEL: Record<EligibilityKind, string> = {
 
 export const ELIGIBILITY_STATUS_LABEL = { pass: 'Meets', check: 'Check', fail: 'Does not meet' } as const;
 
-export const LEVEL_ORDER: EvidenceLevel[] = ['work', 'project', 'listed', 'missing', 'contradicted'];
+export const LEVEL_ORDER: EvidenceLevel[] = ['work', 'project', 'listed', 'learning', 'missing', 'contradicted'];
 export const TAG_ORDER: ScoredTag[] = ['required', 'preferred', 'duties'];
 
 export const FIT_SCORE_NAME = 'Fit score';
@@ -111,12 +113,12 @@ export function fitMethodLines(): string[] {
   const pct = (n: number) => `${Math.round(n * 100)}%`;
   return [
     'Each skill the job post asks for gets one evidence level, read from your resume and backed by a quoted line.',
-    `Credit per level: used at work 1, used in a project ${p.thetaProjectThin} to ${p.thetaProjectDeep} depending on how much real work the project shows, only listed ${p.thetaListed}, not found or "not used" 0.`,
+    `Credit per level: used at work 1, used in a project ${p.thetaProjectThin} to ${p.thetaProjectDeep} depending on how much real work the project shows, only listed ${p.thetaListed}, learning ${p.thetaLearning}, not found or "not used" 0.`,
     `For posts open to freshers, projects earn ${p.fresher.thetaProjectThin} to ${p.fresher.thetaProjectDeep} and listed skills ${p.fresher.thetaListed}, because a fresher has projects, not jobs.`,
     'Trainee jobs, apprenticeships and articleships count like any job. Internships count fully for fresher posts and slightly less for others. Industrial training counts a little less than that, and courses, virtual internships and industrial visits count far less.',
     `Fit score = weighted average credit: Required ${pct(1 - p.wPreferred - p.wDuties)}, Preferred ${pct(p.wPreferred)}, Duties ${pct(p.wDuties)}. A group the post does not have is left out.`,
     `Grade: A from ${p.cutA}, B from ${p.cutB}, C from ${p.cutC}, otherwise D. Failing a stated eligibility condition makes it D. A gap in years makes it D only when it is large and certain; otherwise it is shown beside the score.`,
-    'When a line shows a skill without naming it, HireFlow asks you to confirm. The range shows the score if those readings were one level lower or higher.',
+    'On a computer science post a skill counts only when your resume names it, in any common spelling. On other posts HireFlow asks you to confirm a line that shows a skill without naming it. The range shows the score if the less certain readings were one level lower or higher.',
     'Resume quality score is separate: a weighted average in which what your lines say counts most, then projects and skills, then headings, layout and length. Numbers help but are never required. It never changes the Fit score.',
   ];
 }
@@ -128,7 +130,7 @@ export const QUALITY_FIX: Record<import('./types').QualityCheck['id'], { action:
   extractable: { action: 'Write experience as one bullet per line so it can be read line by line.', examplesLabel: 'Example' },
   layout: { action: 'Use one column, no tables or text boxes, and export a text-based PDF.', examplesLabel: 'Example' },
   length: { action: 'Trim or expand to the suggested length; cut lines that do not support this job.', examplesLabel: 'Example' },
-  action_verbs: { action: 'Start each of these with what you did yourself: Checked, Drew, Built, Tested, Filed, Taught.', examplesLabel: 'Hides what you did' },
+  action_verbs: { action: 'Start each of these with what you did yourself: Built, Designed, Fixed, Tested, Wrote, Led.', examplesLabel: 'Hides what you did' },
   clear_bullets: { action: 'Add one thing only you know: the tool or method, the size or place, the standard or check, or what came of it. No percentage is needed.', examplesLabel: 'Says too little' },
   measured_results: { action: 'For two or three lines, add what came of it: how you checked it, who used it, what was handed over, or a number you measured. A percentage on its own earns nothing.', examplesLabel: 'No result or check yet' },
   project_substance: { action: 'For each project say what you did yourself, how, and how you checked it or what came of it. The problem behind it makes it stronger.', examplesLabel: 'Says the least' },
@@ -136,11 +138,23 @@ export const QUALITY_FIX: Record<import('./types').QualityCheck['id'], { action:
   boilerplate: { action: 'Delete these blocks; recruiters skip them and they push your projects down the page.', examplesLabel: 'Blocks to cut' },
 };
 
-/** Required items shown at any level above missing, out of all Required items. */
+/** Required items the resume shows or lists, out of all Required items. One being learned is counted beside them, not among them. */
 export function requiredShown(report: RoasterReportV6): { shown: number; total: number } {
   const c = report.counts.required;
   const total = LEVEL_ORDER.reduce((n, l) => n + c[l], 0);
   return { shown: c.work + c.project + c.listed, total };
+}
+
+/** How the advice for a line that may show an unnamed skill begins (csAi.ts). */
+export const MAY_SHOW = 'This line may show';
+
+/** "Burp Suite, Nmap, Metasploit" is one row; a search takes one name. */
+export const firstName = (label: string): string => label.split(', ')[0];
+
+/** The small print under "Required shown". */
+export function requiredShownNote(report: RoasterReportV6): string {
+  const c = report.counts.required;
+  return `${c.work + c.project} in work or projects${c.learning ? `, ${c.learning} more being learned` : ''}`;
 }
 
 /** The chip on each "Fix first" item. */

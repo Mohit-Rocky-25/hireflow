@@ -7,24 +7,28 @@ import { PROFESSIONAL_SKILL_IDS } from '../knowledge/taxonomy/professionalSkills
 import type { ApplicationGuidance, AtsEngineResult, BulletAnalysis, JdAnalysis, ParsedSection, SkillResult } from '../engine/types';
 import { tagJdLines, jdCoverage, jdHasSections } from '../engine/jdTagger';
 import { extractEligibility, type EligibilityCheck } from '../engine/eligibilityExtractor';
-import { orderLearningByTag, reconcileLearning } from './learning';
+import { coverRows, orderLearningByTag, reconcileLearning } from './learning';
 import { V6_PARAMS, type V6Params } from './params';
-import { buildRequirementRows, indexResumeMentions, resumeSkillProfile } from './requirements';
+import { buildRequirementRows, doneLinesOf, indexResumeMentions, PLACE_OF, resumeSkillProfile } from './requirements';
 import { withExperienceSections, readExperience } from './experience';
 import { readYearsAsk } from './yearsAsk';
 import { ADD_DATES, measureYears, workedIn, yearsCheck } from './yearsCheck';
 import { countedListedRows, countLevels, fitFromLevels, fitWithRange, gradeFor, listedAllowanceFor, paramsForRole, type ListedCap } from './score';
+import { SKILL_CARDS } from '../knowledge/cards';
 import { stepLevel } from './levels';
+import { isCsPost, isCsSkill } from './csPost';
 import { findUnrecognizedTerms, uncheckedAsks, unreadRequiredItems, unreadShare, type UnrecognizedTerm } from './unrecognized';
 import { skillLine } from './skillLine';
+import { renamed } from './postNames';
 import { rewriteWeakLines } from './rewrites';
 import { firstLook } from './firstLook';
 import { readPostTerms } from './postTerms';
 import { workBullets, aboutPerson, headingsOf } from './bulletProof';
-import { projectTexts, readResumeLines } from './lineContext';
+import { kindOfSection, projectTexts, readResumeLines } from './lineContext';
 import { qualityChecks, qualityScore } from './quality';
 import { readableSections } from './spelling';
-import { applyAiReading } from './aiRows';
+import { applyAiReading, type AiReadingInput } from './aiRows';
+import { applyCsAiReading } from './csAi';
 import { openQuestions, settleAnswers, type UseAnswers } from './questions';
 import { copiedResumeLines, withoutCopiedEvidence } from './copiedLines';
 import { quoteAppearsIn, type AiExtraction } from '../../../lib/ai/extractionContract';
@@ -113,6 +117,9 @@ export function orderFixFirst(
   const plainListed = listedOnly.filter(generic);
   if (plainListed.length === 1) add({ rule: 'use_it', text: `Add a bullet that uses ${plainListed[0].label}.`, rowId: plainListed[0].id });
   else if (plainListed.length > 1) add({ rule: 'use_it', text: `Add a work or project bullet that uses each of these: ${names(plainListed)}.`, rowId: plainListed[0].id });
+  // 3b. Required items still being learned: one small project turns them into proof.
+  const learningNow = required.filter((r) => r.level === 'learning');
+  if (learningNow.length > 0) add({ rule: 'build_it', text: `You are learning ${names(learningNow)}. Finish one small project that uses ${learningNow.length === 1 ? 'it' : 'them'} and add that line.`, rowId: learningNow[0].id });
   // 4. Missing Required items: say where to show it, or to build a small project that uses it.
   const missing = required.filter((r) => (r.level === 'missing' || r.level === 'contradicted') && r.advice.length === 0);
   if (missing.length === 1) add({ rule: 'build_it', text: `${missing[0].label} was not found in your resume. If you have used it, add a bullet that shows where; if not, plan a small project that uses it.`, rowId: missing[0].id });
@@ -177,6 +184,8 @@ export function withholdReason(x: {
   quotedRequired?: number;
   /** The AI read this resume and post well enough to judge them. */
   aiReadBoth?: boolean;
+  /** A CS post and a resume that each name enough CS skills: names are all this reading needs. */
+  namedBoth?: boolean;
   /** Mostly non-technical requirements, and few of them found by name. */
   namesOnlyMiss?: boolean;
   /** Short Required lines the rules could not read. */
@@ -194,7 +203,7 @@ export function withholdReason(x: {
   }
   // Unusual headings or paragraphs instead of bullets make a resume look hard to read, but when three or
   // more Required skills are backed by its own work or project lines, it plainly was read.
-  const plainlyRead = (x.aiReadBoth === true && x.requiredRowCount >= MIN_QUOTED_REQUIRED) || x.domainTier !== 'unsupported' && ((x.quotedRequired ?? 0) >= MIN_QUOTED_REQUIRED ||
+  const plainlyRead = x.namedBoth === true || (x.aiReadBoth === true && x.requiredRowCount >= MIN_QUOTED_REQUIRED) || x.domainTier !== 'unsupported' && ((x.quotedRequired ?? 0) >= MIN_QUOTED_REQUIRED ||
     ((x.quotedRequired ?? 0) >= 2 && (x.quotedRequired ?? 0) * 2 >= x.requiredRowCount));
   if (x.evidenceGuidance === 'Insufficient evidence to evaluate' && !plainlyRead) {
     return 'Not scored: HireFlow could not read enough of this post or resume to score the match honestly.';
@@ -231,8 +240,9 @@ function summaryLine(rows: RequirementRow[]): string {
   const shown = req.filter((r) => r.level === 'work' || r.level === 'project' || r.level === 'listed').length;
   const inWork = req.filter((r) => r.level === 'work' || r.level === 'project').length;
   const listed = req.filter((r) => r.level === 'listed').length;
-  const missing = req.length - shown;
-  return `Shows ${shown} of ${req.length} Required items, ${inWork} in work or projects; ${listed} only listed, ${missing} not found.`;
+  const learning = req.filter((r) => r.level === 'learning').length;
+  const missing = req.length - shown - learning;
+  return `Shows ${shown} of ${req.length} Required items, ${inWork} in work or projects; ${listed} only listed, ${learning ? `${learning} still being learned, ` : ''}${missing} not found.`;
 }
 
 /** Says which kind of experience backs each row, and holds its credit to what that kind can show. */
@@ -249,10 +259,14 @@ function markExperience(rows: RequirementRow[], typeOfLine: ReadonlyMap<string, 
 }
 
 /** Example lines in the field's own terms, never "faster by [X%]". The same item object appears in more than one list. */
-function withOwnLines(l: AtsEngineResult['learningPath']): AtsEngineResult['learningPath'] {
+function withOwnLines(l: AtsEngineResult['learningPath'], rows: readonly RequirementRow[], computerScience: boolean): AtsEngineResult['learningPath'] {
+  const rowName = (id: string) => (computerScience ? rows.find((r) => r.skillIds.length === 1 && r.skillIds[0] === id)?.label : undefined);
   const known = new Map<unknown, (typeof l.items)[number]>();
   const own = (i: (typeof l.items)[number]) => {
-    if (!known.has(i)) known.set(i, { ...i, exampleBullet: skillLine(i.canonical) });
+    if (!known.has(i)) {
+      const item = renamed(i, i.canonical, rowName(i.skillId) ?? i.canonical);
+      known.set(i, { ...item, exampleBullet: SKILL_CARDS.get(i.skillId)?.line ?? skillLine(item.canonical, computerScience) });
+    }
     return known.get(i)!;
   };
   return { ...l, items: l.items.map(own), byStage: { foundation: l.byStage.foundation.map(own), core: l.byStage.core.map(own), differentiators: l.byStage.differentiators.map(own) } };
@@ -266,17 +280,27 @@ export function buildRoasterReportV6(given: BuildReportInput): RoasterReportV6 {
   const lines = tagJdLines(input.jd.specification);
   const yearsReading = readYearsAsk(input.jdText, lines);
   const fresherRole = yearsReading.fresherRole;
-  const p = paramsForRole(input.params ?? V6_PARAMS, fresherRole);
+  const roleParams = paramsForRole(input.params ?? V6_PARAMS, fresherRole);
   const resumeLines = readResumeLines(input.sections ?? []);
   const experience = readExperience(resumeLines, input.today ?? new Date());
+  const mentionIndex = indexResumeMentions(input.sections ?? []);
   const profile = resumeSkillProfile(
-    indexResumeMentions(input.sections ?? []),
+    mentionIndex,
     input.skillResults.some((r) => PROFESSIONAL_SKILL_IDS.has(r.skillId))
   );
+  // Thirty skills listed and none of them used anywhere: naming more of them must not add up to a score.
+  const stuffed = profile.evidenced === 0 && profile.listedOnly >= roleParams.stuffedListMin;
+  const p: V6Params = stuffed ? { ...roleParams, thetaPastCap: 0 } : roleParams;
   const allowance = listedAllowanceFor(profile.evidenced, p, profile.listedOnly);
+  const askedIds = input.skillResults.flatMap((r) => [r.skillId, ...(r.orAlternatives ?? [])]);
+  const computerScience = isCsPost(askedIds, input.jd.roleTitle ?? '');
   const ruleRows = buildRequirementRows(input.skillResults, input.jd, lines, input.sections);
+  const readAi = (x: AiReadingInput) =>
+    computerScience
+      ? applyCsAiReading({ ...x, index: mentionIndex, doneLines: doneLinesOf(mentionIndex), resumeLines: resumeLines.map((l) => ({ line: l.line, section: l.kind === kindOfSection(l.section) ? l.section : PLACE_OF[l.kind] })) })
+      : applyAiReading(x);
   const read = input.aiExtraction
-    ? applyAiReading({ rows: ruleRows, reading: input.aiExtraction, lines, sections: input.sections, jd: input.jd, jdText: input.jdText, resumeText: input.resumeText })
+    ? readAi({ rows: ruleRows, reading: input.aiExtraction, lines, sections: input.sections, jd: input.jd, jdText: input.jdText, resumeText: input.resumeText })
     : ruleRows;
   const settled = settleAnswers(read, input.answers);
   // "2+ years of experience in site supervision" is answered by those years, so it is not asked a second time as a skill.
@@ -295,14 +319,14 @@ export function buildRoasterReportV6(given: BuildReportInput): RoasterReportV6 {
   const notEligible = eligibility.some((e) => e.status === 'fail');
   const scoredRows = rows.filter((r) => !r.notScored);
   const fitRange = { ...(fitWithRange(scoredRows, p, allowance) ?? { value: 0, low: 0, high: 0 }) };
-  // Listed rows past the allowance earn no credit: say so on the row.
+  // Listed rows past the allowance earn only a small part: say so on the row.
   const counted = countedListedRows(scoredRows, allowance, p);
   let uncounted = 0;
   scoredRows.forEach((r, i) => {
     if (r.level !== 'listed' || counted.has(i)) return;
     uncounted++;
     r.listedUncounted = true;
-    r.fix = `Only listed, and past the ${allowance} listed-only skill${allowance === 1 ? '' : 's'} that count${allowance === 1 ? 's' : ''} for this resume. Add one work or project bullet that shows where you used ${r.label}.`;
+    r.fix = `Only listed, and past the ${allowance} listed-only skill${allowance === 1 ? '' : 's'} that count${allowance === 1 ? 's' : ''} in full for this resume, so ${stuffed ? 'it earns nothing yet' : 'it earns a small part'}. Add one work or project bullet that shows where you used ${r.label}.`;
   });
   const listedCap: ListedCap = { evidenced: profile.evidenced, listedOnly: profile.listedOnly, allowance, uncounted };
   const unrecognized = findUnrecognizedTerms(lines, rows, input.resumeText);
@@ -345,11 +369,14 @@ export function buildRoasterReportV6(given: BuildReportInput): RoasterReportV6 {
     limits.push(
       `Your resume names ${listedCap.listedOnly} skills only in lists and shows ${listedCap.evidenced} in work or project lines, ` +
         (allowance === p.stuffedListAllowance
-          ? `so only one listed-only skill counts here until a bullet shows some of them. `
-          : `so only ${allowance} listed-only skills count here (${p.listedAllowanceBase}, plus ${p.listedAllowancePerEvidenced} for each skill a bullet shows). `) +
-        `${listedCap.uncounted} more count once a bullet shows where you used them.`
+          ? `so only one listed-only skill counts in full here until a bullet shows some of them. `
+          : `so only ${allowance} listed-only skills count in full here (${p.listedAllowanceBase}, plus ${p.listedAllowancePerEvidenced} for each skill a bullet shows). `) +
+        `${listedCap.uncounted} more ${stuffed ? 'count once a bullet shows where you used them' : 'earn a small part until a bullet shows where you used them'}.`
     );
   }
+  if (!computerScience && input.skillResults.length > 0) limits.push('This does not read as a computer science post. HireFlow is built for computer science jobs, so treat this score as a rough guide.');
+  const outsideCs = computerScience ? [...new Set(input.skillResults.filter((r) => ![r.skillId, ...(r.orAlternatives ?? [])].some((id) => isCsSkill(id) || PROFESSIONAL_SKILL_IDS.has(id))).map((r) => r.canonical))] : [];
+  if (outsideCs.length > 0) limits.push(`The post also names ${outsideCs.slice(0, 5).join(', ')}, outside computer science, so ${outsideCs.length === 1 ? 'it is' : 'they are'} not scored.`);
   if (unsectioned) limits.push('The post has no section headings, so every skill in it is treated as Required.');
   if (coverage.linesRead > 0 && coverage.linesTagged / coverage.linesRead < 0.8) {
     limits.push('HireFlow understood less than 80% of the post, so the score range may be wider than shown.');
@@ -381,6 +408,7 @@ export function buildRoasterReportV6(given: BuildReportInput): RoasterReportV6 {
     namesOnlyMiss: namesOnlyMiss(scoredRows),
     scoredRowCount: scoredRows.length,
     postWords: input.jdText.split(/\s+/).filter(Boolean).length,
+    namedBoth: computerScience && requiredRowCount >= MIN_QUOTED_REQUIRED && [...mentionIndex.keys()].filter(isCsSkill).length >= MIN_QUOTED_REQUIRED,
     aiReadBoth: aiReadBoth(input.aiExtraction, input.sections),
     quotedRequired: scoredRows.filter((r) => r.tag === 'required' && r.resumeQuote && (r.level === 'work' || r.level === 'project')).length,
   });
@@ -407,7 +435,7 @@ export function buildRoasterReportV6(given: BuildReportInput): RoasterReportV6 {
     fixFirst: orderFixFirst(rows, eligibility, checks, input.jd.jdKind ?? 'standard'),
     jdKind: input.jd.jdKind ?? 'standard',
     summary: withheld ? withheldReason : summaryLine(scoredRows),
-    learning: { ...withOwnLines(orderLearningByTag(reconcileLearning(input.learning, rows), rows)), rewrites: rewriteWeakLines(workLines, { jdText: input.jdText, skillResults: input.skillResults, headings: () => headingsOf(resumeLines), about: () => aboutPerson(resumeLines), resumeText: input.resumeText }) },
+    learning: { ...withOwnLines(orderLearningByTag(reconcileLearning(coverRows(input.learning, rows, input.skillResults, input.jd.roleTitle), rows), rows), rows, computerScience), rewrites: rewriteWeakLines(workLines, { computerScience, jdText: input.jdText, skillResults: input.skillResults, headings: () => headingsOf(resumeLines), about: () => aboutPerson(resumeLines), resumeText: input.resumeText }) },
     readMode: input.usedAi ? 'rules_plus_ai' : 'rules',
     jdCoverage: coverage,
     jdUnsectioned: unsectioned,
@@ -418,6 +446,7 @@ export function buildRoasterReportV6(given: BuildReportInput): RoasterReportV6 {
     questions,
     limits,
     firstLook: firstLook(resumeLines),
+    computerScience,
     postTerms: readPostTerms(input.jdText, input.resumeText ?? ''),
   };
 }
@@ -447,7 +476,7 @@ export function readinessFromV6(
   } as const;
   const status = byGrade[v6.fit.grade];
   const req = v6.requirements.filter((r) => r.tag === 'required');
-  const shown = req.filter((r) => r.level !== 'missing' && r.level !== 'contradicted').length;
+  const shown = req.filter((r) => r.level === 'work' || r.level === 'project' || r.level === 'listed').length;
   return {
     ...base,
     overallStatus: status,
@@ -457,7 +486,7 @@ export function readinessFromV6(
       score: v6.fit.value,
     })),
     missingCompetencies: v6.requirements
-      .filter((r) => r.tag === 'required' && (r.level === 'missing' || r.level === 'contradicted'))
+      .filter((r) => r.tag === 'required' && (r.level === 'missing' || r.level === 'learning' || r.level === 'contradicted'))
       .map((r) => r.label)
       .slice(0, 4),
     threeNextActions: v6.fixFirst.map((f) => f.text).slice(0, 3),

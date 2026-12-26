@@ -9,11 +9,12 @@ import { namePieces, nameRegex } from './skillName';
 import { ALL_TAXONOMY_SKILLS, SKILL_BY_ID, verifyAmbiguityGuard } from '../knowledge/taxonomy';
 import { EVERYDAY_NAMES } from '../../../config/everydayNames';
 import { PROFESSIONAL_SKILL_IDS } from '../knowledge/taxonomy/professionalSkills';
+import { VERSIONED_NAMES } from '../knowledge/taxonomy/csSkillNames';
 import { PRACTICE_PHRASES } from '../../../config/practicePhrases';
 import { SOFTWARE_ASKED, SOFTWARE_TOLD } from '../../../config/softwarePhrases';
 import { ENGINEERING_PHRASES, TOLD_ON_RESUMES } from '../../../config/engineeringPhrases';
 
-const ALL_PHRASES = [...PRACTICE_PHRASES.map((p) => ({ ...p, wide: false })), ...[...ENGINEERING_PHRASES, ...SOFTWARE_ASKED].map((p) => ({ ...p, wide: true }))];
+const ALL_PHRASES = [...VERSIONED_NAMES.map((p) => ({ ...p, wide: false })), ...PRACTICE_PHRASES.map((p) => ({ ...p, wide: false })), ...[...ENGINEERING_PHRASES, ...SOFTWARE_ASKED].map((p) => ({ ...p, wide: true }))];
 const RESUME_PHRASES = [...ALL_PHRASES, ...[...TOLD_ON_RESUMES, ...SOFTWARE_TOLD].map((p) => ({ ...p, wide: true }))];
 const PHRASE_STARTS = new Map(RESUME_PHRASES.map((p) => [p.re, patternStarts(p.re)]));
 import { canStart, patternStarts, wordStarts } from '../../../config/wordStarts';
@@ -41,7 +42,7 @@ const HEADER_PATTERNS: Array<{ kind: JdSectionKind; re: RegExp }> = [
   },
   {
     kind: 'nice',
-    re: /^(?:nice[\s-]*to[\s-]*have(?:s)?(?:\s+skills?)?|(?:will|would|it\s+will|it\s+would)\s+be\s+(?:a\s+)?(?:plus|advantage|an\s+advantage|great|beneficial)|(?:is\s+)?a\s+plus|good[\s-]*to[\s-]*have(?:s)?|preferred(?:\s+(?:qualifications?|skills?|experience))?|bonus(?:\s+points?)?|desired(?:\s+skills?)?|desirable|plus(?:es)?|additional\s+(?:skills?|qualifications?)|it\s+would\s+be\s+great\s+if)\b/i,
+    re: /^(?:nice[\s-]*to[\s-]*have(?:s)?(?:\s+skills?)?|(?:will|would|it\s+will|it\s+would)\s+be\s+(?:a\s+)?(?:plus|advantage|an\s+advantage|great|beneficial)|(?:is\s+)?a\s+plus|(?:an?\s+)?added\s+(?:advantages?|plus|skills?)|advantages?|brownie\s+points?|good[\s-]*to[\s-]*(?:have(?:s)?|know)|preferred(?:\s+(?:qualifications?|skills?|experience))?|bonus(?:\s+points?)?|desired(?:\s+skills?)?|desirable|plus(?:es)?|additional\s+(?:skills?|qualifications?)|it\s+would\s+be\s+great\s+if)\b/i,
   },
   {
     kind: 'requirements',

@@ -33,12 +33,12 @@ export function kindOfSection(section: string): LineKind {
 const LABEL_END = String.raw`(?=\s*(?:[:|]|\s[-\u2013\u2014]\s|$|\(|\d+\s*[:.)-]))`;
 /** "Tools: ...", "Skills", "Subjects done: ...", "Hobby: ...": what follows is a list, not work. */
 const LIST_LABEL = new RegExp(
-  String.raw`^(?:(?:my|key|other|extra|basic|technical|computer|software|programming|known|main|paper|course\s+and)\s+){0,3}(?:skills?(?:\s+(?:list|set))?|tools?|softwares?|languages?|technolog(?:y|ies)|computer|technical|stack|subjects?(?:\s+(?:done|studied|liked))?|interests?|hobb(?:y|ies)|certificates?(?:\s+and\s+\w+)?|certifications?|courses?|coursework|licen[cs]es?|activit(?:y|ies)|sports?|extra|other(?:\s+(?:things?|information))?|additional|personal|declaration|strengths?|education|stud(?:y|ies)|qualifications?|(?:things|tools|software)\s+i\s+(?:can\s+)?(?:use|know)|(?:what|why|how)\s+i\s+(?!did|made|built|do\b|have\s+(?:done|built|made))[^:|]{0,40}|career\s+(?:aim|goal|objective)|objective|aim|looking\s+for|applying\s+for|notes?\s+(?:for|to)\s+[^:|]{0,24})` + LABEL_END,
+  String.raw`^(?:(?:my|key|other|extra|basic|technical|computer|software|programming|known|main|paper|course\s+and)\s+){0,3}(?:skills?(?:\s+(?:list|set))?|tools?|softwares?|languages?|technolog(?:y|ies)|computer|technical|stack|subjects?(?:\s+(?:done|studied|liked))?|interests?|hobb(?:y|ies)|certificates?(?:\s+and\s+\w+)?|certifications?|courses?|coursework|licen[cs]es?|activit(?:y|ies)|sports?|clubs?|extra|other(?:\s+(?:things?|information))?|additional|personal|declaration|strengths?|education|stud(?:y|ies)|qualifications?|(?:things|tools|software)\s+i\s+(?:can\s+)?(?:use|know)|(?:what|why|how)\s+i\s+(?!did|made|built|do\b|have\s+(?:done|built|made))[^:|]{0,40}|career\s+(?:aim|goal|objective)|objective|aim|looking\s+for|applying\s+for|notes?\s+(?:for|to)\s+[^:|]{0,24})` + LABEL_END,
   'i'
 );
 /** "Final year project:", "Mini project - ...", "Sem 5 mini project:", "M.Tech thesis", "What I built at college". */
 const PROJECT_LABEL = new RegExp(
-  String.raw`^(?:(?:my|main|mini|major|minor|small|side|own|self|personal|course|college|academic|training|degree|diploma|summer|group|team|lab|semester|final|last|third|second|first|previous|other|[1-8](?:st|nd|rd|th)|year|sem(?:ester)?\s*\d|b\.?\s?tech|b\.?\s?e\.?|b\.?\s?sc|m\.?\s?tech|m\.?\s?sc|m\.?\s?e\.?|mca|bca|polytechnic)[\s-]+){0,5}(?:projects?(?:\s+(?:work|for\s+\w+|in\s+\w+(?:\s+\w+)?|of\s+\w+(?:\s+\w+)?))?|thesis|dissertation|own\s+work(?:\s+[^:|]{0,24})?|(?:what|things|stuff)\s+i(?:'ve|\s+have)?\s+(?:built|made)(?:\s+[^:|]{0,24})?)` + LABEL_END,
+  String.raw`^(?:(?:my|main|mini|major|minor|small|side|own|self|personal|practice|course|college|academic|training|degree|diploma|summer|group|team|lab|semester|final|last|third|second|first|previous|other|[1-8](?:st|nd|rd|th)|year|sem(?:ester)?\s*\d|b\.?\s?tech|b\.?\s?e\.?|b\.?\s?sc|m\.?\s?tech|m\.?\s?sc|m\.?\s?e\.?|mca|bca|polytechnic)[\s-]+){0,5}(?:projects?(?:\s+(?:work|for\s+\w+|in\s+\w+(?:\s+\w+)?|of\s+\w+(?:\s+\w+)?))?|thesis|dissertation|own\s+work(?:\s+[^:|]{0,24})?|(?:what|things|stuff)\s+i(?:'ve|\s+have)?\s+(?:built|made)(?:\s+[^:|]{0,24})?)` + LABEL_END,
   'i'
 );
 const YEAR_LABEL = /^(?:final|last|third|second|first|pre[\s-]?final|[1-8](?:st|nd|rd|th))[\s-](?:year|sem(?:ester)?)\s*[:|-]\s*\S/i;
@@ -55,6 +55,8 @@ const SPAN_OF_TIME =
 const DATED_SPAN = /\b(?:19|20)\d{2}\b[^,;]{0,20}\b(?:to|till|present|now|current|(?:19|20)\d{2})\b/i;
 /** "project php school site, ...", "Snow road status app, Flutter. Net was off for 9 days...": a project told in one line. */
 const PROJECT_IN_A_LINE = /^(?:(?:my\s+|own\s+)?project\s+\w|(?:[\w'&-]+\s+){1,5}(?:app|website|site|project|model|robot|bot|game|dashboard|predictor)\b(?=\s*[,.:]|\s+(?:for|with|to|of|in|on|using)\b))/i;
+/** "Research intern, IIT Kharagpur, summer 2025: wrote a simulator": an internship told in one line. */
+const INTERN_IN_A_LINE = /^(?:[\w-]+\s+){0,3}(?:intern|trainee|apprentice)\b,[^:]{3,80}\b(?:19|20)\d{2}\b\s*[:.]\s+\S/i;
 export const DEGREE =
   /\b(?:b\.?\s?tech|b\.?\s?e\b|m\.?\s?tech|bachelor|master\s+of|b\.?\s?sc|m\.?\s?sc|bca|mca|mba|b\.?\s?com|diploma|cgpa|sgpa|hsc|ssc|class\s+(?:10|12|x|xii)|10th|12th|percent(?:age)?\s+in|(?:state|central|cbse|icse|secondary|intermediate|hsc|ssc)\s+board|board\s+(?:exams?|of\s+(?:secondary|intermediate|technical|school)))\b/i;
 /** Wants, plans and introductions say nothing about what was done. */
@@ -63,7 +65,7 @@ const NOT_DONE =
 
 const PLAIN_VERBS =
   'built|made|wrote|drew|ran|found|led|took|kept|set|cut|gave|did|got|put|cast|taught|sent|held|broke|brought|chose|grew|swept|shot|bent|read|went|saw|sold|bought|fed|laid|won|wound|spun';
-const NOT_VERBS = 'embedded|advanced|applied|based|certified|limited|distributed|integrated|automated|unmanned|reinforced|prestressed|need|speed|feed|seed|shed|weed|related|united|interested|experienced|skilled|dedicated|motivated|detailed|hundred|coloured|finned|armoured|indeed|breed|exceed|proceed|succeed|expected|required|preferred|aided';
+const NOT_VERBS = 'oriented|embedded|advanced|applied|based|certified|limited|distributed|integrated|automated|unmanned|reinforced|prestressed|need|speed|feed|seed|shed|weed|related|united|interested|experienced|skilled|dedicated|motivated|detailed|hundred|coloured|finned|armoured|indeed|breed|exceed|proceed|succeed|expected|required|preferred|aided';
 export const PAST_ACTION = new RegExp(String.raw`\b(?:(?!(?:${NOT_VERBS})\b)[a-z]{2,}ed|${PLAIN_VERBS})\b`, 'i');
 const PRESENT_ACTION =
   /^(?:own|run|write|make|check|test|prepare|maintain|design|draw|program|read|take|do|keep|handle|update|install|repair|operate|calibrate|measure|inspect|monitor|build|review|plan|lead|link|release|set|train|teach|support|prove|issue|track|log|sample|tune|debug|develop|deploy|manage|daily|weekly)\b/i;
@@ -95,7 +97,7 @@ const MONTHS_SPAN = /\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*
 function looksLikeList(line: string): boolean {
   // "Installation and administration of Windows Server, DNS, DHCP, Linux" is work written as a noun.
   if (/\b(?:installation|configuration|administration|maintenance|testing|development|implementation|support|commissioning|calibration|preparation|operation)\s+(?:of|for)\b|^(?:working|worked|using|hands[\s-]on)\b/i.test(line)) return false;
-  const body = line.replace(/^[^:|]{1,30}[:|]/, '');
+  const body = line.replace(/^[^:|]{1,30}[:|]/, '').replace(/(\d),(?=\d{2,3}\b)/g, '$1');
   const parts = body.split(/[,|;/*\u2022]/).map((p) => p.trim()).filter(Boolean);
   if (parts.length === 2 && body.split(/\s+/).length <= 5) return true;
   if (parts.length < 3) return false;
@@ -110,7 +112,7 @@ const isShortHeading = (raw: string, line: string) =>
 const PLACE_OF_WORK = /\b(?:weeks?|months?|plant|factory|substation|site|workshop|depot|company|industry|training|works?|mill|refinery|laborator(?:y|ies))\b/i;
 
 /** Inside a job, "Project: Billing portal" is part of that job; only a student's own project is not. */
-const STUDENT_PROJECT = /^(?:my\s+)?(?:final|college|academic|course|degree|diploma|mini|semester|sem\b|b\.?\s?(?:tech|e|sc)\b|m\.?\s?(?:tech|e|sc)\b|mca|bca|thesis|dissertation|personal|own)/i;
+const STUDENT_PROJECT = /^(?:my\s+)?(?:final|college|academic|course|degree|diploma|mini|semester|sem\b|b\.?\s?(?:tech|e|sc)\b|m\.?\s?(?:tech|e|sc)\b|mca|bca|thesis|dissertation|personal|practice|own)/i;
 
 /** Under a project or a job, "Tools: Java" is its stack; "Interests: ..." and "Software: ..." are the resume's own lists. */
 const STACK_LABEL = /^(?:(?:my|key|used|development|working|operating)\s+)?(?:tools?|technolog(?:y|ies)|(?:tech(?:nology)?\s+)?stack|environment|languages?)\b/i;
@@ -149,7 +151,7 @@ function readLines(sections: ParsedSection[]): ReadLine[] {
       if (LIST_LABEL.test(line)) {
         if (trusted && !alone) { push(STACK_LABEL.test(line) ? now : 'listed'); continue; }
         // "Hobby: pen plotter with stepper motors, first it lost steps, slower start fixed it".
-        if (!alone && !isSkills && saysWhatWasDone(line.replace(/^[^:|]*[:|]\s*/, ''))) { push('project'); continue; }
+        if (!alone && !isSkills && !looksLikeList(line) && saysWhatWasDone(line.replace(/^[^:|]*[:|]\s*/, ''))) { push('project'); continue; }
         if (alone) now = 'listed';
         run = 'listed';
         push('listed');
@@ -163,7 +165,8 @@ function readLines(sections: ParsedSection[]): ReadLine[] {
         continue;
       }
       if (WORK_LABEL.test(line)) {
-        if (sec.type === 'projects' && !alone) { push(now); continue; }
+        // "Internship: Flutter Intern in ..." under Projects is still an internship, for that line only.
+        if (sec.type === 'projects' && !alone) { push(/^(?:\w+\s+)?internship/i.test(line) ? 'work' : now); continue; }
         now = 'work';
         looseWork ||= loose;
         push('work');
@@ -176,15 +179,17 @@ function readLines(sections: ParsedSection[]): ReadLine[] {
         continue;
       }
       // Tools listed under a job or a project with nothing said about them are still only a list.
-      if (trusted) { push(!STACK_LABEL.test(line) && !/^[A-Z][^|:,]{2,60}\s*[|:]/.test(line) && looksLikeList(line) && line.split(/[,|]/).length >= 4 && !(JOB_TITLE.test(line) && (SPAN_OF_TIME.test(line) || MONTHS_SPAN.test(line))) && !saysWhatWasDone(line) ? 'listed' : now); continue; }
+      if (trusted) { push(!STACK_LABEL.test(line) && !/^[A-Z][^|:,]{2,60}\s*[|:]/.test(line) && looksLikeList(line) && line.replace(/(\d),(?=\d{2,3}\b)/g, '$1').split(/[,|]/).length >= 4 && !(JOB_TITLE.test(line) && (SPAN_OF_TIME.test(line) || MONTHS_SPAN.test(line))) && !saysWhatWasDone(line) ? 'listed' : now); continue; }
 
+      // "Cloud Support Engineer" and, under it, "Zenith Infotech, Nagpur, Sept 2024 till now".
+      const titleAbove = out.length > 0 && out[out.length - 1].sec === secIndex && out[out.length - 1].line.split(/\s+/).length <= 7 && JOB_TITLE.test(out[out.length - 1].line);
       const student = /\bstudent\b|\bfresher\b/i.test(line);
       const jobLine =
         !isSkills && !isSummary && !NOT_DONE.test(line) && !student &&
-        ((TITLE_WITH_TIME.test(line) && !/\bcourse\b/i.test(line)) || (WORK_WITH_TIME.test(line) && !STUDY.test(line.split('.')[0]) && !DEGREE.test(line)) || (JOB_TITLE.test(line) && SPAN_OF_TIME.test(line) && !DEGREE.test(line)) || (ORGANISATION.test(line) && MONTHS_SPAN.test(line)));
+        ((TITLE_WITH_TIME.test(line) && !/\bcourse\b/i.test(line)) || (WORK_WITH_TIME.test(line) && !STUDY.test(line.split('.')[0]) && !DEGREE.test(line)) || (JOB_TITLE.test(line) && SPAN_OF_TIME.test(line) && !DEGREE.test(line)) || (ORGANISATION.test(line) && MONTHS_SPAN.test(line)) || (loose && titleAbove && line.length < 110 && (MONTHS_SPAN.test(line) || DATED_SPAN.test(line)) && !DEGREE.test(line)));
       // "Security engineer, hotel booking company, Panaji, 2022 to present" under a summary opens that job.
       const jobInSummary = isSummary && line.length < 130 && line.split(',').length >= 3 && JOB_TITLE.test(line.split(',')[0]) && DATED_SPAN.test(line) && !NOT_DONE.test(line);
-      if (jobLine || jobInSummary) {
+      if (jobLine || jobInSummary || INTERN_IN_A_LINE.test(line)) {
         now = 'work';
         looseWork ||= loose;
         push('work');

@@ -151,14 +151,15 @@ Platform Engineer, Finco, 2020 - Present
     resumeSkills: [],
   };
 
-  it('counts for the practice with part credit and advice to name it, never for the tool', () => {
+  // Owner decision, 26 Dec 2026: on a CS post the AI never sets a level. It points at the line; the person names the skill.
+  it('gives advice to name the practice, and no credit, for the practice or the tool', () => {
     const base = scan(resume, jd);
     const v6 = scan(resume, jd, ai);
     expect(row(base, /site reliability/i)?.level).toBe('missing');
-    expect(row(v6, /site reliability/i)).toMatchObject({ level: 'project', resumeQuote: quote, unsure: true, source: 'ai_verified' });
-    expect(row(v6, /site reliability/i)!.advice[0].text).toMatch(/Name /);
+    expect(row(v6, /site reliability/i)).toMatchObject({ level: 'missing', resumeQuote: null });
+    expect(row(v6, /site reliability/i)!.advice[0].text).toMatch(/name it in the line.*Took the pager/);
     expect(row(v6, /kubernetes/i)?.level).toBe('missing');
-    expect(v6.fit.value).toBeGreaterThan(base.fit.value);
+    expect(v6.fit.value).toBe(base.fit.value);
   });
 });
 

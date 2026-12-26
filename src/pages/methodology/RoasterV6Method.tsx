@@ -35,7 +35,7 @@ const WORKED: RequirementRow[] = [
 
 export function RoasterV6Method() {
   const p = V6_PARAMS;
-  const credit: Record<EvidenceLevel, number | string> = { work: 1, project: `${p.thetaProjectThin} to ${p.thetaProjectDeep}`, listed: p.thetaListed, missing: 0, contradicted: 0 };
+  const credit: Record<EvidenceLevel, number | string> = { work: 1, project: `${p.thetaProjectThin} to ${p.thetaProjectDeep}`, listed: p.thetaListed, learning: p.thetaLearning, missing: 0, contradicted: 0 };
   const worked = fitWithRange(WORKED)!;
   const workedFit = fitFromLevels(WORKED)!;
   const weights: Record<ScoredTag, number> = { required: 1 - p.wPreferred - p.wDuties, preferred: p.wPreferred, duties: p.wDuties };

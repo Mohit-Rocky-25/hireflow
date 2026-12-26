@@ -138,6 +138,17 @@ export function JobSuggestions({ input, show = ['projects', 'learning', 'openSou
     ) : null;
   }
 
+  // A beginner project from a skill card comes first; one made up from the post is the fallback, so it comes last.
+  const ownProject = at === 0 && found.ownProject && (
+    <div className={`${card} mt-4`} data-testid="own-project">
+      <p className="text-[13.5px] font-semibold text-sky">{found.ownProject.reason ?? (shown.length ? 'Or make your own from this post' : 'Our project library does not cover this kind of work, so make your own from this post')}</p>
+      <h4 className="mt-1.5 text-[18px] leading-snug text-white">{found.ownProject.title}</h4>
+      <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-[14.5px] leading-relaxed text-foreground">
+        {found.ownProject.steps.map((x) => <li key={x}>{x}</li>)}
+      </ol>
+    </div>
+  );
+
   return (
     <section className={`rounded-2xl border border-charcoal bg-near-black p-5 sm:p-7 max-md:border-transparent max-md:bg-transparent max-md:p-0 ${className}`} data-testid="job-suggestions" aria-label={heading}>
       <h2 className="text-[24px] leading-tight text-white sm:text-[28px]">{heading}</h2>
@@ -155,6 +166,7 @@ export function JobSuggestions({ input, show = ['projects', 'learning', 'openSou
               </button>
             )}
           </div>
+          {found.ownProject?.reason && ownProject}
           {shown.length > 0 && (
             <ul className={`mt-4 grid grid-cols-1 gap-4 ${shown.length > 2 ? 'lg:grid-cols-3' : shown.length === 2 ? 'md:grid-cols-2' : ''}`}>
               {shown.map((s) => (
@@ -162,15 +174,7 @@ export function JobSuggestions({ input, show = ['projects', 'learning', 'openSou
               ))}
             </ul>
           )}
-          {at === 0 && found.ownProject && (
-            <div className={`${card} mt-4`} data-testid="own-project">
-              <p className="text-[13.5px] font-semibold text-sky">{shown.length ? 'Or make your own from this post' : 'Our project library does not cover this kind of work, so make your own from this post'}</p>
-              <h4 className="mt-1.5 text-[18px] leading-snug text-white">{found.ownProject.title}</h4>
-              <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-[14.5px] leading-relaxed text-foreground">
-                {found.ownProject.steps.map((x) => <li key={x}>{x}</li>)}
-              </ol>
-            </div>
-          )}
+          {!found.ownProject?.reason && ownProject}
         </div>
       )}
 
@@ -205,7 +209,7 @@ export function JobSuggestions({ input, show = ['projects', 'learning', 'openSou
                     <p className="text-[13.5px] font-semibold text-sky">{reason}</p>
                     <h4 className="mt-1.5 text-[16.5px] leading-snug text-white">{p.repo}</h4>
                     <p className="mt-1 text-[14px] text-foreground">{p.what}.</p>
-                    <p className="mt-1 text-[13px] text-silver">Last change {day(p.lastCommit)}. Checked {day(p.checkedOn)}.</p>
+                    {p.checkedOn && <p className="mt-1 text-[13px] text-silver">Last change {day(p.lastCommit)}. Checked {day(p.checkedOn)}.</p>}
                     <div className="mt-4 flex flex-wrap gap-2">
                       <Out href={p.guideUrl}>How to contribute</Out>
                       <Out href={p.url}>See the code</Out>

@@ -13,6 +13,7 @@ import { buildStructuredRewrite, pickResultPrompt, isActionVerbToken, bulletNeed
 import { getCatalogPlaybook, getResources, getEffort } from '../knowledge/learningCatalog';
 import { SKILL_PLANS } from '../knowledge/learningSkillPlans';
 import { getKindPlaybook } from '../knowledge/learningKinds';
+import { cardPlan, GO_FURTHER } from '../knowledge/cards/plan';
 import {
   SkillResult,
   BulletAnalysis,
@@ -170,7 +171,9 @@ export function generateLearningPath(params: GenerateLearningPathParams): Learni
 
   const items: LearningPathItem[] = scheduled.map((skill, index) => {
     const unlocks = unlocksMap.get(skill.skillId) || [];
-    const needed = prereqOf.get(skill.skillId) || [];
+    // A skill card, where one exists, is the whole plan: the order, both projects, the certificate and the repository.
+    const card = cardPlan(skill.skillId);
+    const needed = card?.learnFirst ?? prereqOf.get(skill.skillId) ?? [];
     const unlocksInRole = unlocks.filter((u) => params.skillResults.some((sr) => sr.skillId === u));
 
     // Assign Stage
@@ -187,7 +190,7 @@ export function generateLearningPath(params: GenerateLearningPathParams): Learni
     // playbook, then the category template, then the neutral fallback. Topics, steps and evidence always
     // come from the same plan, so a cache never gets SQL "joins" and Git never gets an engineering template.
     // A plan written for this exact skill (knowledge/learningSkillPlans.ts) comes first of all.
-    const ownPlan = SKILL_PLANS[skill.skillId]?.(skill.canonical, roleTitle);
+    const ownPlan = card ?? SKILL_PLANS[skill.skillId]?.(skill.canonical, roleTitle);
     const kindPlan = ownPlan ?? getKindPlaybook(skill.skillId, skill.canonical, roleTitle);
     const handPlan = kindPlan ? undefined : SKILL_PLAYBOOKS[skill.skillId];
     const catalog = kindPlan || handPlan ? undefined : getCatalogPlaybook(skill.skillId, skill.category, skill.canonical, roleTitle);
@@ -238,6 +241,13 @@ export function generateLearningPath(params: GenerateLearningPathParams): Learni
           { stepNumber: 2, title: 'If you have not used it yet', action: playbook.proofProject },
           { stepNumber: 3, title: 'Add it to your resume', action: playbook.resumeAction },
         ]
+        : card
+        ? [
+          { stepNumber: 1, title: 'Learn', action: card.concepts },
+          { stepNumber: 2, title: 'Build proof', action: card.proofProject },
+          { stepNumber: 3, title: GO_FURTHER, action: card.goFurther },
+          { stepNumber: 4, title: 'Add it to your resume', action: card.resumeAction },
+        ]
         : [
           { stepNumber: 1, title: 'Learn', action: playbook.concepts },
           { stepNumber: 2, title: 'Build proof', action: playbook.proofProject },
@@ -246,7 +256,7 @@ export function generateLearningPath(params: GenerateLearningPathParams): Learni
       exampleBullet,
       evidenceOfDone: playbook.evidence,
       topics: planTopics,
-      resources: getResources(skill.skillId, skill.category),
+      resources: card?.resources ?? getResources(skill.skillId, skill.category),
       effort: listedOnly ? 'Small' : planEffort || getEffort(skill.category),
     };
   });

@@ -52,15 +52,15 @@
         "System Design"
       ],
       "beforeScore": 10,
-      "afterScore": 10,
-      "delta": 0
+      "afterScore": 12,
+      "delta": 2
     },
     {
       "skills": [
         "Databases & SQL"
       ],
-      "beforeScore": 10,
-      "afterScore": 10,
+      "beforeScore": 12,
+      "afterScore": 12,
       "delta": 0
     }
   ],

@@ -51,7 +51,10 @@ describe('suggestions follow the job post', () => {
 
   it('knows a software job by its skills when the title does not say so, and only then', () => {
     const it_ = { ...backend(MERN), roleTitle: 'Systems Engineer (Fresher)', jobText: 'Systems Engineer (Fresher)\nRequired:\nJava\nDSA\nSQL\nCommunication', needs: [need('Java', ['java']), need('DSA', ['dsa'], 'listed'), need('SQL', ['sql'], 'listed'), need('Communication Skills', ['communication_skills'])] };
-    expect(suggestFor(it_).projects).toHaveLength(3);
+    // Only projects a student can finish are shown, so there may be fewer than three (26 Dec 2026).
+    const software = suggestFor(it_).projects;
+    expect(software.length).toBeGreaterThan(0);
+    expect(software.every((p) => p.brief.difficulty !== 'advanced')).toBe(true);
     const sales = { ...it_, roleTitle: 'Licensing Coordinator', jobText: 'Licensing Coordinator\nTrack contracts\nExcel\nSQL reports', needs: [need('SQL', ['sql']), need('Communication Skills', ['communication_skills']), need('Contract Management', ['contract_management']), need('Budgeting', ['budgeting'])] };
     expect(suggestFor(sales).projects).toEqual([]);
   });
@@ -83,6 +86,26 @@ describe('suggestions follow the person', () => {
     const seen = new Set<string>();
     for (let i = 0; i < 12; i++) ids(backend(`Student ${i}\nstudent${i}@example.com\n${JAVA}`)).forEach((x) => seen.add(x));
     expect(seen.size).toBeGreaterThan(3);
+  });
+
+  // Owner decision, 26 Dec 2026: each skill's own card says what to build first, which certificate is worth it and
+  // where a beginner can contribute.
+  it('starts a student with the project from the card of the biggest gap', () => {
+    const s = suggestFor(backend(JAVA, { roleTitle: 'Java Developer', needs: [need('Java', ['java'], 'project'), need('Docker', ['docker'], 'learning', 'preferred'), need('Computer Networks', ['tcp_ip'], 'listed'), need('Kafka', ['kafka'], 'missing', 'preferred')] }));
+    expect(s.ownProject?.title).toBe('One command to run your project');
+    expect(s.ownProject?.reason).toMatch(/shows Docker/);
+  });
+  it('gives a beginner no advanced project, no networking exam for a Java job and no huge code base', () => {
+    const s = suggestFor(backend(JAVA, { roleTitle: 'Java Developer', needs: [need('Java', ['java'], 'project'), need('Computer Networks', ['tcp_ip'], 'listed'), need('Kafka', ['kafka'], 'missing', 'preferred')] }));
+    expect([...s.projects, ...s.moreProjects].map((p) => p.brief.difficulty)).not.toContain('advanced');
+    expect(s.certificates.map((c) => c.record.id)).not.toContain('cert-ccna');
+    expect(s.openSource.map((o) => o.project.repo)).toContain('TheAlgorithms/Java');
+    expect(s.openSource.map((o) => o.project.repo)).not.toContain('apache/kafka');
+    expect(s.openSource.map((o) => o.project.repo)).not.toContain('wireshark/wireshark');
+  });
+  it('never sends a Java job a project written in another language', () => {
+    const s = suggestFor(backend(JAVA, { roleTitle: 'Java Developer', needs: [need('Java', ['java']), need('Redis', ['redis']), need('REST APIs', ['rest_apis'])] }));
+    for (const p of [...s.projects, ...s.moreProjects]) expect(p.brief.title).not.toMatch(/\b(?:in Go|Flutter|in Rust|in Python|TypeScript)\b/);
   });
 
   it('does not suggest a certificate the resume already has', () => {

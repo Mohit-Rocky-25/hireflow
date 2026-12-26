@@ -29,6 +29,8 @@ export function levelCredit(level: EvidenceLevel, p: V6Params = V6_PARAMS, proje
       return projectCredit(projectDepth, p);
     case 'listed':
       return p.thetaListed;
+    case 'learning':
+      return p.thetaLearning;
     default:
       return 0;
   }
@@ -46,7 +48,7 @@ export interface ListedCap {
   listedOnly: number;
   /** Listed-only requirement rows that can earn listed credit. */
   allowance: number;
-  /** Listed requirement rows past the allowance, which earn no credit. */
+  /** Listed requirement rows past the allowance, which earn only thetaLearning. */
   uncounted: number;
 }
 
@@ -94,7 +96,7 @@ export function fitFromLevels(
 ): number | null {
   const w = tagWeights(p);
   const counted = Number.isFinite(listedAllowance) ? countedListedRows(rows, listedAllowance, p) : null;
-  const credit = (r: LevelRow, i: number) => (r.level === 'listed' && counted && !counted.has(i) ? 0 : rowCredit(r, p));
+  const credit = (r: LevelRow, i: number) => (r.level === 'listed' && counted && !counted.has(i) ? (p.thetaPastCap ?? p.thetaLearning) : rowCredit(r, p));
   let num = 0;
   let den = 0;
   for (const tag of ['required', 'preferred', 'duties'] as ScoredTag[]) {
@@ -125,7 +127,7 @@ export function fitWithRange(rows: RequirementRow[], p: V6Params = V6_PARAMS, li
 }
 
 export function countLevels(rows: RequirementRow[]): Record<ScoredTag, Record<EvidenceLevel, number>> {
-  const empty = (): Record<EvidenceLevel, number> => ({ work: 0, project: 0, listed: 0, missing: 0, contradicted: 0 });
+  const empty = (): Record<EvidenceLevel, number> => ({ work: 0, project: 0, listed: 0, learning: 0, missing: 0, contradicted: 0 });
   const out: Record<ScoredTag, Record<EvidenceLevel, number>> = { required: empty(), preferred: empty(), duties: empty() };
   for (const r of rows) out[r.tag][r.level]++;
   return out;

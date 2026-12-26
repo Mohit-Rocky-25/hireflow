@@ -5,7 +5,9 @@
 // prerequisite order, because later items build on them.
 // ============================================================
 
-import type { LearningPathItem, LearningPathResult } from '../engine/types';
+import type { LearningPathItem, LearningPathResult, SkillResult } from '../engine/types';
+import { generateLearningPath } from '../engine/learningPath';
+import { cardPlan, GO_FURTHER } from '../knowledge/cards/plan';
 import type { RequirementRow, ScoredTag } from './types';
 
 const TAG_RANK: Record<ScoredTag, number> = { required: 0, preferred: 1, duties: 2 };
@@ -74,7 +76,7 @@ export function orderLearningByTag(lp: LearningPathResult, rows: RequirementRow[
 // report's reading, so each learning item now follows its row: shown at work or in a project, nothing to
 // learn; only listed, show what you did; not found or "not used", learn and build proof.
 
-const LEVEL_RANK: Record<RequirementRow['level'], number> = { contradicted: 0, missing: 1, listed: 2, project: 3, work: 4 };
+const LEVEL_RANK: Record<RequirementRow['level'], number> = { contradicted: 0, missing: 1, learning: 2, listed: 3, project: 4, work: 5 };
 
 function levelIndex(rows: RequirementRow[]): Map<string, RequirementRow['level']> {
   const out = new Map<string, RequirementRow['level']>();
@@ -90,6 +92,8 @@ function levelIndex(rows: RequirementRow[]): Map<string, RequirementRow['level']
 
 const listedLead = (name: string) => `You list ${name}, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. `;
 
+const learningLead = (name: string) => `Your resume says you are learning ${name}. `;
+
 const ADD = 'Add it to your resume';
 
 /** The report's table says "not found": the item becomes Learn, Build proof, Add it to your resume. */
@@ -98,8 +102,10 @@ function asMissing(i: LearningPathItem): LearningPathItem {
   const lead = listedLead(i.canonical);
   const proof = i.steps.find((s) => s.title === 'If you have not used it yet' || s.title === 'Build proof');
   const add = i.steps.find((s) => s.title === ADD);
+  const card = cardPlan(i.skillId);
+  const further = card ? { stepNumber: 0, title: GO_FURTHER, action: card.goFurther } : i.steps.find((s) => s.title === GO_FURTHER);
   const learn = { stepNumber: 1, title: 'Learn', action: i.topics?.length ? `Learn ${i.canonical}: ${i.topics.join('; ')}.` : `Learn ${i.canonical} from the free resource below.` };
-  const steps = [learn, ...(proof ? [{ ...proof, title: 'Build proof' }] : []), ...(add ? [add] : [])].map((st, n) => ({ ...st, stepNumber: n + 1 }));
+  const steps = [learn, ...(proof ? [{ ...proof, title: 'Build proof' }] : []), ...(further ? [further] : []), ...(add ? [add] : [])].map((st, n) => ({ ...st, stepNumber: n + 1 }));
   return { ...i, status: 'missing', whyItMatters: i.whyItMatters.startsWith(lead) ? i.whyItMatters.slice(lead.length) : i.whyItMatters, steps };
 }
 
@@ -118,6 +124,30 @@ function asListed(i: LearningPathItem): LearningPathItem {
   return { ...i, status: 'weak', whyItMatters: i.whyItMatters.startsWith(lead) ? i.whyItMatters : lead + i.whyItMatters, steps };
 }
 
+/** Being learned already: the plan is the same, and it says so. */
+function asLearning(i: LearningPathItem): LearningPathItem {
+  const m = asMissing(i);
+  const lead = learningLead(i.canonical);
+  return { ...m, inProgress: true, whyItMatters: m.whyItMatters.startsWith(lead) ? m.whyItMatters : lead + m.whyItMatters };
+}
+
+/**
+ * One row, one plan. The evidence layer sometimes sees a skill the table does not count (an implied match), and then
+ * it writes no plan for it; the row still needs one.
+ */
+export function coverRows(lp: LearningPathResult, rows: RequirementRow[], skillResults: SkillResult[], roleTitle?: string): LearningPathResult {
+  const have = new Set(lp.items.map((i) => i.skillId));
+  const open = rows.filter((r) => !r.notScored && r.level !== 'work' && r.level !== 'project' && !r.skillIds.some((id) => have.has(id)));
+  const more = open.flatMap((r) => {
+    const sr = skillResults.find((s) => r.skillIds.includes(s.skillId));
+    return sr ? [{ ...sr, status: r.level === 'listed' ? ('weak' as const) : ('missing' as const), required: r.tag === 'required' ? ('must' as const) : ('nice' as const) }] : [];
+  });
+  if (more.length === 0) return lp;
+  const added = generateLearningPath({ skillResults: more, roleTitle }).items;
+  const items = [...lp.items, ...added].map((i, n) => ({ ...i, stageOrder: n + 1 }));
+  return { ...lp, items, totalSkillsToAcquire: items.length };
+}
+
 export function reconcileLearning(lp: LearningPathResult, rows: RequirementRow[]): LearningPathResult {
   const levels = levelIndex(rows);
   const kept: LearningPathItem[] = [];
@@ -126,7 +156,7 @@ export function reconcileLearning(lp: LearningPathResult, rows: RequirementRow[]
     const level = levels.get(i.skillId);
     if (!level) { noRow.push(i); continue; }
     if (level === 'work' || level === 'project') continue;
-    kept.push(level === 'listed' ? asListed(i) : asMissing(i));
+    kept.push(level === 'listed' ? asListed(i) : level === 'learning' ? asLearning(i) : asMissing(i));
   }
   // A skill the post does not ask for stays only as the foundation of one it does ask for.
   const keptIds = new Set(kept.map((i) => i.skillId));

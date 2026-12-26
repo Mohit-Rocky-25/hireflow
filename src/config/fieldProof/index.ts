@@ -18,3 +18,11 @@ export const ANY_FIELD: FieldProof = general('any', '',
   'How much, how many, or for whom?|for|the place, people or amount',
   'How did you check it was right?|checked with|a known value, a drawing or a senior',
   'What was different after your work?|after which|what changed for the people using it');
+
+/** The same questions for a computer science post, with examples from that work. */
+export const ANY_SOFTWARE: FieldProof = general('any', '',
+  'what you did, starting with a verb',
+  'What did you do it with?|using|the language, library or tool, by name',
+  'What was it for, and who used it?|for|the place, people or amount',
+  'How did you check it was right?|checked with|a test, a review or a friend trying it',
+  'What was different after your work?|after which|what changed for the people using it');

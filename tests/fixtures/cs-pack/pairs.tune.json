@@ -1,0 +1,3032 @@
+[
+ {
+  "id": "B01",
+  "branch": "backend",
+  "resume": "Karthik Reddy\nkarthik.r@example.com | +91 90000 11111 | Hyderabad | github.com/example-karthik\nEDUCATION\nB.Tech CSE, JNTUH affiliated college, 2022 - 2026, CGPA 8.1\nTECHNICAL SKILLS\nLanguages: Core Java, SQL, C\nFrameworks: SpringBoot, Hibernate\nDatabases: My SQL, Postgres\nTools: Git & GitHub, Postman, Docker (learning)\nCore subjects: OS, DBMS, CN, OOPS\nPROJECTS\nHostel Leave Portal\n- Built REST APIs in SpringBoot for leave requests and approvals, used by 2 hostels with 340 students\n- Stored records in My SQL with 6 tables and added indexes on roll number, so the warden's list opens in under a second\n- Wrote 18 unit tests with JUnit5 for the approval rules\nExpense splitter\n- Console app in Core Java that settles shared bills among friends using a greedy method\nACHIEVEMENTS\nSolved 350+ DSA problems on LeetCode",
+  "post": "Java Backend Developer - Fresher (2026 batch)\nWe are hiring freshers for our payments platform team in Hyderabad.\nRequirements:\n- Strong in Java and Object-Oriented Programming\n- Spring Boot and REST API development\n- SQL with MySQL or PostgreSQL\n- Data structures and algorithms\n- Operating Systems and Computer Networks basics\n- Unit testing with JUnit\nGood to have:\n- Docker\n- Kafka or RabbitMQ",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "java"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "oop"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "spring_boot"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "rest_apis"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "sql"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "mysql",
+     "postgresql"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "dsa"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "operating_systems"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "tcp_ip"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "unit_testing"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "junit"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "docker"
+    ],
+    "level": "learning",
+    "required": false
+   },
+   {
+    "skills": [
+     "kafka",
+     "rabbitmq"
+    ],
+    "level": "missing",
+    "required": false
+   }
+  ]
+ },
+ {
+  "id": "B02",
+  "branch": "backend",
+  "resume": "SNEHA PATIL\nPune | sneha.p@example.com | 9000022222\nSUMMARY\nBackend developer with 2 years of experience in Node JS and Mongo DB.\nEXPERIENCE\nSoftware Engineer, Quikfleet Logistics, Pune | July 2024 - Present\n- Developed Express JS services for trip booking that handle about 12,000 requests a day\n- Moved session data from Mongo DB to Redis and cut the login time from 900 ms to 200 ms\n- Set up Github Action jobs that run lint and tests on every pull request\n- Fixed a duplicate trip bug by adding a unique key in Mongo DB\nIntern, Quikfleet Logistics | Jan 2024 - June 2024\n- Wrote API docs in Swagger and tested endpoints in Postman\nSKILLS\nNode JS, Express JS, Mongo DB, Redis, Javascript, TypeScript, AWS (EC2, S3), Git\nEDUCATION\nB.E. Information Technology, Savitribai Phule Pune University, 2020 - 2024, 7.9 CGPA",
+  "post": "Backend Engineer (Node.js)\nRequirements:\n* 1-3 years of backend experience\n* Node.js and Express\n* MongoDB\n* JavaScript and TypeScript\n* Redis caching\n* CI/CD using GitHub Actions\n* AWS\nNice to have:\n* Kubernetes\n* GraphQL\n* Microservices",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "node_js"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "express"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "mongodb"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "javascript"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "typescript"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "redis"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "ci_cd",
+     "github_actions"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "aws"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "kubernetes"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "graphql"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "microservices"
+    ],
+    "level": "missing",
+    "required": false
+   }
+  ]
+ },
+ {
+  "id": "B03",
+  "branch": "backend",
+  "resume": "Mohammed Faizan\nfaizan@example.com, Lucknow, 90000 33333\nCareer Objective: To work as a Python developer in a growing company.\nEducation\n- B.Tech (IT), AKTU, 2026, 72%\n- 12th CBSE 81%\nSkills\nPython3, Django, DRF, HTML5, CSS3, SQLite, Git\nCurrently learning: Fast API, Redis\nProjects\n1) Mess feedback site - Django site where 600 students rate daily food. Added login, monthly report and CSV export. Deployed on Render.\n2) Attendance reminder - Python3 script that reads a sheet and mails students below 75 percent. Runs every Friday.\nInternship\nWeb Intern at Saksham Infotech (2 months, Jun-Jul 2025): fixed form validation in a Django admin panel and wrote queries in My SQL for 3 reports.\nCertifications\nPython for Everybody - Coursera",
+  "post": "Python Developer Intern\nRequirements\nPython\nDjango or Flask\nFastAPI\nRESTful APIs\nMySQL / PostgreSQL\nGit\nPreferred\nDocker, Redis, Celery",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "python"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "django",
+     "flask"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "fastapi"
+    ],
+    "level": "learning",
+    "required": true
+   },
+   {
+    "skills": [
+     "rest_apis"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "mysql",
+     "postgresql"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "git"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "docker"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "redis"
+    ],
+    "level": "learning",
+    "required": false
+   },
+   {
+    "skills": [
+     "celery"
+    ],
+    "level": "missing",
+    "required": false
+   }
+  ]
+ },
+ {
+  "id": "B04",
+  "branch": "backend",
+  "resume": "ANJALI NAIR\nanjali.nair@example.com | Kochi | linkedin.com/in/example-anjali\nWORK EXPERIENCE\nAssociate Software Engineer | Suntrust Systems, Kochi | Aug 2023 - Present\n* Maintain 4 Java 8 micro services for policy renewal; moved one of them to Java 17\n* Publish renewal events to Apache Kafka so billing and mail services read them separately\n* Wrote PL/SQL procedures on Oracle 19c for the month end report\n* Do code review for two juniors and handle on-call one week a month\nSKILLS: Java, Spring-Boot, Micro services, Apache Kafka, Oracle DB, PL/SQL, Jenkins, Docker, K8s, JUnit, Mockito\nEDUCATION: B.Tech Computer Science, CUSAT, 2019-2023",
+  "post": "Senior Java Developer\nMust have:\n- Java, Spring Boot, Microservices\n- Kafka\n- Oracle and PL/SQL\n- Docker and Kubernetes\n- CI/CD with Jenkins\n- JUnit\nGood to have:\n- AWS\n- MongoDB\n- System Design",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "java"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "spring_boot"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "microservices"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "kafka"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "oracle_db"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "plsql"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "docker"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "kubernetes"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "ci_cd",
+     "jenkins"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "junit"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "aws"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "mongodb"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "system_design"
+    ],
+    "level": "missing",
+    "required": false
+   }
+  ]
+ },
+ {
+  "id": "B05",
+  "branch": "backend",
+  "resume": "Name: Rohit Kumar Singh\nMail: rohitks@example.com Mob: 9000044444\nQualification: MCA 2026, Patna University. BCA 2024.\nTechnical: C, C++, Java, Html, Css, DBMS, Operating System, Data Structure\nProject: Library Management System using Java and MySql. Student can issue and return book. Fine is calculated for late return. Swing is used for screen. 3 months, team of 3, I did database part and fine part.\nProject 2: Student result page using Html, Css and PHP for BCA final year.\nTraining: 45 days training in Core Java from a local institute.\nStrength: hard working, quick learner. Language: Hindi, English. Hobbies: cricket, reading newspaper.\nDeclaration: I hereby declare that above information is true to my knowledge.",
+  "post": "Graduate Engineer Trainee - Software\nEligibility: B.Tech/MCA 2026\nSkills required:\n- C/C++ or Java\n- Data Structures\n- DBMS and SQL\n- Operating Systems\n- OOPs concepts\n- Good communication skills\nDesirable:\n- Python\n- Cloud fundamentals",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "c",
+     "cpp",
+     "java"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "dsa"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "dbms_fundamentals"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "sql"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "operating_systems"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "oop"
+    ],
+    "level": "missing",
+    "required": true
+   },
+   {
+    "skills": [
+     "python"
+    ],
+    "level": "missing",
+    "required": false
+   }
+  ]
+ },
+ {
+  "id": "B06",
+  "branch": "backend",
+  "resume": "Priyanka Das | Kolkata | priyanka.das@example.com\nBackend Developer\nPROFESSIONAL EXPERIENCE\nWebskin Technologies — PHP Developer (Mar 2023 – Present)\n• Build and support Laravel apps for 9 clients, mostly booking and invoice systems\n• Wrote a queue worker in Laravel to send 40,000 invoice mails a month without blocking the page\n• Tuned slow MySQL queries with EXPLAIN; the ledger page went from 11 s to 1.4 s\n• Deploy on Ubuntu servers with Nginx\nFreelance (2022 – 2023)\n• Made 5 small shop sites in Core PHP and jQuery\nSKILLS\nPHP, Laravel, MySQL, Linux, Nginx, jQuery, Git, REST APIs, Vue (basic)\nEDUCATION\nBCA, University of Calcutta, 2022",
+  "post": "PHP Laravel Developer\nRequired skills\n- 2+ years with PHP and Laravel\n- MySQL\n- RESTful API design\n- Linux server basics\n- Git\nPlus points\n- Vue.js\n- Redis\n- Docker",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "php"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "laravel"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "mysql"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "rest_apis"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "linux"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "git"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "vue"
+    ],
+    "level": "listed",
+    "required": false
+   },
+   {
+    "skills": [
+     "redis"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "docker"
+    ],
+    "level": "missing",
+    "required": false
+   }
+  ]
+ },
+ {
+  "id": "B07",
+  "branch": "backend",
+  "resume": "Harsh Vardhan\nharsh.v@example.com | Gurugram\nEducation: B.Tech CSE, 2025, 8.6 CGPA\nExperience\nSDE Intern | Paywave Fintech | Jan 2025 - Jun 2025\n- Wrote a settlement service in Golang that matches bank files with our ledger, 80,000 rows a night\n- Used gRPC between the settlement and ledger services\n- Stored results in Postgre SQL and wrote a rollback script after one bad run\nProjects\nURL shortener | Golang, Redis, Docker\n- Redis keeps hot links; load tested to 2,000 requests a second on a laptop\n- Docker compose file starts everything in one command\nSkills\nGolang, Python, Postgre SQL, Redis, Docker, gRPC, Linux, Git\nNever used Kafka in a real system, only read about it",
+  "post": "Backend Engineer - Go\nRequirements:\n- Go\n- gRPC and REST APIs\n- PostgreSQL, Redis\n- Docker, Kubernetes\n- Kafka\nBonus:\n- Terraform\n- Prometheus and Grafana",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "go"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "grpc"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "rest_apis"
+    ],
+    "level": "missing",
+    "required": true
+   },
+   {
+    "skills": [
+     "postgresql"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "redis"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "docker"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "kubernetes"
+    ],
+    "level": "missing",
+    "required": true
+   },
+   {
+    "skills": [
+     "kafka"
+    ],
+    "level": "missing",
+    "required": true
+   },
+   {
+    "skills": [
+     "terraform"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "prometheus",
+     "grafana"
+    ],
+    "level": "missing",
+    "required": false
+   }
+  ]
+ },
+ {
+  "id": "B08",
+  "branch": "backend",
+  "resume": "DIVYA SHARMA\ndivya.sharma@example.com | 90000 55555 | Jaipur\nOBJECTIVE\nFinal year student looking for a backend role.\nSKILLS\nJava | Spring Boot | JPA | MySQL | Thymeleaf | Git | IntelliJ\nLearning Kafka and Docker from YouTube\nPROJECTS\nBlood donor finder | Java, Spring Boot, MySQL\n- Donors register with blood group and pin code; a search shows the nearest ones first\n- Used by the NSS unit of my college in one camp, 212 donors added\n- Password reset with a mail link that ends in 15 minutes\nQuiz app | Java Swing\n- Timer, 10 topics, high score saved in a file\nEDUCATION\nB.Tech CSE, RTU, 2022-2026, 7.8 CGPA\nEXTRA\nNSS volunteer, 2 blood donation camps",
+  "post": "Software Development Engineer - I\nWhat you need:\n- Java and Spring Boot\n- MySQL\n- REST APIs\n- Kafka\n- Docker\n- Design patterns\n- Git",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "java"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "spring_boot"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "mysql"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "rest_apis"
+    ],
+    "level": "missing",
+    "required": true
+   },
+   {
+    "skills": [
+     "kafka"
+    ],
+    "level": "learning",
+    "required": true
+   },
+   {
+    "skills": [
+     "docker"
+    ],
+    "level": "learning",
+    "required": true
+   },
+   {
+    "skills": [
+     "design_patterns"
+    ],
+    "level": "missing",
+    "required": true
+   },
+   {
+    "skills": [
+     "git"
+    ],
+    "level": "listed",
+    "required": true
+   }
+  ]
+ },
+ {
+  "id": "F01",
+  "branch": "frontend",
+  "resume": "Aditi Joshi\naditi.j@example.com | Mumbai | portfolio: example.dev/aditi\nSKILLS\nReact JS, Javascript (ES6), Type Script, Redux Toolkit, HTML5, CSS3, TailwindCSS, Git, Figma\nPROJECTS\nLocal train crowd tracker\n- React JS app where riders mark how full a coach is; 150 users in the first month from two college groups\n- Kept trip state in Redux Toolkit and saved the last search in the browser\n- Styled with TailwindCSS and checked on 4 phone sizes\nRecipe box\n- HTML5, CSS3 and Javascript only; drag and drop to plan the week\nINTERNSHIP\nFrontend Intern, Pixelroot Studio, May 2025 - Jul 2025\n- Built 7 screens of a clinic site in React JS from Figma files\n- Fixed keyboard focus on the booking form\nEDUCATION\nB.E. Computer Engineering, Mumbai University, 2022 - 2026, CGPA 8.3",
+  "post": "Frontend Developer (Fresher)\nRequirements:\n- React.js\n- JavaScript, HTML and CSS\n- TypeScript\n- State management with Redux or Zustand\n- Responsive design\n- Git\nGood to have:\n- Next.js\n- Jest or React Testing Library\n- Web accessibility",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "react"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "javascript"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "html"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "css"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "typescript"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "state_management",
+     "redux",
+     "zustand"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "responsive_design"
+    ],
+    "level": "missing",
+    "required": true
+   },
+   {
+    "skills": [
+     "git"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "next_js"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "jest",
+     "react_testing_library"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "web_accessibility",
+     "accessibility"
+    ],
+    "level": "missing",
+    "required": false
+   }
+  ]
+ },
+ {
+  "id": "F02",
+  "branch": "frontend",
+  "resume": "VIGNESH S\nChennai, vignesh.s@example.com\nFrontend Engineer, 3 years\nEmployment\nKaveri Retail Tech, Chennai. Frontend Engineer. June 2023 to till date\n- Lead work on the seller dashboard in Next JS and TypeScript, 1,800 sellers\n- Moved data fetching to React Query, so tabs do not reload the same list\n- Wrote Cypress tests for the add product flow, 26 cases\n- Bundle size came down from 1.9 MB to 740 KB after code splitting in Webpack\nZuper Apps, Chennai. Junior Developer. Jan 2022 to May 2023\n- Angular screens for a field service app\nSkills: Next JS, ReactJS, TypeScript, Angular, Webpack, Cypress, Jest, SCSS, GraphQL\nEducation: B.Sc Computer Science, Madras University, 2021",
+  "post": "Senior Frontend Engineer\nMust have\n- ReactJS and Next.js\n- TypeScript\n- Testing with Jest or Cypress\n- Webpack or Vite\n- Performance optimisation (Core Web Vitals)\nNice to have\n- GraphQL\n- Storybook\n- Micro frontends",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "react"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "next_js"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "typescript"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "jest",
+     "cypress"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "webpack",
+     "vite"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "web_performance",
+     "web_vitals"
+    ],
+    "level": "missing",
+    "required": true
+   },
+   {
+    "skills": [
+     "graphql"
+    ],
+    "level": "listed",
+    "required": false
+   },
+   {
+    "skills": [
+     "storybook"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "microfrontends"
+    ],
+    "level": "missing",
+    "required": false
+   }
+  ]
+ },
+ {
+  "id": "F03",
+  "branch": "frontend",
+  "resume": "Simran Kaur, B.Tech 2026, Ludhiana\nsimran.kaur@example.com / 9000066666\nTechnical Skills - HTML, CSS, JS, Bootstrap, React (learning), Git\nProject Work\nBoutique website for my aunt: HTML, CSS, Bootstrap and JS. Has photo gallery, WhatsApp order button and size chart. She gets 5 to 6 orders in a week from it.\nTic tac toe and calculator in JS.\nTechnical fest site: made the event list page with HTML and CSS, team of 5.\nEducation\nB.Tech CSE from PTU Jalandhar, 7.2 CGPA\n12th PSEB 78%\nCertificates\nResponsive Web Design by freeCodeCamp\nInterests\nPhotography, sketching. I like to make pages which look clean on phone also.",
+  "post": "Web Developer Trainee\nRequirements:\n- HTML, CSS, JavaScript\n- Bootstrap or Tailwind CSS\n- React.js\n- Responsive web design\n- Version control with Git\nAdded advantage:\n- Node.js\n- WordPress",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "html"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "css"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "javascript"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "bootstrap",
+     "tailwind_css"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "react"
+    ],
+    "level": "learning",
+    "required": true
+   },
+   {
+    "skills": [
+     "responsive_design"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "git"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "node_js"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "wordpress_cms"
+    ],
+    "level": "missing",
+    "required": false
+   }
+  ]
+ },
+ {
+  "id": "F04",
+  "branch": "frontend",
+  "resume": "Aryan Mehta | Ahmedabad | aryan.mehta@example.com\nFULL STACK DEVELOPER\nEXPERIENCE\nFull Stack Developer, Nimbus Soft, Ahmedabad (Feb 2024 - Present)\n- Develop features in a MERN stack CRM used by 60 sales people\n- Added role based access with JWT, 4 roles\n- Wrote REST-API endpoints for lead import, 10,000 rows in one file\n- Built charts in the React dashboard with Recharts\nPROJECTS\nChat room: Socket.io, Node and React. Up to 50 people in one room tested.\nSKILLS\nMongoDB, ExpressJS, React, NodeJS, JWT, Socket.io, Redux, HTML, CSS, Material UI, Git, Postman\nEDUCATION\nB.E. IT, GTU, 2023, 8.0 CGPA",
+  "post": "MERN Stack Developer\nRequirements:\n- MongoDB, Express.js, React, Node.js\n- REST APIs\n- JWT authentication\n- Redux\n- Git\nPreferred:\n- TypeScript\n- Docker\n- AWS\n- WebSockets",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "mongodb"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "express"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "react"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "node_js"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "rest_apis"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "jwt",
+     "jwt_auth",
+     "jwt_rbac"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "redux"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "git"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "typescript"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "docker"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "aws"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "websockets"
+    ],
+    "level": "project",
+    "required": false
+   }
+  ]
+ },
+ {
+  "id": "F05",
+  "branch": "frontend",
+  "resume": "Nandini Rao\nnandini.rao@example.com | Bengaluru\nUI Developer with 1.5 years of experience\nEXPERIENCE\nUI Developer | Greenleaf Edtech | Bengaluru | Jun 2025 - Present\n- Convert Figma screens to Vue JS components for a school app with 22,000 students\n- Keep a Storybook of 31 shared components so two teams use the same buttons\n- Raised the accessibility score from 61 to 93 by fixing labels, contrast and focus order\nTrainee | Greenleaf Edtech | Dec 2024 - May 2025\n- Email templates in HTML and CSS, tested in 6 mail apps\nSKILLS\nVue JS, Nuxt JS, JavaScript, Sass, Storybook, Figma, Web Accessibility (WCAG)\nEDUCATION\nB.Tech ISE, VTU, 2024",
+  "post": "Vue.js Developer\nRequirements:\n- Vue.js, JavaScript\n- HTML5, CSS3, SASS\n- Component libraries with Storybook\n- Web accessibility\n- Unit testing with Vitest or Jest\nGood to have:\n- TypeScript\n- Nuxt.js\n- Pinia",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "vue"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "javascript"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "html"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "css"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "sass"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "storybook"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "web_accessibility",
+     "accessibility"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "unit_testing",
+     "vitest",
+     "jest"
+    ],
+    "level": "missing",
+    "required": true
+   },
+   {
+    "skills": [
+     "typescript"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "nuxtjs"
+    ],
+    "level": "listed",
+    "required": false
+   }
+  ]
+ },
+ {
+  "id": "F06",
+  "branch": "frontend",
+  "resume": "Rahul Yadav\nNoida | rahul.y@example.com | 9000077777\nEDUCATION\nB.Tech Information Technology, 2022-26, 6.9 CGPA\nSKILLS\nProgramming: JavaScript, Python, C++\nWeb: ReactJS, NodeJS, ExpressJS, HTML, CSS\nDatabase: MongoDB, MySQL\nOther: Git, GitHub, VS Code, Canva\nPROJECTS\nPG finder (Final year project)\n- ReactJS front end with filters for rent, food and distance; NodeJS and ExpressJS back end\n- MongoDB stores 85 PGs that we visited ourselves in Sector 62 and 63\n- Owner can edit the listing after OTP login\nWeather page\n- Uses a public API and shows 5 days, made to learn JavaScript promises\nPOSITIONS\nClass representative for 2 years",
+  "post": "Full Stack Developer - Entry Level\nRequirements:\n- React, Node.js, Express\n- MongoDB or MySQL\n- JavaScript\n- REST API integration\n- Problem solving and DSA\nGood to have:\n- Next.js, TypeScript\n- Docker\n- AWS or Azure",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "react"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "node_js"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "express"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "mongodb",
+     "mysql"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "javascript"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "rest_apis"
+    ],
+    "level": "missing",
+    "required": true
+   },
+   {
+    "skills": [
+     "dsa"
+    ],
+    "level": "missing",
+    "required": true
+   },
+   {
+    "skills": [
+     "next_js"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "typescript"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "docker"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "aws",
+     "azure"
+    ],
+    "level": "missing",
+    "required": false
+   }
+  ]
+ },
+ {
+  "id": "D01",
+  "branch": "data",
+  "resume": "Meghna Iyer\nmeghna.iyer@example.com | Bengaluru\nDATA ANALYST | 2 YEARS\nWORK\nData Analyst, Freshbasket, Bengaluru — Aug 2024 to Present\n- Wrote SQL on Big Query for the daily stock report, read by 14 city managers\n- Built 5 PowerBI dashboards; one showed that 18% of returns came from two warehouses\n- Cleaned vendor price files in Python with Pandas and Numpy\nAnalyst Intern, Freshbasket — Feb 2024 to Jul 2024\n- Weekly sales tracker in MS Excel with pivot tables and lookups\nSKILLS\nSQL, Big Query, PowerBI, Python, Pandas, Numpy, MS Excel, Statistics, Tableau (basic)\nEDUCATION\nB.Sc Statistics, Christ University, 2023",
+  "post": "Data Analyst\nRequirements:\n- Strong SQL\n- Power BI or Tableau\n- Excel\n- Python with pandas\n- Statistics\n- Stakeholder communication\nPreferred:\n- BigQuery or Snowflake\n- A/B testing\n- dbt",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "sql"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "power_bi",
+     "tableau"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "ms_excel"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "python"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "pandas"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "statistical_analysis"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "bigquery",
+     "snowflake"
+    ],
+    "level": "work",
+    "required": false
+   },
+   {
+    "skills": [
+     "a_b_testing"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "dbt"
+    ],
+    "level": "missing",
+    "required": false
+   }
+  ]
+ },
+ {
+  "id": "D02",
+  "branch": "data",
+  "resume": "Siddharth Rao\nsiddharth.rao@example.com | Hyderabad | 2026 passout\nB.Tech CSE (AI & ML), 8.4 CGPA\nSKILLS\nPython, Scikit Learn, Tensor Flow, Keras, Open CV, Pandas, SQL, Git\nML, DL, NLP basics\nPROJECTS\nCrop leaf disease check\n- Trained a CNN in Tensor Flow on 5,400 leaf photos, 11 classes; 91% on photos from a different village\n- Wrong mostly on early blight, so I added 300 more photos of it\nTelugu film review mood\n- Tf-idf and logistic regression in Scikit Learn, compared with a simple word list which got 68%\nFace attendance\n- Open CV with a webcam, stopped after 40 students because of light problems\nCOURSES\nDeep Learning Specialization, NPTEL Machine Learning (Elite)",
+  "post": "Machine Learning Engineer - Fresher\nRequirements:\n- Python\n- Machine Learning and Deep Learning\n- TensorFlow or PyTorch\n- scikit-learn\n- NLP or Computer Vision\n- SQL\nGood to have:\n- LLMs and RAG\n- Docker\n- MLOps",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "python"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "machine_learning"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "deep_learning"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "tensorflow",
+     "pytorch"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "scikit_learn"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "nlp",
+     "computer_vision"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "sql"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "llms"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "rag"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "docker"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "mlops"
+    ],
+    "level": "missing",
+    "required": false
+   }
+  ]
+ },
+ {
+  "id": "D03",
+  "branch": "data",
+  "resume": "TANVI KULKARNI\nPune | tanvi.k@example.com\nData Engineer\nEXPERIENCE\nData Engineer, Finlytics India, Pune, Apr 2023 - Present\n• Run 38 Airflow DAGs that load bank files into Snowflake each night\n• Rewrote the largest job in PySpark, from 3 h 10 min to 48 min\n• Added dbt tests for null and duplicate account numbers after a wrong report went to a client\n• Keep raw files on Amazon S3 with a 90 day rule\nSKILLS\nPython, SQL, PySpark, Apache Airflow, Snowflake, dbt, Amazon S3, Docker, Git\nEDUCATION\nB.E. E&TC, SPPU, 2022\nCERTIFICATION\nSnowPro Core",
+  "post": "Data Engineer\nRequirements:\n- Python and SQL\n- Apache Spark\n- Airflow\n- Snowflake or Redshift\n- ETL pipelines\n- AWS\nNice to have:\n- Kafka\n- dbt\n- Terraform",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "python"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "sql"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "apache_spark"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "apache_airflow",
+     "airflow"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "snowflake",
+     "redshift"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "etl",
+     "etl_pipelines"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "aws"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "kafka"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "dbt"
+    ],
+    "level": "work",
+    "required": false
+   },
+   {
+    "skills": [
+     "terraform"
+    ],
+    "level": "missing",
+    "required": false
+   }
+  ]
+ },
+ {
+  "id": "D04",
+  "branch": "data",
+  "resume": "Farhan Ali\nfarhan.ali@example.com, Bhopal\nEducation: B.Tech CSE (Data Science), 2026, 7.6\nSkills: Python, Numpy, Pandas, Matplotlib, Sklearn, My SQL, PowerBI, Excel, Statistics\nLearning: LLM, Lang Chain\nProjects:\nBhopal rent price guess — collected 1,100 flats by hand and from boards. Linear regression and random forest in Sklearn. Average miss is 1,900 rupees. Area name matters more than size.\nIPL toss study — Pandas and Matplotlib, 14 seasons. Toss winner wins only 51 of 100 matches.\nSales sheet for uncle's shop — Excel, monthly profit by item.\nInternship: Data Science Intern, online, 1 month. Cleaned a Titanic type data set in Pandas and made a report.\nHackathon: Smart India Hackathon 2025, internal round.",
+  "post": "Junior Data Scientist\nRequirements:\n- Python, NumPy, pandas\n- Machine learning with scikit-learn\n- SQL\n- Statistics\n- Data visualisation (Matplotlib, Power BI)\nGood to have:\n- Generative AI / LLM exposure\n- LangChain\n- Deep learning",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "python"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "numpy",
+     "pandas_numpy"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "pandas"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "machine_learning",
+     "scikit_learn"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "sql"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "statistical_analysis"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "power_bi",
+     "data_visualization_py",
+     "bi_visualization"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "llms"
+    ],
+    "level": "learning",
+    "required": false
+   },
+   {
+    "skills": [
+     "langchain"
+    ],
+    "level": "learning",
+    "required": false
+   },
+   {
+    "skills": [
+     "deep_learning"
+    ],
+    "level": "missing",
+    "required": false
+   }
+  ]
+ },
+ {
+  "id": "D05",
+  "branch": "data",
+  "resume": "Ishita Banerjee | ishita.b@example.com | Kolkata\nAI Engineer\nEXPERIENCE\nAI Engineer, Docmint AI, remote, Jan 2025 - Present\n- Built a RAG search over 9,000 policy PDFs with Lang Chain and Pinecone; support team uses it 300 times a day\n- Checked 200 answers by hand each week, wrong ones fell from 22 to 7\n- Served the app with Fast API in Docker on GCP\n- Tried fine tuning a small Llama model but the gain was only 1 point, so we dropped it\nSKILLS\nPython, LLMs, RAG, Lang Chain, Hugging Face, Pinecone, Fast API, Docker, GCP, PyTorch\nEDUCATION\nM.Tech AI, Jadavpur University, 2024",
+  "post": "Generative AI Engineer\nMust have:\n- Python\n- LLMs and prompt engineering\n- RAG with vector databases (Pinecone, FAISS)\n- LangChain or LlamaIndex\n- FastAPI\nGood to have:\n- Fine-tuning\n- AWS, Azure or GCP\n- Kubernetes",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "python"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "llms"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "prompt_engineering"
+    ],
+    "level": "missing",
+    "required": true
+   },
+   {
+    "skills": [
+     "rag"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "vector_databases"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "langchain"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "fastapi"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "llm_finetuning"
+    ],
+    "level": "work",
+    "required": false
+   },
+   {
+    "skills": [
+     "aws",
+     "azure",
+     "gcp"
+    ],
+    "level": "work",
+    "required": false
+   },
+   {
+    "skills": [
+     "kubernetes"
+    ],
+    "level": "missing",
+    "required": false
+   }
+  ]
+ },
+ {
+  "id": "O01",
+  "branch": "devops",
+  "resume": "Suresh Babu M\nsuresh.babu@example.com | Coimbatore\nDevOps Engineer - 3.5 years\nEXPERIENCE\nDevOps Engineer | Textura Cloud, Coimbatore | May 2023 - Present\n- Look after 3 EKS clusters (K8s 1.29) with 70 services\n- Wrote Terraform modules for VPC, EKS and RDS; new environment is ready in 40 minutes\n- CI-CD in GitLab CI, 45 builds a day\n- Prometheus and Grafana alerts; removed 60 noisy ones\nSystem Admin | Textura Cloud | Jul 2022 - Apr 2023\n- Patched 90 Linux servers monthly with Ansible\nSKILLS\nAWS, K8s, Docker, Terraform, Ansible, Helm, GitLab CI, Prometheus, Grafana, Bash, Python, Linux\nCERTIFICATIONS\nCKA, AWS Solutions Architect Associate\nEDUCATION\nB.E. ECE, Anna University, 2022",
+  "post": "DevOps Engineer\nRequirements:\n- AWS\n- Kubernetes and Docker\n- Terraform\n- CI/CD (Jenkins or GitLab CI)\n- Linux and shell scripting\n- Monitoring with Prometheus and Grafana\nNice to have:\n- Argo CD\n- Istio\n- Python",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "aws"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "kubernetes"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "docker"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "terraform"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "ci_cd",
+     "jenkins",
+     "gitlab_ci"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "linux"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "bash"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "prometheus",
+     "grafana",
+     "monitoring_observability"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "argocd"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "service_mesh"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "python"
+    ],
+    "level": "listed",
+    "required": false
+   }
+  ]
+ },
+ {
+  "id": "O02",
+  "branch": "devops",
+  "resume": "Pooja Verma\npooja.verma@example.com | Indore | 9000088888\nEDUCATION: B.Tech CSE, RGPV, 2026, 7.9 CGPA\nSKILLS: Linux, Docker, Jenkins, Git, AWS (EC2, S3, IAM), Bash, Python\nLEARNING NOW: Kubernetes, Terraform\nPROJECTS\nAuto deploy for our class site\n- Jenkins job pulls from Git, builds a Docker image and starts it on an EC2 machine; a push goes live in 3 minutes\n- Bash script takes a backup every night to S3 and keeps 7 copies\nHome lab\n- Old laptop with Ubuntu, runs a file share and a small monitoring page\nTRAINING\nAWS Cloud Practitioner training, 2025\nVOLUNTEER\nHelped set up 40 lab machines with Linux in our college",
+  "post": "Cloud / DevOps Trainee\nRequirements:\n- Linux\n- AWS or Azure\n- Docker\n- CI/CD tools like Jenkins\n- Scripting in Bash or Python\n- Git\nGood to have:\n- Kubernetes\n- Terraform\n- Ansible\n- Networking basics",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "linux"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "aws",
+     "azure"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "docker"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "ci_cd",
+     "jenkins"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "bash",
+     "python"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "git"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "kubernetes"
+    ],
+    "level": "learning",
+    "required": false
+   },
+   {
+    "skills": [
+     "terraform"
+    ],
+    "level": "learning",
+    "required": false
+   },
+   {
+    "skills": [
+     "ansible"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "tcp_ip"
+    ],
+    "level": "missing",
+    "required": false
+   }
+  ]
+ },
+ {
+  "id": "O03",
+  "branch": "devops",
+  "resume": "Imran Sheikh, Nagpur. imran.sheikh@example.com\nCloud Support Engineer\nZenith Infotech, Nagpur, Sept 2024 till now\n- Handle Azure tickets for 11 clients: VM, backup, network rules. About 25 a week\n- Wrote a Power Shell script that finds unused disks; clients saved near 70,000 rupees a month\n- Moved one client's file server to Azure Files over a weekend\nSkills: Microsoft Azure, Power Shell, Windows Server, Active Directory, Office 365, VMware, basic Linux, TCP-IP, DNS\nEducation: B.Sc IT, RTM Nagpur University, 2024\nCertificates: AZ-900, AZ-104\nLanguages: Hindi, Marathi, English\nShift: ready for night shift and any location in India",
+  "post": "Azure Cloud Engineer\nRequirements:\n- Microsoft Azure\n- Windows Server and Active Directory\n- PowerShell\n- Networking (TCP/IP, DNS)\n- Virtualization with VMware or Hyper-V\nGood to have:\n- Terraform or Bicep\n- Azure DevOps\n- Linux",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "azure"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "windows_server_ad"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "powershell"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "tcp_ip"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "dns"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "virtualization"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "terraform"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "linux"
+    ],
+    "level": "listed",
+    "required": false
+   }
+  ]
+ },
+ {
+  "id": "Q01",
+  "branch": "qa",
+  "resume": "Lakshmi Prasanna\nlakshmi.p@example.com | Vijayawada\nQA Engineer, 2 years\nEXPERIENCE\nQA Engineer | Medisys Apps | Jan 2025 - Present\n- Test a hospital billing app before each release: 140 test cases in Jira, smoke test in one hour\n- Automated 55 login and billing cases in Selenium Web Driver with Java and TestNG\n- API checks in Postman for 30 endpoints\nTrainee QA | Medisys Apps | Jun 2024 - Dec 2024\n- Manual testing and bug reports, 210 bugs raised, 188 fixed\nSKILLS\nManual Testing, Selenium Web Driver, Java, TestNG, Postman, Jira, SQL, JMeter (learning)\nEDUCATION\nB.Tech CSE, JNTUK, 2024",
+  "post": "QA Automation Engineer\nRequirements:\n- Selenium with Java\n- TestNG or JUnit\n- API testing with Postman or Rest Assured\n- Manual testing and test cases\n- Jira\n- SQL\nGood to have:\n- JMeter\n- Cypress or Playwright\n- CI/CD",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "selenium"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "java"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "testng",
+     "junit"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "api_testing",
+     "postman"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "manual_testing"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "jira"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "sql"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "performance_testing"
+    ],
+    "level": "learning",
+    "required": false
+   },
+   {
+    "skills": [
+     "cypress",
+     "playwright"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "ci_cd"
+    ],
+    "level": "missing",
+    "required": false
+   }
+  ]
+ },
+ {
+  "id": "Q02",
+  "branch": "qa",
+  "resume": "Gaurav Mishra\ngaurav.m@example.com, Kanpur, 9000099999\nB.Tech IT 2026, 70%\nObjective: I want to start career in software testing.\nSkills: Manual testing, SDLC, STLC, Test cases, Bug life cycle, JIRA, MS Excel, basic SQL, Python\nProject: Tested our college ERP as final year project. Wrote 95 test cases, found 31 bugs, 12 of them serious like marks of other student visible. Sheet given to ERP cell and 20 bugs were closed.\nProject: Python script that opens the ERP login with Selenium and checks 6 wrong passwords.\nCourse: Software Testing course, 3 months, Naresh IT, Hyderabad\nOther: Won second prize in bug hunt event of tech fest\nLanguages: Hindi, English",
+  "post": "Software Test Engineer - Fresher\nRequirements:\n- Manual testing, test cases, bug reporting\n- SDLC and STLC\n- Jira\n- SQL basics\n- Selenium\n- Java or Python\nDesirable:\n- API testing\n- Agile",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "manual_testing"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "jira"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "sql"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "selenium"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "java",
+     "python"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "api_testing"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "scrum_agile"
+    ],
+    "level": "missing",
+    "required": false
+   }
+  ]
+ },
+ {
+  "id": "Q03",
+  "branch": "qa",
+  "resume": "Neha Agarwal | SDET | Bengaluru | neha.agarwal@example.com\nEXPERIENCE\nSDET-1, Cartlane, Bengaluru, Jul 2023 - Present\n- Own the Play Wright suite in TypeScript, 320 tests, runs in 14 minutes on 6 workers\n- Wrote load tests in K6 before the Diwali sale; found the coupon service failing at 900 users\n- Flaky tests came down from 9% to 1.5% after I replaced fixed waits\n- Contract tests with Pact for 3 services\nSKILLS\nTypeScript, Play Wright, K6, Pact, Rest Assured, Java, Docker, Jenkins, Git\nEDUCATION\nB.Tech CSE, MNIT Jaipur, 2023",
+  "post": "SDET\nMust have:\n- Playwright or Cypress\n- TypeScript or Java\n- API testing\n- Performance testing (JMeter, k6)\n- CI/CD with Jenkins\n- Docker\nNice to have:\n- Contract testing\n- Mobile testing with Appium\n- Kubernetes",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "playwright",
+     "cypress"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "typescript",
+     "java"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "api_testing"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "performance_testing"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "ci_cd",
+     "jenkins"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "docker"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "contract_testing"
+    ],
+    "level": "work",
+    "required": false
+   },
+   {
+    "skills": [
+     "appium"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "kubernetes"
+    ],
+    "level": "missing",
+    "required": false
+   }
+  ]
+ },
+ {
+  "id": "M01",
+  "branch": "mobile",
+  "resume": "Abhishek Tiwari\nabhishek.t@example.com | Varanasi\nSKILLS\nKotlin, Java, Android Studio, Jetpack Compose, Room DB, Retrofit, Fire Base, Git, MVVM\nPROJECTS\nGhat boat booking app\n- Kotlin and Jetpack Compose; tourists pick a ghat and time, boat men get a call\n- 23 boat men used it for one month, 410 rides\n- Room DB keeps bookings when there is no network\nHindi typing game\n- Java, on Play Store, 1,200 installs\nINTERNSHIP\nAndroid Intern, Appnest Labs, 3 months in 2025\n- Added login with Fire Base and fixed 14 crash reports\n- Replaced old network code with Retrofit\nEDUCATION\nB.Tech CSE, 2026, 7.7 CGPA",
+  "post": "Android Developer (0-1 year)\nRequirements:\n- Kotlin and Java\n- Android SDK, Android Studio\n- Jetpack Compose\n- MVVM architecture\n- Retrofit, Room\n- Firebase\nGood to have:\n- Coroutines and Flow\n- Unit testing\n- CI/CD for mobile",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "kotlin"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "java"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "android_development",
+     "android_sdk"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "jetpack_compose"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "mvvm"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "retrofit"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "room_db"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "firebase"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "kotlin_coroutines"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "unit_testing"
+    ],
+    "level": "missing",
+    "required": false
+   }
+  ]
+ },
+ {
+  "id": "M02",
+  "branch": "mobile",
+  "resume": "Kavya Menon\nkavya.menon@example.com | Thiruvananthapuram\nMobile Developer\nEXPERIENCE\nMobile Developer, Oceanic Apps, Trivandrum — Oct 2023 to Present\n- Build ReactNative apps for two banks and a bus operator, 90,000 users together\n- Moved the bus app to TypeScript, crashes fell from 2.1% to 0.6%\n- Released 19 versions on Play Store and App Store\n- Push messages with Fire Base Cloud Messaging\nSKILLS\nReactNative, TypeScript, JavaScript, Redux, Fire Base, Android Studio, XCode, Git\nEDUCATION\nB.Tech IT, KTU, 2023\nAlso know: flutter (one course, not used at work)",
+  "post": "React Native Developer\nRequirements:\n- React Native\n- JavaScript / TypeScript\n- Redux\n- Firebase\n- Publishing to Play Store and App Store\nGood to have:\n- Flutter\n- Native modules in Swift or Kotlin\n- Jest",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "react_native"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "javascript",
+     "typescript"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "redux"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "firebase"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "play_store_publishing",
+     "app_store_release"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "flutter"
+    ],
+    "level": "listed",
+    "required": false
+   },
+   {
+    "skills": [
+     "swift",
+     "kotlin"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "jest"
+    ],
+    "level": "missing",
+    "required": false
+   }
+  ]
+ },
+ {
+  "id": "M03",
+  "branch": "mobile",
+  "resume": "Yash Patel\nyash.p@example.com, Surat\nDiploma + B.E. Computer, GTU 2026, 7.4\nTechnical: Flutter, Dart, Fire base, Sqlite, HTML, C, OOPS\nExploring Swift UI\nProjects\nDiamond weight log: Flutter app for my father's unit. Workers enter weight before and after cutting. Works offline with Sqlite and syncs at night to Fire base. 18 workers use daily since March 2025.\nGarba pass scanner: Flutter, reads QR at gate. 2,300 passes in 9 nights, 4 false scan.\nActivities: volunteer in Navratri committee, cricket\nInternship: Flutter Intern in Technobridge, 2 months. Made profile and notification screens in Flutter.",
+  "post": "Flutter Developer Intern\nRequirements:\n- Flutter and Dart\n- Firebase\n- REST API integration\n- SQLite or Hive\n- OOP concepts\n- Git\nPlus:\n- State management (Bloc, Provider)\n- Play Store release\n- SwiftUI",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "flutter"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "dart"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "firebase"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "rest_apis"
+    ],
+    "level": "missing",
+    "required": true
+   },
+   {
+    "skills": [
+     "sqlite"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "oop"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "git"
+    ],
+    "level": "missing",
+    "required": true
+   },
+   {
+    "skills": [
+     "state_management"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "play_store_publishing"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "swiftui"
+    ],
+    "level": "learning",
+    "required": false
+   }
+  ]
+ },
+ {
+  "id": "S01",
+  "branch": "security",
+  "resume": "Ritika Bhatt\nritika.bhatt@example.com | Dehradun\nSECURITY ANALYST\nEXPERIENCE\nSOC Analyst L1 | Himalaya Cyber Cell | Dehradun | Aug 2024 - Present\n- Watch Splunk alerts in shifts, about 70 a day, and close or pass them within 20 minutes\n- Wrote 6 Splunk rules for failed VPN login, false alerts fell by a third\n- Checked phishing mails sent by staff, 15 to 20 in a week\nSKILLS\nSplunk, SIEM, Wire shark, Nmap, MITRE ATT&CK, Linux, TCP-IP, Python (basic)\nStudying for CEH\nEDUCATION\nB.Tech CSE (Cyber Security), UTU, 2024\nCERTIFICATION\nCompTIA Security+",
+  "post": "SOC Analyst\nRequirements:\n- SIEM tools such as Splunk or QRadar\n- Incident response\n- Phishing analysis\n- Network fundamentals (TCP/IP)\n- MITRE ATT&CK\n- Linux\nGood to have:\n- Python scripting\n- EDR\n- CEH or Security+",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "siem_soc",
+     "splunk"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "incident_management",
+     "digital_forensics"
+    ],
+    "level": "missing",
+    "required": true
+   },
+   {
+    "skills": [
+     "phishing_analysis"
+    ],
+    "level": "missing",
+    "required": true
+   },
+   {
+    "skills": [
+     "tcp_ip"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "mitre_attack"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "linux"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "python"
+    ],
+    "level": "listed",
+    "required": false
+   },
+   {
+    "skills": [
+     "edr"
+    ],
+    "level": "missing",
+    "required": false
+   }
+  ]
+ },
+ {
+  "id": "S02",
+  "branch": "security",
+  "resume": "Zaid Khan\nzaid.khan@example.com | Aligarh | 2026\nB.Tech Computer Engg, AMU, 8.0 CGPA\nSKILLS\nBurp Suite, Nmap, Metasploit, Kali Linux, Python, OWASP Top 10, Bash, Networking\nPROJECTS\nWeb app scanner\n- Python tool that checks a site for 5 OWASP Top 10 faults; tried on 8 practice sites with permission\n- Found SQL injection in our department page and reported it, fixed in 2 days\nPassword habit survey\n- Asked 260 students, 48% use the same password in 3 or more places\nCTF\nRank 41 of 600 teams in a national CTF, solved web and crypto rounds\nLEARNING\nCloud security, AWS",
+  "post": "Security Engineer Intern (VAPT)\nRequirements:\n- Penetration testing\n- Burp Suite, Nmap, Metasploit\n- OWASP Top 10\n- Python or Bash scripting\n- Linux\n- Networking basics\nPreferred:\n- AWS security\n- Mobile app security",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "penetration_testing"
+    ],
+    "level": "missing",
+    "required": true
+   },
+   {
+    "skills": [
+     "security_tools"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "owasp_appsec",
+     "application_security"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "python",
+     "bash"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "linux"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "tcp_ip"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "aws"
+    ],
+    "level": "learning",
+    "required": false
+   },
+   {
+    "skills": [
+     "mobile_security"
+    ],
+    "level": "missing",
+    "required": false
+   }
+  ]
+ },
+ {
+  "id": "B09",
+  "branch": "backend",
+  "resume": "Tejaswini K\ntejaswini.k@example.com | Vizag | 90000 12121\nEDUCATION\nB.Tech ECE, 2025, 7.5 CGPA (switched to software)\nWORK EXPERIENCE\nTrainee Engineer, Coastal Softech, Vizag, Aug 2025 - Present\nWorking in support team of a Dot Net application. Check logs, run SQL queries in MS SQL and pass the bug to developers. Closed 85 tickets till now.\nPROJECTS\nBus pass renewal (C# and ASP.NET Core)\nStudents apply online and office approves. 3 forms and one report. Data in MS SQL.\nSKILLS\nC#, ASP.NET Core, MS SQL, HTML, CSS, JavaScript, Visual Studio, Git\nCOURSES\nFull stack Dot Net course at a coaching centre, 4 months",
+  "post": ".NET Developer\nRequirements:\n- C# and .NET Core\n- ASP.NET Web API\n- SQL Server\n- Entity Framework\n- JavaScript, HTML, CSS\n- Git\nGood to have:\n- Angular or React\n- Azure\n- Microservices",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "csharp"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "aspnet_core"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "sql_server"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "javascript"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "html"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "css"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "git"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "angular",
+     "react"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "azure"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "microservices"
+    ],
+    "level": "missing",
+    "required": false
+   }
+  ]
+ },
+ {
+  "id": "B10",
+  "branch": "backend",
+  "resume": "OM PRAKASH\nomprakash@example.com\n9000013131, Bhubaneswar\nSUMMARY\nFinal year CSE student. 2 internships. Good in problem solving.\nINTERNSHIPS\n1. Backend intern, Udaan Edu, Bhubaneswar (May 2025 to July 2025). Made attendance APIs in NestJS with Postgre SQL. 1,100 students marked daily. Wrote test cases in Jest.\n2. Web intern, Local Bazaar (Dec 2024 to Jan 2025). Small changes in Word Press site.\nPROJECT\nCyclone help desk: people send SMS, volunteers see it on a map. NodeJS, Redis pub/sub, Leaflet. Tried in one drill with 35 volunteers.\nSKILLS\nNestJS, NodeJS, TypeScript, Postgre SQL, Redis, Jest, Docker, DSA (C++), Computer Network, DBMS\nEDUCATION\nB.Tech CSE, BPUT, 2026, 8.8 CGPA",
+  "post": "SDE Intern - Backend\nRequirements:\n- Node.js (NestJS preferred)\n- TypeScript\n- PostgreSQL\n- Data structures and algorithms\n- DBMS and computer networks\n- Testing with Jest\nGood to have:\n- Redis\n- Docker\n- RabbitMQ\n- Kubernetes",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "node_js"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "nestjs"
+    ],
+    "level": "work",
+    "required": false
+   },
+   {
+    "skills": [
+     "typescript"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "postgresql"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "dsa"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "dbms_fundamentals"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "tcp_ip"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "jest"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "redis"
+    ],
+    "level": "project",
+    "required": false
+   },
+   {
+    "skills": [
+     "docker"
+    ],
+    "level": "listed",
+    "required": false
+   },
+   {
+    "skills": [
+     "rabbitmq"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "kubernetes"
+    ],
+    "level": "missing",
+    "required": false
+   }
+  ]
+ },
+ {
+  "id": "X01",
+  "branch": "edge",
+  "resume": "Rakesh Gowda\nrakesh.g@example.com | Mysuru\nCIVIL ENGINEER moving to IT\nEXPERIENCE\nSite Engineer, Deccan Build, Mysuru, 2022 - 2024\n- Checked concrete and steel work on a 6 floor building, prepared bills in Excel\n- Made bar bending schedule and daily reports\nTRAINING\nJava Full Stack course, 6 months, 2025: Core Java, HTML, CSS, Spring Boot, MySQL\nPROJECT IN COURSE\nLabour attendance: Core Java and MySQL, prints weekly wage list. Used my own site data of 45 labour.\nSKILLS\nCore Java, SQL, HTML, CSS, Excel, AutoCAD\nEDUCATION\nB.E. Civil, VTU, 2022",
+  "post": "Junior Java Developer\nRequirements:\n- Core Java, OOPs\n- Spring Boot\n- MySQL\n- HTML, CSS\n- Git\nGood to have:\n- React\n- REST APIs",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "java"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "oop"
+    ],
+    "level": "missing",
+    "required": true
+   },
+   {
+    "skills": [
+     "spring_boot"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "mysql"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "html"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "css"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "git"
+    ],
+    "level": "missing",
+    "required": true
+   },
+   {
+    "skills": [
+     "react"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "rest_apis"
+    ],
+    "level": "missing",
+    "required": false
+   }
+  ]
+ },
+ {
+  "id": "X02",
+  "branch": "edge",
+  "resume": "MANISH\nmanish@example.com\nSKILLS: Java, Python, C, C++, JavaScript, TypeScript, Go, Rust, React, Angular, Vue, Node, Django, Flask, Spring Boot, MySQL, MongoDB, PostgreSQL, Redis, Kafka, Docker, Kubernetes, AWS, Azure, GCP, Terraform, Jenkins, Git, TensorFlow, PyTorch, Hadoop, Spark\nPROJECT\nOnline shop using HTML and PHP. It has cart, login and admin page. Made for final year submission with two friends. Report of 60 pages was submitted and viva was done in May.\nEDUCATION\nB.Tech CSE 2025, 65%\nOTHER\nAttended workshop on cloud computing and one on ethical hacking. Good communication skill and team player. Willing to relocate anywhere in India and to work in any shift.",
+  "post": "Backend Developer\nRequirements:\n- Java, Spring Boot\n- MySQL\n- Kafka\n- Docker, Kubernetes\n- AWS\nGood to have:\n- Redis",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "java"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "spring_boot"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "mysql"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "kafka"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "docker"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "kubernetes"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "aws"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "redis"
+    ],
+    "level": "listed",
+    "required": false
+   }
+  ]
+ },
+ {
+  "id": "X03",
+  "branch": "edge",
+  "resume": "Fathima Beevi\nfathima.b@example.com | Madurai\nCareer break 2022 to 2025 (child care). Back to work now.\nEXPERIENCE\nSoftware Engineer, Temple City Soft, Madurai, June 2018 - March 2022\n- Developed and supported Java EE screens for a hospital system, 7 hospitals\n- Wrote Oracle SQL reports and stored procedures\n- Trained 3 new joiners\nRECENT\nReact and Node course (Udemy), finished Nov 2025\nPractice project: clinic token app with React and Node, shows waiting number on phone, neighbour clinic tried for 5 days\nSKILLS\nJava, Oracle SQL, PL/SQL, JavaScript, React, Node, Git\nEDUCATION\nM.Sc IT, Madurai Kamaraj University, 2018",
+  "post": "Full Stack Engineer\nRequirements:\n- Java or Node.js\n- React\n- SQL\n- REST APIs\n- Git\nNice to have:\n- Spring Boot\n- Docker",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "java",
+     "node_js"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "react"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "sql"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "rest_apis"
+    ],
+    "level": "missing",
+    "required": true
+   },
+   {
+    "skills": [
+     "git"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "spring_boot"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "docker"
+    ],
+    "level": "missing",
+    "required": false
+   }
+  ]
+ },
+ {
+  "id": "X04",
+  "branch": "edge",
+  "resume": "Akash Roy, akash.roy@example.com, Durgapur\nB.Tech CSE final year, NIT Durgapur, 8.9 CGPA\nCompetitive programming: Codeforces 1720, LeetCode 1,100 problems, ICPC regional 2025 rank 38\nLanguages: C++, Python\nSubjects: Data Structure, Algorithms, Operating System, DBMS, Computer Network, Object Oriented Programming\nResearch intern, IIT Kharagpur, summer 2025: wrote a C++ simulator for cache replacement, tested 4 policies on 12 traces. Our policy had 6% less misses on 9 traces. Poster accepted in a student workshop.\nProject: shell in C++ with pipes, history and background jobs\nProject: judge for our coding club in Python and Docker, 90 students used in 3 contests",
+  "post": "Software Engineer - Campus\nMinimum qualifications:\n- Data structures and algorithms\n- One of C++, Java or Python\n- Operating systems, DBMS, computer networks\n- OOP\nPreferred qualifications:\n- Distributed systems\n- Linux\n- Git",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "dsa"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "cpp",
+     "java",
+     "python"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "operating_systems"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "dbms_fundamentals"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "tcp_ip"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "oop"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "distributed_systems"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "linux"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "git"
+    ],
+    "level": "missing",
+    "required": false
+   }
+  ]
+ },
+ {
+  "id": "X05",
+  "branch": "edge",
+  "resume": "Shreya Ghosh\nshreya.ghosh@example.com | Siliguri\nEducation\nB.Tech CSE 2027 (3rd year), 8.2 CGPA\nSkills\nPython, HTML, CSS, JavaScript, C, Git\nWant to learn: React, SQL, Docker\nProjects\nTea garden rain log: Python script and small HTML page. Shows rain of last 30 days from a home gauge. I note the reading daily at 8 am since June.\nClass timetable page: HTML, CSS and JavaScript. 70 classmates use it.\nClubs\nCoding club member, organised one git and GitHub session for 60 juniors\nAchievements\nDistrict level science fair winner in school\nLooking for a summer internship of 2 months, can work from home or in Kolkata",
+  "post": "Web Development Intern\nRequirements:\n- HTML, CSS, JavaScript\n- React basics\n- Git and GitHub\nGood to have:\n- Python or Node.js\n- SQL\n- UI design in Figma",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "html"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "css"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "javascript"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "react"
+    ],
+    "level": "learning",
+    "required": true
+   },
+   {
+    "skills": [
+     "git",
+     "github"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "python",
+     "node_js"
+    ],
+    "level": "project",
+    "required": false
+   },
+   {
+    "skills": [
+     "sql"
+    ],
+    "level": "learning",
+    "required": false
+   },
+   {
+    "skills": [
+     "figma"
+    ],
+    "level": "missing",
+    "required": false
+   }
+  ]
+ },
+ {
+  "id": "X06",
+  "branch": "edge",
+  "resume": "Deepak Chauhan\ndeepak.c@example.com | Shimla\nSkills: Python, Flask, SQL Alchemy, Postgres, Linux, Git, Docker, AWS Lambda\nExperience\nPython Developer | Hill Tourism Tech | Shimla | Nov 2023 - now\n> Flask back end for hotel booking, 130 hotels\n> Moved image resize to AWS Lambda, the bill went from 9,000 to 2,100 rupees a month\n> Postgres full text search in Hindi and English\n> Took the site through one snow week with 5 times normal traffic\nTeaching assistant, HPU, 2022 - 2023\n> Took Data Structure lab in C for 60 students\nEducation\nM.Sc Computer Science, HPU, 2022",
+  "post": "Python Backend Engineer\nRequirements:\n- Python and Flask or FastAPI\n- PostgreSQL\n- AWS\n- Docker\n- Linux\n- Data structures\nGood to have:\n- Elasticsearch\n- Celery\n- GraphQL",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "python"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "flask",
+     "fastapi"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "postgresql"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "aws"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "docker"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "linux"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "dsa"
+    ],
+    "level": "work",
+    "required": true
+   },
+   {
+    "skills": [
+     "elasticsearch"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "celery"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "graphql"
+    ],
+    "level": "missing",
+    "required": false
+   }
+  ]
+ },
+ {
+  "id": "X07",
+  "branch": "edge",
+  "resume": "Manoj Pillai\nmanoj.p@example.com | Kollam\nSKILLS\nJava, Python, AutoCAD, SQL\nEDUCATION\nB.Tech Mechanical, KTU, 2024\nPROJECT\nGear pump design: drew it in SolidWorks and checked stress by hand. Made a small Python script for the pressure table.\nEXPERIENCE\nTrainee, Kollam Pumps, 2024 - 2025\n- Checked 60 pump parts a day with vernier and gauge",
+  "post": "Graduate Trainee Engineer - Mechanical\nRequirements:\n- AutoCAD and SolidWorks\n- GD&T\n- CNC machining basics\nGood to have:\n- Python",
+  "notCs": true,
+  "answers": []
+ },
+ {
+  "id": "X08",
+  "branch": "edge",
+  "resume": "Bhavana R\nbhavana.r@example.com | Salem\nSUMMARY\nFresher with no work experience in Docker or AWS, but ready to learn.\nSKILLS\nPython, Flask, MySQL, HTML, CSS, Git\nPROJECTS\nSaree stock register\n- Flask app for a shop with 1,400 items; shows what sold in the week\n- MySQL backup copied to a pen drive by one click\nBus timing bot\n- Python bot that answers \"next bus\" for 12 stops, 90 users\nEDUCATION\nB.E. CSE, Anna University, 2026, 8.2 CGPA",
+  "post": "Python Developer (Fresher)\nRequirements:\n- Python\n- Flask or Django\n- SQL\n- HTML, CSS\n- Docker\nGood to have:\n- AWS\n- Redis",
+  "notCs": false,
+  "answers": [
+   {
+    "skills": [
+     "python"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "flask",
+     "django"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "sql"
+    ],
+    "level": "project",
+    "required": true
+   },
+   {
+    "skills": [
+     "html"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "css"
+    ],
+    "level": "listed",
+    "required": true
+   },
+   {
+    "skills": [
+     "docker"
+    ],
+    "level": "missing",
+    "required": true
+   },
+   {
+    "skills": [
+     "aws"
+    ],
+    "level": "missing",
+    "required": false
+   },
+   {
+    "skills": [
+     "redis"
+    ],
+    "level": "missing",
+    "required": false
+   }
+  ]
+ }
+]

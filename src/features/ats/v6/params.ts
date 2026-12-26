@@ -36,9 +36,16 @@ export interface V6Params {
   /** Credit for a requirement that appears only in Skills / Summary / Certifications. */
   thetaListed: number;
   /**
+   * Credit for a skill the resume says it is learning, and for a listed skill past the listed-only cap (owner decision,
+   * 26 Dec 2026: naming a skill always earns something, never nothing).
+   */
+  thetaLearning: number;
+  /** Set to 0 for a stuffed list (stuffedListMin): there the skills past the cap still earn nothing. Else thetaLearning. */
+  thetaPastCap?: number;
+  /**
    * Listed-only cap (owner decision, 16 Dec 2026): at most
    * listedAllowanceBase + listedAllowancePerEvidenced x (skills the resume shows in work or project
-   * lines) listed-only requirement rows earn listed credit; the rest earn none until a bullet shows them.
+   * lines) listed-only requirement rows earn listed credit; the rest earn thetaLearning until a bullet shows them.
    */
   listedAllowanceBase: number;
   listedAllowancePerEvidenced: number;
@@ -59,13 +66,14 @@ export interface V6Params {
 }
 
 export const V6_PARAMS: Readonly<V6Params> = Object.freeze({
-  modelVersion: '6.1.0-start',
+  modelVersion: '6.2.0-start',
   calibrated: false,
   thetaProject: 0.75,
   thetaProjectThin: 0.6,
   thetaProjectDeep: 0.9,
   fresher: Object.freeze({ thetaProjectThin: 0.55, thetaProject: 0.8, thetaProjectDeep: 0.95, thinTo: 0.25, deepFrom: 1.75, thetaListed: 0.4, listedAllowanceBase: 4 }),
   thetaListed: 0.35,
+  thetaLearning: 0.15,
   listedAllowanceBase: 2,
   listedAllowancePerEvidenced: 2,
   stuffedListMin: 30,

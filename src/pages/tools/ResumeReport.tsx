@@ -226,6 +226,7 @@ export default function ResumeReport(props: ResumeReportProps) {
                       <AiEvidencePanel
                         report={engineResult.evidencePipeline}
                         rows={v6.requirements}
+                        computerScience={v6.computerScience}
                         onRescanWithAi={retryWithAi}
                         variant="classic"
                       />
@@ -745,6 +746,7 @@ export default function ResumeReport(props: ResumeReportProps) {
                   <AiEvidencePanel
                   report={engineResult.evidencePipeline}
                   rows={v6?.requirements}
+                  computerScience={v6?.computerScience}
                   onRescanWithAi={retryWithAi}
                   variant="classic"
                 />

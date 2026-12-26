@@ -189,7 +189,7 @@ export const LearningPathTab: React.FC<LearningPathTabProps> = ({ result }) => {
                                 ? 'bg-black text-danger border border-danger/60'
                                 : 'bg-black text-pale-yellow border border-pale-yellow/60'
                             }`}>
-                              {learnStatusText(item.status)}
+                              {learnStatusText(item.status, item.inProgress)}
                             </span>
                           </div>
                           <p className="text-xs text-silver truncate mt-0.5">
@@ -256,9 +256,9 @@ export const LearningPathTab: React.FC<LearningPathTabProps> = ({ result }) => {
                           <p className="text-xs font-bold text-white uppercase tracking-[1.4px]">Plan</p>
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                             {/* "Learn" repeats the topics above and "Add it to your resume" the line below, so neither is shown twice. */}
-                            {item.steps.filter((st) => !(st.title === 'Learn' && (item.topics?.length ?? 0) > 0) && st.title !== 'Add it to your resume').map((st) => (
+                            {item.steps.filter((st) => !(st.title === 'Learn' && (item.topics?.length ?? 0) > 0) && st.title !== 'Add it to your resume').map((st, n) => (
                               <div key={st.stepNumber} className="p-3.5 rounded bg-near-black border border-charcoal text-xs space-y-1">
-                                <span className="font-bold text-volt uppercase tracking-[1px]">Step {st.stepNumber}: {st.title}</span>
+                                <span className="font-bold text-volt uppercase tracking-[1px]">Step {n + 1}: {st.title}</span>
                                 <p className="text-silver leading-relaxed">{st.action}</p>
                               </div>
                             ))}

@@ -7,13 +7,15 @@ export const SUGGEST_PARAMS = {
   /** Importance of a requirement by where the post puts it. */
   tag: { required: 1, preferred: 0.55, duties: 0.7 },
   /** How much a requirement still needs proof, by what the resume shows. */
-  level: { missing: 1, contradicted: 1, listed: 0.8, project: 0.22, work: 0.08 },
+  level: { missing: 1, contradicted: 1, learning: 1, listed: 0.8, project: 0.22, work: 0.08 },
   /** A project can only cover so much: this many of the post's biggest needs count as full marks. */
   needsForFullMarks: 4,
   /** A tool of the same kind (AWS for a post that asks for Azure) counts partly. */
   sameKindCredit: 0.5,
   /** Projects whose scores are this close are treated as equal. */
   tieWindow: 0.035,
+  /** Wider for students, who choose from the projects a beginner can finish, so classmates get different ones. */
+  tieWindowStudent: 0.1,
   /** Below these a suggestion is not shown at all. */
   minProjectNeeds: 0.12,
   minProjectScore: 0.2,

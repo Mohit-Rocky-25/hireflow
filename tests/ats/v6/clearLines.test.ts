@@ -96,8 +96,9 @@ describe('Yes / No instead of "unsure"', () => {
     expect(r.ask).toBeUndefined();
   });
   it('an answer changes the report it came from', () => {
-    const cv = 'Asha\nasha@gmail.com | 9876543210\n\nEDUCATION\nB.Tech CSE, 2021 - 2025\n\nPROJECTS\nLeaf disease\n- Trained a model on 4,000 leaf photos my uncle sent and tested it on 600 it had not seen; it was wrong on wet leaves, so I added 300 of those\n\nSKILLS\nPython, PyTorch\n';
-    const jd = 'ML Engineer\nRequirements:\n- Python\n- Machine learning';
+    // Questions are asked on posts outside computer science; a CS post counts only named skills (26 Dec 2026).
+    const cv = 'Asha\nasha@gmail.com | 9876543210\n\nEDUCATION\nB.Tech Mechanical, 2021 - 2025\n\nPROJECTS\nTractor hitch\n- Drew 14 drawings of the hitch with tolerances after two farmers showed me where theirs cracked; the welder made it from them and it held 600 kg\n\nSKILLS\nAutoCAD, GD&T\n';
+    const jd = 'Design Engineer - Mechanical\nRequirements:\n- AutoCAD\n- GD&T\n- Sheet metal design';
     const first = (runAtsEngine(cv, jd) as any).result.v6;
     expect(first.questions.length).toBeGreaterThan(0);
     const key = first.questions[0].key;

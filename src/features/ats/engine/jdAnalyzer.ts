@@ -266,7 +266,7 @@ function keepProfessionalSkills<T extends { skillId: string; orAlternatives?: st
   if (professional.length === 0 || technical < TECHNICAL_ENOUGH || professional.length > technical) return skills;
   // In a plant, a site office or a test lab, "quality inspection" and "surveying" are the job itself.
   const ownTrade = skills.filter((s) => isPhysicalEngineering(s.skillId)).length >= PHYSICAL_ENOUGH;
-  return skills.filter((s) => !PROFESSIONAL_SKILL_IDS.has(s.skillId) || (ownTrade && ENGINEERING_TRADES.has(s.skillId)));
+  return skills.filter((s) => !PROFESSIONAL_SKILL_IDS.has(s.skillId) || s.skillId === 'wordpress_cms' || (ownTrade && ENGINEERING_TRADES.has(s.skillId)));
 }
 
 export function analyzeJobDescription(
@@ -280,6 +280,8 @@ export function analyzeJobDescription(
   // 1. Detect target role from title or keywords
   let detectedRole = ROLES_LIST.find(r => r.id === 'software_engineer_generic') || ROLES_LIST[0];
   let highestRoleScore = 0;
+  /** The score for one mention of the role's name anywhere in the post; skills alone give 1 each. */
+  const ROLE_NAMED = 10;
 
   // The job title decides first: body keywords (an "About us" stack line, a tool list) must not turn a
   // Product Manager or Embedded Firmware posting into "Backend Engineer".
@@ -846,7 +848,16 @@ function mapLevelToken(raw: string): 'entry' | 'mid' | 'senior' | 'lead' | undef
   // 5. P0.2: Clean separation of explicit requirements vs. inferred role recommendations.
   // NEVER automatically inject role-archetype defaults as employer must-haves!
   const inferredRecommendations: InferredRecommendation[] = [];
+  // A post that names its language is not missing two others, and one that names a database already asks for SQL.
+  const askedKinds = new Set([...requirementsMap.values()].map((r) => ALL_TAXONOMY_SKILLS.find((s) => s.id === r.skillId)?.category));
+  const alreadyAsked = (id: string) => (id === 'sql' ? askedKinds.has('databases') : askedKinds.has('languages') && ALL_TAXONOMY_SKILLS.find((s) => s.id === id)?.category === 'languages');
+  // A security post that asks for Python is not a backend post missing Node.js: the post names the role, or most of
+  // what it asks for belongs to it.
+  const ofRole = new Set([...detectedRole.must, ...detectedRole.nice].map((m) => m.skillId));
+  const askedIds = [...requirementsMap.values()].map((r) => r.skillId);
+  const isThisRole = highestRoleScore >= ROLE_NAMED || askedIds.filter((id) => ofRole.has(id)).length * 2 > askedIds.length;
   for (const must of detectedRole.must) {
+    if (!isThisRole || alreadyAsked(must.skillId)) continue;
     if (!requirementsMap.has(must.skillId) && !coveredSkillIds.has(must.skillId)) {
       const s = ALL_TAXONOMY_SKILLS.find(sk => sk.id === must.skillId);
       if (s) {

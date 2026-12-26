@@ -19,13 +19,13 @@ import { scanAiSkillMentions, skillIdsFor, stemsOf, wordingCreditIds, wordingSup
 import { ELIGIBILITY_LINE_REGEX, type TaggedLine } from '../engine/jdTagger';
 import type { JdAnalysis, ParsedSection } from '../engine/types';
 import { PROFESSIONAL_SKILL_IDS } from '../knowledge/taxonomy/professionalSkills';
-import { isBareSkillList, isNotUsage, levelOfSection } from './levels';
+import { isBareSkillList, isNotUsage, LEVEL_RANK, levelOfSection } from './levels';
 import { askAbout } from './questions';
 import { fixFor, NOT_SCORED_SKILLS } from './requirements';
 import type { EvidenceLevel, RequirementRow, ScoredTag } from './types';
 import { looksLikeToolName, NOT_SKILLS, SOFT_REQUIREMENT } from './unrecognized';
 
-const RANK: Record<EvidenceLevel, number> = { work: 4, project: 3, listed: 2, missing: 1, contradicted: 0 };
+const RANK = LEVEL_RANK;
 const atMost = (level: EvidenceLevel, cap: EvidenceLevel): EvidenceLevel => (RANK[level] > RANK[cap] ? cap : level);
 
 /** Ways of working, which a line can show without naming them. Everything else is a tool that must be named. */
@@ -52,7 +52,7 @@ const isPractice = (id: string): boolean => TECHNICAL_PRACTICES.has(id) || PROFE
 /** Text aimed at the reader of the resume rather than about the candidate. */
 const INSTRUCTION = /\b(?:ignore|disregard)\b.{0,40}\b(?:instructions?|rules|above|previous)\b|\bgive\s+(?:me|this|the)\b.{0,30}\b(?:score|100)\b|\bmark\s+(?:all|every|this)\b.{0,40}\b(?:met|demonstrated|pass)/i;
 
-const norm = (t: string): string =>
+export const norm = (t: string): string =>
   t.toLowerCase().replace(/[‘’`´]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-').replace(/\s+/g, ' ').trim();
 const clean = (t: string): string => t.replace(/^[\s\-*•▪●◦]+/, '').trim();
 
@@ -87,7 +87,7 @@ function locateQuote(quote: string, sections: ParsedSection[], requirement: stri
 }
 
 /** Tool-shaped words in a requirement ("CUDA", "SmartForms"): the resume must name one of them. */
-function toolWords(text: string): string[] {
+export function toolWords(text: string): string[] {
   return (text.match(/[A-Za-z][A-Za-z0-9.+#]*/g) ?? []).map((w) => w.replace(/\.$/, '')).filter((w) => (looksLikeToolName(w) || /^[A-Z]{3,}$/.test(w)) && !NOT_SKILLS.has(w.toLowerCase()));
 }
 
@@ -122,7 +122,7 @@ export interface AiReadingInput {
 }
 
 /** Where the post puts a requirement the AI read; null when that place asks for nothing. */
-function placeInPost(req: AiJdRequirement, lines: TaggedLine[]): { tag: ScoredTag; jdQuote: string } | null {
+export function placeInPost(req: AiJdRequirement, lines: TaggedLine[]): { tag: ScoredTag; jdQuote: string } | null {
   const q = norm(clean(req.jdQuote));
   const line = lines.find((l) => norm(l.text).includes(q)) ?? lines.find((l) => l.text.length > 20 && q.includes(norm(clean(l.text))));
   const said: ScoredTag = req.priority === 'must' ? 'required' : 'preferred';

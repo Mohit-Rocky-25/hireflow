@@ -171,10 +171,12 @@ export interface DraftInput {
   order: readonly DraftPart[];
   /** The resume's own kind of work, used when the line alone does not say: decides X-Y-Z and the "which" blank only. */
   sectorHint?: string;
+  /** The line opens with the tools it was made in: "Kotlin and Jetpack Compose; tourists pick a time". */
+  opensWithTools?: 'only' | 'then more';
 }
 
 /** Builds the draft, or nothing when the line has nothing to add. */
-export function draftFor({ base, proof, field, order, sectorHint }: DraftInput): LineDraft {
+export function draftFor({ base, proof, field, order, sectorHint, opensWithTools }: DraftInput): LineDraft {
   const clean = withoutFiller(base);
   const slots: DraftSlot[] = [];
   const parts: Array<string | number> = [];
@@ -194,10 +196,10 @@ export function draftFor({ base, proof, field, order, sectorHint }: DraftInput):
     if (topic.length > 2 && !OWN_SUBJECT.test(raw) && !/^to\s/i.test(raw) && !STARTS_WITH_VERB.test(raw) && !LATER_ACTION.test(raw)) {
       const resultFirst = !hides && PLAIN_RESULT.test(topic);
       const people = !withWhom && PEOPLE.test(topic);
-      body = resultFirst ? `; ${lowerTopic(topic)}` : withWhom ? ` with ${raw.replace(/^with\s+/i, '')}` : ` ${people ? lowerTopic(topic) : topic}`;
+      body = opensWithTools === 'only' ? ` with ${topic}` : resultFirst ? `; ${lowerTopic(topic)}` : withWhom ? ` with ${raw.replace(/^with\s+/i, '')}` : ` ${people ? lowerTopic(topic) : topic}`;
       verbGone = true;
       parts.push(
-        add({ part: 'did', ask: `What did you do yourself in ${theOrNot(shortTopic(topic))}?`, lead: '', label: LABEL.did, hint: field.did, fallback: hides ? hides[0].trim() : '', ...(people ? { tail: ' with' } : {}) })
+        add({ part: 'did', ask: opensWithTools || /^[A-Z]\w+s\s+[a-z]+\s+(?:with|in|on|through|using|for)\b/.test(topic) ? 'What did you do yourself here?' : `What did you do yourself in ${theOrNot(shortTopic(topic))}?`, lead: '', label: LABEL.did, hint: field.did, fallback: hides ? hides[0].trim() : '', ...(people ? { tail: ' with' } : {}) })
       );
     }
   }
@@ -227,11 +229,13 @@ export function draftFor({ base, proof, field, order, sectorHint }: DraftInput):
   // 3. Any other weak line: a blank for each missing part, the most useful first, told in the usual order.
   parts.push(body);
   const room = MAX_BLANKS - slots.length;
+  // "Used by the NSS unit": the unit is not what was made, so the question says "it".
+  const unsure = !!opensWithTools || /^\w+(?:ed|en)\s+by\b/i.test(clean) || (verbGone && /^\w+s\s+[a-z]+\s+(?:with|in|on|through|using|for)\b/i.test(body.trim()));
   const pick = order.filter((p) => p !== 'did' && proof.missing.includes(p)).slice(0, room);
   const long = body.split(/\s+/).length > LONG_LINE || /[;:]/.test(body.replace(/^;\s*/, ''));
   for (const [i, p] of NATURAL.filter((x) => pick.includes(x as DraftPart)).entries()) {
     const f = field.parts[p as Exclude<DraftPart, 'did'>];
-    parts.push(long && i === 0 ? '. ' : JOINS_DIRECTLY.test(f.lead) ? ' ' : ', ', add({ part: p, ask: aboutThis(f.ask, obj), lead: f.lead, label: LABEL[p], hint: f.hint }));
+    parts.push(long && i === 0 ? '. ' : JOINS_DIRECTLY.test(f.lead) ? ' ' : ', ', add({ part: p, ask: aboutThis(f.ask, unsure ? '' : obj), lead: f.lead, label: LABEL[p], hint: f.hint }));
   }
   return { parts, slots };
 }

@@ -68,15 +68,15 @@
         "AWS"
       ],
       "beforeScore": 11,
-      "afterScore": 19,
-      "delta": 8
+      "afterScore": 23,
+      "delta": 12
     },
     {
       "skills": [
         "Java"
       ],
-      "beforeScore": 19,
-      "afterScore": 23,
+      "beforeScore": 23,
+      "afterScore": 27,
       "delta": 4
     }
   ],

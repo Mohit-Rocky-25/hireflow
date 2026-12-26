@@ -167,7 +167,7 @@ export function qualityChecks(q: QualityInput): QualityCheck[] {
     });
   }
 
-  const shown = q.rows.filter((r) => r.level !== 'missing' && r.level !== 'contradicted');
+  const shown = q.rows.filter((r) => r.level !== 'missing' && r.level !== 'learning' && r.level !== 'contradicted');
   if (shown.length > 0) {
     const listedOnly = shown.filter((r) => r.level === 'listed');
     checks.push({

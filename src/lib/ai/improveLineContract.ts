@@ -40,7 +40,11 @@ export function buildImprovePrompt({ line, answer, role }: ImproveLineInput): st
 const GLUE = new Set(
   `about after against along also among around because before behind being below between both during each every from have having into itself more most once only onto other over same since some such than that their them then there these they this those through together toward under until upon when where which while whose with within without your using used were what`.split(' ')
 );
-const words = (t: string) => t.toLowerCase().match(/[a-z][a-z+#.'-]*/g) ?? [];
+/** Short words that only join others. "SQL", "AWS", "Git" and "led" are facts, however short they are. */
+const SMALL = new Set(
+  `a an the and or but nor of on in to by at as is it its was are be am if so no not per via for off out up we i my me our us he she his her him you all any own how who why did had has can may too yet one`.split(' ')
+);
+const words = (t: string) => t.toLowerCase().match(/[a-z][a-z+#.'-]*/g)?.map((w) => w.replace(/[.'-]+$/, '')) ?? [];
 const numbers = (t: string) => t.match(/\d[\d.,]*/g)?.map((n) => n.replace(/[.,]+$/, '').replace(/,/g, '')) ?? [];
 const stem = (w: string) => w.replace(/[.'-]+$/, '').replace(/(?:ing|ed|es|s|er|ion|ions|ment)$/, '').slice(0, 6);
 
@@ -55,7 +59,7 @@ export function addsNothing(version: string, input: ImproveLineInput): boolean {
   const nums = new Set(numbers(source));
   if (numbers(version).some((n) => !nums.has(n))) return false;
   if (/%/.test(version) && !/%|percent|per cent/i.test(source)) return false;
-  return words(version).every((w) => w.length < 4 || GLUE.has(w) || allowed.has(root(w)));
+  return words(version).every((w) => SMALL.has(w) || GLUE.has(w) || allowed.has(root(w)));
 }
 
 export function verifyImprovedLines(raw: unknown, input: ImproveLineInput): string[] | null {

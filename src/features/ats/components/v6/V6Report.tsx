@@ -25,9 +25,12 @@ import {
   NOT_SCORED,
   FIX_RULE_LABEL,
   requiredShown,
+  requiredShownNote,
+  firstName,
 } from '../../v6/labels';
 import { CopyLine, RewriteCard } from '../RewriteCard';
 import { skillLine } from '../../v6/skillLine';
+import { LEVEL_RANK } from '../../v6/levels';
 import { MAX_QUESTIONS } from '../../v6/questions';
 import { V6_STYLES, type V6Variant } from './styles';
 import { firstLookFixes, FIRST_LOOK_NOTE, FIRST_LOOK_TITLE } from '../../v6/firstLook';
@@ -134,7 +137,7 @@ export const V6FitHeader: React.FC<BaseProps & { children?: React.ReactNode; tar
             <div className={s.inset}>
               <div className={s.eyebrow}>Required shown</div>
               <div className={`${s.figure} text-2xl mt-1`}>{req.total ? `${req.shown} / ${req.total}` : '—'}</div>
-              <div className={s.muted}>{report.counts.required.work + report.counts.required.project} in work or projects</div>
+              <div className={s.muted}>{requiredShownNote(report)}</div>
             </div>
             <div className={s.inset}>
               <div className={s.eyebrow}>Preferred shown</div>
@@ -213,8 +216,8 @@ export const V6EligibilityStrip: React.FC<BaseProps> = ({ report, variant }) => 
 };
 
 // ── Project Brief links (D6): open in a new tab so the report is never lost ──
-const briefHref = (label: string) => `/tools/build-briefs?skill=${encodeURIComponent(label)}`;
-const needsProof = (level: string) => level === 'missing' || level === 'listed' || level === 'contradicted';
+const briefHref = (label: string) => `/tools/build-briefs?skill=${encodeURIComponent(firstName(label))}`;
+const needsProof = (level: string) => level !== 'work' && level !== 'project';
 
 const BriefLink: React.FC<{ label: string; className: string }> = ({ label, className }) => (
   <a href={briefHref(label)} target="_blank" rel="noopener noreferrer" className={className} data-testid="v6-brief-link">
@@ -536,10 +539,9 @@ export const V6ChangesPanel: React.FC<BaseProps & { onShowAll?: (tab: 'skills' |
   const rewrites = [...(report.learning.rewrites ?? [])].sort((a, b) => a.score - b.score);
   const exampleFor = new Map(report.learning.items.map((i) => [i.skillId, i.exampleBullet] as const));
   const tagRank: Record<ScoredTag, number> = { required: 0, preferred: 1, duties: 2 };
-  const levelRank: Record<EvidenceLevel, number> = { contradicted: 0, missing: 1, listed: 2, project: 3, work: 4 };
   const skillChanges = report.requirements
-    .filter((r) => r.level === 'missing' || r.level === 'listed' || r.level === 'contradicted' || r.advice.length > 0)
-    .sort((a, b) => tagRank[a.tag] - tagRank[b.tag] || levelRank[a.level] - levelRank[b.level]);
+    .filter((r) => needsProof(r.level) || r.advice.length > 0)
+    .sort((a, b) => tagRank[a.tag] - tagRank[b.tag] || LEVEL_RANK[a.level] - LEVEL_RANK[b.level]);
   const formatFixes = report.qualityChecks.filter((c) => c.score < 1).sort((a, b) => a.score - b.score);
   const toState = report.eligibility.filter((e) => e.status !== 'pass');
 
@@ -588,8 +590,8 @@ export const V6ChangesPanel: React.FC<BaseProps & { onShowAll?: (tab: 'skills' |
           )}
           {skillChanges.slice(0, MAX_SKILL_CHANGES).map((r) => {
             const example =
-              r.skillIds.map((id) => exampleFor.get(id)).find(Boolean) ?? skillLine(r.label);
-            const needsProof = r.level === 'missing' || r.level === 'contradicted';
+              r.skillIds.map((id) => exampleFor.get(id)).find(Boolean) ?? skillLine(r.label, report.computerScience);
+            const notUsedYet = r.level === 'missing' || r.level === 'learning' || r.level === 'contradicted';
             return (
               <div key={r.id} className={`${s.inset} space-y-1.5`} data-testid="v6-change-skill">
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -598,12 +600,12 @@ export const V6ChangesPanel: React.FC<BaseProps & { onShowAll?: (tab: 'skills' |
                   </span>
                   <span className={s.level[r.level]}>{levelText(r)}</span>
                 </div>
-                {r.level === 'listed' && r.resumeQuote && (
+                {(r.level === 'listed' || r.level === 'learning') && r.resumeQuote && (
                   <p className={s.quote}>Your resume only says: &ldquo;{r.resumeQuote}&rdquo;</p>
                 )}
-                {(r.level === 'contradicted' || r.advice[0]) && (
+                {(r.level === 'contradicted' || r.level === 'learning' || r.advice[0]) && (
                   <p className={s.body}>
-                    {r.level === 'contradicted' ? `Your resume says you have not used ${r.label} yet. Do not claim it until you have built something with it.` : r.advice[0]!.text}
+                    {r.level === 'contradicted' ? `Your resume says you have not used ${r.label} yet. Do not claim it until you have built something with it.` : r.level === 'learning' ? r.fix : r.advice[0]!.text}
                   </p>
                 )}
                 {example && r.level === 'listed' && (
@@ -612,7 +614,7 @@ export const V6ChangesPanel: React.FC<BaseProps & { onShowAll?: (tab: 'skills' |
                     <CopyLine text={example} />
                   </div>
                 )}
-                {needsProof && example && <p className={s.muted}>Resume line once it is true: {example}</p>}
+                {notUsedYet && example && <p className={s.muted}>Resume line once it is true: {example}</p>}
               </div>
             );
           })}

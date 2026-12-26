@@ -67,15 +67,15 @@
         "Machine Learning"
       ],
       "beforeScore": 4,
-      "afterScore": 7,
-      "delta": 3
+      "afterScore": 8,
+      "delta": 4
     },
     {
       "skills": [
         "Concurrency"
       ],
-      "beforeScore": 7,
-      "afterScore": 7,
+      "beforeScore": 8,
+      "afterScore": 8,
       "delta": 0
     }
   ],

@@ -58,7 +58,8 @@ export const NAMED_BY_CHILD: Readonly<Record<string, readonly string[]>> = {
   linux: ['linux_sysadmin', 'linux_cli'],
   linux_cli: ['linux', 'linux_sysadmin', 'bash'],
   nosql: ['mongodb', 'cassandra', 'dynamodb', 'redis'],
-  scrum_agile: ['jira'],
+  pandas: ['pandas_numpy'],
+  numpy: ['pandas_numpy'],
   airflow: ['apache_airflow'],
   apache_airflow: ['airflow'],
   // Engineering tool families: naming SolidWorks names CAD, naming QGIS names GIS.

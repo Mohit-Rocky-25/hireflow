@@ -12,12 +12,34 @@ export const CS_SKILL_NAMES: Readonly<Record<string, readonly string[]>> = {
   aspnet_core: ['Dot Net Core', 'DotNet Core', 'ASP Dot Net'],
   javascript: ['Java Script', 'Vanilla JavaScript', 'JavaScript ES6'],
   node_js: ['Node JS'],
-  mongodb: ['Mongoose', 'Mongo DB'],
+  mongodb: ['Mongoose'],
   mysql: ['My SQL'],
   sql_server: ['MS SQL', 'MS SQL Server'],
-  postgresql: ['Postgre SQL'],
   kubernetes: ['K8'],
   dsa: ['DS & Algo', 'DS and Algo', 'DS & Algorithms', 'Data Structures & Algorithms', 'Data Structures and Algo'],
+  rest_apis: ['Django REST Framework', 'DRF'],
+  oracle_db: ['Oracle'],
+  linux: ['Kali Linux', 'Red Hat Linux', 'RHEL'],
+  contract_testing: ['Contract Tests'],
+  performance_testing: ['J Meter'],
+  junit: ['J Unit'],
+  application_security: ['SQL Injection', 'SQL Injections'],
+  // One-word names people write as two; the everyday ones are checked by riskyNames.ts.
+  playwright: ['Play Wright'],
+  firebase: ['Fire Base', 'Fire Store'],
+  airflow: ['Air Flow'],
+  apache_airflow: ['Air Flow'],
+  snowflake: ['Snow Flake'],
+  databricks: ['Data Bricks'],
+  bootstrap: ['Boot Strap'],
+  storybook: ['Story Book'],
+  webpack: ['Web Pack'],
+  postman: ['Post Man'],
+  redshift: ['Red Shift'],
+  retrofit: ['Retro Fit'],
+  tailwind_css: ['Tail Wind', 'Tail Wind CSS'],
+  elasticsearch: ['Elastic Search'],
+  security_tools: ['Wire Shark'],
   oop: ['Object Oriented Concepts', 'Object Oriented Programming Concepts', 'OOP Concepts', 'OOPS'],
   operating_systems: ['OS'],
   dbms_fundamentals: ['RDBMS Concepts', 'DBMS Concepts'],
@@ -26,3 +48,34 @@ export const CS_SKILL_NAMES: Readonly<Record<string, readonly string[]>> = {
   deep_learning: ['DL'],
   llms: ['LLM', 'Gen AI'],
 };
+
+/**
+ * Short names that are also ordinary words, written with a version number: "Go 1.22" can only be the language.
+ * Capitals are required, and "Swift 5-door" is a car.
+ */
+export const VERSIONED_NAMES: ReadonlyArray<{ id: string; re: RegExp }> = [
+  { id: 'go', re: /\bGo\s?(?:lang\s?)?\(?v?1\.\d{1,2}(?:\.\d+)?\b/g },
+  { id: 'c', re: /\bC(?:17|18|23)\b(?=\s*[,;/|)]|\s*$)/g },
+  { id: 'rust', re: /\bRust\s?\(?(?:v?1\.\d{1,2}\b|stable\b|20(?:18|21|24)\s+edition\b)/g },
+  { id: 'swift', re: /\bSwift\s?\(?[4-6](?:\.\d+)?\b(?!\s*-?\s*(?:door|seater))/g },
+  { id: 'r', re: /\bR\s?\(?[34]\.\d(?:\.\d+)?\b/g },
+];
+
+/**
+ * A longer name read as one skill that plainly names another: "AWS Lambda" is serverless and it is AWS.
+ * Only names that cannot mean anything else: "React Native" is not React, "Oracle Cloud" is not the Oracle database.
+ */
+export const NAMES_INSIDE: ReadonlyArray<readonly [RegExp, string]> = [
+  [/\baws\b/i, 'aws'],
+  [/\bazure\b/i, 'azure'],
+  [/\bfirebase\b/i, 'firebase'],
+  [/\blinux\b/i, 'linux'],
+  [/\b(?:django|drf)\b/i, 'django'],
+  [/\bspark\s+sql\b/i, 'sql'],
+  [/\breact[\s-]query\b/i, 'react'],
+  [/^apex\b/i, 'apex'],
+  [/\babap\b/i, 'abap'],
+  [/\bsplunk\b/i, 'splunk'],
+  [/^asp\.net\b/i, 'aspnet_core'],
+  [/^github\b/i, 'github'],
+];

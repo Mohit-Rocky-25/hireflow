@@ -97,15 +97,15 @@
         "React"
       ],
       "beforeScore": 62,
-      "afterScore": 72,
-      "delta": 10
+      "afterScore": 67,
+      "delta": 5
     },
     {
       "skills": [
         "DevOps & CI/CD"
       ],
-      "beforeScore": 72,
-      "afterScore": 72,
+      "beforeScore": 67,
+      "afterScore": 67,
       "delta": 0
     }
   ],

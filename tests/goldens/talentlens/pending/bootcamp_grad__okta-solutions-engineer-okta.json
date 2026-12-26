@@ -1,7 +1,7 @@
 {
   "resumeId": "bootcamp_grad",
   "roleId": "okta-solutions-engineer-okta",
-  "score": 25,
+  "score": 19,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -61,16 +61,16 @@
         "AWS",
         "Machine Learning"
       ],
-      "beforeScore": 25,
-      "afterScore": 34,
-      "delta": 9
+      "beforeScore": 19,
+      "afterScore": 29,
+      "delta": 10
     },
     {
       "skills": [
         "System Design"
       ],
-      "beforeScore": 34,
-      "afterScore": 34,
+      "beforeScore": 29,
+      "afterScore": 29,
       "delta": 0
     }
   ],

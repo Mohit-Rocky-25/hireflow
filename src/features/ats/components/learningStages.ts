@@ -19,4 +19,4 @@ export const learningIntro = (v6: boolean): string =>
 export const LEARNING_TITLE = 'Prerequisite-Ordered Learning Path';
 export const EXAMPLE_LINE_NOTE = 'Use this only after you have done the work. Fill every [bracket] with real details.';
 export const importanceText = (required: string) => (required === 'must' ? 'Must-Have' : 'Differentiator');
-export const learnStatusText = (status: string) => (status === 'missing' ? 'Not found' : 'Weak Evidence');
+export const learnStatusText = (status: string, inProgress?: boolean) => (inProgress ? 'Learning' : status === 'missing' ? 'Not found' : 'Weak Evidence');

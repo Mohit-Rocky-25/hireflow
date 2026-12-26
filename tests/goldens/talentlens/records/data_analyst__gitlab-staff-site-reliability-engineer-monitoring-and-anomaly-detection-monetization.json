@@ -1,7 +1,7 @@
 {
   "resumeId": "data_analyst",
   "roleId": "gitlab-staff-site-reliability-engineer-monitoring-and-anomaly-detection-monetization",
-  "score": 10,
+  "score": 11,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -60,16 +60,16 @@
         "Machine Learning",
         "Concurrency"
       ],
-      "beforeScore": 10,
-      "afterScore": 14,
+      "beforeScore": 11,
+      "afterScore": 15,
       "delta": 4
     },
     {
       "skills": [
         "DevOps & CI/CD"
       ],
-      "beforeScore": 14,
-      "afterScore": 14,
+      "beforeScore": 15,
+      "afterScore": 15,
       "delta": 0
     }
   ],

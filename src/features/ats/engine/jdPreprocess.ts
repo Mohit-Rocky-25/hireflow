@@ -1,6 +1,7 @@
 // ============================================================
 // ATS Resume Roaster — JD text clean-up before requirement extraction
 // Generic, layout-only repairs for text copied or extracted from PDFs and job boards:
+//  0. give each part of a one-paragraph post its own line ("Required: Java. Preferred: Docker.")
 //  1. drop page furniture repeated on every page (running headers/footers, "Page 2 of 3")
 //  2. drop LinkedIn recruiter tags ("#LI-Hybrid", "LI-DR2")
 //  3. re-join sentences that the PDF wrapped onto the next line, so a sentence's
@@ -16,6 +17,10 @@ const PAGE_NUMBER_LINE = /^(?:page\s+)?\d+\s*(?:of|\/)\s*\d+$|^page\s+\d+$/i;
 /** Words that cannot end a finished sentence: the line must continue on the next one. */
 const DANGLING_END = /(?:,|\b(?:and|or|of|to|the|a|an|with|for|in|on|as|by|from|using|such\s+as|including|e\.g\.|via|at|into|than|that|which|who|are|is|be|were|was))$/i;
 
+/** A label that opens a new part of the post, in the middle of a line: "... SQL. Preferred: Docker, AWS." */
+const INLINE_LABEL =
+  /(?<=[.;!?)])[ \t]+(?=(?:(?:required|mandatory|must[\s-]*have|preferred|desired|desirable|good[\s-]*to[\s-]*have|nice[\s-]*to[\s-]*have|added\s+advantages?|bonus|optional|key|minimum|technical)(?:\s+(?:skills?|qualifications?|requirements?|experience))?|requirements?|responsibilities|qualifications?|eligibility|skills\s+(?:required|needed)|what\s+you(?:['’]ll|\s+will)\s+do|roles?\s+and\s+responsibilities)\s*:\s*\S)/gi;
+
 function isHeadingLike(line: string): boolean {
   const words = line.replace(/:$/, '').split(/\s+/);
   if (/:$/.test(line)) return true;
@@ -25,7 +30,7 @@ function isHeadingLike(line: string): boolean {
 }
 
 export function preprocessJdText(jdText: string): string {
-  const raw = jdText.replace(/\r\n?/g, '\n').split('\n');
+  const raw = jdText.replace(/\r\n?/g, '\n').replace(INLINE_LABEL, '\n').split('\n');
   const trimmed = raw.map((l) => l.trim());
 
   // 1. Repeated non-bullet lines (≥ 12 chars, seen 2+ times, page number ignored) are page

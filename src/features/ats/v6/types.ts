@@ -11,7 +11,7 @@ import type { ApplicationGuidance, LearningPathResult } from '../engine/types';
 export type { ReqTag } from '../engine/jdTagger';
 export type { EligibilityCheck, EligibilityKind } from '../engine/eligibilityExtractor';
 
-export type EvidenceLevel = 'work' | 'project' | 'listed' | 'missing' | 'contradicted';
+export type EvidenceLevel = 'work' | 'project' | 'listed' | 'learning' | 'missing' | 'contradicted';
 export type Grade = 'A' | 'B' | 'C' | 'D';
 /** Tags that are scored. Eligibility is checked separately; context never becomes a row. */
 export type ScoredTag = Exclude<ReqTag, 'eligibility' | 'context'>;
@@ -65,7 +65,7 @@ export interface RequirementRow {
   confirmed?: boolean;
   advice: RequirementAdvice[];
   fix: string | null;
-  /** Listed only, and past the resume's listed-only allowance: earns no Fit credit. */
+  /** Listed only, and past the resume's listed-only allowance: earns only the small credit of a skill still being learned. */
   listedUncounted?: boolean;
 }
 
@@ -131,6 +131,8 @@ export interface RoasterReportV6 {
   requirements: RequirementRow[];
   qualityChecks: QualityCheck[];
   fixFirst: FixFirstItemV6[];
+  /** The post is a computer science job, so the CS rules were used (csPost.ts, named.ts). */
+  computerScience?: boolean;
   /** Mass campus post or standard post (engine/jdKind.ts). */
   jdKind?: 'mass_campus' | 'standard';
   /** One-line plain summary, e.g. "Shows 7 of 10 Required items, 5 in work or projects." */
