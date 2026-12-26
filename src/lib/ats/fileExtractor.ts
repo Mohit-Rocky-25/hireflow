@@ -28,6 +28,7 @@ import {
 } from '../../features/ats/fileParser';
 // JSZip is loaded when a .docx is uploaded, not when the Roaster page opens.
 import type JSZip from 'jszip';
+import { joinWrapped, readingBlocks } from './pageLayout';
 import { DOMParser } from '@xmldom/xmldom';
 
 async function getPdfJs() {
@@ -178,7 +179,7 @@ function clusterItemsIntoLines(items: RawPdfItem[], pageNum: number): Extraction
   }
 
   // Assemble text within each line with glyph-gap space insertion
-  const extractionLines: ExtractionLine[] = [];
+  const extractionLines: Array<ExtractionLine & { right: number }> = [];
   for (const line of lines) {
     const lineItems = line.items.sort((a, b) => a.x - b.x);
     let lineStr = '';
@@ -212,116 +213,24 @@ function clusterItemsIntoLines(items: RawPdfItem[], pageNum: number): Extraction
         x: startX,
         y: line.y,
         fontSize: line.fontSize,
+        right: Math.max(...lineItems.filter((it) => it.str.trim()).map((it) => it.x + it.width)),
       });
     }
   }
 
-  return extractionLines;
+  return joinWrapped(extractionLines).map(({ right: _right, ...l }) => l);
 }
 
-/**
- * Column detection per page using start-X clustering and vertical span overlap.
- * Splits two-column layouts into header band, left column, right column, and footer band.
- */
+/** One page in reading order: columns one after the other, everything else row by row (see pageLayout.ts). */
 function assemblePageLines(
   items: RawPdfItem[],
-  pageWidth: number,
-  pageHeight: number,
   pageNum: number,
   warnings: string[]
 ): { lines: ExtractionLine[]; isTwoColumn: boolean } {
-  const textItems = items.filter((it) => it.str && it.str.trim().length > 0);
-  if (textItems.length < 8) {
-    return { lines: clusterItemsIntoLines(textItems, pageNum), isTwoColumn: false };
-  }
-
-  // Scan for a vertical whitespace gutter in the central page band [0.22 * pageWidth, 0.68 * pageWidth]
-  let bestSplitX = -1;
-  let maxGutterGap = -1;
-  let detectedLeftYMax = 0;
-  let detectedRightYMax = 0;
-  let detectedLeftYMin = pageHeight;
-  let detectedRightYMin = pageHeight;
-
-  const minSearchX = Math.round(pageWidth * 0.22); // spec-exempt: PDF column search coordinate
-  const maxSearchX = Math.round(pageWidth * 0.68); // spec-exempt: PDF column search coordinate
-  const minRequiredGutter = pageWidth * PARSING_THRESHOLDS.columnGutterMinWidthRatio;
-
-  // Exclude top header band items from column gutter candidate search
-  const bodyCandidateItems = textItems.filter(
-    (it) => !(it.y > pageHeight * 0.85 && (it.x + it.width) > pageWidth * 0.35) && it.width <= pageWidth * 0.55 // spec-exempt: PDF layout coordinate
-  );
-
-  for (let candidateX = minSearchX; candidateX <= maxSearchX; candidateX += 2) {
-    const leftItems = bodyCandidateItems.filter((it) => it.x < candidateX);
-    const rightItems = bodyCandidateItems.filter((it) => it.x >= candidateX);
-
-    if (leftItems.length >= 4 && rightItems.length >= 4) {
-      const maxLeftEdge = Math.max(...leftItems.map((it) => it.x + it.width));
-      const minRightStart = Math.min(...rightItems.map((it) => it.x));
-      const gap = minRightStart - maxLeftEdge;
-
-      if (gap >= minRequiredGutter) {
-        const leftYMin = Math.min(...leftItems.map((it) => it.y));
-        const leftYMax = Math.max(...leftItems.map((it) => it.y));
-        const rightYMin = Math.min(...rightItems.map((it) => it.y));
-        const rightYMax = Math.max(...rightItems.map((it) => it.y));
-
-        const overlapMin = Math.max(leftYMin, rightYMin);
-        const overlapMax = Math.min(leftYMax, rightYMax);
-        const overlapHeight = Math.max(0, overlapMax - overlapMin);
-
-        if (overlapHeight >= pageHeight * PARSING_THRESHOLDS.columnGutterMinHeightShare) {
-          if (gap > maxGutterGap) {
-            maxGutterGap = gap;
-            bestSplitX = (maxLeftEdge + minRightStart) / 2;
-            detectedLeftYMax = leftYMax;
-            detectedRightYMax = rightYMax;
-            detectedLeftYMin = leftYMin;
-            detectedRightYMin = rightYMin;
-          }
-        }
-      }
-    }
-  }
-
-  if (bestSplitX > 0 && maxGutterGap >= minRequiredGutter) {
-    const columnTopY = Math.max(detectedLeftYMax, detectedRightYMax);
-    const columnBottomY = Math.min(detectedLeftYMin, detectedRightYMin);
-
-    const headerItems = textItems.filter(
-      (it) => it.y > columnTopY + 5 || it.width > pageWidth * 0.55 // spec-exempt: PDF layout coordinate
-    );
-    const footerItems = textItems.filter(
-      (it) => it.y < columnBottomY - 5 && it.width > pageWidth * 0.55 // spec-exempt: PDF layout coordinate
-    );
-    const bodyItems = textItems.filter(
-      (it) => !headerItems.includes(it) && !footerItems.includes(it)
-    );
-
-    const leftLines = clusterItemsIntoLines(
-      bodyItems.filter((it) => it.x < bestSplitX),
-      pageNum
-    );
-    const rightLines = clusterItemsIntoLines(
-      bodyItems.filter((it) => it.x >= bestSplitX),
-      pageNum
-    );
-    const headerLines = clusterItemsIntoLines(headerItems, pageNum);
-    const footerLines = clusterItemsIntoLines(footerItems, pageNum);
-
-    if (!warnings.includes('two-column')) {
-      warnings.push('two-column');
-    }
-
-    return {
-      lines: [...headerLines, ...leftLines, ...rightLines, ...footerLines],
-      isTwoColumn: true,
-    };
-  }
-
-  // Single-column fallback
-  return { lines: clusterItemsIntoLines(textItems, pageNum), isTwoColumn: false };
+  const blocks = readingBlocks(items);
+  const isTwoColumn = blocks.length > 1;
+  if (isTwoColumn && !warnings.includes('two-column')) warnings.push('two-column');
+  return { lines: blocks.flatMap((b) => clusterItemsIntoLines(b, pageNum)), isTwoColumn };
 }
 
 /**
@@ -418,10 +327,7 @@ async function extractFromPdfBuffer(
       (async () => {
         for (let pageNum = 1; pageNum <= totalPages; pageNum++) {
           const page = await pdf.getPage(pageNum);
-          const viewport = page.getViewport({ scale: 1.0 });
           const textContent = await page.getTextContent();
-          const pageWidth = viewport.width || 612;
-          const pageHeight = viewport.height || 792;
 
           // 1. Link Annotations (Task 6)
           try {
@@ -468,13 +374,7 @@ async function extractFromPdfBuffer(
           }
 
           // 3. Column & Line Assembly (Tasks 2 & 3)
-          const { lines, isTwoColumn } = assemblePageLines(
-            items,
-            pageWidth,
-            pageHeight,
-            pageNum,
-            warnings
-          );
+          const { lines, isTwoColumn } = assemblePageLines(items, pageNum, warnings);
           if (isTwoColumn) hasTwoColumn = true;
           pageLinesMap.set(pageNum, lines);
         }
