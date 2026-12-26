@@ -10,6 +10,7 @@ import { requestAiEvidence, type AiEvidenceOutcome } from '../../../lib/ai/aiExt
 import type { AiEvidenceInput } from '../../../features/ats/engine/aiEvidenceMerge';
 import type { AiRequirementMatch } from '../../../lib/ai/extractionContract';
 import { repairResumeText } from '../../../features/ats/engine/pastedText';
+import { ScansLeft } from '../../../features/ats/components/AiReadingToggle';
 import { aiReadingSource } from '../../../lib/ai/providerLabels';
 
 const STATUS: Record<AiRequirementMatch['status'], { label: string; cls: string }> = {
@@ -68,6 +69,7 @@ export function TalentLensAiPanel({ resumeText, jdText, roleTitle, score, onRead
           <p className={`mt-1.5 text-[14px] leading-relaxed ${t.body}`}>
             A free AI service (Google Gemini by default) reads your resume against every requirement of {roleTitle} and quotes the line that proves each one. Your name, email, phone and links are removed before sending. Your score is then worked out again with the lines it found.
           </p>
+          <ScansLeft className={`mt-2 block text-[13px] font-semibold ${t.title}`} />
         </div>
         {state !== 'done' && (
           <button
@@ -90,9 +92,11 @@ export function TalentLensAiPanel({ resumeText, jdText, roleTitle, score, onRead
       {state === 'done' && outcome && !outcome.ok && (
         <div role="status" className={`mt-5 rounded-lg border p-4 text-[14px] ${t.tile} ${t.body}`}>
           {outcome.message}
-          <button type="button" onClick={run} className={`ml-2 font-semibold hover:underline cursor-pointer ${t.link}`}>
-            Try again
-          </button>
+          {outcome.reason !== 'daily_limit' && (
+            <button type="button" onClick={run} className={`ml-2 font-semibold hover:underline cursor-pointer ${t.link}`}>
+              Try again
+            </button>
+          )}
         </div>
       )}
 

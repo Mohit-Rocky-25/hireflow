@@ -22,6 +22,8 @@ import type { ModalParsedJdPreview } from './jdPreview';
 import type { AuthoritativeReportSnapshot } from '../engine/authoritativeSnapshot';
 import { normalizeText } from '../../../lib/text/normalize';
 import { detectTargetRoleTitle } from '../roleTitle';
+import { asksOf, waitingLines, withAiLines, type AiLines, type RewriteState } from '../aiRewrites';
+import { AI_PIPELINE } from '@/config/aiPipeline';
 import { useAuditStore } from '../../journal/useAuditStore';
 import type { AuditEntry } from '../../../domain/types';
 
@@ -46,6 +48,7 @@ interface CheckerMemory {
   latestSnapshot: AuthoritativeReportSnapshot | null;
   latestAuditEntry: AuditEntry | null;
   confirmedRequirements: ConfirmedRequirement[] | null;
+  rewriteState: RewriteState | null;
 }
 let memory: CheckerMemory | null = null;
 export function clearCheckerMemory(): void {
@@ -153,6 +156,9 @@ export function useAtsRoasterController() {
   const [engineResult, setEngineResult] = useState<AtsEngineResult | null>(() => reopened?.engineResult ?? null);
   const [latestSnapshot, setLatestSnapshot] = useState<AuthoritativeReportSnapshot | null>(() => reopened?.latestSnapshot ?? null);
   const [latestAuditEntry, setLatestAuditEntry] = useState<AuditEntry | null>(() => reopened?.latestAuditEntry ?? null);
+  // The score is on screen first; the rewrites of the weak lines arrive after it.
+  const [rewriteState, setRewriteState] = useState<RewriteState | null>(() => (reopened?.rewriteState?.status === 'loading' ? { status: 'idle' } : reopened?.rewriteState ?? null));
+  const aiLinesRef = useRef<AiLines>({});
   const [shadowNormalizedReport, setShadowNormalizedReport] = useState<NormalizedCompetencyReport | null>(null);
   const [activeTab, setActiveTab] = useState<ReportTabId>('overview');
   const [presentationMode, setPresentationMode] = useState<'deep' | 'quick'>('deep');
@@ -170,8 +176,8 @@ export function useAtsRoasterController() {
   });
 
   useEffect(() => {
-    memory = { resumeText, resumeFileName, jobText, jobFileName, engineResult, latestSnapshot, latestAuditEntry, confirmedRequirements };
-  }, [resumeText, resumeFileName, jobText, jobFileName, engineResult, latestSnapshot, latestAuditEntry, confirmedRequirements]);
+    memory = { resumeText, resumeFileName, jobText, jobFileName, engineResult, latestSnapshot, latestAuditEntry, confirmedRequirements, rewriteState };
+  }, [resumeText, resumeFileName, jobText, jobFileName, engineResult, latestSnapshot, latestAuditEntry, confirmedRequirements, rewriteState]);
 
   const jobRoleBridgeSkills = useMemo(() => {
     // V6 scans: the post's own Required rows, and "verified" means shown in work or a project.
@@ -385,6 +391,58 @@ export function useAtsRoasterController() {
     setFileError(null);
   };
 
+  /**
+   * Asks AI for this scan's rewrites and puts them on the report. The score never changes. Settles to the finished
+   * result, or null when nothing was added.
+   */
+  const loadRewrites = async (result: AtsEngineResult, resume: string, jd: string, names: { targetCompany?: string; targetRole: string; candidateName?: string }): Promise<AtsEngineResult | null> => {
+    const scanId = activeScanIdRef.current;
+    const lines = result.v6 ? waitingLines(result.v6) : [];
+    if (!result.v6 || lines.length === 0) {
+      setRewriteState({ status: 'ready' });
+      return null;
+    }
+    setRewriteState({ status: 'loading' });
+    const { requestRewrites } = await import('@/lib/ai/rewriteClient');
+    const out = await requestRewrites({ role: names.targetRole, asks: asksOf(result.v6), lines, resumeText: resume });
+    if (activeScanIdRef.current !== scanId) return null;
+    if (!out.ok) {
+      setRewriteState({ status: 'failed', message: out.message });
+      return null;
+    }
+    aiLinesRef.current = { ...aiLinesRef.current, ...out.lines };
+    const done = withAiLines(result, out.lines);
+    const { createAuthoritativeReportSnapshot } = await import('../engine/authoritativeSnapshot');
+    if (activeScanIdRef.current !== scanId) return null;
+    setEngineResult(done);
+    setLatestSnapshot(createAuthoritativeReportSnapshot(done, resume, jd, { resumeFileName: resumeFileName || 'Pasted Resume', ...names }));
+    setRewriteState({ status: 'ready' });
+    return done;
+  };
+  /** "Get rewrites": the scan ran without AI, or the rewrites did not arrive. */
+  const getRewrites = () => {
+    const run = lastRunRef.current;
+    const result = engineResult;
+    const resume = run?.resume ?? normalizeText(resumeText);
+    const jd = run?.jd ?? normalizeText(jobText);
+    if (!result || !requireSignIn('roaster')) return;
+    void loadRewrites(result, resume, jd, {
+      targetCompany: result.employerName || detectedTargetCompany,
+      targetRole: detectedRoleTitle || result.bestFitTier || 'Target Role',
+      candidateName: result.candidateName || result.audit?.contactInfo?.name || undefined,
+    }).then((done) => done && putOnEntry(done, resume, jd));
+  };
+  /** Downloads read the saved scan, so the copy in memory gets the rewrites too. What is stored is left as it was. */
+  const putOnEntry = async (result: AtsEngineResult, resume: string, jd: string) => {
+    const { atsToAuditInput } = await import('../journalAdapter');
+    setLatestAuditEntry((entry) => {
+      if (!entry) return entry;
+      const was = entry.findingsJson as { targetCompany?: string; targetRole?: string; candidateName?: string };
+      const { findings } = atsToAuditInput({ result, resumeText: resume, jdText: jd, source: 'paste', targetCompany: was.targetCompany, targetRole: was.targetRole, candidateName: was.candidateName });
+      return { ...entry, findingsJson: JSON.parse(JSON.stringify(findings)) };
+    });
+  };
+
   const executeAnalysis = (confirmedList?: ConfirmedRequirement[], opts: { rulesOnly?: boolean } = {}) => {
     // Scans need a Google sign-in (owner decision, 17 Dec 2026): the result is saved to My Space.
     if (!requireSignIn('roaster')) return;
@@ -395,6 +453,8 @@ export function useAtsRoasterController() {
     setLatestSnapshot(null);
     setLatestAuditEntry(null);
     setShadowNormalizedReport(null);
+    setRewriteState(null);
+    aiLinesRef.current = {};
     setActiveTab('overview');
 
     const tierMap: Record<string, TargetTierId> = {
@@ -494,10 +554,18 @@ export function useAtsRoasterController() {
         setLatestAuditEntry(null);
     setShadowNormalizedReport(null);
 
+        // Only a scan AI could read goes on to ask for rewrites by itself; a rules-only scan offers the button.
+        const writing = aiOutcome.ok
+          ? loadRewrites(response.result, normalizedResume, normalizedJd, { targetCompany: effectiveTargetCompany, targetRole: effectiveTargetRole, candidateName })
+          : (setRewriteState(opts.rulesOnly ? { status: 'idle' } : null), Promise.resolve(null));
+
         void (async () => {
           try {
+            // A saved scan is written once and never changed, so it waits a short while to be saved with its rewrites.
+            const late = new Promise<null>((r) => setTimeout(() => r(null), AI_PIPELINE.saveWaitMs));
+            const rewritten = await Promise.race([writing.catch(() => null), late]);
             const auditInput = atsToAuditInput({
-              result: response.result,
+              result: rewritten ?? response.result,
               resumeText: normalizedResume,
               jdText: normalizedJd,
               source: (resumeSource === 'upload' ? 'upload' : 'paste') as any,
@@ -511,6 +579,10 @@ export function useAtsRoasterController() {
             const { entry } = await useAuditStore.getState().record(auditInput);
             if (activeScanIdRef.current === currentScanId) {
               setLatestAuditEntry(entry);
+              if (!rewritten) {
+                const done = await writing.catch(() => null);
+                if (done && activeScanIdRef.current === currentScanId) await putOnEntry(done, normalizedResume, normalizedJd);
+              }
             }
           } catch (recordErr) {
             console.warn('Candidate OS audit record notice:', recordErr);
@@ -560,6 +632,7 @@ export function useAtsRoasterController() {
     ]);
     const response = runAtsEngine(run.resume, run.jd, { ...run.options, useAnswers: run.answers });
     if (activeScanIdRef.current !== scanId || !response.success) return;
+    response.result = withAiLines(response.result, aiLinesRef.current);
     const names = {
       targetCompany: response.result.employerName || detectedTargetCompany,
       targetRole: detectedRoleTitle || response.result.bestFitTier || 'Target Role',
@@ -650,6 +723,7 @@ export function useAtsRoasterController() {
     aiPause,
     runRulesOnly,
     retryWithAi,
+    rewriting: rewriteState ? { ...rewriteState, onGet: getRewrites } : undefined,
     navigate,
     resumeText,
     setResumeText,

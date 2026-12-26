@@ -63,7 +63,7 @@ const SHOW_V51_DIAGNOSTICS: boolean = (() => {
 type Controller = ReturnType<typeof useAtsRoasterController>;
 type ProfileApi = ReturnType<typeof useProfile>;
 
-export interface ResumeReportProps extends Pick<Controller, 'activeTab' | 'confirmedRequirements' | 'detectedRoleTitle' | 'detectedTargetCompany' | 'engineResult' | 'handleAnalyze' | 'handleAnswerUse' | 'handleTryAnotherJob' | 'jobFileName' | 'jobRoleBridgeSkills' | 'jobText' | 'latestAuditEntry' | 'latestSnapshot' | 'presentationMode' | 'resumeFileName' | 'resumeText' | 'runShadowDiagnostics' | 'setActiveTab' | 'setIsConfirmModalOpen' | 'setParsedJdData' | 'setPresentationMode' | 'setShowFullReport' | 'retryWithAi' | 'shadowNormalizedReport' | 'showFullReport'>, Pick<ProfileApi, 'openDrawer' | 'saveFromResumeText' | 'profile'> {
+export interface ResumeReportProps extends Pick<Controller, 'activeTab' | 'confirmedRequirements' | 'detectedRoleTitle' | 'detectedTargetCompany' | 'engineResult' | 'handleAnalyze' | 'handleAnswerUse' | 'handleTryAnotherJob' | 'jobFileName' | 'jobRoleBridgeSkills' | 'jobText' | 'latestAuditEntry' | 'latestSnapshot' | 'presentationMode' | 'resumeFileName' | 'resumeText' | 'runShadowDiagnostics' | 'setActiveTab' | 'setIsConfirmModalOpen' | 'setParsedJdData' | 'setPresentationMode' | 'setShowFullReport' | 'retryWithAi' | 'rewriting' | 'shadowNormalizedReport' | 'showFullReport'>, Pick<ProfileApi, 'openDrawer' | 'saveFromResumeText' | 'profile'> {
   handleTabChange: (tab: ReportTabId) => void;
   headerRef: React.RefObject<HTMLDivElement | null>;
   reportTopRef: React.RefObject<HTMLDivElement | null>;
@@ -84,6 +84,7 @@ export default function ResumeReport(props: ResumeReportProps) {
     jobRoleBridgeSkills,
     jobText,
     latestAuditEntry,
+    rewriting,
     latestSnapshot,
     presentationMode,
     resumeFileName,
@@ -197,6 +198,7 @@ export default function ResumeReport(props: ResumeReportProps) {
                   report={v6}
                   targetRole={engineResult.targetRoleTitle || engineResult.jobAnalysis?.roleTitle}
                   onAnswer={handleAnswerUse}
+                  rewriting={rewriting}
                   notices={<RoasterNotices result={engineResult} variant="classic" />}
                   change={delta ? `${delta > 0 ? '+' : ''}${delta} since your last scan` : null}
                   download={<ExportDossierButton audit={effectiveAudit} resumeText={resumeText} jdText={jobText} engineResult={engineResult} highlighted label="Download report" className="hm-download" />}
@@ -765,7 +767,7 @@ export default function ResumeReport(props: ResumeReportProps) {
                   <div className="min-h-[450px]">
                     {activeTab === 'overview' && (v6 ? (
                       <div className="space-y-6">
-                        <V6ChangesPanel report={v6} variant="classic" onShowAll={(tab) => handleTabChange(tab)} />
+                        <V6ChangesPanel report={v6} variant="classic" rewriting={rewriting} role={detectedRoleTitle} onShowAll={(tab) => handleTabChange(tab)} />
                         <V6LevelBreakdown report={v6} variant="classic" />
                       </div>
                     ) : <OverviewTab result={engineResult} />)}

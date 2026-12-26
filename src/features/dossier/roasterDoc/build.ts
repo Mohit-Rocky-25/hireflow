@@ -7,6 +7,7 @@
 
 import type { AtsEngineResult, WeakBulletRewrite } from '@/features/ats/engine/types';
 import { fillDraft } from '@/features/ats/v6/joinAnswer';
+import { NO_VERSION, REWRITES_NOTE, TIP_LABEL } from '@/features/ats/aiRewrites';
 import type { AuditEntry, PlanItem } from '@/domain/types';
 import type { RoasterReportV6 } from '@/features/ats/v6/types';
 import type { Suggestions } from '@/features/suggest/suggest';
@@ -88,10 +89,20 @@ export function rewriteBlocks(rw: WeakBulletRewrite, o: { saidIssues?: Set<strin
   const fresh = (set: Set<string> | undefined, t: string) => !set || (set.has(t) ? false : (set.add(t), true));
   const issues = (rw.issues?.length ? rw.issues : [rw.weakness]).filter(Boolean).slice(0, 2).filter((t) => fresh(o.saidIssues, t));
   const out: Block[] = [label('Your line'), quote(rw.originalBullet), ...list(issues)];
+  if (rw.ai) {
+    // What AI wrote for this job, already checked against the person's own words.
+    rw.ai.versions.forEach((v, i) => {
+      out.push(label(rw.ai!.versions.length > 1 ? `Way ${i + 1}` : 'New line'), p(v.text, { bold: true }));
+      for (const c of v.checks) if (fresh(o.saidHints, c)) out.push(p(c, { tone: 'muted' }));
+    });
+    if (rw.ai.versions.length === 0) out.push(p(NO_VERSION, { tone: 'muted' }));
+    if (rw.ai.tip && fresh(o.saidHints, rw.ai.tip)) out.push(p(`${TIP_LABEL} ${rw.ai.tip}`));
+    return [card(...out)];
+  }
   if (rw.draft && rw.draft.slots.length) {
     // The same draft and boxes the screen shows, written out for paper.
     out.push(label('The shape it can take'), p(fillDraft(rw.draft, [], 'show'), { bold: true }));
-    out.push(...list(rw.draft.slots.map((x) => (fresh(o.saidHints, x.hint) ? `${x.ask} For example: ${x.hint}.` : x.ask))));
+    out.push(...list(rw.draft.slots.filter((x) => fresh(o.saidHints, x.ask)).map((x) => (fresh(o.saidHints, x.hint) ? `${x.ask} For example: ${x.hint}.` : x.ask))));
   } else {
     if (rw.question) {
       out.push(p(rw.question, { bold: true }));
@@ -305,7 +316,7 @@ function linesSection(v6: RoasterReportV6): DocSection | null {
   return {
     id: 'lines',
     title: rewrites.length ? `Lines to make clearer (${rewrites.length})` : FIRST_LOOK_TITLE,
-    intro: 'Weakest first. Each draft keeps your words and leaves a blank for what the line does not say yet. Fill only what is true; a percentage is never needed.',
+    intro: rewrites.some((rw) => rw.ai) ? REWRITES_NOTE : 'Weakest first. Each draft keeps your words and leaves a blank for what the line does not say yet. Fill only what is true; a percentage is never needed.',
     blocks: [...firstLookBlocks(v6), ...((said) => rewrites.flatMap((rw) => rewriteBlocks(rw, said)))({ saidIssues: new Set<string>(), saidHints: new Set<string>() })],
   };
 }

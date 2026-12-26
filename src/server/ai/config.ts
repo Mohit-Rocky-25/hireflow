@@ -7,6 +7,7 @@
 
 import { createHash } from 'node:crypto';
 import { AI_PIPELINE } from '../../config/aiPipeline.js';
+import type { DailyLimits } from '../aiQuota.js';
 import { BUILT_IN_PROVIDERS, DEFAULT_PROVIDER_ORDER, type AiProviderSpec } from './providers.js';
 
 export type AiEnv = Record<string, string | number | null | undefined>;
@@ -36,9 +37,8 @@ export interface AiPipelineConfig {
   attemptTimeoutMs: number;
   retryDelayMs: number;
   instanceCallsPerMinute: number;
-  /** AI readings per day for the whole site and for one person, sized from the keys that are set. */
-  dailySiteLimit: number;
-  dailyPersonLimit: number;
+  /** AI calls a day for the whole site, sized from the keys that are set, and what one person may use. */
+  daily: DailyLimits;
   /** Plain notes about ignored settings (never contain key text). */
   warnings: string[];
 }
@@ -214,10 +214,11 @@ export function readAiPipelineConfig(env: AiEnv): AiPipelineConfig {
   }
 
   // What the free tiers can give in a day. A per-day limit the owner sets for a provider is trusted over the estimate.
-  const { siteShare, siteMin, personShare, personMin, personMax } = AI_PIPELINE.dailyLimits;
+  const { siteShare, siteMin, scans, spareRewrites, lines } = AI_PIPELINE.dailyLimits;
   const capacity = slots.reduce((n, s) => n + s.readingsPerDay, 0);
   const site = Math.max(siteMin, Math.floor(capacity * siteShare));
-  const person = Math.min(personMax, Math.max(personMin, Math.floor(site * personShare)));
+  const personScans = int(env, 'AI_SCANS_PER_PERSON', scans, 1, 1_000);
+  if (text(env, 'AI_DAILY_LIMIT_PER_VISITOR') !== '') warnings.push('AI_DAILY_LIMIT_PER_VISITOR is no longer used. One person gets AI_SCANS_PER_PERSON scans a day (5 when unset).');
 
   const retryRaw = text(env, 'AI_RETRY_DELAY_MS') || text(env, 'GEMINI_RETRY_DELAY_MS');
   const config: AiPipelineConfig = {
@@ -236,13 +237,26 @@ export function readAiPipelineConfig(env: AiEnv): AiPipelineConfig {
       600
     ),
     // A number here is the owner's own limit; unset or "auto" follows the keys.
-    dailySiteLimit: int(env, 'AI_DAILY_LIMIT', site, 1, 10_000_000),
-    dailyPersonLimit: int(env, 'AI_DAILY_LIMIT_PER_VISITOR', person, 1, 1_000_000),
+    daily: { site: int(env, 'AI_DAILY_LIMIT', site, 1, 10_000_000), person: { scan: personScans, rewrite: personScans + spareRewrites, line: lines } },
     warnings,
   };
   if (cache.size > 20) cache.clear();
   cache.set(sig, config);
   return config;
+}
+
+/** The same keys in the order that suits writing: the named writers first, then every other model as set. */
+export function writerConfig(config: AiPipelineConfig, env: AiEnv): AiPipelineConfig {
+  const asked = list(text(env, 'AI_WRITER_ORDER').toLowerCase());
+  const order: readonly string[] = asked.length > 0 ? asked : AI_PIPELINE.writers;
+  const rank = (s: AiSlot) => {
+    const i = order.indexOf(`${s.provider.id}:${s.model}`.toLowerCase());
+    return i < 0 ? order.length : i;
+  };
+  const slots = config.slots
+    .map((s) => (/^gemma-/.test(s.model) ? { ...s, rpm: AI_PIPELINE.gemmaWritesPerMinute } : s))
+    .sort((a, b) => rank(a) - rank(b));
+  return { ...config, slots, totalBudgetMs: AI_PIPELINE.writeBudgetMs, attemptTimeoutMs: AI_PIPELINE.writeAttemptMs };
 }
 
 /** A redacted summary for scripts and logs: no key text, only counts and fingerprints. */
@@ -255,6 +269,6 @@ export function describeAiPipelineConfig(config: AiPipelineConfig): string[] {
     const models = [...new Set(slots.map((s) => s.model))];
     lines.push(`${slots[0].provider.label}: ${keys.size} key(s) [${[...keys].map((k) => k || 'local').join(', ')}], model(s) ${models.join(', ')}`);
   }
-  lines.push(`Daily limits: ${config.dailySiteLimit} readings for the site, ${config.dailyPersonLimit} for one person`);
+  lines.push(`Daily limits: ${config.daily.site} AI calls for the site, ${config.daily.person.scan} scans for one person`);
   return [...lines, ...config.warnings];
 }

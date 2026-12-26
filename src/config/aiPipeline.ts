@@ -56,10 +56,25 @@ export const AI_PIPELINE = {
    *  users gets a clear "busy, rules used" answer instead of a provider error for everyone. */
   serverCallsPerMinute: 12,
   /**
-   * Daily AI readings, shared across all servers (Upstash Redis). They follow the free keys that are set
-   * (src/server/ai/config.ts), so adding a key raises them without a code change. The site may use
-   * siteShare of what the keys can give; one person may use personShare of that, between the two bounds.
-   * AI_DAILY_LIMIT and AI_DAILY_LIMIT_PER_VISITOR replace them with a fixed number.
+   * Daily AI use, shared across all servers (Upstash Redis). The site may use siteShare of what the free keys that are
+   * set can give (src/server/ai/config.ts), so adding a key raises it without a code change; AI_DAILY_LIMIT replaces it.
+   * One person gets `scans` AI scans a day across ATS Resume Roaster and TalentLens together (owner decision, 26 Dec
+   * 2026; AI_SCANS_PER_PERSON replaces it). A scan's rewrites are not counted against it: they may be asked for once per
+   * scan plus `spareRewrites` more tries. `lines` is "Improve with AI" on one line.
    */
-  dailyLimits: { siteShare: 0.9, siteMin: 400, personShare: 0.05, personMin: 40, personMax: 100 },
+  dailyLimits: { siteShare: 0.9, siteMin: 400, scans: 5, spareRewrites: 5, lines: 10 },
+  /**
+   * Which model writes the rewrites, in this order (provider:model). Reading a resume needs Flash Lite's long context, so
+   * the writers are other models first and reading keeps its quota. Any other model that is set comes after these.
+   * AI_WRITER_ORDER replaces the list. Gemma's per-minute limit counts tokens, and a rewrite request is about a quarter
+   * of a reading, so it may be called more often for this.
+   */
+  writers: ['gemini:gemma-4-31b-it', 'groq:openai/gpt-oss-120b', 'gemini:gemma-4-26b-a4b-it', 'gemini:gemini-3.5-flash-lite'],
+  gemmaWritesPerMinute: 8,
+  /** Rewrites load after the score is on screen, so they may take longer than a reading. */
+  writeBudgetMs: 50_000,
+  writeAttemptMs: 35_000,
+  writeClientTimeoutMs: 58_000,
+  /** How long saving a scan to My Space waits for its rewrites. */
+  saveWaitMs: 15_000,
 } as const;

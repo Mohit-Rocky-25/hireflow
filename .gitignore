@@ -96,3 +96,6 @@ ai-eval-results.json
 /daily-report.md
 /date-proposals.json
 /date-proposals.md
+
+# Rewrite trial: real resume lines, kept off GitHub
+rewrite-trial-cases*.json

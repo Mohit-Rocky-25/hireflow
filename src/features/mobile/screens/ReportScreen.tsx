@@ -6,7 +6,7 @@ import { animate, useReducedMotion } from 'motion/react';
 import { Ellipsis, FileText, ScanLine } from 'lucide-react';
 import type { RoasterReportV6 } from '../../ats/v6/types';
 import { LEVEL_ORDER, NOT_SCORED, fitMethodLines, fitWithheld, gradeLabel, provisionalText, rangeText } from '../../ats/v6/labels';
-import { V6ChangesPanel, V6EligibilityStrip, V6FixFirst, V6LevelBreakdown, V6Questions, requiredShown, type AnswerUse } from '../../ats/components/v6/V6Report';
+import { V6ChangesPanel, V6EligibilityStrip, V6FixFirst, V6LevelBreakdown, V6Questions, requiredShown, type AnswerUse, type Rewriting } from '../../ats/components/v6/V6Report';
 import { BottomSheet, Row, TextEditor } from '../ui';
 
 export type ReportTab = 'fix' | 'changes' | 'skills' | 'projects' | 'checks';
@@ -25,6 +25,8 @@ export interface ReportScreenProps {
   notices: React.ReactNode;
   /** Yes / No answer to one of the report's questions. */
   onAnswer?: AnswerUse;
+  /** Where a fresh scan's AI rewrites stand. */
+  rewriting?: Rewriting;
   /** "+4 since your last scan", when there is one. */
   change?: string | null;
   download: React.ReactNode;
@@ -163,7 +165,7 @@ export function ReportScreen(p: ReportScreenProps) {
         )}
         {tab === 'changes' && (
           <>
-            <V6ChangesPanel report={report} variant="classic" onShowAll={(t) => open(t === 'skills' ? 'skills' : t === 'audit' ? 'checks' : 'projects')} />
+            <V6ChangesPanel report={report} variant="classic" rewriting={p.rewriting} role={p.targetRole} onShowAll={(t) => open(t === 'skills' ? 'skills' : t === 'audit' ? 'checks' : 'projects')} />
             <V6LevelBreakdown report={report} variant="classic" />
           </>
         )}

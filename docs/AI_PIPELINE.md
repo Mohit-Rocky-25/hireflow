@@ -75,7 +75,8 @@ openrouter`, then any custom providers).
 | Unreadable or unverifiable answer | Moves on (no rest) |
 
 Limits on one scan: at most `AI_MAX_ATTEMPTS` calls (6) and `AI_TOTAL_TIMEOUT_MS` (25 s) in all.
-The browser waits 30 s and the Vercel function may run 30 s (`vercel.json`).
+The browser waits 30 s for a reading. The Vercel function may run 60 s (`vercel.json`), because rewrites load after the score and may take longer
+(`writeBudgetMs`).
 
 ## Free providers and why
 
@@ -127,15 +128,17 @@ Shared state (optional, Upstash Redis free tier: 500K commands/month, no card):
 - `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` (or Vercel KV's `KV_REST_API_URL`,
   `KV_REST_API_TOKEN`). With these, every server shares key rests and daily counts, and the
   daily caps below apply. Without them, each server keeps its own.
-- `AI_DAILY_LIMIT` (whole site) and `AI_DAILY_LIMIT_PER_VISITOR` (one signed-in person), per UTC
-  day. Leave them unset, or set `auto`, and they follow the keys (`AI_PIPELINE.dailyLimits`): the
-  site gets 90% of what the keys can give (never under 400) and one person gets 5% of that (40 to
-  100). A number here is used as it is, so an old number keeps the limits low after keys are added.
+- `AI_DAILY_LIMIT` (AI calls for the whole site per UTC day). Leave it unset, or set `auto`, and it follows the keys: 90% of
+  what they can give (never under 400). A number here is used as it is, so an old number keeps the limit low after keys are added.
+- `AI_SCANS_PER_PERSON` (5): AI scans one signed-in person gets a day, across ATS Resume Roaster and TalentLens together. The same
+  resume and job counts once, and a scan no AI read is given back. Rewrites (scans + 5 a day) and "Improve with AI" (10 lines a day)
+  have their own counts and never use up a scan. `AI_DAILY_LIMIT_PER_VISITOR` is no longer read.
+- `AI_WRITER_ORDER`: which model writes the rewrites, as `provider:model` in order (default in `AI_PIPELINE.writers`).
 
 What one key counts for: Gemini 3,000 readings a day (two Flash Lite models x 500, plus two Gemma models counted at 1,000 each, less than their 2,880 at two a minute because people do not scan evenly through the day), Groq 105 (three models x
 35, from the 200K tokens a day), OpenRouter 45 per named model. Cerebras and Mistral publish no
 daily request figure, so they add nothing unless `<P>_RPD` is set. Examples: 1 Gemini key = 2,700
-for the site and 100 a person; 3 Gemini keys + 1 Groq key = 8,194 and 100.
+calls for the site; 3 Gemini keys + 1 Groq key = 8,194. A Roaster scan uses two calls (reading and rewrites), a TalentLens reading one.
 
 The server cannot tell when two keys share a project, so keys of one project are counted twice.
 Nothing breaks: the provider refuses, the router moves on, and at the end the rules do the scan.
@@ -145,10 +148,24 @@ All of these are server-side only. Never prefix them with `VITE_`. The server re
 prefixes (`src/server/ai/env.ts`); other secrets are never passed to the AI code. Keys are never
 logged or returned: logs and Redis use a 10-character SHA-256 fingerprint.
 
+## Rewriting the weak lines for this job
+
+After the score is on screen, the browser asks the same endpoint for rewrites (`task: rewrite_lines`, `src/server/rewriteHandler.ts`).
+One request holds up to ten weak lines, the job or project title above each, the job title and the skills the post asks for; never the
+whole resume, and never a name or contact detail. AI returns two ways to say each line and, where a line says too little, one question.
+
+`checkVersion` in `src/lib/ai/rewriteContract.ts` then checks every version word by word, on the server and again in the browser. A version is
+dropped when it holds a tool, number, result, benefit, adjective or bigger role the person did not write, or loses a number or tool they did.
+Two things are allowed but shown with a note to confirm: a plain action verb the line did not use ("built" for "worked on") and a tool from the
+title above the line. Rewrites never change a score. If AI cannot answer, the lines are listed with a "Get rewrites" button; no rule-made line
+takes their place.
+
+To compare the writing models on your own computer: `npm run ai:trial -- <cases.json>`.
+
 ## Improving one line
 
 "Improve with AI" on a rewrite card sends one resume line, the answer the person typed and the job title, nothing else, to
-the same endpoint and under the same sign-in and daily limits (`src/server/improveLineHandler.ts`). The reply may only rearrange
+the same endpoint and under the same sign-in, with its own small daily limit (`src/server/improveLineHandler.ts`). The reply may only rearrange
 those words: `addsNothing` in `src/lib/ai/improveLineContract.ts` drops any version that adds a tool, number or claim,
 on the server and again in the browser. It never changes a score.
 

@@ -310,20 +310,22 @@ describe('router: shared state across server instances (Upstash)', () => {
 describe('daily limits follow the keys', () => {
   const geminiKeys = (n: number) => Array.from({ length: n }, (_, i) => `AIzaSyKEY-${i}${'x'.repeat(20)}`).join(',');
 
-  it('adding a key raises the site limit, and the per-person limit up to its ceiling', () => {
+  it('adding a key raises the site limit; one person always gets five scans a day', () => {
     const one = readAiPipelineConfig({ GEMINI_API_KEYS: geminiKeys(1) });
     const three = readAiPipelineConfig({ GEMINI_API_KEYS: geminiKeys(3), GROQ_API_KEY: GROQ_KEY });
     // Per key: two Flash Lite models x 500, plus two Gemma models counted at 1,000 each.
-    expect([one.dailySiteLimit, one.dailyPersonLimit]).toEqual([2700, 100]); // 3000 x 90%
-    expect([three.dailySiteLimit, three.dailyPersonLimit]).toEqual([8194, 100]); // (9000 + 105) x 90%
+    expect([one.daily.site, one.daily.person.scan]).toEqual([2700, 5]); // 3000 x 90%
+    expect([three.daily.site, three.daily.person.scan]).toEqual([8194, 5]); // (9000 + 105) x 90%
   });
 
   it("a number set by the owner wins; 'auto' goes back to following the keys", () => {
     const env = { GEMINI_API_KEYS: geminiKeys(3) };
-    const fixed = readAiPipelineConfig({ ...env, AI_DAILY_LIMIT: '400', AI_DAILY_LIMIT_PER_VISITOR: '25' });
-    expect([fixed.dailySiteLimit, fixed.dailyPersonLimit]).toEqual([400, 25]);
-    const auto = readAiPipelineConfig({ ...env, AI_DAILY_LIMIT: 'auto', AI_DAILY_LIMIT_PER_VISITOR: 'auto' });
-    expect([auto.dailySiteLimit, auto.dailyPersonLimit]).toEqual([8100, 100]);
+    const fixed = readAiPipelineConfig({ ...env, AI_DAILY_LIMIT: '400', AI_SCANS_PER_PERSON: '3' });
+    expect([fixed.daily.site, fixed.daily.person.scan]).toEqual([400, 3]);
+    const auto = readAiPipelineConfig({ ...env, AI_DAILY_LIMIT: 'auto', AI_DAILY_LIMIT_PER_VISITOR: '40' });
+    // The older per-visitor setting (it counted calls, not scans) no longer raises the five.
+    expect([auto.daily.site, auto.daily.person.scan]).toEqual([8100, 5]);
+    expect(auto.warnings.join(' ')).toContain('AI_SCANS_PER_PERSON');
   });
 
   it('uses the second Gemini model when the first has no quota left on any key', async () => {

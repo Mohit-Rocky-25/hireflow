@@ -15,8 +15,8 @@ import { draftFor } from './lineDraft';
 import { scanSkillMentions } from '../engine/jdSpecification';
 import { isCsSkill } from './csPost';
 
-/** Enough to act on; the rest of the resume is not nagged about. */
-export const MAX_REWRITES = 6;
+/** As many lines as one AI request rewrites (REWRITE_LIMITS.lines). Half of real Indian resumes have more than six weak lines. */
+export const MAX_REWRITES = 10;
 const NEEDS_WORK = 0.6;
 
 /** A course, a job heading, or the middle of a story: nothing there to reword or ask about. */
@@ -86,6 +86,13 @@ function reworded(line: string, skillResults: SkillResult[]): { text: string; sw
   return /\[|^Contributed\b/.test(text) ? { text: tidy(line), swaps: s.keywordSwaps } : { text, swaps: s.keywordSwaps };
 }
 
+/** The title and tools above a line, without contact lines and "Responsibilities:". */
+const NOT_A_TITLE = /https?:|www\.|@|\bemail\s+me\b|^\W*(?:my\s+role|(?:key\s+)?(?:roles?\s*(?:&|and|\/)\s*)?responsibilit\w+)\W*$/i;
+function withTitle(heading: string | undefined): { heading?: string } {
+  const title = (heading ?? '').split('\n').map((l) => l.trim()).filter((l) => l && !NOT_A_TITLE.test(l)).join('\n').slice(0, 400);
+  return title ? { heading: title } : {};
+}
+
 const once = <T>(make: () => T): (() => T) => {
   let made: { value: T } | undefined;
   return () => (made ??= { value: make() }).value;
@@ -153,6 +160,7 @@ export function rewriteWeakLines(lines: readonly string[], context: RewriteConte
       const own = fillDraft(draft);
       return {
         originalBullet: line,
+        ...withTitle(headings()?.get(line)),
         score: Math.round(first.score * 100),
         weakness: issues[0],
         templateRewrite: own,
