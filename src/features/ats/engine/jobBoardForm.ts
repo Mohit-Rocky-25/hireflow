@@ -54,9 +54,32 @@ export function isFormLine(line: string): boolean {
   return CONTACT.test(t) && t.split(/\s+/).length <= MAX_CONTACT_WORDS && !namesASkill(t);
 }
 
+/** What a recruiter asks the applicant to mail back, run together in one paragraph: "Full Name: Total Exp: Current CTC: PAN:". */
+const REPLY_LABEL =
+  /\b(?:(?:full\s+|candidate\s+)?name(?:\s+as\s+per\s+\w+)?|(?:alternate\s+)?(?:contact|mobile|phone|alternate)\s*(?:numbers?|nos?\.?|details)(?:\s*\d)?|e-?mail(?:\s+id)?|skype(?:\s+id)?|d\.?o\.?b|date\s+of\s+birth|(?:total|relevant|rel|overall)\.?\s+(?:it\s+)?(?:exp(?:erience)?|yrs)\b\.?(?:\s+(?:in|as|on|with)\s+[^:?\n]{1,30}?)?|(?:expected\s+|current\s+)?take\s+home(?:\s+salary)?(?:\s+per\s+month)?|(?:current|present|expected|last\s+drawn|preferred|interested|native)\s+(?:ctc|salary|package|company|employer|organi[sz]ation|locations?|designation|place)(?:\s*\([^()\n]{1,40}\))?|[ce]?\s?ctc|(?:official\s+)?notice\s+period|pan(?:\s+card)?(?:\s+(?:no|number))?|passport(?:\s+(?:no|number))?|(?:strong\s+)?reasons?\s+(?:for|why)\s+[^:?\n]{1,40}?|any\s+(?:other\s+)?offers?(?:\s+in\s+hand)?|(?:highest\s+)?qualification|experience)\s*(?:\([^()\n]{1,40}\)\s*)?(?:[:?]|[-\u2013](?=\s|$)|\d{1,2}\s?[.)])/gi;
+/** Only an applicant is asked these. "Experience: 5 years, Location: Pune, Notice period: 15 days" describes the job. */
+const APPLICANT_ONLY = /name|ctc|salary|take\s+home|skype|d\.?o\.?b|birth|pan\b|passport|reason|offer|current|present|alternate|contact|mobile/i;
+const REPLY_FORM = { minLabels: 4, minApplicantLabels: 3, maxGap: 50 } as const;
+
+function withoutReplyForm(text: string): string {
+  const runs: Array<{ start: number; end: number; n: number; own: number }> = [];
+  for (const m of text.matchAll(REPLY_LABEL)) {
+    const start = m.index!;
+    const run = runs[runs.length - 1];
+    const own = APPLICANT_ONLY.test(m[0]) ? 1 : 0;
+    const gap = run ? text.slice(run.end, start) : '';
+    if (run && gap.length <= REPLY_FORM.maxGap && !namesASkill(gap)) Object.assign(run, { end: start + m[0].length, n: run.n + 1, own: run.own + own });
+    else runs.push({ start, end: start + m[0].length, n: 1, own });
+  }
+  return runs
+    .filter((r) => r.n >= REPLY_FORM.minLabels && r.own >= REPLY_FORM.minApplicantLabels)
+    .reverse()
+    .reduce((t, r) => `${t.slice(0, r.start)}\n${t.slice(r.end)}`, text);
+}
+
 /** The post without its form. */
 export function withoutJobBoardForm(text: string): string {
-  return text
+  return withoutReplyForm(text)
     .replace(BOARD_LABEL, '\n')
     .replace(RUN_TOGETHER, '\n')
     .split('\n')

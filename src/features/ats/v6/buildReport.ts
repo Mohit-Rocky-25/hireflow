@@ -16,8 +16,8 @@ import { ADD_DATES, measureYears, workedIn, yearsCheck } from './yearsCheck';
 import { countedListedRows, countLevels, fitFromLevels, fitWithRange, gradeFor, listedAllowanceFor, paramsForRole, type ListedCap } from './score';
 import { SKILL_CARDS } from '../knowledge/cards';
 import { stepLevel } from './levels';
-import { isCsPost, isCsSkill } from './csPost';
-import { titleAsk, wideCsNames, withAskedNames } from './askedNames';
+import { isBusinessWord, isCsPost, isCsSkill, isPackageJob } from './csPost';
+import { readOnPost, titleAsk, wideCsNames, withAskedNames } from './askedNames';
 import { employerNamesIn, findUnrecognizedTerms, uncheckedAsks, unreadRequiredItems, unreadShare, type UnrecognizedTerm } from './unrecognized';
 import { skillLine } from './skillLine';
 import { renamed } from './postNames';
@@ -282,7 +282,8 @@ export function buildRoasterReportV6(given: BuildReportInput): RoasterReportV6 {
   const title = titleAsk(own.jdText, postLines);
   const plainLines = title ? [...postLines, title.line] : postLines;
   const askedIds = [...own.skillResults.flatMap((r) => [r.skillId, ...(r.orAlternatives ?? [])]), ...(title?.ids ?? [])];
-  const computerScience = isCsPost(askedIds, own.jd.roleTitle ?? '', wideCsNames(plainLines));
+  const packageJob = isPackageJob(own.jd.roleTitle ?? '');
+  const computerScience = isCsPost(askedIds, own.jd.roleTitle ?? '', wideCsNames(plainLines, packageJob));
   // A CS post may name any tool there is: the names the skill list does not hold get their rows here.
   const asked = computerScience ? withAskedNames(own.skillResults, plainLines, employerNamesIn(plainLines, false)) : { results: own.skillResults, lines: plainLines, ids: [], covered: new Map() };
   const input = { ...own, skillResults: asked.results };
@@ -302,7 +303,7 @@ export function buildRoasterReportV6(given: BuildReportInput): RoasterReportV6 {
   const stuffed = profile.evidenced === 0 && profile.listedOnly >= roleParams.stuffedListMin;
   const p: V6Params = stuffed ? { ...roleParams, thetaPastCap: 0 } : roleParams;
   const allowance = listedAllowanceFor(profile.evidenced, p, profile.listedOnly);
-  const ruleRows = buildRequirementRows(input.skillResults, input.jd, lines, input.sections, computerScience ? asked : null);
+  const ruleRows = buildRequirementRows(input.skillResults, input.jd, lines, input.sections, computerScience ? { ...asked, packageJob } : null);
   const readAi = (x: AiReadingInput) =>
     computerScience
       ? applyCsAiReading({ ...x, index: mentionIndex, doneLines: doneLinesOf(mentionIndex), resumeLines: resumeLines.map((l) => ({ line: l.line, section: l.kind === kindOfSection(l.section) ? l.section : PLACE_OF[l.kind] })) })
@@ -337,7 +338,7 @@ export function buildRoasterReportV6(given: BuildReportInput): RoasterReportV6 {
     r.fix = `Only listed, and past the ${allowance} listed-only skill${allowance === 1 ? '' : 's'} that count${allowance === 1 ? 's' : ''} in full for this resume, so ${stuffed ? 'it earns nothing yet' : 'it earns a small part'}. Add one work or project bullet that shows where you used ${r.label}.`;
   });
   const listedCap: ListedCap = { evidenced: profile.evidenced, listedOnly: profile.listedOnly, allowance, uncounted };
-  const unrecognized = findUnrecognizedTerms(bodyLines, rows, input.resumeText);
+  const unrecognized = findUnrecognizedTerms(bodyLines, rows, input.resumeText, computerScience ? readOnPost(lines) : undefined);
   const unknownRequired = unrecognized.filter((u) => u.tag === 'required');
   const unknownRequiredMissing = unknownRequired.some((u) => !u.inResume);
   const requiredRowCount = scoredRows.filter((r) => r.tag === 'required').length;
@@ -383,7 +384,7 @@ export function buildRoasterReportV6(given: BuildReportInput): RoasterReportV6 {
     );
   }
   if (!computerScience && input.skillResults.length > 0) limits.push('This does not read as a computer science post. HireFlow is built for computer science jobs, so treat this score as a rough guide.');
-  const outsideCs = computerScience ? [...new Set(input.skillResults.filter((r) => ![r.skillId, ...(r.orAlternatives ?? [])].some((id) => isCsSkill(id) || PROFESSIONAL_SKILL_IDS.has(id))).map((r) => r.canonical))] : [];
+  const outsideCs = computerScience ? [...new Set(input.skillResults.filter((r) => ![r.skillId, ...(r.orAlternatives ?? [])].some((id) => isCsSkill(id) || (PROFESSIONAL_SKILL_IDS.has(id) && !(packageJob && isBusinessWord(id))))).map((r) => r.canonical))] : [];
   if (outsideCs.length > 0) limits.push(`The post also names ${outsideCs.slice(0, 5).join(', ')}, outside computer science, so ${outsideCs.length === 1 ? 'it is' : 'they are'} not scored.`);
   if (unsectioned) limits.push('The post has no section headings, so every skill in it is treated as Required.');
   if (coverage.linesRead > 0 && coverage.linesTagged / coverage.linesRead < 0.8) {

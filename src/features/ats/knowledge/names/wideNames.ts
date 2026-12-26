@@ -295,6 +295,7 @@ WSO2
 BizTalk|BizTalk Server
 Oracle SOA|Oracle SOA Suite
 Oracle Fusion Middleware
+Oracle ADF|Application Development Framework|ADF Faces|ADF BC
 WebSphere|IBM WebSphere|WebSphere Application Server
 WebLogic|Oracle WebLogic
 JBoss|JBoss EAP
@@ -480,7 +481,7 @@ Oracle GoldenGate|GoldenGate
 Oracle ASM|Automatic Storage Management
 Oracle Forms|Oracle Forms and Reports|Oracle Reports|Forms and Reports
 Oracle APEX|Application Express
-Oracle EBS|Oracle E-Business Suite|Oracle Applications
+Oracle EBS|Oracle E-Business Suite|Oracle Applications|Oracle Apps|Oracle E-Biz|EBS R12|Oracle R12|R12|Oracle 11i|E-Business Suite|E-Biz|EBiz
 SQL Loader|SQL*Loader
 SQL*Plus|SQLPlus
 SQL Developer|Oracle SQL Developer
@@ -845,7 +846,7 @@ Configuration Management
 Serverless Framework
 New Relic
 Dynatrace
-AppDynamics
+AppDynamics|App Dynamics
 Nagios
 Zabbix
 Icinga
@@ -958,6 +959,26 @@ SONET
 T1|T1/T3
 VoIP|Voice over IP
 SIP|SIP Trunking
+SS7|SS7 Signaling|SS7 Signalling
+ISDN
+RTP|RTP/RTCP
+H.323
+TDM
+NGN|Next Generation Network
+IMS Core|IP Multimedia Subsystem
+LTE|4G LTE
+5G
+GSM
+UMTS
+Packet Core|EPC|Evolved Packet Core
+MME
+SGW
+PGW
+GGSN|SGSN
+NFV|Network Function Virtualization
+SBC|Session Border Controller
+NMS|Network Management System|Network Management Systems
+Unified Communications
 PBX|IP PBX
 Avaya
 Mitel
@@ -1431,6 +1452,11 @@ BlackBerry
 Unity!|Unity3D
 Unreal Engine
 Godot
+Cocos2d-x|Cocos2dx|Cocos 2dx|Cocos2D
+Box2D|Box 2D
+Phaser!
+LibGDX
+Photon Unity Networking|Photon PUN
 Blender!
 Autodesk Maya|Maya
 3ds Max
@@ -1439,35 +1465,125 @@ AR/VR|Augmented Reality|Virtual Reality
   enterprise: `
 FileMaker|FileMaker Pro|File Maker Pro|File Maker
 SAP ECC
-SAP PP
-SAP FI/CO
+SAP PP|SAP Production Planning
 Salesforce CPQ
 SAP
 SAP ABAP|ABAP
-SAP FICO|FICO
-SAP MM
-SAP SD
+SAP FICO|FICO|SAP FI/CO|FI/CO
+SAP FI|SAP Finance
+SAP CO|SAP Controlling
+SAP MM|SAP Materials Management|SAP Material Management
+SAP SD|SAP Sales and Distribution
+SAP PM|SAP Plant Maintenance
+SAP QM|SAP Quality Management
+SAP PS|SAP Project System|SAP Project Systems
+SAP WM|SAP Warehouse Management
+SAP EWM|SAP Extended Warehouse Management
+SAP LE|SAP Logistics Execution
+SAP TM|SAP Transportation Management
+SAP GTS
+SAP PLM
 SAP HR|SAP HCM
 SAP BASIS|BASIS
+SAP PI|SAP PO|SAP PI/PO|SAP XI|SAP XI/PI|SAP Process Integration|SAP Process Orchestration
+SAP CPI|SAP Cloud Platform Integration|SAP Integration Suite
+SAP BTP|SAP Business Technology Platform|SAP Cloud Platform
+SAP BPC|SAP Business Planning and Consolidation
+SAP APO|SAP SNP|SAP APO SNP
+SAP IBP
+SAP MDG|SAP Master Data Governance
+SAP MDM
+SAP GRC
+SAP SRM
+SAP SCM
+SAP ISU|SAP IS-U|SAP IS U
+SAP IS Retail
+SAP FSCM
+SAP TRM
+SAP Solution Manager|Solution Manager|SolMan
+SAP NetWeaver|NetWeaver
+SAP Business One
+SAP TAO
+SAP Concur|Concur!
+SAP Hybris|Hybris
+SAP Security
+SAP DMS
+SAP MII
+SAP Analytics Cloud
+SAP BODS|BODS|SAP Data Services|BusinessObjects Data Services
+CDS Views|ABAP CDS
+ABAP Objects|OOPs ABAP|OO ABAP|ABAP OOP|ABAP OOPS|OOABAP
+BAPI|BAPIs
+BADI|BADIs
+IDoc|IDocs|ALE/IDoc|ALE IDoc|ALE/IDocs
+BDC|Batch Data Communication
+LSMW
+ALV|ALV Reports|ALV Report|ALV Grid
+Smart Forms|SmartForms|Smart Form|SmartForm
+SAPscript|SAP Script|SAP Scripts
+Adobe Forms
+Web Dynpro|WebDynpro|WebDynpro ABAP|Web Dynpro ABAP
+Dialog Programming|Module Pool|Module Pool Programming
+User Exits|User Exit
+BRF+|BRFplus|BRF Plus
+SAP RFC|Remote Function Call|Remote Function Calls
+SAP FPM|Floor Plan Manager
 SAP BW|SAP BI
 SAP Fiori|SAP UI5|SAPUI5
 SAP S/4HANA|S/4HANA|S4HANA
 SAP SuccessFactors|SuccessFactors
 SAP Ariba|Ariba
 SAP CRM
-Oracle ERP|Oracle Fusion|Oracle Financials
+Oracle ERP|Oracle Fusion|Oracle Fusion Applications|Oracle ERP Cloud
+Oracle Financials|Oracle Apps Finance|Oracle Finance
+Oracle General Ledger
+Oracle Payables|Oracle Accounts Payable
+Oracle Receivables|Oracle Accounts Receivable
+Oracle Fixed Assets
+Oracle Cash Management
+Oracle Purchasing
+Oracle Order Management
+Oracle Inventory
+Oracle HRMS
+Oracle Bills of Material
+Oracle Work in Process
+Oracle ASCP
+Oracle WMS
+Oracle Subledger Accounting
+Oracle iProcurement
+Oracle SCM|Oracle SCM Cloud
+Oracle HCM|Oracle HCM Cloud
+OAF|Oracle Application Framework|OA Framework
+OFSAA
+Oracle AOL|Application Object Library
 PeopleSoft
+PeopleSoft HCM|PeopleSoft HRMS|PeopleSoft HR
+PeopleSoft FSCM|PeopleSoft Financials
+PeopleCode|People Code
+PeopleSoft Application Engine
+PeopleSoft Component Interface
+PeopleSoft Integration Broker
+SQR
+PeopleTools|People Tools
+FDMEE|Hyperion FDMEE
+Hyperion Planning
+Essbase|Hyperion Essbase
+HFM|Hyperion Financial Management
 JD Edwards|JDE
 Siebel|Siebel CRM
+Siebel EAI
+Siebel Configuration
 NetSuite
 Workday
-Microsoft Dynamics|MS Dynamics|Dynamics 365|Dynamics CRM|Dynamics AX|Dynamics NAV
+Microsoft Dynamics|MS Dynamics|Dynamics 365|Dynamics CRM|Dynamics AX|Dynamics NAV|Microsoft Dynamics AX|MS Dynamics AX|Microsoft Dynamics NAV
+X++
+DIXF
 Great Plains|Microsoft Dynamics GP
 Infor!
 Epicor
 Odoo
 Sage!
-Salesforce.com|SFDC
+Salesforce|Salesforce.com|SFDC
 Salesforce Administration|Salesforce Admin
 Salesforce Lightning|Lightning Web Components|LWC
 Apex!

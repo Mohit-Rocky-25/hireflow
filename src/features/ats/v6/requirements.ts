@@ -19,14 +19,14 @@ import { misspelledMentions } from './spelling';
 import { provenBy, USED_THROUGH } from '../../../config/impliedSkills';
 import { usedThoughOnlyListed } from './corroborate';
 import { bestClueLine, CLUES_WHEN_LISTED, CLUES_WHEN_UNNAMED } from './clues';
-import { NEVER_ON_CS_POST } from '../../../config/computerScience';
+import { NEVER_ON_CS_POST, NOT_AN_ASK } from '../../../config/computerScience';
 import { SHOWN_BY } from '../knowledge/taxonomy/engineeringPack';
 import { SKILL_BY_ID } from '../knowledge/taxonomy';
 import { NAMES_INSIDE } from '../knowledge/taxonomy/csSkillNames';
 import { askAbout } from './questions';
 import { postName } from './postNames';
-import { isCsSkill } from './csPost';
-import { askedName, askedSpans, rowIdOf } from './askedNames';
+import { isBusinessWord, isCsSkill } from './csPost';
+import { askedName, askedSpans, isAskedName, rowIdOf } from './askedNames';
 import { LEARNING_LABEL, namedLevel } from './named';
 import type { EvidenceLevel, RequirementRow, ScoredTag, UseQuestion } from './types';
 
@@ -196,11 +196,23 @@ const SAME_SKILL: ReadonlyArray<ReadonlySet<string>> = [
   new Set(['application_security', 'owasp_appsec']),
   // "Web performance: Core Web Vitals, bundle size" is one ask; the two skills share their aliases.
   new Set(['web_performance', 'web_vitals']),
+  // Two entries of the skill list for one subject, under one name or sharing their spellings.
+  new Set(['ios_development', 'ios_dev']),
+  new Set(['android_development', 'android_sdk']),
+  new Set(['event_driven', 'event_driven_architecture']),
+  new Set(['grpc', 'grpc_protobuf']),
+  new Set(['apache_airflow', 'airflow']),
+  new Set(['websockets', 'websockets_backend']),
+  new Set(['serverless', 'serverless_arch']),
+  new Set(['web_accessibility', 'accessibility']),
+  new Set(['database_query_optimization', 'sql_optimization']),
+  new Set(['transformers_hf', 'hugging_face']),
+  new Set(['sass', 'sass_scss']),
 ];
 
 function sameNeed(a: RequirementRow, b: RequirementRow): boolean {
   if (a.skillIds.length === 1 && b.skillIds.length === 1) {
-    return SAME_SKILL.some((s) => s.has(a.skillIds[0]) && s.has(b.skillIds[0]));
+    return plainName(a.label) === plainName(b.label) || SAME_SKILL.some((s) => s.has(a.skillIds[0]) && s.has(b.skillIds[0]));
   }
   if (a.tag !== b.tag || a.skillIds.length < 2 || b.skillIds.length < 2) return false;
   // One either/or list inside the other, written on neighbouring lines.
@@ -210,6 +222,9 @@ function sameNeed(a: RequirementRow, b: RequirementRow): boolean {
 }
 
 const plainName = (t: string) => t.toLowerCase().replace(/[^a-z0-9+#]+/g, '').replace(/s$/, '');
+
+/** "SLA", "On-call, SLAs": words of the shift, not a skill. */
+const asksNothing = (label: string) => label.split(',').every((t) => NOT_AN_ASK.has(t.trim().toLowerCase().replace(/[\s-]+/g, ' ').replace(/s$/, '')));
 
 /**
  * One word of the post is one ask. "Celery" also names message queues and "SwiftUI" also names iOS development in the
@@ -238,7 +253,23 @@ function dropEchoes(rows: RequirementRow[]): void {
     const others = rows.filter((o) => o !== r && o.jdQuote === r.jdQuote).flatMap((o) => o.skillIds.flatMap((id) => spansOf(o, id)));
     if (mine.every((s) => others.some((o) => o.own && o.start <= s.start && o.end >= s.end))) rows.splice(rows.indexOf(r), 1);
   }
+  // "SIEM monitoring" is a spelling of two entries and the name of neither: one ask, answered by the entry the resume shows best.
+  const said = (r: RequirementRow) => (r.jdQuote.toLowerCase().includes(r.label.toLowerCase()) ? 1 : 0);
+  for (const r of [...rows].sort((a, b) => LEVEL_RANK[a.level] - LEVEL_RANK[b.level] || said(a) - said(b))) {
+    if (r.skillIds.length !== 1) continue;
+    const mine = spansOf(r, r.skillIds[0]);
+    if (mine.length === 0 || mine.some((s) => s.own)) continue;
+    const others = rows.filter((o) => o !== r && o.jdQuote === r.jdQuote && o.skillIds.length === 1);
+    // "LAMP stack" is one word for four asks: it is a spelling of none of them.
+    const isSpelling = (o: RequirementRow, s: { start: number; end: number }) => (SKILL_BY_ID.get(o.skillIds[0])?.aliases ?? []).some((a) => plainName(a) === plainName(r.jdQuote.slice(s.start, s.end)));
+    const echoed = (s: { start: number; end: number }) => others.some((o) => (isSpelling(o, s) || isSpelling(r, s)) && spansOf(o, o.skillIds[0]).some((x) => x.start === s.start && x.end === s.end));
+    if (mine.every(echoed)) rows.splice(rows.indexOf(r), 1);
+  }
+  // "Map the needs to SAP processes" in a post for SAP SD asks for nothing new, so not naming SAP is one gap, not two.
+  const wider = rows.findIndex((r) => r.skillIds.length === 1 && r.level === 'missing' && WIDER_NAME.test(r.skillIds[0]) && !/\bSAP\s*(?:$|[,.;:)/&]|(?:and|or|is)\b)/.test(r.jdQuote));
+  if (wider >= 0 && rows.some((r, i) => i !== wider && r.skillIds.some((id) => /^name:sap_/.test(id)))) rows.splice(wider, 1);
 }
+const WIDER_NAME = /^(?:name:sap|sap_erp)$/;
 
 export function buildRequirementRows(
   skillResults: SkillResult[],
@@ -246,7 +277,7 @@ export function buildRequirementRows(
   lines: TaggedLine[],
   sections: ParsedSection[] = [],
   /** On a CS post, the names it asks for that the skill list does not hold (askedNames.ts). */
-  csNames: { ids: readonly string[]; covered: ReadonlyMap<string, ReadonlySet<string>> } | null = null
+  csNames: { ids: readonly string[]; covered: ReadonlyMap<string, ReadonlySet<string>>; packageJob?: boolean } | null = null
 ): RequirementRow[] {
   const cs = csNames !== null;
   const mentionIndex = indexResumeMentions(sections, csNames?.ids ?? []);
@@ -274,6 +305,7 @@ export function buildRequirementRows(
   for (const sr of skillResults) {
     const ids = [sr.skillId, ...(sr.orAlternatives ?? [])];
     if (cs && !ids.some((id) => isCsSkill(id) || (PROFESSIONAL_SKILL_IDS.has(id) && !NEVER_ON_CS_POST.has(id)))) continue;
+    if (csNames?.packageJob && ids.every(isBusinessWord)) continue;
     const src = sourceById.get(sr.skillId);
     const isGroup = ids.length > 1;
     if (!isGroup && groupMembers.has(sr.skillId) && groupMembers.get(sr.skillId) === (src?.sourceSentence ?? '')) {
@@ -281,6 +313,9 @@ export function buildRequirementRows(
     }
     // "Windows Server" was first read on the Active Directory line, which now asks for Active Directory by its own name.
     const movedOff = src && ids.every((id) => csNames?.covered.get(id)?.has(src.sourceSentence ?? ''));
+    // "Resolve within the SLA" files the post under reliability work without asking for it.
+    const naming = cs && !isGroup && !isAskedName(ids[0]) ? lines.filter((l) => l.skillIds.includes(ids[0])) : [];
+    const onlyInPassing = naming.length > 0 && naming.every((l) => asksNothing(postName(ids[0], sr.canonical, l.text)));
     const { tag, jdQuote } = tagForSkills(ids, lines, movedOff ? undefined : src?.sourceSentence, [sr.canonical]);
     if (tag === 'eligibility' || tag === 'context') continue;
 
@@ -352,6 +387,7 @@ export function buildRequirementRows(
       const degree = campusDegreeLine(sections);
       if (degree) Object.assign(lv, { level: 'listed' as const, quote: degree, unsure: true });
     }
+    if (onlyInPassing && lv.level === 'missing') continue;
     const label = sr.satisfiedByCanonical && sr.satisfiedByCanonical !== sr.canonical && lv.level !== 'missing' ? sr.satisfiedByCanonical : name;
     rows.push({
       id: key,

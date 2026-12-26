@@ -17,13 +17,13 @@ export const CS_EXTRA_SKILLS: ReadonlySet<string> = new Set([
 ]);
 
 /** A post is CS when at least this many of the skills it names are CS skills, and they make up this share of them. A CS job title needs less. */
-export const CS_POST = { minSkills: 3, minSkillsWithTitle: 2, share: 0.75, shareWithTitle: 0.5 } as const;
+export const CS_POST = { minSkills: 3, minSkillsWithTitle: 2, minSkillsWithPackage: 1, share: 0.75, shareWithTitle: 0.5 } as const;
 
 export const CS_TITLE =
-  /\b(?:software|developer|programmer|sde|sdet|full[\s-]?stack|front[\s-]?end|back[\s-]?end|web|mobile\s+app|android|ios|flutter|react|java|python|\.net|node|devops|sre|site\s+reliability|cloud|platform\s+engineer|data\s+(?:engineer|scientist|analyst)|machine\s+learning|ml\s+engineer|ai\s+engineer|generative\s+ai|cyber|soc\s+analyst|security\s+(?:analyst|engineer)|qa|test(?:er|\s+engineer)|automation\s+engineer|(?:database|system|network|linux|unix|windows|aws|azure)\s+administrator|dba|it\s+(?:engineer|support)|(?:desktop|application|production|technical)\s+support|network\s+engineer|dot\s?net|php|sql|abap|openstack|sharepoint|informatica|etl|mainframe|hadoop|big\s+data|(?:sap|oracle|salesforce|sfdc|servicenow|peoplesoft|siebel|pega|hyperion|tibco|mulesoft|dynamics|liferay)\b[^\n]{0,40}\b(?:consultant|architect|admin|expert|functional|technical|lead|trainee))\b/i;
+  /\b(?:software|developer|programmer|sde|sdet|full[\s-]?stack|front[\s-]?end|back[\s-]?end|web|mobile\s+app|android|ios|flutter|react|java|python|\.net|node|devops|sre|site\s+reliability|cloud|platform\s+engineer|data\s+(?:engineer|scientist|analyst)|machine\s+learning|ml\s+engineer|ai\s+engineer|generative\s+ai|cyber|soc\s+analyst|security\s+(?:analyst|engineer)|qa|test(?:er|\s+engineer)|automation\s+engineer|(?:database|systems?|network|linux|unix|windows|vmware|aws|azure)\s+(?:administrator|admin)|dba|it\s+(?:engineer|support)|(?:desktop|application|production)\s+support|technical\s+support|service\s+desk|help\s?desk|network\s+engineer|dot\s?net|php|sql|abap|openstack|sharepoint|informatica|etl|mainframe|hadoop|big\s+data|(?:sap|oracle|salesforce|sfdc|servicenow|peoplesoft|siebel|pega|hyperion|tibco|mulesoft|dynamics|liferay)\b[^\n]{0,40}\b(?:consultant|architect|admin|expert|functional|technical|lead|trainee))\b/i;
 
 /** "Embedded Software Engineer" and "Hardware Engineer" are electronics jobs, whatever else the title says. */
-export const NOT_CS_TITLE = /\b(?:embedded|firmware|hardware|vlsi|rtl|fpga|electrical|electronics|mechanical|civil|automotive|plc|marketing|sales|hr|recruit\w*|accountant|teacher|nurse)\b/i;
+export const NOT_CS_TITLE = /\b(?:embedded|firmware|hardware|vlsi|rtl|fpga|electrical|electronics|mechanical|civil|automotive|plc|marketing|(?<!pre[\s-]?)sales|hr|recruit\w*|accountant|teacher|nurse)\b/i;
 
 /**
  * Words an IT post uses in passing: the recruiter's own trade ("payroll of our client", "recruitment"), and names that
@@ -32,6 +32,15 @@ export const NOT_CS_TITLE = /\b(?:embedded|firmware|hardware|vlsi|rtl|fpga|elect
 export const NEVER_ON_CS_POST: ReadonlySet<string> = new Set([
   'recruitment', 'payroll', 'logistics', 'electrical_design', 'hvac', 'event_management', 'mechanical_maintenance', 'hotel_operations', 'civil_site',
   'legal_drafting', 'negotiation', 'administration', 'performance_management', 'sales', 'merchandising', 'warehouse_operations', 'manufacturing_production',
+]);
+
+/**
+ * Words the skill list files under a skill, which on a CS post only describe the shift, the team or the company: "resolve
+ * within the SLA", "on-call rota", "cross-functional teams". Showing it is a plus; not saying it is no gap.
+ */
+export const NOT_AN_ASK: ReadonlySet<string> = new Set([
+  'sla', 'on call', 'oncall', 'severity 1', 'major incident', 'call center', 'call centre', 'cross functional team', 'training session', 'training program', 'training programme',
+  'staff training', 'restaurant', 'sse',
 ]);
 
 /**

@@ -10,7 +10,7 @@ export const PRODUCT_GROUPS: ReadonlySet<string> = new Set([
   'cisco_networking', 'code_quality_tools', 'computer_vision', 'config_management', 'data_catalog_lineage', 'data_visualization_py',
   'data_warehousing', 'database_migrations', 'databricks', 'datadog', 'devsecops', 'digital_forensics', 'dotnet_desktop', 'edr', 'elk_stack',
   'enterprise_integration', 'enterprise_storage', 'error_tracking', 'etl_tools', 'firewall_platforms', 'fivetran', 'game_engines', 'gcp', 'github',
-  'gpu_computing', 'hadoop', 'identity_access_management', 'incident_management', 'infra_monitoring', 'java_app_servers', 'java_build_tools', 'java_ee',
+  'jwt_auth', 'jwt_rbac', 'gpu_computing', 'hadoop', 'identity_access_management', 'incident_management', 'infra_monitoring', 'java_app_servers', 'java_build_tools', 'java_ee',
   'kotlin_multiplatform', 'langchain', 'linux', 'linux_cli', 'linux_sysadmin', 'java', 'plsql', 'visual_basic', 'mainframe', 'message_queues', 'mlops', 'mobile_architecture', 'mobile_cicd', 'model_serving', 'monorepo', 'ms_office', 'network_security',
   'mysql', 'nginx', 'nlp', 'pandas_numpy', 'performance_testing', 'postman', 'product_analytics', 'realtime_analytics', 'salesforce_development', 'sap_erp',
   'security_certifications', 'security_compliance', 'security_grc', 'security_tools', 'service_mesh', 'siem_soc', 'software_supply_chain_security',
@@ -32,14 +32,14 @@ export const GROUP_NAMES: ReadonlySet<string> = new Set([
   'ai agents', 'vector databases', 'business intelligence', 'data visualization', 'siem', 'edr', 'virtualization', 'disaster recovery', 'incident response',
   'threat hunting', 'security operations center', 'vulnerability assessment', 'load testing', 'stress testing', 'integration testing', 'unit testing',
   'text mining', 'sentiment analysis', 'named entity recognition', 'model deployment', 'wireframing', 'prototyping', 'motion graphics', 'incident management',
-  'problem management', 'production support', 'offline storage', 'identity and access management', 'single sign-on', 'mfa', 'routing and switching',
+  'problem management', 'production support', 'offline storage', 'identity and access management', 'mfa', 'routing and switching',
   'microsoft office', 'office 365', 'adobe creative suite', 'digital forensics', 'privileged access management', 'data warehousing', 'configuration management',
   'nist', 'devsecops', 'endpoint security', 'grc', 'behavior driven development', 'cucumber', 'gherkin', 'xgboost', 'windows server', 'change data capture', 'ar/vr', 'database migration',
   'data migration', 'metadata management', 'storage area network', 'san', 'nas', 'event driven architecture', 'load balancing', 'ci/cd', 'mvc', 'apache hadoop', 'visual basic', 'encryption', 'monorepo', 'sap', 'performance testing', 'network security',
 ]);
 
-/** Filed under a product of its own right in the skill list, and still a different thing: T-SQL is neither PL/SQL nor SQL Server. */
-export const OWN_NAMES: ReadonlySet<string> = new Set(['T-SQL']);
+/** Filed under a product of its own right in the skill list, and still a different thing: T-SQL is neither PL/SQL nor SQL Server, and SOA is not microservices. */
+export const OWN_NAMES: ReadonlySet<string> = new Set(['T-SQL', 'Service Oriented Architecture']);
 
 /** A name that holds another: a resume with MS Office names Word, one with ESXi names VMware. Keys and values are names of the wide list. */
 export const ALSO_NAMES: Readonly<Record<string, readonly string[]>> = {
@@ -72,6 +72,12 @@ export const ALSO_NAMES: Readonly<Record<string, readonly string[]>> = {
   'Version Control': ['SVN', 'CVS', 'Perforce', 'Mercurial', 'ClearCase', 'Team Foundation Server'],
   Firewalls: ['Cisco ASA', 'Palo Alto', 'Fortinet', 'Check Point', 'pfSense', 'SonicWall'],
   'IDS/IPS': ['Snort', 'Suricata'],
+  'SAP FICO': ['SAP FI', 'SAP CO'],
+  'SAP FI': ['SAP FICO'],
+  'SAP CO': ['SAP FICO'],
+  'SAP PI': ['SAP CPI'],
+  'SAP WM': ['SAP EWM'],
+  'Oracle Financials': ['Oracle General Ledger', 'Oracle Payables', 'Oracle Receivables', 'Oracle Fixed Assets'],
   ERP: ['SAP', 'Oracle ERP', 'Oracle EBS', 'Odoo', 'NetSuite', 'Microsoft Dynamics'],
   SDLC: ['Waterfall'],
   'Data Analysis': ['Exploratory Data Analysis'],

@@ -1,7 +1,7 @@
 {
   "resumeId": "sales_switcher",
   "roleId": "okta-solutions-engineer-okta",
-  "score": 14,
+  "score": 17,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -52,16 +52,16 @@
         "AWS",
         "Machine Learning"
       ],
-      "beforeScore": 14,
-      "afterScore": 24,
-      "delta": 10
+      "beforeScore": 17,
+      "afterScore": 28,
+      "delta": 11
     },
     {
       "skills": [
         "Application Security"
       ],
-      "beforeScore": 24,
-      "afterScore": 24,
+      "beforeScore": 28,
+      "afterScore": 28,
       "delta": 0
     }
   ],
