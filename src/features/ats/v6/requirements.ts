@@ -12,7 +12,8 @@ import { isBareSkillList, isNotUsageOf, LEVEL_RANK, levelForSkill, levelOfSectio
 import { PROFESSIONAL_SKILL_IDS } from '../knowledge/taxonomy/professionalSkills';
 import { kindOfSection, projectTexts, readResumeLines, saysWhatWasDone, type LineKind } from './lineContext';
 import { doneByOthers, readProject, tracesFault } from './substance';
-import { COURSE_AS_PROJECT_DEPTH, PROOF_CREDIT } from '../../../config/experienceRules';
+import { isCodingPractice, onlyNearWork } from './bulletProof';
+import { COURSE_AS_PROJECT_DEPTH, NEAR_WORK_CREDIT, PROOF_CREDIT } from '../../../config/experienceRules';
 import { readExperience } from './experience';
 import { databaseRow } from './databases';
 import { misspelledMentions } from './spelling';
@@ -110,6 +111,8 @@ export function indexResumeMentions(sections: ParsedSection[], asked: readonly s
     const type = typeOfLine.get(line);
     const ownWork = type === 'course' && block !== undefined && (projects.get(block)?.level ?? 0) >= COURSE_AS_PROJECT_DEPTH;
     const proof = type && type !== 'job' && !ownWork ? { proof: PROOF_CREDIT[type].otherRole } : {};
+    const near = kind !== 'listed' && onlyNearWork(line) ? { proof: Math.min(proof.proof ?? 1, NEAR_WORK_CREDIT) } : {};
+    const practice = isCodingPractice(line);
     const courseTitle = (type === 'course' || type === 'industrial_training' || type === 'visit') && COURSE_TITLE.test(line) && (!saysWhatWasDone(line) || line.split(/\s+/).length <= COURSE_TITLE_WORDS);
     const claimOnly = Boolean(project?.claimOnly(line)) && !bareList;
     if (kind !== 'listed' && !bareList && !claimOnly && !learning && !courseTitle && !proof.proof) unread.push({ line, place, project });
@@ -132,6 +135,8 @@ export function indexResumeMentions(sections: ParsedSection[], asked: readonly s
           section: place,
           line,
           ...proof,
+          ...near,
+          ...(practice ? { practice: true } : {}),
           ...(learning ? { learning: true } : {}),
           ...(courseTitle ? { courseTitle: true } : {}),
           ...(bareList ? { bareList: true } : {}),

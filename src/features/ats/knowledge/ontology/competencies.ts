@@ -55,7 +55,7 @@ export const DOMAIN_COMPETENCIES: CompetencyNode[] = [
     definition: 'Distributed asynchronous task queue and job queue based on distributed message passing.',
     domain: 'software_engineering',
     category: 'backend',
-    aliases: ['Celery', 'Celery Worker', 'Celery Beat', 'Distributed Task Queue'],
+    aliases: ['Celery', 'Celery Worker', 'Celery Beat'],
     relationships: [
       { type: 'SUPPORTS', targetId: 'async_processing', explanation: 'Celery facilitates asynchronous background job execution' },
       { type: 'DEPENDS_ON', targetId: 'python', explanation: 'Celery is predominantly used with Python' },
@@ -215,11 +215,8 @@ export const DOMAIN_COMPETENCIES: CompetencyNode[] = [
     aliases: [
       'Redis',
       'Redis Cache',
-      'Read-Through Caching',
       'Redis Sentinel',
       'Redis Cluster',
-      'In-Memory Cache',
-      'Distributed Caching',
     ],
     relationships: [
       { type: 'IMPLEMENTS', targetId: 'caching_strategies', explanation: 'Redis implements distributed and in-memory caching' },
@@ -336,7 +333,7 @@ export const DOMAIN_COMPETENCIES: CompetencyNode[] = [
     definition: 'Open-source systems monitoring and alerting toolkit designed for reliability in cloud-native environments.',
     domain: 'cloud_devops',
     category: 'observability',
-    aliases: ['Prometheus', 'PromQL', 'Metrics Monitoring', 'Prometheus Metrics'],
+    aliases: ['Prometheus', 'PromQL', 'Prometheus Metrics'],
     relationships: [
       { type: 'RELATED_TO', targetId: 'grafana', explanation: 'Prometheus and Grafana are commonly combined for telemetry and dashboards' },
     ],
@@ -353,7 +350,7 @@ export const DOMAIN_COMPETENCIES: CompetencyNode[] = [
     definition: 'Platform to programmatically author, schedule, and monitor workflows as Directed Acyclic Graphs (DAGs).',
     domain: 'data_engineering',
     category: 'data_orchestration',
-    aliases: ['Apache Airflow', 'Airflow', 'Airflow DAGs', 'Workflow Orchestration', 'DAG Orchestration', 'Airflow 2'],
+    aliases: ['Apache Airflow', 'Airflow', 'Airflow DAGs', 'Airflow 2'],
     relationships: [
       { type: 'ALTERNATIVE_TO', targetId: 'prefect', explanation: 'Airflow and Prefect are alternative workflow orchestration engines' },
       { type: 'ALTERNATIVE_TO', targetId: 'dagster', explanation: 'Airflow and Dagster are alternative data orchestration engines' },
@@ -406,7 +403,7 @@ export const DOMAIN_COMPETENCIES: CompetencyNode[] = [
     definition: 'Framework and distributed processing engine for stateful computations over unbounded and bounded data streams.',
     domain: 'data_engineering',
     category: 'data_orchestration',
-    aliases: ['Apache Flink', 'Flink', 'Stateful Streaming'],
+    aliases: ['Apache Flink', 'Flink'],
     relationships: [
       { type: 'ALTERNATIVE_TO', targetId: 'apache_spark', context: 'Stream/Batch Processing Engine' },
     ],
@@ -419,7 +416,7 @@ export const DOMAIN_COMPETENCIES: CompetencyNode[] = [
     definition: 'Distributed event store and stream-processing platform for high-throughput, low-latency real-time data feeds.',
     domain: 'data_engineering',
     category: 'data_orchestration',
-    aliases: ['Apache Kafka', 'Kafka', 'Kafka Streams', 'Kafka Connect', 'Event Streaming'],
+    aliases: ['Apache Kafka', 'Kafka', 'Kafka Streams', 'Kafka Connect'],
     relationships: [
       { type: 'ALTERNATIVE_TO', targetId: 'aws_kinesis', context: 'Real-time Streaming Platform' },
       { type: 'NOT_EQUIVALENT_TO', targetId: 'rabbitmq', explanation: 'Kafka is a distributed streaming log; RabbitMQ is a message broker.' },
@@ -476,7 +473,7 @@ export const DOMAIN_COMPETENCIES: CompetencyNode[] = [
     definition: 'Open-source Python data validation framework for profiling, asserting data quality, and enforcing pipeline documentation.',
     domain: 'data_engineering',
     category: 'data_governance',
-    aliases: ['Great Expectations', 'Great-Expectations', 'GE Data Quality', 'Data Assertions'],
+    aliases: ['Great Expectations', 'Great-Expectations', 'GE Data Quality'],
     relationships: [
       { type: 'IMPLEMENTS', targetId: 'data_quality', explanation: 'Great Expectations is a concrete framework that implements data quality checks' },
       { type: 'SUPPORTS', targetId: 'data_governance', explanation: 'Data quality checks support overall data governance' },
@@ -537,7 +534,7 @@ export const DOMAIN_COMPETENCIES: CompetencyNode[] = [
     definition: 'Robust testing framework that makes it easy to write small, readable tests and scales to support complex functional testing.',
     domain: 'qa_testing',
     category: 'testing_qa',
-    aliases: ['Pytest', 'Py-test', 'Python Testing', 'pytest-mock', 'pytest fixtures'],
+    aliases: ['Pytest', 'Py-test', 'pytest-mock', 'pytest fixtures'],
     relationships: [
       { type: 'IMPLEMENTS', targetId: 'unit_testing' },
       { type: 'DEPENDS_ON', targetId: 'python' },
@@ -551,7 +548,7 @@ export const DOMAIN_COMPETENCIES: CompetencyNode[] = [
     definition: 'Industry-standard unit and integration testing framework for Java and JVM applications.',
     domain: 'qa_testing',
     category: 'testing_qa',
-    aliases: ['JUnit', 'JUnit 5', 'JUnit 4', 'Mockito', 'Java Unit Testing'],
+    aliases: ['JUnit', 'JUnit 5', 'JUnit 4', 'Mockito'],
     relationships: [
       { type: 'IMPLEMENTS', targetId: 'unit_testing' },
       { type: 'DEPENDS_ON', targetId: 'java' },

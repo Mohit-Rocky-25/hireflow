@@ -1909,6 +1909,9 @@ const COMPETENCY_NAMES: Record<string, string> = {
   kotlin: 'Kotlin', swift: 'Swift', aws: 'AWS', gcp: 'GCP', azure: 'Azure', devops: 'DevOps',
   kubernetes: 'Kubernetes', docker: 'Docker', ml: 'Machine Learning', security: 'Security',
   communication: 'Communication Skills', finance: 'Finance', cpp: 'C++', sql: 'SQL', linux: 'Linux',
+  concurrency: 'Concurrency', leadership: 'Leadership', rest: 'REST APIs', rest_api: 'REST APIs', testing: 'Testing', ci_cd: 'CI/CD', kafka: 'Kafka',
+  distributed_systems: 'Distributed Systems', architecture: 'Software Architecture', systems: 'Systems Programming', microservices: 'Microservices',
+  redis: 'Redis', postgres: 'PostgreSQL', mysql: 'MySQL', spring_boot: 'Spring Boot', ruby: 'Ruby', cloud: 'Cloud Computing', oracle: 'Oracle', iot: 'IoT',
 };
 const readable = (s: string) => COMPETENCY_NAMES[s.toLowerCase()] ?? s;
 

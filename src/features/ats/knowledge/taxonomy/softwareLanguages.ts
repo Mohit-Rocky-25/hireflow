@@ -57,7 +57,7 @@ export const SOFTWARE_LANGUAGES: TaxonomySkill[] = [
     id: 'csharp',
     canonical: 'C#',
     category: 'languages',
-    aliases: ['C#', 'CSharp', 'C Sharp', '.NET C#'],
+    aliases: ['C#', 'CSharp', 'C Sharp', '.NET C#', 'C#.NET'],
     substitutes: [{ id: 'java', similarity: 0.7 }],
     weight: 5,
   },
@@ -216,7 +216,7 @@ export const SOFTWARE_LANGUAGES: TaxonomySkill[] = [
     id: 'solidity',
     canonical: 'Solidity',
     category: 'languages',
-    aliases: ['Solidity', 'Smart Contracts'],
+    aliases: ['Solidity'],
     weight: 3,
   },
   {

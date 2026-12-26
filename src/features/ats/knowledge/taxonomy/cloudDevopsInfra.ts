@@ -172,14 +172,14 @@ export const CLOUD_DEVOPS_INFRA: TaxonomySkill[] = [
     id: 'opentelemetry',
     canonical: 'OpenTelemetry',
     category: 'cloud_devops',
-    aliases: ['OpenTelemetry', 'OTel', 'Distributed Tracing', 'Jaeger'],
+    aliases: ['OpenTelemetry', 'OTel', 'Jaeger'],
     weight: 4,
   },
   {
     id: 'nginx',
     canonical: 'Nginx',
     category: 'cloud_devops',
-    aliases: ['Nginx', 'Reverse Proxy', 'Load Balancing', 'HAProxy', 'Traefik'],
+    aliases: ['Nginx', 'HAProxy', 'Traefik'],
     weight: 4,
   },
   {

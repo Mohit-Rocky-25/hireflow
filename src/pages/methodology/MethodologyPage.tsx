@@ -265,20 +265,30 @@ export function MethodologyPage() {
         <div className="max-md:hidden border-b border-charcoal pb-8">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-volt/10 text-volt text-xs font-mono font-semibold uppercase tracking-wider mb-4 border border-volt/20">
             <Scale className="h-3.5 w-3.5" />
-            <span>Deterministic Scoring Specification &bull; Open Provenance</span>
+            <span>Every rule, in the open</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white uppercase">
-            Scoring Methodology &amp; Provenance
+            How scoring works
           </h1>
           <p className="mt-3 text-base text-silver max-w-4xl leading-relaxed">
-            The ATS Resume Roaster scores with the V6 Fit model, read from{' '}
-            <code className="text-volt font-mono">V6_PARAMS</code>: evidence levels per job-post group, an A–D grade and a range,
-            plus a separate Resume quality score. TalentLens and scans saved before V6 use the V5 pillar specification,{' '}
-            <code className="text-volt font-mono">CANONICAL_SCORING_SPEC</code>, documented below. Both run client-side with zero
-            UI arithmetic.
+            The resume checker and TalentLens score with the same rules: each skill the job asks for gets a level from the lines of
+            your resume, and the levels add up to a Fit score with a grade and a range. A separate Resume quality score looks at the
+            resume itself. The score is worked out by these rules and never by AI; when AI reads your resume, it only points to
+            lines, and each one is checked against your text.
           </p>
           <p className="mt-2 text-xs font-mono text-silver max-w-4xl">{SCORE_DESCRIPTOR}</p>
 
+        </div>
+
+        {/* Live Roaster method (V6) */}
+        <RoasterV6Method />
+
+        <details className="border-t border-charcoal pt-6 group">
+          <summary className="cursor-pointer text-lg font-bold text-white">How scans saved before 11 Dec 2026 were scored</summary>
+          <p className="text-sm text-silver mt-2">
+            Those scans keep the score they were given by the older rules (V5), written out below. Nothing new is scored this way.
+          </p>
+          <div className="mt-6 space-y-12">
           <div className="mt-6 flex flex-wrap items-center gap-4 text-xs font-mono text-silver bg-surface p-3.5 rounded-md border border-charcoal">
             <span>Spec Version: <strong className="text-white">{spec.specVersion}</strong></span>
             <span className="text-charcoal">&bull;</span>
@@ -294,17 +304,6 @@ export function MethodologyPage() {
               </>
             )}
           </div>
-        </div>
-
-        {/* Live Roaster method (V6) */}
-        <RoasterV6Method />
-
-        <div className="border-t border-charcoal pt-6">
-          <h2 className="text-lg font-bold text-white uppercase tracking-wider">TalentLens and saved V5 scans: pillar specification</h2>
-          <p className="text-xs text-silver mt-1">
-            Everything below describes the V5 specification. It no longer scores new Roaster scans.
-          </p>
-        </div>
 
         {/* Navigation Tabs */}
         <div ref={sectionSwitcherRef} className="flex flex-wrap items-center gap-2 border-b border-charcoal pb-4 scroll-mt-28">
@@ -330,7 +329,7 @@ export function MethodologyPage() {
  }`}
           >
             <Layers className="h-3.5 w-3.5" />
-            <span>5 V5 Pillars (TalentLens)</span>
+            <span>The five parts (V5)</span>
           </button>
           <button
             type="button"
@@ -367,7 +366,7 @@ export function MethodologyPage() {
             </h2>
           </div>
           <p className="text-sm text-silver leading-relaxed">
-            The V5 specification powered both estimates below. TalentLens still uses it; the Roaster moved to V6:
+            The older rules gave both estimates below. Neither is used for a new scan:
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -704,11 +703,11 @@ export function MethodologyPage() {
               <div className="flex items-center gap-2">
                 <Sparkles className="h-5 w-5 text-volt" />
                 <h3 className="text-lg font-bold text-white uppercase tracking-wider">
-                  Dynamic Market Archetypes (TalentLens)
+                  Kinds of employer (older TalentLens scans)
                 </h3>
               </div>
               <p className="text-xs text-silver">
-                TalentLens calibrates pillar weights against 6 distinct hiring archetypes:
+                Older TalentLens scans weighed the parts for 6 kinds of employer:
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -1126,14 +1125,17 @@ export function MethodologyPage() {
           )}
         </section>
 
+          </div>
+        </details>
+
         {/* Footer info link */}
         <div className="pt-6 border-t border-charcoal text-xs text-silver flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <Info className="h-4 w-4 text-volt" />
-            <span>Specifications documented in <code className="text-foreground font-mono">docs/scoring-spec.md</code></span>
+            <span>Questions about a score? The answers and quotes on your report show where each level comes from.</span>
           </div>
           <Link to="/" className="max-md:hidden text-volt hover:underline font-mono text-xs font-medium">
-            &larr; Return to Candidate Dashboard
+            &larr; Back to home
           </Link>
         </div>
       </div>

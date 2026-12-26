@@ -66,7 +66,7 @@ export function PublicNavbar() {
     ? 'Saving to cloud...'
     : cloudSyncPhase === 'error'
     ? 'Cloud sync error — retry needed'
-    : 'Synced to Supabase Cloud';
+    : 'Saved to your account';
 
   // Click outside listeners
   useEffect(() => {

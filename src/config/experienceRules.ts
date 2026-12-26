@@ -40,6 +40,12 @@ export const PROOF_CREDIT: Record<ExperienceType, { fresherRole: number; otherRo
   visit: { fresherRole: 0.35, otherRole: 0.35 },
 };
 
+/**
+ * "Involved in deployment on AWS", "Worked on React": the line names the skill and not what the person did with it
+ * (owner decision, 27 Dec 2026). More than a skills list, less than a line that says it.
+ */
+export const NEAR_WORK_CREDIT = 0.6;
+
 /** A course where the person's own work, checks and results are shown is judged as the project it is, from this depth up. */
 export const COURSE_AS_PROJECT_DEPTH = 1.75;
 
