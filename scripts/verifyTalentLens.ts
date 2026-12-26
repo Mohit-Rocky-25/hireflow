@@ -1982,6 +1982,9 @@ async function runVerification() {
     keywordStuffed: [],
     lateral: [],
   };
+  // The daily job sync adds and removes live roles, so exact scores are pinned on the curated roles only.
+  // The ordering targets below still cover every role.
+  const curatedScores: Record<string, number[]> = { strong: [], average: [], thin: [], keywordStuffed: [], lateral: [] };
 
   const fitBands: Record<string, { exceptional: number; ready: number; moderate: number; developing: number; notReady: number }> = {
     strong: { exceptional: 0, ready: 0, moderate: 0, developing: 0, notReady: 0 },
@@ -2013,6 +2016,13 @@ async function runVerification() {
       archetypeScores.thin.push(tScore);
       archetypeScores.keywordStuffed.push(kScore);
       archetypeScores.lateral.push(lScore);
+      if (!r.isLiveVerified) {
+        curatedScores.strong.push(sScore);
+        curatedScores.average.push(aScore);
+        curatedScores.thin.push(tScore);
+        curatedScores.keywordStuffed.push(kScore);
+        curatedScores.lateral.push(lScore);
+      }
 
       recordBand('strong', sScore);
       recordBand('average', aScore);
@@ -2051,8 +2061,13 @@ async function runVerification() {
   // Verify baseline archetype scores match committed baseline
   let baselineDistributionsMatch = true;
   if (baselineData?.archetypeScores) {
+    console.log(`  Pinned on ${curatedScores.strong.length} curated roles`);
+    if (curatedScores.strong.length < baselineData.archetypeRoles) {
+      baselineDistributionsMatch = false;
+      console.error(`  [BASELINE MISMATCH] curated roles: expected at least ${baselineData.archetypeRoles}, got ${curatedScores.strong.length}`);
+    }
     for (const [arch, expected] of Object.entries(baselineData.archetypeScores as Record<string, any>)) {
-      const actualScores = archetypeScores[arch];
+      const actualScores = curatedScores[arch];
       actualScores.sort((a, b) => a - b);
       const min = actualScores[0];
       const med = actualScores[Math.floor(actualScores.length / 2)];
