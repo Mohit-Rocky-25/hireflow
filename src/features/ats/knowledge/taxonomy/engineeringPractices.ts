@@ -112,7 +112,7 @@ export const ENGINEERING_PRACTICES: TaxonomySkill[] = [
     id: 'concurrency',
     canonical: 'Concurrency & Multithreading',
     category: 'backend',
-    aliases: ['Concurrency & Multithreading', 'Concurrency', 'Multithreading', 'Multi-threading', 'Multithreaded', 'Multi-threaded', 'Thread Pools', 'Goroutines'],
+    aliases: ['Concurrency & Multithreading', 'Concurrency', 'Multithreading', 'Multi-threading', 'Multithreaded', 'Multi-threaded', 'Thread Pools', 'Thread Pool', 'Goroutines', 'Goroutine'],
     weight: 3,
   },
   {

@@ -45,7 +45,9 @@ export const GROUP_NAMES: ReadonlySet<string> = new Set([
 ]);
 
 /** Filed under a product of its own right in the skill list, and still a different thing: T-SQL is neither PL/SQL nor SQL Server, and SOA is not microservices. */
-export const OWN_NAMES: ReadonlySet<string> = new Set(['T-SQL', 'Service Oriented Architecture']);
+export const OWN_NAMES: ReadonlySet<string> = new Set([
+  'T-SQL', 'Service Oriented Architecture', 'Salesforce Lightning', 'Salesforce Flow', 'Salesforce DX', 'Salesforce Marketing Cloud', 'Salesforce Platform Developer I', 'Salesforce Platform Developer II', 'Salesforce Certified Administrator',
+]);
 
 /** A name that holds another: a resume with MS Office names Word, one with ESXi names VMware. Keys and values are names of the wide list. */
 export const ALSO_NAMES: Readonly<Record<string, readonly string[]>> = {
@@ -97,6 +99,8 @@ export const ALSO_NAMES: Readonly<Record<string, readonly string[]>> = {
  * ("SAP: ECC 6.0"). Keys are names of the wide list, values are written as a resume writes them.
  */
 export const ALSO_WRITTEN: Readonly<Record<string, readonly string[]>> = {
+  // "!": also an ordinary word, so its capital letter counts.
+  'Salesforce Flow': ['Flows!', 'Flow!'],
   'UNIX/Linux': ['Unix', 'Linux', 'Ubuntu', 'Red Hat', 'RHEL', 'CentOS', 'Debian', 'Solaris', 'AIX', 'HP-UX'],
   'SAP ECC': ['SAP: ECC', 'ECC 6.0', 'ECC 5.0', 'ECC6', 'ECC6.0'],
   'Test Automation': ['Selenium', 'Selenium WebDriver', 'QTP', 'Appium', 'Katalon', 'Cypress', 'Playwright', 'TestComplete', 'Ranorex', 'Protractor', 'Robot Framework', 'TestNG'],

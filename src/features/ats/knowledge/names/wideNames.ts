@@ -1596,12 +1596,18 @@ Odoo
 Sage!
 Salesforce|Salesforce.com|SFDC
 Salesforce Administration|Salesforce Admin
-Salesforce Lightning|Lightning Web Components|LWC
+Salesforce Lightning|Lightning Experience
+Lightning Web Components|Lightning Web Component|LWC|LWCs
+Salesforce Flow|Salesforce Flows|Flow Builder|Screen Flows|Record-Triggered Flow|Record-Triggered Flows|Lightning Flow
+Salesforce DX|SFDX
+Copado
+Gearset
+Flosum
 Apex!
 Visualforce|Visual Force|Visualforce Pages|Visual Force Pages
 Force.com
 SOQL
-Salesforce Marketing Cloud
+Salesforce Marketing Cloud|Marketing Cloud|SFMC
 Zoho|Zoho CRM
 HubSpot
 Marketo
@@ -1822,6 +1828,12 @@ CRISC
 ISTQB
 PMP
 CSM|Certified Scrum Master
+CKA|Certified Kubernetes Administrator
+CKAD|Certified Kubernetes Application Developer
+CKS|Certified Kubernetes Security Specialist
+Salesforce Platform Developer I|Platform Developer I|Platform Developer 1|PD1|PDI
+Salesforce Platform Developer II|Platform Developer II|Platform Developer 2|PD2
+Salesforce Certified Administrator|Salesforce Administrator Certification|Salesforce Admin Certification|ADM-201
 `,
 };
 

@@ -230,7 +230,7 @@ export function wideId(name: string): string | null {
   return w.id;
 }
 
-const formsWithParts = (w: WideEntry): readonly Spelling[] => [...w.forms, ...(ALSO_NAMES[w.name] ?? []).flatMap((n) => WIDE_BY_NAME.get(n)?.forms ?? []), ...(ALSO_WRITTEN[w.name] ?? []).map((n) => spelling(n, false))];
+const formsWithParts = (w: WideEntry): readonly Spelling[] => [...w.forms, ...(ALSO_NAMES[w.name] ?? []).flatMap((n) => WIDE_BY_NAME.get(n)?.forms ?? []), ...(ALSO_WRITTEN[w.name] ?? []).map((n) => spelling(n.replace(/!$/, ''), n.endsWith('!')))];
 
 // ---- Names on no list -------------------------------------------------------------------------
 

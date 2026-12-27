@@ -209,7 +209,7 @@ export function generateLearningPath(params: GenerateLearningPathParams): Learni
       params.skillResults.find((sr) => sr.skillId === id)?.canonical ||
       SKILL_NAMES.get(id) ||
       id.replace(/_/g, ' ');
-    let orderRationale = `Must-have in this job description (priority ${skill.weight} of 5).`;
+    let orderRationale = 'A must-have in this job post.';
     if (unlocksInRole.length > 0) {
       orderRationale = `Learn this first: it is a prerequisite for ${unlocksInRole.map(nameOf).join(', ')}.`;
     } else if (needed.length > 0) {

@@ -30,6 +30,8 @@ export interface SuggestNeed {
   level: EvidenceLevel;
   /** The post's own words. */
   quote: string;
+  /** A certificate the resume says was passed. */
+  held?: boolean;
 }
 
 export interface SuggestInput {
@@ -320,7 +322,7 @@ function scoreProjects(r: Reading): Scored[] {
   }
   const order = (a: Scored, b: Scored) => b.total - a.total || a.f.brief.id.localeCompare(b.f.brief.id);
   if (out.length === 0 && stretch.length > 0) return stretch.sort(order);
-  return [...out.sort(order), ...(out.length < P.projects ? nearby.sort(order).slice(0, P.projects * 2) : [])];
+  return [...out.sort(order), ...(out.length < P.projects ? nearby.filter((s) => s.hits.length > 0 || !s.f.languages.length || s.f.languages.some((l) => r.known.has(l) || r.jobSkills.has(l))).sort(order).slice(0, P.projects * 2) : [])];
 }
 
 /** The best by a measure; near-equals are settled per person, always the same way for the same resume. */
@@ -457,7 +459,10 @@ function pickCertificates(r: Reading, input: SuggestInput): SuggestedCertificate
   const title = new Set(wordsOf(input.roleTitle));
   const scored = certificates().flatMap((c) => {
     if (namedCertificate(c.o.name, c.acronyms, input.resumeText.split('\n').filter((l) => /certif|badge|licen/i.test(l)))) return [];
-    const named = namedCertificate(c.o.name, c.acronyms, lines);
+    // "CKA or CKAD": one of them is on the resume, so the other is not worth its fee for this post.
+    const askedOn = lines.filter((l) => namedCertificate(c.o.name, c.acronyms, [l]));
+    if (askedOn.length > 0 && askedOn.every((l) => input.needs.some((n) => n.held && n.skillIds.length > 1 && clip(n.quote) === clip(l)))) return [];
+    const named = askedOn.length > 0;
     const hits = answered(r.needs, c.all).filter((h) => h.credit === 1);
     const need = Math.min(1, hits.reduce((s, h) => s + h.need.weight * (h.need.ids.some((id) => covers(c.core, id)) ? 1 : c.all.size > 8 ? 0.3 : 0.45), 0) / r.full);
     if (!named && need < 0.1) return [];

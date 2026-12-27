@@ -13,7 +13,7 @@ const CERTIFICATE = /\bcertif(?:ied|icat\w*)\b/i;
 const WHICH = /\b(?:practitioner|associate|professional|specialty|expert|fundamentals|foundation|architect|developer|administrator|admin|engineer|analyst|security|network(?:ing)?|data|machine\s+learning|devops|sysops|advanced|intermediate)\b/gi;
 const PASSED = /\b(?:certified|certificat\w*|passed|cleared|scored?|holder)\b/i;
 /** A course about it, or an exam still to come. */
-const NOT_THE_EXAM = /\b(?:courses?|training|workshop|bootcamp|preparing|preparation|pursuing|planned|planning|expected|ongoing|in\s+progress|not\s+(?:yet\s+)?(?:taken|passed)|scheduled|registered)\b/i;
+const NOT_THE_EXAM = /\b(?:courses?|training|workshop|bootcamp|preparing|preparation|pursuing|planned|planning|expected|ongoing|in\s+progress|not\s+(?:yet\s+)?(?:taken|passed)|scheduled|registered|booked|appearing|awaiting|upcoming|target(?:ing)?)\b/i;
 
 const isCertificateName = (id: string) => askedName(id)?.field === 'certificates' || id === 'security_certifications';
 const near = (text: string, name: string): boolean => {
@@ -44,7 +44,12 @@ export function holdCertificates(rows: RequirementRow[], index: ReadonlyMap<stri
     for (const id of row.skillIds) {
       if (!asksCertificate(row, id)) continue;
       const m = heldLine(row, id, index.get(id) ?? []);
-      if (!m) continue;
+      if (!m) {
+        // "Platform Developer I: exam booked for February": on the way, so not a skill that is only listed.
+        const ahead = isCertificateName(id) && row.skillIds.length === 1 ? (index.get(id) ?? []) : [];
+        if (row.level !== 'contradicted' && ahead.length > 0 && ahead.every((x) => NOT_THE_EXAM.test(x.line))) Object.assign(row, { level: 'learning', resumeQuote: ahead[0].line, unsure: false, advice: [], fix: `Your resume says ${row.label} is still ahead of you, so it earns a small part of the points. It counts in full once you have passed.` });
+        continue;
+      }
       const name = row.optionNames?.[id] ?? row.label;
       Object.assign(row, { level: 'work', held: true, label: name, shownId: id, resumeQuote: m.line, unsure: false, fix: null, advice: [], through: undefined, projectDepth: undefined });
       break;
