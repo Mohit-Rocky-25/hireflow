@@ -25,6 +25,10 @@ Internal model numbers stay in code and saved data only.
 - **Certificates:** when a post asks for one and the resume says it was passed, it counts in full. A course about it, or an exam still to come, does not.
 - **Products are met by themselves.** BigQuery no longer answers a post that asks for Redshift, nor ASP.NET Core one that asks for Entity Framework.
 - **The report opens with its AI rewrites in place.** It waits up to ten seconds for them. The AI now thinks about each line first, and a line whose rewrites were rejected gets a second try.
+- **An open tab notices a new version.** It looks for one when you come back to it and when you start a check, and offers to reload.
+- **Job posts:** headings such as "Your day", "What you'll work on" and "You must bring" are read for what they are, so a duty is no longer counted as a must-have. AI can no longer add a requirement under a name the post does not use.
+- **Resumes:** Word files keep the gap between a job title and its dates, and a project title that runs over two lines is one project.
+- **Salesforce posts:** Flows, Lightning Web Components, Salesforce DX and Platform Developer I are asked for by their own names.
 - **JSON and HTTP** count as listed when the resume shows REST API work. The report says which line they count through.
 - **PDF report:** the first five learning plans are complete and the rest are one row each, so the report is shorter.
 

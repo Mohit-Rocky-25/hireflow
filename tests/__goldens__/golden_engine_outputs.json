@@ -8209,7 +8209,7 @@
             "status": "missing",
             "weight": 5,
             "whyItMatters": "Campus and product company interviews start here, before anyone reads your projects.",
-            "orderRationale": "Must-have in this job description (priority 5 of 5).",
+            "orderRationale": "A must-have in this job post.",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
             "steps": [
@@ -8275,7 +8275,7 @@
             "status": "weak",
             "weight": 4,
             "whyItMatters": "You list Linux, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Servers run Linux, so support, backend and DevOps interviews all touch it.",
-            "orderRationale": "Must-have in this job description (priority 4 of 5).",
+            "orderRationale": "A must-have in this job post.",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
             "steps": [
@@ -8332,7 +8332,7 @@
             "status": "missing",
             "weight": 4,
             "whyItMatters": "OOP is asked in nearly every fresher interview, with examples from your own code.",
-            "orderRationale": "Must-have in this job description (priority 4 of 5).",
+            "orderRationale": "A must-have in this job post.",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
             "steps": [
@@ -8394,7 +8394,7 @@
             "status": "weak",
             "weight": 3,
             "whyItMatters": "You list Git, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Everyone is expected to use Git; the proof is a history other people can follow.",
-            "orderRationale": "Must-have in this job description (priority 3 of 5).",
+            "orderRationale": "A must-have in this job post.",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
             "steps": [
@@ -8451,7 +8451,7 @@
             "status": "weak",
             "weight": 4,
             "whyItMatters": "You list Caching Strategies, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
-            "orderRationale": "Required in this job post.",
+            "orderRationale": "A must-have in this job post.",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
             "steps": [
@@ -8573,7 +8573,7 @@
               "status": "missing",
               "weight": 5,
               "whyItMatters": "Campus and product company interviews start here, before anyone reads your projects.",
-              "orderRationale": "Must-have in this job description (priority 5 of 5).",
+              "orderRationale": "A must-have in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -8639,7 +8639,7 @@
               "status": "weak",
               "weight": 4,
               "whyItMatters": "You list Linux, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Servers run Linux, so support, backend and DevOps interviews all touch it.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "A must-have in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -8696,7 +8696,7 @@
               "status": "missing",
               "weight": 4,
               "whyItMatters": "OOP is asked in nearly every fresher interview, with examples from your own code.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "A must-have in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -8758,7 +8758,7 @@
               "status": "weak",
               "weight": 3,
               "whyItMatters": "You list Git, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Everyone is expected to use Git; the proof is a history other people can follow.",
-              "orderRationale": "Must-have in this job description (priority 3 of 5).",
+              "orderRationale": "A must-have in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -8817,7 +8817,7 @@
               "status": "weak",
               "weight": 4,
               "whyItMatters": "You list Caching Strategies, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
-              "orderRationale": "Required in this job post.",
+              "orderRationale": "A must-have in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -9302,7 +9302,7 @@
               "status": "missing",
               "weight": 5,
               "whyItMatters": "Campus and product company interviews start here, before anyone reads your projects.",
-              "orderRationale": "Must-have in this job description (priority 5 of 5).",
+              "orderRationale": "A must-have in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -9368,7 +9368,7 @@
               "status": "weak",
               "weight": 4,
               "whyItMatters": "You list Linux, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Servers run Linux, so support, backend and DevOps interviews all touch it.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "A must-have in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -9425,7 +9425,7 @@
               "status": "missing",
               "weight": 4,
               "whyItMatters": "OOP is asked in nearly every fresher interview, with examples from your own code.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "A must-have in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -9487,7 +9487,7 @@
               "status": "weak",
               "weight": 3,
               "whyItMatters": "You list Git, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Everyone is expected to use Git; the proof is a history other people can follow.",
-              "orderRationale": "Must-have in this job description (priority 3 of 5).",
+              "orderRationale": "A must-have in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -9544,7 +9544,7 @@
               "status": "weak",
               "weight": 4,
               "whyItMatters": "You list Caching Strategies, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
-              "orderRationale": "Required in this job post.",
+              "orderRationale": "A must-have in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -9666,7 +9666,7 @@
                 "status": "missing",
                 "weight": 5,
                 "whyItMatters": "Campus and product company interviews start here, before anyone reads your projects.",
-                "orderRationale": "Must-have in this job description (priority 5 of 5).",
+                "orderRationale": "A must-have in this job post.",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
                 "steps": [
@@ -9732,7 +9732,7 @@
                 "status": "weak",
                 "weight": 4,
                 "whyItMatters": "You list Linux, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Servers run Linux, so support, backend and DevOps interviews all touch it.",
-                "orderRationale": "Must-have in this job description (priority 4 of 5).",
+                "orderRationale": "A must-have in this job post.",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
                 "steps": [
@@ -9789,7 +9789,7 @@
                 "status": "missing",
                 "weight": 4,
                 "whyItMatters": "OOP is asked in nearly every fresher interview, with examples from your own code.",
-                "orderRationale": "Must-have in this job description (priority 4 of 5).",
+                "orderRationale": "A must-have in this job post.",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
                 "steps": [
@@ -9851,7 +9851,7 @@
                 "status": "weak",
                 "weight": 3,
                 "whyItMatters": "You list Git, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Everyone is expected to use Git; the proof is a history other people can follow.",
-                "orderRationale": "Must-have in this job description (priority 3 of 5).",
+                "orderRationale": "A must-have in this job post.",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
                 "steps": [
@@ -9910,7 +9910,7 @@
                 "status": "weak",
                 "weight": 4,
                 "whyItMatters": "You list Caching Strategies, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
-                "orderRationale": "Required in this job post.",
+                "orderRationale": "A must-have in this job post.",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
                 "steps": [
@@ -19181,7 +19181,7 @@
             "status": "weak",
             "weight": 4,
             "whyItMatters": "You list Caching Strategies, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
-            "orderRationale": "Required in this job post.",
+            "orderRationale": "A must-have in this job post.",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
             "steps": [
@@ -19350,7 +19350,7 @@
             "status": "missing",
             "weight": 4,
             "whyItMatters": "The post names DOM, so expect to be asked what you built with it and why it was the right choice.",
-            "orderRationale": "Required in this job post.",
+            "orderRationale": "A must-have in this job post.",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
             "steps": [
@@ -19459,7 +19459,7 @@
             "status": "missing",
             "weight": 4,
             "whyItMatters": "For a frontend role, a design system means reusable, accessible components with tokens and documentation, not UX research.",
-            "orderRationale": "Part of the duties in this job post.",
+            "orderRationale": "A must-have in this job post.",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
             "steps": [
@@ -19632,7 +19632,7 @@
               "status": "weak",
               "weight": 4,
               "whyItMatters": "You list Caching Strategies, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
-              "orderRationale": "Required in this job post.",
+              "orderRationale": "A must-have in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -19801,7 +19801,7 @@
               "status": "missing",
               "weight": 4,
               "whyItMatters": "The post names DOM, so expect to be asked what you built with it and why it was the right choice.",
-              "orderRationale": "Required in this job post.",
+              "orderRationale": "A must-have in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -19912,7 +19912,7 @@
               "status": "missing",
               "weight": 4,
               "whyItMatters": "For a frontend role, a design system means reusable, accessible components with tokens and documentation, not UX research.",
-              "orderRationale": "Part of the duties in this job post.",
+              "orderRationale": "A must-have in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -20514,7 +20514,7 @@
               "status": "weak",
               "weight": 4,
               "whyItMatters": "You list Caching Strategies, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
-              "orderRationale": "Required in this job post.",
+              "orderRationale": "A must-have in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -20683,7 +20683,7 @@
               "status": "missing",
               "weight": 4,
               "whyItMatters": "The post names DOM, so expect to be asked what you built with it and why it was the right choice.",
-              "orderRationale": "Required in this job post.",
+              "orderRationale": "A must-have in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -20792,7 +20792,7 @@
               "status": "missing",
               "weight": 4,
               "whyItMatters": "For a frontend role, a design system means reusable, accessible components with tokens and documentation, not UX research.",
-              "orderRationale": "Part of the duties in this job post.",
+              "orderRationale": "A must-have in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -20965,7 +20965,7 @@
                 "status": "weak",
                 "weight": 4,
                 "whyItMatters": "You list Caching Strategies, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
-                "orderRationale": "Required in this job post.",
+                "orderRationale": "A must-have in this job post.",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
                 "steps": [
@@ -21134,7 +21134,7 @@
                 "status": "missing",
                 "weight": 4,
                 "whyItMatters": "The post names DOM, so expect to be asked what you built with it and why it was the right choice.",
-                "orderRationale": "Required in this job post.",
+                "orderRationale": "A must-have in this job post.",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
                 "steps": [
@@ -21245,7 +21245,7 @@
                 "status": "missing",
                 "weight": 4,
                 "whyItMatters": "For a frontend role, a design system means reusable, accessible components with tokens and documentation, not UX research.",
-                "orderRationale": "Part of the duties in this job post.",
+                "orderRationale": "A must-have in this job post.",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
                 "steps": [
@@ -35952,7 +35952,7 @@
             "status": "weak",
             "weight": 5,
             "whyItMatters": "You list DSA, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Campus and product company interviews start here, before anyone reads your projects.",
-            "orderRationale": "Must-have in this job description (priority 5 of 5).",
+            "orderRationale": "A must-have in this job post.",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
             "steps": [
@@ -36013,7 +36013,7 @@
             "status": "weak",
             "weight": 4,
             "whyItMatters": "You list SQL, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Almost every backend and data post asks for SQL, and interviews test it live.",
-            "orderRationale": "Must-have in this job description (priority 4 of 5).",
+            "orderRationale": "A must-have in this job post.",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
             "steps": [
@@ -36074,7 +36074,7 @@
             "status": "weak",
             "weight": 4,
             "whyItMatters": "You list Linux, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Servers run Linux, so support, backend and DevOps interviews all touch it.",
-            "orderRationale": "Must-have in this job description (priority 4 of 5).",
+            "orderRationale": "A must-have in this job post.",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
             "steps": [
@@ -36131,7 +36131,7 @@
             "status": "weak",
             "weight": 4,
             "whyItMatters": "You list Java, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Java runs most large backends in Indian product and service companies, and interviews go straight to how you use it.",
-            "orderRationale": "Must-have in this job description (priority 4 of 5).",
+            "orderRationale": "A must-have in this job post.",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
             "steps": [
@@ -36192,7 +36192,7 @@
             "status": "missing",
             "weight": 4,
             "whyItMatters": "OOP is asked in nearly every fresher interview, with examples from your own code.",
-            "orderRationale": "Must-have in this job description (priority 4 of 5).",
+            "orderRationale": "A must-have in this job post.",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
             "steps": [
@@ -36254,7 +36254,7 @@
             "status": "weak",
             "weight": 3,
             "whyItMatters": "You list Git, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Everyone is expected to use Git; the proof is a history other people can follow.",
-            "orderRationale": "Must-have in this job description (priority 3 of 5).",
+            "orderRationale": "A must-have in this job post.",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
             "steps": [
@@ -36311,7 +36311,7 @@
             "status": "weak",
             "weight": 4,
             "whyItMatters": "You list Caching Strategies, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
-            "orderRationale": "Required in this job post.",
+            "orderRationale": "A must-have in this job post.",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
             "steps": [
@@ -36489,7 +36489,7 @@
               "status": "weak",
               "weight": 5,
               "whyItMatters": "You list DSA, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Campus and product company interviews start here, before anyone reads your projects.",
-              "orderRationale": "Must-have in this job description (priority 5 of 5).",
+              "orderRationale": "A must-have in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -36550,7 +36550,7 @@
               "status": "weak",
               "weight": 4,
               "whyItMatters": "You list SQL, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Almost every backend and data post asks for SQL, and interviews test it live.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "A must-have in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -36611,7 +36611,7 @@
               "status": "weak",
               "weight": 4,
               "whyItMatters": "You list Linux, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Servers run Linux, so support, backend and DevOps interviews all touch it.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "A must-have in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -36668,7 +36668,7 @@
               "status": "weak",
               "weight": 4,
               "whyItMatters": "You list Java, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Java runs most large backends in Indian product and service companies, and interviews go straight to how you use it.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "A must-have in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -36729,7 +36729,7 @@
               "status": "missing",
               "weight": 4,
               "whyItMatters": "OOP is asked in nearly every fresher interview, with examples from your own code.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "A must-have in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -36791,7 +36791,7 @@
               "status": "weak",
               "weight": 3,
               "whyItMatters": "You list Git, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Everyone is expected to use Git; the proof is a history other people can follow.",
-              "orderRationale": "Must-have in this job description (priority 3 of 5).",
+              "orderRationale": "A must-have in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -36850,7 +36850,7 @@
               "status": "weak",
               "weight": 4,
               "whyItMatters": "You list Caching Strategies, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
-              "orderRationale": "Required in this job post.",
+              "orderRationale": "A must-have in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -37396,7 +37396,7 @@
               "status": "weak",
               "weight": 5,
               "whyItMatters": "You list DSA, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Campus and product company interviews start here, before anyone reads your projects.",
-              "orderRationale": "Must-have in this job description (priority 5 of 5).",
+              "orderRationale": "A must-have in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -37457,7 +37457,7 @@
               "status": "weak",
               "weight": 4,
               "whyItMatters": "You list SQL, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Almost every backend and data post asks for SQL, and interviews test it live.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "A must-have in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -37518,7 +37518,7 @@
               "status": "weak",
               "weight": 4,
               "whyItMatters": "You list Linux, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Servers run Linux, so support, backend and DevOps interviews all touch it.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "A must-have in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -37575,7 +37575,7 @@
               "status": "weak",
               "weight": 4,
               "whyItMatters": "You list Java, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Java runs most large backends in Indian product and service companies, and interviews go straight to how you use it.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "A must-have in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -37636,7 +37636,7 @@
               "status": "missing",
               "weight": 4,
               "whyItMatters": "OOP is asked in nearly every fresher interview, with examples from your own code.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "A must-have in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -37698,7 +37698,7 @@
               "status": "weak",
               "weight": 3,
               "whyItMatters": "You list Git, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Everyone is expected to use Git; the proof is a history other people can follow.",
-              "orderRationale": "Must-have in this job description (priority 3 of 5).",
+              "orderRationale": "A must-have in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -37755,7 +37755,7 @@
               "status": "weak",
               "weight": 4,
               "whyItMatters": "You list Caching Strategies, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
-              "orderRationale": "Required in this job post.",
+              "orderRationale": "A must-have in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -37933,7 +37933,7 @@
                 "status": "weak",
                 "weight": 5,
                 "whyItMatters": "You list DSA, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Campus and product company interviews start here, before anyone reads your projects.",
-                "orderRationale": "Must-have in this job description (priority 5 of 5).",
+                "orderRationale": "A must-have in this job post.",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
                 "steps": [
@@ -37994,7 +37994,7 @@
                 "status": "weak",
                 "weight": 4,
                 "whyItMatters": "You list SQL, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Almost every backend and data post asks for SQL, and interviews test it live.",
-                "orderRationale": "Must-have in this job description (priority 4 of 5).",
+                "orderRationale": "A must-have in this job post.",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
                 "steps": [
@@ -38055,7 +38055,7 @@
                 "status": "weak",
                 "weight": 4,
                 "whyItMatters": "You list Linux, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Servers run Linux, so support, backend and DevOps interviews all touch it.",
-                "orderRationale": "Must-have in this job description (priority 4 of 5).",
+                "orderRationale": "A must-have in this job post.",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
                 "steps": [
@@ -38112,7 +38112,7 @@
                 "status": "weak",
                 "weight": 4,
                 "whyItMatters": "You list Java, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Java runs most large backends in Indian product and service companies, and interviews go straight to how you use it.",
-                "orderRationale": "Must-have in this job description (priority 4 of 5).",
+                "orderRationale": "A must-have in this job post.",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
                 "steps": [
@@ -38173,7 +38173,7 @@
                 "status": "missing",
                 "weight": 4,
                 "whyItMatters": "OOP is asked in nearly every fresher interview, with examples from your own code.",
-                "orderRationale": "Must-have in this job description (priority 4 of 5).",
+                "orderRationale": "A must-have in this job post.",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
                 "steps": [
@@ -38235,7 +38235,7 @@
                 "status": "weak",
                 "weight": 3,
                 "whyItMatters": "You list Git, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Everyone is expected to use Git; the proof is a history other people can follow.",
-                "orderRationale": "Must-have in this job description (priority 3 of 5).",
+                "orderRationale": "A must-have in this job post.",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
                 "steps": [
@@ -38294,7 +38294,7 @@
                 "status": "weak",
                 "weight": 4,
                 "whyItMatters": "You list Caching Strategies, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
-                "orderRationale": "Required in this job post.",
+                "orderRationale": "A must-have in this job post.",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
                 "steps": [
@@ -43906,7 +43906,7 @@
             "status": "missing",
             "weight": 5,
             "whyItMatters": "Campus and product company interviews start here, before anyone reads your projects.",
-            "orderRationale": "Must-have in this job description (priority 5 of 5).",
+            "orderRationale": "A must-have in this job post.",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
             "steps": [
@@ -43972,7 +43972,7 @@
             "status": "weak",
             "weight": 4,
             "whyItMatters": "You list SQL, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Almost every backend and data post asks for SQL, and interviews test it live.",
-            "orderRationale": "Must-have in this job description (priority 4 of 5).",
+            "orderRationale": "A must-have in this job post.",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
             "steps": [
@@ -44033,7 +44033,7 @@
             "status": "missing",
             "weight": 4,
             "whyItMatters": "Servers run Linux, so support, backend and DevOps interviews all touch it.",
-            "orderRationale": "Must-have in this job description (priority 4 of 5).",
+            "orderRationale": "A must-have in this job post.",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
             "steps": [
@@ -44095,7 +44095,7 @@
             "status": "weak",
             "weight": 4,
             "whyItMatters": "You list Java, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Java runs most large backends in Indian product and service companies, and interviews go straight to how you use it.",
-            "orderRationale": "Must-have in this job description (priority 4 of 5).",
+            "orderRationale": "A must-have in this job post.",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
             "steps": [
@@ -44156,7 +44156,7 @@
             "status": "missing",
             "weight": 4,
             "whyItMatters": "OOP is asked in nearly every fresher interview, with examples from your own code.",
-            "orderRationale": "Must-have in this job description (priority 4 of 5).",
+            "orderRationale": "A must-have in this job post.",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
             "steps": [
@@ -44218,7 +44218,7 @@
             "status": "missing",
             "weight": 3,
             "whyItMatters": "Everyone is expected to use Git; the proof is a history other people can follow.",
-            "orderRationale": "Must-have in this job description (priority 3 of 5).",
+            "orderRationale": "A must-have in this job post.",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
             "steps": [
@@ -44280,7 +44280,7 @@
             "status": "missing",
             "weight": 4,
             "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
-            "orderRationale": "Required in this job post.",
+            "orderRationale": "A must-have in this job post.",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
             "steps": [
@@ -44532,7 +44532,7 @@
               "status": "missing",
               "weight": 5,
               "whyItMatters": "Campus and product company interviews start here, before anyone reads your projects.",
-              "orderRationale": "Must-have in this job description (priority 5 of 5).",
+              "orderRationale": "A must-have in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -44598,7 +44598,7 @@
               "status": "weak",
               "weight": 4,
               "whyItMatters": "You list SQL, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Almost every backend and data post asks for SQL, and interviews test it live.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "A must-have in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -44659,7 +44659,7 @@
               "status": "missing",
               "weight": 4,
               "whyItMatters": "Servers run Linux, so support, backend and DevOps interviews all touch it.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "A must-have in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -44721,7 +44721,7 @@
               "status": "weak",
               "weight": 4,
               "whyItMatters": "You list Java, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Java runs most large backends in Indian product and service companies, and interviews go straight to how you use it.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "A must-have in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -44782,7 +44782,7 @@
               "status": "missing",
               "weight": 4,
               "whyItMatters": "OOP is asked in nearly every fresher interview, with examples from your own code.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "A must-have in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -44844,7 +44844,7 @@
               "status": "missing",
               "weight": 3,
               "whyItMatters": "Everyone is expected to use Git; the proof is a history other people can follow.",
-              "orderRationale": "Must-have in this job description (priority 3 of 5).",
+              "orderRationale": "A must-have in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -44908,7 +44908,7 @@
               "status": "missing",
               "weight": 4,
               "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
-              "orderRationale": "Required in this job post.",
+              "orderRationale": "A must-have in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -45715,7 +45715,7 @@
               "status": "missing",
               "weight": 5,
               "whyItMatters": "Campus and product company interviews start here, before anyone reads your projects.",
-              "orderRationale": "Must-have in this job description (priority 5 of 5).",
+              "orderRationale": "A must-have in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -45781,7 +45781,7 @@
               "status": "weak",
               "weight": 4,
               "whyItMatters": "You list SQL, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Almost every backend and data post asks for SQL, and interviews test it live.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "A must-have in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -45842,7 +45842,7 @@
               "status": "missing",
               "weight": 4,
               "whyItMatters": "Servers run Linux, so support, backend and DevOps interviews all touch it.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "A must-have in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -45904,7 +45904,7 @@
               "status": "weak",
               "weight": 4,
               "whyItMatters": "You list Java, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Java runs most large backends in Indian product and service companies, and interviews go straight to how you use it.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "A must-have in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -45965,7 +45965,7 @@
               "status": "missing",
               "weight": 4,
               "whyItMatters": "OOP is asked in nearly every fresher interview, with examples from your own code.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "A must-have in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -46027,7 +46027,7 @@
               "status": "missing",
               "weight": 3,
               "whyItMatters": "Everyone is expected to use Git; the proof is a history other people can follow.",
-              "orderRationale": "Must-have in this job description (priority 3 of 5).",
+              "orderRationale": "A must-have in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -46089,7 +46089,7 @@
               "status": "missing",
               "weight": 4,
               "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
-              "orderRationale": "Required in this job post.",
+              "orderRationale": "A must-have in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -46341,7 +46341,7 @@
                 "status": "missing",
                 "weight": 5,
                 "whyItMatters": "Campus and product company interviews start here, before anyone reads your projects.",
-                "orderRationale": "Must-have in this job description (priority 5 of 5).",
+                "orderRationale": "A must-have in this job post.",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
                 "steps": [
@@ -46407,7 +46407,7 @@
                 "status": "weak",
                 "weight": 4,
                 "whyItMatters": "You list SQL, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Almost every backend and data post asks for SQL, and interviews test it live.",
-                "orderRationale": "Must-have in this job description (priority 4 of 5).",
+                "orderRationale": "A must-have in this job post.",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
                 "steps": [
@@ -46468,7 +46468,7 @@
                 "status": "missing",
                 "weight": 4,
                 "whyItMatters": "Servers run Linux, so support, backend and DevOps interviews all touch it.",
-                "orderRationale": "Must-have in this job description (priority 4 of 5).",
+                "orderRationale": "A must-have in this job post.",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
                 "steps": [
@@ -46530,7 +46530,7 @@
                 "status": "weak",
                 "weight": 4,
                 "whyItMatters": "You list Java, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Java runs most large backends in Indian product and service companies, and interviews go straight to how you use it.",
-                "orderRationale": "Must-have in this job description (priority 4 of 5).",
+                "orderRationale": "A must-have in this job post.",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
                 "steps": [
@@ -46591,7 +46591,7 @@
                 "status": "missing",
                 "weight": 4,
                 "whyItMatters": "OOP is asked in nearly every fresher interview, with examples from your own code.",
-                "orderRationale": "Must-have in this job description (priority 4 of 5).",
+                "orderRationale": "A must-have in this job post.",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
                 "steps": [
@@ -46653,7 +46653,7 @@
                 "status": "missing",
                 "weight": 3,
                 "whyItMatters": "Everyone is expected to use Git; the proof is a history other people can follow.",
-                "orderRationale": "Must-have in this job description (priority 3 of 5).",
+                "orderRationale": "A must-have in this job post.",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
                 "steps": [
@@ -46717,7 +46717,7 @@
                 "status": "missing",
                 "weight": 4,
                 "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
-                "orderRationale": "Required in this job post.",
+                "orderRationale": "A must-have in this job post.",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
                 "steps": [
@@ -55468,7 +55468,7 @@
             "status": "weak",
             "weight": 5,
             "whyItMatters": "You list DSA, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Campus and product company interviews start here, before anyone reads your projects.",
-            "orderRationale": "Must-have in this job description (priority 5 of 5).",
+            "orderRationale": "A must-have in this job post.",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
             "steps": [
@@ -55529,7 +55529,7 @@
             "status": "weak",
             "weight": 4,
             "whyItMatters": "You list Linux, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Servers run Linux, so support, backend and DevOps interviews all touch it.",
-            "orderRationale": "Must-have in this job description (priority 4 of 5).",
+            "orderRationale": "A must-have in this job post.",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
             "steps": [
@@ -55586,7 +55586,7 @@
             "status": "missing",
             "weight": 4,
             "whyItMatters": "OOP is asked in nearly every fresher interview, with examples from your own code.",
-            "orderRationale": "Must-have in this job description (priority 4 of 5).",
+            "orderRationale": "A must-have in this job post.",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
             "steps": [
@@ -55781,7 +55781,7 @@
               "status": "weak",
               "weight": 5,
               "whyItMatters": "You list DSA, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Campus and product company interviews start here, before anyone reads your projects.",
-              "orderRationale": "Must-have in this job description (priority 5 of 5).",
+              "orderRationale": "A must-have in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -55842,7 +55842,7 @@
               "status": "weak",
               "weight": 4,
               "whyItMatters": "You list Linux, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Servers run Linux, so support, backend and DevOps interviews all touch it.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "A must-have in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -55899,7 +55899,7 @@
               "status": "missing",
               "weight": 4,
               "whyItMatters": "OOP is asked in nearly every fresher interview, with examples from your own code.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "A must-have in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -56462,7 +56462,7 @@
               "status": "weak",
               "weight": 5,
               "whyItMatters": "You list DSA, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Campus and product company interviews start here, before anyone reads your projects.",
-              "orderRationale": "Must-have in this job description (priority 5 of 5).",
+              "orderRationale": "A must-have in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -56523,7 +56523,7 @@
               "status": "weak",
               "weight": 4,
               "whyItMatters": "You list Linux, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Servers run Linux, so support, backend and DevOps interviews all touch it.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "A must-have in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -56580,7 +56580,7 @@
               "status": "missing",
               "weight": 4,
               "whyItMatters": "OOP is asked in nearly every fresher interview, with examples from your own code.",
-              "orderRationale": "Must-have in this job description (priority 4 of 5).",
+              "orderRationale": "A must-have in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
@@ -56775,7 +56775,7 @@
                 "status": "weak",
                 "weight": 5,
                 "whyItMatters": "You list DSA, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Campus and product company interviews start here, before anyone reads your projects.",
-                "orderRationale": "Must-have in this job description (priority 5 of 5).",
+                "orderRationale": "A must-have in this job post.",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
                 "steps": [
@@ -56836,7 +56836,7 @@
                 "status": "weak",
                 "weight": 4,
                 "whyItMatters": "You list Linux, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Servers run Linux, so support, backend and DevOps interviews all touch it.",
-                "orderRationale": "Must-have in this job description (priority 4 of 5).",
+                "orderRationale": "A must-have in this job post.",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
                 "steps": [
@@ -56893,7 +56893,7 @@
                 "status": "missing",
                 "weight": 4,
                 "whyItMatters": "OOP is asked in nearly every fresher interview, with examples from your own code.",
-                "orderRationale": "Must-have in this job description (priority 4 of 5).",
+                "orderRationale": "A must-have in this job post.",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
                 "steps": [
