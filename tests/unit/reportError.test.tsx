@@ -3,8 +3,14 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { MAX_REPORT_CHARS, mailtoHref, reportEmail } from '@/lib/reportEmail';
 import { ReportErrorModal, ReportForm } from '@/components/common/ReportErrorModal';
+import { LEGAL } from '@/config/legal';
 
 describe('Report an error', () => {
+  it('goes to the public HireFlow address', () => {
+    expect(LEGAL.contactEmail).toBe('hireflowco@gmail.com');
+    expect(renderToStaticMarkup(<ReportErrorModal about="Sample Labs" />)).toContain('Report an error');
+  });
+
   it('is not offered while there is no address that would receive it', () => {
     expect(renderToStaticMarkup(<ReportErrorModal about="Sample Labs" email={null} />)).toBe('');
     expect(renderToStaticMarkup(<ReportErrorModal about="Sample Labs" email="help@example.com" />)).toContain('Report an error');

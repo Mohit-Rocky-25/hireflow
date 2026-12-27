@@ -1,7 +1,7 @@
-// Legal page settings. The owner fills in the contact email before public launch.
+// Legal page settings.
 export const LEGAL = {
-  /** Email for privacy, deletion and grievance requests. null until the owner provides one. */
-  contactEmail: null as string | null,
+  /** Public address for privacy, deletion and grievance requests, and for "Report an error". With null, the report buttons are hidden. */
+  contactEmail: 'hireflowco@gmail.com' as string | null,
   /** Date the current privacy policy and terms took effect (YYYY-MM-DD). */
   effectiveDate: '2026-12-27',
   operator: 'HireFlow',
