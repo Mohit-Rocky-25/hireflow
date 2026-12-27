@@ -75,7 +75,7 @@ openrouter`, then any custom providers).
 | Unreadable or unverifiable answer | Moves on (no rest) |
 
 Limits on one scan: at most `AI_MAX_ATTEMPTS` calls (6) and `AI_TOTAL_TIMEOUT_MS` (25 s) in all.
-The browser waits 30 s for a reading. The Vercel function may run 60 s (`vercel.json`), because rewrites load after the score and may take longer
+The browser waits 30 s for a reading. The Vercel function may run 60 s (`vercel.json`), because rewrites come after the reading and may take longer
 (`writeBudgetMs`).
 
 ## Free providers and why
@@ -138,7 +138,7 @@ Shared state (optional, Upstash Redis free tier: 500K commands/month, no card):
 What one key counts for: Gemini 3,000 readings a day (two Flash Lite models x 500, plus two Gemma models counted at 1,000 each, less than their 2,880 at two a minute because people do not scan evenly through the day), Groq 105 (three models x
 35, from the 200K tokens a day), OpenRouter 45 per named model. Cerebras and Mistral publish no
 daily request figure, so they add nothing unless `<P>_RPD` is set. Examples: 1 Gemini key = 2,700
-calls for the site; 3 Gemini keys + 1 Groq key = 8,194. A Roaster scan uses two calls (reading and rewrites), a TalentLens reading one.
+calls for the site; 3 Gemini keys + 1 Groq key = 8,194. A Roaster scan uses two calls (reading and rewrites, sometimes a third for a second try), a TalentLens reading one.
 
 The server cannot tell when two keys share a project, so keys of one project are counted twice.
 Nothing breaks: the provider refuses, the router moves on, and at the end the rules do the scan.
@@ -150,7 +150,7 @@ logged or returned: logs and Redis use a 10-character SHA-256 fingerprint.
 
 ## Rewriting the weak lines for this job
 
-After the score is on screen, the browser asks the same endpoint for rewrites (`task: rewrite_lines`, `src/server/rewriteHandler.ts`).
+Once the score is worked out, the browser asks the same endpoint for rewrites (`task: rewrite_lines`, `src/server/rewriteHandler.ts`).
 One request holds up to ten weak lines, the job or project title above each, the job title and the skills the post asks for; never the
 whole resume, and never a name or contact detail. AI returns the clearest way to say each line, a second one where a tool the job wants can lead, and one question where a line says too little.
 
@@ -159,6 +159,10 @@ dropped when it holds a tool, number, result, benefit, adjective or bigger role 
 Two things are allowed but shown with a note to confirm: a plain action verb the line did not use ("built" for "worked on") and a tool from the
 title above the line. Rewrites never change a score. If AI cannot answer, the lines are listed with a "Get rewrites" button; no rule-made line
 takes their place. The rules come from a 45-resume trial (26 Dec 2026).
+
+The writer thinks before it answers (`AI_PIPELINE.writeThinking`, Gemini only). A line whose every version was dropped gets one more try, with the
+reasons, when the first answer came within `repairStartMs`; that is a third call for the scan and is not counted against anyone. The report waits up
+to `reportHoldMs` (10 s) so that it opens with its rewrites; slower ones arrive on the open report.
 
 To compare the writing models on your own computer: `npm run ai:trial -- <cases.json>`.
 

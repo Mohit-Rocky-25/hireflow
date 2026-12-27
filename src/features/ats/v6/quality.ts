@@ -200,7 +200,7 @@ export function qualityChecks(q: QualityInput): QualityCheck[] {
       kind: 'ratio',
       score: 1 - listedOnly.length / shown.length,
       detail: `${shown.length - listedOnly.length} of ${shown.length} are used in a work or project bullet.`,
-      examples: listedOnly.map((r) => r.label).slice(0, 8),
+      examples: [...new Set(listedOnly.map((r) => r.label))].slice(0, 8),
     });
   }
   const blocks = boilerplateBlocks(q.resumeText ?? '');

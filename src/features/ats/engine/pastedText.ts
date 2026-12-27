@@ -2,7 +2,7 @@
 // Repairs text that lost its layout on the way in: a job post pasted as one long line
 // ("...this role.What you'll be doing:Engage..."), headings glued to the line before them
 // ("21 monthsCompany Details"), HTML entities and broken bullet symbols.
-// It only adds line breaks and restores characters. It never changes, adds or removes a word, and
+// It adds line breaks, restores characters and rejoins a title cut inside its bracket. It never changes, adds or removes a word, and
 // running it twice gives the same text. Text that already has its layout comes back unchanged.
 // ============================================================
 
@@ -186,6 +186,12 @@ function breakLongResumeLine(line: string): string {
     .replace(/(?<=[a-z0-9)%][.;])[^\S\n]+(?=[A-Z][a-z])/g, '\n');
 }
 
+const MONTH = String.raw`(?:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]{0,6}\.?[^\S\n]+)?(?:19|20)\d{2}`;
+const DATES = String.raw`(?:${MONTH}(?:[^\S\n]*(?:-|\u2013|\u2014|to)[^\S\n]*(?:${MONTH}|present|now|ongoing|current))?)`;
+/** "Land records reader (Hugging Face   2025 - 2026" with "Transformers, PyTorch)" under it: one title in two lines, its dates on the right. */
+const OPEN_TITLE = new RegExp(String.raw`^(?![\s\-*•])([A-Z][^()\n]{3,90}\([^()\n]{2,60}?)(?:[^\S\n]+(${DATES}))?[^\S\n]*\n(?:[^\S\n]*(${DATES})[^\S\n]*\n)?[^\S\n]*(?![\-*•])([^()\n]{1,60}\))(?:[^\S\n]+(${DATES}))?[^\S\n]*$`, 'gmi');
+const joinTitles = (t: string) => t.replace(OPEN_TITLE, (m, open: string, a?: string, b?: string, close?: string, c?: string) => (/^[A-Z]/.test(open) ? `${open.trimEnd()} ${close}${a ?? b ?? c ? ` ${a ?? b ?? c}` : ''}` : m));
+
 /** A pasted resume, with its lines back. */
 export function repairResumeText(raw: string): string {
   let t = shared(raw);
@@ -193,6 +199,7 @@ export function repairResumeText(raw: string): string {
   t = t.replace(RESUME_GLUED, (_m, h) => `\n${h}`);
   // "...Win 10, Mac Education Details": a heading left at the end of the line before it.
   t = t.replace(RESUME_LINE_END, (m, h) => (/^[A-Z]/.test(h) && /details$/i.test(h) ? `\n${h}` : m));
+  t = joinTitles(t);
   if (!t.split('\n').some((l) => l.length > LONG_LINE)) return t;
   return t.split('\n').map((l) => (l.length > LONG_LINE ? breakLongResumeLine(l) : l)).join('\n');
 }

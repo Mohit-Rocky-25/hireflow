@@ -18,7 +18,7 @@ export const PwaUpdateToast: React.FC = () => {
       </div>
       <div className="flex-1 min-w-0">
         <p className="text-xs font-bold text-white">Update available</p>
-        <p className="text-[11px] text-silver mt-0.5">A new version of HireFlow is ready.</p>
+        <p className="text-[11px] text-silver mt-0.5">This page still uses the older rules. Save your report first, then reload.</p>
       </div>
       <div className="flex items-center gap-1.5 shrink-0">
         <button

@@ -43,15 +43,16 @@ describe('V6 listed-only cap', () => {
   });
 
   it('counts the listed rows worth most to the Fit score first', () => {
-    // 1 preferred row (0.2 each) outweighs a Required row among 10 (0.07 each).
+    // One preferred row used to outweigh a Required row among 10. It weighs the same at most now (owner decision, 27 Dec
+    // 2026), and of two equal rows the Required one counts first.
     const rows = [
       ...Array.from({ length: 10 }, () => ({ tag: 'required' as ScoredTag, level: 'listed' as EvidenceLevel })),
       { tag: 'preferred' as ScoredTag, level: 'listed' as EvidenceLevel },
     ];
     const counted = countedListedRows(rows, 2);
-    expect(counted.has(10)).toBe(true);
-    expect(counted.has(0)).toBe(true);
-    expect(counted.size).toBe(2);
+    expect([...counted]).toEqual([0, 1]);
+    // A Duties row weighs less than either.
+    expect([...countedListedRows([{ tag: 'duties', level: 'listed' }, ...rows.slice(0, 3), ...rows.slice(10)], 4)].sort()).toEqual([1, 2, 3, 4]);
   });
 
   it('matches the uncapped score when the list is within the allowance', () => {

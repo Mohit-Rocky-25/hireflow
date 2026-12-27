@@ -30,6 +30,8 @@ export interface CallOptions {
   responseSchema: unknown;
   /** Cap on the reply length; the router lowers it for providers with small per-minute token limits. */
   maxOutputTokens?: number;
+  /** Gemini only. Left out, the model answers at once. */
+  thinking?: ThinkingLevel;
 }
 
 const MAX_OUTPUT_TOKENS = 8192;
@@ -117,10 +119,13 @@ function chatText(data: unknown): string {
   return '';
 }
 
-function geminiBody(prompt: string, schema: unknown, legacy: boolean) {
+/** How long a Gemini 3 model may think before it answers. Flash-Lite does not think unless it is told to. */
+export type ThinkingLevel = 'low' | 'medium' | 'high';
+
+function geminiBody(prompt: string, schema: unknown, legacy: boolean, thinking?: ThinkingLevel) {
   const generationConfig = legacy
     ? { temperature: 0, responseMimeType: 'application/json', responseSchema: schema }
-    : { temperature: 0, responseFormat: { text: { mimeType: 'application/json', schema } } };
+    : { temperature: 0, responseFormat: { text: { mimeType: 'application/json', schema } }, ...(thinking ? { thinkingConfig: { thinkingLevel: thinking } } : {}) };
   return { contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig };
 }
 
@@ -133,9 +138,9 @@ function gemmaBody(prompt: string, schema: unknown, plain: boolean, maxTokens: n
   return { contents: [{ role: 'user', parts: [{ text: `${schemaInstruction(schema)}\n\n${prompt}` }] }], generationConfig };
 }
 
-function requestBody(slot: AiSlot, prompt: string, schema: unknown, retry: boolean, maxTokens: number) {
+function requestBody(slot: AiSlot, prompt: string, schema: unknown, retry: boolean, maxTokens: number, thinking?: ThinkingLevel) {
   if (isGemma(slot)) return gemmaBody(prompt, schema, retry, maxTokens);
-  if (slot.provider.kind === 'gemini') return geminiBody(prompt, schema, retry);
+  if (slot.provider.kind === 'gemini') return geminiBody(prompt, schema, retry, thinking);
   return chatBody(slot, prompt, schema, retry, maxTokens);
 }
 
@@ -183,7 +188,7 @@ export async function callSlot(slot: AiSlot, prompt: string, opts: CallOptions):
   let res: Response;
   let body = '';
   try {
-    res = await post(url, headers, requestBody(slot, prompt, opts.responseSchema, false, maxTokens), opts);
+    res = await post(url, headers, requestBody(slot, prompt, opts.responseSchema, false, maxTokens, opts.thinking), opts);
     // Gemma can also answer a JSON-mode request with a server error; the plain format gets one try.
     if (res.status === 400 || res.status === 422 || (isGemma(slot) && res.status === 500)) {
       body = await bodyText(res);

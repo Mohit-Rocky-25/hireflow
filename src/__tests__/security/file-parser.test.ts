@@ -228,6 +228,16 @@ describe('Phase 10.6 — Unified Parser Limits & Adversarial Archive Hardening',
     expect(manyCheck.error).toContain('entry count');
   });
 
+  it('keeps the tab between a job title and its dates', async () => {
+    const zip = await buildDocxBuffer({
+      '[Content_Types].xml': CONTENT_TYPES_STANDARD,
+      'word/_rels/document.xml.rels': VALID_RELS_XML,
+      'word/document.xml': VALID_DOCUMENT_XML.replace('<w:p>', '<w:p><w:r><w:t>Software Engineer, Sample Services</w:t></w:r><w:r><w:tab/><w:t>October 2023 - Present</w:t></w:r></w:p><w:p>'),
+    });
+    const out = await extractFromFile(makeDocxFile(zip));
+    expect(out.ok && out.data.text).toMatch(/Sample Services\s+October 2023/);
+  });
+
   it('rejects macro-enabled Word payloads, vbaProject.bin, ActiveX, and OLE embeddings', async () => {
     const vbaZip = await buildDocxBuffer({
       '[Content_Types].xml': CONTENT_TYPES_STANDARD,

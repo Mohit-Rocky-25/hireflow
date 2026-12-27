@@ -63,7 +63,7 @@ export function RoasterV6Method() {
           <ul className="text-xs text-foreground space-y-1.5">
             {TAG_ORDER.map((t) => (
               <li key={t}>
-                <strong className="text-white">{TAG_LABEL[t]}</strong> ({t === 'duties' ? 'up to ' : ''}{Math.round(weights[t] * 100)}% of the score): {TAG_HINT[t]}
+                <strong className="text-white">{TAG_LABEL[t]}</strong> ({t === 'required' ? '' : 'up to '}{Math.round(weights[t] * 100)}% of the score): {TAG_HINT[t]}
               </li>
             ))}
             <li><strong className="text-white">Eligibility</strong> ({Object.values(ELIGIBILITY_LABEL).join(', ')}): checked as meets / check / does not meet, never scored. Failing one makes the grade D.</li>

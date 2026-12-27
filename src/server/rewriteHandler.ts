@@ -5,9 +5,10 @@
 // (lib/ai/rewriteContract.ts).
 // ============================================================
 
+import { AI_PIPELINE } from '../config/aiPipeline.js';
 import { redactPii } from '../lib/ai/piiRedaction.js';
 import { parseModelJson } from '../lib/ai/extractionContract.js';
-import { buildRewritePrompt, readRewriteRequest, REWRITE_SCHEMA, verifyRewrites, type LineRewrite } from '../lib/ai/rewriteContract.js';
+import { buildRepairPrompt, buildRewritePrompt, readRewriteRequest, REWRITE_SCHEMA, verifyRewrites, type LineRewrite, type RejectedVersion } from '../lib/ai/rewriteContract.js';
 import { reserveAiCall, redisConfig } from './aiQuota.js';
 import { readAiPipelineConfig, writerConfig } from './ai/config.js';
 import { routeAiRequest } from './ai/router.js';
@@ -38,16 +39,30 @@ export async function handleRewriteLines(
   // The browser already removed contact details; done again so a direct call cannot send them on.
   const safe = (t: string) => redactPii(t).text;
   const request = { role: safe(asked.role), asks: asked.asks.map(safe), targets: asked.targets.map((t) => ({ ...t, heading: safe(t.heading), line: safe(t.line) })) };
-  const routed = await routeAiRequest<LineRewrite[]>(writerConfig(config, env), {
+  const writers = writerConfig(config, env);
+  const shared = { responseSchema: REWRITE_SCHEMA, thinking: AI_PIPELINE.writeThinking, fetchImpl, store: upstashSlotStore(redisConfig(env), fetchImpl) };
+  const started = Date.now();
+  let rejected: RejectedVersion[] = [];
+  const routed = await routeAiRequest<LineRewrite[]>(writers, {
+    ...shared,
     prompt: buildRewritePrompt(request),
-    responseSchema: REWRITE_SCHEMA,
-    accept: (text) => verifyRewrites(parseModelJson(text), request),
-    fetchImpl,
-    store: upstashSlotStore(redisConfig(env), fetchImpl),
+    accept: (text) => verifyRewrites(parseModelJson(text), request, (rejected = [])),
   });
   if (!routed.ok) {
     await quota.refund(routed.reason === 'invalid_model_output' ? 'person' : 'both');
     return no(200, routed.reason, routed.reason === 'invalid_model_output' ? 'The AI could not reword these lines without adding something you did not write, so nothing is shown. Try again.' : BUSY);
   }
-  return { status: 200, body: { available: true, provider: routed.slot.provider.id, model: routed.slot.model, lines: routed.value } };
+  // Lines whose versions were all thrown away: one more try, told why. What came first stays when it brings nothing.
+  let lines = routed.value;
+  const open = new Set(lines.filter((l) => !l.leave && l.versions.length === 0 && rejected.some((r) => r.id === l.id)).map((l) => l.id));
+  if (open.size > 0 && Date.now() - started < AI_PIPELINE.repairStartMs) {
+    const again = { ...request, targets: request.targets.filter((t) => open.has(t.id)) };
+    const repaired = await routeAiRequest<LineRewrite[]>({ ...writers, maxAttempts: 1, totalBudgetMs: AI_PIPELINE.repairBudgetMs, attemptTimeoutMs: AI_PIPELINE.repairBudgetMs }, {
+      ...shared,
+      prompt: buildRepairPrompt(request, rejected.filter((r) => open.has(r.id))),
+      accept: (text) => verifyRewrites(parseModelJson(text), again),
+    });
+    if (repaired.ok) lines = lines.map((l) => repaired.value.find((r) => r.id === l.id && r.versions.length > 0) ?? l);
+  }
+  return { status: 200, body: { available: true, provider: routed.slot.provider.id, model: routed.slot.model, lines } };
 }

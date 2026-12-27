@@ -40,7 +40,7 @@ import { classifyProjectOrigin } from './projectParser';
 
 // Negation regex to prevent false positive matches
 const NEGATION_REGEX =
-  /\b(?:no\s+(?:[a-z]+\s+){0,2}experience\s+(?:with|in)|without|never\s+used|did\s+not\s+use|not\s+used|migrated\s+away\s+from|phased\s+out|deprecated|sunset|removed|replaced|re-architected\s+away\s+from|limited\s+knowledge\s+of|evaluated\s+[a-z0-9_+#.\s-]+\s+but|considered\s+[a-z0-9_+#.\s-]+\s+but|decided\s+against|proof\s+of\s+concept\s+only|currently\s+learning|planning\s+to\s+(?:introduce|adopt|use|learn)|looking\s+to\s+learn)\b/i;
+  /\b(?:no\s+(?:[a-z]+\s+){0,2}experience\s+(?:with|in)|without|never\s+used|did\s+not\s+use|not\s+used|migrated\s+away\s+from|phased\s+out|re-architected\s+away\s+from|limited\s+knowledge\s+of|evaluated\s+[a-z0-9_+#.\s-]+\s+but|considered\s+[a-z0-9_+#.\s-]+\s+but|decided\s+against|proof\s+of\s+concept\s+only|currently\s+learning|planning\s+to\s+(?:introduce|adopt|use|learn)|looking\s+to\s+learn)\b/i;
 
 // Weak / exposure / observer phrasing regex
 const WEAK_PHRASE_REGEX =
@@ -121,6 +121,9 @@ function isAliasNegatedInLine(line: string, matchedAlias: string): boolean {
   }
 
   if (NEGATION_REGEX.test(line)) return true;
+  // "Removed jQuery" is about jQuery; "tests in TestNG, and replaced fixed waits" is not about TestNG.
+  const gone = /\b(?:removed|replaced|deprecated|sunset|phased\s+out|retired)\s+(?:(?:the|a|an|our|old|legacy|all)\s+){0,3}/gi;
+  for (const m of line.matchAll(gone)) if (line.slice(m.index! + m[0].length).search(aliasReg) === 0) return true;
   // Sentence-level negated usage ("No hands-on AWS work yet") — only the sentence naming the alias.
   const aliasSentence = line.split(/(?<=[.;!?])\s+/).find((s) => buildAliasRegex(matchedAlias).test(s));
   return aliasSentence ? isNegatedUsageText(aliasSentence) : false;

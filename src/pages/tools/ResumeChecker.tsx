@@ -13,7 +13,7 @@ import { AtsInputSection } from '../../features/ats/components/AtsInputSection';
 import { ReportTabId } from '../../features/ats/components/TabBar';
 import { ConfirmRequirementsModal } from '../../features/ats/components/ConfirmRequirementsModal';
 import { DataProvenanceModal } from '../../components/common/DataProvenanceModal';
-import { useAtsRoasterController } from '../../features/ats/hooks/useAtsRoasterController';
+import { useAtsRoasterController, STAGED_MESSAGES } from '../../features/ats/hooks/useAtsRoasterController';
 import { cloudRepository } from '../../lib/cloud/cloudRepository';
 import { useAuthStore } from '../../features/auth/useAuthStore';
 import { ResumePicker } from '../../features/resumes/ResumePicker';
@@ -33,15 +33,6 @@ import { prefetchResumeEngine } from '../../lib/perf/prefetchTools';
 const ResumeReport = React.lazy(() => import('./ResumeReport'));
 // Developer-only drawer (renders nothing outside development); it imports the engine, so it loads lazily.
 const DebugDrawer = React.lazy(() => import('../../features/ats/components/DebugDrawer').then((m) => ({ default: m.DebugDrawer })));
-
-const STAGED_MESSAGES = [
-  'Reading your resume and the job description...',
-  'AI is matching every requirement to your lines...',
-  'Checking every quote against your resume...',
-  'Calculating 7-category weights & penalty metrics...',
-  'Synthesizing grounded recruiter intelligence...',
-];
-
 
 export function ResumeChecker() {
   const [searchParams, setSearchParams] = useSearchParams();

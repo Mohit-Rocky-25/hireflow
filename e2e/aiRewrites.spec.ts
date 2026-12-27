@@ -1,6 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 
-// The score is on screen first; AI's two ways to say each weak line arrive after it (owner decision, 26 Dec 2026).
+// The report opens with AI's two ways to say each weak line in place, or after ten seconds without them (owner decision, 27 Dec 2026).
 const RESUME = `Asha Verma
 asha@example.com | 9876501234
 SUMMARY
@@ -66,14 +66,14 @@ const answer = (targets: Array<{ line: string }>) => ({
   lines: targets.map((t, i) => ({ id: `L${i + 1}`, leave: false, tip: WAYS[t.line]?.[2] ?? '', versions: (WAYS[t.line]?.slice(0, 2) ?? []).map((text) => ({ text, checks: [] })) })),
 });
 
-test('the score comes first, then two ways to say each weak line', async ({ page }) => {
+test('the report opens with two ways to say each weak line', async ({ page }) => {
   test.setTimeout(90_000);
   const sent = await scan(page, answer, 2_500);
   await expect(page.getByTestId('v6-fit-score')).toBeVisible({ timeout: 25_000 });
   const panel = page.getByTestId('v6-changes');
-  await expect(panel).toContainText('AI is writing these lines for this job');
   const card = page.getByTestId('v6-change-rewrite').filter({ hasText: 'Worked on login page' });
-  await expect(card).toContainText('Built the login page of the website', { timeout: 15_000 });
+  // No wait here: it is there when the report is.
+  await expect(card).toContainText('Built the login page of the website', { timeout: 1_500 });
   await expect(card).toContainText('It says "built". Use it only if that is what you did.');
   await expect(card).toContainText('React comes from the title above this line');
   await expect(card).toContainText('What could a user do on the page');
@@ -101,4 +101,14 @@ test('when the rewrites do not arrive, the score stays and one button asks again
   up = true;
   await ask.getByRole('button', { name: 'Get rewrites' }).click();
   await expect(page.getByTestId('v6-changes')).toContainText('Built the login page of the website', { timeout: 15_000 });
+});
+
+test('slow rewrites do not hold the report for more than ten seconds, and still arrive', async ({ page }) => {
+  test.setTimeout(90_000);
+  await scan(page, answer, 14_000);
+  await expect(page.getByText('AI is writing clearer versions of your weak lines').first()).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByTestId('v6-fit-score')).toBeVisible({ timeout: 14_000 });
+  await expect(page.getByTestId('v6-changes')).toContainText('AI is writing these lines for this job');
+  const card = page.getByTestId('v6-change-rewrite').filter({ hasText: 'Worked on login page' });
+  await expect(card).toContainText('Built the login page of the website', { timeout: 15_000 });
 });

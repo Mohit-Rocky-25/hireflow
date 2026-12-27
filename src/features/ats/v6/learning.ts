@@ -7,6 +7,7 @@
 
 import type { LearningPathItem, LearningPathResult, SkillResult } from '../engine/types';
 import { generateLearningPath } from '../engine/learningPath';
+import { SKILL_BY_ID } from '../knowledge/taxonomy';
 import { cardPlan, GO_FURTHER } from '../knowledge/cards/plan';
 import type { RequirementRow, ScoredTag } from './types';
 
@@ -89,11 +90,15 @@ export function orderLearningByTag(lp: LearningPathResult, rows: RequirementRow[
 
 const LEVEL_RANK: Record<RequirementRow['level'], number> = { contradicted: 0, missing: 1, learning: 2, listed: 3, project: 4, work: 5 };
 
+/** For a choice the resume partly shows, the entry it shows. */
+const onlyShown = (r: RequirementRow): string[] | null => (r.skillIds.length > 1 && r.shownId && (r.level === 'listed' || r.level === 'learning') ? [r.shownId] : null);
+
 function levelIndex(rows: RequirementRow[]): Map<string, RequirementRow['level']> {
   const out = new Map<string, RequirementRow['level']>();
   for (const r of rows) {
     if (r.notScored) continue;
-    for (const id of r.skillIds) {
+    // "Angular or React" and a resume that is learning React: Angular is not being learned.
+    for (const id of onlyShown(r) ?? r.skillIds) {
       const prev = out.get(id);
       if (!prev || LEVEL_RANK[r.level] > LEVEL_RANK[prev]) out.set(id, r.level);
     }
@@ -149,9 +154,13 @@ function asLearning(i: LearningPathItem): LearningPathItem {
  */
 export function coverRows(lp: LearningPathResult, rows: RequirementRow[], skillResults: SkillResult[], roleTitle?: string): LearningPathResult {
   const have = new Set(lp.items.map((i) => i.skillId));
-  const open = rows.filter((r) => !r.notScored && r.level !== 'work' && r.level !== 'project' && !r.skillIds.some((id) => have.has(id)));
+  const open = rows.filter((r) => !r.notScored && r.level !== 'work' && r.level !== 'project' && !(onlyShown(r) ?? r.skillIds).some((id) => have.has(id)));
   const more = open.flatMap((r) => {
-    const sr = skillResults.find((s) => r.skillIds.includes(s.skillId));
+    const shown = onlyShown(r)?.[0];
+    const entry = shown ? SKILL_BY_ID.get(shown) : undefined;
+    const from = skillResults.find((s) => s.skillId === shown) ?? skillResults.find((s) => r.skillIds.includes(s.skillId));
+    // Read as one either/or, the result carries the name of its first choice.
+    const sr = from && entry && from.skillId !== shown ? { ...from, skillId: entry.id, canonical: entry.canonical, orAlternatives: undefined, satisfiedByCanonical: undefined, satisfiedBySkillId: undefined } : from;
     return sr ? [{ ...sr, status: r.level === 'listed' ? ('weak' as const) : ('missing' as const), required: r.tag === 'required' ? ('must' as const) : ('nice' as const) }] : [];
   });
   if (more.length === 0) return lp;
@@ -162,10 +171,12 @@ export function coverRows(lp: LearningPathResult, rows: RequirementRow[], skillR
 
 export function reconcileLearning(lp: LearningPathResult, rows: RequirementRow[]): LearningPathResult {
   const levels = levelIndex(rows);
+  const otherChoice = new Set(rows.flatMap((r) => (onlyShown(r) ? r.skillIds : [])));
   const kept: LearningPathItem[] = [];
   const noRow: LearningPathItem[] = [];
   for (const i of lp.items) {
     const level = levels.get(i.skillId);
+    if (!level && otherChoice.has(i.skillId)) continue;
     if (!level) { noRow.push(i); continue; }
     if (level === 'work' || level === 'project') continue;
     kept.push(level === 'listed' ? asListed(i) : level === 'learning' ? asLearning(i) : asMissing(i));

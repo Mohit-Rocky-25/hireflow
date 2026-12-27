@@ -16,7 +16,7 @@ export function inputFromReport(report: Pick<RoasterReportV6, 'requirements'>, c
     resumeText: ctx.resumeText,
     about: ctx.about,
     year,
-    needs: report.requirements.filter((r) => !r.notScored).map((r) => ({ label: r.label, skillIds: r.skillIds, tag: r.tag, level: r.level, quote: r.jdQuote })),
+    needs: report.requirements.filter((r) => !r.notScored).map((r) => ({ label: r.label, skillIds: r.skillIds, tag: r.tag, level: r.level, quote: r.jdQuote, ...(r.held ? { held: true } : {}), ...(r.optionNames ? { names: r.optionNames, shownId: r.shownId } : {}) })),
   };
 }
 

@@ -5,6 +5,7 @@ import { useAuthStore as useAuthStatusStore } from '../../auth/useAuthStore';
 import { useSearchParams, useNavigate, useLocation } from 'react-router-dom';
 import { useSavedJdStore } from '@/store/savedJdStore';
 import { useProfile } from '../../suite/profile/ProfileContext';
+import { checkForNewVersion } from '../../../lib/pwa/registerServiceWorker';
 import { extractFromFile } from '../../../lib/ats/fileExtractor';
 import { validateResumeAuthenticity } from '../../../lib/resumeValidator';
 import { TargetTier, ExperienceLevel, ExtractionMetaInfo } from '../components/AtsInputSection';
@@ -31,9 +32,12 @@ export const STAGED_MESSAGES = [
   'Reading your resume and the job description...',
   'AI is matching every requirement to your lines...',
   'Checking every quote against your resume...',
-  'Weighting the 5 scoring pillars...',
-  'Preparing your evidence-backed report...',
+  'Working out your Fit score...',
+  'Preparing your report...',
+  'Your score is ready. AI is writing clearer versions of your weak lines...',
 ];
+/** Shown while the finished report waits for its rewrites; the others take turns before it. */
+const WRITING_STAGE = STAGED_MESSAGES.length - 1;
 
 /**
  * The Resume Checker's last inputs and report, so leaving for another page and coming back does not lose
@@ -245,11 +249,15 @@ export function useAtsRoasterController() {
       setStagedStageIndex(0);
       return;
     }
+    if (rewriteState?.status === 'loading') {
+      setStagedStageIndex(WRITING_STAGE);
+      return;
+    }
     const timer = setInterval(() => {
-      setStagedStageIndex((prev) => (prev + 1) % STAGED_MESSAGES.length);
+      setStagedStageIndex((prev) => (prev + 1) % WRITING_STAGE);
     }, 600);
     return () => clearInterval(timer);
-  }, [isScanning]);
+  }, [isScanning, rewriteState?.status]);
 
   const clearPriorUploadState = (type: 'resume' | 'job') => {
     activeScanIdRef.current += 1;
@@ -534,9 +542,6 @@ export function useAtsRoasterController() {
         }
 
         lastRunRef.current = { resume: normalizedResume, jd: normalizedJd, options: engineOptions, answers: {} };
-        setEngineResult(response.result);
-        setShowFullReport(true);
-
         const effectiveTargetCompany = response.result.employerName || detectedTargetCompany;
         const effectiveTargetRole = detectedRoleTitle || response.result.bestFitTier || 'Target Role';
         const candidateName = response.result.candidateName || response.result.audit?.contactInfo?.name || undefined;
@@ -551,9 +556,8 @@ export function useAtsRoasterController() {
             candidateName,
           }
         );
-        setLatestSnapshot(snapshot);
         setLatestAuditEntry(null);
-    setShadowNormalizedReport(null);
+        setShadowNormalizedReport(null);
 
         // Only a scan AI could read goes on to ask for rewrites by itself; a rules-only scan offers the button.
         const writing = aiOutcome.ok
@@ -607,6 +611,18 @@ export function useAtsRoasterController() {
           isEligible: response.result.seniorityMatchResult?.isEligible,
           authoritativeSnapshot: snapshot,
         });
+
+        // The report opens with its rewrites in place, or without them when they take too long (owner decision, 27 Dec 2026).
+        const settled = await Promise.race([
+          writing.then((done) => done ?? 'none', () => 'none' as const),
+          new Promise<'late'>((r) => setTimeout(() => r('late'), AI_PIPELINE.reportHoldMs)),
+        ]);
+        if (activeScanIdRef.current !== currentScanId) return;
+        if (typeof settled === 'string') {
+          setEngineResult(response.result);
+          setLatestSnapshot(snapshot);
+        }
+        setShowFullReport(true);
       } catch (err: any) {
         if (activeScanIdRef.current === currentScanId) {
           setEngineResult(null);
@@ -664,6 +680,7 @@ export function useAtsRoasterController() {
   };
 
   const handleAnalyze = () => {
+    checkForNewVersion();
     if (!resumeText.trim() || !jobText.trim()) return;
     if (!confirmedRequirements) {
       void import('./jdPreview').then(({ previewJdRequirementsForModal }) => {

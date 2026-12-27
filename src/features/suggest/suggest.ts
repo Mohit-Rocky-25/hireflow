@@ -23,10 +23,15 @@ import { canon, careerStage, covers, industryOf, skillKind, skillName, skillsOf,
 export interface SuggestNeed {
   label: string;
   skillIds: string[];
+  /** A choice ("Jenkins or GitHub Actions"): the post's word for each entry, and the one the resume shows. */
+  names?: Record<string, string>;
+  shownId?: string;
   tag: ScoredTag;
   level: EvidenceLevel;
   /** The post's own words. */
   quote: string;
+  /** A certificate the resume says was passed. */
+  held?: boolean;
 }
 
 export interface SuggestInput {
@@ -224,14 +229,19 @@ const sameKindIn = (have: ReadonlySet<string>, want: string): string | null => {
   return group?.ids.find((id) => id !== want && have.has(id)) ?? null;
 };
 
+/** "Jenkins or GitHub Actions" answered by a GitHub Actions project is about GitHub Actions. */
+const nameFor = (need: Need, id: string): string => Object.entries(need.names ?? {}).find(([k]) => k === id || canon(k) === id)?.[1] ?? need.label;
+
 /** The needs a set of skills answers, with full or partial credit. */
-function answered(needs: Need[], have: ReadonlySet<string>, titleWords?: ReadonlySet<string>): Array<{ need: Need; credit: number }> {
-  const out: Array<{ need: Need; credit: number }> = [];
+function answered(needs: Need[], have: ReadonlySet<string>, titleWords?: ReadonlySet<string>): Array<{ need: Need; credit: number; name: string }> {
+  const out: Array<{ need: Need; credit: number; name: string }> = [];
   for (const need of needs) {
-    if (need.ids.some((id) => covers(have, id))) out.push({ need, credit: 1 });
-    else if (need.ids.some((id) => sameKindIn(have, id))) out.push({ need, credit: P.sameKindCredit });
+    const met = need.ids.find((id) => covers(have, id));
+    const near = met ? undefined : need.ids.find((id) => sameKindIn(have, id));
+    if (met) out.push({ need, credit: 1, name: nameFor(need, met) });
+    else if (near) out.push({ need, credit: P.sameKindCredit, name: nameFor(need, near) });
     // A requirement the taxonomy has no entry for ("rate limiting") still matches a title that says it.
-    else if (!need.ids.length && titleWords && wordsOf(need.label).length > 0 && wordsOf(need.label).every((w) => titleWords.has(w))) out.push({ need, credit: 1 });
+    else if (!need.ids.length && titleWords && wordsOf(need.label).length > 0 && wordsOf(need.label).every((w) => titleWords.has(w))) out.push({ need, credit: 1, name: need.label });
   }
   return out;
 }
@@ -245,7 +255,7 @@ const join = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1)
 
 // ── Projects ────────────────────────────────────────────────
 
-interface Scored { f: BriefFacts; hits: Array<{ need: Need; credit: number }>; needs: number; job: number; background: number; total: number }
+interface Scored { f: BriefFacts; hits: Array<{ need: Need; credit: number; name: string }>; needs: number; job: number; background: number; total: number }
 
 const LEVEL_FIT: Record<CareerStage, Record<string, number>> = {
   student: { beginner: 1, intermediate: 0.8, advanced: 0.3 },
@@ -312,7 +322,7 @@ function scoreProjects(r: Reading): Scored[] {
   }
   const order = (a: Scored, b: Scored) => b.total - a.total || a.f.brief.id.localeCompare(b.f.brief.id);
   if (out.length === 0 && stretch.length > 0) return stretch.sort(order);
-  return [...out.sort(order), ...(out.length < P.projects ? nearby.sort(order).slice(0, P.projects * 2) : [])];
+  return [...out.sort(order), ...(out.length < P.projects ? nearby.filter((s) => s.hits.length > 0 || !s.f.languages.length || s.f.languages.some((l) => r.known.has(l) || r.jobSkills.has(l))).sort(order).slice(0, P.projects * 2) : [])];
 }
 
 /** The best by a measure; near-equals are settled per person, always the same way for the same resume. */
@@ -348,7 +358,7 @@ function shapeFor(s: Scored, r: Reading): string[] {
     const ids = skillsOf([step]);
     for (const h of wanted.length ? wanted : s.hits) {
       const n = (h.need.ids.some((id) => covers(ids, id)) ? 2 : 0) + [...h.need.words].filter((w) => words.has(w)).length;
-      if (n > (pick?.n ?? 0)) pick = { step, label: h.need.label, n };
+      if (n > (pick?.n ?? 0)) pick = { step, label: h.name, n };
     }
   }
   if (pick) out.push(`Spend the most effort on the step "${pick.step}". It is the part that shows ${pick.label}.`);
@@ -362,14 +372,14 @@ function describe(s: Scored, r: Reading, reason: string): SuggestedProject {
   const answers: SuggestedProject['answers'] = [];
   for (const h of sorted) {
     const quote = clip(h.need.quote);
-    if (quote.length > 12 && !answers.some((a) => a.quote === quote)) answers.push({ quote, label: h.need.label });
+    if (quote.length > 12 && !answers.some((a) => a.quote === quote)) answers.push({ quote, label: h.name });
     if (answers.length === 2) break;
   }
   return {
     brief: s.f.brief,
     reason,
-    proves: uniq(full.filter((h) => !isShown(h.need.level)).map((h) => h.need.label)),
-    builds: uniq(full.filter((h) => isShown(h.need.level)).map((h) => h.need.label)),
+    proves: uniq(full.filter((h) => !isShown(h.need.level)).map((h) => h.name)),
+    builds: uniq(full.filter((h) => isShown(h.need.level)).map((h) => h.name)),
     answers,
     shape: shapeFor(s, r),
     score: Number(s.total.toFixed(3)),
@@ -390,7 +400,7 @@ function pickProjects(r: Reading): { projects: SuggestedProject[]; more: Suggest
     return s;
   };
   const knownIn = (s: Scored) => [...s.f.core].filter((id) => r.known.has(id) && !COMMON_SKILLS.has(id)).map(skillName);
-  const gaps = (s: Scored) => uniq(s.hits.filter((h) => !isShown(h.need.level) && h.credit > P.sameKindCredit).sort((a, b) => b.need.weight - a.need.weight).map((h) => h.need.label));
+  const gaps = (s: Scored) => uniq(s.hits.filter((h) => !isShown(h.need.level) && h.credit > P.sameKindCredit).sort((a, b) => b.need.weight - a.need.weight).map((h) => h.name));
   const told = new Set<string>();
   // The reason is worked out after the choice, from what is true of it.
   const reasonFor = (s: Scored, aim: 'needs' | 'job' | 'background'): string => {
@@ -449,7 +459,10 @@ function pickCertificates(r: Reading, input: SuggestInput): SuggestedCertificate
   const title = new Set(wordsOf(input.roleTitle));
   const scored = certificates().flatMap((c) => {
     if (namedCertificate(c.o.name, c.acronyms, input.resumeText.split('\n').filter((l) => /certif|badge|licen/i.test(l)))) return [];
-    const named = namedCertificate(c.o.name, c.acronyms, lines);
+    // "CKA or CKAD": one of them is on the resume, so the other is not worth its fee for this post.
+    const askedOn = lines.filter((l) => namedCertificate(c.o.name, c.acronyms, [l]));
+    if (askedOn.length > 0 && askedOn.every((l) => input.needs.some((n) => n.held && n.skillIds.length > 1 && clip(n.quote) === clip(l)))) return [];
+    const named = askedOn.length > 0;
     const hits = answered(r.needs, c.all).filter((h) => h.credit === 1);
     const need = Math.min(1, hits.reduce((s, h) => s + h.need.weight * (h.need.ids.some((id) => covers(c.core, id)) ? 1 : c.all.size > 8 ? 0.3 : 0.45), 0) / r.full);
     if (!named && need < 0.1) return [];
@@ -478,8 +491,8 @@ function pickCertificates(r: Reading, input: SuggestInput): SuggestedCertificate
   const seen = new Set<string>();
   for (const s of scored) {
     if (out.length >= P.certificates) break;
-    const gaps = uniq([...s.hits].sort((a, b) => b.need.weight - a.need.weight).filter((h) => !isShown(h.need.level)).map((h) => h.need.label));
-    const shown = uniq(s.hits.filter((h) => isShown(h.need.level)).map((h) => h.need.label));
+    const gaps = uniq([...s.hits].sort((a, b) => b.need.weight - a.need.weight).filter((h) => !isShown(h.need.level)).map((h) => h.name));
+    const shown = uniq(s.hits.filter((h) => isShown(h.need.level)).map((h) => h.name));
     // The second one must add something the first does not.
     if (out.length && !s.named && (makers.has(s.c.o.organizer) || !gaps.some((g) => !seen.has(g)))) continue;
     const topic = gaps[0] ?? shown[0];
@@ -524,7 +537,7 @@ function firstRepositories(r: Reading): SuggestedOpenSource[] {
     const listed = OPEN_SOURCE.find((o) => o.repo === repo.name);
     out.push({
       project: listed ?? { id: `card-${id}`, repo: repo.name, name: repo.name.split('/')[1], what: repo.start.replace(/\.$/, ''), languages: [], skills: [skillName(id)], area: 'first', url: repo.url, guideUrl: repo.url, lastCommit: '', checkedOn: '' },
-      proves: [need.label], youKnow: r.known.has(id) ? [skillName(id)] : [], score: 1, reason: `A realistic first contribution, for ${need.label} in this post`,
+      proves: [nameFor(need, id)], youKnow: r.known.has(id) ? [skillName(id)] : [], score: 1, reason: `A realistic first contribution, for ${nameFor(need, id)} in this post`,
     });
   }
   return out;
@@ -552,7 +565,7 @@ function pickOpenSource(r: Reading): SuggestedOpenSource[] {
       const main = canon([...skillsOf([o.p.languages[0]])][0] ?? '');
       if (!wanted.has(main) || !r.role) continue;
       const shared = [...o.words].reduce((n, w) => n + (r.jobWords.get(w) ?? 0), 0);
-      const hits = r.needs.filter((n) => n.ids.includes(main)).map((need) => ({ need, credit: 1 }));
+      const hits = r.needs.filter((n) => n.ids.includes(main)).map((need) => ({ need, credit: 1, name: nameFor(need, main) }));
       scored.push({ o, hits, know: r.known.has(main) ? [main] : [], score: 0.2 + shared / 100 });
     }
     scored.sort((x, y) => y.score - x.score || x.o.p.id.localeCompare(y.o.p.id));
@@ -568,7 +581,7 @@ function pickOpenSource(r: Reading): SuggestedOpenSource[] {
     pool.splice(pool.indexOf(s), 1);
     if (areas.has(s.o.p.area) && pool.some((x) => !areas.has(x.o.p.area) && x.score > s.score * P.otherAreaShare)) continue;
     areas.add(s.o.p.area);
-    const asks = uniq([...s.hits].sort((a, b) => b.need.weight - a.need.weight).filter((h, _i, xs) => xs.length < 3 || !h.need.ids.some((id) => LANGUAGE_IDS.has(id))).map((h) => h.need.label));
+    const asks = uniq([...s.hits].sort((a, b) => b.need.weight - a.need.weight).filter((h, _i, xs) => xs.length < 3 || !h.need.ids.some((id) => LANGUAGE_IDS.has(id))).map((h) => h.name));
     const youKnow = s.know.map(skillName);
     out.push({
       project: s.o.p, proves: asks.slice(0, 4), youKnow, score: Number(s.score.toFixed(3)),
@@ -625,19 +638,19 @@ function cardProjectFor(r: Reading): OwnProject | null {
   const rank = (n: Need) => (n.tag === 'required' ? 4 : 0) + (n.level === 'learning' ? 3 : n.level === 'listed' ? 0 : 2);
   const open = r.needs.filter((n) => !isShown(n.level) && !n.ids.every((id) => THEORY.has(id)));
   const ready = (id: string) => SKILL_CARDS.get(id)!.learnFirst.every((x) => covers(r.known, x) || r.needs.some((n) => isShown(n.level) && n.ids.includes(x)));
-  const withCard = open.flatMap((need) => need.ids.filter((id) => SKILL_CARDS.has(id) && id !== 'communication_skills')
+  const withCard = open.flatMap((need) => [...need.ids].sort((a, b) => Number(b === need.shownId) - Number(a === need.shownId)).filter((id) => SKILL_CARDS.has(id) && id !== 'communication_skills')
     .slice(0, 1).map((id) => ({ need, id })))
     .sort((a, b) => rank(b.need) - rank(a.need) || Number(ready(b.id)) - Number(ready(a.id)) || b.need.weight - a.need.weight);
   const pick = withCard[0];
   if (!pick) return null;
   const c = SKILL_CARDS.get(pick.id)!;
   const p = r.stage === 'student' ? c.easy : c.harder;
-  const rest = uniq(withCard.filter((x) => x !== pick).slice(0, 2).map((x) => x.need.label));
+  const rest = uniq(withCard.filter((x) => x !== pick).slice(0, 2).map((x) => nameFor(x.need, x.id)));
   const steps = [p.make];
   if (rest.length) steps.push(`Where it fits, use ${join(rest)} in it too, because this post asks for ${rest.length > 1 ? 'them' : 'it'}.`);
   steps.push(`It is finished when: ${p.done}`);
   steps.push(`Put the code online and link it on your resume. The Learning part has the steps, the line to add${r.stage === 'student' ? ' and a harder project for later' : ''}.`);
-  return { title: p.title, steps, reason: `Start here: it shows ${pick.need.label}, which this post asks for and your resume does not show yet` };
+  return { title: p.title, steps, reason: `Start here: it shows ${nameFor(pick.need, pick.id)}, which this post asks for and your resume does not show yet` };
 }
 
 // ── All together ────────────────────────────────────────────

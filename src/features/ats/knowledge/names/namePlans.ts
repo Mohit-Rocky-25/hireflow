@@ -7,7 +7,7 @@ import { WIDE_NAMES, type NameField } from './wideNames';
 
 type Parts = [why: string, topics: string[], build: string, line: string, evidence: string[], effort: CatalogEntry['effort']];
 
-const PLANS: Record<NameField | 'other' | 'exchange', (n: string) => Parts> = {
+const PLANS: Record<NameField | 'other' | 'exchange' | 'packageCode', (n: string) => Parts> = {
   languages: (n) => [
     `Teams that name ${n} have code in it to read and change from the start.`,
     [`Reading and running a small ${n} example`, 'Its everyday building blocks', 'Handling errors and odd input', 'Testing and debugging it'],
@@ -80,6 +80,13 @@ const PLANS: Record<NameField | 'other' | 'exchange', (n: string) => Parts> = {
     `Follow one process in ${n} from start to end, using a free trial or practice system if the maker offers one. Done when: you can draw the steps and say who does each.`,
     `Worked through [process] in ${n} for [team or course], checked by [who or how]`, ['A drawing of the process', 'Notes or screens from your practice'], 'Medium',
   ],
+  // Code written inside a company's package: Apex, LWC, Visualforce, ABAP.
+  packageCode: (n) => [
+    `${n} is code, so employers want to see something you wrote and tested, not only the screens around it.`,
+    [`What ${n} can do that settings cannot`, 'Writing and running a first small piece', 'Limits of the platform and working with many records', 'Tests, and moving the change to live'],
+    `Build one small feature with ${n} in a free practice system of the maker, such as a form that checks its input before saving. Done when: your tests pass, also with 200 records at once.`,
+    `Wrote [feature] in ${n} for [who], tested with [N] records`, ['The code with its tests', 'A short screen recording'], 'Medium',
+  ],
   design: (n) => [
     `Design work is judged by looking at it, so show a piece where ${n} was the right tool.`,
     [`What ${n} is best for`, 'Making one finished piece', 'Getting feedback and changing it', 'Handing it over'],
@@ -126,8 +133,10 @@ export function fieldOfSkill(names: readonly string[]): NameField | undefined {
 /** Formats and protocols of web services, whatever part of the list they stand in. */
 const EXCHANGED = /^(?:JSON(?:-LD)?|XML|XSD|YAML|Protobuf|Avro|HTTPS?(?:\/HTTPS?)?|REST(?:ful)?(?: APIs?)?|SOAP(?: .*)?|WSDL|WebSockets?|AJAX)$/i;
 
+const PACKAGE_CODE = /^(?:Apex(?: .*)?|LWCs?|Lightning Web Components?(?: .*)?|Visualforce(?: Pages)?|Visual Force(?: Pages)?|Aura(?: Components)?|SOQL|ABAP(?: .*)?|SAP ABAP|SAP UI5|SAPUI5|X\+\+|Salesforce Development(?: .*)?)$/i;
+
 export function planForName(field: NameField | undefined, name: string): CatalogEntry {
-  const kind = EXCHANGED.test(name.trim()) ? 'exchange' : (field ?? 'other');
+  const kind = EXCHANGED.test(name.trim()) ? 'exchange' : PACKAGE_CODE.test(name.trim()) ? 'packageCode' : (field ?? 'other');
   const [whyItMatters, topics, proofProject, resumeAction, evidence, effort] = PLANS[kind](name);
   return { whyItMatters, concepts: `Learn ${name}: ${topics.join('; ')}.`, topics, proofProject, resumeAction, evidence, effort };
 }

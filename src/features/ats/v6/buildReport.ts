@@ -269,17 +269,18 @@ function summaryLine(rows: RequirementRow[]): string {
   const req = rows.filter((r) => r.tag === 'required');
   if (req.length === 0) return 'The post states no skill requirements HireFlow could read.';
   const shown = req.filter((r) => r.level === 'work' || r.level === 'project' || r.level === 'listed').length;
-  const inWork = req.filter((r) => r.level === 'work' || r.level === 'project').length;
+  const held = req.filter((r) => r.held).length;
+  const inWork = req.filter((r) => !r.held && (r.level === 'work' || r.level === 'project')).length;
   const listed = req.filter((r) => r.level === 'listed').length;
   const learning = req.filter((r) => r.level === 'learning').length;
   const missing = req.length - shown - learning;
-  return `Shows ${shown} of ${req.length} Required items, ${inWork} in work or projects; ${listed} only listed, ${learning ? `${learning} still being learned, ` : ''}${missing} not found.`;
+  return `Shows ${shown} of ${req.length} Required items, ${inWork} in work or projects${held ? `, ${held} ${held === 1 ? 'certificate' : 'certificates'} held` : ''}; ${listed} only listed, ${learning ? `${learning} still being learned, ` : ''}${missing} not found.`;
 }
 
 /** Says which kind of experience backs each row, and holds its credit to what that kind can show. */
 function markExperience(rows: RequirementRow[], typeOfLine: ReadonlyMap<string, ExperienceType>, fresherRole: boolean): void {
   for (const r of rows) {
-    if (!r.resumeQuote || (r.level !== 'work' && r.level !== 'project')) continue;
+    if (r.held || !r.resumeQuote || (r.level !== 'work' && r.level !== 'project')) continue;
     if (onlyNearWork(r.resumeQuote)) {
       r.nearWork = true;
       r.creditCap = NEAR_WORK_CREDIT;

@@ -38,6 +38,8 @@ export const MODULE_CODES: readonly ModuleCodes[] = [
       INV: 'Oracle Inventory', HRMS: 'Oracle HRMS', BOM: 'Oracle Bills of Material', WIP: 'Oracle Work in Process', ASCP: 'Oracle ASCP', WMS: 'Oracle WMS', SLA: 'Oracle Subledger Accounting', iProcurement: 'Oracle iProcurement', AOL: 'Oracle AOL',
     },
   },
+  // "Flows and other automation tools" on a Salesforce post; a cash flow or a user flow is something else.
+  { package: /\b(?:Salesforce|SFDC)\b/i, sure: /\b(?:cash|data|work|user|payment|process|control|information|traffic|sales)\s+flows?\b|\bflow\s*(?:charts?|diagrams?)\b/i, codes: { Flow: 'Salesforce Flow', Flows: 'Salesforce Flow' } },
   { package: /\bOracle\b/i, sure: /\b(?:aws|amazon|azure|ec2|elastic)\b/i, codes: { EBS: 'Oracle EBS', ADF: 'Oracle ADF' } },
   {
     package: /\bPeople\s?Soft\b/i,

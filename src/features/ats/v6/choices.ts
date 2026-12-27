@@ -65,7 +65,7 @@ interface Item {
 // "one or more", "5 or above", "2008 or 2012": not a choice between tools.
 const NOT_OR = /\b\d[\w.]*\s+or\s+\d|\bone\s+or\s+(?:more|two|many)\b|\bor\s+(?:more|above|higher|later|greater|so|better|newer)\b|\bmore\s+or\s+less\b/gi;
 const SEPARATORS =
-  /(?<or>\s*[,(]?\s*(?<![\w])(?:and\s*\/\s*or|or\s*\/\s*and|or|nor)(?![\w])\s+)|(?<and>\s*,?\s*(?<![\w])(?:and|as\s+well\s+as|plus)(?![\w])\s+|\s*&\s*)|(?<comma>\s*,\s*)|(?<slash>\s*\/\s*)|(?<open>\s*\(\s*)|(?<stop>\s*[;)|•\n]\s*|[.:]+(?=\s|$)\s*|\s+[-–—]\s+)/gi;
+  /(?<or>\s*[,(]?\s*(?<![\w])(?:and\s*\/\s*or|or\s*\/\s*and|or|nor|and(?=\s+(?:similar|equivalent)\b))(?![\w])\s+)|(?<and>\s*,?\s*(?<![\w])(?:and|as\s+well\s+as|plus)(?![\w])\s+|\s*&\s*)|(?<comma>\s*,\s*)|(?<slash>\s*\/\s*)|(?<open>\s*\(\s*)|(?<stop>\s*[;)|•\n]\s*|[.:]+(?=\s|$)\s*|\s+[-–—]\s+)/gi;
 
 const inside = (at: number, end: number, spans: ReadonlyArray<{ start: number; end: number }>) => spans.some((s) => at < s.end && end > s.start);
 
@@ -117,6 +117,9 @@ const writtenAsEither = (a: NameOnLine, b: NameOnLine) => EITHER_WITH_SLASH.some
 
 /** "Linux (Ubuntu, Red Hat)": its own versions meet it. */
 const LINUX = /^(?:linux|unix|unix\/linux|linux\/unix)\b/i;
+/** "Kubernetes (EKS or GKE)": the same thing from a cloud. */
+const MANAGED: ReadonlyArray<readonly [RegExp, RegExp]> = [[/^kubernetes$/i, /^(?:amazon\s+|azure\s+|google\s+)?(?:EKS|AKS|GKE|Kubernetes\s+(?:Engine|Service)|Elastic\s+Kubernetes\s+Service|OpenShift)$/i]];
+const managed = (kind: NameOnLine, list: readonly NameOnLine[]) => MANAGED.some(([k, v]) => k.test(kind.label) && list.every((n) => v.test(n.label)));
 /** "(preferably Ubuntu", "(mainly AWS". */
 const LEANING = /^\s*(?:preferably|ideally|mainly|mostly|especially|particularly|specially)\s*:?\s*$/i;
 const MAKER = /^(?:sap|ibm|adobe|microsoft)$/i;
@@ -281,7 +284,11 @@ export function asksOnLine(text: string, names: readonly NameOnLine[], together:
       if (asExamples(first, i) && !listsOf(first.keys).some((l) => l < LANGUAGE_LISTS)) for (const n of list) if (list.some((m) => m !== n && root(m.key) === root(n.key))) open.add(n.key);
     }
     const kind = [...all].reverse().find((n) => n.end <= first.start && !list.includes(n));
-    if (!kind || !(isKind(kind, text) || (LINUX.test(kind.label) && examples && list.every((n) => peers(kind, n))))) return;
+    if (!kind || !(isKind(kind, text) || managed(kind, list) || (LINUX.test(kind.label) && examples && list.every((n) => peers(kind, n))))) return;
+    if (managed(kind, list)) {
+      for (const n of list) dropped.add(n.key);
+      return;
+    }
     const gap = text.slice(kind.end, first.start);
     if ((words(gap.replace(EXAMPLES, '')) > MOST_AFTER && !DONE_WITH.test(gap)) || /[.;)]\s/.test(gap.replace(/e\.?\s?g\.?/i, ''))) return;
     const label = /:\s*$/.test(gap);
@@ -312,14 +319,14 @@ export function asksOnLine(text: string, names: readonly NameOnLine[], together:
   for (const n of all) {
     if (!isKind(n, text) || !PURPOSE.test(text.slice(0, n.start))) continue;
     const clause = Math.max(...['. ', ';', ':'].map((x) => text.lastIndexOf(x, n.start)));
-    if (all.some((t) => t !== n && t.end <= n.start && t.start > clause && !isKind(t, text) && listsOf(t.keys).some((l) => l >= LANGUAGE_LISTS))) dropped.add(n.key);
+    if (all.some((t) => t !== n && t.end <= n.start && t.start > clause && !isKind(t, text) && !listsOf(t.keys).some((l) => l < LANGUAGE_LISTS))) dropped.add(n.key);
   }
 
   for (const [i, a] of all.entries()) for (const b of all.slice(i + 1)) if (together(a, b, peers(a, b))) join(a, b);
 
   const groups = new Map<string, Ask>();
   for (const n of all) {
-    if (dropped.has(n.key) && !all.some((m) => m !== n && root(m.key) === root(n.key))) continue;
+    if (dropped.has(n.key) && !all.some((m) => m !== n && !dropped.has(m.key) && root(m.key) === root(n.key))) continue;
     const g = groups.get(root(n.key)) ?? { members: [], open: false };
     g.members.push(n.key);
     g.open ||= open.has(n.key);
