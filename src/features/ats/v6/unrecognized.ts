@@ -9,6 +9,8 @@
 // ============================================================
 
 import { resolveSkillCandidates, SKILL_BY_ID } from '../knowledge/taxonomy';
+import { ORDINARY_WORDS } from '../../../config/ordinaryWords';
+import { isNoToolName, isPostClutter } from '../../../config/postClutter';
 import type { TaggedLine } from '../engine/jdTagger';
 import { classifyJdHeader } from '../engine/jdSpecification';
 import type { RequirementRow } from './types';
@@ -56,6 +58,8 @@ export function looksLikeToolName(token: string): boolean {
   if (/[A-Za-z]/.test(token) && /\d/.test(token) && !/-/.test(token)) return true; // S4HANA, Log4j, ES6
   return false;
 }
+
+const isShouted = (w: string | undefined): boolean => Boolean(w) && /^[A-Z]{2,}$/.test(w!) && ORDINARY_WORDS.has(w!.toLowerCase());
 
 function isKnown(phrase: string): boolean {
   const p = phrase.trim().toLowerCase();
@@ -117,7 +121,9 @@ export function findUnrecognizedTerms(lines: TaggedLine[], rows: RequirementRow[
     for (let i = 0; i < words.length; i++) {
       const token = words[i];
       const lower = token.toLowerCase();
-      if (!looksLikeToolName(token) || NOT_SKILLS.has(lower)) continue;
+      if (!looksLikeToolName(token) || NOT_SKILLS.has(lower) || isNoToolName(token)) continue;
+      // "PLEASE REFER YOUR FRIENDS": plain words in capitals, one after another.
+      if (isShouted(token) && (isShouted(words[i - 1]) || isShouted(words[i + 1]))) continue;
       // Web addresses, initials ("J.P", "i.e") and the employer's own name are not skills.
       if (/\.(?:com|org|jobs|co\.in)(?:$|[A-Z.])/.test(token) || /^[A-Za-z]\.[A-Za-z]$/.test(token) || employerNames.has(lower)) continue;
       // Part of a name HireFlow already reads on this line ("REST" in "REST APIs", "HANA" in "SAP HANA").
@@ -142,14 +148,16 @@ export const SOFT_REQUIREMENT =
 const MAX_NAMED_SKILL_WORDS = 5;
 const MAX_SHORT_LINE_WORDS = 9;
 
+const bareLine = (t: string): string => t.replace(/^[\s\-*\u2022\u25AA\u25CF\u25E6]+/, '').replace(/[.;,]+$/, '').trim();
+
 /** How many of the short Required lines under a heading the rules could not read at all. */
 export function unreadShare(lines: TaggedLine[], rows: RequirementRow[]): { unread: string[]; total: number } {
-  const read = new Set(rows.map((r) => r.jdQuote));
+  const read = new Set(rows.map((r) => bareLine(r.jdQuote)));
   const short = lines
     .filter((l) => l.tag === 'required' && l.fromHeading && !classifyJdHeader(l.text))
-    .map((l) => ({ l, text: l.text.replace(/^[\s\-*\u2022\u25AA\u25CF\u25E6]+/, '').replace(/[.;,]+$/, '').trim() }))
-    .filter(({ text }) => text.length > 2 && text.split(/\s+/).length <= MAX_SHORT_LINE_WORDS && !SOFT_REQUIREMENT.test(text));
-  return { unread: short.filter(({ l }) => l.skillIds.length === 0 && !read.has(l.text)).map(({ text }) => text), total: short.length };
+    .map((l) => ({ l, text: bareLine(l.text) }))
+    .filter(({ text }) => text.length > 2 && text.split(/\s+/).length <= MAX_SHORT_LINE_WORDS && !SOFT_REQUIREMENT.test(text) && !isPostClutter(text));
+  return { unread: short.filter(({ l, text }) => l.skillIds.length === 0 && !read.has(text)).map(({ text }) => text), total: short.length };
 }
 
 /**
@@ -157,11 +165,11 @@ export function unreadShare(lines: TaggedLine[], rows: RequirementRow[]): { unre
  * Long sentences, headings, soft skills and lines it did read are left out.
  */
 export function unreadRequiredItems(lines: TaggedLine[], rows: RequirementRow[]): string[] {
-  const read = new Set(rows.map((r) => r.jdQuote));
+  const read = new Set(rows.map((r) => bareLine(r.jdQuote)));
   return lines
-    .filter((l) => l.tag === 'required' && l.skillIds.length === 0 && !read.has(l.text) && !classifyJdHeader(l.text))
+    .filter((l) => l.tag === 'required' && l.skillIds.length === 0 && !read.has(bareLine(l.text)) && !classifyJdHeader(l.text))
     .map((l) => l.text.replace(/^[\s\-*\u2022\u25AA\u25CF\u25E6]+/, '').replace(/[.;,]+$/, '').trim())
-    .filter((t) => t.length > 2 && t.split(/\s+/).length <= MAX_NAMED_SKILL_WORDS && !SOFT_REQUIREMENT.test(t));
+    .filter((t) => t.length > 2 && t.split(/\s+/).length <= MAX_NAMED_SKILL_WORDS && !SOFT_REQUIREMENT.test(t) && !isPostClutter(t));
 }
 
 /** A Required or Preferred line of the post that HireFlow could not turn into a skill row. */

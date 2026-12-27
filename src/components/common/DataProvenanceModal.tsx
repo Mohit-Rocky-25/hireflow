@@ -280,7 +280,7 @@ export const DataProvenanceModal: React.FC<DataProvenanceModalProps> = ({
                   <div className="p-3.5 bg-black border border-charcoal rounded-lg space-y-1.5">
                     <span className="font-bold text-white uppercase tracking-wider block">1. Data Residency & Privacy Architecture</span>
                     <p className="text-silver/90">
-                      Resume checks need a Google sign-in; parsing and scoring run in your browser. Once you are signed in with Google via Supabase Auth, your resumes, audits, targets, and uploaded files are stored privately under your authenticated account protected by Row Level Security.
+                      Resume checks need a Google sign-in; parsing and scoring run in your browser. Once you are signed in with Google, your resumes, audits, targets, and uploaded files are stored privately under your authenticated account protected by Row Level Security.
                     </p>
                   </div>
 

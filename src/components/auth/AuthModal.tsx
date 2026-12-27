@@ -238,7 +238,7 @@ export function AuthModal({ isOpen, onClose, initialMode = 'signin' }: AuthModal
           </button>
           <div className="flex items-center gap-1.5 text-[11px] text-silver justify-center">
             <ShieldCheck className="w-3.5 h-3.5 text-silver" />
-            <span>Supabase Auth &amp; Postgres RLS</span>
+            <span>Only you can see your saved work</span>
           </div>
         </div>
       </div>

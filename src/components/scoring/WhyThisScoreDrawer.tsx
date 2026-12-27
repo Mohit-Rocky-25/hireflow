@@ -153,7 +153,7 @@ export const WhyThisScoreDrawer: React.FC<WhyThisScoreDrawerProps> = ({
           <div>
             <div className="flex items-center gap-2 mb-1.5 flex-wrap">
               <span className="px-2.5 py-0.5 rounded text-[10px] font-mono font-bold uppercase tracking-wider bg-volt/10 text-volt border border-volt/30 flex items-center gap-1.5 shadow-[0_0_10px_rgba(250,204,21,0.15)]">
-                Deterministic Scoring Trace
+                How the score adds up
               </span>
               <span className="text-xs font-mono text-silver font-semibold">
                 {toolDisplay}
@@ -563,7 +563,7 @@ export const WhyThisScoreDrawer: React.FC<WhyThisScoreDrawerProps> = ({
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
                   <span className="text-[11px] text-silver flex items-center gap-1.5">
                     <Shield className="w-3.5 h-3.5 text-volt" />
-                    Zero-PII Certified: Zero raw resume paragraphs or candidate identity sent.
+                    It holds no resume text, name or contact details.
                   </span>
                   <button
                     type="submit"

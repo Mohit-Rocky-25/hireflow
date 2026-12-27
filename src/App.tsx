@@ -71,18 +71,18 @@ import { OfflineIndicator } from './components/common/OfflineIndicator';
 import { ErrorState } from './components/ui/Components';
 
 const ROUTE_TITLES: Record<string, string> = {
-  '/': 'HireFlow — Free Candidate-Side Career Toolkit',
-  '/demo': 'TalentLens — Role Benchmark & Fit Evaluation | HireFlow',
-  '/tools': 'Central Tools Hub | HireFlow',
+  '/': 'HireFlow: free resume checker and career tools for Indian engineers',
+  '/demo': 'TalentLens: see where your resume fits | HireFlow',
+  '/tools': 'All tools | HireFlow',
   '/you': 'You | HireFlow',
   '/privacy': 'Privacy Policy | HireFlow',
   '/terms': 'Terms of Use | HireFlow',
-  '/tools/resume-checker': 'ATS Resume Roaster — 5-Pillar Evaluation | HireFlow',
-  '/tools/build-briefs': 'Build Briefs — Evidence-Backed Project Catalogue | HireFlow',
-  '/tools/build-briefs/method': 'How We Build and Check Project Briefs | HireFlow',
-  '/tools/career-path': 'Career Trajectory — Career Ladder Simulator | HireFlow',
+  '/tools/resume-checker': 'Resume checker: your resume against a job post | HireFlow',
+  '/tools/build-briefs': 'Project ideas with steps | HireFlow',
+  '/tools/build-briefs/method': 'How project briefs are made | HireFlow',
+  '/tools/career-path': 'Career path | HireFlow',
   '/tools/career-path/dream-job-roadmap': 'Dream Job Roadmap | HireFlow',
-  '/tools/career-path/company-levels': 'Company Engineering Levels & Ladders | HireFlow',
+  '/tools/career-path/company-levels': 'Company levels | HireFlow',
   '/tools/career-path/role-ladders': 'Role Ladders | HireFlow',
   '/tools/career-path/company-ladders': 'Compare Company Ladders | HireFlow',
   '/tools/career-path/my-trajectory': 'My Career Trajectory | HireFlow',
@@ -90,13 +90,13 @@ const ROUTE_TITLES: Record<string, string> = {
   '/tools/offer-calculator/rules': 'Tax and Pay Rules Used | HireFlow',
   '/tools/cgpa-calculator': 'CGPA Calculator | HireFlow',
   '/tools/career-path/switch-paths': 'Switch Paths Between Roles | HireFlow',
-  '/tools/credential-engine': 'Credential & Opportunity Engine | HireFlow',
-  '/data': 'Data Management & Zero-Egress Privacy | HireFlow',
-  '/history': 'Scan History & Audit Log | HireFlow',
-  '/jd-library': 'Saved Job Descriptions | HireFlow',
-  '/methodology': 'Scoring Spec & Methodology | HireFlow',
-  '/login': 'Candidate Sign In | HireFlow',
-  '/register': 'Candidate Account Registration | HireFlow',
+  '/tools/credential-engine': 'Certificates and programs | HireFlow',
+  '/data': 'Your data | HireFlow',
+  '/history': 'Your scans | HireFlow',
+  '/jd-library': 'Saved job posts | HireFlow',
+  '/methodology': 'How scoring works | HireFlow',
+  '/login': 'Sign in | HireFlow',
+  '/register': 'Try the demo | HireFlow',
 };
 
 function RouteChangeHandler() {
@@ -106,9 +106,9 @@ function RouteChangeHandler() {
     if (exact) {
       document.title = exact;
     } else if (location.pathname.startsWith('/demo/company/')) {
-      document.title = 'Company Roles & Eligibility Calibration | HireFlow';
+      document.title = 'Company roles | HireFlow';
     } else {
-      document.title = 'HireFlow — Candidate Career Decision Suite';
+      document.title = 'HireFlow';
     }
 
     const targetHeading = document.querySelector('h1') as HTMLElement | null;

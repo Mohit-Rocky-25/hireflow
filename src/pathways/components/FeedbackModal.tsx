@@ -60,7 +60,7 @@ export const FeedbackModal: React.FC<FeedbackModalProps> = ({
         <div className="flex items-center justify-between pb-3 border-b border-charcoal">
           <div>
             <h3 className="text-base font-semibold text-white">Report an Error or Data Update</h3>
-            <p className="text-xs text-silver font-mono mt-0.5">100% Client-Side. No telemetry transmitted.</p>
+            <p className="text-xs text-silver font-mono mt-0.5">Nothing is sent from this window by itself.</p>
           </div>
           <button
             type="button"

@@ -11,6 +11,7 @@ import { EVERYDAY_NAMES } from '../../../config/everydayNames';
 import { PROFESSIONAL_SKILL_IDS } from '../knowledge/taxonomy/professionalSkills';
 import { VERSIONED_NAMES } from '../knowledge/taxonomy/csSkillNames';
 import { PRACTICE_PHRASES } from '../../../config/practicePhrases';
+import { usedTogether } from '../../../config/slashTogether';
 import { SOFTWARE_ASKED, SOFTWARE_TOLD } from '../../../config/softwarePhrases';
 import { ENGINEERING_PHRASES, TOLD_ON_RESUMES } from '../../../config/engineeringPhrases';
 
@@ -715,7 +716,9 @@ export function groupMentionsByDisjunction(clause: string, allMentions: SkillMen
     const isOr = OR_GAP.test(gapNorm);
     const isAnd = /^(?:,\s*)?(?:and|&|as\s+well\s+as|plus)$/.test(gapNorm);
     const isComma = gapNorm === ',' || gapNorm === '';
-    if (isOr || isAnd || isComma) {
+    // "HTML/CSS/JavaScript": three things used together, so three asks, unless the post says "any of".
+    const beside = gapNorm === '/' && usedTogether(prev.skill.id, cur.skill.id) && !anyOfIntro.test(clause.slice(Math.max(0, run[0].start - 30), run[0].start));
+    if (!beside && (isOr || isAnd || isComma)) {
       run.push(cur);
       if (gapNorm === '/') slashAfter.add(prev);
       // A forgotten comma ("jQuery JSP/Servlets") must not turn the whole list into one either/or.

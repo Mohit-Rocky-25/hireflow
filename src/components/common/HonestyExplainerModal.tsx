@@ -91,7 +91,7 @@ export const HonestyExplainerModal: React.FC<Props> = ({
               <ul className="space-y-2 text-xs text-foreground">
                 <li className="flex items-start gap-2">
                   <span className="text-success-text mt-0.5">•</span>
-                  <span><strong>A heuristic simulation</strong> comparing extracted keywords and phrases between your resume and the provided job description.</span>
+                  <span><strong>An estimate</strong> made by comparing the skills a job post names with the lines of your resume.</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-success-text mt-0.5">•</span>
@@ -120,7 +120,7 @@ export const HonestyExplainerModal: React.FC<Props> = ({
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-danger-text mt-0.5">•</span>
-                  <span><strong>No layout vision:</strong> Text extraction cannot detect complex PDF bounding boxes or multi-column visual overlap. Always check your PDF manually.</span>
+                  <span><strong>No layout vision:</strong> HireFlow reads the text of a PDF, not how it looks. Always open your PDF and check it yourself.</span>
                 </li>
               </ul>
             </div>

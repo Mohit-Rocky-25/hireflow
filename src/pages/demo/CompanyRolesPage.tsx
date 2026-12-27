@@ -476,7 +476,7 @@ export function CompanyRolesPage() {
             {[
               { n: 1, label: '1. Your Resume', to: '/demo' },
               { n: 2, label: '2. Company & Role', onClick: handleBackToRoles },
-              { n: 3, label: '3. Readiness Calibration', disabled: !result },
+              { n: 3, label: '3. Your result', disabled: !result },
             ].map((s) => (
               <React.Fragment key={s.n}>
                 {s.n === 1 ? (
@@ -848,8 +848,8 @@ export function CompanyRolesPage() {
             {
               tag: 'Scoring',
               value: 'Local',
-              label: 'Deterministic Scoring',
-              sub: 'Rule-based scoring with no ML randomness — same input always yields the same score',
+              label: 'Same result every time',
+              sub: 'The score comes from fixed rules, so the same resume and role always give the same score',
             },
           ].map((s) => (
             <div
@@ -880,7 +880,7 @@ export function CompanyRolesPage() {
             </span>
           </div>
           <div className="flex items-center gap-3 flex-shrink-0">
-            <span className="text-silver/60">Nominative Fair Use • Non-Affiliated</span>
+            <span className="text-silver/60">Not affiliated with these companies</span>
             <DataProvenanceModal
               triggerButtonText="Data Sources & Disclosures"
               triggerButtonClassName="px-3 py-1.5 bg-black border border-charcoal hover:border-white/50 rounded text-xs font-bold uppercase tracking-[1px] !text-white hover:text-white transition-colors cursor-pointer"

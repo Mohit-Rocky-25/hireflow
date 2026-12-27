@@ -261,7 +261,7 @@ export const FRONTEND_WEB: TaxonomySkill[] = [
     id: 'threejs',
     canonical: 'Three.js / WebGL',
     category: 'frontend',
-    aliases: ['Three.js', 'ThreeJS', 'WebGL', '3D Web'],
+    aliases: ['Three.js', 'ThreeJS', 'WebGL'],
     weight: 3,
   },
   {

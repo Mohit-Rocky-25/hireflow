@@ -4,7 +4,6 @@
 // Private `user-documents` Storage, and one-time authorized legacy browser import.
 // ============================================================
 
-import { useIsPhone } from '../../features/mobile/useIsPhone';
 import React, { useEffect, useState } from 'react';
 import { PhoneHead } from '../../features/mobile/PhoneHead';
 import { PublicNavbar } from '../../components/common/PublicNavbar';
@@ -52,7 +51,6 @@ function formatBytes(bytes: number): string {
 }
 
 export function YourDataPage() {
-  const isPhone = useIsPhone();
   const { status, userId, displayName, email, provider, isDemo } = useAuthStore();
   const { phase, lastSyncedAt, error: cloudError } = useCloudSyncStore();
   const documents = useCloudDocumentsStore((s) => s.documents);
@@ -142,7 +140,7 @@ export function YourDataPage() {
         await hydrateUserFromCloud(userId, { displayName, email });
         await refreshLegacyInspection();
         setLegacyImportMessage(
-          `Imported ${result.importedCounts.savedJds} saved JDs, ${result.importedCounts.audits} audits, ${result.importedCounts.workspaces} workspaces, and ${result.importedCounts.watchlistTargets} targets into Supabase Postgres.`
+          `Imported ${result.importedCounts.savedJds} saved job posts, ${result.importedCounts.audits} scans, ${result.importedCounts.workspaces} resumes, and ${result.importedCounts.watchlistTargets} targets into Supabase Postgres.`
         );
         toast('success', 'Legacy browser records safely imported into your cloud account.');
       }
@@ -209,10 +207,10 @@ export function YourDataPage() {
       <header className="max-md:hidden max-w-5xl mx-auto px-4 pt-6 pb-4">
         <h1 className="text-2xl font-mono font-bold tracking-tight text-white flex items-center gap-2 uppercase">
           <Database className="h-6 w-6 text-volt" />
-          <span>Your Data &amp; Cloud Storage</span>
+          <span>Your data</span>
         </h1>
         <p className="mt-1 text-sm font-mono text-silver">
-          Supabase Postgres &amp; Private Storage management, one-time legacy browser importer, and full account erasure.
+          See what is saved, export it, or delete all of it.
         </p>
       </header>
 
@@ -224,15 +222,13 @@ export function YourDataPage() {
               <div className="flex items-center gap-2">
                 <Cloud className="h-5 w-5 text-volt" />
                 <h2 className="text-sm font-mono font-bold uppercase tracking-wider text-white">
-                  {isSignedIn ? 'Authenticated Cloud Account' : isPhone ? 'Not signed in' : 'Guest Session (Transient In-Memory)'}
+                  {isSignedIn ? 'Your account' : 'Not signed in'}
                 </h2>
               </div>
               <p className="text-xs font-mono text-silver">
                 {isSignedIn
-                  ? `Signed in as ${email || displayName || userId} (${provider?.toUpperCase() || 'GOOGLE'}). Protected by Supabase RLS.`
-                  : isPhone
-                    ? 'Your work is cleared when you close or reload the page. Sign in to keep it.'
-                    : 'Zero durable browser storage is written in Guest mode. Sign in with Google to save work permanently in Postgres.'}
+                  ? `Signed in as ${email || displayName || userId} (${provider?.toUpperCase() || 'GOOGLE'}). Only you can see what is saved here.`
+                  : 'Your work is cleared when you close or reload the page. Sign in to keep it.'}
               </p>
             </div>
             <div className="flex items-center gap-2">
@@ -241,8 +237,8 @@ export function YourDataPage() {
                   {phase === 'hydrating'
                     ? 'Syncing...'
                     : phase === 'error'
-                    ? 'Cloud Error'
-                    : 'Cloud Connected'}
+                    ? 'Could not sync'
+                    : 'Saved to your account'}
                 </Tag>
               ) : (
                 <SignInButton returnTo="/data" />
@@ -260,23 +256,23 @@ export function YourDataPage() {
           {/* Live Data Inventory */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono">
             <div className="p-3 rounded bg-black border border-charcoal">
-              <div className="text-silver">Workspaces / Versions</div>
+              <div className="text-silver">Resumes / versions</div>
               <div className="text-lg font-bold text-white mt-0.5">
                 {Object.keys(workspaces).length} / {Object.keys(versions).length}
               </div>
             </div>
             <div className="p-3 rounded bg-black border border-charcoal">
-              <div className="text-silver">ATS Audits</div>
+              <div className="text-silver">Scans</div>
               <div className="text-lg font-bold text-white mt-0.5">{Object.keys(audits).length}</div>
             </div>
             <div className="p-3 rounded bg-black border border-charcoal">
-              <div className="text-silver">Saved JDs &amp; Targets</div>
+              <div className="text-silver">Saved job posts / targets</div>
               <div className="text-lg font-bold text-white mt-0.5">
                 {savedJds.length} / {Object.keys(watchlist).length}
               </div>
             </div>
             <div className="p-3 rounded bg-black border border-charcoal">
-              <div className="text-silver">Private Files</div>
+              <div className="text-silver">Files</div>
               <div className="text-lg font-bold text-white mt-0.5">{documents.length}</div>
             </div>
           </div>
@@ -294,7 +290,7 @@ export function YourDataPage() {
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 hover:bg-hover-gray text-xs font-mono font-bold uppercase tracking-wider disabled:opacity-50 cursor-pointer"
                 >
                   <RefreshCw className={`h-3.5 w-3.5 ${isResyncing ? 'animate-spin' : ''}`} />
-                  <span>{isResyncing ? 'Syncing...' : 'Refresh from Cloud'}</span>
+                  <span>{isResyncing ? 'Syncing...' : 'Refresh'}</span>
                 </button>
               )}
               <button
@@ -303,7 +299,7 @@ export function YourDataPage() {
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-elevated hover:bg-hover-gray border border-charcoal text-xs font-mono font-bold uppercase tracking-wider text-foreground cursor-pointer"
               >
                 <Download className="h-3.5 w-3.5 text-volt" />
-                <span>Export Session JSON</span>
+                <span>Export my data</span>
               </button>
             </div>
           </div>
@@ -315,20 +311,20 @@ export function YourDataPage() {
             <ShieldCheck className="h-5 w-5 text-volt" />
             <div>
               <h2 className="text-sm font-mono font-bold uppercase tracking-wider text-white">
-                Private Cloud Documents (`user-documents`)
+                Your files
               </h2>
               <p className="text-[11px] font-mono text-silver">
-                Original uploaded PDF/DOCX files and generated exports are stored in a private per-user bucket with signed temporary URLs only.
+                The resumes you uploaded and the reports you saved. Only you can open them.
               </p>
             </div>
           </div>
 
           {!isSignedIn ? (
             <p className="text-xs font-mono text-silver">
-              Sign in with Google to archive or download original files in private Supabase Storage.
+              Sign in to keep your files here and download them again.
             </p>
           ) : documents.length === 0 ? (
-            <p className="text-xs font-mono text-silver">No private files stored in your cloud bucket yet.</p>
+            <p className="text-xs font-mono text-silver">No files saved yet.</p>
           ) : (
             <div className="space-y-2">
               {documents.map((doc) => (
@@ -352,7 +348,7 @@ export function YourDataPage() {
                       className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-elevated border border-charcoal text-foreground hover:border-volt cursor-pointer"
                     >
                       <ExternalLink className="h-3 w-3" />
-                      <span>Signed Download</span>
+                      <span>Download</span>
                     </button>
                     <button
                       type="button"
@@ -376,10 +372,10 @@ export function YourDataPage() {
               <Upload className="h-5 w-5 text-volt" />
               <div>
                 <h2 className="text-sm font-mono font-bold uppercase tracking-wider text-white">
-                  One-Time Legacy Browser Data Importer
+                  Bring over older saved work
                 </h2>
                 <p className="text-[11px] font-mono text-silver">
-                  Reads older HireFlow data stored in this browser before cloud migration and uploads it into your Supabase account on explicit approval.
+                  If you used HireFlow in this browser before accounts existed, move that work into your account.
                 </p>
               </div>
             </div>
@@ -388,12 +384,12 @@ export function YourDataPage() {
 
           {!legacyPreview?.hasLegacyData ? (
             <p className="text-xs font-mono text-silver">
-              No legacy browser-stored HireFlow records detected on this device.
+              Nothing older was found in this browser.
             </p>
           ) : (
             <div className="space-y-3 text-xs font-mono">
               <div className="p-3 rounded bg-black border border-charcoal text-foreground">
-                Detected legacy items: {legacyPreview.counts.workspaces} workspaces, {legacyPreview.counts.audits} audits, {legacyPreview.counts.savedJds} saved JDs, {legacyPreview.counts.watchlistTargets} targets, {legacyPreview.counts.planItems} plan items.
+                Found: {legacyPreview.counts.workspaces} resumes, {legacyPreview.counts.audits} scans, {legacyPreview.counts.savedJds} saved job posts, {legacyPreview.counts.watchlistTargets} targets, {legacyPreview.counts.planItems} plan items.
               </div>
               <button
                 type="button"
@@ -404,10 +400,10 @@ export function YourDataPage() {
                 <Upload className="h-4 w-4" />
                 <span>
                   {isImportingLegacy
-                    ? 'Importing into Postgres...'
+                    ? 'Moving...'
                     : isSignedIn
-                    ? 'Import Legacy Data into My Cloud Account'
-                    : 'Sign in with Google above to Import'}
+                    ? 'Move it into my account'
+                    : 'Sign in above first'}
                 </span>
               </button>
             </div>
@@ -426,13 +422,13 @@ export function YourDataPage() {
             <div className="flex items-center gap-2">
               <Trash2 className="h-5 w-5 text-danger-text" />
               <h2 className="text-base font-mono font-semibold text-white uppercase tracking-tight">
-                {isSignedIn ? 'Delete All Cloud & Session Data' : 'Clear Session & Legacy Browser Keys'}
+                {isSignedIn ? 'Delete everything' : 'Clear this browser'}
               </h2>
             </div>
             <p className="mt-1 text-xs font-mono text-danger-text/80 leading-relaxed">
               {isSignedIn
-                ? 'Permanently erases every Postgres table row (`erase_my_data`) and private Storage object belonging to your Supabase account.'
-                : 'Clears all in-memory guest state and removes any leftover pre-migration HireFlow browser storage keys.'}
+                ? 'Deletes every scan, saved item and file in your account. This cannot be undone.'
+                : 'Removes everything HireFlow keeps in this browser.'}
             </p>
           </div>
 

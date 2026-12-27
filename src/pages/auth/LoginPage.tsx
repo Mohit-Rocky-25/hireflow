@@ -155,7 +155,7 @@ export function LoginPage({ initialMode }: { initialMode?: 'signin' | 'signup' }
               {mode === 'signin' ? 'Sign in to your account' : 'Create your cloud account'}
             </h1>
             <p className="text-xs text-silver mt-1 leading-relaxed">
-              <span className="max-md:hidden">Sign in with Google via Supabase Auth to store resumes, audits, and documents privately in Postgres &amp; Storage.</span>
+              <span className="max-md:hidden">Sign in with Google to check your resume and keep your scans in a private account.</span>
               <span className="md:hidden">Your scans, resumes and plan, saved privately to your own account.</span>
             </p>
           </div>
@@ -197,7 +197,7 @@ export function LoginPage({ initialMode }: { initialMode?: 'signin' | 'signup' }
 
           <div className="flex items-center gap-3 my-2">
             <div className="flex-1 h-px bg-white/10" />
-            <span className="text-[11px] uppercase tracking-wider text-silver font-medium">or email via Supabase</span>
+            <span className="text-[11px] uppercase tracking-wider text-silver font-medium">or use email</span>
             <div className="flex-1 h-px bg-white/10" />
           </div>
 
@@ -307,7 +307,7 @@ export function LoginPage({ initialMode }: { initialMode?: 'signin' | 'signup' }
             </button>
             <div className="flex items-center gap-1.5 text-[11px] text-silver justify-center">
               <ShieldCheck className="w-3.5 h-3.5 text-silver" />
-              <span>Supabase RLS Enforced &bull; Private Document Storage</span>
+              <span>Only you can see your saved work</span>
             </div>
           </div>
         </div>

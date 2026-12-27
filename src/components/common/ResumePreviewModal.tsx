@@ -180,7 +180,7 @@ export function ResumePreviewModal({
                 <span>·</span>
                 <span>~{readingTime} min read</span>
                 <span>·</span>
-                <span className="text-volt">100% Client-Side Privacy (Zero Egress)</span>
+                <span className="text-volt">Read in your browser</span>
               </div>
 
               <div className="relative min-w-[200px] sm:min-w-[240px]">

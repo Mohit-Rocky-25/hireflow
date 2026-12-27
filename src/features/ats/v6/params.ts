@@ -66,7 +66,7 @@ export interface V6Params {
 }
 
 export const V6_PARAMS: Readonly<V6Params> = Object.freeze({
-  modelVersion: '6.2.0-start',
+  modelVersion: '6.3.0-start',
   calibrated: false,
   thetaProject: 0.75,
   thetaProjectThin: 0.6,

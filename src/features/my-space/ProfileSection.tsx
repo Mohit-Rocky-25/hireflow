@@ -65,7 +65,7 @@ export const ProfileSection: React.FC<{ authOverride?: { status?: string; isDemo
   };
 
   const syncStatusDescription = isCloudSignedIn
-    ? 'Synced to your Supabase Cloud account. Evaluations, targets, and plan items follow you across devices.'
+    ? 'Saved to your account. Your scans, targets and plan are there on every device you sign in on.'
     : isDemo
     ? 'Demo Mode active (session memory only). Preloaded records are labelled Sample / Demo and do not sync permanently to cloud storage.'
     : 'Running in transient Guest memory. Sign in with Google to save your work privately in the cloud.';

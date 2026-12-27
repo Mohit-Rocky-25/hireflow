@@ -207,7 +207,7 @@ export function FresherProgramCard({
             {analyzing ? (
               <>
                 <span className="inline-block w-3.5 h-3.5 border-2 border-black group-hover:border-white border-t-transparent rounded-full animate-spin" />
-                <span className="!text-white font-black">Calibrating...</span>
+                <span className="!text-white font-black">Working it out...</span>
               </>
             ) : (
               <span className="!text-white font-black">Analyse My Fit</span>

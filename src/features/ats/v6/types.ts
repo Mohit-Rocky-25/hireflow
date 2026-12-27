@@ -50,6 +50,8 @@ export interface RequirementRow {
   /** The kind of experience the quoted line belongs to, and the most credit it can earn (config/experienceRules.ts). */
   experience?: import('../../../config/experienceRules').ExperienceType;
   creditCap?: number;
+  /** The quoted line names the skill and not what the person did with it ("Involved in …"). */
+  nearWork?: boolean;
   /** Verbatim resume line backing the level; null when missing. */
   resumeQuote: string | null;
   source: 'rules' | 'ai_verified';

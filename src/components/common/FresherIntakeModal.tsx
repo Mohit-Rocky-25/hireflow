@@ -71,7 +71,7 @@ export function FresherIntakeModal({ isOpen, onClose, onSave }: FresherIntakeMod
             </div>
             <div>
               <h2 className="text-base font-bold text-text">Campus & Fresher Profile</h2>
-              <p className="text-xs text-text-muted">Optional local intake to calibrate eligibility and expectations</p>
+              <p className="text-xs text-text-muted">Optional. Helps show the cut-offs that apply to you</p>
             </div>
           </div>
           <DialogNav onClose={onClose} closeLabel="Close" />
@@ -185,7 +185,7 @@ export function FresherIntakeModal({ isOpen, onClose, onSave }: FresherIntakeMod
 
           <p className="text-[11px] text-text-muted leading-relaxed bg-surface-2/40 p-2.5 rounded-xl border border-border">
             <ShieldCheck className="w-3.5 h-3.5 text-accent inline mr-1 align-sub" aria-hidden="true" />
-            <strong>Zero-Egress Privacy:</strong> This profile is saved strictly on your local browser. It is used only to show published cutoffs and remove irrelevant experience requirements.
+            <strong>Private:</strong> this stays in your browser. It is used only to show published cut-offs and hide experience asks that do not apply to you.
           </p>
 
           {/* Footer Buttons */}

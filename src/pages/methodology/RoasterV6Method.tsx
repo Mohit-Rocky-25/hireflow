@@ -114,7 +114,7 @@ export function RoasterV6Method() {
             : `The values above (project ${p.thetaProjectThin} to ${p.thetaProjectDeep}, listed ${p.thetaListed}, Preferred ${p.wPreferred}, Duties ${p.wDuties}, grade cut-offs ${p.cutA}/${p.cutB}/${p.cutC}) are starting values. They will be fitted to decisions by human screeners on a labelled set of resume and job pairs; until then every report is marked provisional.`}
         </p>
         <p className="text-[11px] text-silver">
-          Scans saved before 11 Dec 2026 keep the V5 score they were given. TalentLens still uses the V5 pillar specification described below.
+          TalentLens scores a role with these same rules. Scans saved before 11 Dec 2026 keep the older score they were given.
         </p>
       </div>
     </section>

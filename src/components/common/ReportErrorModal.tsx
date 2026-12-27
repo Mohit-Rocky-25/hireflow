@@ -135,7 +135,7 @@ export function ReportErrorModal({
 
                 <div className="text-[11px] text-silver font-mono bg-black p-2.5 rounded border border-charcoal flex items-center gap-1.5">
                   <ShieldCheck className="w-3.5 h-3.5 text-accent shrink-0" aria-hidden="true" />
-                  <span>Zero-egress privacy guarantee: Report is persisted only into your local audit store.</span>
+                  <span>For now this note is saved only in your browser; it is not sent to HireFlow.</span>
                 </div>
 
                 <div className="flex items-center justify-end gap-3 pt-2">

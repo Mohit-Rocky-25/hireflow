@@ -221,7 +221,7 @@ export function MatchingDemo() {
           {[
             { n: 1, label: "Your Resume" },
             { n: 2, label: "Company & Role" },
-            { n: 3, label: "Readiness Calibration" }
+            { n: 3, label: "Your result" }
           ].map((s, i) => (
             <div key={s.n} className="flex items-center min-w-0">
               <button
@@ -832,8 +832,8 @@ Include:
             {
               tag: "Scoring",
               value: "Local",
-              label: "Deterministic Scoring",
-              sub: "Rule-based scoring with no ML randomness — same input always yields the same score",
+              label: "Same result every time",
+              sub: "The score comes from fixed rules, so the same resume and role always give the same score",
             },
           ].map(s => (
             <div
@@ -863,7 +863,7 @@ Include:
             </span>
           </div>
           <div className="flex items-center gap-3 flex-shrink-0">
-            <span className="text-silver/60">Nominative Fair Use | Non-Affiliated</span>
+            <span className="text-silver/60">Not affiliated with these companies</span>
             <DataProvenanceModal
               triggerButtonText="Data Sources & Disclosures"
               triggerButtonClassName="px-3 py-1.5 bg-black border border-charcoal hover:border-white/50 rounded text-xs font-bold uppercase tracking-[1px] !text-white hover:text-white transition-colors cursor-pointer"

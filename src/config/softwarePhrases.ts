@@ -21,7 +21,7 @@ export const SOFTWARE_ASKED: ReadonlyArray<Phrase> = [
   p('enterprise_storage', String.raw`\b(?:backups?\s+(?:and|with|or)\s+(?:a\s+)?(?:tested\s+)?(?:restores?|recovery)|backup\s+tools?|(?:tested|test\s+a)\s+restore|(?:PC\s+and\s+)?server\s+care,?\s+backup)\b`),
   p('oracle_db', String.raw`\bOracle\b(?=\s+(?:or|and|,)\s*(?:PostgreSQL|MySQL|SQL\s+Server)|\s+(?:DBA|administration|database))`),
   p('data_visualization_py', String.raw`\b(?:clear\s+charts|matplotlib|seaborn|plotly)\b`),
-  p('time_series', String.raw`\b(?:(?:demand|sales|stock)\s+forecasting|time\s+series)\b`),
+  p('time_series', String.raw`\b(?:(?:demand|sales|stock)\s+forecasting|time\s+series(?!\s+(?:database|db|store)))\b`),
   p('vector_databases', String.raw`\bvector\s+(?:search|stores?|databases?)\b`),
   p('jwt_auth', String.raw`\b(?:login\s+and\s+access\s+rules|authentication\s+and\s+authori[sz]ation)\b`),
   p('unit_testing', String.raw`(?<=,\s(?:and\s)?)(?:unit\s+)?tests(?=\s*(?:\.|,|$))|\b(?:widget|unit|XCTest|automated)\s+tests\b`),
@@ -57,6 +57,8 @@ const LORA = { id: 'llm_finetuning', re: /\bQ?LoRA\b(?!WAN)(?=[^\n]*\b(?:tun\w+|
 
 export const SOFTWARE_TOLD: ReadonlyArray<Phrase> = [
   LORA,
+  // "IaC with TF modules", "helm, tf, aws". TF beside Keras is TensorFlow, so the words around it decide.
+  p('terraform', String.raw`\bTF\s+(?:modules?|state|plans?|scripts?|configs?)\b|\b(?:IaC|infrastructure\s+as\s+code)\s+(?:with|using|in)\s+TF\b|(?<=\b(?:helm|ansible|k8s|kubernetes|aws|azure|gcp),\s*)TF\b|\bTF(?=,\s*(?:helm|ansible|k8s|kubernetes|aws|azure|gcp)\b)`),
   // "Cleaned 18 months of sales records": data cleaning, named by its verb.
   p('data_quality', String.raw`\bclean(?:ed|ing|s)?\s+(?:up\s+)?(?:[\w.,()-]+\s+){0,6}(?:data|datasets?|records|rows|entries|logs)\b|\bdata\s+clean(?:ed|ing|up)\b`),
   p('infra_monitoring', String.raw`\bmails?\s+(?:me\s+|us\s+)?free\s+disk\s+space\b|\bdisk\s+(?:space\s+)?alerts?\b`),

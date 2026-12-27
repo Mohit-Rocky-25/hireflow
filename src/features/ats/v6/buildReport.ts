@@ -18,14 +18,15 @@ import { SKILL_CARDS } from '../knowledge/cards';
 import { stepLevel } from './levels';
 import { addedLines, withConfirmed, withoutRemoved, type ConfirmedAsk } from './confirmBox';
 import { isBusinessWord, isCsPost, isCsSkill, isPackageJob } from './csPost';
-import { readOnPost, titleAsk, wideCsNames, withAskedNames } from './askedNames';
+import { scanSkillMentions } from '../engine/jdSpecification';
+import { readOnPost, titleAsk, wideCsNames, withAskedNames, isAskedName } from './askedNames';
 import { employerNamesIn, findUnrecognizedTerms, uncheckedAsks, unreadRequiredItems, unreadShare, type UnrecognizedTerm } from './unrecognized';
 import { skillLine } from './skillLine';
 import { renamed } from './postNames';
 import { rewriteWeakLines } from './rewrites';
 import { firstLook } from './firstLook';
 import { readPostTerms } from './postTerms';
-import { workBullets, aboutPerson, headingsOf } from './bulletProof';
+import { workBullets, aboutPerson, headingsOf, onlyNearWork } from './bulletProof';
 import { kindOfSection, projectTexts, readResumeLines } from './lineContext';
 import { qualityChecks, qualityScore } from './quality';
 import { readableSections } from './spelling';
@@ -34,7 +35,7 @@ import { applyCsAiReading } from './csAi';
 import { openQuestions, settleAnswers, type UseAnswers } from './questions';
 import { copiedResumeLines, withoutCopiedEvidence } from './copiedLines';
 import { quoteAppearsIn, type AiExtraction } from '../../../lib/ai/extractionContract';
-import { COURSE_AS_PROJECT_DEPTH, PROOF_CREDIT, SMALL_GAP_YEARS, type ExperienceType } from '../../../config/experienceRules';
+import { COURSE_AS_PROJECT_DEPTH, NEAR_WORK_CREDIT, PROOF_CREDIT, SMALL_GAP_YEARS, type ExperienceType } from '../../../config/experienceRules';
 import type { FixFirstItemV6, QualityCheck, RequirementRow, RoasterReportV6, ScoredTag } from './types';
 
 export interface BuildReportInput {
@@ -84,6 +85,14 @@ export function guidanceFromGrade(
   return 'Significant gaps to address';
 }
 
+/** Every word of the shorter one is in the longer one: "Site supervision" and "site supervision work". */
+function sameWords(a: string, b: string): boolean {
+  const of = (t: string) => new Set((t.toLowerCase().match(/[a-z+#.]{3,}/g) ?? []).map((w) => w.slice(0, 6)));
+  const [x, y] = [of(a), of(b)];
+  const [small, big] = x.size <= y.size ? [x, y] : [y, x];
+  return small.size > 0 && [...small].every((w) => big.has(w));
+}
+
 const MAX_FIX_FIRST = 3;
 const names = (rows: Array<{ label: string }>) => (rows.length > 1 ? `${rows.slice(0, -1).map((r) => r.label).join(', ')} and ${rows[rows.length - 1].label}` : rows[0]?.label ?? '');
 
@@ -121,6 +130,9 @@ export function orderFixFirst(
   const plainListed = listedOnly.filter(generic);
   if (plainListed.length === 1) add({ rule: 'use_it', text: `Add a bullet that uses ${plainListed[0].label}.`, rowId: plainListed[0].id });
   else if (plainListed.length > 1) add({ rule: 'use_it', text: `Add a work or project bullet that uses each of these: ${names(plainListed)}.`, rowId: plainListed[0].id });
+  // 3a. Required items on a line that never says what the person did.
+  const near = required.filter((r) => r.nearWork);
+  if (near.length > 0) add({ rule: 'use_it', text: `Your line about ${names(near)} does not say what you did. Start it with your own part and ${near.length === 1 ? 'it counts' : 'they count'} in full.`, rowId: near[0].id });
   // 3b. Required items still being learned: one small project turns them into proof.
   const learningNow = required.filter((r) => r.level === 'learning');
   if (learningNow.length > 0) add({ rule: 'build_it', text: `You are learning ${names(learningNow)}. Finish one small project that uses ${learningNow.length === 1 ? 'it' : 'them'} and add that line.`, rowId: learningNow[0].id });
@@ -193,6 +205,7 @@ export function withholdReason(x: {
   aiReadBoth?: boolean;
   /** A CS post and a resume that each name enough CS skills: names are all this reading needs. */
   namedBoth?: boolean;
+  computerScience?: boolean;
   /** Mostly non-technical requirements, and few of them found by name. */
   namesOnlyMiss?: boolean;
   /** Short Required lines the rules could not read. */
@@ -203,7 +216,7 @@ export function withholdReason(x: {
   /** Required lines that name something HireFlow does not know. */
   unreadRequired?: string[];
 }): string | null {
-  if (x.domainTier === 'unsupported' && x.requiredRowCount < 3) {
+  if (x.domainTier === 'unsupported' && !x.computerScience && x.requiredRowCount < 3) {
     return x.rowCount === 0
       ? 'Not scored: HireFlow does not yet model this kind of job, and it found no skills in this post that it can score.'
       : 'Not scored: HireFlow does not yet model this kind of job, and the few skills it found are not enough for a fair score.';
@@ -232,7 +245,7 @@ export function withholdReason(x: {
   }
   // A grade built from "Excel" alone would mislead someone applying for an HR job.
   const unread = x.unreadRequired ?? [];
-  if (unread.length >= 2 && x.requiredRowCount < 3 && unread.length >= x.requiredRowCount) {
+  if (unread.length >= 2 && x.requiredRowCount < 3 && (x.scoredRowCount ?? 0) < FEW_ROWS && unread.length >= x.requiredRowCount) {
     return `Not scored: HireFlow does not know most of what this post requires yet (${unread.slice(0, 5).join(', ')}), so a score would cover only the smaller part it can read.`;
   }
   if (x.unknownRequired.length >= 3 && x.unknownRequired.length > x.requiredRowCount) {
@@ -256,12 +269,17 @@ function summaryLine(rows: RequirementRow[]): string {
 function markExperience(rows: RequirementRow[], typeOfLine: ReadonlyMap<string, ExperienceType>, fresherRole: boolean): void {
   for (const r of rows) {
     if (!r.resumeQuote || (r.level !== 'work' && r.level !== 'project')) continue;
+    if (onlyNearWork(r.resumeQuote)) {
+      r.nearWork = true;
+      r.creditCap = NEAR_WORK_CREDIT;
+      r.fix ??= `This line names ${r.label} and not what you did with it, so it earns part of the points. Start it with what you did yourself.`;
+    }
     const type = typeOfLine.get(r.resumeQuote);
     if (!type || type === 'job') continue;
     if (type === 'course' && r.level === 'project' && (r.projectDepth ?? 0) >= COURSE_AS_PROJECT_DEPTH) continue;
     r.experience = type;
     const cap = PROOF_CREDIT[type][fresherRole ? 'fresherRole' : 'otherRole'];
-    if (cap < 1) r.creditCap = cap;
+    if (cap < 1) r.creditCap = Math.min(cap, r.creditCap ?? 1);
   }
 }
 
@@ -322,8 +340,13 @@ export function buildRoasterReportV6(given: BuildReportInput): RoasterReportV6 {
   // "2+ years of experience in site supervision" is answered by those years, so it is not asked a second time as a skill.
   const { ask } = yearsReading;
   const jobTitle = input.jdText.split(/\r?\n/).find((l) => l.trim()) ?? '';
-  const rows = ask?.field && workedIn(ask.field, experience.entries, jobTitle)
-    ? settled.filter((r) => !((r.level === 'missing' || r.level === 'listed') && r.jdQuote.includes(ask.quote.slice(0, 80))))
+  // Only the field itself is answered by its years. "3+ years in Java, Spring Boot and Kafka" asks for three named skills,
+  // and years at work say nothing about any of them (27 Dec 2026: every missing one on such a line used to vanish).
+  // "Industrial automation" is read as one skill with another label; a list of names is no field.
+  const inField = ask?.field ? [...new Set(scanSkillMentions(ask.field).map((m) => m.skill.id))] : [];
+  const isTheField = (r: RequirementRow) => !r.skillIds.some(isCsSkill) && !r.skillIds.some(isAskedName) && (sameWords(r.label, ask!.field!) || (inField.length === 1 && r.skillIds.includes(inField[0])));
+  const rows = ask?.field && !computerScience && workedIn(ask.field, experience.entries, jobTitle)
+    ? settled.filter((r) => !((r.level === 'missing' || r.level === 'listed') && r.jdQuote.includes(ask.quote.slice(0, 80)) && isTheField(r)))
     : settled;
   markExperience(rows, experience.typeOfLine, fresherRole);
   const years = measureYears(experience.entries, yearsReading, input.resumeText);
@@ -425,6 +448,7 @@ export function buildRoasterReportV6(given: BuildReportInput): RoasterReportV6 {
     scoredRowCount: scoredRows.length,
     postWords: input.jdText.split(/\s+/).filter(Boolean).length,
     namedBoth: computerScience && requiredRowCount >= MIN_QUOTED_REQUIRED && [...mentionIndex.keys()].filter(isCsSkill).length >= MIN_QUOTED_REQUIRED,
+    computerScience,
     aiReadBoth: aiReadBoth(input.aiExtraction, input.sections),
     quotedRequired: scoredRows.filter((r) => r.tag === 'required' && r.resumeQuote && (r.level === 'work' || r.level === 'project')).length,
   });

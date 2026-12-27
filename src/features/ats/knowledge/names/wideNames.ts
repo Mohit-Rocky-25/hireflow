@@ -842,6 +842,16 @@ Oracle Cloud|OCI|Oracle Cloud Infrastructure
 Alibaba Cloud
 Cloud Migration
 Infrastructure as Code|IaC
+Event Streaming
+Workflow Orchestration|DAG Orchestration
+Reverse Proxy
+Graph Database
+Time Series Database|TSDB
+Columnar Database
+In-Memory Cache|In-Memory Data Store
+Key-Value Store
+Smart Contracts
+Distributed Task Queue
 Configuration Management
 Serverless Framework
 New Relic

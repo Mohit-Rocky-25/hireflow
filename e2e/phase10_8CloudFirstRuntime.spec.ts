@@ -112,9 +112,9 @@ test.describe('Phase 10.8 Cloud-First Browser Runtime Acceptance', () => {
     });
 
     await page.goto('/data');
-    await expect(page.getByText(/Your Data & Cloud Storage/i)).toBeVisible({ timeout: 15_000 });
-    await expect(page.getByText(/One-Time Legacy Browser Data Importer/i)).toBeVisible();
-    await expect(page.getByText(/1 saved JDs/i)).toBeVisible();
+    await expect(page.getByRole('heading', { name: /^Your data$/i }).first()).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByText(/Bring over older saved work/i)).toBeVisible();
+    await expect(page.getByText(/1 saved job posts/i)).toBeVisible();
 
     // Verify read-only inspection preserved legacy item until explicit approval
     const stillPresentBeforeErase = await page.evaluate(() =>
