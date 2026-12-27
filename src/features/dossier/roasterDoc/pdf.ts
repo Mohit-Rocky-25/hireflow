@@ -386,7 +386,7 @@ function cover(c: Ctx, d: RoasterDocument): { x: number; y: number } {
     c.page.drawText(line, { x: M, y: y - 14, size: 11.5, font: f.med, color: C.nightText });
     y -= 16;
   }
-  c.page.drawText(f.clean(`Generated ${d.generated} · Engine ${d.engine}`), { x: M, y: y - 16, size: 8, font: f.reg, color: C.nightFaint });
+  c.page.drawText(f.clean(`Generated ${d.generated} · ${d.engine}`), { x: M, y: y - 16, size: 8, font: f.reg, color: C.nightFaint });
 
   c.y = A4[1] - band - 30;
   c.x = M;

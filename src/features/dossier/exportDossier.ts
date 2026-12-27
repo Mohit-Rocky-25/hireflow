@@ -1,6 +1,8 @@
+import { versionLabel } from '@/config/release';
 import { coursesAndOpenSource } from '@/features/suggest/doc';
 import { afterText, v6HeadlineText, v6Markdown } from './v6Content';
 import { generateAtsRoasterReport } from './exportAtsReport';
+import { talentLensReportResult, talentLensSuggestions } from './talentLensReport';
 import { runAtsEngine } from '@/features/ats/engine';
 import type { AtsEngineResult } from '@/features/ats/engine/types';
 import type { AuditEntry, PlanItem, TextSnapshot } from '@/domain/types';
@@ -36,7 +38,7 @@ function appendExperimentalCompetencyMarkdown(lines: string[], model: DossierMod
   if (!model.experimentalCompetencyIntelligence) return;
   const exp = model.experimentalCompetencyIntelligence;
   lines.push(``);
-  lines.push(`### Experimental V5.1 Competency Intelligence (${exp.experimental_scoring.designation})`);
+  lines.push(`### Experimental Competency Intelligence (${exp.experimental_scoring.designation})`);
   lines.push(`- **Evaluation ID**: ${exp.evaluation_id}`);
   lines.push(`- **Document ID**: ${exp.document_id}`);
   lines.push(`- **Candidate Profile ID**: ${exp.candidate_profile_id ?? 'UNBOUND'}`);
@@ -64,7 +66,7 @@ export function generateMarkdownDossier(model: DossierModel): string {
   const candidateName = model.candidate?.name || 'Unresolved Candidate';
   const resumeLabel = model.candidate?.resumeLabel || 'Current Resume';
   const genDate = model.meta?.generatedAt ? new Date(model.meta.generatedAt).toLocaleString() : new Date().toLocaleString();
-  const engineVer = model.meta?.engineVersion || '4.0.0';
+  const engineVer = versionLabel(Boolean(model.v6));
 
   if (isTalentLens) {
     lines.push(`# HireFlow Candidate Audit Report — TalentLens™ Competency Intelligence & Market Benchmark Report`);
@@ -74,7 +76,7 @@ export function generateMarkdownDossier(model: DossierModel): string {
     lines.push(`- **Candidate**: ${candidateName}`);
     lines.push(`- **Source File**: ${resumeLabel}`);
     lines.push(`- **Date**: ${genDate}`);
-    lines.push(`- **Engine Version**: TalentLens Market Intelligence Engine v${engineVer}`);
+    lines.push(`- **Version**: ${engineVer}`);
     lines.push(`- **Placement Readiness**: ${readiness}`);
     if (model.headline?.guidance) {
       lines.push(`- **Recruiter Guidance**: ${model.headline.guidance} (Confidence: ${model.headline.confidence || 'High'})`);
@@ -239,7 +241,7 @@ export function generateMarkdownDossier(model: DossierModel): string {
     lines.push(`- **Candidate**: ${candidateName}`);
     lines.push(`- **Source File**: ${resumeLabel}`);
     lines.push(`- **Date**: ${genDate}`);
-    lines.push(`- **Engine Version**: ATS Resume Roaster Engine v${engineVer}`);
+    lines.push(`- **Version**: ${engineVer}`);
     lines.push(`- **Screening Readiness**: ${readiness}`);
     lines.push(``);
     lines.push(`---`);
@@ -495,7 +497,7 @@ export function generateMarkdownDossier(model: DossierModel): string {
   lines.push(`- **Target Role**: ${targetRole} at ${targetCompany}`);
   lines.push(`- **Candidate**: ${candidateName}`);
   lines.push(`- **Source File**: ${resumeLabel}`);
-  lines.push(`- **Engine Version**: v${engineVer}`);
+  lines.push(`- **Version**: ${engineVer}`);
   appendExperimentalCompetencyMarkdown(lines, model);
 
   lines.push(``);
@@ -652,10 +654,13 @@ export async function exportDossier(options: ExportDossierOptions): Promise<void
     }
   }
 
+  if (model.meta.kind === 'talentlens') engineResult = talentLensReportResult(rawFindings, resumeText, jdText);
+
   // A V6 scan: one document with everything the report screen shows, laid out for each format.
   if (engineResult?.v6) {
     const { buildRoasterDocument } = await import('./roasterDoc/build');
     const d = buildRoasterDocument({
+      title: model.meta.kind === 'talentlens' ? 'TalentLens Report' : undefined,
       result: engineResult as AtsEngineResult & { v6: NonNullable<AtsEngineResult['v6']> },
       resumeText,
       jobText: options.jdText || jdText,
@@ -664,7 +669,7 @@ export async function exportDossier(options: ExportDossierOptions): Promise<void
       company: model.target.company || engineResult.employerName || undefined,
       resumeLabel: model.candidate.resumeLabel,
       generatedAt: model.meta.generatedAt,
-      suggestions: model.suggestions,
+      suggestions: model.meta.kind === 'talentlens' ? talentLensSuggestions(engineResult.v6, rawFindings, model.target.roleTitle || '', resumeText, jdText, audit.createdAt) : model.suggestions,
       audit,
       planItems,
     });
