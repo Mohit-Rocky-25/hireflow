@@ -895,9 +895,7 @@ export function CompanyRolesPage() {
           </p>
           <div className="flex items-center justify-center gap-4 text-[11px]">
             <ReportErrorModal
-              entityId={company?.id || companySlug || 'company-page'}
-              entityName={company?.name}
-              entityType="company"
+              about={company?.name ?? 'Company page'}
             />
           </div>
         </footer>

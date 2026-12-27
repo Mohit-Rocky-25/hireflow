@@ -6,7 +6,7 @@ import { animate, useReducedMotion } from 'motion/react';
 import { Ellipsis, FileText, ScanLine } from 'lucide-react';
 import type { RoasterReportV6 } from '../../ats/v6/types';
 import { LEVEL_ORDER, NOT_SCORED, fitMethodLines, fitWithheld, gradeLabel, provisionalText, rangeText } from '../../ats/v6/labels';
-import { V6ChangesPanel, V6EligibilityStrip, V6FixFirst, V6LevelBreakdown, V6Questions, requiredShown, type AnswerUse, type Rewriting } from '../../ats/components/v6/V6Report';
+import { V6ChangesPanel, V6EligibilityStrip, V6FixFirst, V6LevelBreakdown, V6Questions, V6ReportWrong, requiredShown, type AnswerUse, type Rewriting } from '../../ats/components/v6/V6Report';
 import { BottomSheet, Row, TextEditor } from '../ui';
 
 export type ReportTab = 'fix' | 'changes' | 'skills' | 'projects' | 'checks';
@@ -192,6 +192,8 @@ export function ReportScreen(p: ReportScreenProps) {
         )}
       </div>
       {provisional && <p className="hm-note" data-testid="v6-provisional" style={{ marginTop: 24 }}>{provisional}. <Link to="/methodology">How scoring works</Link></p>}
+
+      <V6ReportWrong report={report} targetRole={p.targetRole} className="hm-foot" />
 
       <BottomSheet open={menu} onClose={() => setMenu(false)} title="Your report">
         <div style={{ margin: '0 -20px' }}>

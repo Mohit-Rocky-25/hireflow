@@ -1,163 +1,154 @@
 // ============================================================
-// HireFlow — Report An Error Modal (Zero-Egress Local Audit)
-// Enables users to report data discrepancies with 0 network calls.
-// Stored in local feedback store for audit & governance.
+// "Report an error": writes an email to HireFlow that the person sends from their own email app.
+// Shown only when there is an address to send it to (LEGAL.contactEmail).
 // ============================================================
 
+import React, { useEffect, useId, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { Check, Copy, Flag, Mail } from 'lucide-react';
 import { DialogNav } from './DialogNav';
-import React, { useState } from 'react';
-import { Flag, X, Check, AlertCircle, ShieldCheck } from 'lucide-react';
-import { useFeedbackStore } from '../../store/feedbackStore';
+import { LEGAL } from '../../config/legal';
+import { MAX_REPORT_CHARS, mailtoHref, reportEmail } from '../../lib/reportEmail';
+
+type ReportKind = 'company' | 'result' | 'rules';
+
+const CATEGORIES: Record<ReportKind, readonly string[]> = {
+  company: ['Eligibility rules are wrong or old', 'Company details are wrong', 'A link is broken or goes to the wrong page', 'A role or its description is wrong or old', 'Something else'],
+  result: ['It missed a skill I have', 'It asks for a skill the post does not', 'The score looks wrong', 'Something it says is not true', 'Something else'],
+  rules: ['A tax or pay rule is wrong or old', 'A source link is broken', 'Something else'],
+};
 
 export interface ReportErrorModalProps {
-  entityId: string;
-  entityType?: 'company' | 'role' | 'eligibility' | 'general';
-  entityName?: string;
+  /** What the report is about, in words the person will recognise. */
+  about: string;
+  kind?: ReportKind;
+  /** Extra lines for the email, e.g. the score. Never resume or job text. */
+  facts?: string[];
   triggerButtonText?: string;
   triggerButtonClassName?: string;
+  email?: string | null;
+  defaultOpen?: boolean;
 }
 
-const ISSUE_CATEGORIES = [
-  'Inaccurate or outdated eligibility criteria',
-  'Incorrect company information (HQ / Industry)',
-  'Broken or misleading official source URL',
-  'Stale hiring data or role descriptions',
-  'Other data discrepancy'
-];
+const LABEL = 'mb-1.5 block text-[14px] font-medium text-white';
+const FIELD = 'w-full rounded-lg border border-charcoal bg-black px-3 py-2.5 text-[16px] text-white placeholder:text-silver focus:border-volt focus:outline-none md:text-[15px]';
+const BUTTON = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border px-4 text-[14px] font-semibold transition-colors';
 
 export function ReportErrorModal({
-  entityId,
-  entityType = 'company',
-  entityName,
+  about,
+  kind = 'company',
+  facts,
   triggerButtonText = 'Report an error',
-  triggerButtonClassName = 'text-silver hover:text-white underline text-xs transition-colors cursor-pointer inline-flex items-center gap-1.5'
+  triggerButtonClassName = 'text-silver hover:text-white underline text-xs transition-colors cursor-pointer inline-flex items-center gap-1.5',
+  email = LEGAL.contactEmail,
+  defaultOpen = false,
 }: ReportErrorModalProps) {
-  const [isOpen, setIsOpen] = useState(false);
-  const [category, setCategory] = useState(ISSUE_CATEGORIES[0]);
+  const [open, setOpen] = useState(defaultOpen);
+  // With no address, nobody would read the report, so the button is not offered.
+  if (!email) return null;
+  return (
+    <>
+      <button type="button" onClick={() => setOpen(true)} className={triggerButtonClassName}>
+        <Flag className="h-3 w-3 shrink-0 opacity-80" aria-hidden="true" />
+        <span>{triggerButtonText}</span>
+      </button>
+      {open && createPortal(<ReportForm about={about} kind={kind} facts={facts} email={email} onClose={() => setOpen(false)} />, document.body)}
+    </>
+  );
+}
+
+export function ReportForm({ about, kind, facts, email, onClose }: { about: string; kind: ReportKind; facts?: string[]; email: string; onClose: () => void }) {
+  const id = useId();
+  const [category, setCategory] = useState(CATEGORIES[kind][0]);
   const [details, setDetails] = useState('');
-  const [submitted, setSubmitted] = useState(false);
+  const [opened, setOpened] = useState(false);
+  const [copied, setCopied] = useState<'yes' | 'failed' | null>(null);
 
-  const submitFeedback = useFeedbackStore((s) => s.submitFeedback);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    submitFeedback({
-      targetKind: `data-error-report:${entityType}`,
-      ruleId: entityId,
-      verdict: 'down',
-      note: `[${category}] ${details.trim()}`.slice(0, 280)
-    });
-    setSubmitted(true);
-    setTimeout(() => {
-      setSubmitted(false);
-      setIsOpen(false);
-      setDetails('');
-    }, 1800);
+  const page = typeof window === 'undefined' ? undefined : `${window.location.origin}${window.location.pathname}`;
+  const mail = reportEmail({ about, category, details, facts, page });
+  const ready = details.trim().length > 0;
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(`To: ${email}\nSubject: ${mail.subject}\n\n${mail.body}`);
+      setCopied('yes');
+    } catch {
+      setCopied('failed');
+    }
   };
 
   return (
-    <>
-      <button
-        type="button"
-        onClick={() => setIsOpen(true)}
-        className={triggerButtonClassName}
-        title="Report an error or data discrepancy"
+    <div className="fixed inset-0 z-[100] flex items-end justify-center bg-black/80 md:items-center md:p-4" onClick={onClose}>
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={`${id}-title`}
+        onClick={(e) => e.stopPropagation()}
+        className="max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-t-2xl border border-charcoal bg-near-black p-5 text-left md:rounded-2xl md:p-6"
       >
-        <Flag className="w-3 h-3 text-silver opacity-80" />
-        <span>{triggerButtonText}</span>
-      </button>
+        <div className="mb-5 flex items-start justify-between gap-4">
+          <div>
+            <h2 id={`${id}-title`} className="text-[20px] font-semibold text-white">Report an error</h2>
+            <p className="mt-1 text-[14px] text-silver">{about}</p>
+          </div>
+          <DialogNav onClose={onClose} showBack={false} />
+        </div>
 
-      {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xs animate-fade-in">
-          <div
-            className="w-full max-w-lg bg-near-black border border-charcoal rounded-xl p-6 shadow-2xl relative text-left"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Header */}
-            <div className="flex items-center justify-between pb-4 border-b border-charcoal mb-4">
-              <div className="flex items-center gap-2.5">
-                <div className="p-2 rounded bg-black border border-charcoal text-volt">
-                  <AlertCircle className="w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className="text-base font-bold text-white uppercase tracking-tight">Report Data Discrepancy</h3>
-                  <p className="text-xs text-silver">
-                    {entityName ? `Target: ${entityName} (${entityId})` : `Target: ${entityId}`}
-                  </p>
-                </div>
-              </div>
-              <DialogNav onClose={() => setIsOpen(false)} closeLabel="Close modal" />
-            </div>
-
-            {submitted ? (
-              <div className="py-8 text-center space-y-2">
-                <div className="inline-flex p-3 rounded-full bg-success-bg/80 border border-success-text/50 text-success-text mb-2">
-                  <Check className="w-6 h-6" />
-                </div>
-                <h4 className="text-sm font-bold text-white">Report Logged Cleanly</h4>
-                <p className="text-xs text-silver max-w-sm mx-auto">
-                  Your discrepancy report was recorded to local audit storage (zero runtime network egress).
-                </p>
-              </div>
+        <div className="space-y-4">
+          <div>
+            <label htmlFor={`${id}-what`} className={LABEL}>What is wrong?</label>
+            <select id={`${id}-what`} value={category} onChange={(e) => setCategory(e.target.value)} className={FIELD}>
+              {CATEGORIES[kind].map((c) => <option key={c} value={c}>{c}</option>)}
+            </select>
+          </div>
+          <div>
+            <label htmlFor={`${id}-details`} className={LABEL}>Tell us more</label>
+            <textarea
+              id={`${id}-details`}
+              value={details}
+              onChange={(e) => setDetails(e.target.value)}
+              maxLength={MAX_REPORT_CHARS}
+              rows={4}
+              placeholder={kind === 'result' ? 'Which skill or line, and what it should say' : 'What it should say, and a link to the official page if you have one'}
+              className={`${FIELD} resize-none`}
+            />
+          </div>
+          <p className="text-[14px] leading-relaxed text-silver">
+            This opens your email app with the report written, addressed to {email}. You can read it before you send it.
+            {kind === 'result' && ' Your resume and the job post are not added to it.'}
+          </p>
+          <div className="flex flex-col gap-3 md:flex-row md:justify-end">
+            <button type="button" onClick={copy} disabled={!ready} className={`${BUTTON} border-charcoal bg-black text-white hover:border-silver disabled:opacity-50`}>
+              {copied === 'yes' ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
+              {copied === 'yes' ? 'Copied' : 'Copy the text'}
+            </button>
+            {ready ? (
+              <a href={mailtoHref(email, mail)} onClick={() => setOpened(true)} className={`${BUTTON} border-white/60 bg-black !text-white hover:border-white hover:bg-hover-gray`}>
+                <Mail className="h-4 w-4" aria-hidden="true" />
+                Open the email
+              </a>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div>
-                  <label className="block text-xs font-semibold text-silver uppercase tracking-[1px] mb-1.5">
-                    Discrepancy Category
-                  </label>
-                  <select
-                    value={category}
-                    onChange={(e) => setCategory(e.target.value)}
-                    className="w-full rounded border border-charcoal bg-black px-3 py-2 text-xs text-white focus:border-volt focus:outline-none"
-                  >
-                    {ISSUE_CATEGORIES.map((cat) => (
-                      <option key={cat} value={cat}>
-                        {cat}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-silver uppercase tracking-[1px] mb-1.5">
-                    Details & Supporting Citation (Max 240 chars)
-                  </label>
-                  <textarea
-                    value={details}
-                    onChange={(e) => setDetails(e.target.value)}
-                    maxLength={240}
-                    rows={3}
-                    placeholder="Describe what is inaccurate and provide an official link if known..."
-                    className="w-full rounded border border-charcoal bg-black px-3 py-2 text-xs text-white placeholder:text-silver focus:border-volt focus:outline-none resize-none"
-                    required
-                  />
-                </div>
-
-                <div className="text-[11px] text-silver font-mono bg-black p-2.5 rounded border border-charcoal flex items-center gap-1.5">
-                  <ShieldCheck className="w-3.5 h-3.5 text-accent shrink-0" aria-hidden="true" />
-                  <span>For now this note is saved only in your browser; it is not sent to HireFlow.</span>
-                </div>
-
-                <div className="flex items-center justify-end gap-3 pt-2">
-                  <button
-                    type="button"
-                    onClick={() => setIsOpen(false)}
-                    className="px-4 py-2 rounded bg-black hover:bg-hover-gray border border-charcoal text-silver hover:text-white font-semibold text-xs uppercase tracking-[1px] transition-colors"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    type="submit"
-                    className="px-4 py-2 rounded bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 hover:bg-hover-gray font-bold text-xs uppercase tracking-[1px] transition-colors"
-                  >
-                    Submit Report
-                  </button>
-                </div>
-              </form>
+              <button type="button" disabled className={`${BUTTON} border-charcoal bg-black text-silver opacity-60`}>
+                <Mail className="h-4 w-4" aria-hidden="true" />
+                Open the email
+              </button>
             )}
           </div>
+          <p role="status" className="text-[14px] text-silver empty:hidden">
+            {copied === 'failed'
+              ? `The text could not be copied. Please write to ${email}.`
+              : opened
+                ? `Press Send in your email app to finish. If no email app opened, copy the text and send it to ${email}.`
+                : ''}
+          </p>
         </div>
-      )}
-    </>
+      </div>
+    </div>
   );
 }

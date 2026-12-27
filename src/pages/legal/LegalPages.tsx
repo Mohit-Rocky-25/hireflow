@@ -75,6 +75,11 @@ export function PrivacyPage() {
           <li>
             <strong className="text-white">Error reports:</strong> when something breaks, the page address, error message and browser type. Error reports never include resume or job text.
           </li>
+          {LEGAL.contactEmail && (
+            <li>
+              <strong className="text-white">Emails you send us:</strong> if you write to us or use &ldquo;Report an error&rdquo;, we get your email address and what you wrote. The report form adds the page address and, for a resume check, the job title and score; never your resume or the job post. We use it only to reply and fix the problem.
+            </li>
+          )}
           <li>
             <strong className="text-white">AI daily limit:</strong> to keep the free AI fair, our server counts AI readings per account per day using a scrambled code made from your account ID and the date. To count the same resume and job only once, it also keeps a scrambled code of that pair, never the text. The ID itself isn&apos;t stored with the count, and the count is deleted after two days.
           </li>
