@@ -120,6 +120,8 @@ function spansOf(forms: readonly Spelling[], text: string, lower: string, asked 
 const OTHER_PRODUCT: Readonly<Record<string, RegExp>> = {
   'visual studio': /^\s*code\b/i,
   slack: /^\s+time\b/i,
+  // A shape of tables, not the product.
+  snowflake: /^\s+(?:schemas?|model(?:l?ing)?|design)\b/i,
   // Pages of the web are not a claim to know HTTP, and "Oracle University" is a school.
   word: /^\s+(?:format|document|doc|file|count|limit)\b/i,
   http: /^s?:\/\//i,
@@ -234,6 +236,8 @@ const formsWithParts = (w: WideEntry): readonly Spelling[] => [...w.forms, ...(A
 
 const LEAD_IN =
   /^(?:(?:must|should)\s+(?:have|know)\s+)?(?:(?:very|strong|good|solid|basic|sound|deep|prior|some|any|proven|working|practical|excellent|extensive|in[\s-]?depth|hands[\s-]?on|professional|relevant|technical|advanced|minimum|at\s+least|\d+\+?\s*(?:-\s*\d+\s*)?(?:years?|yrs?)(?:\s+of)?)\s+)*(?:experience|knowledge|understanding|familiarity|familiar|proficiency|proficient|expertise|expert|exposure|skills?|skilled|background|experienced|worked|working|certified|certification|command)\s+(?:(?:working|developing|building|programming|coding)\s+)?(?:with|in|of|on|to|using|over)\s+(?:the\s+)?(?:following\s*:?\s*)?/i;
+/** "Strong Excel", "Good Quillon": how well, not part of the name. */
+const PRAISE = /^(?:(?:very|strong|good|great|solid|sound|excellent|advanced|basic|deep|proven|expert|proficient|hands[\s-]?on|working|fluent|decent|thorough)\s+)+(?=[A-Z])/i;
 const LABEL_IN = /^[A-Za-z][A-Za-z /&-]{1,40}:\s+/;
 const TAIL = /\s*(?:\((?:[^()]*\b(?:preferred|plus|optional|mandatory|must|required|years?|yrs?)\b[^()]*)\)|\b(?:is|are|will\s+be|would\s+be)\s+(?:a\s+|an\s+)?(?:\w+\s+)?(?:plus|must|advantage|required|mandatory|preferred|desirable)|\b(?:preferred|required|mandatory|etc|experience|knowledge|skills?|tools?|or\s+(?:similar|equivalent)))[\s.]*$/i;
 /** Words that say the kind of thing, not its name. An entry made only of these is not a product. */
@@ -312,8 +316,9 @@ function newNames(text: string, known: Span[]): Found[] {
   pieces.forEach((p, i) => {
     const raw = text.slice(p.start, p.end);
     const item = raw.replace(/^[\s\-*•]+/, '');
-    const start = p.start + (raw.length - item.length);
-    const said = item.replace(TAIL, '').replace(/[\s.,;:)]+$/, '');
+    const start = p.start + (raw.length - item.length) + (PRAISE.exec(item)?.[0].length ?? 0);
+    const praise = PRAISE.exec(item)?.[0].length ?? 0;
+    const said = item.slice(praise).replace(TAIL, '').replace(/[\s.,;:)]+$/, '');
     if (!said || known.some((k) => overlaps(k, { start, end: start + said.length })) || !readsAsName(said)) return;
     // The skill list reads it, so it has its row already (a second "GIT" on the line).
     // "WCAG 2.1", "Angular7+": the same, with a version.
@@ -444,7 +449,7 @@ export function askedOn(lines: readonly TaggedLine[], employer: ReadonlySet<stri
     const listed = scanSkillMentions(text);
     const found: Found[] = [];
     /** "OAuth2" is an entry of its own and also a spelling of a group: the group is not asked for a second time. */
-    const owned: Array<Span & { entry: string }> = [];
+    const owned: Array<Span & { entry: string; exact: boolean }> = [];
     // "Take part in code reviews" is a duty of the job, not a skill to show.
     const all = wideOn(text, packages);
     const spoken = all.filter((x) => spokenFor(x, all, text));
@@ -465,7 +470,7 @@ export function askedOn(lines: readonly TaggedLine[], employer: ReadonlySet<stri
       const ownEntry = OWN_NAMES.has(x.w.name) ? undefined : x.known.find((id) => !PRODUCT_GROUPS.has(id));
       // "Tableau" has its own entry and is also filed under Business Intelligence: its own entry answers.
       if (ownEntry) {
-        owned.push({ start: x.start, end: x.end, entry: ownEntry });
+        owned.push({ start: x.start, end: x.end, entry: ownEntry, exact: entryFor(x.w, [ownEntry]) !== undefined });
         if (!here.includes(ownEntry)) found.push({ start: x.start, end: x.end, name: named(x.w, x.said, undefined, ownEntry) });
         continue;
       }
@@ -495,7 +500,7 @@ export function askedOn(lines: readonly TaggedLine[], employer: ReadonlySet<stri
     }
     // "NoSQL stores (Redis, DynamoDB)": an earlier step reads a bracket as a remark on the word before it. Its names are asked for too.
     const inRemark = (m: SkillMention) => line.tag !== 'duties' && !m.uncertain && !hasResult.has(m.skill.id) && isCsSkill(m.skill.id) && TITLE_SKILL_CATEGORIES.has(m.skill.category) && inBracket(text, m.start);
-    const echo = (m: SkillMention) => PRODUCT_GROUPS.has(m.skill.id) && !groupsNamed.has(m.skill.id) && owned.some((o) => o.start === m.start && o.end === m.end && width(o.entry) < width(m.skill.id));
+    const echo = (m: SkillMention) => PRODUCT_GROUPS.has(m.skill.id) && !groupsNamed.has(m.skill.id) && owned.some((o) => o.start === m.start && o.end === m.end && o.entry !== m.skill.id && (o.exact || width(o.entry) < width(m.skill.id)));
     if (found.length === 0 && unclear.length === 0 && line.section !== 'title' && !listed.some((m) => echo(m) || inRemark(m))) continue;
     // "Salesforce Apex" is written as one name of Apex and holds two: Salesforce does not take Apex away.
     const ownPart = (m: SkillMention) => owned.find((o) => o.entry === m.skill.id && o.start >= m.start && o.end <= m.end && !said.some((f) => overlaps(f, o)));

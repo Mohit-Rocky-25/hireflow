@@ -143,7 +143,7 @@ export const ENGINEERING_PHRASES: ReadonlyArray<{ id: string; re: RegExp }> = [
   p('infra_monitoring', String.raw`\b(?:zabbix|nagios|(?:set\s+up|added|wrote|fixed|removed)\s+(?:\w+\s+){0,3}alerts)\b`),
   p('security_log_analysis', String.raw`\b(?:watch(?:ed|ing)?\s+alerts|log\s+(?:analysis|review)|alerts?\s+(?:triage|of\s+\d+\s+customers)|SIEM)\b`),
   p('privacy_data_protection', String.raw`\b(?:DPDP|GDPR|HIPAA|(?:patient|participant|personal|private|user)\s+(?:data\s+)?privacy|(?:care|handling)\s+(?:for|of)\s+(?:personal|private|patient)\s+data)\b`),
-  p('app_store_release', String.raw`\b(?:app\s+review|play\s+console|(?:released?|published)\s+(?:the\s+|an?\s+)?app|store\s+release|release\s+(?:for|to)\s+both\s+stores|staged\s+rollout|testflight|fastlane|released\s+app)\b`),
+  p('app_store_release', String.raw`\b(?:app\s+review|play\s+console|(?:released?|published)\s+(?:the\s+|an?\s+)?app|(?<!\b(?:play|app)\s+)store\s+release|release\s+(?:for|to)\s+both\s+stores|staged\s+rollout|testflight|fastlane|released\s+app)\b`),
   p('mobile_notifications', String.raw`\bpush\s+notifications?\b|\b(?:FCM|APNs)\b`),
   p('machine_learning', String.raw`\b(?:trained\s+(?:a|an|the|two|three|small|on)\b|training\s+(?:set|data|images)|(?:decision\s+tree|random\s+forest|logistic\s+regression|k-?means|SVM|neural\s+network|classifier)s?|never\s+in\s+training|validation\s+(?:set|accuracy)|held[\s-]out|(?:held[\s-]out|unseen)\s+test\s+set|learned\s+policy)\b`),
   p('nlp', String.raw`\b(?:NLP|natural\s+language|tokeni[sz]\w+|sentiment|speech\s+to\s+text|next[\s-]word|language\s+models?|chat\s?bot)\b`),

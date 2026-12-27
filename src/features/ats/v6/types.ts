@@ -44,6 +44,11 @@ export interface RequirementRow {
   notScored?: boolean;
   /** Display names of every option in an OR group, in post order; absent for a single skill. */
   options?: string[];
+  /** A choice: the entry the level belongs to, and the post's word for each entry. */
+  shownId?: string;
+  optionNames?: Record<string, string>;
+  /** The post asks for a certificate and the resume says it was passed: full credit (owner decision, 27 Dec 2026). */
+  held?: boolean;
   level: EvidenceLevel;
   /** Project rows: how much real work the project shows, 0 to 4. Absent when it could not be read. */
   projectDepth?: number;

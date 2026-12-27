@@ -31,7 +31,7 @@ const MAX_TERMS = 12;
 /** Acronyms and capitalised words in job posts that are not skills. */
 export const NOT_SKILLS: ReadonlySet<string> = new Set(
   [
-    'cl', 'cls', 'pr', 'prs', 'cpu', 'gpu', 'ram', 'devops', 'devsecops', 'mssp', 'msp', 'noc', 'pc', 'pcs', 'os', 'ui', 'ux',
+    'facts', 'dimensions', 'cl', 'cls', 'pr', 'prs', 'cpu', 'gpu', 'ram', 'devops', 'devsecops', 'mssp', 'msp', 'noc', 'pc', 'pcs', 'os', 'ui', 'ux',
     'us', 'usa', 'uk', 'eu', 'uae', 'apac', 'emea', 'india', 'it', 'hr', 'ceo', 'cto', 'cfo', 'coo', 'cio', 'vp', 'svp', 'avp',
     'mba', 'be', 'bs', 'ba', 'ms', 'ma', 'me', 'phd', 'pg', 'ug', 'cgpa', 'gpa', 'sgpa', 'cpi', 'or', 'and', 'not', 'to', 'in',
     'on', 'of', 'at', 'an', 'as', 'jd', 'eod', 'ctc', 'lpa', 'inr', 'usd', 'wfh', 'wfo', 'ist', 'pst', 'est', 'gmt', 'utc',

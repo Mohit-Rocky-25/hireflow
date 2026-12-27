@@ -91,14 +91,14 @@ const countOf = (rows: ReadonlyArray<{ tag: ScoredTag }>): Record<ScoredTag, num
 };
 
 /**
- * The weight of each group. A skill named only in the duties never counts for more than a required skill
- * (owner decision, 27 Dec 2026): with one duty and ten requirements, the duty would otherwise weigh as much as one and a
- * half of them.
+ * The weight of each group. A skill named only in the duties, or only as nice to have, never counts for more than a
+ * required skill (owner decisions, 27 Dec 2026): with ten requirements and one duty, the duty would otherwise weigh as
+ * much as one and a half of them, and a single nice-to-have as much as three.
  */
 export function groupWeights(n: Record<ScoredTag, number>, p: V6Params = V6_PARAMS): Record<ScoredTag, number> {
   const required = 1 - p.wPreferred - p.wDuties;
-  const duties = n.required > 0 ? Math.min(p.wDuties, (required / n.required) * n.duties) : p.wDuties;
-  return { required, preferred: p.wPreferred, duties };
+  const most = (group: number, rows: number) => (n.required > 0 ? Math.min(group, (required / n.required) * rows) : group);
+  return { required, preferred: most(p.wPreferred, n.preferred), duties: most(p.wDuties, n.duties) };
 }
 
 /** Fit score (0-100) for a set of levels per row. Returns null when the post has no scored rows. */

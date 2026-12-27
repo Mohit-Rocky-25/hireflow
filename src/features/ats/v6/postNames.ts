@@ -19,6 +19,9 @@ const sameName = (a: string, b: string) => {
   return x[0] === y[0] || x.includes(y) || y.includes(x);
 };
 
+/** "Strong Excel, including pivot tables" asks for Microsoft Excel, not for pivot tables. */
+const withoutMaker = (t: string) => t.replace(/^(?:Microsoft|Google|Amazon|Apache|Adobe)\s+/, '');
+
 export function postName(id: string, canonical: string, jdQuote: string): string {
   if (!COVERS_SEVERAL.test(canonical)) {
     if (PROFESSIONAL_SKILL_IDS.has(id) || SOFT.has(id) || !isCsSkill(id) || plain(jdQuote).includes(plain(canonical))) return canonical;
@@ -27,6 +30,8 @@ export function postName(id: string, canonical: string, jdQuote: string): string
     // "LAMP" is one word for four skills and the name of none of them.
     if (m && all.some((x) => x !== m && x.start === m.start && x.end === m.end)) return canonical;
     const said = m ? jdQuote.slice(m.start, m.end).replace(/\s+/g, ' ').trim() : '';
+    const short = withoutMaker(canonical);
+    if (short !== canonical && !plain(said).includes(plain(short)) && new RegExp(`\\b${short}\\b`).test(jdQuote)) return canonical;
     if (said.length < 2 || (sameName(said, canonical) && !ADDS_A_WORD.has(id))) return canonical;
     return /^[a-z]+(?:\s|$)/.test(said) ? said.charAt(0).toUpperCase() + said.slice(1) : said;
   }

@@ -130,7 +130,7 @@ export const BACKEND_FRAMEWORKS: TaxonomySkill[] = [
     id: 'aspnet_core',
     canonical: 'ASP.NET Core',
     category: 'backend',
-    aliases: ['ASP.NET Core', 'ASP.NET', '.NET Core', '.NET 6', '.NET 7', '.NET 8', 'Entity Framework', 'EF Core'],
+    aliases: ['ASP.NET Core', 'ASP.NET', '.NET Core', '.NET 6', '.NET 7', '.NET 8'],
     implies: ['csharp'],
     substitutes: [{ id: 'spring_boot', similarity: 0.7 }],
     weight: 5,

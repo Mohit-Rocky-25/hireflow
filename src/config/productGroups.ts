@@ -8,6 +8,9 @@
 export const FOR_OUTPUT = /\bfor\s+(?:\w+\s+){0,2}(?:dashboards?|reports?|reporting|charts?)\b/i;
 
 export const PRODUCT_GROUPS: ReadonlySet<string> = new Set([
+  // Products of one entry that are not one thing (manual tests of 27 Dec 2026: AWS Glue, Entity Framework, Redshift).
+  'ai_coding_assistants', 'argocd', 'distributed_tracing', 'dns', 'kubernetes', 'microsoft_fabric', 'opentelemetry', 'power_platform', 'privacy_data_protection', 'red_teaming',
+  'retrofit', 'reverse_engineering', 'rpa', 'sap_abap', 'sass_scss', 'scheme_lisp', 'sdn_wan', 'secrets_management', 'serverless', 'serverless_arch', 'shadcn_ui', 'spring_boot', 'tensorflow', 'unified_endpoint_management', 'vertex_ai',
   'actix_web', 'adobe_creative', 'agentic_ai', 'api_gateway', 'ar_vr_dev', 'artifact_management', 'aws', 'aws_ai_services', 'aws_data_services', 'aws_kinesis',
   'azure', 'azure_ai_services', 'bdd_cucumber', 'bi_visualization', 'big_data', 'bpm_lowcode', 'cassandra', 'cdn', 'chartjs_recharts', 'ci_servers', 'cloud_networking',
   'cisco_networking', 'code_quality_tools', 'computer_vision', 'config_management', 'data_catalog_lineage', 'data_visualization_py',
@@ -122,6 +125,7 @@ export const ALSO_WRITTEN: Readonly<Record<string, readonly string[]>> = {
  * Windows. Keys are names of the wide list.
  */
 export const SHORT_FORMS: Readonly<Record<string, { form: RegExp; beside: RegExp }>> = {
+  'AWS Glue': { form: /(?<![\w-])Glue(?![\w-])/g, beside: /\b(?:AWS|Amazon|S3|Athena|Redshift|EMR|Lambda|PySpark|Spark|ETL|Kinesis)\b/i },
   'AWS Lambda': { form: /(?<![\w-])Lambdas?(?![\w-])/g, beside: /\b(?:AWS|Amazon|EC2|S3|DynamoDB|API\s+Gateway|CloudWatch|SQS|SNS|serverless|Step\s+Functions)\b/i },
   'Active Directory': { form: /(?<![\w/&-])(?:MS\s?)?AD(?![\w/&-])/g, beside: /\b(?:windows|server|GPO|group\s+polic\w+|DNS|DHCP|LDAP|domain|exchange|O365|office\s*365|azure|entra|SCCM|intune|kerberos)\b/i },
   'Microsoft Sentinel': { form: /(?<![\w-])Sentinel(?![\w-])/g, beside: /\b(?:SIEM|KQL|azure|microsoft|defender|splunk|qradar|SOC|alerts?|analytic\s+rules?)\b/i },

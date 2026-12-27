@@ -551,7 +551,7 @@ function scanClause(
     const before = clause.slice(Math.max(0, m.start - 24), m.start);
     // "payroll in Zoho People and Excel": a capital inside a sentence is the product, unless it is the
     // verb in a Title Case heading ("Ability To Excel In Sales").
-    if (m.skill.id === 'ms_excel' && surface === 'Excel' && /[a-z0-9,/&(]\s*$/.test(before) && !/\bto\s+$/i.test(before) && !/^\s+(?:in|at)\b/i.test(clause.slice(m.end))) {
+    if (m.skill.id === 'ms_excel' && surface === 'Excel' && (/[a-z0-9,/&(]\s*$/.test(before) || (/^[\s\-*•]*$/.test(before) && /^\s*(?:[,;|/&(]|$|(?:and|or)\s+[A-Z])/.test(clause.slice(m.end)))) && !/\bto\s+$/i.test(before) && !/^\s+(?:in|at)\b/i.test(clause.slice(m.end))) {
       accepted.push({ ...m, ambiguousAccepted: true });
       continue;
     }

@@ -109,7 +109,7 @@ export const EVERYDAY_NAMES: Readonly<Record<string, EverydayName>> = {
   'digital design': { hint: /\b(?:verilog|vhdl|rtl|fpga|vlsi|asic|logic|electronics?|circuits?|flip-?\s?flops?|synthesis|verification|semiconductors?|microprocessors?|fsm|timing)\b/i, never: /\b(?:posters?|social|brand\w*|marketing|figma|photoshop|canva|graphics?|illustrat\w*)\b/i },
   'service workers': { hint: /\b(?:pwa|web|offline|cach\w*|javascript|js|browsers?|push|apps?|workbox)\b/i, neighbour: true, tool: true },
   'business central': { hint: /\b(?:dynamics|microsoft|erp|nav|365|d365|al)\b/i, tool: true, neighbour: true },
-  snowflake: { hint: /\b(?:data\w*|warehous\w*|sql|dbt|etl|elt|quer(?:y|ies)|cloud|redshift|bigquery|tables?|snowpipe|analytics|loads?|migrat\w*)\b/i, neighbour: true, tool: true, cased: true },
+  snowflake: { hint: /\b(?:data\w*|warehous\w*|sql|dbt|etl|elt|quer(?:y|ies)|cloud|redshift|bigquery|tables?|snowpipe|analytics|loads?|migrat\w*)\b/i, neighbour: true, tool: true, cased: true, never: /\bsnow\s?flake\s+schemas?\b/i },
   elixir: { hint: /\b(?:phoenix|erlang|otp|beam|ecto|functional)\b/i, neighbour: true, tool: true, cased: true },
   groovy: { hint: /\b(?:java|jenkins|gradle|grails|scripts?|scripting|pipelines?|spock|jvm)\b/i, neighbour: true, tool: true, cased: true },
   prometheus: { hint: /\b(?:grafana|metrics?|monitor\w*|alert\w*|kubernetes|scrap\w*|observability|exporters?|dashboards?)\b/i, neighbour: true, tool: true, cased: true },

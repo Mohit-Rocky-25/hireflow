@@ -160,5 +160,5 @@ export const KIND_NAMES: ReadonlySet<string> = new Set([
   'network protocols', 'network security', 'tcp/ip & networking fundamentals', 'routing', 'routing protocols', 'operating systems', 'operating systems concepts', 'design patterns', 'deep learning', 'big data', 'big data technologies', 'relational database',
   'defect tracking', 'bug tracking', 'incident management', 'project management tools', 'identity and access management', 'iam', 'web analytics', 'cms', 'crm', 'crm platforms', 'erp', 'rpa', 'penetration testing', 'vulnerability management',
   'vulnerability assessment', 'security compliance', 'compliance', 'agile methodologies', 'smart contracts', 'graph database', 'time series database', 'experiment tracking', 'model serving', 'mlops', 'agentic ai', 'ai agents', 'secrets management', 'error tracking',
-  'cross-platform development', 'static analysis', 'code quality', 'documentation', 'backup', 'disaster recovery', 'mobile testing', 'wireframing', 'prototyping', 'api documentation',
+  'data modeling', 'data modelling', 'offline storage', 'data persistence', 'local storage', 'cross-platform development', 'static analysis', 'code quality', 'documentation', 'backup', 'disaster recovery', 'mobile testing', 'wireframing', 'prototyping', 'api documentation',
 ]);

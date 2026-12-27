@@ -5,6 +5,7 @@
 // ============================================================
 
 import type { JdAnalysis, ParsedSection, SkillResult } from '../engine/types';
+import { holdCertificates } from './certificates';
 import { tagForSkills, type TaggedLine } from '../engine/jdTagger';
 import { holdsEverydayTool, scanSkillMentions } from '../engine/jdSpecification';
 import { settleUncertain } from '../engine/riskyMeaning';
@@ -83,6 +84,9 @@ const COURSE_TITLE = /\b(?:course|training|certificat\w*|boot\s?camp|specializat
 /** "TryHackMe SOC Level 1 path completed". */
 const COURSE_DONE = /\b(?:completed|finished|passed|cleared|certified)\b/i;
 const COURSE_TITLE_WORDS = 10;
+const STUDIED_AFTER = /^\s*(?:&\s*\w+\s+)?(?:graduate|postgraduate|undergraduate|student|major|degree|hono(?:u)?rs|branch|stream)\b/i;
+/** The short degrees need their capitals and a joining word: "project me React use kiya" is Hindi, not an M.E. */
+const STUDIED_BEFORE = /(?:\b(?:B\.?\s?Sc|M\.?\s?Sc|B\.?\s?Tech|M\.?\s?Tech|B\.?E|M\.?E|BCA|MCA)\b\.?\s*(?:(?:in|of|with)\s+|[,(-]\s*)|\b(?:[Bb]achelor'?s?|[Mm]aster'?s?|[Dd]egree|[Gg]raduated?|[Dd]iploma|[Mm]ajor(?:ing|ed)?)\s+(?:degree\s+)?(?:in|of|with)\s+)$/;
 
 /** "Served clients such as Microsoft, Cisco, Oracle": companies, not tools. */
 const CLIENT_LIST = /\b(?:clients?|customers?|companies|brands)\s+(?:such\s+as\b|like\b|including\b|include\b|are\b|were\b|:)/i;
@@ -135,6 +139,8 @@ export function indexResumeMentions(sections: ParsedSection[], asked: readonly s
       ...askedHere.map((x) => ({ id: x.id, ...x.spans[0], uncertain: false })),
     ];
     for (const m of names) {
+      // "Statistics graduate", "B.Sc. in Statistics": what was studied, not work done with it.
+      const studied = kind !== 'listed' && (STUDIED_AFTER.test(line.slice(m.end)) || STUDIED_BEFORE.test(line.slice(0, m.start)));
       const into = m.uncertain ? unclear : out;
       const list = into.get(m.id) ?? [];
       if (!list.some((x) => x.line === line)) {
@@ -146,7 +152,7 @@ export function indexResumeMentions(sections: ParsedSection[], asked: readonly s
           ...(practice ? { practice: true } : {}),
           ...(learning ? { learning: true } : {}),
           ...(courseTitle ? { courseTitle: true } : {}),
-          ...(bareList ? { bareList: true } : {}),
+          ...(bareList || studied ? { bareList: true } : {}),
           ...(project ? { depth: project.level } : {}),
           ...(claimOnly ? { claimOnly: true } : {}),
           ...(kind !== 'listed' && doneByOthers(line, m.start, m.end) ? { byOthers: true } : {}),
@@ -366,9 +372,19 @@ function namesOnLine(text: string, asked: ReadonlyArray<{ id: string; label: str
   const spans = asked.map(({ id }) => allSpans(text, id, own).concat(isAskedName(id) ? [] : allSpans(text, id)));
   return asked.flatMap(({ id, label }, i) => {
     const longer = spans.filter((_, k) => k !== i).flat();
-    const at = spans[i].find((s) => !longer.some((o) => o.start <= s.start && o.end >= s.end && o.end - o.start > s.end - s.start)) ?? spans[i][0];
+    const free = spans[i].filter((s) => !longer.some((o) => o.start <= s.start && o.end >= s.end && o.end - o.start > s.end - s.start));
+    // "CSS preprocessors like SASS/LESS": where the name itself stands, not the kind before it.
+    const at = free.find((s) => squeeze(text.slice(s.start, s.end)) === squeeze(label)) ?? free[0] ?? spans[i][0];
     return at ? [{ key: id, label, keys: namesFor(id), start: at.start, end: at.end }] : [];
   });
+}
+
+/** "Jira or a similar defect tracking tool" and "Manual test case design" ask for one entry of our list by two names: the row is called what its own line says. */
+function calledHere(row: RequirementRow, id: string, text: string): RequirementRow {
+  const entry = SKILL_BY_ID.get(id);
+  if (row.jdQuote === text || !entry || isAskedName(id)) return row;
+  const label = postName(id, entry.canonical, text);
+  return label === row.label ? row : { ...row, label, ...(row.fix ? { fix: row.fix.split(row.label).join(label) } : {}) };
 }
 
 /** Makes one row of the names a line of the post offers as one ask, at the best level the resume shows for any of them. */
@@ -400,7 +416,7 @@ function joinChoices(rows: RequirementRow[], postLines: readonly TaggedLine[], w
     for (const r of line) rows.splice(rows.indexOf(r), 1);
     for (const ask of asks) {
       if (!ask.members.some((id) => here.has(id))) continue;
-      const members = ask.members.map((id) => rowOf.get(id)!);
+      const members = ask.members.map((id) => calledHere(rowOf.get(id)!, id, text));
       const best = members.reduce((a, b) => (RANKS[b.level] > RANKS[a.level] ? b : a));
       const other = ask.open && RANKS[best.level] < RANKS.project ? bestStandIn(ask.members, index, others) : null;
       const better = other && RANKS[other.level] > RANKS[best.level] ? other : null;
@@ -420,6 +436,8 @@ function joinChoices(rows: RequirementRow[], postLines: readonly TaggedLine[], w
         skillIds: ids,
         label,
         options,
+        shownId: better?.id ?? best.skillIds[0],
+        optionNames: { ...Object.fromEntries(members.flatMap((m) => m.skillIds.map((id) => [id, m.label]))), ...(better ? { [better.id]: better.label } : {}) },
         ...(better ? { level, resumeQuote: better.quote, through: undefined, source: 'rules' as const, unsure: false, advice: [], projectDepth: better.projectDepth } : {}),
         fix: best.notScored ? best.fix : fixFor(level, line[0].tag, label),
       });
@@ -446,7 +464,8 @@ function askedAlone(rows: RequirementRow[], postLines: readonly TaggedLine[], an
       if (!line) continue;
       const tag = line.tag as ScoredTag;
       single.add(own.skillIds[0]);
-      rows.push({ ...own, id: `${tag}:${id}`, tag, jdQuote: line.text, fix: own.notScored ? own.fix : fixFor(own.level, tag, own.label) });
+      const called = calledHere(own, id, line.text);
+      rows.push({ ...called, id: `${tag}:${id}`, tag, jdQuote: line.text, fix: own.notScored ? own.fix : fixFor(own.level, tag, called.label) });
     }
   }
 }
@@ -626,6 +645,7 @@ export function buildRequirementRows(
     ownWordsOnly(rows);
     dropEchoes(rows);
     joinChoices(rows, lines, written, mentionIndex, others);
+    holdCertificates(rows, mentionIndex);
   }
 
   const databases = databaseRow(rows, lines, sections, mentionIndex, fixFor);

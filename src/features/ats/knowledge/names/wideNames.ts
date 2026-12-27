@@ -514,7 +514,7 @@ DAX
 T-SQL|TSQL|Transact-SQL
 Change Data Capture|CDC
 Slowly Changing Dimensions|SCD
-Star Schema
+Star Schema|Snowflake Schema|Star and Snowflake Schema|Star/Snowflake Schema
 Informatica|Informatica PowerCenter|PowerCenter
 IBM DataStage|DataStage
 Ab Initio
