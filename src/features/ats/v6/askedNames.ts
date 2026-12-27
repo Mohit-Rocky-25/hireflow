@@ -241,6 +241,7 @@ interface Found extends Span {
 }
 
 const overlaps = (a: Span, b: Span) => a.start < b.end && b.start < a.end;
+const pick = (x: Span | undefined): Partial<Span> => (x ? { start: x.start, end: x.end } : {});
 
 const inBracket = (text: string, at: number) => {
   const open = text.lastIndexOf('(', at);
@@ -453,8 +454,11 @@ export function askedOn(lines: readonly TaggedLine[], employer: ReadonlySet<stri
     }
     const echo = (m: SkillMention) => PRODUCT_GROUPS.has(m.skill.id) && !groupsNamed.has(m.skill.id) && owned.some((o) => o.start === m.start && o.end === m.end && width(o.entry) < width(m.skill.id));
     if (found.length === 0 && unclear.length === 0 && line.section !== 'title' && !listed.some(echo)) continue;
-    const kept = listed.filter((m) => !echo(m) && !(purpose(m) && !groupsNamed.has(m.skill.id)) && !said.some((f) => overlaps(f, m)));
-    for (const m of listed) {
+    // "Salesforce Apex" is written as one name of Apex and holds two: Salesforce does not take Apex away.
+    const ownPart = (m: SkillMention) => owned.find((o) => o.entry === m.skill.id && o.start >= m.start && o.end <= m.end && !said.some((f) => overlaps(f, o)));
+    const clear = listed.map((m) => (said.some((f) => overlaps(f, m)) ? { ...m, ...pick(ownPart(m)) } : m));
+    const kept = clear.filter((m) => !echo(m) && !(purpose(m) && !groupsNamed.has(m.skill.id)) && !said.some((f) => overlaps(f, m)));
+    for (const m of clear) {
       if (kept.includes(m)) continue;
       // The scan reports a skill once per line: look again without the products, in case the line also names the group.
       const rest = [...said, ...owned].reduce((t, f) => t.slice(0, f.start) + ' '.repeat(f.end - f.start) + t.slice(f.end), text);

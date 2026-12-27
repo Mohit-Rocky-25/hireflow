@@ -17,7 +17,7 @@ import { countedListedRows, countLevels, fitFromLevels, fitWithRange, gradeFor, 
 import { SKILL_CARDS } from '../knowledge/cards';
 import { stepLevel } from './levels';
 import { addedLines, withConfirmed, withoutRemoved, type ConfirmedAsk } from './confirmBox';
-import { isBusinessWord, isCsPost, isCsSkill, isPackageJob } from './csPost';
+import { isBusinessWord, isCsPost, isCsSkill, isPackageJob, hasTechTitle } from './csPost';
 import { scanSkillMentions } from '../engine/jdSpecification';
 import { readOnPost, titleAsk, wideCsNames, withAskedNames, isAskedName } from './askedNames';
 import { employerNamesIn, findUnrecognizedTerms, uncheckedAsks, unreadRequiredItems, unreadShare, type UnrecognizedTerm } from './unrecognized';
@@ -192,6 +192,8 @@ function aiReadBoth(ai: AiExtraction | null | undefined, sections: ParsedSection
   return ai.jdRequirements.length >= 3 && ai.matches.length >= ai.jdRequirements.length * 0.7 && quotes >= 1;
 }
 
+const MIN_NAMED_TECH = 2;
+
 /** Why the Fit score is not shown, or null when it can be. */
 export function withholdReason(x: {
   evidenceGuidance?: ApplicationGuidance;
@@ -206,6 +208,8 @@ export function withholdReason(x: {
   /** A CS post and a resume that each name enough CS skills: names are all this reading needs. */
   namedBoth?: boolean;
   computerScience?: boolean;
+  /** The title says it is a software or IT job. */
+  techTitle?: boolean;
   /** Mostly non-technical requirements, and few of them found by name. */
   namesOnlyMiss?: boolean;
   /** Short Required lines the rules could not read. */
@@ -216,6 +220,10 @@ export function withholdReason(x: {
   /** Required lines that name something HireFlow does not know. */
   unreadRequired?: string[];
 }): string | null {
+  // "Big Data architect", then a form to fill in: a tech job whose post names nothing to look for.
+  if (x.techTitle && !x.aiReadBoth && x.requiredRowCount < 3 && (x.scoredRowCount ?? x.rowCount) < MIN_NAMED_TECH) {
+    return `Not scored: this job names ${(x.scoredRowCount ?? x.rowCount) === 0 ? 'no tools or skills' : 'only one tool or skill'}, which is too little to judge a match fairly. If the company's full job post lists more, check your resume against that.`;
+  }
   if (x.domainTier === 'unsupported' && !x.computerScience && x.requiredRowCount < 3) {
     return x.rowCount === 0
       ? 'Not scored: HireFlow does not yet model this kind of job, and it found no skills in this post that it can score.'
@@ -237,6 +245,7 @@ export function withholdReason(x: {
   // Nursing, teaching, site work: the rules match names, and people in these jobs describe what they did
   // instead. A near-zero from names alone would be a verdict on the wording, not on the person.
   if (!x.aiReadBoth && x.namesOnlyMiss) {
+    if (x.computerScience) return 'Not scored: this post asks mostly for people and management skills, which few resumes name word for word. Turn on AI reading for a fair score.';
     return "Not scored: this kind of work is usually described in a person's own words, and HireFlow's rules match only names. Turn on AI reading for a fair score.";
   }
   // One skill read out of a full-length post is not a match score, however well the resume shows it.
@@ -449,6 +458,7 @@ export function buildRoasterReportV6(given: BuildReportInput): RoasterReportV6 {
     postWords: input.jdText.split(/\s+/).filter(Boolean).length,
     namedBoth: computerScience && requiredRowCount >= MIN_QUOTED_REQUIRED && [...mentionIndex.keys()].filter(isCsSkill).length >= MIN_QUOTED_REQUIRED,
     computerScience,
+    techTitle: hasTechTitle(own.jd.roleTitle ?? ''),
     aiReadBoth: aiReadBoth(input.aiExtraction, input.sections),
     quotedRequired: scoredRows.filter((r) => r.tag === 'required' && r.resumeQuote && (r.level === 'work' || r.level === 'project')).length,
   });

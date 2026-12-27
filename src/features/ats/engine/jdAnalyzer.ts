@@ -9,6 +9,7 @@ import { ALL_TAXONOMY_SKILLS, verifyAmbiguityGuard } from '../knowledge/taxonomy
 import { resolveCompetency } from '../knowledge/ontology';
 import rolesData from '../knowledge/roles.json';
 import { JdAnalysis, JdRequirement, InferredRecommendation } from './types';
+import { CS_TITLE } from '../../../config/computerScience';
 import { preprocessJdText } from './jdPreprocess';
 import { settleUncertain } from './riskyMeaning';
 import { ENGINEERING_SKILL_IDS, isPhysicalEngineering } from '../knowledge/taxonomy/engineeringPack';
@@ -554,6 +555,13 @@ function mapLevelToken(raw: string): 'entry' | 'mid' | 'senior' | 'lead' | undef
   const REQUIREMENT_CUE_REGEX =
     /\b(?:experience|proficien\w*|knowledge|skills?|familiar\w*|must|should|required|requirement|looking\s+for|you\s+(?:will|have|bring)|you['’]ll|ability|able\s+to|understanding|expertise|strong|solid|hands[\s-]*on|background|degree|graduate)\b/i;
 
+  // "Responsibilities Manage the database ...", "What we need is someone who ...": the duties themselves, run into one line.
+  const DUTIES_RUN_IN = /^(?:(?:key\s+|job\s+|main\s+)?(?:roles?\s*(?:&|and)\s*)?responsibilities\b|what\s+we\s+need\b|(?:design|develop|build|prepare|write|manage|maintain|test|create|implement)\s*,\s*(?:design|develop|build|prepare|write|manage|maintain|test|create|implement|execute)\b|the\s+(?:\w+\s+){0,3}(?:analyst|developer|engineer|administrator|architect|tester|consultant|candidate)\s+will\b)/i;
+  /** "Compensation" and "Salary" are often a field of the ad with one value, and the job goes on right after it. */
+  const PAY_LABEL = /^(?:compensation|salary|ctc|pay)\s*[:\-–]?\s*$/i;
+  const JOB_GOES_ON = /\bjob\s+description\b|^\W*key\s?skills\b|\bresponsibilities\b|^\W*(?:strong|good|extensive|hands[\s-]*on)\b.{0,40}\b(?:experience|knowledge|skills?|coding|understanding)\b/i;
+  let underPayLabel = false;
+
   // A recruiter's mail often has no headings: "Conducts data analysis ... using SAP BW, Informatica, Tableau" and a job
   // board's "Keyskills Java Spring Hibernate" are the whole ask. Prose about the company ("we", "our clients") is not.
   const listsTheTools = (line: string) =>
@@ -612,6 +620,7 @@ function mapLevelToken(raw: string): 'entry' | 'mid' | 'senior' | 'lead' | undef
     const header = classifyJdHeader(line);
     if (header) {
       currentSection = header.kind;
+      underPayLabel = PAY_LABEL.test(line);
       if (header.kind === 'nice') currentImportance = 'nice';
       else if (header.kind === 'requirements' || header.kind === 'responsibilities') currentImportance = 'must';
       if (!header.inline || header.kind === 'skip' || header.kind === 'context') {
@@ -620,6 +629,11 @@ function mapLevelToken(raw: string): 'entry' | 'mid' | 'senior' | 'lead' | undef
       }
       line = header.inline;
       lowerLine = line.toLowerCase();
+    }
+    if (underPayLabel && currentSection === 'skip' && JOB_GOES_ON.test(line)) {
+      currentSection = 'requirements';
+      currentImportance = 'must';
+      underPayLabel = false;
     }
     if (currentSection === 'skip' || currentSection === 'context') {
       specification.push({ text: line, section: currentSection, mappedSkillIds: [], excludedSkillIds: [] });
@@ -639,6 +653,7 @@ function mapLevelToken(raw: string): 'entry' | 'mid' | 'senior' | 'lead' | undef
       !isBulletLine &&
       line.split(/\s+/).length > 25 &&
       !REQUIREMENT_CUE_REGEX.test(line) &&
+      !DUTIES_RUN_IN.test(line) &&
       !(!hasRequirementHeading && listsTheTools(line))
     ) {
       specification.push({ text: line, section: 'context', mappedSkillIds: [], excludedSkillIds: [] });
@@ -647,7 +662,7 @@ function mapLevelToken(raw: string): 'entry' | 'mid' | 'senior' | 'lead' | undef
 
     // Before the first heading, a post introduces the company ("we elevate brands and customer
     // experience"). When its headings carry the requirements, such a line counts only if it asks for something.
-    if (currentSection === 'unknown' && firstContentHeading > lineIdx && !isBulletLine && line.split(/\s+/).length > 8 && !INTRO_ASKS.test(line)) {
+    if (currentSection === 'unknown' && firstContentHeading > lineIdx && !isBulletLine && line.split(/\s+/).length > 8 && !INTRO_ASKS.test(line) && !DUTIES_RUN_IN.test(line)) {
       specification.push({ text: line, section: 'context', mappedSkillIds: [], excludedSkillIds: [] });
       continue;
     }
@@ -900,6 +915,9 @@ function mapLevelToken(raw: string): 'entry' | 'mid' | 'senior' | 'lead' | undef
   // A short name with several meanings ("Mentor", "Tooling") counts when the post names other skills of its branch.
   const unclearOnly = [...unclearIds].filter((id) => !clearIds.has(id));
   const settled = settleUncertain(unclearOnly, clearIds);
+  // "Oracle DBA Expert": what a software job is named after is what its lines mean by it.
+  const jobTitle = specification.find((l) => l.section === 'title')?.text ?? '';
+  if (CS_TITLE.test(jobTitle)) for (const m of scanSkillMentions(jobTitle)) if (unclearIds.has(m.skill.id)) settled.add(m.skill.id);
   for (const id of unclearOnly) if (!settled.has(id) && !requirementsMap.get(id)?.orGroupId) requirementsMap.delete(id);
 
   const rawSkills = Array.from(requirementsMap.values());
