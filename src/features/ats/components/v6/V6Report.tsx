@@ -29,6 +29,7 @@ import {
   requiredShownNote,
   firstName,
   quoteLine,
+  throughText,
 } from '../../v6/labels';
 import { CopyLine, RewriteCard } from '../RewriteCard';
 import { GET_REWRITES, REWRITES_IDLE, REWRITES_LOADING, REWRITES_NOTE, type RewriteState } from '../../aiRewrites';
@@ -482,6 +483,7 @@ const V6RequirementItem: React.FC<{ row: RequirementRow; variant: V6Variant; onA
       </div>
       <p className={s.muted}>Post: &ldquo;{quoteLine(row.jdQuote)}&rdquo;</p>
       {row.resumeQuote && <p className={s.quote}>Your resume: &ldquo;{row.resumeQuote}&rdquo;</p>}
+      {row.resumeQuote && row.through && <p className={s.muted}>{throughText(row)}</p>}
       {row.ask && onAnswer && (
         <div className="flex flex-wrap items-center gap-3">
           <p className={s.heading}>{row.ask.text}</p>

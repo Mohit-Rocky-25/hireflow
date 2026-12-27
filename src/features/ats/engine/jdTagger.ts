@@ -90,10 +90,11 @@ export function jdHasSections(specification: JdAnalysis['specification']): boole
 
 /** "Node.js (NestJS preferred)": the bracket is a plus, the skill before it is still a must. */
 const PLUS_BRACKET = /\([^()]*\b(?:preferred|preferable|desirable|a\s+plus|an\s+advantage|nice\s+to\s+have|good\s+to\s+have|optional)\b[^()]*\)/gi;
-function onlyInPlusBracket(ids: ReadonlySet<string>, line: string): boolean {
+function onlyInPlusBracket(ids: ReadonlySet<string>, line: string, names: readonly RegExp[] = []): boolean {
   const brackets = [...line.matchAll(PLUS_BRACKET)].map((m) => [m.index!, m.index! + m[0].length]);
   if (brackets.length === 0) return false;
-  const at = scanSkillMentions(line).filter((m) => ids.has(m.skill.id));
+  const read = scanSkillMentions(line).filter((m) => ids.has(m.skill.id));
+  const at = read.length > 0 ? read : names.flatMap((re) => [...line.matchAll(new RegExp(re.source, 'gi'))].map((m) => ({ start: m.index! + 1, end: m.index! + m[0].length - 1 })));
   return at.length > 0 && at.every((m) => brackets.some(([a, b]) => m.start >= a && m.end <= b));
 }
 
@@ -116,7 +117,7 @@ export function tagForSkills(
     .map((n) => new RegExp(`(?:^|[^a-z0-9])${n.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?:$|[^a-z0-9])`, 'i'));
   const names_ = (l: TaggedLine) => nameRes.some((re) => re.test(l.text));
   const own = sourceSentence ? lines.find((l) => l.text === sourceSentence || l.text.endsWith(sourceSentence)) : undefined;
-  const place = (tag: ReqTag, text: string) => ({ tag: tag === 'required' && onlyInPlusBracket(ids, text) ? ('preferred' as const) : tag, jdQuote: text });
+  const place = (tag: ReqTag, text: string) => ({ tag: tag === 'required' && onlyInPlusBracket(ids, text, nameRes) ? ('preferred' as const) : tag, jdQuote: text });
   for (const tag of TAG_PRIORITY) {
     if (own && own.tag === tag) return place(tag, own.text);
     // The skill's id on the line, or its exact name written there (the parser may have mapped the

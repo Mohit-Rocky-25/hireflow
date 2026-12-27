@@ -33,6 +33,7 @@ import {
   requiredShown,
   requiredShownNote,
   firstName,
+  throughText,
 } from '@/features/ats/v6/labels';
 import { skillLine } from '@/features/ats/v6/skillLine';
 import { LEVEL_RANK } from '@/features/ats/v6/levels';
@@ -287,7 +288,7 @@ function readingSection(r: RoasterDocInput['result']): DocSection {
   const rep = r.evidencePipeline;
   const blocks: Block[] = [p(aiReadIntro(rep, r.v6.computerScience)), p(aiPrivacyLine(rep), { tone: 'muted' })];
   if (rep?.mode === 'ai+rules') {
-    const { reworded, hinted, readByAi, other } = aiRowsOf(rep, r.v6.requirements);
+    const { reworded, hinted, readByAi, other } = aiRowsOf(rep, r.v6.requirements, r.v6.uncheckedAsks);
     const added = readByAi.length + rep.addedRequirements.length;
     blocks.push(p(`${r.v6.computerScience ? `${plural(hinted.length, 'line')} that may show a skill you did not name` : `${plural(reworded.length, 'skill')} counted from your wording`} · ${plural(added, 'requirement')} the rules missed · ${plural(rep.rejectedClaims, 'AI claim')} thrown out (quote not in your resume)`, { tone: 'muted' }));
     if (hinted.length) blocks.push(label('Lines that may show a skill you did not name (not counted)'), ...list(hinted.map((x) => x.label)));
@@ -353,6 +354,7 @@ function skillsSection(r: RoasterDocInput['result'], site: string): DocSection {
         const notes = [
           row.source === 'ai_verified' && (row.aiRequirement || row.resumeQuote) ? 'Read by AI.' : '',
           row.confirmed ? 'Confirmed by you.' : '',
+          (row.resumeQuote && throughText(row)) || '',
           ...row.advice.slice(row.level === 'missing' ? 1 : 0).map((a) => `${a.kind === 'implied' ? 'Implied: ' : 'Transferable: '}${a.text}`),
           needsProof(row.level) ? '' : row.fix ?? '',
         ].filter(Boolean);
@@ -439,6 +441,9 @@ function formatSection(r: RoasterDocInput['result'], resumeText: string): DocSec
   return { id: 'format', title: 'Format and the file', blocks };
 }
 
+/** How many skills get their whole learning plan on paper. */
+const FULL_PLANS = 5;
+
 /** Several short sentences as one: each keeps its words and loses its own full stop. */
 const inOneLine = (xs: readonly string[]) => xs.map((x) => x.replace(/\.\s*$/, '')).join('; ');
 
@@ -486,9 +491,12 @@ function learningSection(r: RoasterDocInput['result'], planItems: PlanItem[], st
   const weakSteps = [...new Set(weak.flatMap((it) => it.steps.filter((x) => x.title !== 'Add it to your resume').map(stepText).map((x) => general(it, x))))].filter(sharedByWeak);
   if (weakSteps.length) blocks.push(card(label('For each skill you list but do not show yet'), p(`Plan: ${weakSteps.join(' ')}`)));
   const firstSaid = new Map<string, string>();
+  // Nobody learns twelve things at once: the first ones get their whole plan on paper, the rest one row each.
+  const inFull = new Set([...items].sort((a, b) => a.stageOrder - b.stageOrder).slice(0, FULL_PLANS));
   for (const st of stages) {
+    if (!st.items.some((it) => inFull.has(it))) continue;
     blocks.push(h(`${st.title} · ${plural(st.items.length, 'skill')}`), p(st.desc, { tone: 'muted' }));
-    for (const it of st.items) {
+    for (const it of st.items.filter((x) => inFull.has(x))) {
       const shared = (t: string) => sharedKey(general(it, t));
       // Text another skill above already gave is pointed to, not repeated.
       const sameAs = (kind: string, t: string): string => {
@@ -514,6 +522,21 @@ function learningSection(r: RoasterDocInput['result'], planItems: PlanItem[], st
       if (doneWhen.length) one.push(p(`Done when you can show: ${sameAs('done', inOneLine(doneWhen))}.`, { tone: 'muted' }));
       blocks.push(card(...one));
     }
+  }
+  const later = items.filter((it) => !inFull.has(it));
+  if (later.length) {
+    blocks.push(h(`After those · ${plural(later.length, 'skill')}`), p('In short here. The Learning tab on the screen has the whole plan for each.', { tone: 'muted' }));
+    blocks.push({
+      k: 'table',
+      head: ['Skill', 'Where it stands', 'Start with (free)', 'Line once it is true'],
+      widths: [0.2, 0.16, 0.3, 0.34],
+      rows: later.map((it) => [
+        cell(`${it.canonical} · ${importanceText(it.required)}`, undefined, true),
+        cell(`${learnStatusText(it.status, it.inProgress)}${it.effort ? `, effort ${it.effort.toLowerCase()}` : ''}`),
+        cell(it.resources?.[0] ? `${it.resources[0].title} (${it.resources[0].url})` : it.topics?.[0] ?? '—', 'muted'),
+        cell(it.exampleBullet),
+      ]),
+    });
   }
   return { id: 'learning', title: LEARNING_TITLE, blocks };
 }

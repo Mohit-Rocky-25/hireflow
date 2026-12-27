@@ -7,7 +7,7 @@ import { WIDE_NAMES, type NameField } from './wideNames';
 
 type Parts = [why: string, topics: string[], build: string, line: string, evidence: string[], effort: CatalogEntry['effort']];
 
-const PLANS: Record<NameField | 'other', (n: string) => Parts> = {
+const PLANS: Record<NameField | 'other' | 'exchange', (n: string) => Parts> = {
   languages: (n) => [
     `Teams that name ${n} have code in it to read and change from the start.`,
     [`Reading and running a small ${n} example`, 'Its everyday building blocks', 'Handling errors and odd input', 'Testing and debugging it'],
@@ -92,6 +92,13 @@ const PLANS: Record<NameField | 'other', (n: string) => Parts> = {
     `Use ${n} on a project of yours and write down what changed because of it. Done when: you can point at one decision it led to.`,
     `Used ${n} on [project], which led to [decision or change]`, ['The project showing it', 'A short note on what changed'], 'Small',
   ],
+  // What services speak to each other: JSON is no language to write a tool in, and HTTP needs no network lab.
+  exchange: (n) => [
+    `Every service that talks to another one uses something like ${n}, so be ready to read it and to say what went wrong in it.`,
+    [`Reading a real ${n} exchange between a page and a server`, 'Its parts, and which ones your code sets', 'Wrong or missing values', 'What both sides do when it fails'],
+    `Take a small API of your own, or a free public one, and look at the ${n} it sends and receives with curl or Postman. Done when: your code answers three kinds of wrong input with a clear message.`,
+    `Handled ${n} in [service or page], with clear answers to [kinds of wrong input]`, ['The code', 'Saved examples of a good and a bad exchange'], 'Small',
+  ],
   certificates: (n) => [
     `${n} is an exam. It opens some doors, and what you can do in practice still decides the interview.`,
     [`The topic list the exam publishes`, 'One topic at a time, tried out as well as read', 'Practice questions, and why each wrong answer is wrong', 'Whether this job really needs it'],
@@ -116,7 +123,11 @@ export function fieldOfSkill(names: readonly string[]): NameField | undefined {
   return undefined;
 }
 
+/** Formats and protocols of web services, whatever part of the list they stand in. */
+const EXCHANGED = /^(?:JSON(?:-LD)?|XML|XSD|YAML|Protobuf|Avro|HTTPS?(?:\/HTTPS?)?|REST(?:ful)?(?: APIs?)?|SOAP(?: .*)?|WSDL|WebSockets?|AJAX)$/i;
+
 export function planForName(field: NameField | undefined, name: string): CatalogEntry {
-  const [whyItMatters, topics, proofProject, resumeAction, evidence, effort] = PLANS[field ?? 'other'](name);
+  const kind = EXCHANGED.test(name.trim()) ? 'exchange' : (field ?? 'other');
+  const [whyItMatters, topics, proofProject, resumeAction, evidence, effort] = PLANS[kind](name);
   return { whyItMatters, concepts: `Learn ${name}: ${topics.join('; ')}.`, topics, proofProject, resumeAction, evidence, effort };
 }

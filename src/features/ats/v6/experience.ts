@@ -4,6 +4,7 @@
 // worth: what was done, where, and what it was called does. Weights live in src/config/experienceRules.ts.
 // ============================================================
 
+import { clip } from '../../../lib/clip';
 import { EXPERIENCE_NAME, type ExperienceType } from '../../../config/experienceRules';
 import type { ParsedSection } from '../engine/types';
 import { readLength, readSpan, type Span } from './experienceDates';
@@ -12,7 +13,7 @@ import { DEGREE, JOB_TITLE, saysWhatWasDone, type ReadLine } from './lineContext
 const VISIT = /\b(?:industrial|industry|plant|factory|site|field|educational)\s+(?:visits?|tours?|trips?)\b/i;
 /** A course sold as an internship, or a class: something was practised, nobody was served. */
 const COURSE =
-  /\b(?:virtual\s+(?:internship|experience)|(?:job|work)\s+simulation|forage|online\s+(?:course|training|internship\s+program)|certification\s+(?:course|program\w*|training)|(?:certificate|crash|short[\s-]term|add[\s-]on|value[\s-]added)\s+course|bootcamp|webinar|seminar|workshops?\s+on|coursera|udemy|edx|nptel|swayam|great\s+learning|simplilearn|upgrad|internshala\s+training|cadd\s+cent(?:re|er)|cad\s+cent(?:re|er)|niit|aptech|naresh\s+i\s*technologies|besant|training\s+(?:institute|cent(?:re|er)|academy)|coaching|academy|skill\s+development\s+(?:course|program\w*)|soft[\s-]skills?\s+training|aicte|edunet|smartinternz|oasis\s+infobyte|codsoft|codealpha|prodigy\s+infotech)\b/i;
+  /\b(?:virtual\s+(?:internship|experience)|(?:job|work)\s+simulation|forage|online\s+(?:course|training|internship\s+program)|certification\s+(?:course|program\w*|training)|(?:certificate|crash|short[\s-]term|add[\s-]on|value[\s-]added)\s+course|bootcamp|webinar|seminar|workshops?\s+on|coursera|udemy|tryhackme|hack\s?the\s?box|letsdefend|microsoft\s+learn|learning\s+path|edx|nptel|swayam|great\s+learning|simplilearn|upgrad|internshala\s+training|cadd\s+cent(?:re|er)|cad\s+cent(?:re|er)|niit|aptech|naresh\s+i\s*technologies|besant|training\s+(?:institute|cent(?:re|er)|academy)|coaching|academy|skill\s+development\s+(?:course|program\w*)|soft[\s-]skills?\s+training|aicte|edunet|smartinternz|oasis\s+infobyte|codsoft|codealpha|prodigy\s+infotech)\b/i;
 const ARTICLES = /\barticle(?:d|ship)\b/i;
 const APPRENTICE = /\bapprentic(?:e|es|eship|eships)\b/i;
 const CLINICAL = /\b(?:clinical|hospital|ward|bedside)\s+(?:training|posting|postings|rotation|rotations|internship|experience\s+as\s+(?:a\s+)?student|practice)\b|\b(?:compulsory|rotatory|rotating)\s+(?:\w+\s+)?internship\b|\bhouse\s+(?:surgeon|officer|job)\b/i;
@@ -194,7 +195,7 @@ export function readExperience(lines: readonly ReadLine[], asOf: Date): Experien
       const told = own.find((l) => l.length < MAX_LINE && /\bwork(?:ed|ing)\s+(?:as|at|in|for|with)\b/i.test(l) && readSpan(l, asOf));
       const span = readSpan(heads.join(' | '), asOf) ?? (told ? readSpan(told, asOf) : null);
       const title = own.find((l) => JOB_TITLE.test(l) || TYPE_WORD.test(l)) ?? own[0];
-      entries.push({ type, title: title.length > 110 ? `${title.slice(0, 107)}...` : title, span, text });
+      entries.push({ type, title: clip(title, 110), span, text });
       for (const l of own) if (!typeOfLine.has(l)) typeOfLine.set(l, type);
     }
     run = [];

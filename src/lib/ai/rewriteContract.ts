@@ -347,6 +347,9 @@ function checkTip(raw: string, target: RewriteTarget): string {
   if (!raw || n < 3 || n > REWRITE_LIMITS.tipWords || /[%[\]<>{}\d]|per\s?cent/i.test(raw) || !/\?$/.test(raw)) return '';
   const known = vocabulary(`${target.heading} ${target.line}`);
   const words = raw.match(/[A-Za-z][A-Za-z0-9+#]*/g) ?? [];
+  // "Worked with designer" and "What did you design?": the designer's work is not the writer's.
+  const mate = /^work(?:ed|ing|s)?\s+(?:closely\s+)?with\s+(?:an?\s+|the\s+|our\s+)?([a-z]{4,})(?:ers?|ors?|ists?)\b/i.exec(target.line)?.[1];
+  if (mate && new RegExp(`\\bdid\\s+you\\s+${mate}\\w*`, 'i').test(raw)) return 'Which part of that work was yours, and what came of it?';
   return words.some((w, i) => isName(w, i === 0) && w !== 'I' && !known.has(w.toLowerCase())) || /\b(?:such as|like|for example|e\.?g)\b/i.test(raw) ? '' : raw;
 }
 

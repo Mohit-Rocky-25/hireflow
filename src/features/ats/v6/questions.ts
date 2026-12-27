@@ -4,6 +4,7 @@
 // their answer settles it: Yes confirms the row, No takes the credit away. Nothing is ever marked "unsure".
 // ============================================================
 
+import { clip } from '../../../lib/clip';
 import { fixFor } from './requirements';
 import type { EvidenceLevel, RequirementRow, UseQuestion } from './types';
 
@@ -12,7 +13,7 @@ export const MAX_QUESTIONS = 3;
 
 export type UseAnswers = Readonly<Record<string, boolean>>;
 
-const short = (t: string) => (t.length > 160 ? `${t.slice(0, 157)}...` : t);
+const short = (t: string) => clip(t, 160);
 
 /** What the row falls back to when the answer is No. */
 export interface Fallback { level: EvidenceLevel; quote: string | null; depth?: number }

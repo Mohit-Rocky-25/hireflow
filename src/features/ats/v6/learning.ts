@@ -132,7 +132,8 @@ function asListed(i: LearningPathItem): LearningPathItem {
     action: `If you have used ${i.canonical} at work or in a project, add one bullet there that says what you did with it and the result. That alone moves it from "listed" to "shown".`,
   };
   const steps = [show, ...(proof ? [{ ...proof, title: 'If you have not used it yet' }] : []), ...(add ? [add] : [])].map((st, n) => ({ ...st, stepNumber: n + 1 }));
-  return { ...i, status: 'weak', whyItMatters: i.whyItMatters.startsWith(lead) ? i.whyItMatters : lead + i.whyItMatters, steps };
+  // The work is one line about something already done.
+  return { ...i, status: 'weak', effort: 'Small', whyItMatters: i.whyItMatters.startsWith(lead) ? i.whyItMatters : lead + i.whyItMatters, steps };
 }
 
 /** Being learned already: the plan is the same, and it says so. */

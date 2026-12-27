@@ -15,6 +15,7 @@ import { bestClueLine, CLUES_WHEN_UNNAMED } from './clues';
 import { usedThoughOnlyListed } from './corroborate';
 import { isNotUsageOf, levelOfMention, LEVEL_RANK, sentencesOf, type DirectMention, type LevelResult } from './levels';
 import { saysWhatWasDone } from './lineContext';
+import { clip } from '../../../lib/clip';
 import type { EvidenceLevel } from './types';
 
 /** Says the person has not done it. Being on the way to learn it is a different thing. */
@@ -34,7 +35,7 @@ export const LEARNING_LABEL =
 const ONGOING_COURSE = /\b(?:courses?|trainings?|certifications?|bootcamp|classes)\b[^.;]{0,80}\(?\b(?:ongoing|in\s+progress|pursuing|not\s+(?:yet\s+)?(?:finished|completed?))\b|\b(?:pursuing|ongoing)\s+(?:\w+\s+){0,4}(?:course|training|certification|bootcamp)\b/i;
 
 /** "Microsoft PL-300 Power BI Data Analyst - preparing, exam planned for March": not passed yet. */
-const EXAM_AHEAD = /[-–—(:,]\s*(?:currently\s+)?preparing\b|\bpreparing\s+for\b[^.;]{0,60}\b(?:exam|certif\w+)\b|\bexam\s+(?:is\s+)?(?:planned|scheduled|booked|due|in\s+\w+)\b/i;
+const EXAM_AHEAD = /[-–—(:,]\s*(?:currently\s+)?preparing\b|\bpreparing\s+for\b[^.;]{0,60}\b(?:exam|certif\w+)\b|\bexam\s+(?:is\s+)?(?:not\s+(?:yet\s+)?(?:taken|given|done|written|attempted)|pending|yet\s+to|planned|scheduled|booked|due|in\s+\w+)\b/i;
 
 const ATTENDED = /\b(?:attended|participated\s+in|undergone|underwent|completed)\b[^.;]{0,60}\b(?:workshop|seminar|webinar|training|course|session|boot\s?camp|programme?)\b/i;
 
@@ -61,9 +62,14 @@ export function stanceOf(ids: ReadonlySet<string>, m: DirectMention): Stance {
   return LEARNING.test(m.line) || ATTENDED.test(m.line) ? 'learning' : 'denied';
 }
 
+/** A virtual internship or a course is practice, whatever heading it stands under; real project work is the better proof. */
+const COURSE_PROOF = 0.5;
+
 interface Named {
   mention: DirectMention;
   level: EvidenceLevel;
+  /** The skill the line really names, when it is not the asked one: PyTorch for Python. */
+  via?: string;
 }
 
 const better = (a: Named, b: Named | null): boolean => {
@@ -93,9 +99,9 @@ export function namedLevel(
   let best: Named | null = null;
   const take = (id: string, m: DirectMention, asTool: boolean) => {
     const stance = stanceOf(new Set([id]), m);
-    const level: EvidenceLevel = stance === 'learning' ? 'learning' : stance === 'denied' ? 'contradicted' : m.courseTitle || NOT_AT_WORK.test(m.line) ? 'listed' : levelOfMention(m);
+    const level: EvidenceLevel = stance === 'learning' ? 'learning' : stance === 'denied' ? 'contradicted' : m.courseTitle || NOT_AT_WORK.test(m.line) ? 'listed' : m.proof !== undefined && m.proof <= COURSE_PROOF && levelOfMention(m) === 'work' ? 'project' : levelOfMention(m);
     if (asTool && (level === 'learning' || level === 'contradicted')) return;
-    const found = { mention: m, level };
+    const found: Named = { mention: m, level, ...(ids.includes(id) ? {} : { via: id }) };
     if (better(found, best)) best = found;
   };
   for (const id of ids) {
@@ -113,6 +119,7 @@ export function namedLevel(
       source: 'rules',
       unsure: false,
       advice: top.level === 'listed' ? nameItHere(ids, index, doneLines, true) : [],
+      ...throughAnother(top, ids, label),
       ...(top.level === 'project' && top.mention.depth !== undefined ? { projectDepth: top.mention.depth } : {}),
     };
   }
@@ -130,7 +137,14 @@ export function namedLevel(
   return { level: 'missing', quote: null, source: 'rules', unsure: false, advice: nameItHere(ids, index, doneLines, false, label) };
 }
 
-const short = (t: string) => (t.length > 110 ? `${t.slice(0, 107).trimEnd()}...` : t);
+/** "Built a classifier with PyTorch" counts for Python, and a reader who looks for the word Python does not find it there. */
+function throughAnother(top: Named, ids: readonly string[], label: string): { through?: string } {
+  const via = top.via && (SKILL_BY_ID.get(top.via)?.canonical ?? askedName(top.via)?.label);
+  if (!via || namesOf(top.mention.line, new Set(ids)).length > 0 || top.mention.line.toLowerCase().includes(label.toLowerCase())) return {};
+  return { through: via };
+}
+
+const short = (t: string) => clip(t, 110);
 
 /** A line that reads like the skill without naming it: said as advice, never counted. */
 function nameItHere(ids: readonly string[], index: ReadonlyMap<string, DirectMention[]>, doneLines: DirectMention[], listed: boolean, label?: string): LevelResult['advice'] {

@@ -19,7 +19,7 @@ export const PEOPLE = /^(?:the\s+|a\s+|my\s+|our\s+)?(?:senior|junior)?\s*(?:doc
 export const DID_LEAD = ':';
 /** The line opens with the result, so the person's action goes in front of it. */
 export const RESULT_LEAD = ';';
-export const PLAIN_RESULT = /^(?:Crash|Response|Page|Query|Load|Build|Error|Sales|Attendance|Downtime|Scrap|Rejection|Waste|Wastage|Yield|Cost|Costs|Time|Output|Complaints|Cycle|Fuel|Power|Pass|Defect|Defects)\b/;
+export const PLAIN_RESULT = /^(?:(?:Build|Load|Query|Page|Error)(?=s?\s+(?:times?|speeds?|sizes?|rates?|errors?|failures?|fell|dropped|went|came|took|now|on|reduced|cut)\b)|Crash|Response|Sales|Attendance|Downtime|Scrap|Rejection|Waste|Wastage|Yield|Cost|Costs|Time|Output|Complaints|Cycle|Fuel|Power|Pass|Defect|Defects)\b/;
 
 const JOINS_DIRECTLY = /^(?:using|for|on|in|with|following|at|through|under|over|by)$/;
 /** "Compared it with the old bill", "reduced the waste": a sentence of their own. "Published test data" is not one. */

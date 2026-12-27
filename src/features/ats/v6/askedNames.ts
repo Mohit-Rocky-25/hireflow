@@ -10,7 +10,7 @@
 import { CS_TITLE, NOT_A_TITLE_SKILL, TITLE_SKILL_CATEGORIES } from '../../../config/computerScience';
 import { MODULE_CODES, MODULE_LIST_MIN, type ModuleCodes } from '../../../config/businessPackages';
 import { ORDINARY_WORDS } from '../../../config/ordinaryWords';
-import { ALSO_NAMES, ALSO_WRITTEN, FOR_OUTPUT, GROUP_NAMES, OWN_NAMES, PRODUCT_GROUPS, SAME_JOB } from '../../../config/productGroups';
+import { ALSO_NAMES, ALSO_WRITTEN, FOR_OUTPUT, GROUP_NAMES, OWN_NAMES, PRODUCT_GROUPS, SAME_JOB, SHORT_FORMS } from '../../../config/productGroups';
 import type { SkillResult } from '../engine/types';
 import type { TaggedLine } from '../engine/jdTagger';
 import { classifyJdHeader, groupMentionsByDisjunction, scanSkillMentions, type SkillMention } from '../engine/jdSpecification';
@@ -61,6 +61,7 @@ interface WideEntry extends WideName {
 }
 const WIDE: readonly WideEntry[] = WIDE_NAMES.map((w) => ({ ...w, id: keyOf(w.name), forms: w.spellings.map((s) => spelling(s.text, s.word === true, s.noun === true)) }));
 const WIDE_BY_NAME = new Map(WIDE.map((w) => [w.name, w]));
+const WIDE_BY_ID = new Map(WIDE.map((w) => [w.id, w]));
 
 /** Every name a post has asked for so far: ids are made from the name, so a second scan finds the same entry. */
 const ASKED = new Map<string, AskedName>();
@@ -149,15 +150,39 @@ function codesOn(text: string, packages: readonly ModuleCodes[]): Array<Span & {
   });
 }
 
+const SHORT = new Map(Object.entries(SHORT_FORMS).map(([name, f]) => [keyOf(name), f]));
+/** "Lambda" on a line that names AWS. */
+function shortOn(id: string, text: string): Array<Span & { said: string }> {
+  const f = SHORT.get(id);
+  if (!f || !f.beside.test(text)) return [];
+  return [...text.matchAll(f.form)].map((m) => ({ start: m.index!, end: m.index! + m[0].length, said: WIDE_BY_ID.get(id)!.name }));
+}
+
 /** Where `text` names one of the asked names. */
 export function askedSpans(text: string, id: string): Span[] {
   const n = ASKED.get(id);
   if (!n) return [];
   const spans: Span[] = spansOf(n.spellings, text, text.toLowerCase(), true).filter((x) => !OTHER_PRODUCT[text.slice(x.start, x.end).toLowerCase()]?.test(text.slice(x.end)));
+  spans.push(...shortOn(id, text).filter((c) => !spans.some((x) => overlaps(x, c))));
   // "Modules: MM, SD" on a resume.
   if (MODULE_IDS.has(id)) spans.push(...codesOn(text, /\bmodules?\b/i.test(text) ? MODULE_CODES : []).filter((c) => keyOf(c.name) === id && !spans.some((x) => overlaps(x, c))));
   return spans;
 }
+
+/** Every place where the line names an asked name or an entry of the skill list; the scan itself reports an entry once per line. */
+export function allSpans(text: string, id: string, blocked: readonly Span[] = []): Span[] {
+  if (isAskedName(id)) return askedSpans(text, id);
+  let rest = blocked.reduce((t, b) => t.slice(0, b.start) + ' '.repeat(b.end - b.start) + t.slice(b.end), text);
+  const out: Span[] = [];
+  for (let i = 0; i < MOST_TIMES; i++) {
+    const m = scanSkillMentions(rest).find((x) => x.skill.id === id);
+    if (!m) break;
+    out.push({ start: m.start, end: m.end });
+    rest = rest.slice(0, m.start) + ' '.repeat(m.end - m.start) + rest.slice(m.end);
+  }
+  return out;
+}
+const MOST_TIMES = 3;
 
 /** What was read on a line of the post, bare module codes included, so that no part of it is reported as unknown. */
 export function readOnPost(lines: readonly TaggedLine[]): (line: TaggedLine) => Span[] {
@@ -185,6 +210,22 @@ function register(id: string, label: string, category: AskedName['category'], sp
   const n: AskedName = { id, label, category, ...(field ? { field } : {}), spellings, ...(group ? { group } : {}), ...(entry ? { entry } : {}) };
   ASKED.set(id, n);
   return n;
+}
+
+/** Bare module codes of one package are one ask when they were read as one list. */
+export const areModules = (a: string, b: string) => MODULE_IDS.has(a) && MODULE_IDS.has(b);
+/** "Nagios, Zabbix, PRTG" lists products of one kind: any of them meets it, whatever stands between them. */
+export function listedAsOneKind(a: string, b: string, sameJob: boolean): boolean {
+  const [x, y] = [ASKED.get(a)?.group, ASKED.get(b)?.group].map((g) => (g && SAME_JOB.has(g) ? g : undefined));
+  return x !== undefined && y !== undefined ? x === y : (x ?? y) !== undefined && sameJob;
+}
+
+/** A name of the wide list as an asked name, so the resume can be searched for it ("or similar"). */
+export function wideId(name: string): string | null {
+  const w = WIDE_BY_NAME.get(name);
+  if (!w) return null;
+  if (!ASKED.has(w.id)) named(w, w.name, undefined, entryFor(w, knownAs(w.name)));
+  return w.id;
 }
 
 const formsWithParts = (w: WideEntry): readonly Spelling[] => [...w.forms, ...(ALSO_NAMES[w.name] ?? []).flatMap((n) => WIDE_BY_NAME.get(n)?.forms ?? []), ...(ALSO_WRITTEN[w.name] ?? []).map((n) => spelling(n, false))];
@@ -308,7 +349,7 @@ const named = (w: WideEntry, said: string, group?: string, entry?: string) => re
 /** Wide names on a line, the longest where two overlap. */
 function wideOn(text: string, packages: readonly ModuleCodes[] = []): Array<Span & { w: WideEntry; said: string }> {
   const lower = text.toLowerCase();
-  const all = [...WIDE.flatMap((w) => spansOf(w.forms, text, lower).map((s) => ({ ...s, w }))), ...codesOn(text, packages).map(({ name, ...s }) => ({ ...s, w: WIDE_BY_NAME.get(name)! }))];
+  const all = [...WIDE.flatMap((w) => spansOf(w.forms, text, lower).map((s) => ({ ...s, w }))), ...[...SHORT.keys()].flatMap((id) => shortOn(id, text).map((s) => ({ ...s, w: WIDE_BY_ID.get(id)! }))), ...codesOn(text, packages).map(({ name, ...s }) => ({ ...s, w: WIDE_BY_NAME.get(name)! }))];
   all.sort((a, b) => b.end - b.start - (a.end - a.start));
   const kept: typeof all = [];
   for (const x of all) {
@@ -337,11 +378,13 @@ function knownAs(said: string): string[] {
  * "Routing protocols (OSPF, BGP)" and "Network monitoring with Zabbix": the wider name only introduces the exact ones,
  * and counting both would ask for the same thing twice.
  */
+/** "MS Office (Word, Excel)": naming the suite does not take away the programs the post names in it. */
+const WHOLE_SUITES: ReadonlySet<string> = new Set(['Microsoft Office', 'Adobe Creative Suite']);
 function spokenFor(x: Span & { w: WideEntry }, all: ReadonlyArray<Span & { w: WideEntry }>, text: string): boolean {
   const parts = ALSO_NAMES[x.w.name] ?? [];
   // "SVN or any other version control tool": here the wider name is a choice of its own.
   if (all.some((o) => o.end <= x.start && OR_ANY_OTHER.test(text.slice(o.end, x.start)))) return false;
-  return all.some((o) => o !== x && parts.includes(o.w.name) && !(ALSO_NAMES[o.w.name] ?? []).includes(x.w.name) && /^[^.;]*$/.test(text.slice(Math.min(x.end, o.end), Math.max(x.start, o.start))));
+  return all.some((o) => o !== x && !WHOLE_SUITES.has(o.w.name) && parts.includes(o.w.name) && !(ALSO_NAMES[o.w.name] ?? []).includes(x.w.name) && /^[^.;]*$/.test(text.slice(Math.min(x.end, o.end), Math.max(x.start, o.start))));
 }
 
 /** An entry with fewer spellings says more exactly what was asked: OAuth, not all of authentication. */
@@ -405,7 +448,9 @@ export function askedOn(lines: readonly TaggedLine[], employer: ReadonlySet<stri
     // "Take part in code reviews" is a duty of the job, not a skill to show.
     const all = wideOn(text, packages);
     const spoken = all.filter((x) => spokenFor(x, all, text));
-    const wide = all.filter((x) => !spoken.includes(x) && (line.section !== 'title' || titleProduct(x.w)) && (line.tag !== 'duties' || x.w.field !== 'practices')).map((x) => ({ ...x, known: knownAs(x.said) }));
+    const words = new Map<string, Set<string>>();
+    for (const x of all) words.set(x.w.id, (words.get(x.w.id) ?? new Set()).add(plain(x.said)));
+    const wide = all.filter((x) => !spoken.includes(x) && (line.section !== 'title' || titleProduct(x.w)) && (line.tag !== 'duties' || x.w.field !== 'practices')).map((x) => ({ ...x, known: knownAs(x.said), said: words.get(x.w.id)!.size > 1 ? x.w.name : x.said }));
     // The line without its products: what is still read there is named as a kind ("Performance testing (JMeter, k6)").
     const kinds = [...wide.filter((x) => !GROUP_NAMES.has(x.w.name.toLowerCase())), ...spoken];
     const bare = kinds.reduce((t, x) => t.slice(0, x.start) + ' '.repeat(x.end - x.start) + t.slice(x.end), text);
@@ -416,8 +461,6 @@ export function askedOn(lines: readonly TaggedLine[], employer: ReadonlySet<stri
       // Read on this line, and carried into the results: an earlier step can drop a name it finds too ordinary.
       const here = x.known.filter((id) => hasResult.has(id) && listed.some((m) => m.skill.id === id && !m.uncertain));
       const isKind = GROUP_NAMES.has(x.w.name.toLowerCase());
-      // "SVN or any other version control tool": the whole kind is asked for, and Git answers it.
-      if (here.length > 0 && OR_ANY_OTHER.test(text.slice(x.end))) continue;
       if (isKind && here.length > 0) continue;
       const ownEntry = OWN_NAMES.has(x.w.name) ? undefined : x.known.find((id) => !PRODUCT_GROUPS.has(id));
       // "Tableau" has its own entry and is also filed under Business Intelligence: its own entry answers.
@@ -427,8 +470,6 @@ export function askedOn(lines: readonly TaggedLine[], employer: ReadonlySet<stri
         continue;
       }
       if (x.known.length > 0) {
-        // "Virtualization (VMware, Hyper-V)" is one ask, and any tool of that kind meets it.
-        if (here.length > 0 && x.known.some((id) => groupsNamed.has(id))) continue;
         found.push({ start: x.start, end: x.end, name: named(x.w, x.said, x.known[0], entryFor(x.w, x.known)) });
         continue;
       }
@@ -452,8 +493,10 @@ export function askedOn(lines: readonly TaggedLine[], employer: ReadonlySet<stri
       found.push(...extra);
       said.push(...extra);
     }
+    // "NoSQL stores (Redis, DynamoDB)": an earlier step reads a bracket as a remark on the word before it. Its names are asked for too.
+    const inRemark = (m: SkillMention) => line.tag !== 'duties' && !m.uncertain && !hasResult.has(m.skill.id) && isCsSkill(m.skill.id) && TITLE_SKILL_CATEGORIES.has(m.skill.category) && inBracket(text, m.start);
     const echo = (m: SkillMention) => PRODUCT_GROUPS.has(m.skill.id) && !groupsNamed.has(m.skill.id) && owned.some((o) => o.start === m.start && o.end === m.end && width(o.entry) < width(m.skill.id));
-    if (found.length === 0 && unclear.length === 0 && line.section !== 'title' && !listed.some(echo)) continue;
+    if (found.length === 0 && unclear.length === 0 && line.section !== 'title' && !listed.some((m) => echo(m) || inRemark(m))) continue;
     // "Salesforce Apex" is written as one name of Apex and holds two: Salesforce does not take Apex away.
     const ownPart = (m: SkillMention) => owned.find((o) => o.entry === m.skill.id && o.start >= m.start && o.end <= m.end && !said.some((f) => overlaps(f, o)));
     const clear = listed.map((m) => (said.some((f) => overlaps(f, m)) ? { ...m, ...pick(ownPart(m)) } : m));
@@ -472,7 +515,7 @@ export function askedOn(lines: readonly TaggedLine[], employer: ReadonlySet<stri
     const groups = line.section === 'title' ? mentions.map((m) => [m]) : sameKindTogether(groupMentionsByDisjunction(text, mentions), inTitle);
     // Nothing else of the post was read into a row for a skill only its title names ("Java Developer").
     const onlyInTitle = (m: SkillMention) => line.section === 'title' && !hasResult.has(m.skill.id) && TITLE_SKILL_CATEGORIES.has(m.skill.category) && !NOT_A_TITLE_SKILL.has(m.skill.id);
-    const mine = groups.filter((g) => g.some((m) => isAskedName(m.skill.id) || unclear.includes(m) || onlyInTitle(m)));
+    const mine = groups.filter((g) => g.some((m) => isAskedName(m.skill.id) || unclear.includes(m) || onlyInTitle(m) || inRemark(m)));
     if (mine.length > 0) asked.push({ line, groups: mine.map((g) => g.map((m) => ({ id: m.skill.id, label: ASKED.get(m.skill.id)?.label ?? m.skill.canonical, category: m.skill.category }))) });
   }
   return { asked, covered };
@@ -536,8 +579,10 @@ export function withAskedNames(results: SkillResult[], lines: TaggedLine[], empl
     if (!ids.some((id) => covered.has(id))) return [r];
     const left = ids.filter((id) => !covered.has(id) || still.has(id));
     if (left.length === 0) return [];
-    // An either/or whose choices are now asked names was rebuilt from the line above.
-    return left.length === ids.length ? [r] : ids.length > 1 && added.size > 0 && [...added.values()].some((a) => left.some((id) => [a.skillId, ...(a.orAlternatives ?? [])].includes(id))) ? [] : left.includes(r.skillId) ? [{ ...r, orAlternatives: left.filter((id) => id !== r.skillId) }] : [r];
+    if (left.length === ids.length) return [r];
+    // The choices of the line are read again from its words (choices.ts), so only the names that moved are taken out.
+    const canonical = SKILL_BY_ID.get(left[0])?.canonical ?? r.canonical;
+    return [{ ...r, skillId: left[0], canonical, orAlternatives: left.slice(1) }];
   });
   const known = new Set(kept.map((r) => [r.skillId, ...(r.orAlternatives ?? [])].sort().join('|')));
   const fresh = [...added].filter(([key]) => !known.has(key)).map(([, { at: _at, ...r }]) => r);

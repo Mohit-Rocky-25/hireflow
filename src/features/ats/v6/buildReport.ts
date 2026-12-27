@@ -9,7 +9,7 @@ import { tagJdLines, jdCoverage, jdHasSections } from '../engine/jdTagger';
 import { extractEligibility, type EligibilityCheck } from '../engine/eligibilityExtractor';
 import { coverRows, orderLearningByTag, reconcileLearning } from './learning';
 import { V6_PARAMS, type V6Params } from './params';
-import { buildRequirementRows, doneLinesOf, indexResumeMentions, PLACE_OF, resumeSkillProfile } from './requirements';
+import { buildRequirementRows, doneLinesOf, indexResumeMentions, PLACE_OF, resumeSkillProfile, THROUGH_REST } from './requirements';
 import { withExperienceSections, readExperience } from './experience';
 import { readYearsAsk } from './yearsAsk';
 import { ADD_DATES, measureYears, workedIn, yearsCheck } from './yearsCheck';
@@ -20,7 +20,7 @@ import { addedLines, withConfirmed, withoutRemoved, type ConfirmedAsk } from './
 import { isBusinessWord, isCsPost, isCsSkill, isPackageJob, hasTechTitle } from './csPost';
 import { scanSkillMentions } from '../engine/jdSpecification';
 import { readOnPost, titleAsk, wideCsNames, withAskedNames, isAskedName } from './askedNames';
-import { employerNamesIn, findUnrecognizedTerms, uncheckedAsks, unreadRequiredItems, unreadShare, type UnrecognizedTerm } from './unrecognized';
+import { employerNamesIn, findUnrecognizedTerms, uncheckedAsks, unreadRequiredItems, unreadShare, withAiQuotes, type UnrecognizedTerm } from './unrecognized';
 import { skillLine } from './skillLine';
 import { renamed } from './postNames';
 import { rewriteWeakLines } from './rewrites';
@@ -126,7 +126,9 @@ export function orderFixFirst(
   const listedOnly = required.filter((r) => r.level === 'listed' && r.advice.length === 0);
   // "Only listed. Add one work or project bullet that shows where you used X" is the same advice for every X.
   const generic = (x: (typeof listedOnly)[number]) => !x.fix || /^Only listed\. Add one work or project bullet that shows where you used /.test(x.fix);
-  for (const r of listedOnly.filter((x) => !generic(x))) add({ rule: 'use_it', text: r.fix!, rowId: r.id });
+  const throughRest = listedOnly.filter((x) => x.fix?.startsWith(THROUGH_REST));
+  if (throughRest.length > 0) add({ rule: 'use_it', text: `Name ${names(throughRest)} in your REST API line. The line shows ${throughRest.length === 1 ? 'it' : 'them'} already, but a search for the word finds nothing, so ${throughRest.length === 1 ? 'it counts' : 'they count'} as listed until then.`, rowId: throughRest[0].id });
+  for (const r of listedOnly.filter((x) => !generic(x) && !throughRest.includes(x))) add({ rule: 'use_it', text: r.fix!, rowId: r.id });
   const plainListed = listedOnly.filter(generic);
   if (plainListed.length === 1) add({ rule: 'use_it', text: `Add a bullet that uses ${plainListed[0].label}.`, rowId: plainListed[0].id });
   else if (plainListed.length > 1) add({ rule: 'use_it', text: `Add a work or project bullet that uses each of these: ${names(plainListed)}.`, rowId: plainListed[0].id });
@@ -490,7 +492,7 @@ export function buildRoasterReportV6(given: BuildReportInput): RoasterReportV6 {
     jdCoverage: coverage,
     jdUnsectioned: unsectioned,
     unrecognized,
-    uncheckedAsks: uncheckedAsks(bodyLines, rows, input.resumeText ?? ''),
+    uncheckedAsks: withAiQuotes(uncheckedAsks(bodyLines, rows, input.resumeText ?? ''), input.aiExtraction),
     listedCap,
     ...(copied.length > 0 ? { copiedLines: copied } : {}),
     questions,

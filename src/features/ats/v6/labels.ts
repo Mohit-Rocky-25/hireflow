@@ -109,6 +109,9 @@ export function provisionalText(report: Pick<RoasterReportV6, 'calibrated'>): st
   return report.calibrated ? null : 'Provisional score';
 }
 
+/** "names PyTorch": said beside the quote when the line counts through another skill. */
+export const throughText = (r: { label: string; through?: string }) => (r.through ? `It names ${r.through}, which counts for ${r.label}.` : null);
+
 /** Plain explanation of how the Fit score is worked out, with the live parameter values. */
 export function fitMethodLines(): string[] {
   const p = V6_PARAMS;
@@ -120,9 +123,9 @@ export function fitMethodLines(): string[] {
     `A line that names a skill and not what you did with it ("Involved in …", "Worked on …") earns at most ${NEAR_WORK_CREDIT}. Problems solved on a practice site count as listed.`,
     `A long skills list does not raise the score by itself: ${p.listedAllowanceBase} listed skills earn full listed credit (${p.fresher.listedAllowanceBase} on fresher posts), and ${p.listedAllowancePerEvidenced} more for each skill your work or projects show. The rest earn ${p.thetaLearning}, or nothing when ${p.stuffedListMin} or more skills are listed and none is shown.`,
     'Trainee jobs, apprenticeships and articleships count like any job. Internships count fully for fresher posts and slightly less for others. Industrial training counts a little less than that, and courses, virtual internships and industrial visits count far less.',
-    `Fit score = weighted average credit: Required ${pct(1 - p.wPreferred - p.wDuties)}, Preferred ${pct(p.wPreferred)}, Duties ${pct(p.wDuties)}. A group the post does not have is left out.`,
+    `Fit score = weighted average credit: Required ${pct(1 - p.wPreferred - p.wDuties)}, Preferred ${pct(p.wPreferred)}, Duties ${pct(p.wDuties)}. A group the post does not have is left out, and a skill named only in the duties never counts for more than a required one.`,
     `Grade: A from ${p.cutA}, B from ${p.cutB}, C from ${p.cutC}, otherwise D. Failing a stated eligibility condition makes it D. A gap in years makes it D only when it is large and certain; otherwise it is shown beside the score.`,
-    'On a computer science post a skill counts only when your resume names it, in any common spelling. On other posts HireFlow asks you to confirm a line that shows a skill without naming it. The range shows the score if the less certain readings were one level lower or higher.',
+    'On a computer science post a skill counts only when your resume names it, in any common spelling. The one exception: REST API work counts JSON and HTTP as listed. On other posts HireFlow asks you to confirm a line that shows a skill without naming it. The range shows the score if the less certain readings were one level lower or higher.',
     'Resume quality score is separate: a weighted average in which what your lines say counts most, then projects and skills, then headings, layout and length. Numbers help but are never required. It never changes the Fit score.',
   ];
 }

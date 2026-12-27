@@ -63,7 +63,7 @@ export function RoasterV6Method() {
           <ul className="text-xs text-foreground space-y-1.5">
             {TAG_ORDER.map((t) => (
               <li key={t}>
-                <strong className="text-white">{TAG_LABEL[t]}</strong> ({Math.round(weights[t] * 100)}% of the score): {TAG_HINT[t]}
+                <strong className="text-white">{TAG_LABEL[t]}</strong> ({t === 'duties' ? 'up to ' : ''}{Math.round(weights[t] * 100)}% of the score): {TAG_HINT[t]}
               </li>
             ))}
             <li><strong className="text-white">Eligibility</strong> ({Object.values(ELIGIBILITY_LABEL).join(', ')}): checked as meets / check / does not meet, never scored. Failing one makes the grade D.</li>
@@ -91,7 +91,8 @@ export function RoasterV6Method() {
           </table>
           </div>
           <p className="text-[11px] text-silver">
-            &ldquo;Any of&rdquo; lists (Kafka or RabbitMQ) take the best one you show. A skill your resume only implies, or a
+            &ldquo;Any of&rdquo; lists (Kafka or RabbitMQ) take the best one you show, and so do lists of examples (&ldquo;tools such as Jenkins or GoCD&rdquo;).
+            When the post adds &ldquo;or similar&rdquo;, another tool of the same kind meets it too. A skill your resume only implies, or a
             related tool, becomes advice on the row, never credit. When a line shows a
             skill without naming it, HireFlow asks you one Yes or No question, and your answer settles it.
           </p>

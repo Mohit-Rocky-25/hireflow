@@ -8,6 +8,7 @@
 // most of what the post asks for, withhold the score.
 // ============================================================
 
+import type { AiExtraction } from '../../../lib/ai/extractionContract';
 import { resolveSkillCandidates, SKILL_BY_ID } from '../knowledge/taxonomy';
 import { ORDINARY_WORDS } from '../../../config/ordinaryWords';
 import { isNoToolName, isPostClutter } from '../../../config/postClutter';
@@ -30,6 +31,7 @@ const MAX_TERMS = 12;
 /** Acronyms and capitalised words in job posts that are not skills. */
 export const NOT_SKILLS: ReadonlySet<string> = new Set(
   [
+    'cl', 'cls', 'pr', 'prs', 'cpu', 'gpu', 'ram', 'devops', 'devsecops', 'mssp', 'msp', 'noc', 'pc', 'pcs', 'os', 'ui', 'ux',
     'us', 'usa', 'uk', 'eu', 'uae', 'apac', 'emea', 'india', 'it', 'hr', 'ceo', 'cto', 'cfo', 'coo', 'cio', 'vp', 'svp', 'avp',
     'mba', 'be', 'bs', 'ba', 'ms', 'ma', 'me', 'phd', 'pg', 'ug', 'cgpa', 'gpa', 'sgpa', 'cpi', 'or', 'and', 'not', 'to', 'in',
     'on', 'of', 'at', 'an', 'as', 'jd', 'eod', 'ctc', 'lpa', 'inr', 'usd', 'wfh', 'wfo', 'ist', 'pst', 'est', 'gmt', 'utc',
@@ -250,4 +252,29 @@ export function uncheckedAsks(lines: TaggedLine[], rows: RequirementRow[], resum
     if (out.length >= MAX_UNCHECKED) break;
   }
   return out;
+}
+
+const SAME_ASK_SHARE = 0.6;
+/** Whether two texts ask for the same thing: most of the telling words of the shorter one stand in the other. */
+export function sameAsk(a: string, b: string): boolean {
+  const [x, y] = [new Set(askWords(a)), new Set(askWords(b))];
+  const [small, big] = x.size <= y.size ? [x, y] : [y, x];
+  if (small.size === 0) return false;
+  let shared = 0;
+  for (const w of small) if (big.has(w)) shared++;
+  return shared / small.size >= SAME_ASK_SHARE && (small.size > 1 || big.size <= 2);
+}
+
+/**
+ * The AI reading often finds the line that answers such an ask, and its quotes are already checked against the resume.
+ * Without this, one part of the report said "Not found" and another quoted the line (reports of 27 Dec 2026).
+ */
+export function withAiQuotes(asks: UncheckedAsk[], reading: AiExtraction | null | undefined): UncheckedAsk[] {
+  if (!reading) return asks;
+  const quoteOf = new Map(reading.jdRequirements.map((r) => [r.requirement.toLowerCase(), r.jdQuote]));
+  return asks.map((a) => {
+    if (a.resumeQuote) return a;
+    const m = reading.matches.find((x) => x.status !== 'missing' && x.resumeQuote && (sameAsk(a.text, x.requirement) || sameAsk(a.text, quoteOf.get(x.requirement.toLowerCase()) ?? '')));
+    return m ? { ...a, resumeQuote: m.resumeQuote } : a;
+  });
 }

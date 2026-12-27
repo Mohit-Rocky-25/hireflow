@@ -10,6 +10,7 @@ import { ENOUGH_RESULTS, V6_LENGTH_WORDS, V6_QUALITY_WEIGHTS } from './params';
 import { readSubstance, type SubstancePart } from './substance';
 import type { QualityCheck, RequirementRow, ScoreWithRange } from './types';
 import { RESUME_SLIPS } from '../../../config/resumeSpelling';
+import { clip } from '../../../lib/clip';
 
 export interface QualityInput {
   contactInfo: ContactInfo;
@@ -43,18 +44,26 @@ const ASK: Record<SubstancePart, string> = {
   depth: 'the resume does not show a decision you took. Say what went wrong and what you changed.',
 };
 
-const pick = (xs: string[], n = 2) => xs.slice(0, n).map((x) => (x.length > 140 ? `${x.slice(0, 137)}...` : x));
+const pick = (xs: string[], n = 2) => xs.slice(0, n).map((x) => clip(x, 140));
 
 const OBJECTIVE_HEADING = /^\s*(?:career\s+objective|objective|career\s+goal)\s*:?\s*$/i;
 const DECLARATION = /^\s*declaration\s*:?\s*$|\bi\s+hereby\s+declare\b|\btrue\s+(?:and\s+correct\s+)?to\s+the\s+best\s+of\s+my\s+knowledge\b/i;
 
+/** The one thing an objective may hold that a screener looks for and no other line says. */
+const SAYS_A_TERM = /\b(?:open|willing|ready|available|able)\s+(?:to|for)\s+(?:(?!\blearn)[\w,/&-]+\s+){0,5}?(?:shifts?|relocat\w+|travel|nights?|join\w*|on[\s-]?call|weekends?)(?:\s+(?:and\s+\w+\s+)?shifts?)?\b|\b(?:immediate\s+joiner|notice\s+period[^.;]{0,24})/i;
+const OBJECTIVE_LINES = 4;
+
 /** Career Objective and Declaration blocks a fresher resume can cut to make room for evidence. */
-export function boilerplateBlocks(resumeText: string): Array<{ name: 'Career Objective' | 'Declaration'; line: string }> {
-  const out: Array<{ name: 'Career Objective' | 'Declaration'; line: string }> = [];
-  for (const raw of resumeText.split(/\r?\n/)) {
+export function boilerplateBlocks(resumeText: string): Array<{ name: 'Career Objective' | 'Declaration'; line: string; keep?: string }> {
+  const out: Array<{ name: 'Career Objective' | 'Declaration'; line: string; keep?: string }> = [];
+  const all = resumeText.split(/\r?\n/);
+  for (const [i, raw] of all.entries()) {
     const line = raw.trim();
     if (!line) continue;
-    if (OBJECTIVE_HEADING.test(line) && !out.some((b) => b.name === 'Career Objective')) out.push({ name: 'Career Objective', line });
+    if (OBJECTIVE_HEADING.test(line) && !out.some((b) => b.name === 'Career Objective')) {
+      const keep = SAYS_A_TERM.exec(all.slice(i + 1, i + 1 + OBJECTIVE_LINES).join(' '))?.[0].replace(/\s+/g, ' ').trim();
+      out.push({ name: 'Career Objective', line, ...(keep ? { keep } : {}) });
+    }
     else if (DECLARATION.test(line) && !out.some((b) => b.name === 'Declaration')) out.push({ name: 'Declaration', line });
   }
   return out;
@@ -195,6 +204,7 @@ export function qualityChecks(q: QualityInput): QualityCheck[] {
     });
   }
   const blocks = boilerplateBlocks(q.resumeText ?? '');
+  const kept = blocks.find((b) => b.keep)?.keep;
   checks.push({
     id: 'boilerplate',
     label: 'No objective or declaration block',
@@ -203,7 +213,7 @@ export function qualityChecks(q: QualityInput): QualityCheck[] {
     detail:
       blocks.length === 0
         ? 'No Career Objective or Declaration block.'
-        : `Cut the ${blocks.map((b) => b.name).join(' and ')} ${blocks.length > 1 ? 'blocks' : 'block'} first; use the space for one more project bullet with a result.`,
+        : `${kept ? `Move "${kept}" to the line with your contact details, because the job may ask for it. Then cut` : 'Cut'} the ${blocks.map((b) => b.name).join(' and ')} ${blocks.length > 1 ? 'blocks' : 'block'}${kept ? '' : ' first'}; use the space for one more project bullet with a result.`,
     examples: blocks.map((b) => b.line),
   });
   const slips = spellingSlips(q.resumeText ?? '');

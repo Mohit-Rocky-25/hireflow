@@ -9,6 +9,8 @@ import { ContactInfo } from './types';
 const NOT_A_NAME =
   /\b(?:engineer|engineering|science|automation|digital|java|python|web|developer|programmer|analyst|manager|consultant|administrator|architect|designer|designing|scientist|tester|testing|intern|trainee|executive|officer|specialist|technician|accountant|nurse|teacher|coach|advocate|lawyer|hr|sales|marketing|operations|school|college|university|institute|board|diploma|degree|knowledge|proficiency|expertise|details|competenc\w*|technical|professional|qualifications?|strengths?|achievements?|certifications?|declaration|database|network|security|software|technologies|pvt|ltd|limited|company)\b/i;
 
+const MIN_NAME_PART = 3;
+
 export function extractContactInfo(resumeText: string): ContactInfo {
   const lines = resumeText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
   const headerBlock = lines.slice(0, 10).join('\n');
@@ -24,12 +26,13 @@ export function extractContactInfo(resumeText: string): ContactInfo {
   const phone = phoneMatch ? phoneMatch[0].trim() : null;
 
   // 3. LinkedIn
-  const linkedinMatch = resumeText.match(/(?:https?:\/\/)?(?:www\.)?linkedin\.com\/in\/[a-zA-Z0-9_-]+/i);
-  const linkedin = linkedinMatch ? linkedinMatch[0] : null;
+  const linkedinMatch = resumeText.match(/(?:https?:\/\/)?(?:www\.)?linkedin\.com\/in\/(?:[a-zA-Z0-9_-]+|\s+[a-z0-9]+-[a-z0-9-]+)/i);
+  const linkedin = linkedinMatch ? linkedinMatch[0].replace(/\s+/g, '') : null;
 
   // 4. GitHub
-  const githubMatch = resumeText.match(/(?:https?:\/\/)?(?:www\.)?github\.com\/[a-zA-Z0-9_-]+/i);
-  const github = githubMatch ? githubMatch[0] : null;
+  // A narrow column breaks the link after the slash: "github.com/" and "asha-ui" on the next line.
+  const githubMatch = resumeText.match(/(?:https?:\/\/)?(?:www\.)?github\.com\/(?:[a-zA-Z0-9_-]+|\s+(?=[a-z0-9-]*[-\d])[a-z0-9-]+(?![\w@.]))/);
+  const github = githubMatch ? githubMatch[0].replace(/\s+/g, '') : (/github\.com\/[a-zA-Z0-9_-]+/i.exec(resumeText)?.[0] ?? null);
 
   // 5. Portfolio / Web URL (excluding degrees like B.Tech / M.Tech)
   const portfolioMatch = resumeText.match(
@@ -71,6 +74,16 @@ export function extractContactInfo(resumeText: string): ContactInfo {
       candidateName = line;
       break;
     }
+  }
+
+  // A resume with a side column is read column by column, so the name can stand in the middle. The email address names the person too.
+  if (!candidateName && email) {
+    const parts = email.split('@')[0].toLowerCase().split(/[^a-z]+/).filter((w) => w.length >= MIN_NAME_PART);
+    candidateName = lines.find((l) => {
+      const words = l.split(/\s+/);
+      return words.length >= 2 && words.length <= 4 && l.length < 50 && /^[\p{L}\s.'-]+$/u.test(l) && words.every((w) => /^\p{Lu}/u.test(w)) && !invalidNameTokens.test(l) && !NOT_A_NAME.test(l)
+        && words.some((w) => parts.includes(w.toLowerCase().replace(/[^a-z]/g, '')));
+    }) ?? null;
   }
 
   return {
