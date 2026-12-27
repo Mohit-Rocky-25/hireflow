@@ -58,11 +58,10 @@ function escapeRegex(str: string): string {
 }
 
 import { scanSkillMentions } from './jdSpecification';
-import { nameRegex } from './skillName';
-import { isNegatedUsageText, analyzeStatement } from './statementExtractor';
+import { buildTokenRegex, isNegatedUsageText, analyzeStatement } from './statementExtractor';
 import { SINGLE_PARENT_IMPLICATIONS } from '../../../config/impliedSkills';
 
-const buildAliasRegex = (alias: string): RegExp => nameRegex(alias, 'i');
+const buildAliasRegex = buildTokenRegex;
 
 function resolveCanonicalSkillName(skillId: string, fallback?: string): string {
   const tax = SKILL_BY_ID.get(skillId);
