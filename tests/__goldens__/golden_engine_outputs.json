@@ -8136,8 +8136,8 @@
         "bestFitRoles": [
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
-            "fitStatus": "Potential fit with evidence gaps · Grade C · Required shown 6/10",
-            "score": 39
+            "fitStatus": "Potential fit with evidence gaps · Grade C · Required shown 6/9",
+            "score": 44
           }
         ],
         "strongestEvidence": [
@@ -8152,18 +8152,17 @@
           "Linux"
         ],
         "missingCompetencies": [
+          "Communication Skills",
           "DSA",
-          "OOP",
-          "Caching Strategies",
-          "Communication Skills"
+          "OOP"
         ],
         "bestFitCompanyGroups": [
           "Early Career & Incubator Programs"
         ],
         "mainRisk": "Missing evidence for core mandatory skill: Microservices Architecture",
         "threeNextActions": [
-          "Add a work or project bullet that uses each of these: Redis, Git and Linux.",
-          "Not found in your resume: DSA, OOP and Caching Strategies. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them.",
+          "Add a work or project bullet that uses each of these: Caching Strategies, Git and Linux.",
+          "Not found in your resume: DSA and OOP. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them.",
           "Skills for this job that appear in a bullet: 3 of 6 are used in a work or project bullet."
         ]
       },
@@ -8449,21 +8448,21 @@
             "stage": "Core Role Skills",
             "stageOrder": 5,
             "required": "must",
-            "status": "missing",
+            "status": "weak",
             "weight": 4,
-            "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
+            "whyItMatters": "You list Caching Strategies, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
             "orderRationale": "Required in this job post.",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
             "steps": [
               {
                 "stepNumber": 1,
-                "title": "Learn",
-                "action": "Learn Caching Strategies: Caching Strategies data structures and expiry (TTL); Cache-aside vs write-through; Invalidation and stale reads; Cache stampede and how to prevent it; Measuring hit rate and latency."
+                "title": "Show what you already did",
+                "action": "If you have used Caching Strategies at work or in a project, add one bullet there that says what you did with it and the result. That alone moves it from \"listed\" to \"shown\"."
               },
               {
                 "stepNumber": 2,
-                "title": "Build proof",
+                "title": "If you have not used it yet",
                 "action": "Put Caching Strategies in front of a slow database query in one of your projects using cache-aside, handle invalidation on update, and measure response time before and after."
               },
               {
@@ -8874,21 +8873,21 @@
               "stage": "Core Role Skills",
               "stageOrder": 5,
               "required": "must",
-              "status": "missing",
+              "status": "weak",
               "weight": 4,
-              "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
+              "whyItMatters": "You list Caching Strategies, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
               "orderRationale": "Required in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
                 {
                   "stepNumber": 1,
-                  "title": "Learn",
-                  "action": "Learn Caching Strategies: Caching Strategies data structures and expiry (TTL); Cache-aside vs write-through; Invalidation and stale reads; Cache stampede and how to prevent it; Measuring hit rate and latency."
+                  "title": "Show what you already did",
+                  "action": "If you have used Caching Strategies at work or in a project, add one bullet there that says what you did with it and the result. That alone moves it from \"listed\" to \"shown\"."
                 },
                 {
                   "stepNumber": 2,
-                  "title": "Build proof",
+                  "title": "If you have not used it yet",
                   "action": "Put Caching Strategies in front of a slow database query in one of your projects using cache-aside, handle invalidation on update, and measure response time before and after."
                 },
                 {
@@ -9058,9 +9057,9 @@
         "modelVersion": "6.3.0-start",
         "calibrated": false,
         "fit": {
-          "value": 39,
-          "low": 39,
-          "high": 39,
+          "value": 44,
+          "low": 44,
+          "high": 44,
           "grade": "C",
           "notEligible": false,
           "withheld": false,
@@ -9078,7 +9077,7 @@
             "project": 1,
             "listed": 3,
             "learning": 0,
-            "missing": 3,
+            "missing": 2,
             "contradicted": 0
           },
           "preferred": {
@@ -9103,40 +9102,87 @@
         "experience": null,
         "requirements": [
           {
-            "id": "required:go|java",
+            "id": "required:communication_skills",
+            "tag": "required",
+            "jdQuote": "- Excellent communication and analytical skills.",
+            "skillIds": [
+              "communication_skills"
+            ],
+            "label": "Communication Skills",
+            "level": "missing",
+            "resumeQuote": null,
+            "source": "rules",
+            "unsure": true,
+            "advice": [],
+            "fix": "Interviews judge this, not resume lines, so it is not counted in Fit. Be ready to show it.",
+            "notScored": true
+          },
+          {
+            "id": "required:cpp|go|java",
             "tag": "required",
             "jdQuote": "- Strong proficiency in Java, Go, or C++.",
             "skillIds": [
               "java",
-              "go"
+              "go",
+              "cpp"
             ],
             "label": "Go",
-            "options": [
-              "Java",
-              "Go"
-            ],
             "level": "work",
             "resumeQuote": "Engineered real-time mutual fund transaction ledger processing 15,000 requests/minute using Go and Apache Kafka.",
             "source": "rules",
             "unsure": false,
             "advice": [],
             "fix": null,
+            "options": [
+              "Java",
+              "Go",
+              "C++"
+            ],
             "experience": "internship"
           },
           {
-            "id": "required:redis",
+            "id": "required:mysql|postgresql|sql",
             "tag": "required",
             "jdQuote": "- Familiarity with relational databases (PostgreSQL/MySQL) and caching (Redis).",
             "skillIds": [
-              "redis"
+              "sql",
+              "postgresql",
+              "mysql"
             ],
-            "label": "Redis",
-            "level": "listed",
-            "resumeQuote": "Databases & Tools: PostgreSQL, Redis, Apache Kafka, Docker, Kubernetes, Git, Linux",
+            "label": "SQL",
+            "level": "work",
+            "resumeQuote": "Reduced PostgreSQL query latency by 38% through composite indexing and query plan restructuring.",
             "source": "rules",
             "unsure": false,
             "advice": [],
-            "fix": "Only listed. Add one work or project bullet that shows where you used Redis."
+            "fix": null,
+            "options": [
+              "SQL",
+              "PostgreSQL",
+              "MySQL"
+            ],
+            "experience": "internship"
+          },
+          {
+            "id": "required:caching_strategies|redis",
+            "tag": "required",
+            "jdQuote": "- Familiarity with relational databases (PostgreSQL/MySQL) and caching (Redis).",
+            "skillIds": [
+              "caching_strategies",
+              "redis"
+            ],
+            "label": "Caching Strategies",
+            "level": "listed",
+            "resumeQuote": "Databases & Tools: PostgreSQL, Redis, Apache Kafka, Docker, Kubernetes, Git, Linux",
+            "source": "rules",
+            "through": "Redis",
+            "unsure": false,
+            "advice": [],
+            "fix": "Only listed. Add one work or project bullet that shows where you used Caching Strategies.",
+            "options": [
+              "Caching Strategies",
+              "Redis"
+            ]
           },
           {
             "id": "required:dsa",
@@ -9167,21 +9213,6 @@
             "unsure": false,
             "advice": [],
             "fix": "Not found in your resume. If you have used OOP, add a bullet that shows where; if not, plan a small project that uses it."
-          },
-          {
-            "id": "required:caching_strategies",
-            "tag": "required",
-            "jdQuote": "- Familiarity with relational databases (PostgreSQL/MySQL) and caching (Redis).",
-            "skillIds": [
-              "caching_strategies"
-            ],
-            "label": "Caching Strategies",
-            "level": "missing",
-            "resumeQuote": null,
-            "source": "rules",
-            "unsure": false,
-            "advice": [],
-            "fix": "Not found in your resume. If you have used Caching Strategies, add a bullet that shows where; if not, plan a small project that uses it."
           },
           {
             "id": "required:git",
@@ -9228,45 +9259,6 @@
             "unsure": false,
             "advice": [],
             "fix": "Only listed. Add one work or project bullet that shows where you used Linux."
-          },
-          {
-            "id": "required:communication_skills",
-            "tag": "required",
-            "jdQuote": "- Excellent communication and analytical skills.",
-            "skillIds": [
-              "communication_skills"
-            ],
-            "label": "Communication Skills",
-            "level": "missing",
-            "resumeQuote": null,
-            "source": "rules",
-            "unsure": true,
-            "advice": [],
-            "fix": "Interviews judge this, not resume lines, so it is not counted in Fit. Be ready to show it.",
-            "notScored": true
-          },
-          {
-            "id": "required:name:mysql|postgresql|sql",
-            "tag": "required",
-            "jdQuote": "- Familiarity with relational databases (PostgreSQL/MySQL) and caching (Redis).",
-            "skillIds": [
-              "sql",
-              "postgresql",
-              "mysql"
-            ],
-            "label": "SQL",
-            "options": [
-              "SQL",
-              "PostgreSQL",
-              "MySQL"
-            ],
-            "level": "work",
-            "resumeQuote": "Reduced PostgreSQL query latency by 38% through composite indexing and query plan restructuring.",
-            "source": "rules",
-            "unsure": false,
-            "advice": [],
-            "fix": null,
-            "experience": "internship"
           },
           {
             "id": "duties:microservices",
@@ -9367,7 +9359,7 @@
             "score": 0.5,
             "detail": "3 of 6 are used in a work or project bullet.",
             "examples": [
-              "Redis",
+              "Caching Strategies",
               "Git",
               "Linux"
             ]
@@ -9384,12 +9376,12 @@
         "fixFirst": [
           {
             "rule": "use_it",
-            "text": "Add a work or project bullet that uses each of these: Redis, Git and Linux.",
-            "rowId": "required:redis"
+            "text": "Add a work or project bullet that uses each of these: Caching Strategies, Git and Linux.",
+            "rowId": "required:caching_strategies|redis"
           },
           {
             "rule": "build_it",
-            "text": "Not found in your resume: DSA, OOP and Caching Strategies. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them.",
+            "text": "Not found in your resume: DSA and OOP. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them.",
             "rowId": "required:dsa"
           },
           {
@@ -9398,7 +9390,7 @@
           }
         ],
         "jdKind": "standard",
-        "summary": "Shows 6 of 9 Required items, 3 in work or projects; 3 only listed, 3 not found.",
+        "summary": "Shows 6 of 8 Required items, 3 in work or projects; 3 only listed, 2 not found.",
         "learning": {
           "items": [
             {
@@ -9650,21 +9642,21 @@
               "stage": "Core Role Skills",
               "stageOrder": 5,
               "required": "must",
-              "status": "missing",
+              "status": "weak",
               "weight": 4,
-              "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
+              "whyItMatters": "You list Caching Strategies, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
               "orderRationale": "Required in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
                 {
                   "stepNumber": 1,
-                  "title": "Learn",
-                  "action": "Learn Caching Strategies: Caching Strategies data structures and expiry (TTL); Cache-aside vs write-through; Invalidation and stale reads; Cache stampede and how to prevent it; Measuring hit rate and latency."
+                  "title": "Show what you already did",
+                  "action": "If you have used Caching Strategies at work or in a project, add one bullet there that says what you did with it and the result. That alone moves it from \"listed\" to \"shown\"."
                 },
                 {
                   "stepNumber": 2,
-                  "title": "Build proof",
+                  "title": "If you have not used it yet",
                   "action": "Put Caching Strategies in front of a slow database query in one of your projects using cache-aside, handle invalidation on update, and measure response time before and after."
                 },
                 {
@@ -10075,21 +10067,21 @@
                 "stage": "Core Role Skills",
                 "stageOrder": 5,
                 "required": "must",
-                "status": "missing",
+                "status": "weak",
                 "weight": 4,
-                "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
+                "whyItMatters": "You list Caching Strategies, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
                 "orderRationale": "Required in this job post.",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
                 "steps": [
                   {
                     "stepNumber": 1,
-                    "title": "Learn",
-                    "action": "Learn Caching Strategies: Caching Strategies data structures and expiry (TTL); Cache-aside vs write-through; Invalidation and stale reads; Cache stampede and how to prevent it; Measuring hit rate and latency."
+                    "title": "Show what you already did",
+                    "action": "If you have used Caching Strategies at work or in a project, add one bullet there that says what you did with it and the result. That alone moves it from \"listed\" to \"shown\"."
                   },
                   {
                     "stepNumber": 2,
-                    "title": "Build proof",
+                    "title": "If you have not used it yet",
                     "action": "Put Caching Strategies in front of a slow database query in one of your projects using cache-aside, handle invalidation on update, and measure response time before and after."
                   },
                   {
@@ -19271,8 +19263,8 @@
         "bestFitRoles": [
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
-            "fitStatus": "Potential fit with evidence gaps · Grade C · Required shown 6/11",
-            "score": 36
+            "fitStatus": "Potential fit with evidence gaps · Grade C · Required shown 7/10",
+            "score": 43
           }
         ],
         "strongestEvidence": [
@@ -19286,17 +19278,17 @@
           "JavaScript"
         ],
         "missingCompetencies": [
-          "Testing Library",
-          "Caching Strategies",
+          "DOM",
           "RESTful APIs",
-          "GraphQL"
+          "Testing Library"
         ],
         "bestFitCompanyGroups": [
           "Early Career & Incubator Programs"
         ],
         "mainRisk": "Seniority shortfall: 0m qualifying experience vs 12m required",
         "threeNextActions": [
-          "Not found in your resume: Testing Library, Caching Strategies, RESTful APIs, GraphQL and DOM. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them."
+          "Add a bullet that uses Caching Strategies.",
+          "Not found in your resume: DOM, RESTful APIs and Testing Library. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them."
         ]
       },
       "audit": {
@@ -19405,21 +19397,21 @@
             "stage": "Core Role Skills",
             "stageOrder": 2,
             "required": "must",
-            "status": "missing",
+            "status": "weak",
             "weight": 4,
-            "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
+            "whyItMatters": "You list Caching Strategies, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
             "orderRationale": "Required in this job post.",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
             "steps": [
               {
                 "stepNumber": 1,
-                "title": "Learn",
-                "action": "Learn Caching Strategies: Caching Strategies data structures and expiry (TTL); Cache-aside vs write-through; Invalidation and stale reads; Cache stampede and how to prevent it; Measuring hit rate and latency."
+                "title": "Show what you already did",
+                "action": "If you have used Caching Strategies at work or in a project, add one bullet there that says what you did with it and the result. That alone moves it from \"listed\" to \"shown\"."
               },
               {
                 "stepNumber": 2,
-                "title": "Build proof",
+                "title": "If you have not used it yet",
                 "action": "Put Caching Strategies in front of a slow database query in one of your projects using cache-aside, handle invalidation on update, and measure response time before and after."
               },
               {
@@ -19856,21 +19848,21 @@
               "stage": "Core Role Skills",
               "stageOrder": 2,
               "required": "must",
-              "status": "missing",
+              "status": "weak",
               "weight": 4,
-              "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
+              "whyItMatters": "You list Caching Strategies, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
               "orderRationale": "Required in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
                 {
                   "stepNumber": 1,
-                  "title": "Learn",
-                  "action": "Learn Caching Strategies: Caching Strategies data structures and expiry (TTL); Cache-aside vs write-through; Invalidation and stale reads; Cache stampede and how to prevent it; Measuring hit rate and latency."
+                  "title": "Show what you already did",
+                  "action": "If you have used Caching Strategies at work or in a project, add one bullet there that says what you did with it and the result. That alone moves it from \"listed\" to \"shown\"."
                 },
                 {
                   "stepNumber": 2,
-                  "title": "Build proof",
+                  "title": "If you have not used it yet",
                   "action": "Put Caching Strategies in front of a slow database query in one of your projects using cache-aside, handle invalidation on update, and measure response time before and after."
                 },
                 {
@@ -20244,9 +20236,9 @@
         "modelVersion": "6.3.0-start",
         "calibrated": false,
         "fit": {
-          "value": 36,
-          "low": 36,
-          "high": 36,
+          "value": 43,
+          "low": 43,
+          "high": 43,
           "grade": "C",
           "notEligible": false,
           "withheld": false,
@@ -20254,17 +20246,17 @@
         },
         "guidance": "Significant gaps to address",
         "quality": {
-          "value": 95,
-          "low": 95,
-          "high": 95
+          "value": 93,
+          "low": 93,
+          "high": 93
         },
         "counts": {
           "required": {
             "work": 0,
             "project": 6,
-            "listed": 0,
+            "listed": 1,
             "learning": 0,
-            "missing": 5,
+            "missing": 3,
             "contradicted": 0
           },
           "preferred": {
@@ -20344,6 +20336,23 @@
             "fix": null
           },
           {
+            "id": "required:css",
+            "tag": "required",
+            "jdQuote": "- Deep knowledge of CSS, Tailwind CSS, DOM APIs, and responsive layout.",
+            "skillIds": [
+              "css"
+            ],
+            "label": "CSS3",
+            "level": "project",
+            "resumeQuote": "HireFlow Resume Analyzer | TypeScript, React 19, Tailwind CSS",
+            "source": "rules",
+            "through": "Tailwind CSS",
+            "projectDepth": 1.0285442084136562,
+            "unsure": false,
+            "advice": [],
+            "fix": null
+          },
+          {
             "id": "required:tailwind_css",
             "tag": "required",
             "jdQuote": "- Deep knowledge of CSS, Tailwind CSS, DOM APIs, and responsive layout.",
@@ -20358,6 +20367,21 @@
             "unsure": false,
             "advice": [],
             "fix": null
+          },
+          {
+            "id": "required:name:dom_manipulation",
+            "tag": "required",
+            "jdQuote": "- Deep knowledge of CSS, Tailwind CSS, DOM APIs, and responsive layout.",
+            "skillIds": [
+              "name:dom_manipulation"
+            ],
+            "label": "DOM",
+            "level": "missing",
+            "resumeQuote": null,
+            "source": "rules",
+            "unsure": false,
+            "advice": [],
+            "fix": "Not found in your resume. If you have used DOM, add a bullet that shows where; if not, plan a small project that uses it."
           },
           {
             "id": "required:web_performance",
@@ -20376,36 +20400,62 @@
             "fix": null
           },
           {
-            "id": "required:javascript",
+            "id": "required:caching_strategies",
+            "tag": "required",
+            "jdQuote": "- Understanding of web performance, caching, and REST/GraphQL APIs.",
+            "skillIds": [
+              "caching_strategies"
+            ],
+            "label": "Caching Strategies",
+            "level": "listed",
+            "resumeQuote": "Databases & Tools: PostgreSQL, Redis, Apache Kafka, Docker, Kubernetes, Git, Linux",
+            "source": "rules",
+            "through": "Redis",
+            "unsure": false,
+            "advice": [],
+            "fix": "Only listed. Add one work or project bullet that shows where you used Caching Strategies."
+          },
+          {
+            "id": "required:graphql|rest_apis",
+            "tag": "required",
+            "jdQuote": "- Understanding of web performance, caching, and REST/GraphQL APIs.",
+            "skillIds": [
+              "rest_apis",
+              "graphql"
+            ],
+            "label": "RESTful APIs",
+            "level": "missing",
+            "resumeQuote": null,
+            "source": "rules",
+            "unsure": false,
+            "advice": [],
+            "fix": "Not found in your resume. If you have used RESTful APIs, add a bullet that shows where; if not, plan a small project that uses it.",
+            "options": [
+              "RESTful APIs",
+              "GraphQL"
+            ]
+          },
+          {
+            "id": "required:javascript|typescript",
             "tag": "required",
             "jdQuote": "- Hands-on expertise with modern JavaScript/TypeScript and React ecosystem.",
             "skillIds": [
-              "javascript"
+              "javascript",
+              "typescript"
             ],
             "label": "JavaScript",
             "level": "project",
             "resumeQuote": "HireFlow Resume Analyzer | TypeScript, React 19, Tailwind CSS",
             "source": "rules",
+            "through": "TypeScript",
             "projectDepth": 1.0285442084136562,
             "unsure": false,
             "advice": [],
-            "fix": null
-          },
-          {
-            "id": "required:css",
-            "tag": "required",
-            "jdQuote": "- Deep knowledge of CSS, Tailwind CSS, DOM APIs, and responsive layout.",
-            "skillIds": [
-              "css"
-            ],
-            "label": "CSS3",
-            "level": "project",
-            "resumeQuote": "HireFlow Resume Analyzer | TypeScript, React 19, Tailwind CSS",
-            "source": "rules",
-            "projectDepth": 1.0285442084136562,
-            "unsure": false,
-            "advice": [],
-            "fix": null
+            "fix": null,
+            "options": [
+              "JavaScript",
+              "TypeScript"
+            ]
           },
           {
             "id": "required:react_testing_library|vitest",
@@ -20416,76 +20466,16 @@
               "vitest"
             ],
             "label": "Testing Library",
+            "level": "missing",
+            "resumeQuote": null,
+            "source": "rules",
+            "unsure": false,
+            "advice": [],
+            "fix": "Not found in your resume. If you have used Testing Library, add a bullet that shows where; if not, plan a small project that uses it.",
             "options": [
               "Testing Library",
               "Vitest"
-            ],
-            "level": "missing",
-            "resumeQuote": null,
-            "source": "rules",
-            "unsure": false,
-            "advice": [],
-            "fix": "Not found in your resume. If you have used Testing Library, add a bullet that shows where; if not, plan a small project that uses it."
-          },
-          {
-            "id": "required:caching_strategies",
-            "tag": "required",
-            "jdQuote": "- Understanding of web performance, caching, and REST/GraphQL APIs.",
-            "skillIds": [
-              "caching_strategies"
-            ],
-            "label": "Caching Strategies",
-            "level": "missing",
-            "resumeQuote": null,
-            "source": "rules",
-            "unsure": false,
-            "advice": [],
-            "fix": "Not found in your resume. If you have used Caching Strategies, add a bullet that shows where; if not, plan a small project that uses it."
-          },
-          {
-            "id": "required:rest_apis",
-            "tag": "required",
-            "jdQuote": "- Understanding of web performance, caching, and REST/GraphQL APIs.",
-            "skillIds": [
-              "rest_apis"
-            ],
-            "label": "RESTful APIs",
-            "level": "missing",
-            "resumeQuote": null,
-            "source": "rules",
-            "unsure": false,
-            "advice": [],
-            "fix": "Not found in your resume. If you have used RESTful APIs, add a bullet that shows where; if not, plan a small project that uses it."
-          },
-          {
-            "id": "required:graphql",
-            "tag": "required",
-            "jdQuote": "- Understanding of web performance, caching, and REST/GraphQL APIs.",
-            "skillIds": [
-              "graphql"
-            ],
-            "label": "GraphQL",
-            "level": "missing",
-            "resumeQuote": null,
-            "source": "rules",
-            "unsure": false,
-            "advice": [],
-            "fix": "Not found in your resume. If you have used GraphQL, add a bullet that shows where; if not, plan a small project that uses it."
-          },
-          {
-            "id": "required:name:dom_manipulation",
-            "tag": "required",
-            "jdQuote": "- Deep knowledge of CSS, Tailwind CSS, DOM APIs, and responsive layout.",
-            "skillIds": [
-              "name:dom_manipulation"
-            ],
-            "label": "DOM",
-            "level": "missing",
-            "resumeQuote": null,
-            "source": "rules",
-            "unsure": false,
-            "advice": [],
-            "fix": "Not found in your resume. If you have used DOM, add a bullet that shows where; if not, plan a small project that uses it."
+            ]
           },
           {
             "id": "duties:design_systems",
@@ -20526,16 +20516,16 @@
               "redux"
             ],
             "label": "Zustand",
-            "options": [
-              "Zustand",
-              "Redux"
-            ],
             "level": "missing",
             "resumeQuote": null,
             "source": "rules",
             "unsure": false,
             "advice": [],
-            "fix": "Not found in your resume. If you have used Zustand, mention it; it helps but is not required."
+            "fix": "Not found in your resume. If you have used Zustand, mention it; it helps but is not required.",
+            "options": [
+              "Zustand",
+              "Redux"
+            ]
           }
         ],
         "qualityChecks": [
@@ -20618,9 +20608,11 @@
             "id": "skills_used",
             "label": "Skills for this job that appear in a bullet",
             "kind": "ratio",
-            "score": 1,
-            "detail": "6 of 6 are used in a work or project bullet.",
-            "examples": []
+            "score": 0.8571428571428572,
+            "detail": "6 of 7 are used in a work or project bullet.",
+            "examples": [
+              "Caching Strategies"
+            ]
           },
           {
             "id": "boilerplate",
@@ -20633,13 +20625,18 @@
         ],
         "fixFirst": [
           {
+            "rule": "use_it",
+            "text": "Add a bullet that uses Caching Strategies.",
+            "rowId": "required:caching_strategies"
+          },
+          {
             "rule": "build_it",
-            "text": "Not found in your resume: Testing Library, Caching Strategies, RESTful APIs, GraphQL and DOM. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them.",
-            "rowId": "required:react_testing_library|vitest"
+            "text": "Not found in your resume: DOM, RESTful APIs and Testing Library. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them.",
+            "rowId": "required:name:dom_manipulation"
           }
         ],
         "jdKind": "standard",
-        "summary": "Shows 6 of 11 Required items, 6 in work or projects; 0 only listed, 5 not found.",
+        "summary": "Shows 7 of 10 Required items, 6 in work or projects; 1 only listed, 3 not found.",
         "learning": {
           "items": [
             {
@@ -20713,21 +20710,21 @@
               "stage": "Core Role Skills",
               "stageOrder": 2,
               "required": "must",
-              "status": "missing",
+              "status": "weak",
               "weight": 4,
-              "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
+              "whyItMatters": "You list Caching Strategies, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
               "orderRationale": "Required in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
                 {
                   "stepNumber": 1,
-                  "title": "Learn",
-                  "action": "Learn Caching Strategies: Caching Strategies data structures and expiry (TTL); Cache-aside vs write-through; Invalidation and stale reads; Cache stampede and how to prevent it; Measuring hit rate and latency."
+                  "title": "Show what you already did",
+                  "action": "If you have used Caching Strategies at work or in a project, add one bullet there that says what you did with it and the result. That alone moves it from \"listed\" to \"shown\"."
                 },
                 {
                   "stepNumber": 2,
-                  "title": "Build proof",
+                  "title": "If you have not used it yet",
                   "action": "Put Caching Strategies in front of a slow database query in one of your projects using cache-aside, handle invalidation on update, and measure response time before and after."
                 },
                 {
@@ -21164,21 +21161,21 @@
                 "stage": "Core Role Skills",
                 "stageOrder": 2,
                 "required": "must",
-                "status": "missing",
+                "status": "weak",
                 "weight": 4,
-                "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
+                "whyItMatters": "You list Caching Strategies, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
                 "orderRationale": "Required in this job post.",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
                 "steps": [
                   {
                     "stepNumber": 1,
-                    "title": "Learn",
-                    "action": "Learn Caching Strategies: Caching Strategies data structures and expiry (TTL); Cache-aside vs write-through; Invalidation and stale reads; Cache stampede and how to prevent it; Measuring hit rate and latency."
+                    "title": "Show what you already did",
+                    "action": "If you have used Caching Strategies at work or in a project, add one bullet there that says what you did with it and the result. That alone moves it from \"listed\" to \"shown\"."
                   },
                   {
                     "stepNumber": 2,
-                    "title": "Build proof",
+                    "title": "If you have not used it yet",
                     "action": "Put Caching Strategies in front of a slow database query in one of your projects using cache-aside, handle invalidation on update, and measure response time before and after."
                   },
                   {
@@ -36014,12 +36011,12 @@
       },
       "applicationGuidance": "Significant gaps to address",
       "talentLensReadiness": {
-        "overallStatus": "Low current fit",
+        "overallStatus": "Potential fit with evidence gaps",
         "bestFitRoles": [
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
-            "fitStatus": "Low current fit · Grade D · Required shown 7/10",
-            "score": 32
+            "fitStatus": "Potential fit with evidence gaps · Grade C · Required shown 7/9",
+            "score": 36
           }
         ],
         "strongestEvidence": [],
@@ -36030,17 +36027,16 @@
           "Java OR Go OR C++"
         ],
         "missingCompetencies": [
-          "OOP",
-          "Caching Strategies",
-          "Communication Skills"
+          "Communication Skills",
+          "OOP"
         ],
         "bestFitCompanyGroups": [
           "Early Career & Incubator Programs"
         ],
         "mainRisk": "Missing evidence for core mandatory skill: OOP",
         "threeNextActions": [
-          "Add a work or project bullet that uses each of these: Java, Redis, DSA, Git, Docker, Linux and SQL.",
-          "Not found in your resume: OOP and Caching Strategies. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them.",
+          "Add a work or project bullet that uses each of these: Java, SQL, Caching Strategies, DSA, Git, Docker and Linux.",
+          "OOP was not found in your resume. If you have used it, add a bullet that shows where; if not, plan a small project that uses it.",
           "Skills for this job that appear in a bullet: 0 of 8 are used in a work or project bullet."
         ]
       },
@@ -36511,21 +36507,21 @@
             "stage": "Core Role Skills",
             "stageOrder": 8,
             "required": "must",
-            "status": "missing",
+            "status": "weak",
             "weight": 4,
-            "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
+            "whyItMatters": "You list Caching Strategies, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
             "orderRationale": "Required in this job post.",
             "prerequisitesNeeded": [],
             "unlocksSkills": [],
             "steps": [
               {
                 "stepNumber": 1,
-                "title": "Learn",
-                "action": "Learn Caching Strategies: Caching Strategies data structures and expiry (TTL); Cache-aside vs write-through; Invalidation and stale reads; Cache stampede and how to prevent it; Measuring hit rate and latency."
+                "title": "Show what you already did",
+                "action": "If you have used Caching Strategies at work or in a project, add one bullet there that says what you did with it and the result. That alone moves it from \"listed\" to \"shown\"."
               },
               {
                 "stepNumber": 2,
-                "title": "Build proof",
+                "title": "If you have not used it yet",
                 "action": "Put Caching Strategies in front of a slow database query in one of your projects using cache-aside, handle invalidation on update, and measure response time before and after."
               },
               {
@@ -37109,21 +37105,21 @@
               "stage": "Core Role Skills",
               "stageOrder": 8,
               "required": "must",
-              "status": "missing",
+              "status": "weak",
               "weight": 4,
-              "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
+              "whyItMatters": "You list Caching Strategies, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
               "orderRationale": "Required in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
                 {
                   "stepNumber": 1,
-                  "title": "Learn",
-                  "action": "Learn Caching Strategies: Caching Strategies data structures and expiry (TTL); Cache-aside vs write-through; Invalidation and stale reads; Cache stampede and how to prevent it; Measuring hit rate and latency."
+                  "title": "Show what you already did",
+                  "action": "If you have used Caching Strategies at work or in a project, add one bullet there that says what you did with it and the result. That alone moves it from \"listed\" to \"shown\"."
                 },
                 {
                   "stepNumber": 2,
-                  "title": "Build proof",
+                  "title": "If you have not used it yet",
                   "action": "Put Caching Strategies in front of a slow database query in one of your projects using cache-aside, handle invalidation on update, and measure response time before and after."
                 },
                 {
@@ -37288,10 +37284,10 @@
         "modelVersion": "6.3.0-start",
         "calibrated": false,
         "fit": {
-          "value": 32,
-          "low": 32,
-          "high": 32,
-          "grade": "D",
+          "value": 36,
+          "low": 36,
+          "high": 36,
+          "grade": "C",
           "notEligible": false,
           "withheld": false,
           "withheldReason": null
@@ -37308,7 +37304,7 @@
             "project": 0,
             "listed": 7,
             "learning": 0,
-            "missing": 2,
+            "missing": 1,
             "contradicted": 0
           },
           "preferred": {
@@ -37333,39 +37329,85 @@
         "experience": null,
         "requirements": [
           {
-            "id": "required:go|java",
+            "id": "required:communication_skills",
+            "tag": "required",
+            "jdQuote": "- Excellent communication and analytical skills.",
+            "skillIds": [
+              "communication_skills"
+            ],
+            "label": "Communication Skills",
+            "level": "missing",
+            "resumeQuote": null,
+            "source": "rules",
+            "unsure": true,
+            "advice": [],
+            "fix": "Interviews judge this, not resume lines, so it is not counted in Fit. Be ready to show it.",
+            "notScored": true
+          },
+          {
+            "id": "required:cpp|go|java",
             "tag": "required",
             "jdQuote": "- Strong proficiency in Java, Go, or C++.",
             "skillIds": [
               "java",
-              "go"
+              "go",
+              "cpp"
             ],
             "label": "Java",
-            "options": [
-              "Java",
-              "Go"
-            ],
             "level": "listed",
             "resumeQuote": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
             "source": "rules",
             "unsure": false,
             "advice": [],
-            "fix": "Only listed. Add one work or project bullet that shows where you used Java."
+            "fix": "Only listed. Add one work or project bullet that shows where you used Java.",
+            "options": [
+              "Java",
+              "Go",
+              "C++"
+            ]
           },
           {
-            "id": "required:redis",
+            "id": "required:mysql|postgresql|sql",
             "tag": "required",
             "jdQuote": "- Familiarity with relational databases (PostgreSQL/MySQL) and caching (Redis).",
             "skillIds": [
-              "redis"
+              "sql",
+              "postgresql",
+              "mysql"
             ],
-            "label": "Redis",
+            "label": "SQL",
             "level": "listed",
             "resumeQuote": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
             "source": "rules",
             "unsure": false,
             "advice": [],
-            "fix": "Only listed. Add one work or project bullet that shows where you used Redis."
+            "fix": "Only listed. Add one work or project bullet that shows where you used SQL.",
+            "options": [
+              "SQL",
+              "PostgreSQL",
+              "MySQL"
+            ]
+          },
+          {
+            "id": "required:caching_strategies|redis",
+            "tag": "required",
+            "jdQuote": "- Familiarity with relational databases (PostgreSQL/MySQL) and caching (Redis).",
+            "skillIds": [
+              "caching_strategies",
+              "redis"
+            ],
+            "label": "Caching Strategies",
+            "level": "listed",
+            "resumeQuote": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
+            "source": "rules",
+            "through": "Redis",
+            "unsure": false,
+            "advice": [],
+            "fix": "Only listed. Add one work or project bullet that shows where you used Caching Strategies.",
+            "options": [
+              "Caching Strategies",
+              "Redis"
+            ]
           },
           {
             "id": "required:dsa",
@@ -37396,21 +37438,6 @@
             "unsure": false,
             "advice": [],
             "fix": "Not found in your resume. If you have used OOP, add a bullet that shows where; if not, plan a small project that uses it."
-          },
-          {
-            "id": "required:caching_strategies",
-            "tag": "required",
-            "jdQuote": "- Familiarity with relational databases (PostgreSQL/MySQL) and caching (Redis).",
-            "skillIds": [
-              "caching_strategies"
-            ],
-            "label": "Caching Strategies",
-            "level": "missing",
-            "resumeQuote": null,
-            "source": "rules",
-            "unsure": false,
-            "advice": [],
-            "fix": "Not found in your resume. If you have used Caching Strategies, add a bullet that shows where; if not, plan a small project that uses it."
           },
           {
             "id": "required:git",
@@ -37456,44 +37483,6 @@
             "unsure": false,
             "advice": [],
             "fix": "Only listed. Add one work or project bullet that shows where you used Linux."
-          },
-          {
-            "id": "required:communication_skills",
-            "tag": "required",
-            "jdQuote": "- Excellent communication and analytical skills.",
-            "skillIds": [
-              "communication_skills"
-            ],
-            "label": "Communication Skills",
-            "level": "missing",
-            "resumeQuote": null,
-            "source": "rules",
-            "unsure": true,
-            "advice": [],
-            "fix": "Interviews judge this, not resume lines, so it is not counted in Fit. Be ready to show it.",
-            "notScored": true
-          },
-          {
-            "id": "required:name:mysql|postgresql|sql",
-            "tag": "required",
-            "jdQuote": "- Familiarity with relational databases (PostgreSQL/MySQL) and caching (Redis).",
-            "skillIds": [
-              "sql",
-              "postgresql",
-              "mysql"
-            ],
-            "label": "SQL",
-            "options": [
-              "SQL",
-              "PostgreSQL",
-              "MySQL"
-            ],
-            "level": "listed",
-            "resumeQuote": "Java, Python, C, C++, C#, JavaScript, TypeScript, Go, Rust, Ruby, PHP, Swift, Kotlin, React, Angular, Vue, Next.js, Node.js, Express, Django, Flask, Spring Boot, FastAPI, Ruby on Rails, HTML, CSS, Tailwind CSS, Bootstrap, jQuery, Docker, Kubernetes, AWS, GCP, Azure, Jenkins, Terraform, Ansible, CI/CD, Kafka, RabbitMQ, Redis, Elasticsearch, GraphQL, REST APIs, Microservices, PostgreSQL, MySQL, MongoDB, Cassandra, DynamoDB, Oracle, SQLite, Git, Linux, Jira, Agile, Scrum, DSA, Machine Learning, Deep Learning, PyTorch, TensorFlow, NLP, Computer Vision, System Design, Distributed Systems, Android, iOS.",
-            "source": "rules",
-            "unsure": false,
-            "advice": [],
-            "fix": "Only listed. Add one work or project bullet that shows where you used SQL."
           },
           {
             "id": "duties:microservices",
@@ -37596,12 +37585,12 @@
             "detail": "0 of 8 are used in a work or project bullet.",
             "examples": [
               "Java",
-              "Redis",
+              "SQL",
+              "Caching Strategies",
               "DSA",
               "Git",
               "Docker",
               "Linux",
-              "SQL",
               "Microservices Architecture"
             ]
           },
@@ -37619,12 +37608,12 @@
         "fixFirst": [
           {
             "rule": "use_it",
-            "text": "Add a work or project bullet that uses each of these: Java, Redis, DSA, Git, Docker, Linux and SQL.",
-            "rowId": "required:go|java"
+            "text": "Add a work or project bullet that uses each of these: Java, SQL, Caching Strategies, DSA, Git, Docker and Linux.",
+            "rowId": "required:cpp|go|java"
           },
           {
             "rule": "build_it",
-            "text": "Not found in your resume: OOP and Caching Strategies. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them.",
+            "text": "OOP was not found in your resume. If you have used it, add a bullet that shows where; if not, plan a small project that uses it.",
             "rowId": "required:oop"
           },
           {
@@ -37633,7 +37622,7 @@
           }
         ],
         "jdKind": "standard",
-        "summary": "Shows 7 of 9 Required items, 0 in work or projects; 7 only listed, 2 not found.",
+        "summary": "Shows 7 of 8 Required items, 0 in work or projects; 7 only listed, 1 not found.",
         "learning": {
           "items": [
             {
@@ -38063,21 +38052,21 @@
               "stage": "Core Role Skills",
               "stageOrder": 8,
               "required": "must",
-              "status": "missing",
+              "status": "weak",
               "weight": 4,
-              "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
+              "whyItMatters": "You list Caching Strategies, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
               "orderRationale": "Required in this job post.",
               "prerequisitesNeeded": [],
               "unlocksSkills": [],
               "steps": [
                 {
                   "stepNumber": 1,
-                  "title": "Learn",
-                  "action": "Learn Caching Strategies: Caching Strategies data structures and expiry (TTL); Cache-aside vs write-through; Invalidation and stale reads; Cache stampede and how to prevent it; Measuring hit rate and latency."
+                  "title": "Show what you already did",
+                  "action": "If you have used Caching Strategies at work or in a project, add one bullet there that says what you did with it and the result. That alone moves it from \"listed\" to \"shown\"."
                 },
                 {
                   "stepNumber": 2,
-                  "title": "Build proof",
+                  "title": "If you have not used it yet",
                   "action": "Put Caching Strategies in front of a slow database query in one of your projects using cache-aside, handle invalidation on update, and measure response time before and after."
                 },
                 {
@@ -38661,21 +38650,21 @@
                 "stage": "Core Role Skills",
                 "stageOrder": 8,
                 "required": "must",
-                "status": "missing",
+                "status": "weak",
                 "weight": 4,
-                "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
+                "whyItMatters": "You list Caching Strategies, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
                 "orderRationale": "Required in this job post.",
                 "prerequisitesNeeded": [],
                 "unlocksSkills": [],
                 "steps": [
                   {
                     "stepNumber": 1,
-                    "title": "Learn",
-                    "action": "Learn Caching Strategies: Caching Strategies data structures and expiry (TTL); Cache-aside vs write-through; Invalidation and stale reads; Cache stampede and how to prevent it; Measuring hit rate and latency."
+                    "title": "Show what you already did",
+                    "action": "If you have used Caching Strategies at work or in a project, add one bullet there that says what you did with it and the result. That alone moves it from \"listed\" to \"shown\"."
                   },
                   {
                     "stepNumber": 2,
-                    "title": "Build proof",
+                    "title": "If you have not used it yet",
                     "action": "Put Caching Strategies in front of a slow database query in one of your projects using cache-aside, handle invalidation on update, and measure response time before and after."
                   },
                   {
@@ -44201,8 +44190,8 @@
         "bestFitRoles": [
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
-            "fitStatus": "Low current fit · Grade D · Required shown 2/10",
-            "score": 8
+            "fitStatus": "Low current fit · Grade D · Required shown 2/9",
+            "score": 9
           }
         ],
         "strongestEvidence": [],
@@ -44212,10 +44201,10 @@
           "SQL"
         ],
         "missingCompetencies": [
-          "Redis",
+          "Communication Skills",
+          "Caching Strategies",
           "DSA",
-          "OOP",
-          "Caching Strategies"
+          "OOP"
         ],
         "bestFitCompanyGroups": [
           "Early Career & Incubator Programs"
@@ -44223,7 +44212,7 @@
         "mainRisk": "Missing evidence for core mandatory skill: Microservices Architecture",
         "threeNextActions": [
           "Add a work or project bullet that uses each of these: Java and SQL.",
-          "Not found in your resume: Redis, DSA, OOP, Caching Strategies, Git, Docker and Linux. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them.",
+          "Not found in your resume: Caching Strategies, DSA, OOP, Git, Docker and Linux. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them.",
           "Length suits your experience: 104 words, too short; 200 to 750 suits a fresher (one page)."
         ]
       },
@@ -45712,9 +45701,9 @@
         "modelVersion": "6.3.0-start",
         "calibrated": false,
         "fit": {
-          "value": 8,
-          "low": 8,
-          "high": 8,
+          "value": 9,
+          "low": 9,
+          "high": 9,
           "grade": "D",
           "notEligible": false,
           "withheld": false,
@@ -45732,7 +45721,7 @@
             "project": 0,
             "listed": 2,
             "learning": 0,
-            "missing": 7,
+            "missing": 6,
             "contradicted": 0
           },
           "preferred": {
@@ -45757,39 +45746,84 @@
         "experience": null,
         "requirements": [
           {
-            "id": "required:go|java",
+            "id": "required:communication_skills",
+            "tag": "required",
+            "jdQuote": "- Excellent communication and analytical skills.",
+            "skillIds": [
+              "communication_skills"
+            ],
+            "label": "Communication Skills",
+            "level": "missing",
+            "resumeQuote": null,
+            "source": "rules",
+            "unsure": true,
+            "advice": [],
+            "fix": "Interviews judge this, not resume lines, so it is not counted in Fit. Be ready to show it.",
+            "notScored": true
+          },
+          {
+            "id": "required:cpp|go|java",
             "tag": "required",
             "jdQuote": "- Strong proficiency in Java, Go, or C++.",
             "skillIds": [
               "java",
-              "go"
+              "go",
+              "cpp"
             ],
             "label": "Java",
-            "options": [
-              "Java",
-              "Go"
-            ],
             "level": "listed",
             "resumeQuote": "C, C++, Java, HTML, CSS, JavaScript, MySQL",
             "source": "rules",
             "unsure": false,
             "advice": [],
-            "fix": "Only listed. Add one work or project bullet that shows where you used Java."
+            "fix": "Only listed. Add one work or project bullet that shows where you used Java.",
+            "options": [
+              "Java",
+              "Go",
+              "C++"
+            ]
           },
           {
-            "id": "required:redis",
+            "id": "required:mysql|postgresql|sql",
             "tag": "required",
             "jdQuote": "- Familiarity with relational databases (PostgreSQL/MySQL) and caching (Redis).",
             "skillIds": [
+              "sql",
+              "postgresql",
+              "mysql"
+            ],
+            "label": "SQL",
+            "level": "listed",
+            "resumeQuote": "C, C++, Java, HTML, CSS, JavaScript, MySQL",
+            "source": "rules",
+            "unsure": false,
+            "advice": [],
+            "fix": "Only listed. Add one work or project bullet that shows where you used SQL.",
+            "options": [
+              "SQL",
+              "PostgreSQL",
+              "MySQL"
+            ]
+          },
+          {
+            "id": "required:caching_strategies|redis",
+            "tag": "required",
+            "jdQuote": "- Familiarity with relational databases (PostgreSQL/MySQL) and caching (Redis).",
+            "skillIds": [
+              "caching_strategies",
               "redis"
             ],
-            "label": "Redis",
+            "label": "Caching Strategies",
             "level": "missing",
             "resumeQuote": null,
             "source": "rules",
             "unsure": false,
             "advice": [],
-            "fix": "Not found in your resume. If you have used Redis, add a bullet that shows where; if not, plan a small project that uses it."
+            "fix": "Not found in your resume. If you have used Caching Strategies, add a bullet that shows where; if not, plan a small project that uses it.",
+            "options": [
+              "Caching Strategies",
+              "Redis"
+            ]
           },
           {
             "id": "required:dsa",
@@ -45820,21 +45854,6 @@
             "unsure": false,
             "advice": [],
             "fix": "Not found in your resume. If you have used OOP, add a bullet that shows where; if not, plan a small project that uses it."
-          },
-          {
-            "id": "required:caching_strategies",
-            "tag": "required",
-            "jdQuote": "- Familiarity with relational databases (PostgreSQL/MySQL) and caching (Redis).",
-            "skillIds": [
-              "caching_strategies"
-            ],
-            "label": "Caching Strategies",
-            "level": "missing",
-            "resumeQuote": null,
-            "source": "rules",
-            "unsure": false,
-            "advice": [],
-            "fix": "Not found in your resume. If you have used Caching Strategies, add a bullet that shows where; if not, plan a small project that uses it."
           },
           {
             "id": "required:git",
@@ -45880,44 +45899,6 @@
             "unsure": false,
             "advice": [],
             "fix": "Not found in your resume. If you have used Linux, add a bullet that shows where; if not, plan a small project that uses it."
-          },
-          {
-            "id": "required:communication_skills",
-            "tag": "required",
-            "jdQuote": "- Excellent communication and analytical skills.",
-            "skillIds": [
-              "communication_skills"
-            ],
-            "label": "Communication Skills",
-            "level": "missing",
-            "resumeQuote": null,
-            "source": "rules",
-            "unsure": true,
-            "advice": [],
-            "fix": "Interviews judge this, not resume lines, so it is not counted in Fit. Be ready to show it.",
-            "notScored": true
-          },
-          {
-            "id": "required:name:mysql|postgresql|sql",
-            "tag": "required",
-            "jdQuote": "- Familiarity with relational databases (PostgreSQL/MySQL) and caching (Redis).",
-            "skillIds": [
-              "sql",
-              "postgresql",
-              "mysql"
-            ],
-            "label": "SQL",
-            "options": [
-              "SQL",
-              "PostgreSQL",
-              "MySQL"
-            ],
-            "level": "listed",
-            "resumeQuote": "C, C++, Java, HTML, CSS, JavaScript, MySQL",
-            "source": "rules",
-            "unsure": false,
-            "advice": [],
-            "fix": "Only listed. Add one work or project bullet that shows where you used SQL."
           },
           {
             "id": "duties:microservices",
@@ -46043,12 +46024,12 @@
           {
             "rule": "use_it",
             "text": "Add a work or project bullet that uses each of these: Java and SQL.",
-            "rowId": "required:go|java"
+            "rowId": "required:cpp|go|java"
           },
           {
             "rule": "build_it",
-            "text": "Not found in your resume: Redis, DSA, OOP, Caching Strategies, Git, Docker and Linux. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them.",
-            "rowId": "required:redis"
+            "text": "Not found in your resume: Caching Strategies, DSA, OOP, Git, Docker and Linux. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them.",
+            "rowId": "required:caching_strategies|redis"
           },
           {
             "rule": "quality",
@@ -46056,7 +46037,7 @@
           }
         ],
         "jdKind": "standard",
-        "summary": "Shows 2 of 9 Required items, 0 in work or projects; 2 only listed, 7 not found.",
+        "summary": "Shows 2 of 8 Required items, 0 in work or projects; 2 only listed, 6 not found.",
         "learning": {
           "items": [
             {
@@ -55753,8 +55734,8 @@
         "bestFitRoles": [
           {
             "title": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark)",
-            "fitStatus": "Potential fit with evidence gaps · Grade C · Required shown 7/10",
-            "score": 46
+            "fitStatus": "Potential fit with evidence gaps · Grade C · Required shown 7/9",
+            "score": 52
           }
         ],
         "strongestEvidence": [
@@ -55770,9 +55751,8 @@
           "Docker"
         ],
         "missingCompetencies": [
-          "OOP",
-          "Caching Strategies",
-          "Communication Skills"
+          "Communication Skills",
+          "OOP"
         ],
         "bestFitCompanyGroups": [
           "Early Career & Incubator Programs"
@@ -55780,7 +55760,7 @@
         "mainRisk": "Missing evidence for core mandatory skill: Microservices Architecture",
         "threeNextActions": [
           "Add a work or project bullet that uses each of these: DSA, Docker and Linux.",
-          "Not found in your resume: OOP and Caching Strategies. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them.",
+          "OOP was not found in your resume. If you have used it, add a bullet that shows where; if not, plan a small project that uses it.",
           "Skills for this job that appear in a bullet: 4 of 7 are used in a work or project bullet."
         ]
       },
@@ -56060,61 +56040,11 @@
             "effort": "Medium"
           },
           {
-            "skillId": "caching_strategies",
-            "canonical": "Caching Strategies",
-            "category": "backend",
-            "stage": "Core Role Skills",
-            "stageOrder": 5,
-            "required": "must",
-            "status": "missing",
-            "weight": 4,
-            "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
-            "orderRationale": "Required in this job post.",
-            "prerequisitesNeeded": [],
-            "unlocksSkills": [],
-            "steps": [
-              {
-                "stepNumber": 1,
-                "title": "Learn",
-                "action": "Learn Caching Strategies: data structures, expiry, cache-aside and write-through patterns, invalidation, and how to measure the gain."
-              },
-              {
-                "stepNumber": 2,
-                "title": "Build proof",
-                "action": "Put Caching Strategies in front of a slow database query in one of your projects using cache-aside, handle invalidation on update, and measure response time before and after."
-              },
-              {
-                "stepNumber": 3,
-                "title": "Add it to your resume",
-                "action": "Added Caching Strategies caching to [what] [how: pattern and expiry], [result: e.g. cut response time from [X] ms to [Y] ms or [X%] hit rate, only if measured]"
-              }
-            ],
-            "exampleBullet": "[What you did] with Caching Strategies for [the place, people or amount], checked with [a test, a review or a friend trying it]",
-            "evidenceOfDone": [
-              "Before/after latency numbers from your own benchmark.",
-              "Code showing expiry and invalidation on update."
-            ],
-            "topics": [
-              "Caching Strategies data structures and expiry (TTL)",
-              "Cache-aside vs write-through",
-              "Invalidation and stale reads",
-              "Cache stampede and how to prevent it",
-              "Measuring hit rate and latency"
-            ],
-            "resources": [
-              {
-                "title": "roadmap.sh: Backend",
-                "url": "https://roadmap.sh/backend"
-              }
-            ],
-            "effort": "Medium"
-          },
-          {
             "skillId": "microservices",
             "canonical": "Microservices Architecture",
             "category": "backend",
             "stage": "Differentiators",
-            "stageOrder": 6,
+            "stageOrder": 5,
             "required": "nice",
             "status": "missing",
             "weight": 4,
@@ -56423,65 +56353,14 @@
               "effort": "Medium"
             }
           ],
-          "core": [
-            {
-              "skillId": "caching_strategies",
-              "canonical": "Caching Strategies",
-              "category": "backend",
-              "stage": "Core Role Skills",
-              "stageOrder": 5,
-              "required": "must",
-              "status": "missing",
-              "weight": 4,
-              "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
-              "orderRationale": "Required in this job post.",
-              "prerequisitesNeeded": [],
-              "unlocksSkills": [],
-              "steps": [
-                {
-                  "stepNumber": 1,
-                  "title": "Learn",
-                  "action": "Learn Caching Strategies: data structures, expiry, cache-aside and write-through patterns, invalidation, and how to measure the gain."
-                },
-                {
-                  "stepNumber": 2,
-                  "title": "Build proof",
-                  "action": "Put Caching Strategies in front of a slow database query in one of your projects using cache-aside, handle invalidation on update, and measure response time before and after."
-                },
-                {
-                  "stepNumber": 3,
-                  "title": "Add it to your resume",
-                  "action": "Added Caching Strategies caching to [what] [how: pattern and expiry], [result: e.g. cut response time from [X] ms to [Y] ms or [X%] hit rate, only if measured]"
-                }
-              ],
-              "exampleBullet": "[What you did] with Caching Strategies for [the place, people or amount], checked with [a test, a review or a friend trying it]",
-              "evidenceOfDone": [
-                "Before/after latency numbers from your own benchmark.",
-                "Code showing expiry and invalidation on update."
-              ],
-              "topics": [
-                "Caching Strategies data structures and expiry (TTL)",
-                "Cache-aside vs write-through",
-                "Invalidation and stale reads",
-                "Cache stampede and how to prevent it",
-                "Measuring hit rate and latency"
-              ],
-              "resources": [
-                {
-                  "title": "roadmap.sh: Backend",
-                  "url": "https://roadmap.sh/backend"
-                }
-              ],
-              "effort": "Medium"
-            }
-          ],
+          "core": [],
           "differentiators": [
             {
               "skillId": "microservices",
               "canonical": "Microservices Architecture",
               "category": "backend",
               "stage": "Differentiators",
-              "stageOrder": 6,
+              "stageOrder": 5,
               "required": "nice",
               "status": "missing",
               "weight": 4,
@@ -56547,8 +56426,8 @@
             }
           ]
         },
-        "totalSkillsToAcquire": 6,
-        "mustHaveCount": 5,
+        "totalSkillsToAcquire": 5,
+        "mustHaveCount": 4,
         "niceToHaveCount": 1,
         "rewrites": []
       },
@@ -56556,9 +56435,9 @@
         "modelVersion": "6.3.0-start",
         "calibrated": false,
         "fit": {
-          "value": 46,
-          "low": 46,
-          "high": 46,
+          "value": 52,
+          "low": 52,
+          "high": 52,
           "grade": "C",
           "notEligible": false,
           "withheld": false,
@@ -56576,7 +56455,7 @@
             "project": 2,
             "listed": 3,
             "learning": 0,
-            "missing": 2,
+            "missing": 1,
             "contradicted": 0
           },
           "preferred": {
@@ -56601,40 +56480,87 @@
         "experience": null,
         "requirements": [
           {
-            "id": "required:go|java",
+            "id": "required:communication_skills",
+            "tag": "required",
+            "jdQuote": "- Excellent communication and analytical skills.",
+            "skillIds": [
+              "communication_skills"
+            ],
+            "label": "Communication Skills",
+            "level": "missing",
+            "resumeQuote": null,
+            "source": "rules",
+            "unsure": true,
+            "advice": [],
+            "fix": "Interviews judge this, not resume lines, so it is not counted in Fit. Be ready to show it.",
+            "notScored": true
+          },
+          {
+            "id": "required:cpp|go|java",
             "tag": "required",
             "jdQuote": "- Strong proficiency in Java, Go, or C++.",
             "skillIds": [
               "java",
-              "go"
+              "go",
+              "cpp"
             ],
             "label": "Go",
-            "options": [
-              "Java",
-              "Go"
-            ],
             "level": "work",
             "resumeQuote": "Optimized Go HTTP service handling order status polling, reducing p99 latency from 140ms to 24ms.",
             "source": "rules",
             "unsure": false,
             "advice": [],
             "fix": null,
+            "options": [
+              "Java",
+              "Go",
+              "C++"
+            ],
             "experience": "internship"
           },
           {
-            "id": "required:redis",
+            "id": "required:mysql|postgresql|sql",
             "tag": "required",
             "jdQuote": "- Familiarity with relational databases (PostgreSQL/MySQL) and caching (Redis).",
             "skillIds": [
-              "redis"
+              "sql",
+              "postgresql",
+              "mysql"
             ],
-            "label": "Redis",
-            "level": "work",
-            "resumeQuote": "Architected restaurant menu cache eviction pipeline with Redis Pub/Sub, dropping stale cache reads by 92%.",
+            "label": "SQL",
+            "level": "project",
+            "resumeQuote": "Full-Stack Realtime Collab Tool | TypeScript, Next.js 15, WebSockets, PostgreSQL, Tailwind",
             "source": "rules",
+            "projectDepth": 0.7445031971968719,
             "unsure": false,
             "advice": [],
             "fix": null,
+            "options": [
+              "SQL",
+              "PostgreSQL",
+              "MySQL"
+            ]
+          },
+          {
+            "id": "required:caching_strategies|redis",
+            "tag": "required",
+            "jdQuote": "- Familiarity with relational databases (PostgreSQL/MySQL) and caching (Redis).",
+            "skillIds": [
+              "caching_strategies",
+              "redis"
+            ],
+            "label": "Caching Strategies",
+            "level": "work",
+            "resumeQuote": "Architected restaurant menu cache eviction pipeline with Redis Pub/Sub, dropping stale cache reads by 92%.",
+            "source": "rules",
+            "through": "Redis",
+            "unsure": false,
+            "advice": [],
+            "fix": null,
+            "options": [
+              "Caching Strategies",
+              "Redis"
+            ],
             "experience": "internship"
           },
           {
@@ -56666,21 +56592,6 @@
             "unsure": false,
             "advice": [],
             "fix": "Not found in your resume. If you have used OOP, add a bullet that shows where; if not, plan a small project that uses it."
-          },
-          {
-            "id": "required:caching_strategies",
-            "tag": "required",
-            "jdQuote": "- Familiarity with relational databases (PostgreSQL/MySQL) and caching (Redis).",
-            "skillIds": [
-              "caching_strategies"
-            ],
-            "label": "Caching Strategies",
-            "level": "missing",
-            "resumeQuote": null,
-            "source": "rules",
-            "unsure": false,
-            "advice": [],
-            "fix": "Not found in your resume. If you have used Caching Strategies, add a bullet that shows where; if not, plan a small project that uses it."
           },
           {
             "id": "required:git",
@@ -56727,45 +56638,6 @@
             "unsure": false,
             "advice": [],
             "fix": "Only listed. Add one work or project bullet that shows where you used Linux."
-          },
-          {
-            "id": "required:communication_skills",
-            "tag": "required",
-            "jdQuote": "- Excellent communication and analytical skills.",
-            "skillIds": [
-              "communication_skills"
-            ],
-            "label": "Communication Skills",
-            "level": "missing",
-            "resumeQuote": null,
-            "source": "rules",
-            "unsure": true,
-            "advice": [],
-            "fix": "Interviews judge this, not resume lines, so it is not counted in Fit. Be ready to show it.",
-            "notScored": true
-          },
-          {
-            "id": "required:name:mysql|postgresql|sql",
-            "tag": "required",
-            "jdQuote": "- Familiarity with relational databases (PostgreSQL/MySQL) and caching (Redis).",
-            "skillIds": [
-              "sql",
-              "postgresql",
-              "mysql"
-            ],
-            "label": "SQL",
-            "options": [
-              "SQL",
-              "PostgreSQL",
-              "MySQL"
-            ],
-            "level": "project",
-            "resumeQuote": "Full-Stack Realtime Collab Tool | TypeScript, Next.js 15, WebSockets, PostgreSQL, Tailwind",
-            "source": "rules",
-            "projectDepth": 0.7445031971968719,
-            "unsure": false,
-            "advice": [],
-            "fix": null
           },
           {
             "id": "duties:microservices",
@@ -56891,7 +56763,7 @@
           },
           {
             "rule": "build_it",
-            "text": "Not found in your resume: OOP and Caching Strategies. For each one you have used, add a bullet that shows where; for the rest, plan a small project that uses them.",
+            "text": "OOP was not found in your resume. If you have used it, add a bullet that shows where; if not, plan a small project that uses it.",
             "rowId": "required:oop"
           },
           {
@@ -56900,7 +56772,7 @@
           }
         ],
         "jdKind": "standard",
-        "summary": "Shows 7 of 9 Required items, 4 in work or projects; 3 only listed, 2 not found.",
+        "summary": "Shows 7 of 8 Required items, 4 in work or projects; 3 only listed, 1 not found.",
         "learning": {
           "items": [
             {
@@ -57145,61 +57017,11 @@
               "effort": "Medium"
             },
             {
-              "skillId": "caching_strategies",
-              "canonical": "Caching Strategies",
-              "category": "backend",
-              "stage": "Core Role Skills",
-              "stageOrder": 5,
-              "required": "must",
-              "status": "missing",
-              "weight": 4,
-              "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
-              "orderRationale": "Required in this job post.",
-              "prerequisitesNeeded": [],
-              "unlocksSkills": [],
-              "steps": [
-                {
-                  "stepNumber": 1,
-                  "title": "Learn",
-                  "action": "Learn Caching Strategies: data structures, expiry, cache-aside and write-through patterns, invalidation, and how to measure the gain."
-                },
-                {
-                  "stepNumber": 2,
-                  "title": "Build proof",
-                  "action": "Put Caching Strategies in front of a slow database query in one of your projects using cache-aside, handle invalidation on update, and measure response time before and after."
-                },
-                {
-                  "stepNumber": 3,
-                  "title": "Add it to your resume",
-                  "action": "Added Caching Strategies caching to [what] [how: pattern and expiry], [result: e.g. cut response time from [X] ms to [Y] ms or [X%] hit rate, only if measured]"
-                }
-              ],
-              "exampleBullet": "[What you did] with Caching Strategies for [the place, people or amount], checked with [a test, a review or a friend trying it]",
-              "evidenceOfDone": [
-                "Before/after latency numbers from your own benchmark.",
-                "Code showing expiry and invalidation on update."
-              ],
-              "topics": [
-                "Caching Strategies data structures and expiry (TTL)",
-                "Cache-aside vs write-through",
-                "Invalidation and stale reads",
-                "Cache stampede and how to prevent it",
-                "Measuring hit rate and latency"
-              ],
-              "resources": [
-                {
-                  "title": "roadmap.sh: Backend",
-                  "url": "https://roadmap.sh/backend"
-                }
-              ],
-              "effort": "Medium"
-            },
-            {
               "skillId": "microservices",
               "canonical": "Microservices Architecture",
               "category": "backend",
               "stage": "Differentiators",
-              "stageOrder": 6,
+              "stageOrder": 5,
               "required": "nice",
               "status": "missing",
               "weight": 4,
@@ -57508,65 +57330,14 @@
                 "effort": "Medium"
               }
             ],
-            "core": [
-              {
-                "skillId": "caching_strategies",
-                "canonical": "Caching Strategies",
-                "category": "backend",
-                "stage": "Core Role Skills",
-                "stageOrder": 5,
-                "required": "must",
-                "status": "missing",
-                "weight": 4,
-                "whyItMatters": "REPRESENTATIVE JOB DESCRIPTION (Illustrative benchmark) teams use Caching Strategies to keep databases fast under load; interviews ask when caching helps and when it serves stale data.",
-                "orderRationale": "Required in this job post.",
-                "prerequisitesNeeded": [],
-                "unlocksSkills": [],
-                "steps": [
-                  {
-                    "stepNumber": 1,
-                    "title": "Learn",
-                    "action": "Learn Caching Strategies: data structures, expiry, cache-aside and write-through patterns, invalidation, and how to measure the gain."
-                  },
-                  {
-                    "stepNumber": 2,
-                    "title": "Build proof",
-                    "action": "Put Caching Strategies in front of a slow database query in one of your projects using cache-aside, handle invalidation on update, and measure response time before and after."
-                  },
-                  {
-                    "stepNumber": 3,
-                    "title": "Add it to your resume",
-                    "action": "Added Caching Strategies caching to [what] [how: pattern and expiry], [result: e.g. cut response time from [X] ms to [Y] ms or [X%] hit rate, only if measured]"
-                  }
-                ],
-                "exampleBullet": "[What you did] with Caching Strategies for [the place, people or amount], checked with [a test, a review or a friend trying it]",
-                "evidenceOfDone": [
-                  "Before/after latency numbers from your own benchmark.",
-                  "Code showing expiry and invalidation on update."
-                ],
-                "topics": [
-                  "Caching Strategies data structures and expiry (TTL)",
-                  "Cache-aside vs write-through",
-                  "Invalidation and stale reads",
-                  "Cache stampede and how to prevent it",
-                  "Measuring hit rate and latency"
-                ],
-                "resources": [
-                  {
-                    "title": "roadmap.sh: Backend",
-                    "url": "https://roadmap.sh/backend"
-                  }
-                ],
-                "effort": "Medium"
-              }
-            ],
+            "core": [],
             "differentiators": [
               {
                 "skillId": "microservices",
                 "canonical": "Microservices Architecture",
                 "category": "backend",
                 "stage": "Differentiators",
-                "stageOrder": 6,
+                "stageOrder": 5,
                 "required": "nice",
                 "status": "missing",
                 "weight": 4,
@@ -57632,8 +57403,8 @@
               }
             ]
           },
-          "totalSkillsToAcquire": 6,
-          "mustHaveCount": 5,
+          "totalSkillsToAcquire": 5,
+          "mustHaveCount": 4,
           "niceToHaveCount": 1,
           "rewrites": []
         },

@@ -163,15 +163,16 @@ describe('landing page sample report', () => {
   it('matches real V6 output for eval pair 07 (rules only)', () => {
     const v6 = v6For('07');
     // 84 until 24 Dec 2026, when a post that asks for no years began to be read as open to people starting out.
-    expect(v6.fit.value).toBe(91);
+    // 91 until 27 Dec 2026, when "dashboards" stopped answering a post that asks for Tableau or Power BI by name.
+    expect(v6.fit.value).toBe(87);
     expect(v6.fit.grade).toBe('A');
     expect(v6.summary).toMatch(/^Shows 6 of 6 Required items/);
     const level = (id: string) => v6.requirements.find((r) => r.skillIds.includes(id))?.level;
     expect(level('python')).toBe('work');
     expect(level('a_b_testing')).toBe('work');
-    expect(v6.requirements.find((r) => r.skillIds.includes('tableau') || r.skillIds.includes('power_bi'))?.level).toBe('project');
+    expect(v6.requirements.find((r) => r.skillIds.includes('tableau') || r.skillIds.includes('power_bi'))?.level).toBe('listed');
     const landing = fs.readFileSync(path.resolve(__dirname, '../../../src/features/landing/LandingStory.tsx'), 'utf8');
-    expect(landing).toContain('<CountUp value={91}');
+    expect(landing).toContain('<CountUp value={87}');
     expect(landing).toContain('Grade A');
     expect(landing).toContain('shows 6 of 6 Required items');
   });
