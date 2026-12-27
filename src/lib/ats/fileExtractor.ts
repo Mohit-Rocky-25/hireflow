@@ -577,6 +577,9 @@ async function extractFromDocxBuffer(
           warnings.push('header-footer-content');
         }
 
+        // A tab stands between a job title and its dates; without it the two words run together.
+        const runText = (n: Node): string => (n.nodeName === 'w:t' ? n.textContent || '' : n.nodeName === 'w:tab' ? '\t' : n.nodeName === 'w:br' || n.nodeName === 'w:cr' ? '\n' : '');
+
         // 3. Helper to extract paragraph text without recursing into nested paragraphs (Criterion C3)
         function extractParagraphText(pNode: Node): string {
           let text = '';
@@ -592,7 +595,7 @@ async function extractFromDocxBuffer(
               if (rChildren) {
                 for (let j = 0; j < rChildren.length; j++) {
                   const rc = rChildren[j];
-                  if (rc.nodeName === 'w:t') text += rc.textContent || '';
+                  text += runText(rc);
                 }
               }
             } else if (child.nodeName === 'w:hyperlink') {
@@ -608,7 +611,7 @@ async function extractFromDocxBuffer(
                     const rChildren = hc.childNodes;
                     if (rChildren) {
                       for (let k = 0; k < rChildren.length; k++) {
-                        if (rChildren[k].nodeName === 'w:t') text += rChildren[k].textContent || '';
+                        text += runText(rChildren[k]);
                       }
                     }
                   }

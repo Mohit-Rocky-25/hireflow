@@ -77,13 +77,15 @@ export function extractContactInfo(resumeText: string): ContactInfo {
   }
 
   // A resume with a side column is read column by column, so the name can stand in the middle. The email address names the person too.
-  if (!candidateName && email) {
+  // A city in that column can stand first ("Bengaluru"), so one word that the address does not hold gives way to a name it does.
+  if (email && (!candidateName || candidateName.split(/\s+/).length === 1)) {
     const parts = email.split('@')[0].toLowerCase().split(/[^a-z]+/).filter((w) => w.length >= MIN_NAME_PART);
-    candidateName = lines.find((l) => {
+    const byEmail = lines.find((l) => {
       const words = l.split(/\s+/);
       return words.length >= 2 && words.length <= 4 && l.length < 50 && /^[\p{L}\s.'-]+$/u.test(l) && words.every((w) => /^\p{Lu}/u.test(w)) && !invalidNameTokens.test(l) && !NOT_A_NAME.test(l)
         && words.some((w) => parts.includes(w.toLowerCase().replace(/[^a-z]/g, '')));
     }) ?? null;
+    if (!candidateName || (byEmail && !parts.includes(candidateName.toLowerCase().replace(/[^a-z]/g, '')))) candidateName = byEmail;
   }
 
   return {
