@@ -31,6 +31,28 @@ describe('AI rewrites on the server', () => {
     const none = await handleAiRequest(body, { GEMINI_API_KEY: 'k' }, recorder(() => answer([{ id: 'L1', leave: false, a: 'Led QA for 10 apps', b: '', tip: '' }])).f);
     expect(none.body).toMatchObject({ available: false, reason: 'invalid_model_output' });
   });
+  it('gives the writer time to think, and nothing else', async () => {
+    const { sent, f } = recorder(() => answer(GOOD));
+    await handleAiRequest(body, env, f);
+    expect(JSON.parse(sent[0].body).generationConfig.thinkingConfig).toEqual({ thinkingLevel: 'medium' });
+  });
+  it('tries a line again with the reason when its versions were thrown away, and keeps the rest', async () => {
+    const two = { ...body, targets: [...body.targets, { line: 'Worked on login page testing in Selenium', heading: '' }] };
+    const { sent, f } = recorder(() => (sent.length === 1
+      ? answer([GOOD[0], { id: 'L2', leave: false, a: 'Tested 40 login pages in Selenium', b: '', tip: 'What did you check?' }])
+      : answer([{ id: 'L2', leave: false, a: 'Tested the login page in Selenium', b: '', tip: '' }])));
+    const out = await handleAiRequest(two, env, f);
+    expect(sent).toHaveLength(2);
+    expect(sent[1].body).toContain('it changes, adds or drops a number');
+    expect(sent[1].body).not.toContain('defect tracking');
+    expect(out.body).toMatchObject({ available: true, lines: [{ id: 'L1', versions: [{ text: 'Tracked defects using JIRA' }, {}] }, { id: 'L2', versions: [{ text: 'Tested the login page in Selenium' }] }] });
+  });
+  it('a second try that fails takes nothing away', async () => {
+    const two = { ...body, targets: [...body.targets, { line: 'Worked on login page testing in Selenium', heading: '' }] };
+    const { sent, f } = recorder(() => (sent.length === 1 ? answer([GOOD[0], { id: 'L2', leave: false, a: 'Tested 40 login pages', b: '', tip: 'What did you check?' }]) : new Response('', { status: 503 })));
+    const out = await handleAiRequest(two, env, f);
+    expect(out.body).toMatchObject({ available: true, lines: [{ id: 'L1' }, { id: 'L2', versions: [], tip: 'What did you check?' }] });
+  });
   it('removes contact details even when called directly, and refuses a bad request without calling AI', async () => {
     const { sent, f } = recorder(() => answer(GOOD));
     await handleAiRequest({ ...body, targets: [{ line: 'Involved in defect tracking using JIRA, write to asha@example.com', heading: '+91 98765 43210' }] }, env, f);

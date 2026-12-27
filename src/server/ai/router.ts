@@ -7,7 +7,7 @@
 // ============================================================
 
 import type { AiPipelineConfig, AiSlot } from './config.js';
-import { callSlot, type CallOutcome } from './callProvider.js';
+import { callSlot, type CallOutcome, type ThinkingLevel } from './callProvider.js';
 import {
   localBlock,
   recordLocalAttempt,
@@ -28,6 +28,7 @@ export interface RouteOptions<T> {
   /** Checks a model's text (parse + quote verification); null means "unusable, try the next slot". */
   accept: (text: string) => T | null;
   fetchImpl: typeof fetch;
+  thinking?: ThinkingLevel;
   store?: SharedSlotStore | null;
   now?: () => number;
   sleep?: (ms: number) => Promise<void>;
@@ -119,6 +120,7 @@ export async function routeAiRequest<T>(config: AiPipelineConfig, opts: RouteOpt
         now,
         responseSchema: opts.responseSchema,
         maxOutputTokens: Math.min(OUTPUT_TOKEN_RESERVE * 3, room),
+        thinking: opts.thinking,
       });
       if (opts.store) await opts.store.count(slot, now());
 

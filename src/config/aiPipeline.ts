@@ -72,7 +72,14 @@ export const AI_PIPELINE = {
    */
   writers: ['gemini:gemini-3.5-flash-lite', 'gemini:gemini-3.1-flash-lite'],
   gemmaWritesPerMinute: 8,
-  /** Rewrites load after the score is on screen, so they may take longer than a reading. */
+  /** The writer thinks about each line before it answers (owner decision, 27 Dec 2026: a report may open 5 to 10 seconds later for better rewrites). */
+  writeThinking: 'medium',
+  /** Lines whose every version failed the fact check get one more try with the reasons, when the first answer came quickly. */
+  repairStartMs: 7_000,
+  repairBudgetMs: 7_000,
+  /** The report opens with its rewrites, or without them after this long; they then arrive on the open report. */
+  reportHoldMs: 10_000,
+  /** Rewrites may take longer than a reading. */
   writeBudgetMs: 50_000,
   /** Flash Lite 3.5 answered within 5 s for all 45 trial resumes; 3.1 sometimes hangs, so a silent model is left early. */
   writeAttemptMs: 15_000,

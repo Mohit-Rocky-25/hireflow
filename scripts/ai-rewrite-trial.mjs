@@ -30,6 +30,7 @@ try {
   const { callSlot } = await vite.ssrLoadModule('/src/server/ai/callProvider.ts');
   const { parseModelJson } = await vite.ssrLoadModule('/src/lib/ai/extractionContract.ts');
   const { redactPii } = await vite.ssrLoadModule('/src/lib/ai/piiRedaction.ts');
+  const { AI_PIPELINE } = await vite.ssrLoadModule('/src/config/aiPipeline.ts');
   const { buildRewritePrompt, verifyRewrites, REWRITE_SCHEMA, REWRITE_PROMPT_VERSION } = await vite.ssrLoadModule('/src/lib/ai/rewriteContract.ts');
   const config = readAiPipelineConfig({ ...pickAiEnv(loadEnv('development', process.cwd(), '')), ...pickAiEnv(process.env) });
   // One key per model is enough, and keeps the trial inside one project's limits.
@@ -52,7 +53,7 @@ try {
       let ms = 0;
       for (let attempt = 1; attempt <= 3; attempt++) {
         const t0 = Date.now();
-        out = await callSlot(slot, buildRewritePrompt(request), { fetchImpl: fetch, timeoutMs: 45_000, now: Date.now, responseSchema: REWRITE_SCHEMA, maxOutputTokens: 4_000 });
+        out = await callSlot(slot, buildRewritePrompt(request), { fetchImpl: fetch, timeoutMs: 45_000, now: Date.now, responseSchema: REWRITE_SCHEMA, maxOutputTokens: 8_000, thinking: AI_PIPELINE.writeThinking });
         ms = Date.now() - t0;
         if (out.kind === 'ok' || (out.kind === 'rate_limited' && out.daily) || ['auth', 'model_missing', 'bad_request'].includes(out.kind)) break;
         console.log(`${slot.model}  ${c.id}  try ${attempt}: ${out.kind} after ${(ms / 1000).toFixed(0)}s${attempt < 3 ? ', trying again' : ''}`);
