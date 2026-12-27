@@ -3,11 +3,12 @@ import type { MatchStatus, RequirementPriority } from '@/lib/ai/extractionContra
 import type { EvidencePipelineReport } from '@/features/ats/engine/aiEvidenceMerge';
 import type { RequirementRow } from '@/features/ats/v6/types';
 import { MAY_SHOW } from '@/features/ats/v6/labels';
+import { sameAsk } from '@/features/ats/v6/unrecognized';
 import { aiProviderLabel, aiReadingSource } from '@/lib/ai/providerLabels';
 
 export const AI_STATUS_LABEL: Record<MatchStatus, string> = {
   demonstrated: 'Shown in your work',
-  mentioned: 'Listed only',
+  mentioned: 'Named in your resume',
   missing: 'Not found',
 };
 
@@ -34,7 +35,7 @@ export const aiPrivacyLine = (report?: EvidencePipelineReport): string =>
   `Your name, email, phone and links are removed before any text is sent to ${report?.mode === 'ai+rules' ? aiProviderLabel(report?.provider) : 'the AI service'}.`;
 
 /** What the AI reading changed, read from the scored rows themselves. */
-export function aiRowsOf(report: EvidencePipelineReport | undefined, rows: RequirementRow[]) {
+export function aiRowsOf(report: EvidencePipelineReport | undefined, rows: RequirementRow[], asks: ReadonlyArray<{ text: string }> = []) {
   const softSet = new Set((report?.softSkills || []).map((x) => x.requirement));
   const reworded = rows.filter((r) => r.source === 'ai_verified' && !r.aiRequirement && r.resumeQuote);
   /** Lines the AI thinks show a skill the person never named: advice, no points. */
@@ -43,6 +44,8 @@ export function aiRowsOf(report: EvidencePipelineReport | undefined, rows: Requi
   const scoredLabels = new Set(readByAi.map((r) => r.label.toLowerCase()));
   const other = [...(report?.otherRequirements || [])]
     .filter((o) => o.priority !== 'context' && !softSet.has(o.requirement) && !scoredLabels.has(o.requirement.toLowerCase()))
+    // Told once, in the list of asks beside the scored skills.
+    .filter((o) => !asks.some((a) => sameAsk(a.text, o.requirement)))
     .sort((a, b) => PRIORITY_ORDER[a.priority] - PRIORITY_ORDER[b.priority]);
   return { reworded, hinted, readByAi, other };
 }

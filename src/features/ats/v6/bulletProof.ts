@@ -56,6 +56,9 @@ const MECHANISM = /\b(?:by|after|through)\s+(?!improv|optimi|enhanc|leverag|util
 const NAMED_METHOD = /\b(?:through|via|using|with|by)\s+(?!improv|optimi|enhanc|leverag|utili|implement|better|good|effective|machine\s+learning|deep\s+learning)[a-z][\w-]+\s+(?!learning|engineering|programming)[a-z]+ing\b/i;
 const VAGUE_MECHANISM = /\b(?:best\s+practices|various|innovative|advanced|cutting|efficient(?:ly)?|modern\s+tech\w*)\b/i;
 const PERCENT = /\d\s?(?:%|percent|per\s+cent)/i;
+/** Work told in the present, and what the thing built does: "Look after 14 servers", "Reads an email header and checks SPF". */
+const PRESENT_WORK =
+  /^(?:look\s+after|take\s+care\s+of|set\s+up|carry\s+out|roll\s+out|answer|raise|close|patch|back\s+up|coordinate|reads?|works|stores?|saves|sends?|finds?|lists?|lets|gives|keeps|takes|turns|warns|alerts|filters|sorts|searches|predicts|classifies|converts|calculates|compares|checks|syncs|supports|allows|generates|scans|suggests|recommends|detects|draws|plays|runs|uses)\b(?=(?:\s+\S+){3,})/i;
 const KNOWS_ONLY = /^(?:good|basic|strong|sound|working|excellent|thorough)\s+(?:knowledge|understanding|command|skills?)\b/i;
 const STARTS_WITH_VERB = /^(?:[a-z]+ly\s+)?([A-Za-z-]+)/;
 
@@ -112,11 +115,13 @@ export function readBullet(raw: string): BulletProof {
 
 function judge(raw: string, namesNone = false): BulletProof {
   const line = raw.slice(0, MAX_CHARS).replace(/^[\s\-*•▪●◦·>–]+/, '').trim();
-  const f = substanceFeatures(line);
+  // "Used by 40+ clients" is a plain count, not a big claim.
+  const plainly = line.replace(/\b(\d{1,3})\s?\+/g, '$1');
+  const f = substanceFeatures(plainly);
   // "Cut false fraud flags by 35% by adding rule versioning" says what was done to get there.
   const says = !VAGUE_MECHANISM.test(line) && (MECHANISM.test(line) || (NAMED_METHOD.test(line) && !VAGUE_MEASURE.test(line)));
   const claims = !says && (f.uplift > 0 || f.extreme > 0 || (PERCENT.test(line) && VAGUE_MEASURE.test(line)));
-  const bareNumber = (claims && line.split(/\s+/).length <= SHORT_CLAIM && !showsItsNumber(line) && !showsResult(line)) || (claims && readSubstance(line).claimOnly);
+  const bareNumber = (claims && line.split(/\s+/).length <= SHORT_CLAIM && !showsItsNumber(line) && !showsResult(line)) || (claims && readSubstance(plainly).claimOnly);
   const hidden = HIDES_ACTION.test(line);
   const opener = STARTS_WITH_VERB.exec(line)?.[1] ?? '';
   const shown = new Set<ProofPart>();
@@ -124,7 +129,7 @@ function judge(raw: string, namesNone = false): BulletProof {
   const resultOnly = PLAIN_RESULT.test(line) && !/\b(?:after|by|through)\s+[a-z]+ing\b/i.test(line);
   // "Worked on a team that built X": the action is there, further in.
   if (resultOnly) shown.delete('did');
-  else if (!hidden ? !KNOWS_ONLY.test(line) && (saysWhatWasDone(line) || isActionVerbToken(opener) || PAST_ACTION.test(line) || /^(?:rewrote|reset|redrew|rebuilt|undid|overhauled)\b/i.test(line) || /^(?:installation|commissioning|maintenance|calibration|preparation|testing|design|development|configuration|administration)\s+of\b/i.test(line)) : SUPPORTED_BY_DOING.test(line) || /^used\s.+?\bto\s+(?!learn|know|study|understand|get)[a-z]+/i.test(line) || /\b(?:and|then|to|where\s+i|which\s+i)\s+(?:\w+\s+)?(?:built|made|wrote|drew|fixed|designed|tested|prepared|checked|found|cleaned|repaired|modelled|measured|ran|did|planned|build|make|write|draw|fix|design|test|prepare|check|repair|model|measure|run|plan)\b/i.test(line)) shown.add('did');
+  else if (!hidden ? !KNOWS_ONLY.test(line) && (saysWhatWasDone(line) || isActionVerbToken(opener) || PAST_ACTION.test(line) || /^(?:rewrote|reset|redrew|rebuilt|undid|overhauled)\b/i.test(line) || PRESENT_WORK.test(line) || /^(?:installation|commissioning|maintenance|calibration|preparation|testing|design|development|configuration|administration)\s+of\b/i.test(line)) : SUPPORTED_BY_DOING.test(line) || /^used\s.+?\bto\s+(?!learn|know|study|understand|get)[a-z]+/i.test(line) || /\b(?:and|then|to|where\s+i|which\s+i)\s+(?:\w+\s+)?(?:built|made|wrote|drew|fixed|designed|tested|prepared|checked|found|cleaned|repaired|modelled|measured|ran|did|planned|build|make|write|draw|fix|design|test|prepare|check|repair|model|measure|run|plan)\b/i.test(line)) shown.add('did');
   if (scanSkillMentions(line, undefined, { keepBrandTails: true }).length > 0 || STANDARD.test(line) || HOW.test(line)) shown.add('how');
   const noPercent = line.replace(/\d[\d.,]*\s?(?:%|percent|per\s+cent)/gi, ' ');
   if (COUNTED.test(noPercent) || FOR_WHOM.test(line) || HOW_OFTEN.test(line) || f.units > 0 || f.realPlace > 0 || (!hidden && NAMED_OBJECT.test(line))) shown.add('scope');

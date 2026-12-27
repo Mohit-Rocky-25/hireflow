@@ -12,6 +12,7 @@
 // Pure and deterministic for a given reading, so it is fully testable without a network.
 // ============================================================
 
+import { clip } from '../../../lib/clip';
 import { AI_PIPELINE } from '../../../config/aiPipeline';
 import { quoteAppearsIn, quoteIsInSkillsList, type AiExtraction, type MatchStatus } from '../../../lib/ai/extractionContract';
 import { scanSkillMentions as scanAll } from './jdSpecification';
@@ -363,7 +364,7 @@ export function mergeAiEvidence(
         competencyIds: Array.from(new Set([sr.skillId, ...(sr.matchResult?.competencyIds || [])])),
         evidenceContexts: [],
         limitations: [`Read by AI from your wording; "${sr.canonical}" is not named in that line. Checked: the quote is in your resume.`],
-        explanation: `AI-read: shown in your work through "${quote.slice(0, 120)}${quote.length > 120 ? '…' : ''}"`,
+        explanation: `AI-read: shown in your work through "${clip(quote, 120)}"`,
         confidence: 0.7,
       };
       report.upgraded.push({ skillId: sr.skillId, canonical: sr.canonical, from, to: 'inferred', quote });

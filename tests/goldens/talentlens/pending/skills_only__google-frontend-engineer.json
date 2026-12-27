@@ -1,7 +1,7 @@
 {
   "resumeId": "skills_only",
   "roleId": "google-frontend-engineer",
-  "score": 13,
+  "score": 15,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -52,9 +52,9 @@
         "React",
         "TypeScript"
       ],
-      "beforeScore": 13,
+      "beforeScore": 15,
       "afterScore": 18,
-      "delta": 5
+      "delta": 3
     }
   ],
   "first3Rewrites": [

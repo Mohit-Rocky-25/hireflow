@@ -712,7 +712,8 @@ Named Entity Recognition|NER
 MLflow
 Kubeflow
 DVC
-Weights & Biases|WandB|Weights and Biases
+Experiment Tracking
+Weights & Biases|WandB|Weights and Biases|W&B
 Feast!
 Ray!
 Dask!
@@ -832,7 +833,7 @@ Azure App Service|App Services
 Azure Kubernetes Service|AKS
 Azure Virtual Machines|Azure VMs
 Azure Blob Storage|Blob Storage
-Azure Active Directory|Azure AD|Entra ID|Microsoft Entra
+Azure Active Directory|Azure AD|Entra ID|Microsoft Entra ID|Microsoft Entra
 Azure Logic Apps|Logic Apps
 Azure Monitor
 Azure Service Bus|Service Bus
@@ -1190,7 +1191,7 @@ ArcSight|HP ArcSight
 LogRhythm
 AlienVault
 Microsoft Sentinel|Azure Sentinel
-Microsoft Defender|Windows Defender
+Microsoft Defender|Windows Defender|Defender XDR|Defender for Endpoint|Defender for Identity|Defender for Office 365|Microsoft 365 Defender|MDE!
 CrowdStrike|CrowdStrike Falcon
 SentinelOne
 Carbon Black
@@ -1799,11 +1800,11 @@ QGIS
 PostGIS
 `,
   certificates: `
-CCNA
-CCNP
+CCNA|Cisco Certified Network Associate
+CCNP|Cisco Certified Network Professional
 CCIE
-CompTIA Network+|Network+
-CompTIA A+
+CompTIA Network+|Network+|Net+
+CompTIA A+|CompTIA A Plus
 MCSE
 MCSA
 RHCSA
@@ -1813,7 +1814,7 @@ CISM
 CISA
 CEH|Certified Ethical Hacker
 OSCP
-CompTIA Security+|Security+
+CompTIA Security+|Security+|Sec+
 CCSP
 GCIH
 GPEN

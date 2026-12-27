@@ -20,6 +20,10 @@ Internal model numbers stay in code and saved data only.
 - **Corrected text:** AI reading has no off switch, AI also suggests rewrites, a college name never adds to a score, and employer type does not change it.
 - **Computer science jobs:** a skill counts only when the resume names it. "Worked on ..." lines earn partial credit, and problems solved on practice sites count as listed.
 - A tech job that names no skill or only one is "Not scored", with the reason.
+- **Choices in a job post** are read from the whole line. "Jenkins, TeamCity or similar" and "frameworks such as React and Angular" are one ask, "HTML, CSS, JavaScript" is three, and each AWS service in a list gets its own row.
+- **A duty never weighs more than a required skill.** One leftover duty could count more than a must-have before.
+- **JSON and HTTP** count as listed when the resume shows REST API work. The report says which line they count through.
+- **PDF report:** the first five learning plans are complete and the rest are one row each, so the report is shorter.
 
 ### Added
 - AI rewrites for weak lines, checked word by word so that nothing is added to them.
@@ -29,6 +33,12 @@ Internal model numbers stay in code and saved data only.
 - Skills missing from a resume were left out of the score when their line also asked for years of experience.
 - Job text after an empty pay field, and duties written as one paragraph, are read.
 - "Salesforce Apex" asks for both Salesforce and Apex.
+- Tools in a project heading count as project work, also when the project's name has a comma in it.
+- Short names are read (Sec+, W&B, AD, Lambda), and look-alikes are kept apart (SOC the team and SoC the chip, Active Directory and Entra ID).
+- A finished course no longer counts as work, and an exam not taken yet counts as learning.
+- The name and GitHub link are found in two-column resumes, also when the link is broken over two lines.
+- Advice no longer asks "what did you do" of a line in the present tense that says it, and does not remove an objective that holds the only word on shifts or relocation.
+- Quotes in the report end at a whole word.
 
 ---
 

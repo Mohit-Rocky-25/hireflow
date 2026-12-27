@@ -256,7 +256,7 @@ function SampleReport({ v }: { v: Variant }) {
   const rows: Array<{ skill: string; status: 'good' | 'mid' | 'bad'; label: string; quote?: string; next?: { text: string; to: string } }> = [
     { skill: 'Python · Required', status: 'good', label: 'Used at work', quote: 'Built a model in Python that flagged customers likely to stop ordering' },
     { skill: 'A/B testing · Required', status: 'good', label: 'Used at work', quote: 'Ran a two-week split test of two checkout page versions on 18,000 visitors' },
-    { skill: 'Tableau or Power BI · Required', status: 'mid', label: 'Used in a project', quote: 'Campus Fest Ticketing Dashboard', next: { text: 'Name the tool in this bullet', to: '/tools/build-briefs?q=Tableau' } },
+    { skill: 'Tableau or Power BI · Required', status: 'mid', label: 'Only listed', quote: 'Python, pandas, SQL, Excel, Google Sheets, Tableau', next: { text: 'Name the tool in your dashboard bullet', to: '/tools/build-briefs?q=Tableau' } },
   ];
   const chip = (st: 'good' | 'mid' | 'bad') => (st === 'good' ? s.paperGood : st === 'mid' ? s.paperMid : s.paperBad);
   return (
@@ -300,7 +300,7 @@ function SampleReport({ v }: { v: Variant }) {
                   <div className={`mt-0.5 text-[12.5px] ${s.paperBody}`}>Kavya M. · fresher · B.Tech CSE</div>
                 </div>
                 <div className="text-right shrink-0">
-                  <div className={`text-[40px] leading-none font-bold tabular-nums ${s.paperInk}`}><CountUp value={91} from={0} duration={1.8} /></div>
+                  <div className={`text-[40px] leading-none font-bold tabular-nums ${s.paperInk}`}><CountUp value={87} from={0} duration={1.8} /></div>
                   <div className={`text-[11.5px] ${s.paperBody}`}>Fit score of 100 · Grade A</div>
                 </div>
               </div>

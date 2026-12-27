@@ -428,6 +428,8 @@ function scanClause(
       }
     }
   }
+  // "No-SQL" is NoSQL, "SQL Lite" is SQLite.
+  raw = raw.filter((m) => m.skill.id !== 'sql' || !(/\bno[\s-]$/i.test(clause.slice(0, m.start)) || /^\s?Lite\b/i.test(clause.slice(m.end))));
   raw = dropSoftwareSense(raw, clause);
   // Longest-span containment pruning. A brand followed by a generic noun keeps the brand
   // ("Redis caching" -> Redis, "AWS Lambda" -> AWS); a distinct product does not ("React Native", "PL/SQL").

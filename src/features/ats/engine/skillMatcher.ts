@@ -58,11 +58,10 @@ function escapeRegex(str: string): string {
 }
 
 import { scanSkillMentions } from './jdSpecification';
-import { nameRegex } from './skillName';
-import { isNegatedUsageText, analyzeStatement } from './statementExtractor';
+import { buildTokenRegex, isNegatedUsageText, analyzeStatement } from './statementExtractor';
 import { SINGLE_PARENT_IMPLICATIONS } from '../../../config/impliedSkills';
 
-const buildAliasRegex = (alias: string): RegExp => nameRegex(alias, 'i');
+const buildAliasRegex = buildTokenRegex;
 
 function resolveCanonicalSkillName(skillId: string, fallback?: string): string {
   const tax = SKILL_BY_ID.get(skillId);
@@ -142,6 +141,19 @@ interface SingleSkillMatch {
   substituteSkillName?: string;
 }
 
+const MEASURED = new Map<string, boolean>();
+const MEASURED_MAX = 4000;
+
+/** Every skill of the post asks this of the same resume lines: the answer is kept. */
+function showsMeasuredNumber(line: string): boolean {
+  let known = MEASURED.get(line);
+  if (known === undefined) {
+    if (MEASURED.size >= MEASURED_MAX) MEASURED.clear();
+    MEASURED.set(line, (known = extractMetricsFromText(line).some((m) => m.polarity !== 'NEGATIVE' && Boolean(m.unit))));
+  }
+  return known;
+}
+
 function matchSingleSkillInSections(
   skillId: string,
   canonical: string,
@@ -213,8 +225,7 @@ function matchSingleSkillInSections(
         continue;
       }
 
-      const lineMetrics = extractMetricsFromText(trimmedLine);
-      const hasMetric = lineMetrics.some(m => m.polarity !== 'NEGATIVE' && Boolean(m.unit));
+      const hasMetric = showsMeasuredNumber(trimmedLine);
       const hasWeakPhrase = WEAK_PHRASE_REGEX.test(trimmedLine);
       const hasAssistedPhrase = !hasWeakPhrase && ASSISTED_PHRASE_REGEX.test(trimmedLine);
       const hasSpecificEngineeringVerb =

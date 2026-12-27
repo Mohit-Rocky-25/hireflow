@@ -5,6 +5,7 @@
 // Numbers come straight from the engine result the user saw; nothing is recomputed or invented.
 // ============================================================
 
+import { clip } from '@/lib/clip';
 import { versionLabel } from '@/config/release';
 import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage, type RGB } from 'pdf-lib';
 import type { AtsEngineResult, SkillResult } from '@/features/ats/engine/types';
@@ -299,7 +300,7 @@ export async function generateAtsRoasterReport(model: DossierModel, r: AtsEngine
         { t: TAG_LABEL[row.tag] },
         { t: row.label + (row.skillIds.length > 1 ? ` (any one of ${row.skillIds.length})` : ''), bold: true },
         { t: levelText(row) + (row.ask ? ' (please confirm)' : row.confirmed ? ' (confirmed by you)' : ''), color: levelColor(row.level) },
-        { t: row.resumeQuote ? `"${row.resumeQuote.slice(0, 180)}"` : (row.advice[0]?.text ?? '-'), color: MUTED },
+        { t: row.resumeQuote ? `"${clip(row.resumeQuote, 180)}"` : (row.advice[0]?.text ?? '-'), color: MUTED },
       ]));
   } else if (skills.length) {
     section(c, 1, 'Job requirement match', 'Every skill the job description asks for, and whether your resume proves it. "Shown in your work" needs a bullet or project that uses the skill; a skills-list mention alone is "Listed only".');
@@ -323,7 +324,7 @@ export async function generateAtsRoasterReport(model: DossierModel, r: AtsEngine
               : SKILL_STATUS_LABEL[s.status],
         color: statusColor(s.status),
       },
-      { t: s.evidence?.[0]?.quote ? `"${s.evidence[0].quote.slice(0, 180)}"` : '-', color: MUTED },
+      { t: s.evidence?.[0]?.quote ? `"${clip(s.evidence[0].quote, 180)}"` : '-', color: MUTED },
     ]));
     const ja = r?.jobAnalysis;
     const unresolved = ja?.unresolvedRequirements ?? [];

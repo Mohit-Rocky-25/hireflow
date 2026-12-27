@@ -11,6 +11,9 @@ What HireFlow does not do, or does only within limits. Reviewed on 27 December 2
 - **Uneven skill coverage.** Software and IT roles are covered best. When the engine cannot read enough of a post or resume
   to score it fairly, the report says "Not scored" and gives the reason instead of a low number. The same goes for a tech job that names
   no skill or only one.
+- **Choices in a sentence can be misread.** "Jenkins or GoCD", "such as" and "or similar" are read from the words of the
+  line and lists of tools that do the same job. Most lines come out right; unusual wording can still split one ask into
+  two or join two into one. Every row shows the line it came from, so a mistake can be seen and reported.
 - **Text only.** The engine judges what the resume says. It cannot confirm that a claim is true.
 
 ## Reading resumes

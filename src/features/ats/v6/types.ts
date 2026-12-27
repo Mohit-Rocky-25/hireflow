@@ -54,6 +54,8 @@ export interface RequirementRow {
   nearWork?: boolean;
   /** Verbatim resume line backing the level; null when missing. */
   resumeQuote: string | null;
+  /** What the quoted line names, when that is another skill which counts for this one (PyTorch for Python). */
+  through?: string;
   source: 'rules' | 'ai_verified';
   /** The requirement itself was read by the AI: HireFlow's own skill list has no entry for it. */
   aiRequirement?: boolean;

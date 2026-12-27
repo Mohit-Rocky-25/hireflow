@@ -92,6 +92,8 @@ export interface LevelResult {
   unsure: boolean;
   advice: RequirementAdvice[];
   projectDepth?: number;
+  /** The skill the line really names, when that one counts for the asked skill (PyTorch for Python). */
+  through?: string;
 }
 
 export function levelOfSection(section: string): EvidenceLevel {

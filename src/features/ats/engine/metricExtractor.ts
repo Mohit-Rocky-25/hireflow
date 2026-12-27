@@ -864,6 +864,8 @@ function extractMetricsFromTextCore(
 ): MetricEvidence[] {
   if (!text || !text.trim()) return [];
 
+  // The patterns for changed numbers all need a digit; most lines have none.
+  const hasDigit = /\d/.test(text);
   const excludedSpans = findExcludedSpans(text);
   const occupiedSpans: Array<[number, number]> = [];
   const results: MetricEvidence[] = [];
@@ -915,7 +917,7 @@ function extractMetricsFromTextCore(
   );
 
   let rm: RegExpExecArray | null;
-  while ((rm = RANGE_REGEX.exec(text)) !== null) {
+  while (hasDigit && (rm = RANGE_REGEX.exec(text)) !== null) {
     const matchStart = rm.index;
     let matchEnd = matchStart + rm[0].length;
     const prefixStart = Math.max(0, matchStart - 60);
@@ -1197,7 +1199,7 @@ function extractMetricsFromTextCore(
   );
 
   let dm: RegExpExecArray | null;
-  while ((dm = DELTA_REGEX.exec(text)) !== null) {
+  while (hasDigit && (dm = DELTA_REGEX.exec(text)) !== null) {
     const matchStart = dm.index;
     const matchEnd = matchStart + dm[0].length;
     if (overlapsRange(matchStart, matchEnd, excludedSpans) || overlapsRange(matchStart, matchEnd, occupiedSpans)) {
@@ -1319,7 +1321,7 @@ function extractMetricsFromTextCore(
     'gi'
   );
   let ndm: RegExpExecArray | null;
-  while ((ndm = NOUN_DELTA_REGEX.exec(text)) !== null) {
+  while (hasDigit && (ndm = NOUN_DELTA_REGEX.exec(text)) !== null) {
     const matchStart = ndm.index;
     const matchEnd = matchStart + ndm[0].length;
     if (overlapsRange(matchStart, matchEnd, excludedSpans) || overlapsRange(matchStart, matchEnd, occupiedSpans)) {
@@ -1425,7 +1427,7 @@ function extractMetricsFromTextCore(
   );
 
   let qm: RegExpExecArray | null;
-  while ((qm = QUALITY_OR_LATENCY_REGEX.exec(text)) !== null) {
+  while (hasDigit && (qm = QUALITY_OR_LATENCY_REGEX.exec(text)) !== null) {
     const matchStart = qm.index;
     const matchEnd = matchStart + qm[0].length;
     const claimed = claimSpan(matchStart, matchEnd);

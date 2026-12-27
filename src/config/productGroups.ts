@@ -108,5 +108,22 @@ export const ALSO_WRITTEN: Readonly<Record<string, readonly string[]>> = {
   'In-Memory Cache': ['Redis', 'Memcached', 'Hazelcast'],
   'Key-Value Store': ['Redis', 'DynamoDB', 'RocksDB', 'LevelDB', 'etcd'],
   'Smart Contracts': ['Solidity', 'Vyper'],
+  'Experiment Tracking': ['Weights & Biases', 'W&B', 'wandb', 'MLflow', 'TensorBoard', 'Neptune.ai', 'ClearML', 'Comet ML', 'DVC'],
+  Firewalls: ['iptables', 'nftables', 'ufw', 'firewalld', 'security groups', 'FortiGate', 'Windows Firewall'],
+  'Object-Relational Mapping': ['Hibernate', 'JPA', 'Sequelize', 'Prisma', 'TypeORM', 'SQLAlchemy', 'Django ORM', 'Entity Framework', 'Drizzle', 'MyBatis'],
+  'Single Sign-On': ['Keycloak', 'Okta', 'ADFS', 'Auth0', 'Ping Identity'],
+  'SSL/TLS': ["Let's Encrypt", 'Certbot'],
+  'IDS/IPS': ['Zeek', 'OSSEC'],
   'Distributed Task Queue': ['Celery', 'Sidekiq', 'BullMQ'],
+};
+
+/**
+ * Short forms that mean the product only beside words of its own field: "Lambda" on a line about AWS, "AD" on a line about
+ * Windows. Keys are names of the wide list.
+ */
+export const SHORT_FORMS: Readonly<Record<string, { form: RegExp; beside: RegExp }>> = {
+  'AWS Lambda': { form: /(?<![\w-])Lambdas?(?![\w-])/g, beside: /\b(?:AWS|Amazon|EC2|S3|DynamoDB|API\s+Gateway|CloudWatch|SQS|SNS|serverless|Step\s+Functions)\b/i },
+  'Active Directory': { form: /(?<![\w/&-])(?:MS\s?)?AD(?![\w/&-])/g, beside: /\b(?:windows|server|GPO|group\s+polic\w+|DNS|DHCP|LDAP|domain|exchange|O365|office\s*365|azure|entra|SCCM|intune|kerberos)\b/i },
+  'Microsoft Sentinel': { form: /(?<![\w-])Sentinel(?![\w-])/g, beside: /\b(?:SIEM|KQL|azure|microsoft|defender|splunk|qradar|SOC|alerts?|analytic\s+rules?)\b/i },
+  'Burp Suite': { form: /(?<![\w-])Burp(?![\w-])/g, beside: /\b(?:nmap|metasploit|OWASP|ZAP|kali|nessus|pentest\w*|penetration|vulnerab\w+|security|wireshark)\b/i },
 };

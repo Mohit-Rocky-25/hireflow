@@ -15,6 +15,10 @@ import { levelOfMention, isNotUsage, LEVEL_RANK, type DirectMention } from './le
 import { MAY_SHOW } from './labels';
 import { namedLevel } from './named';
 import { fixFor, NOT_SCORED_SKILLS } from './requirements';
+import { clip } from '../../../lib/clip';
+import { cluesIn } from './clues';
+import { SKILL_CLUES } from '../../../config/skillClues';
+import { scanSkillMentions } from '../engine/jdSpecification';
 import { AI_PIPELINE } from '../../../config/aiPipeline';
 import type { EvidenceLevel, RequirementRow, ScoredTag } from './types';
 
@@ -57,8 +61,10 @@ export function applyCsAiReading(input: CsAiInput): RequirementRow[] {
       const quote = matchOf.get(req.requirement.toLowerCase())?.resumeQuote;
       const line = quote ? input.doneLines.find((l) => norm(l.line).includes(norm(quote)))?.line : undefined;
       for (const r of known) {
-        if (line && r.advice.length === 0 && (r.level === 'missing' || r.level === 'listed') && line !== r.resumeQuote) {
-          r.advice = [{ kind: 'implied', text: `${MAY_SHOW} ${r.label}, but it does not name it, so it was not counted. If you used ${r.label} here, name it in the line: "${line.slice(0, 110)}"` }];
+        // A line that names other skills and holds no sign of this one is about them: the AI once offered a speech-model line for OCR.
+          const elsewhere = line && r.skillIds.every((id) => SKILL_CLUES[id] !== undefined && cluesIn(id, line) === 0) && scanSkillMentions(line).length > 0;
+          if (line && !elsewhere && r.advice.length === 0 && (r.level === 'missing' || r.level === 'listed') && line !== r.resumeQuote) {
+          r.advice = [{ kind: 'implied', text: `${MAY_SHOW} ${r.label}, but it does not name it, so it was not counted. If you used ${r.label} here, name it in the line: "${clip(line, 110)}"` }];
         }
       }
       continue;

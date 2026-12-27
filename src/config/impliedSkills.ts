@@ -51,13 +51,15 @@ export const NAMED_BY_CHILD: Readonly<Record<string, readonly string[]>> = {
   data_lake: ['databricks'],
   state_management: ['redux', 'zustand', 'mobx', 'pinia', 'tanstack_query'],
   // A pipeline tool is CI/CD, Informatica is ETL, and running Linux servers is Linux administration.
-  ci_cd: ['github_actions', 'gitlab_ci', 'jenkins', 'argocd', 'azure_devops'],
+  ci_cd: ['github_actions', 'gitlab_ci', 'jenkins', 'argocd', 'azure_devops', 'ci_servers'],
+  // GitHub and GitLab hold nothing but Git repositories.
+  git: ['github', 'github_actions', 'gitlab_ci'],
   etl: ['etl_pipelines', 'etl_tools', 'airflow', 'apache_airflow', 'dbt'],
   etl_pipelines: ['etl', 'etl_tools', 'airflow', 'apache_airflow'],
   linux_sysadmin: ['linux', 'linux_cli'],
   linux: ['linux_sysadmin', 'linux_cli'],
   linux_cli: ['linux', 'linux_sysadmin', 'bash'],
-  nosql: ['mongodb', 'cassandra', 'dynamodb', 'redis'],
+  nosql: ['mongodb', 'cassandra', 'dynamodb', 'redis', 'couchdb', 'azure_cosmos_db', 'firebase', 'neo4j'],
   pandas: ['pandas_numpy'],
   numpy: ['pandas_numpy'],
   airflow: ['apache_airflow'],
@@ -123,6 +125,7 @@ export const USED_THROUGH: Readonly<Record<string, readonly string[]>> = {
   infra_monitoring: ['monitoring_observability', 'prometheus', 'grafana', 'datadog', 'cloudwatch'],
   message_queues: ['kafka', 'rabbitmq', 'activemq', 'apache_pulsar'],
   data_warehousing: ['snowflake', 'redshift', 'bigquery'],
+  caching_strategies: ['redis', 'memcached'],
   rest_apis: ['fastapi'],
   jwt_rbac: ['jwt', 'jwt_auth'],
   jwt_auth: ['jwt', 'jwt_rbac', 'oauth'],
@@ -144,6 +147,15 @@ export const USED_THROUGH: Readonly<Record<string, readonly string[]>> = {
   application_security: ['owasp_appsec', 'threat_modelling'],
   network_security: ['firewall_platforms', 'zero_trust_network'],
   tcp_ip: ['cisco_networking', 'sdn_wan'],
+};
+
+/**
+ * The one exception to "a skill counts only when it is named" (owner decision, 27 Dec 2026): nobody builds a REST API
+ * without JSON and HTTP, so a work or project line about REST APIs counts them as listed, and no more. Keys are ids of asked names.
+ */
+export const LISTED_THROUGH: Readonly<Record<string, readonly string[]>> = {
+  'name:json': ['rest_apis'],
+  'name:http': ['rest_apis'],
 };
 
 const PROVEN = new Map<string, readonly string[]>();

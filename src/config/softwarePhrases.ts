@@ -15,7 +15,7 @@ export const SOFTWARE_ASKED: ReadonlyArray<Phrase> = [
   p('message_queues', String.raw`\b(?:IBM\s+MQ|message\s+(?:queues?|brokers?)|MSMQ|SQS)\b`),
   p('firewall_platforms', String.raw`\bfirewalls?\b(?=[^\n]*\b(?:fortinet|palo\s+alto|cisco|vlans?|backup|router|user\s+accounts|rules?|pfsense|sophos|check\s?point|network)\b)|\b(?:fortinet|fortigate|palo\s+alto|pfsense|sophos)\b[^\n]{0,60}\bfirewalls?\b`),
   p('async_programming', String.raw`\bmulti-?thread(?:ed|ing)?\b`),
-  p('rest_apis', String.raw`\b(?:web\s+APIs?|(?:basic\s+)?API\s+(?:understanding|integration)|REST\s+calls?)\b`),
+  p('rest_apis', String.raw`\b(?:web\s*APIs?|(?:basic\s+)?API\s+(?:understanding|integration)|REST\s+calls?)\b`),
   p('database_migrations', String.raw`\b(?:databases?\s+during\s+a\s+move|(?:database|data)\s+migrations?|mov(?:e|ed|ing)\s+(?:the\s+|our\s+)?databases?)\b`),
   p('cloud_cost_optimization', String.raw`\b(?:cost\s+control(?=[^\n]*\b(?:aws|azure|cloud|kubernetes|terraform)\b)|cloud\s+(?:cost|bill)s?)\b`),
   p('enterprise_storage', String.raw`\b(?:backups?\s+(?:and|with|or)\s+(?:a\s+)?(?:tested\s+)?(?:restores?|recovery)|backup\s+tools?|(?:tested|test\s+a)\s+restore|(?:PC\s+and\s+)?server\s+care,?\s+backup)\b`),
@@ -28,12 +28,12 @@ export const SOFTWARE_ASKED: ReadonlyArray<Phrase> = [
   p('agentic_ai', String.raw`\b(?:agent\s+frameworks?|agents?\s+with\s+(?:limited\s+)?tools|AI\s+agents?)\b`),
   p('api_documentation', String.raw`\bAPI\s+(?:documents?|docs|documentation)\b`),
   p('data_catalog_lineage', String.raw`\bdata\s+(?:catalogues?|catalogs?|lineage)\b`),
-  p('ci_cd', String.raw`\b(?:docker\s+and\s+CI|CI(?:\/CD)?\s+(?:pipelines?|tools?|checks?))\b`),
+  p('ci_cd', String.raw`\b(?:(?<=docker\s+and\s+)CI(?!\s*\/)|CI(?:\/CD)?\s+(?:pipelines?|tools?|checks?))\b`),
   p('gitlab_ci', String.raw`\bGitLab(?=\s+(?:or|and|,)\s+Jenkins)|\bpipelines?\s+in\s+GitLab\b`),
   p('llm_evaluation', String.raw`\b(?:testing\s+of\s+language\s+models|(?:prompt|answer)\s+(?:writing|testing),\s+evaluation|test\s+assistant\s+answers|fixed\s+(?:question|test)\s+(?:lists?|sets?))\b`),
   p('model_serving', String.raw`\b(?:TensorFlow\s+Lite|TFLite|ONNX|TensorRT)\b`),
   p('gpu_computing', String.raw`\bGPU\s+(?:training|programming)\b`),
-  p('transformers_hf', String.raw`\bWhisper\b(?=[^\n]*\b(?:model|speech|large|tun\w+)\b)`),
+  p('speech_audio_ai', String.raw`\b[Ww]hisper\b(?=[^\n]*\b(?:model|speech|large|small|tun\w+)\b)`),
   p('unified_endpoint_management', String.raw`\b(?:Intune|patch\s+management|antivirus|(?:laptop\s+(?:security|management)|endpoint\s+management)|patching(?=[^\n]*\b(?:PCs?|user\s+accounts|awareness|servers?)\b))\b`),
   p('oauth', String.raw`\b(?:SAML|OIDC|OpenID\s+Connect)\b`),
   p('tcp_ip', String.raw`\b(?:networking\s+basics|IP\s+basics|network\s+basics)\b`),
@@ -48,6 +48,9 @@ export const SOFTWARE_ASKED: ReadonlyArray<Phrase> = [
   p('devsecops', String.raw`\bscanning\s+in\s+CI\b`),
   p('state_management', String.raw`\b(?:Riverpod|BLoC|GetX|state\s+management)\b`),
   p('virtualization', String.raw`\b(?:VMware|Hyper-?V|Proxmox|VirtualBox|KVM)\b`),
+  p('speech_audio_ai', String.raw`\bwav2vec\w*`, String.raw`\bspeech\s+(?:and\s+audio\s+)?(?:models?|classifiers?|datasets?|processing|recogni[sz]ers?)\b|\bspeech(?=\s*(?:,|/|or\b|and\b)[^\n]{0,40}\b(?:audio|vision|NLP|language)\b)`),
+  p('sqlite', String.raw`\bSQL\s?Lite\b`),
+  p('nosql', String.raw`\bNo[\s-]SQL\b`),
   p('bpm_lowcode', String.raw`\bBPM\s+platforms?\b`),
   p('ux_research', String.raw`\b(?:tests?|testing)\s+with\s+(?:children|visitors|real\s+users|users)\b`),
 ];
@@ -57,6 +60,20 @@ const LORA = { id: 'llm_finetuning', re: /\bQ?LoRA\b(?!WAN)(?=[^\n]*\b(?:tun\w+|
 
 export const SOFTWARE_TOLD: ReadonlyArray<Phrase> = [
   LORA,
+  // A certificate is named by its exam code: each code belongs to one product.
+  p('azure', String.raw`\b(?:AZ|DP|AI)-\d{3}\b`),
+  p('aws', String.raw`\b(?:SAA|CLF|DVA|SOA|SAP|DOP|MLS|DEA)-C\d{2}\b`),
+  p('kubernetes', String.raw`\b(?:CKA|CKAD|CKS)\b(?=[^\n]*\b(?:certif\w*|exam|CNCF|kubernetes|docker|linux|AWS|cloud)\b)|(?<=\b(?:certif\w*|CNCF|AWS|docker)\b[^\n]{0,40})\b(?:CKA|CKAD|CKS)\b`),
+  p('cybersecurity', String.raw`\bSC-(?:200|900|100|300)\b`),
+  p('llm_finetuning', String.raw`\bfine-?\s?tuned?\b(?=[^\n]*\b(?:model|BERT|GPT|LLM|Llama|Mistral|Gemma|T5|whisper|wav2vec\w*|ResNet|YOLO\w*|MobileNet|transformers?|epochs?)\b|\s+whisper)`),
+  // Short names and package names people write in place of the product.
+  p('scikit_learn', String.raw`\bscikit\b(?!\s*[-\s]?(?:learn|image|optimi[sz]e))`),
+  p('computer_vision', String.raw`\b(?:torchvision|cv2|(?:ResNet|MobileNet|EfficientNet)(?:-?\w+)?)\b`),
+  p('speech_audio_ai', String.raw`\b(?:torchaudio|librosa|wav2vec\w*|IndicWhisper)\b`),
+  p('transformers_hf', String.raw`\bHF\s+Transformers\b`),
+  p('elk_stack', String.raw`\bElastic\s+Stack\b`),
+  p('power_bi', String.raw`\bPBI\b(?=[^\n]*\b(?:DAX|dashboards?|reports?|excel|SQL|tableau)\b)|(?<=\b(?:DAX|excel|SQL|tableau)\b[^\n]*)\bPBI\b`),
+  p('siem_soc', String.raw`\bWazuh\b|\bSentinel\b(?=[^\n]*\b(?:KQL|SIEM|Azure|Defender|Splunk|SOC|alerts?|analytic)\b)|(?<=\b(?:KQL|SIEM|Azure|Defender|Splunk)\b[^\n]*)\bSentinel\b`),
   // "IaC with TF modules", "helm, tf, aws". TF beside Keras is TensorFlow, so the words around it decide.
   p('terraform', String.raw`\bTF\s+(?:modules?|state|plans?|scripts?|configs?)\b|\b(?:IaC|infrastructure\s+as\s+code)\s+(?:with|using|in)\s+TF\b|(?<=\b(?:helm|ansible|k8s|kubernetes|aws|azure|gcp),\s*)TF\b|\bTF(?=,\s*(?:helm|ansible|k8s|kubernetes|aws|azure|gcp)\b)`),
   // "Cleaned 18 months of sales records": data cleaning, named by its verb.
@@ -122,7 +139,7 @@ export const SOFTWARE_TOLD: ReadonlyArray<Phrase> = [
   p('database_migrations', String.raw`\bmoved\s+(?:it|\w+\s+(?:tables?|databases?|records|rows))\s+(?:from\s+\w+\s+)?to\s+(?:OCI|postgres\w*|mysql|aws|azure|the\s+cloud|a\s+new\s+(?:server|database))\b`),
   p('data_modeling', String.raw`\b(?:one\s+row\s+(?:for|per)\s+(?:each|every)?|table\s+of\s+old\s+and\s+new|split\s+(?:it|the\s+table)\s+into\s+\w+\s+tables)\b`),
   p('gpu_computing', String.raw`\b(?:GPUs?\s+(?:cards?\s+)?(?:in|for|with|on)|trained\s+on\s+(?:a\s+|one\s+|two\s+)?GPUs?)\b`),
-  p('transformers_hf', String.raw`\b(?:BERT|DistilBERT|IndicBERT|MuRIL|T5|wav2vec\w*|Whisper)\b`),
+  p('transformers_hf', String.raw`\b(?:BERT|DistilBERT|IndicBERT|MuRIL|T5)\b`),
   p('causal_inference', String.raw`\b(?:monthly\s+average\s+was\s+better|forecast\s+error|same\s+week\s+(?:of\s+)?last\s+year)\b`),
   p('android_development', String.raw`\bapp,?\s+(?:in\s+)?Kotlin\b|\bAndroid\s+(?:app|phones?|build)\b`),
   p('ios_development', String.raw`\b(?:iPhone|iOS)\s+app\b`),

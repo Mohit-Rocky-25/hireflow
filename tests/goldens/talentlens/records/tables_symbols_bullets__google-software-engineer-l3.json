@@ -1,7 +1,7 @@
 {
   "resumeId": "tables_symbols_bullets",
   "roleId": "google-software-engineer-l3",
-  "score": 24,
+  "score": 25,
   "band": "Not Ready",
   "perSkill": [
     {
@@ -59,17 +59,17 @@
       "skills": [
         "DSA"
       ],
-      "beforeScore": 24,
+      "beforeScore": 25,
       "afterScore": 43,
-      "delta": 19
+      "delta": 18
     },
     {
       "skills": [
         "Python"
       ],
       "beforeScore": 43,
-      "afterScore": 44,
-      "delta": 1
+      "afterScore": 45,
+      "delta": 2
     }
   ],
   "first3Rewrites": [

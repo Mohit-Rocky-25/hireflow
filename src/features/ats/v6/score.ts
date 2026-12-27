@@ -1,7 +1,8 @@
 // ============================================================
 // ATS Resume Roaster V6 — Fit score, grade and range.
 // Fit = round(100 * (wR*R + wP*P + wD*D) / (wR + wP + wD)), where R, P, D are the average
-// level credit over Required, Preferred and Duties rows; a group with no rows drops out.
+// level credit over Required, Preferred and Duties rows; a group with no rows drops out, and one duty row never
+// weighs more than one required row.
 // Grade = Fit cut at cutA / cutB / cutC; any failed eligibility check forces D.
 // Range = Fit with every "unsure" row moved one level down (low) and up (high).
 // ============================================================
@@ -73,9 +74,8 @@ type LevelRow = Pick<RequirementRow, 'tag' | 'projectDepth' | 'creditCap'> & { l
  * rows first keeps the cap monotonic: removing a listed skill never raises the score.
  */
 export function countedListedRows(rows: LevelRow[], allowance: number, p: V6Params = V6_PARAMS): Set<number> {
-  const w = tagWeights(p);
-  const n: Record<ScoredTag, number> = { required: 0, preferred: 0, duties: 0 };
-  for (const r of rows) n[r.tag]++;
+  const n = countOf(rows);
+  const w = groupWeights(n, p);
   const order: Record<ScoredTag, number> = { required: 0, preferred: 1, duties: 2 };
   const listed = rows
     .map((r, i) => ({ r, i }))
@@ -84,8 +84,21 @@ export function countedListedRows(rows: LevelRow[], allowance: number, p: V6Para
   return new Set(listed.slice(0, Math.max(0, allowance)).map((x) => x.i));
 }
 
-function tagWeights(p: V6Params): Record<ScoredTag, number> {
-  return { required: 1 - p.wPreferred - p.wDuties, preferred: p.wPreferred, duties: p.wDuties };
+const countOf = (rows: ReadonlyArray<{ tag: ScoredTag }>): Record<ScoredTag, number> => {
+  const n: Record<ScoredTag, number> = { required: 0, preferred: 0, duties: 0 };
+  for (const r of rows) n[r.tag]++;
+  return n;
+};
+
+/**
+ * The weight of each group. A skill named only in the duties never counts for more than a required skill
+ * (owner decision, 27 Dec 2026): with one duty and ten requirements, the duty would otherwise weigh as much as one and a
+ * half of them.
+ */
+export function groupWeights(n: Record<ScoredTag, number>, p: V6Params = V6_PARAMS): Record<ScoredTag, number> {
+  const required = 1 - p.wPreferred - p.wDuties;
+  const duties = n.required > 0 ? Math.min(p.wDuties, (required / n.required) * n.duties) : p.wDuties;
+  return { required, preferred: p.wPreferred, duties };
 }
 
 /** Fit score (0-100) for a set of levels per row. Returns null when the post has no scored rows. */
@@ -94,7 +107,7 @@ export function fitFromLevels(
   p: V6Params = V6_PARAMS,
   listedAllowance: number = Infinity
 ): number | null {
-  const w = tagWeights(p);
+  const w = groupWeights(countOf(rows), p);
   const counted = Number.isFinite(listedAllowance) ? countedListedRows(rows, listedAllowance, p) : null;
   const credit = (r: LevelRow, i: number) => (r.level === 'listed' && counted && !counted.has(i) ? (p.thetaPastCap ?? p.thetaLearning) : rowCredit(r, p));
   let num = 0;
@@ -138,7 +151,7 @@ export function groupScores(
   rows: LevelRow[],
   p: V6Params = V6_PARAMS
 ): Array<{ tag: ScoredTag; score: number; weight: number; rows: number }> {
-  const w = tagWeights(p);
+  const w = groupWeights(countOf(rows), p);
   const present = (['required', 'preferred', 'duties'] as ScoredTag[]).filter((t) => rows.some((r) => r.tag === t) && w[t] > 0);
   const den = present.reduce((s, t) => s + w[t], 0);
   return present.map((tag) => {

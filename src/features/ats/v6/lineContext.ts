@@ -99,13 +99,19 @@ const STUDY = /\b(?:course|class(?:es)?|certificat\w*|coaching|project|thesis|di
 const ORGANISATION = /\b(?:company|firm|plant|factory|unit|works|workshop|mill|yard|depot|laboratory|lab|hospital|services|industries|agency|shop)\b/i;
 const MONTHS_SPAN = /\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s*(?:\d{4})?\s*(?:[-\u2013\u2014]|to|till)\s*(?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*|present|now)\b/i;
 
-/** "MATLAB, Proteus, Excel" or "ARM | RTOS | CAN": short pieces and no verb. */
+/** "Kharcha, expense tracker (React, Redux Toolkit, Firebase)", "Seat map, bus booking | Vue, Node.js": a name, then what it was built with. */
+const NAME_THEN_TOOLS = /^([^(|\u2013\u2014]{3,90}?)\s*(?:\(|\||\s[-\u2013\u2014]\s)\s*(.+)$/;
+const MOST_NAME_PIECES = 3;
+
 /** "Alumni directory with search, HTML, CSS, PHP": what was made comes first, then its tools. */
 function namesTheProject(line: string): boolean {
+  const [, name, tools] = NAME_THEN_TOOLS.exec(line) ?? [];
+  if (name && !/:/.test(name) && name.split(',').length <= MOST_NAME_PIECES && scanSkillMentions(name.split(',')[0]).length === 0 && scanSkillMentions(tools).length >= 2) return true;
   const first = line.replace(/^[\s>•●▪*\-–\d.)]+/, '').split(/[,|]/)[0].trim();
   return first.split(/\s+/).length >= 3 && !/:/.test(first) && scanSkillMentions(first).length === 0;
 }
 
+/** "MATLAB, Proteus, Excel" or "ARM | RTOS | CAN": short pieces and no verb. */
 function looksLikeList(line: string): boolean {
   // "Installation and administration of Windows Server, DNS, DHCP, Linux" is work written as a noun.
   if (/\b(?:installation|configuration|administration|maintenance|testing|development|implementation|support|commissioning|calibration|preparation|operation)\s+(?:of|for)\b|^(?:working|worked|using|hands[\s-]on)\b/i.test(line)) return false;

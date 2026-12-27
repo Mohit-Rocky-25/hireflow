@@ -16,6 +16,8 @@ import { AI_STATUS_LABEL as STATUS_LABEL, AI_PRIORITY_LABEL as PRIORITY_LABEL, a
 export interface AiEvidencePanelProps {
   /** The scored requirement rows, to show exactly what the AI reading changed. */
   rows?: RequirementRow[];
+  /** The asks told beside the scored skills; they are not told a second time here. */
+  asks?: ReadonlyArray<{ text: string }>;
   report?: EvidencePipelineReport;
   /** The post is a computer science post: AI only reads the post and gives hints. */
   computerScience?: boolean;
@@ -60,10 +62,10 @@ const STYLES: Record<'classic', Styles> = {
   },
 };
 
-export const AiEvidencePanel: React.FC<AiEvidencePanelProps> = ({ report, rows = [], computerScience, onRescanWithAi }) => {
+export const AiEvidencePanel: React.FC<AiEvidencePanelProps> = ({ report, rows = [], asks, computerScience, onRescanWithAi }) => {
   const s = STYLES.classic;
   const usedAi = report?.mode === 'ai+rules';
-  const { reworded, hinted, readByAi, other } = aiRowsOf(report, rows);
+  const { reworded, hinted, readByAi, other } = aiRowsOf(report, rows, asks);
 
   return (
     <section className={s.card} aria-labelledby="ai-evidence-title" data-testid="ai-evidence-panel">

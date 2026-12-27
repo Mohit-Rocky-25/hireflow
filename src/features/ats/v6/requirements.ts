@@ -8,7 +8,7 @@ import type { JdAnalysis, ParsedSection, SkillResult } from '../engine/types';
 import { tagForSkills, type TaggedLine } from '../engine/jdTagger';
 import { holdsEverydayTool, scanSkillMentions } from '../engine/jdSpecification';
 import { settleUncertain } from '../engine/riskyMeaning';
-import { isBareSkillList, isNotUsageOf, LEVEL_RANK, levelForSkill, levelOfSection, resumeLinesFor, type DirectMention } from './levels';
+import { isBareSkillList, isNotUsageOf, LEVEL_RANK, levelForSkill, levelOfMention, levelOfSection, resumeLinesFor, type DirectMention } from './levels';
 import { PROFESSIONAL_SKILL_IDS } from '../knowledge/taxonomy/professionalSkills';
 import { kindOfSection, projectTexts, readResumeLines, saysWhatWasDone, type LineKind } from './lineContext';
 import { doneByOthers, readProject, tracesFault } from './substance';
@@ -17,8 +17,9 @@ import { COURSE_AS_PROJECT_DEPTH, NEAR_WORK_CREDIT, PROOF_CREDIT } from '../../.
 import { readExperience } from './experience';
 import { databaseRow } from './databases';
 import { misspelledMentions } from './spelling';
-import { FOR_OUTPUT } from '../../../config/productGroups';
-import { provenBy, USED_THROUGH } from '../../../config/impliedSkills';
+import { FOR_OUTPUT, SAME_JOB } from '../../../config/productGroups';
+import { SAME_JOB_TOOLS } from '../../../config/sameJobTools';
+import { LISTED_THROUGH, provenBy, USED_THROUGH } from '../../../config/impliedSkills';
 import { usedThoughOnlyListed } from './corroborate';
 import { bestClueLine, CLUES_WHEN_LISTED, CLUES_WHEN_UNNAMED } from './clues';
 import { NEVER_A_GAP, NEVER_ON_CS_POST, NOT_AN_ASK } from '../../../config/computerScience';
@@ -28,7 +29,8 @@ import { NAMES_INSIDE } from '../knowledge/taxonomy/csSkillNames';
 import { askAbout } from './questions';
 import { postName } from './postNames';
 import { isBusinessWord, isCsSkill } from './csPost';
-import { askedName, askedSpans, isAskedName, rowIdOf } from './askedNames';
+import { allSpans, areModules, askedName, askedSpans, isAskedName, listedAsOneKind, rowIdOf, wideId } from './askedNames';
+import { asksOnLine, OPEN_LIST, standIns, type NameOnLine } from './choices';
 import { LEARNING_LABEL, namedLevel } from './named';
 import type { EvidenceLevel, RequirementRow, ScoredTag, UseQuestion } from './types';
 
@@ -46,6 +48,9 @@ function campusDegreeLine(sections: ParsedSection[]): string | null {
   }
   return null;
 }
+
+/** Said once for JSON and HTTP together in "Fix first" (buildReport.ts). */
+export const THROUGH_REST = 'Your REST API line shows it, so it counts as listed. For full credit, name it in that line:';
 
 /** Soft skills a resume line cannot show in a fair way: shown, never scored. */
 export const NOT_SCORED_SKILLS: ReadonlySet<string> = new Set(['communication_skills']);
@@ -75,6 +80,8 @@ const DONE_LINES = new WeakMap<ReadonlyMap<string, DirectMention[]>, DirectMenti
 
 /** "React and Node course (Udemy), finished Nov 2025" names a course, not work done with React. */
 const COURSE_TITLE = /\b(?:course|training|certificat\w*|boot\s?camp|specialization|nptel|udemy|coursera)\b/i;
+/** "TryHackMe SOC Level 1 path completed". */
+const COURSE_DONE = /\b(?:completed|finished|passed|cleared|certified)\b/i;
 const COURSE_TITLE_WORDS = 10;
 
 /** "Served clients such as Microsoft, Cisco, Oracle": companies, not tools. */
@@ -113,7 +120,7 @@ export function indexResumeMentions(sections: ParsedSection[], asked: readonly s
     const proof = type && type !== 'job' && !ownWork ? { proof: PROOF_CREDIT[type].otherRole } : {};
     const near = kind !== 'listed' && onlyNearWork(line) ? { proof: Math.min(proof.proof ?? 1, NEAR_WORK_CREDIT) } : {};
     const practice = isCodingPractice(line);
-    const courseTitle = (type === 'course' || type === 'industrial_training' || type === 'visit') && COURSE_TITLE.test(line) && (!saysWhatWasDone(line) || line.split(/\s+/).length <= COURSE_TITLE_WORDS);
+    const courseTitle = (type === 'course' || type === 'industrial_training' || type === 'visit') && (COURSE_TITLE.test(line) || (type === 'course' && COURSE_DONE.test(line))) && (!saysWhatWasDone(line) || line.split(/\s+/).length <= COURSE_TITLE_WORDS);
     const claimOnly = Boolean(project?.claimOnly(line)) && !bareList;
     if (kind !== 'listed' && !bareList && !claimOnly && !learning && !courseTitle && !proof.proof) unread.push({ line, place, project });
     if (kind !== 'listed' && !bareList && !claimOnly && !doneByOthers(line, 0, line.length)) done.push({ section: place, line, ...(project ? { depth: project.level } : {}) });
@@ -195,6 +202,8 @@ export function resumeSkillProfile(mentionIndex: Map<string, DirectMention[]>, c
 
 const RANKS = LEVEL_RANK;
 
+const isOwnName = (r: RequirementRow) => r.label === SKILL_BY_ID.get(r.skillIds[0])?.canonical;
+
 /** Skill ids that name the same thing in the two halves of the taxonomy. */
 const SAME_SKILL: ReadonlyArray<ReadonlySet<string>> = [
   new Set(['etl', 'etl_pipelines']),
@@ -259,6 +268,30 @@ function dropEchoes(rows: RequirementRow[]): void {
     const others = rows.filter((o) => o !== r && o.jdQuote === r.jdQuote).flatMap((o) => o.skillIds.flatMap((id) => spansOf(o, id)));
     if (mine.every((s) => others.some((o) => o.own && o.start <= s.start && o.end >= s.end))) rows.splice(rows.indexOf(r), 1);
   }
+  // "Azure ML" does not ask for Azure as well, nor "SQL Server" for SQL, unless the line also says it apart.
+  const nameSpans = (r: RequirementRow) => {
+    const id = r.id.slice(r.tag.length + 1);
+    return isAskedName(id) ? askedSpans(r.jdQuote, id) : spansOf(r, id);
+  };
+  for (const r of [...rows]) {
+    if (r.skillIds.length !== 1) continue;
+    const mine = nameSpans(r);
+    if (mine.length === 0) continue;
+    const longer = rows.filter((o) => o !== r && o.jdQuote === r.jdQuote && o.skillIds.length === 1).flatMap((o) => nameSpans(o));
+    const within = (s: { start: number; end: number }) => longer.some((o) => o.start <= s.start && o.end >= s.end && o.end - o.start > s.end - s.start);
+    if (!mine.every(within)) continue;
+    const rest = longer.reduce((t, o) => t.slice(0, o.start) + ' '.repeat(o.end - o.start) + t.slice(o.end), r.jdQuote);
+    const id = r.id.slice(r.tag.length + 1);
+    if (KEPT_INSIDE.has(id) || (isAskedName(id) ? askedSpans(rest, id).length > 0 : scanSkillMentions(rest).some((m) => m.skill.id === id))) continue;
+    rows.splice(rows.indexOf(r), 1);
+  }
+  // Spring Boot is Spring: a post that asks for both asks once, and whoever shows Spring Boot has shown both.
+  for (const [wide, exact] of ONE_INSIDE_THE_OTHER) {
+    const e = rows.find((r) => r.skillIds.length === 1 && r.skillIds[0] === exact);
+    for (const w of rows.filter((r) => r.skillIds.length === 1 && wide.includes(r.skillIds[0]))) {
+      if (e && LEVEL_RANK[e.level] >= LEVEL_RANK[w.level] && (TAG_ORDER[e.tag] <= TAG_ORDER[w.tag] || e.jdQuote === w.jdQuote)) rows.splice(rows.indexOf(w), 1);
+    }
+  }
   // "SIEM monitoring" is a spelling of two entries and the name of neither: one ask, answered by the entry the resume shows best.
   const said = (r: RequirementRow) => (r.jdQuote.toLowerCase().includes(r.label.toLowerCase()) ? 1 : 0);
   for (const r of [...rows].sort((a, b) => LEVEL_RANK[a.level] - LEVEL_RANK[b.level] || said(a) - said(b))) {
@@ -275,6 +308,169 @@ function dropEchoes(rows: RequirementRow[]): void {
   const wider = rows.findIndex((r) => r.skillIds.length === 1 && r.level === 'missing' && WIDER_NAME.test(r.skillIds[0]) && !/\bSAP\s*(?:$|[,.;:)/&]|(?:and|or|is)\b)/.test(r.jdQuote));
   if (wider >= 0 && rows.some((r, i) => i !== wider && r.skillIds.some((id) => /^name:sap_/.test(id)))) rows.splice(wider, 1);
 }
+/** "SIEM, Microsoft Sentinel, QRadar" beside rows for Microsoft Sentinel and QRadar is the row for SIEM. */
+function ownWordsOnly(rows: RequirementRow[]): void {
+  for (const r of rows) {
+    const parts = r.label.split(', ');
+    if (parts.length < 2) continue;
+    const others = new Set(rows.filter((o) => o !== r && o.jdQuote === r.jdQuote).map((o) => squeeze(o.label)));
+    const own = parts.filter((p) => !others.has(squeeze(p)));
+    if (own.length === 0 || own.length === parts.length) continue;
+    const label = own.join(', ');
+    if (r.fix) r.fix = r.fix.split(r.label).join(label);
+    r.label = label;
+  }
+}
+
+/** Every name of the post's skill results by itself; `from` is the either/or it was read in. */
+function eachName(results: SkillResult[]): Array<{ sr: SkillResult; from: string[] | null }> {
+  return results.flatMap((r): Array<{ sr: SkillResult; from: string[] | null }> => {
+    if (!r.orAlternatives?.length) return [{ sr: r, from: null }];
+    const { orAlternatives, satisfiedByCanonical: _by, ...one } = r;
+    // An either/or read earlier has an id of its own ("or_aws_or_azure") beside its choices.
+    const from = [r.skillId, ...orAlternatives].filter((id) => SKILL_BY_ID.has(id) || isAskedName(id));
+    return from.map((id) => ({ sr: { ...one, skillId: id, canonical: SKILL_BY_ID.get(id)?.canonical ?? askedName(id)?.label ?? id }, from }));
+  });
+}
+
+const namesFor = (id: string): string[] => {
+  const asked = askedName(id);
+  return [id, asked?.label, asked?.entry, asked?.group && SAME_JOB.has(asked.group) ? asked.group : undefined, SKILL_BY_ID.get(asked?.entry ?? id)?.canonical].filter((x): x is string => Boolean(x));
+};
+
+/** The entries of the skill list by every plain way they are written in sameJobTools.ts. */
+const ENTRY_BY_NAME = new Map<string, string>();
+for (const [id, s] of SKILL_BY_ID) for (const n of [id, s.canonical]) if (!ENTRY_BY_NAME.has(squeeze(n))) ENTRY_BY_NAME.set(squeeze(n), id);
+function squeeze(t: string): string {
+  return t.toLowerCase().replace(/[^a-z0-9+#]+/g, '');
+}
+
+/** "React, Vue or similar": the resume is also searched for the tools that could stand in. They are kept apart, so they count nowhere else. */
+function indexWithStandIns(sections: ParsedSection[], asked: readonly string[], lines: readonly TaggedLine[]) {
+  const wide = lines.some((l) => OPEN_LIST.test(l.text)) ? STAND_IN_NAMES().filter((id) => !asked.includes(id)) : [];
+  const index = indexResumeMentions(sections, [...asked, ...wide]);
+  const others = new Map<string, DirectMention[]>();
+  for (const id of wide) {
+    const found = index.get(id);
+    if (found) others.set(id, found);
+    index.delete(id);
+  }
+  return { index, others };
+}
+let standInNames: string[] | null = null;
+const STAND_IN_NAMES = () => (standInNames ??= [...new Set(SAME_JOB_TOOLS.flat())].filter((n) => !ENTRY_BY_NAME.has(squeeze(n))).flatMap((n) => wideId(n) ?? []));
+
+/** Where each name stands on the line. "Virtualization (VMware, Hyper-V)": the kind is the word itself, not a product our list files under it. */
+function namesOnLine(text: string, asked: ReadonlyArray<{ id: string; label: string }>): NameOnLine[] {
+  const own = asked.filter((a) => isAskedName(a.id)).flatMap((a) => askedSpans(text, a.id));
+  const spans = asked.map(({ id }) => allSpans(text, id, own).concat(isAskedName(id) ? [] : allSpans(text, id)));
+  return asked.flatMap(({ id, label }, i) => {
+    const longer = spans.filter((_, k) => k !== i).flat();
+    const at = spans[i].find((s) => !longer.some((o) => o.start <= s.start && o.end >= s.end && o.end - o.start > s.end - s.start)) ?? spans[i][0];
+    return at ? [{ key: id, label, keys: namesFor(id), start: at.start, end: at.end }] : [];
+  });
+}
+
+/** Makes one row of the names a line of the post offers as one ask, at the best level the resume shows for any of them. */
+function joinChoices(rows: RequirementRow[], postLines: readonly TaggedLine[], written: ReadonlyMap<RequirementRow, { ids: string[]; id: string }>, index: ReadonlyMap<string, DirectMention[]>, others: ReadonlyMap<string, DirectMention[]>): void {
+  const byLine = new Map<string, RequirementRow[]>();
+  for (const r of rows) byLine.set(`${r.tag}|${r.jdQuote}`, [...(byLine.get(`${r.tag}|${r.jdQuote}`) ?? []), r]);
+  // "Java is a must" on one line and "Java or Python" on another: Java has its row, and the second line still offers a choice.
+  const anywhere = new Map(rows.map((r) => [written.get(r)!.id, r]));
+  const read = (text: string, ids: Iterable<string>) => namesOnLine(text, [...ids].filter((id) => anywhere.has(id)).map((id) => ({ id, label: anywhere.get(id)!.label })));
+  for (const line of byLine.values()) {
+    const text = line[0].jdQuote;
+    const here = new Set(line.map((r) => written.get(r)!.id));
+    const elsewhere = [...new Set(postLines.filter((l) => l.text === text).flatMap((l) => l.skillIds))].filter((id) => !here.has(id) && anywhere.has(id) && anywhere.get(id)!.jdQuote !== text);
+    // "Developer - Node.js / Python / Angular": the slashes of a title list what the job uses, they offer no choice.
+    if (postLines.some((l) => l.text === text && l.section === 'title')) continue;
+    if (line.length + elsewhere.length < 2 && !OPEN_LIST.test(text)) continue;
+    const rowOf = new Map([...line.map((r) => [written.get(r)!.id, r] as const), ...elsewhere.map((id) => [id, anywhere.get(id)!] as const)]);
+    const names = read(text, rowOf.keys());
+    const placed = new Set(names.map((n) => n.key));
+    const readTogether = (a: string, b: string) => written.get(rowOf.get(a)!)!.ids.includes(b);
+    const asks = asksOnLine(text, names, (a, b, sameJob) => (areModules(a.key, b.key) && readTogether(a.key, b.key)) || listedAsOneKind(a.key, b.key, sameJob));
+    // Named in other words than the scan finds again: the either/or it was first read in stands.
+    for (const id of here) {
+      if (placed.has(id)) continue;
+      const mates = asks.find((a) => a.members.some((m) => readTogether(id, m)));
+      if (mates) mates.members.push(id);
+      else asks.push({ members: [id], open: false });
+    }
+    for (const r of line) rows.splice(rows.indexOf(r), 1);
+    for (const ask of asks) {
+      if (!ask.members.some((id) => here.has(id))) continue;
+      const members = ask.members.map((id) => rowOf.get(id)!);
+      const best = members.reduce((a, b) => (RANKS[b.level] > RANKS[a.level] ? b : a));
+      const other = ask.open && RANKS[best.level] < RANKS.project ? bestStandIn(ask.members, index, others) : null;
+      const better = other && RANKS[other.level] > RANKS[best.level] ? other : null;
+      if (members.length === 1 && !better) {
+        rows.push(members[0]);
+        continue;
+      }
+      const ids = [...new Set([...members.flatMap((m) => m.skillIds), ...(better ? [better.id] : [])])];
+      const options = [...new Set([...members.map((m) => m.label), ...(better ? [better.label] : [])])];
+      const level = better?.level ?? best.level;
+      const label = better?.label ?? best.label;
+      rows.push({
+        ...best,
+        id: `${line[0].tag}:${[...ids].sort().join('|')}`,
+        tag: line[0].tag,
+        jdQuote: text,
+        skillIds: ids,
+        label,
+        options,
+        ...(better ? { level, resumeQuote: better.quote, through: undefined, source: 'rules' as const, unsure: false, advice: [], projectDepth: better.projectDepth } : {}),
+        fix: best.notScored ? best.fix : fixFor(level, line[0].tag, label),
+      });
+    }
+  }
+  askedAlone(rows, postLines, anywhere, read);
+}
+
+const ONE_OF_THESE = /\b(?:(?:at\s+least\s+)?one\s+(?:or\s+more\s+)?of|any\s+(?:one\s+)?of|at\s+least\s+(?:one|1)|any\s+one|either)\b/i;
+/** A tag, not a sentence: "- Java". */
+const onlyNames = (t: string) => t.replace(/^[\s\-*•]+/, '').trim().split(/\s+/).length <= 3;
+
+/** "Java is a must" and, further down, "Java or Python for scripts": the first line asks for Java alone, whatever else answers the second. */
+function askedAlone(rows: RequirementRow[], postLines: readonly TaggedLine[], anywhere: ReadonlyMap<string, RequirementRow>, read: (text: string, ids: Iterable<string>) => NameOnLine[]): void {
+  const order: Record<string, number> = TAG_ORDER;
+  const single = new Set(rows.filter((r) => r.skillIds.length === 1).map((r) => r.skillIds[0]));
+  for (const g of rows.filter((r) => r.skillIds.length > 1)) {
+    // "At least one of Java, C++, Python or Go" is the rule of the post; a skill tag that repeats Java does not undo it.
+    const oneWillDo = ONE_OF_THESE.test(g.jdQuote);
+    for (const [id, own] of anywhere) {
+      if (single.has(own.skillIds[0]) || !g.skillIds.includes(own.skillIds[0])) continue;
+      const line = postLines.find((l) => l.text !== g.jdQuote && !(oneWillDo && onlyNames(l.text)) && l.section !== 'title' && l.tag in order && order[l.tag] <= order[g.tag] && l.skillIds.includes(id)
+        && asksOnLine(l.text, read(l.text, l.skillIds)).some((a) => a.members.length === 1 && a.members[0] === id && !a.open));
+      if (!line) continue;
+      const tag = line.tag as ScoredTag;
+      single.add(own.skillIds[0]);
+      rows.push({ ...own, id: `${tag}:${id}`, tag, jdQuote: line.text, fix: own.notScored ? own.fix : fixFor(own.level, tag, own.label) });
+    }
+  }
+}
+
+/** The tool of the same kind that the resume shows best. */
+function bestStandIn(members: readonly string[], index: ReadonlyMap<string, DirectMention[]>, others: ReadonlyMap<string, DirectMention[]>) {
+  let best: { id: string; label: string; level: EvidenceLevel; quote: string | null; projectDepth?: number } | null = null;
+  for (const name of standIns(members.map(namesFor))) {
+    const entry = ENTRY_BY_NAME.get(squeeze(name));
+    const id = entry ?? wideId(name);
+    if (!id) continue;
+    const found = entry ? index : others;
+    if (!found.has(id)) continue;
+    const lv = namedLevel([id], name, found, []);
+    if (lv.level === 'missing' || lv.level === 'contradicted' || lv.level === 'learning' || (best && RANKS[lv.level] <= RANKS[best.level])) continue;
+    best = { id: rowIdOf(id), label: entry ? (SKILL_BY_ID.get(entry)?.canonical ?? name) : name, level: lv.level, quote: lv.quote, ...(lv.projectDepth !== undefined ? { projectDepth: lv.projectDepth } : {}) };
+  }
+  return best;
+}
+
+/** "Salesforce Apex" and "ABAP on SAP" ask for both names (26 Dec 2026). */
+const KEPT_INSIDE: ReadonlySet<string> = new Set(['apex', 'abap', 'salesforce', 'name:salesforce', 'django', 'name:sap']);
+const ONE_INSIDE_THE_OTHER: ReadonlyArray<readonly [readonly string[], string]> = [[['spring_framework', 'name:spring'], 'spring_boot']];
+const TAG_ORDER: Record<ScoredTag, number> = { required: 0, preferred: 1, duties: 2 };
 const WIDER_NAME = /^(?:name:sap|sap_erp)$/;
 
 export function buildRequirementRows(
@@ -286,7 +482,7 @@ export function buildRequirementRows(
   csNames: { ids: readonly string[]; covered: ReadonlyMap<string, ReadonlySet<string>>; packageJob?: boolean } | null = null
 ): RequirementRow[] {
   const cs = csNames !== null;
-  const mentionIndex = indexResumeMentions(sections, csNames?.ids ?? []);
+  const { index: mentionIndex, others } = indexWithStandIns(sections, csNames?.ids ?? [], cs ? lines : []);
   const { bareLines } = resumeSkillProfile(mentionIndex);
   // A line that was read as a list, a bare claim or someone else's work is no better when the V5 matcher quotes it.
   for (const list of mentionIndex.values()) for (const m of list) if (m.claimOnly || m.byOthers || levelOfSection(m.section) === 'listed') bareLines.add(m.line);
@@ -308,13 +504,16 @@ export function buildRequirementRows(
 
   const rows: RequirementRow[] = [];
   const seen = new Set<string>();
-  for (const sr of skillResults) {
+  // On a CS post every name starts as an ask of its own; choices.ts then reads which of them the line offers as a choice.
+  const written = new Map<RequirementRow, { ids: string[]; id: string }>();
+  for (const { sr, from } of cs ? eachName(skillResults) : skillResults.map((sr) => ({ sr, from: null }))) {
     const ids = [sr.skillId, ...(sr.orAlternatives ?? [])];
+    const place = from ?? ids;
     if (cs && !ids.some((id) => isCsSkill(id) || (PROFESSIONAL_SKILL_IDS.has(id) && !NEVER_ON_CS_POST.has(id)))) continue;
     if (csNames?.packageJob && ids.every(isBusinessWord)) continue;
     const src = sourceById.get(sr.skillId);
     const isGroup = ids.length > 1;
-    if (!isGroup && groupMembers.has(sr.skillId) && groupMembers.get(sr.skillId) === (src?.sourceSentence ?? '')) {
+    if (!cs && !isGroup && groupMembers.has(sr.skillId) && groupMembers.get(sr.skillId) === (src?.sourceSentence ?? '')) {
       continue;
     }
     // "Windows Server" was first read on the Active Directory line, which now asks for Active Directory by its own name.
@@ -322,12 +521,15 @@ export function buildRequirementRows(
     // "Resolve within the SLA" files the post under reliability work without asking for it.
     const naming = cs && !isGroup && !isAskedName(ids[0]) ? lines.filter((l) => l.skillIds.includes(ids[0])) : [];
     const onlyInPassing = (cs && !isGroup && NEVER_A_GAP.has(ids[0])) || naming.length > 0 && naming.every((l) => asksNothing(postName(ids[0], sr.canonical, l.text)));
-    const { tag, jdQuote } = tagForSkills(ids, lines, movedOff ? undefined : src?.sourceSentence, [sr.canonical]);
+    // An either/or is read where the post writes it, not on the first line that names one of its choices.
+    const whole = from ? lines.filter((l) => from.every((id) => l.skillIds.includes(id))) : [];
+    const { tag, jdQuote } = tagForSkills(place, whole.length > 0 ? whole : lines, movedOff ? undefined : (from ? sourceById.get(from[0]) ?? src : src)?.sourceSentence, [sr.canonical]);
     if (tag === 'eligibility' || tag === 'context') continue;
 
     const key = `${tag}:${[...ids].sort().join('|')}`;
-    if (seen.has(key)) continue;
-    seen.add(key);
+    const once = cs ? `${key}@${jdQuote}` : key;
+    if (seen.has(once)) continue;
+    seen.add(once);
 
     // A resume names SQL or DBMS through a named child ("MySQL"): D1, the only implied match that counts.
     const namedIds = ids.flatMap((id) => [id, ...provenBy(id)]);
@@ -345,6 +547,9 @@ export function buildRequirementRows(
     const lv = cs
       ? namedLevel(ids, name, mentionIndex, DONE_LINES.get(mentionIndex) ?? [], misspelledMentions(ids, sections).filter((m) => !isNotUsageOf(new Set(ids), m.line)))
       : levelForSkill(sr, mentions, bareLines, resumeLines);
+    // REST APIs shown in work or a project: JSON and HTTP came with them, so they are listed, not missing.
+    const through = cs && lv.level === 'missing' ? ids.flatMap((id) => LISTED_THROUGH[id] ?? []).flatMap((id) => mentionIndex.get(id) ?? []).find((m) => !m.learning && !m.claimOnly && !m.byOthers && LEVEL_RANK[levelOfMention(m)] > LEVEL_RANK.listed && !isNotUsageOf(new Set(['rest_apis']), m.line)) : undefined;
+    if (through) Object.assign(lv, { level: 'listed' as const, quote: through.line, advice: [] });
     let ask: UseQuestion | undefined;
     // Python under Skills and a project that trained a model: the line that shows it is quoted, and the person is asked.
     if (!cs && lv.level === 'listed') {
@@ -395,7 +600,7 @@ export function buildRequirementRows(
     }
     if (onlyInPassing && lv.level === 'missing') continue;
     const label = sr.satisfiedByCanonical && sr.satisfiedByCanonical !== sr.canonical && lv.level !== 'missing' ? sr.satisfiedByCanonical : name;
-    rows.push({
+    const row: RequirementRow = {
       id: key,
       tag,
       jdQuote,
@@ -405,16 +610,23 @@ export function buildRequirementRows(
       level: lv.level,
       resumeQuote: lv.quote,
       source: lv.source,
+      ...(lv.through ? { through: lv.through } : {}),
       ...(lv.projectDepth !== undefined ? { projectDepth: lv.projectDepth } : {}),
       ...(ask ? { ask } : {}),
       unsure: lv.unsure || ids.every((id) => NOT_SCORED_SKILLS.has(id)),
       advice: lv.advice,
-      fix: ids.every((id) => NOT_SCORED_SKILLS.has(id)) ? NOT_SCORED_FIX : fixFor(lv.level, tag, label),
+      fix: ids.every((id) => NOT_SCORED_SKILLS.has(id)) ? NOT_SCORED_FIX : through ? `${THROUGH_REST} ${label}` : fixFor(lv.level, tag, label),
       ...(ids.every((id) => NOT_SCORED_SKILLS.has(id)) ? { notScored: true } : {}),
-    });
+    };
+    rows.push(row);
+    written.set(row, { ids: place, id: sr.skillId });
   }
 
-  if (cs) dropEchoes(rows);
+  if (cs) {
+    ownWordsOnly(rows);
+    dropEchoes(rows);
+    joinChoices(rows, lines, written, mentionIndex, others);
+  }
 
   const databases = databaseRow(rows, lines, sections, mentionIndex, fixFor);
   if (databases) {
@@ -440,7 +652,7 @@ export function buildRequirementRows(
   // Only when the line gives the tools as examples or choices: "Feature Engineering, AWS and Machine
   // Learning" lists separate asks and keeps its rows.
   const TOOLS_AS_EXAMPLES = /\b(?:or|such\s+as|e\.?\s?g\.?|like|including)\b|[(/]/i;
-  for (const parent of merged.filter((r) => r.skillIds.length === 1 && (USED_THROUGH[r.skillIds[0]]?.length ?? 0) > 0 && TOOLS_AS_EXAMPLES.test(r.jdQuote))) {
+  for (const parent of merged.filter((r) => !cs && r.skillIds.length === 1 && (USED_THROUGH[r.skillIds[0]]?.length ?? 0) > 0 && TOOLS_AS_EXAMPLES.test(r.jdQuote))) {
     const tools = USED_THROUGH[parent.skillIds[0]];
     // A kid is one tool row ("Redux") or an either/or row of tools ("Redux or Zustand").
     const kids = merged.filter((r) => r !== parent && r.tag === parent.tag && r.jdQuote === parent.jdQuote && r.skillIds.every((id) => tools.includes(id)));
@@ -460,7 +672,7 @@ export function buildRequirementRows(
     for (const k of kids) merged.splice(merged.indexOf(k), 1);
   }
 
-  const tagOrder: Record<ScoredTag, number> = { required: 0, preferred: 1, duties: 2 };
+  const tagOrder = TAG_ORDER;
   // "ETL" and "ETL pipelines", "Linux" and "Linux command line", or two either/or lines answered by the
   // same skill ask for one thing: the strongest place the post asks for it, at the best level shown.
   const kept: RequirementRow[] = [];
@@ -468,7 +680,11 @@ export function buildRequirementRows(
     const twin = kept.find((k) => sameNeed(k, r));
     if (!twin) {
       kept.push(r);
-    } else if (RANKS[r.level] > RANKS[twin.level]) {
+      continue;
+    }
+    // "iOS" and "Xcode" are one entry: the row keeps the name of the skill, not of its tool.
+    if (cs && twin.skillIds.length === 1 && !isOwnName(twin) && isOwnName(r)) twin.label = r.label;
+    if (RANKS[r.level] > RANKS[twin.level]) {
       Object.assign(twin, { level: r.level, projectDepth: r.projectDepth, resumeQuote: r.resumeQuote, source: r.source, unsure: r.unsure, ask: r.ask, advice: r.advice, fix: fixFor(r.level, twin.tag, twin.label) });
     }
   }
