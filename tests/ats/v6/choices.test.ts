@@ -74,6 +74,7 @@ describe('"or similar" accepts another tool of the same kind', () => {
   });
   it('databases of two kinds are one ask when any database will do', () => {
     expect(asks('SQLite, MySQL or similar database management system')).toEqual(['SQLite | MySQL']);
+    expect(asks('Work with MySQL/SQL Server/ MongoDB')).toHaveLength(1);
     expect(asks('MySQL, MongoDB')).toEqual(['MySQL', 'MongoDB']);
   });
   it('examples of languages accept only those languages', () => {

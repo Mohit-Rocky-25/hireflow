@@ -227,7 +227,7 @@ export function asksOnLine(text: string, names: readonly NameOnLine[], together:
     if (item.sep === 'slash' && item.names.length > 0 && items[i - 1].names.length > 0 && before(i) === 0 && after(i - 1) === 0) {
       const [a, b] = [last(i - 1), item.names[0]];
       const longer = items[i - 1].sep === 'slash' || items[i + 1]?.sep === 'slash';
-      if ((peers(a, b) && !usedTogether(a.key, b.key)) || (!longer && writtenAsEither(a, b))) join(a, b);
+      if (((peers(a, b) || (isDatabase(a) && isDatabase(b))) && !usedTogether(a.key, b.key)) || (!longer && writtenAsEither(a, b))) join(a, b);
     }
     if (item.names.length > 0 && (AND_SO_ON.test(text.slice(item.start, item.end)) || ETC_AFTER.test(text.slice(item.end)) || (item.end < text.length && /^\s*,?\s*etc\b/i.test(text.slice(last(i).end))))) {
       if (!listsOf(last(i).keys).some((l) => l < LANGUAGE_LISTS)) open.add(last(i).key);
