@@ -8492,70 +8492,11 @@
             "effort": "Small"
           },
           {
-            "skillId": "redis",
-            "canonical": "Redis",
-            "category": "databases",
-            "stage": "Core Role Skills",
-            "stageOrder": 6,
-            "required": "must",
-            "status": "weak",
-            "weight": 4,
-            "whyItMatters": "You list Redis, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Redis is how teams keep hot data close, limit callers and share short-lived state.",
-            "orderRationale": "Builds on SQL.",
-            "prerequisitesNeeded": [
-              "sql"
-            ],
-            "unlocksSkills": [],
-            "steps": [
-              {
-                "stepNumber": 1,
-                "title": "Show what you already did",
-                "action": "If you have used Redis at work or in a project, add one bullet there that says what you did with it and the result. That alone moves it from \"listed\" to \"shown\"."
-              },
-              {
-                "stepNumber": 2,
-                "title": "If you have not used it yet",
-                "action": "Cache one slow page. Put Redis in front of one slow query, with expiry and a clear when data changes. Done when: You measured the page before and after, and stale data never stays past the limit you set."
-              },
-              {
-                "stepNumber": 3,
-                "title": "Add it to your resume",
-                "action": "Added a Redis cache for [what], cutting [page or call] from [time] to [time], [only if measured]"
-              }
-            ],
-            "exampleBullet": "Added a Redis cache for [what], cutting [page or call] from [time] to [time], [only if measured]",
-            "evidenceOfDone": [
-              "The measurement before and after.",
-              "A test for the case when Redis is not reachable."
-            ],
-            "topics": [
-              "Strings, hashes and expiry",
-              "Cache-aside and stale data",
-              "Counters and rate limits",
-              "What happens when Redis is down"
-            ],
-            "resources": [
-              {
-                "title": "Redis: EXPIRE",
-                "url": "https://redis.io/docs/latest/commands/expire/"
-              },
-              {
-                "title": "Redis docs",
-                "url": "https://redis.io/docs/latest/"
-              },
-              {
-                "title": "Open source: valkey-io/valkey",
-                "url": "https://github.com/valkey-io/valkey"
-              }
-            ],
-            "effort": "Small"
-          },
-          {
             "skillId": "microservices",
             "canonical": "Microservices Architecture",
             "category": "backend",
             "stage": "Differentiators",
-            "stageOrder": 7,
+            "stageOrder": 6,
             "required": "nice",
             "status": "missing",
             "weight": 4,
@@ -8915,65 +8856,6 @@
                 }
               ],
               "effort": "Small"
-            },
-            {
-              "skillId": "redis",
-              "canonical": "Redis",
-              "category": "databases",
-              "stage": "Core Role Skills",
-              "stageOrder": 6,
-              "required": "must",
-              "status": "weak",
-              "weight": 4,
-              "whyItMatters": "You list Redis, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Redis is how teams keep hot data close, limit callers and share short-lived state.",
-              "orderRationale": "Builds on SQL.",
-              "prerequisitesNeeded": [
-                "sql"
-              ],
-              "unlocksSkills": [],
-              "steps": [
-                {
-                  "stepNumber": 1,
-                  "title": "Show what you already did",
-                  "action": "If you have used Redis at work or in a project, add one bullet there that says what you did with it and the result. That alone moves it from \"listed\" to \"shown\"."
-                },
-                {
-                  "stepNumber": 2,
-                  "title": "If you have not used it yet",
-                  "action": "Cache one slow page. Put Redis in front of one slow query, with expiry and a clear when data changes. Done when: You measured the page before and after, and stale data never stays past the limit you set."
-                },
-                {
-                  "stepNumber": 3,
-                  "title": "Add it to your resume",
-                  "action": "Added a Redis cache for [what], cutting [page or call] from [time] to [time], [only if measured]"
-                }
-              ],
-              "exampleBullet": "Added a Redis cache for [what], cutting [page or call] from [time] to [time], [only if measured]",
-              "evidenceOfDone": [
-                "The measurement before and after.",
-                "A test for the case when Redis is not reachable."
-              ],
-              "topics": [
-                "Strings, hashes and expiry",
-                "Cache-aside and stale data",
-                "Counters and rate limits",
-                "What happens when Redis is down"
-              ],
-              "resources": [
-                {
-                  "title": "Redis: EXPIRE",
-                  "url": "https://redis.io/docs/latest/commands/expire/"
-                },
-                {
-                  "title": "Redis docs",
-                  "url": "https://redis.io/docs/latest/"
-                },
-                {
-                  "title": "Open source: valkey-io/valkey",
-                  "url": "https://github.com/valkey-io/valkey"
-                }
-              ],
-              "effort": "Small"
             }
           ],
           "differentiators": [
@@ -8982,7 +8864,7 @@
               "canonical": "Microservices Architecture",
               "category": "backend",
               "stage": "Differentiators",
-              "stageOrder": 7,
+              "stageOrder": 6,
               "required": "nice",
               "status": "missing",
               "weight": 4,
@@ -9048,8 +8930,8 @@
             }
           ]
         },
-        "totalSkillsToAcquire": 7,
-        "mustHaveCount": 6,
+        "totalSkillsToAcquire": 6,
+        "mustHaveCount": 5,
         "niceToHaveCount": 1,
         "rewrites": []
       },
@@ -9138,6 +9020,12 @@
               "Go",
               "C++"
             ],
+            "shownId": "go",
+            "optionNames": {
+              "java": "Java",
+              "go": "Go",
+              "cpp": "C++"
+            },
             "experience": "internship"
           },
           {
@@ -9161,6 +9049,12 @@
               "PostgreSQL",
               "MySQL"
             ],
+            "shownId": "sql",
+            "optionNames": {
+              "sql": "SQL",
+              "postgresql": "PostgreSQL",
+              "mysql": "MySQL"
+            },
             "experience": "internship"
           },
           {
@@ -9182,7 +9076,12 @@
             "options": [
               "Caching Strategies",
               "Redis"
-            ]
+            ],
+            "shownId": "caching_strategies",
+            "optionNames": {
+              "caching_strategies": "Caching Strategies",
+              "redis": "Redis"
+            }
           },
           {
             "id": "required:dsa",
@@ -9686,70 +9585,11 @@
               "effort": "Small"
             },
             {
-              "skillId": "redis",
-              "canonical": "Redis",
-              "category": "databases",
-              "stage": "Core Role Skills",
-              "stageOrder": 6,
-              "required": "must",
-              "status": "weak",
-              "weight": 4,
-              "whyItMatters": "You list Redis, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Redis is how teams keep hot data close, limit callers and share short-lived state.",
-              "orderRationale": "Builds on SQL.",
-              "prerequisitesNeeded": [
-                "sql"
-              ],
-              "unlocksSkills": [],
-              "steps": [
-                {
-                  "stepNumber": 1,
-                  "title": "Show what you already did",
-                  "action": "If you have used Redis at work or in a project, add one bullet there that says what you did with it and the result. That alone moves it from \"listed\" to \"shown\"."
-                },
-                {
-                  "stepNumber": 2,
-                  "title": "If you have not used it yet",
-                  "action": "Cache one slow page. Put Redis in front of one slow query, with expiry and a clear when data changes. Done when: You measured the page before and after, and stale data never stays past the limit you set."
-                },
-                {
-                  "stepNumber": 3,
-                  "title": "Add it to your resume",
-                  "action": "Added a Redis cache for [what], cutting [page or call] from [time] to [time], [only if measured]"
-                }
-              ],
-              "exampleBullet": "Added a Redis cache for [what], cutting [page or call] from [time] to [time], [only if measured]",
-              "evidenceOfDone": [
-                "The measurement before and after.",
-                "A test for the case when Redis is not reachable."
-              ],
-              "topics": [
-                "Strings, hashes and expiry",
-                "Cache-aside and stale data",
-                "Counters and rate limits",
-                "What happens when Redis is down"
-              ],
-              "resources": [
-                {
-                  "title": "Redis: EXPIRE",
-                  "url": "https://redis.io/docs/latest/commands/expire/"
-                },
-                {
-                  "title": "Redis docs",
-                  "url": "https://redis.io/docs/latest/"
-                },
-                {
-                  "title": "Open source: valkey-io/valkey",
-                  "url": "https://github.com/valkey-io/valkey"
-                }
-              ],
-              "effort": "Small"
-            },
-            {
               "skillId": "microservices",
               "canonical": "Microservices Architecture",
               "category": "backend",
               "stage": "Differentiators",
-              "stageOrder": 7,
+              "stageOrder": 6,
               "required": "nice",
               "status": "missing",
               "weight": 4,
@@ -10109,65 +9949,6 @@
                   }
                 ],
                 "effort": "Small"
-              },
-              {
-                "skillId": "redis",
-                "canonical": "Redis",
-                "category": "databases",
-                "stage": "Core Role Skills",
-                "stageOrder": 6,
-                "required": "must",
-                "status": "weak",
-                "weight": 4,
-                "whyItMatters": "You list Redis, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Redis is how teams keep hot data close, limit callers and share short-lived state.",
-                "orderRationale": "Builds on SQL.",
-                "prerequisitesNeeded": [
-                  "sql"
-                ],
-                "unlocksSkills": [],
-                "steps": [
-                  {
-                    "stepNumber": 1,
-                    "title": "Show what you already did",
-                    "action": "If you have used Redis at work or in a project, add one bullet there that says what you did with it and the result. That alone moves it from \"listed\" to \"shown\"."
-                  },
-                  {
-                    "stepNumber": 2,
-                    "title": "If you have not used it yet",
-                    "action": "Cache one slow page. Put Redis in front of one slow query, with expiry and a clear when data changes. Done when: You measured the page before and after, and stale data never stays past the limit you set."
-                  },
-                  {
-                    "stepNumber": 3,
-                    "title": "Add it to your resume",
-                    "action": "Added a Redis cache for [what], cutting [page or call] from [time] to [time], [only if measured]"
-                  }
-                ],
-                "exampleBullet": "Added a Redis cache for [what], cutting [page or call] from [time] to [time], [only if measured]",
-                "evidenceOfDone": [
-                  "The measurement before and after.",
-                  "A test for the case when Redis is not reachable."
-                ],
-                "topics": [
-                  "Strings, hashes and expiry",
-                  "Cache-aside and stale data",
-                  "Counters and rate limits",
-                  "What happens when Redis is down"
-                ],
-                "resources": [
-                  {
-                    "title": "Redis: EXPIRE",
-                    "url": "https://redis.io/docs/latest/commands/expire/"
-                  },
-                  {
-                    "title": "Redis docs",
-                    "url": "https://redis.io/docs/latest/"
-                  },
-                  {
-                    "title": "Open source: valkey-io/valkey",
-                    "url": "https://github.com/valkey-io/valkey"
-                  }
-                ],
-                "effort": "Small"
               }
             ],
             "differentiators": [
@@ -10176,7 +9957,7 @@
                 "canonical": "Microservices Architecture",
                 "category": "backend",
                 "stage": "Differentiators",
-                "stageOrder": 7,
+                "stageOrder": 6,
                 "required": "nice",
                 "status": "missing",
                 "weight": 4,
@@ -10242,8 +10023,8 @@
               }
             ]
           },
-          "totalSkillsToAcquire": 7,
-          "mustHaveCount": 6,
+          "totalSkillsToAcquire": 6,
+          "mustHaveCount": 5,
           "niceToHaveCount": 1,
           "rewrites": []
         },
@@ -20433,7 +20214,12 @@
             "options": [
               "RESTful APIs",
               "GraphQL"
-            ]
+            ],
+            "shownId": "rest_apis",
+            "optionNames": {
+              "rest_apis": "RESTful APIs",
+              "graphql": "GraphQL"
+            }
           },
           {
             "id": "required:javascript|typescript",
@@ -20455,7 +20241,12 @@
             "options": [
               "JavaScript",
               "TypeScript"
-            ]
+            ],
+            "shownId": "javascript",
+            "optionNames": {
+              "javascript": "JavaScript",
+              "typescript": "TypeScript"
+            }
           },
           {
             "id": "required:react_testing_library|vitest",
@@ -20475,7 +20266,12 @@
             "options": [
               "Testing Library",
               "Vitest"
-            ]
+            ],
+            "shownId": "react_testing_library",
+            "optionNames": {
+              "react_testing_library": "Testing Library",
+              "vitest": "Vitest"
+            }
           },
           {
             "id": "duties:design_systems",
@@ -20525,7 +20321,12 @@
             "options": [
               "Zustand",
               "Redux"
-            ]
+            ],
+            "shownId": "zustand",
+            "optionNames": {
+              "zustand": "Zustand",
+              "redux": "Redux"
+            }
           }
         ],
         "qualityChecks": [
@@ -36551,70 +36352,11 @@
             "effort": "Small"
           },
           {
-            "skillId": "redis",
-            "canonical": "Redis",
-            "category": "databases",
-            "stage": "Core Role Skills",
-            "stageOrder": 9,
-            "required": "must",
-            "status": "weak",
-            "weight": 4,
-            "whyItMatters": "You list Redis, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Redis is how teams keep hot data close, limit callers and share short-lived state.",
-            "orderRationale": "Builds on SQL.",
-            "prerequisitesNeeded": [
-              "sql"
-            ],
-            "unlocksSkills": [],
-            "steps": [
-              {
-                "stepNumber": 1,
-                "title": "Show what you already did",
-                "action": "If you have used Redis at work or in a project, add one bullet there that says what you did with it and the result. That alone moves it from \"listed\" to \"shown\"."
-              },
-              {
-                "stepNumber": 2,
-                "title": "If you have not used it yet",
-                "action": "Cache one slow page. Put Redis in front of one slow query, with expiry and a clear when data changes. Done when: You measured the page before and after, and stale data never stays past the limit you set."
-              },
-              {
-                "stepNumber": 3,
-                "title": "Add it to your resume",
-                "action": "Added a Redis cache for [what], cutting [page or call] from [time] to [time], [only if measured]"
-              }
-            ],
-            "exampleBullet": "Added a Redis cache for [what], cutting [page or call] from [time] to [time], [only if measured]",
-            "evidenceOfDone": [
-              "The measurement before and after.",
-              "A test for the case when Redis is not reachable."
-            ],
-            "topics": [
-              "Strings, hashes and expiry",
-              "Cache-aside and stale data",
-              "Counters and rate limits",
-              "What happens when Redis is down"
-            ],
-            "resources": [
-              {
-                "title": "Redis: EXPIRE",
-                "url": "https://redis.io/docs/latest/commands/expire/"
-              },
-              {
-                "title": "Redis docs",
-                "url": "https://redis.io/docs/latest/"
-              },
-              {
-                "title": "Open source: valkey-io/valkey",
-                "url": "https://github.com/valkey-io/valkey"
-              }
-            ],
-            "effort": "Small"
-          },
-          {
             "skillId": "microservices",
             "canonical": "Microservices Architecture",
             "category": "backend",
             "stage": "Differentiators",
-            "stageOrder": 10,
+            "stageOrder": 9,
             "required": "nice",
             "status": "weak",
             "weight": 4,
@@ -37147,65 +36889,6 @@
                 }
               ],
               "effort": "Small"
-            },
-            {
-              "skillId": "redis",
-              "canonical": "Redis",
-              "category": "databases",
-              "stage": "Core Role Skills",
-              "stageOrder": 9,
-              "required": "must",
-              "status": "weak",
-              "weight": 4,
-              "whyItMatters": "You list Redis, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Redis is how teams keep hot data close, limit callers and share short-lived state.",
-              "orderRationale": "Builds on SQL.",
-              "prerequisitesNeeded": [
-                "sql"
-              ],
-              "unlocksSkills": [],
-              "steps": [
-                {
-                  "stepNumber": 1,
-                  "title": "Show what you already did",
-                  "action": "If you have used Redis at work or in a project, add one bullet there that says what you did with it and the result. That alone moves it from \"listed\" to \"shown\"."
-                },
-                {
-                  "stepNumber": 2,
-                  "title": "If you have not used it yet",
-                  "action": "Cache one slow page. Put Redis in front of one slow query, with expiry and a clear when data changes. Done when: You measured the page before and after, and stale data never stays past the limit you set."
-                },
-                {
-                  "stepNumber": 3,
-                  "title": "Add it to your resume",
-                  "action": "Added a Redis cache for [what], cutting [page or call] from [time] to [time], [only if measured]"
-                }
-              ],
-              "exampleBullet": "Added a Redis cache for [what], cutting [page or call] from [time] to [time], [only if measured]",
-              "evidenceOfDone": [
-                "The measurement before and after.",
-                "A test for the case when Redis is not reachable."
-              ],
-              "topics": [
-                "Strings, hashes and expiry",
-                "Cache-aside and stale data",
-                "Counters and rate limits",
-                "What happens when Redis is down"
-              ],
-              "resources": [
-                {
-                  "title": "Redis: EXPIRE",
-                  "url": "https://redis.io/docs/latest/commands/expire/"
-                },
-                {
-                  "title": "Redis docs",
-                  "url": "https://redis.io/docs/latest/"
-                },
-                {
-                  "title": "Open source: valkey-io/valkey",
-                  "url": "https://github.com/valkey-io/valkey"
-                }
-              ],
-              "effort": "Small"
             }
           ],
           "differentiators": [
@@ -37214,7 +36897,7 @@
               "canonical": "Microservices Architecture",
               "category": "backend",
               "stage": "Differentiators",
-              "stageOrder": 10,
+              "stageOrder": 9,
               "required": "nice",
               "status": "weak",
               "weight": 4,
@@ -37275,8 +36958,8 @@
             }
           ]
         },
-        "totalSkillsToAcquire": 10,
-        "mustHaveCount": 9,
+        "totalSkillsToAcquire": 9,
+        "mustHaveCount": 8,
         "niceToHaveCount": 1,
         "rewrites": []
       },
@@ -37364,7 +37047,13 @@
               "Java",
               "Go",
               "C++"
-            ]
+            ],
+            "shownId": "java",
+            "optionNames": {
+              "java": "Java",
+              "go": "Go",
+              "cpp": "C++"
+            }
           },
           {
             "id": "required:mysql|postgresql|sql",
@@ -37386,7 +37075,13 @@
               "SQL",
               "PostgreSQL",
               "MySQL"
-            ]
+            ],
+            "shownId": "sql",
+            "optionNames": {
+              "sql": "SQL",
+              "postgresql": "PostgreSQL",
+              "mysql": "MySQL"
+            }
           },
           {
             "id": "required:caching_strategies|redis",
@@ -37407,7 +37102,12 @@
             "options": [
               "Caching Strategies",
               "Redis"
-            ]
+            ],
+            "shownId": "caching_strategies",
+            "optionNames": {
+              "caching_strategies": "Caching Strategies",
+              "redis": "Redis"
+            }
           },
           {
             "id": "required:dsa",
@@ -38096,70 +37796,11 @@
               "effort": "Small"
             },
             {
-              "skillId": "redis",
-              "canonical": "Redis",
-              "category": "databases",
-              "stage": "Core Role Skills",
-              "stageOrder": 9,
-              "required": "must",
-              "status": "weak",
-              "weight": 4,
-              "whyItMatters": "You list Redis, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Redis is how teams keep hot data close, limit callers and share short-lived state.",
-              "orderRationale": "Builds on SQL.",
-              "prerequisitesNeeded": [
-                "sql"
-              ],
-              "unlocksSkills": [],
-              "steps": [
-                {
-                  "stepNumber": 1,
-                  "title": "Show what you already did",
-                  "action": "If you have used Redis at work or in a project, add one bullet there that says what you did with it and the result. That alone moves it from \"listed\" to \"shown\"."
-                },
-                {
-                  "stepNumber": 2,
-                  "title": "If you have not used it yet",
-                  "action": "Cache one slow page. Put Redis in front of one slow query, with expiry and a clear when data changes. Done when: You measured the page before and after, and stale data never stays past the limit you set."
-                },
-                {
-                  "stepNumber": 3,
-                  "title": "Add it to your resume",
-                  "action": "Added a Redis cache for [what], cutting [page or call] from [time] to [time], [only if measured]"
-                }
-              ],
-              "exampleBullet": "Added a Redis cache for [what], cutting [page or call] from [time] to [time], [only if measured]",
-              "evidenceOfDone": [
-                "The measurement before and after.",
-                "A test for the case when Redis is not reachable."
-              ],
-              "topics": [
-                "Strings, hashes and expiry",
-                "Cache-aside and stale data",
-                "Counters and rate limits",
-                "What happens when Redis is down"
-              ],
-              "resources": [
-                {
-                  "title": "Redis: EXPIRE",
-                  "url": "https://redis.io/docs/latest/commands/expire/"
-                },
-                {
-                  "title": "Redis docs",
-                  "url": "https://redis.io/docs/latest/"
-                },
-                {
-                  "title": "Open source: valkey-io/valkey",
-                  "url": "https://github.com/valkey-io/valkey"
-                }
-              ],
-              "effort": "Small"
-            },
-            {
               "skillId": "microservices",
               "canonical": "Microservices Architecture",
               "category": "backend",
               "stage": "Differentiators",
-              "stageOrder": 10,
+              "stageOrder": 9,
               "required": "nice",
               "status": "weak",
               "weight": 4,
@@ -38692,65 +38333,6 @@
                   }
                 ],
                 "effort": "Small"
-              },
-              {
-                "skillId": "redis",
-                "canonical": "Redis",
-                "category": "databases",
-                "stage": "Core Role Skills",
-                "stageOrder": 9,
-                "required": "must",
-                "status": "weak",
-                "weight": 4,
-                "whyItMatters": "You list Redis, but no work or project bullet shows you using it, so recruiters and ATS read it as a claim. Redis is how teams keep hot data close, limit callers and share short-lived state.",
-                "orderRationale": "Builds on SQL.",
-                "prerequisitesNeeded": [
-                  "sql"
-                ],
-                "unlocksSkills": [],
-                "steps": [
-                  {
-                    "stepNumber": 1,
-                    "title": "Show what you already did",
-                    "action": "If you have used Redis at work or in a project, add one bullet there that says what you did with it and the result. That alone moves it from \"listed\" to \"shown\"."
-                  },
-                  {
-                    "stepNumber": 2,
-                    "title": "If you have not used it yet",
-                    "action": "Cache one slow page. Put Redis in front of one slow query, with expiry and a clear when data changes. Done when: You measured the page before and after, and stale data never stays past the limit you set."
-                  },
-                  {
-                    "stepNumber": 3,
-                    "title": "Add it to your resume",
-                    "action": "Added a Redis cache for [what], cutting [page or call] from [time] to [time], [only if measured]"
-                  }
-                ],
-                "exampleBullet": "Added a Redis cache for [what], cutting [page or call] from [time] to [time], [only if measured]",
-                "evidenceOfDone": [
-                  "The measurement before and after.",
-                  "A test for the case when Redis is not reachable."
-                ],
-                "topics": [
-                  "Strings, hashes and expiry",
-                  "Cache-aside and stale data",
-                  "Counters and rate limits",
-                  "What happens when Redis is down"
-                ],
-                "resources": [
-                  {
-                    "title": "Redis: EXPIRE",
-                    "url": "https://redis.io/docs/latest/commands/expire/"
-                  },
-                  {
-                    "title": "Redis docs",
-                    "url": "https://redis.io/docs/latest/"
-                  },
-                  {
-                    "title": "Open source: valkey-io/valkey",
-                    "url": "https://github.com/valkey-io/valkey"
-                  }
-                ],
-                "effort": "Small"
               }
             ],
             "differentiators": [
@@ -38759,7 +38341,7 @@
                 "canonical": "Microservices Architecture",
                 "category": "backend",
                 "stage": "Differentiators",
-                "stageOrder": 10,
+                "stageOrder": 9,
                 "required": "nice",
                 "status": "weak",
                 "weight": 4,
@@ -38820,8 +38402,8 @@
               }
             ]
           },
-          "totalSkillsToAcquire": 10,
-          "mustHaveCount": 9,
+          "totalSkillsToAcquire": 9,
+          "mustHaveCount": 8,
           "niceToHaveCount": 1,
           "rewrites": []
         },
@@ -45781,7 +45363,13 @@
               "Java",
               "Go",
               "C++"
-            ]
+            ],
+            "shownId": "java",
+            "optionNames": {
+              "java": "Java",
+              "go": "Go",
+              "cpp": "C++"
+            }
           },
           {
             "id": "required:mysql|postgresql|sql",
@@ -45803,7 +45391,13 @@
               "SQL",
               "PostgreSQL",
               "MySQL"
-            ]
+            ],
+            "shownId": "sql",
+            "optionNames": {
+              "sql": "SQL",
+              "postgresql": "PostgreSQL",
+              "mysql": "MySQL"
+            }
           },
           {
             "id": "required:caching_strategies|redis",
@@ -45823,7 +45417,12 @@
             "options": [
               "Caching Strategies",
               "Redis"
-            ]
+            ],
+            "shownId": "caching_strategies",
+            "optionNames": {
+              "caching_strategies": "Caching Strategies",
+              "redis": "Redis"
+            }
           },
           {
             "id": "required:dsa",
@@ -56516,6 +56115,12 @@
               "Go",
               "C++"
             ],
+            "shownId": "go",
+            "optionNames": {
+              "java": "Java",
+              "go": "Go",
+              "cpp": "C++"
+            },
             "experience": "internship"
           },
           {
@@ -56539,7 +56144,13 @@
               "SQL",
               "PostgreSQL",
               "MySQL"
-            ]
+            ],
+            "shownId": "sql",
+            "optionNames": {
+              "sql": "SQL",
+              "postgresql": "PostgreSQL",
+              "mysql": "MySQL"
+            }
           },
           {
             "id": "required:caching_strategies|redis",
@@ -56561,6 +56172,11 @@
               "Caching Strategies",
               "Redis"
             ],
+            "shownId": "caching_strategies",
+            "optionNames": {
+              "caching_strategies": "Caching Strategies",
+              "redis": "Redis"
+            },
             "experience": "internship"
           },
           {
