@@ -49,7 +49,7 @@ export const SegmentedSelectors: React.FC<Props> = ({
                 Employer type
               </span>
               <span className="text-[13px] text-silver">
-                Sets how strict the bar is
+                Does not change your score
               </span>
             </div>
           </div>

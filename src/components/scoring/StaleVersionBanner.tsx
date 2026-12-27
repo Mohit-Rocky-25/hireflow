@@ -43,13 +43,8 @@ export const StaleVersionBanner: React.FC<StaleVersionBannerProps> = ({
       <div className="flex items-start gap-2.5">
         <AlertTriangle className="w-4 h-4 text-pale-yellow shrink-0 mt-0.5" />
         <div>
-          <span className="font-bold uppercase tracking-wider">Scoring Spec Updated: </span>
-          <span>
-            This result was computed with an earlier specification (
-            <code className="text-white font-mono">v{storedSpecVersion || 'legacy'}</code>
-            ). Current specification is{' '}
-            <code className="text-volt font-mono">v{activeSpecVersion}</code>.
-          </span>
+          <span className="font-bold">The scoring rules have changed. </span>
+          <span>This result was made with the older ones. Check again for a current score.</span>
         </div>
       </div>
 

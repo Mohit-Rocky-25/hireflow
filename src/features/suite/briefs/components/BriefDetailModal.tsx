@@ -9,6 +9,7 @@
 //   6. Honest resume bullet with blanks
 //   7. Safety note & provenance footer
 // ============================================================
+import { HIREFLOW_VERSION } from '@/config/release';
 import { useIsPhone } from '../../../mobile/useIsPhone';
 // Opened from reports that live only in their page, so every link here opens in a new tab.
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -569,7 +570,7 @@ export function BriefDetailModal({
                     <p>
                       Drafted with {brief.provenance?.draftedWith === 'human' ? 'human authoring' : 'AI assistance'}, checked against{' '}
                       <Link to="/tools/build-briefs/method" target="_blank" rel="noopener noreferrer" className="text-sky hover:underline">
-                        {brief.provenance?.method ?? 'HireFlow Brief Method v3'}
+                        the {HIREFLOW_VERSION} brief rules
                       </Link>{' '}
                       on <span className="text-white">{brief.provenance?.lastChecked ?? brief.lastReviewed}</span>.
                     </p>

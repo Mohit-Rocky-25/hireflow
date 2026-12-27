@@ -183,7 +183,7 @@ export function ExperiencedRoleCard({
             )}
 
             <div className="pt-3 border-t border-charcoal flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs text-silver">
-              <span>Data: {company.name} public career pages · Oct 2026 snapshot</span>
+              <span>HireFlow&rsquo;s summary of public information, October 2026</span>
               <span className="text-silver">Company names belong to their owners</span>
             </div>
           </div>
@@ -202,7 +202,7 @@ export function ExperiencedRoleCard({
                 {company.name} — {role.title}
               </div>
               <div className="text-xs text-silver">
-                {role.competencies.length} competencies to analyze
+                {role.competencies.length} skills to check
               </div>
             </div>
           </div>

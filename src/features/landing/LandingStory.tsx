@@ -128,11 +128,11 @@ const PROMISES = [
   },
   {
     title: 'AI that has to show its work',
-    body: 'For signed-in users, AI reads your whole resume against every line of the job. It can only point at lines: the rule engine checks every quote word for word, and a line counts for a skill only when it names that skill. You can turn it off.',
+    body: 'For signed-in users, AI reads your whole resume against every line of the job. It can only point at lines: the rule engine checks every quote word for word, and on a computer science job a line counts for a skill only when it names that skill.',
   },
   {
     title: 'Your resume stays yours',
-    body: 'Sign in with Google to scan; parsing and scoring run in your browser. AI reading is for signed-in users: your name, email, phone and links are removed before anything is sent, and you can turn it off.',
+    body: 'Sign in with Google to scan; parsing and scoring run in your browser. For AI reading, your name, email, phone and links are removed before the text goes to a free AI service.',
   },
   {
     title: 'Built for Indian early careers',
@@ -170,11 +170,11 @@ const FAQ = [
   },
   {
     q: 'What happens to my resume?',
-    a: 'With AI reading off, it is processed in your browser and goes nowhere. With AI reading on, your name, email, phone number and links are replaced with placeholders before the text is sent to a free AI service (Google Gemini by default; Groq, Cerebras, Mistral or OpenRouter when Gemini is busy) to be read.',
+    a: 'It is read and scored in your browser, and the scan is saved to your private account. The AI part of the check also sends the text to a free AI service (Google Gemini by default), with your name, email, phone number and links removed first. The privacy policy lists every service we may use.',
   },
   {
     q: 'Does the AI write my resume for me?',
-    a: 'No. The AI only reads. It finds where your resume shows each requirement, and every quote it returns is checked against your resume before it counts. Rewrites are built from your own lines, with brackets where only you know the answer.',
+    a: 'No. AI finds where your resume shows each requirement and suggests clearer wording for your weak lines, using only what you wrote. A version that adds a tool, number or claim of its own is dropped, and you choose what to use.',
   },
   {
     q: 'Does a higher score mean I will get the interview?',
@@ -338,7 +338,7 @@ function SampleReport({ v }: { v: Variant }) {
               </Stagger>
             </div>
             <figcaption className={`${s.muted} mt-3`}>
-              Fictional candidate, real HireFlow output (rules only, provisional V6 Fit score): shows 6 of 6 Required items. Shortened for this page.
+              Fictional candidate, real HireFlow output (rules only, provisional score): shows 6 of 6 Required items. Shortened for this page.
             </figcaption>
           </motion.figure>
         </div>

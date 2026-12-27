@@ -3,6 +3,7 @@
 // One builder, so every format shows the same sections and the same numbers as the screen.
 // ============================================================
 
+import { HIREFLOW_VERSION } from '@/config/release';
 import { fillDraft, type LineDraft } from '@/features/ats/v6/joinAnswer';
 import type { WeakBulletRewrite } from '@/features/ats/engine/types';
 import type { RoasterReportV6 } from '@/features/ats/v6/types';
@@ -183,7 +184,7 @@ export function v6DocSections(v6: RoasterReportV6, suggestions?: Suggestions | n
   out.push({
     id: 'method',
     title: 'How the Fit score works',
-    subtitle: `Model ${v6.modelVersion}`,
+    subtitle: HIREFLOW_VERSION,
     paragraphs: [],
     tables: [],
     bullets: [...fitMethodLines(), ...v6.limits.map((l) => `Limit: ${l}`)],

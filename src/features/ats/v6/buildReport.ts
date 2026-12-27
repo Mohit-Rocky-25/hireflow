@@ -240,17 +240,17 @@ export function withholdReason(x: {
   // Half of the post's own requirement lines unread: a score from the other half would mislead.
   const share = x.unreadShare;
   if (!x.aiReadBoth && share && (x.scoredRowCount ?? 0) < FEW_ROWS && share.unread.length >= 2 && share.unread.length * 2 >= share.total) {
-    return `Not scored: HireFlow's own rules could read only ${share.total - share.unread.length} of the ${share.total} requirements this post lists (not ${share.unread.slice(0, 3).join('; ')}). Turn on AI reading to score this job.`;
+    return `Not scored: HireFlow's own rules could read only ${share.total - share.unread.length} of the ${share.total} requirements this post lists (not ${share.unread.slice(0, 3).join('; ')}). Check it again with AI reading to score this job.`;
   }
   // Nursing, teaching, site work: the rules match names, and people in these jobs describe what they did
   // instead. A near-zero from names alone would be a verdict on the wording, not on the person.
   if (!x.aiReadBoth && x.namesOnlyMiss) {
-    if (x.computerScience) return 'Not scored: this post asks mostly for people and management skills, which few resumes name word for word. Turn on AI reading for a fair score.';
-    return "Not scored: this kind of work is usually described in a person's own words, and HireFlow's rules match only names. Turn on AI reading for a fair score.";
+    if (x.computerScience) return 'Not scored: this post asks mostly for people and management skills, which few resumes name word for word. Check it again with AI reading for a fair score.';
+    return "Not scored: this kind of work is usually described in a person's own words, and HireFlow's rules match only names. Check it again with AI reading for a fair score.";
   }
   // One skill read out of a full-length post is not a match score, however well the resume shows it.
   if ((x.postWords ?? 0) >= LONG_POST_WORDS && (x.scoredRowCount ?? MIN_ROWS_LONG_POST) < MIN_ROWS_LONG_POST) {
-    return `Not scored: HireFlow could read only ${x.scoredRowCount === 1 ? 'one skill' : `${x.scoredRowCount} skills`} in this long post, which is too little for a fair score. Turn on AI reading, or paste the part that lists the requirements.`;
+    return `Not scored: HireFlow could read only ${x.scoredRowCount === 1 ? 'one skill' : `${x.scoredRowCount} skills`} in this long post, which is too little for a fair score. Check it again with AI reading, or paste the part that lists the requirements.`;
   }
   // A grade built from "Excel" alone would mislead someone applying for an HR job.
   const unread = x.unreadRequired ?? [];

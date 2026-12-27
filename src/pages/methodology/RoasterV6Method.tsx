@@ -1,11 +1,12 @@
 // ============================================================
-// Methodology — ATS Resume Roaster V6 (the live Roaster score)
+// How scoring works: the live score of the resume checker and TalentLens
 // Every value shown here is read from V6_PARAMS and the V6 labels, so this page cannot drift
 // from the engine.
 // ============================================================
 
 import React from 'react';
 import { Target } from 'lucide-react';
+import { HIREFLOW_VERSION } from '@/config/release';
 import { V6_PARAMS } from '@/features/ats/v6/params';
 import { fitFromLevels, fitWithRange, gradeFor } from '@/features/ats/v6/score';
 import { LEVEL_HINT, LEVEL_LABEL, LEVEL_ORDER, TAG_HINT, TAG_LABEL, TAG_ORDER, ELIGIBILITY_LABEL, fitMethodLines, rangeText } from '@/features/ats/v6/labels';
@@ -41,19 +42,19 @@ export function RoasterV6Method() {
   const weights: Record<ScoredTag, number> = { required: 1 - p.wPreferred - p.wDuties, preferred: p.wPreferred, duties: p.wDuties };
 
   return (
-    <section className="space-y-6" id="roaster-v6" data-testid="methodology-v6">
+    <section className="space-y-6" id="fit-score" data-testid="methodology-v6">
       <div className="flex flex-wrap items-center gap-2">
         <Target className="h-5 w-5 text-volt" />
-        <h2 className="text-xl font-bold text-white uppercase tracking-wider">ATS Resume Roaster: Fit score (V6)</h2>
+        <h2 className="text-xl font-bold text-white uppercase tracking-wider">Fit score and Resume quality score</h2>
         <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold border border-pale-yellow/60 text-pale-yellow">
-          {p.calibrated ? `Model ${p.modelVersion}` : `Provisional · model ${p.modelVersion}`}
+          {p.calibrated ? HIREFLOW_VERSION : `Provisional · ${HIREFLOW_VERSION}`}
         </span>
       </div>
       <p className="text-sm text-foreground leading-relaxed max-w-4xl">
-        The Roaster gives two separate numbers. The <strong className="text-white">Fit score</strong> (0–100, with an A–D grade and a range)
+        Every check gives two separate numbers. The <strong className="text-white">Fit score</strong> (0–100, with an A–D grade and a range)
         says how much of this job post your resume shows, with a quoted line for each item. The{' '}
         <strong className="text-white">Resume quality score</strong> (0–100) checks the resume itself and never changes the Fit score.
-        There are no editorial pillar weights, penalties or bonuses.
+        There are no hidden bonuses: your college, a company name or a percentage on its own adds nothing.
       </p>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -73,6 +74,7 @@ export function RoasterV6Method() {
 
         <div className="rounded-md border border-charcoal bg-surface p-5 space-y-3">
           <h3 className="text-sm font-bold text-white uppercase tracking-wider">2. Each item gets one evidence level</h3>
+          <div className="overflow-x-auto">
           <table className="w-full text-left text-xs text-foreground">
             <thead className="text-silver uppercase font-mono text-[10px]">
               <tr><th className="py-1">Level</th><th className="py-1">Credit</th><th className="py-1">Meaning</th></tr>
@@ -87,6 +89,7 @@ export function RoasterV6Method() {
               ))}
             </tbody>
           </table>
+          </div>
           <p className="text-[11px] text-silver">
             &ldquo;Any of&rdquo; lists (Kafka or RabbitMQ) take the best one you show. A skill your resume only implies, or a
             related tool, becomes advice on the row, never credit. When a line shows a
@@ -113,9 +116,32 @@ export function RoasterV6Method() {
             ? 'The level credits, group weights and grade cut-offs were fitted to decisions by human screeners on a labelled set.'
             : `The values above (project ${p.thetaProjectThin} to ${p.thetaProjectDeep}, listed ${p.thetaListed}, Preferred ${p.wPreferred}, Duties ${p.wDuties}, grade cut-offs ${p.cutA}/${p.cutB}/${p.cutC}) are starting values. They will be fitted to decisions by human screeners on a labelled set of resume and job pairs; until then every report is marked provisional.`}
         </p>
-        <p className="text-[11px] text-silver">
-          TalentLens scores a role with these same rules. Scans saved before 11 Dec 2026 keep the older score they were given.
-        </p>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div className="rounded-md border border-charcoal bg-surface p-5 space-y-2">
+          <h3 className="text-sm font-bold text-white uppercase tracking-wider">5. When there is no score</h3>
+          <p className="text-xs text-foreground leading-relaxed">
+            Some job posts say too little to be fair to you: a tech job that names no skill or only one, or a post where most
+            requirements could not be read. The report then says &ldquo;Not scored&rdquo; and gives the reason, instead of a number
+            that would mislead you.
+          </p>
+        </div>
+        <div className="rounded-md border border-charcoal bg-surface p-5 space-y-2">
+          <h3 className="text-sm font-bold text-white uppercase tracking-wider">6. What AI does, and does not do</h3>
+          <p className="text-xs text-foreground leading-relaxed">
+            AI reads your resume against the job, points to lines and suggests clearer wording for weak ones. Every line it points to
+            is checked word for word against your resume, and wording that adds a tool, number or claim you did not write is dropped. AI
+            never gives the score.
+          </p>
+        </div>
+        <div className="rounded-md border border-charcoal bg-surface p-5 space-y-2">
+          <h3 className="text-sm font-bold text-white uppercase tracking-wider">7. Older saved scans</h3>
+          <p className="text-xs text-foreground leading-relaxed">
+            Scans saved before 11 Dec 2026 keep the score they got from the older rules, so the two should not be compared. Check the
+            resume again to get a score from the rules on this page.
+          </p>
+        </div>
       </div>
     </section>
   );

@@ -5,6 +5,7 @@
 // Numbers come straight from the engine result the user saw; nothing is recomputed or invented.
 // ============================================================
 
+import { versionLabel } from '@/config/release';
 import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage, type RGB } from 'pdf-lib';
 import type { AtsEngineResult, SkillResult } from '@/features/ats/engine/types';
 import { fixGapLabel } from '@/features/ats/reportLabels';
@@ -210,7 +211,7 @@ export async function generateAtsRoasterReport(model: DossierModel, r: AtsEngine
   c.y -= 18;
   text(c, `${candidate}`, { size: 20, font: c.bold });
   text(c, `Target: ${role}${company ? ` at ${company}` : ''}`, { size: 11, color: MUTED });
-  text(c, `Generated ${model.meta.generatedAt.slice(0, 10)} - Engine ${model.meta.engineVersion}`, { size: 8.5, color: MUTED, gap: 10 });
+  text(c, `Generated ${model.meta.generatedAt.slice(0, 10)} - ${versionLabel(Boolean(v6 ?? model.v6))}`, { size: 8.5, color: MUTED, gap: 10 });
 
   const boxW = (A4[0] - 2 * M - 30) / 4;
   ensure(c, 60);
@@ -479,7 +480,7 @@ export async function generateAtsRoasterReport(model: DossierModel, r: AtsEngine
   // ---------- 7. Score details ----------
   const dims = v6 ? [] : model.atsDiagnostics.dimensions ?? [];
   if (v6) {
-    section(c, 7, 'How the Fit score works', `Model ${v6.modelVersion}. The same rules apply to every candidate.`);
+    section(c, 7, 'How the Fit score works', `The same rules apply to every candidate.`);
     bullets(c, fitMethodLines(), { size: 8.8 });
     if (v6.limits.length) {
       sub(c, 'Limits of this report');
@@ -516,7 +517,7 @@ export async function generateAtsRoasterReport(model: DossierModel, r: AtsEngine
   text(c, aiUsed
     ? `Evidence source: AI reading (${r?.evidencePipeline?.model}) plus HireFlow's rule engine. The AI read your resume against every JD line; each quote it gave was checked word for word against your resume before it counted, skills it found only through your wording earn partial credit, and it can never remove evidence the rules found. The score itself is computed by HireFlow's fixed scoring rules, not written by the AI.`
     : 'Evidence source: HireFlow\'s rule engine only (no AI reading for this scan). The same inputs always give the same result.', { size: 8.8, color: MUTED });
-  if (v6) text(c, 'The Fit score is computed by HireFlow\'s V6 rules from the resume and job post you provided; the AI never writes a number. Rewrites and resume lines are templates built from your own words: check every fact before you use them. Real hiring is done by people and ATS systems differ; treat this as a structured self-review, not a hiring prediction.', { size: 8.8, color: MUTED });
+  if (v6) text(c, 'The Fit score is computed by HireFlow\'s fixed rules from the resume and job post you provided; the AI never writes a number. Rewrites and resume lines are templates built from your own words: check every fact before you use them. Real hiring is done by people and ATS systems differ; treat this as a structured self-review, not a hiring prediction.', { size: 8.8, color: MUTED });
   else text(c, 'The score is computed by HireFlow\'s scoring rules from the resume and job description you provided. Rewrites and resume lines are templates built from your own words: check every fact before you use them. Real employer ATS systems differ; treat this as a structured self-review, not a hiring prediction.', { size: 8.8, color: MUTED });
 
   // Footer on every page.

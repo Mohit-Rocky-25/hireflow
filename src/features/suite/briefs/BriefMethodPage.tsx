@@ -3,6 +3,7 @@
 // Explains the HireFlow Brief Method v3, evidence badges, live-role
 // demand counting, daily link checks, and what HireFlow does NOT claim.
 // ============================================================
+import { HIREFLOW_VERSION } from '@/config/release';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, CheckCircle2, ExternalLink, ShieldAlert } from 'lucide-react';
@@ -21,7 +22,7 @@ const GATES = [
     id: 'G2',
     title: 'Job demand',
     question: 'Do companies actually ask for these skills?',
-    rule: 'Each brief maps 3–8 core skills to HireFlow’s canonical skills taxonomy. A build-time script counts how many live-verified roles (isLiveVerified) and employers ask for the brief’s specific skills. Programming languages, cloud providers and broad areas such as Python, AWS or SQL are shown but not counted, because almost every role lists them. Demand numbers are never typed by hand.',
+    rule: 'Each brief lists 3–8 core skills from HireFlow’s skill list. A script counts how many live openings and employers ask for the brief’s specific skills. Programming languages, cloud providers and broad areas such as Python, AWS or SQL are shown but not counted, because almost every role lists them. Demand numbers are never typed by hand.',
   },
   {
     id: 'G3',
@@ -67,7 +68,7 @@ export function BriefMethodPage() {
           <p className="text-[16px] leading-relaxed text-silver max-w-2xl">
             Trust should come from evidence you can verify yourself — not from who wrote the draft. Every one of our{' '}
             <span className="text-white font-semibold">{BRIEF_LIST.length} project briefs</span> must pass all 6 gates of the{' '}
-            <span className="text-white font-semibold">HireFlow Brief Method v3</span> before it is shown.
+            <span className="text-white font-semibold">{HIREFLOW_VERSION}</span> brief rules before it is shown.
           </p>
         </header>
 
@@ -98,8 +99,8 @@ export function BriefMethodPage() {
                 <span className="text-sm font-bold text-white">Anchored · Demand-backed</span>
               </div>
               <p className="text-sm text-silver leading-relaxed">
-                Passes G1 (2–4 live official source links) and maps to skills requested in at least{' '}
-                <strong className="text-white">{DEMAND_BACKED_THRESHOLD} live-verified roles</strong> in HireFlow’s synced ATS job feed.
+                Passes G1 (2–4 live official source links) and maps to skills asked for in at least{' '}
+                <strong className="text-white">{DEMAND_BACKED_THRESHOLD} live openings</strong> from employers’ job boards.
               </p>
             </div>
             <div className="p-5 space-y-1">
@@ -108,7 +109,7 @@ export function BriefMethodPage() {
                 <span className="text-sm font-bold text-white">Anchored</span>
               </div>
               <p className="text-sm text-silver leading-relaxed">
-                Passes G1 (real-world anchor with live official sources), but live-role demand is below {DEMAND_BACKED_THRESHOLD} in the current job snapshot. Kept honestly for foundational or specialized learning.
+                Passes G1 (real-world anchor with live official sources), but the number of live openings that ask for its skills is below {DEMAND_BACKED_THRESHOLD} in the current openings. Kept because it teaches basics or a special skill.
               </p>
             </div>
           </div>
@@ -123,14 +124,13 @@ export function BriefMethodPage() {
             <li className="flex gap-3">
               <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sky" />
               <span>
-                <strong className="text-white">Demand counts:</strong> computed automatically from HireFlow’s synced{' '}
-                <code className="text-white">isLiveVerified</code> job postings (Greenhouse/Lever feeds). Only live-verified roles count, and only for each brief’s specific skills; the count per skill is shown on every brief.
+                <strong className="text-white">Demand counts:</strong> counted automatically from the live openings HireFlow reads from employers’ job boards every day. Only live openings count, and only for each brief’s specific skills; the count per skill is shown on every brief.
               </span>
             </li>
             <li className="flex gap-3">
               <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sky" />
               <span>
-                <strong className="text-white">Daily link checks:</strong> every external anchor and concept-reference URL is checked every morning by HireFlow’s automated daily data check workflow so dead links surface immediately.
+                <strong className="text-white">Daily link checks:</strong> every external anchor and learning link is checked automatically every morning, so dead links are found quickly.
               </span>
             </li>
             <li className="flex gap-3">
@@ -148,10 +148,10 @@ export function BriefMethodPage() {
             <h2 className="text-xl text-white">What we do NOT claim</h2>
           </div>
           <ul className="space-y-2 text-sm text-silver leading-relaxed list-disc pl-5">
-            <li>Brief drafts were written with AI assistance and then checked against Method v3 rules — they are <strong className="text-white">not</strong> reviewed or certified by named human engineers yet.</li>
+            <li>Brief drafts were written with AI assistance and then checked against these rules — they are <strong className="text-white">not</strong> reviewed or certified by named human engineers yet.</li>
             <li>No company built, uses, or endorses any brief. We say “inspired by how X works (source)” and show no employer logos on briefs.</li>
             <li>The rubric items are a <strong className="text-white">self-check rubric</strong> you run inside your own repository. HireFlow does not execute or grade your code.</li>
-            <li>Legacy internal QA notes in the repository are automated heuristic checks, not human or expert reviews.</li>
+            <li>Our automatic checks are done by a script, not by a person or an expert.</li>
           </ul>
         </section>
 

@@ -836,13 +836,13 @@ export function CompanyRolesPage() {
               tag: 'Directory',
               value: `${COMPANIES.length}+`,
               label: 'Employer Profiles',
-              sub: 'FAANG, unicorns and cybersecurity firms (static catalogue, Oct 2026)',
+              sub: 'FAANG, unicorns and cybersecurity firms from public sources',
             },
             {
               tag: 'Role Listings',
               value: `${COMPANIES.reduce((a: number, c: any) => a + c.roles.length, 0)}+`,
               label: 'Role Listings',
-              sub: 'Representative career tracks based on public job postings',
+              sub: 'Live openings, campus programs and typical role profiles',
             },
             PRIVACY_STAT,
             {

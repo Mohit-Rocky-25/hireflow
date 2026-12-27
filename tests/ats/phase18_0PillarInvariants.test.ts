@@ -382,9 +382,9 @@ describe('Phase 18.0 — Canonical 5-Pillar Invariants, Properties & 25+ Hard Ne
         storedFingerprint: 'legacy-fp',
       })
     ).replace(/<!-- -->/g, '');
-    expect(staleHtml).toContain('Scoring Spec Updated');
-    expect(staleHtml).toContain('v4.0.0-ats7d');
-    expect(staleHtml).toContain('v3.0.0');
+    expect(staleHtml).toContain('The scoring rules have changed');
+    // The person is told the rules changed, not the internal numbers.
+    expect(staleHtml).not.toMatch(/v\d+\.\d+/);
 
     const cases: Array<{ id: string; resume: string; jd: string }> = [
       { id: CORPUS_PAIRS[0].id, resume: CORPUS_PAIRS[0].resume.text, jd: CORPUS_PAIRS[0].jd.text },

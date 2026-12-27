@@ -1,3 +1,4 @@
+import { HIREFLOW_VERSION } from '@/config/release';
 import { ProjectBrief, BriefDifficulty } from '../briefCore';
 
 export const DOMAIN_COLORS: Record<string, { bg: string; text: string; border: string }> = {
@@ -87,7 +88,7 @@ export function buildBriefText(brief: ProjectBrief): string {
     ...(brief.safetyNote ? ['', `SAFETY: ${brief.safetyNote}`] : []),
     '',
     ...(brief.provenance
-      ? [`Drafted with ${brief.provenance.draftedWith === 'ai-assisted' ? 'AI assistance' : 'human authoring'}, checked against ${brief.provenance.method} on ${brief.provenance.lastChecked}.`]
+      ? [`Drafted with ${brief.provenance.draftedWith === 'ai-assisted' ? 'AI assistance' : 'human authoring'}, checked against the ${HIREFLOW_VERSION} brief rules on ${brief.provenance.lastChecked}.`]
       : []),
     'From HireFlow Build Briefs',
   ].join('\n');

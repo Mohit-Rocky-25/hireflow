@@ -1,7 +1,8 @@
+import { HIREFLOW_VERSION } from '@/config/release';
 import { DialogNav } from './DialogNav';
 import { PLATFORM_DATA_META, ATS_LABEL_TEXT } from '../../data/meta';
 // ============================================================
-// HireFlow — In-Product Data Provenance & Legal Disclosures Modal
+// HireFlow — In-Product Where the data comes from Modal
 // Provides transparent public sourcing proof for the employer catalogue,
 // deterministic engine logic explanation, and Nominative Fair Use legal shields.
 // ============================================================
@@ -88,10 +89,10 @@ export const DataProvenanceModal: React.FC<DataProvenanceModalProps> = ({
             <div className="mb-6 pb-4 border-b border-charcoal">
               <div>
                 <h2 id="provenance-modal-title" className="text-xl sm:text-2xl font-black text-white uppercase tracking-tight">
-                  Data Provenance & Legal Disclosures
+                  Where the data comes from
                 </h2>
                 <p className="text-xs text-silver mt-1">
-                  Independent Candidate Tools | Static Catalog Snapshot (October 2026) | Local Client-Side Processing
+                  Company data, how scoring works, and your privacy
                 </p>
               </div>
             </div>
@@ -108,7 +109,7 @@ export const DataProvenanceModal: React.FC<DataProvenanceModalProps> = ({
                 }`}
               >
                 <Building2 className="w-3.5 h-3.5 stroke-[1.5px]" />
-                <span>1. Company JDs & CTC Sourcing</span>
+                <span>1. Companies and pay</span>
               </button>
 
               <button
@@ -121,7 +122,7 @@ export const DataProvenanceModal: React.FC<DataProvenanceModalProps> = ({
                 }`}
               >
                 <Cpu className="w-3.5 h-3.5 stroke-[1.5px]" />
-                <span>2. How the Engine Works</span>
+                <span>2. How scoring works</span>
               </button>
 
               <button
@@ -134,7 +135,7 @@ export const DataProvenanceModal: React.FC<DataProvenanceModalProps> = ({
                 }`}
               >
                 <Scale className="w-3.5 h-3.5 stroke-[1.5px]" />
-                <span>3. Disclosures & Privacy</span>
+                <span>3. Limits and privacy</span>
               </button>
             </div>
 
@@ -144,7 +145,7 @@ export const DataProvenanceModal: React.FC<DataProvenanceModalProps> = ({
                 <div className="p-4 bg-near-black border border-charcoal rounded-lg">
                   <h3 className="font-bold text-white uppercase tracking-[1px] text-xs mb-2 flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-volt stroke-[1.5px]" />
-                    Where did we get the Company Roles and JDs in the Catalog?
+                    Where do the companies and roles come from?
                   </h3>
                   <p className="text-xs text-silver">
                     The catalogue covers {PLATFORM_DATA_META.companyCounts.fullProfiles} full employer profiles ({PLATFORM_DATA_META.companyCounts.totalPlatformListings} total listings). Some roles come straight from live company job boards; the rest are HireFlow&rsquo;s own summaries, written with reference to the public sources below and not checked line by line against them:
@@ -153,10 +154,10 @@ export const DataProvenanceModal: React.FC<DataProvenanceModalProps> = ({
 
                 <div className="p-4 bg-success-bg/40 border border-success-text/50 rounded-lg space-y-2">
                   <div className="text-xs font-bold text-success-text uppercase tracking-[1px]">
-                    Static ATS Employer Catalogue (Greenhouse, Lever, Workday)
+                    Live openings (Greenhouse, Lever, Workday and other job boards)
                   </div>
                   <p className="text-xs text-foreground leading-relaxed">
-                    For employers with public job boards (for example CRED, InMobi, GitLab, Rubrik, Elastic, Coinbase and Datadog), an automatic job reads their open roles from those boards every day and keeps roles posted in the last few days. Each of these roles links to its original posting.
+                    For employers with public job boards (for example CRED, InMobi, GitLab, Rubrik, Elastic, Coinbase and Datadog), HireFlow reads their open roles from those boards every day and keeps the ones posted in the last few days. Each of these roles links to its original posting.
                   </p>
                 </div>
 
@@ -215,10 +216,10 @@ export const DataProvenanceModal: React.FC<DataProvenanceModalProps> = ({
                 <div className="p-4 bg-near-black border border-charcoal rounded-lg">
                   <h3 className="font-bold text-white uppercase tracking-[1px] text-xs mb-2 flex items-center gap-2">
                     <Cpu className="w-4 h-4 text-volt stroke-[1.5px]" />
-                    How Does the Evaluation Engine Work?
+                    How is the score worked out?
                   </h3>
                   <p className="text-xs text-silver">
-                    The score comes from HireFlow&rsquo;s fixed rules, which run in your browser and give the same result for the same resume and job. When you&rsquo;re signed in and AI reading is on (Privacy choices), an AI service also reads your resume with your name, email, phone and links removed. It can add credit for work you described in your own words and read requirements the rules have no entry for. Every line it points to must be in your resume, a tool you never name earns nothing, and anything it adds is marked unsure. The rules never invent criteria or guess grades:
+                    The score comes from HireFlow&rsquo;s fixed rules, which run in your browser and give the same result for the same resume and job. An AI service also reads your resume in every ATS Roaster check, and in TalentLens when you press &ldquo;Read with AI&rdquo;, with your name, email, phone and links removed. It only points to lines: every line must be in your resume word for word, and a tool you never name earns nothing. AI never gives the score.
                   </p>
                 </div>
 
@@ -228,9 +229,9 @@ export const DataProvenanceModal: React.FC<DataProvenanceModalProps> = ({
                       1
                     </div>
                     <div>
-                      <h4 className="text-xs font-bold text-white uppercase tracking-[1px]">Ingests Exact Public Job Spec</h4>
+                      <h4 className="text-xs font-bold text-white uppercase tracking-[1px]">The job is read</h4>
                       <p className="text-xs text-silver mt-0.5">
-                        Reads the target company role's required qualifications, must-have technologies, and operational responsibilities.
+                        The post is split into what is required, what is nice to have and what you would do in the job. Eligibility, such as degree or years, is checked beside the score.
                       </p>
                     </div>
                   </div>
@@ -240,9 +241,9 @@ export const DataProvenanceModal: React.FC<DataProvenanceModalProps> = ({
                       2
                     </div>
                     <div>
-                      <h4 className="text-xs font-bold text-white uppercase tracking-[1px]">Verbatim Token & Evidence Boundary Matching</h4>
+                      <h4 className="text-xs font-bold text-white uppercase tracking-[1px]">Your proof is found</h4>
                       <p className="text-xs text-silver mt-0.5">
-                        Scans your resume for verbatim text citations. When text is marked "Found in resume", it was detected with exact word boundaries.
+                        For each skill, HireFlow looks for the line of your resume that names it and quotes it back to you. If there is none, it says "Not found".
                       </p>
                     </div>
                   </div>
@@ -252,9 +253,9 @@ export const DataProvenanceModal: React.FC<DataProvenanceModalProps> = ({
                       3
                     </div>
                     <div>
-                      <h4 className="text-xs font-bold text-white uppercase tracking-[1px]">Evidence-based Fit score</h4>
+                      <h4 className="text-xs font-bold text-white uppercase tracking-[1px]">The Fit score adds it up</h4>
                       <p className="text-xs text-silver mt-0.5">
-                        Each requirement in the job post earns credit only for what your resume shows: a work line counts most, a project line less, a skill that is only listed counts a little (and only for a few skills). Required skills weigh 70%, preferred 20%, duties 10%. The score is provisional until it is checked against real screeners; the Methodology page shows the full rules.
+                        Each requirement in the job post earns credit only for what your resume shows: a work line counts most, a project line less, a skill that is only listed counts a little. Required skills weigh 70%, preferred 20%, duties 10%. The score is provisional until it is checked against real screeners; the How scoring works page shows every rule.
                       </p>
                     </div>
                   </div>
@@ -269,7 +270,7 @@ export const DataProvenanceModal: React.FC<DataProvenanceModalProps> = ({
                 <div className="p-4 bg-near-black border border-charcoal rounded-lg space-y-2">
                   <div className="text-xs font-bold text-white uppercase tracking-[1px] flex items-center gap-2">
                     <Scale className="w-4 h-4 text-volt stroke-[1.5px]" />
-                    Data Disclosures & Privacy Notice
+                    Limits and privacy
                   </div>
                   <p className="text-silver text-[11px] leading-relaxed">
                     HireFlow is an independent student-built project for candidate career preparation. Please review these disclosures:
@@ -278,23 +279,23 @@ export const DataProvenanceModal: React.FC<DataProvenanceModalProps> = ({
 
                 <div className="space-y-3 font-mono text-[11px]">
                   <div className="p-3.5 bg-black border border-charcoal rounded-lg space-y-1.5">
-                    <span className="font-bold text-white uppercase tracking-wider block">1. Data Residency & Privacy Architecture</span>
+                    <span className="font-bold text-white uppercase tracking-wider block">1. Your resume</span>
                     <p className="text-silver/90">
-                      Resume checks need a Google sign-in; parsing and scoring run in your browser. Once you are signed in with Google, your resumes, audits, targets, and uploaded files are stored privately under your authenticated account protected by Row Level Security.
+                      Resume checks need a Google sign-in; parsing and scoring run in your browser. Once you are signed in with Google, your resumes, scans, saved jobs and files are stored in your private account, which only you can open.
                     </p>
                   </div>
 
                   <div className="p-3.5 bg-black border border-charcoal rounded-lg space-y-1.5">
-                    <span className="font-bold text-white uppercase tracking-wider block">2. Estimated & Sample Information</span>
+                    <span className="font-bold text-white uppercase tracking-wider block">2. Pay and interview rounds are estimates</span>
                     <p className="text-silver/90">
-                      Salary compensation bands, interview stages, and skill requirements are representative estimates compiled from public recruitment benchmarks and community submissions. They do not constitute official corporate evaluation rubrics or compensation offers.
+                      Pay bands, interview rounds and role descriptions are HireFlow&rsquo;s own summaries from public information and self-reported pay. They are not official figures or offers.
                     </p>
                   </div>
 
                   <div className="p-3.5 bg-black border border-charcoal rounded-lg space-y-1.5">
-                    <span className="font-bold text-white uppercase tracking-wider block">3. Company Data May Be Outdated</span>
+                    <span className="font-bold text-white uppercase tracking-wider block">3. Company data can be out of date</span>
                     <p className="text-silver/90">
-                      Company listings, ATS families, and eligibility rules are based on a static catalogue snapshot (October 2026). Hiring programs, deadlines, and technical requirements change frequently. Always verify current openings and apply directly on each employer's official career portal.
+                      Live openings refresh every day. Company profiles, eligibility rules and role summaries were last compiled in October 2026 and can change at any time. Always confirm on the employer&rsquo;s own careers site and apply there.
                     </p>
                   </div>
 
@@ -311,14 +312,14 @@ export const DataProvenanceModal: React.FC<DataProvenanceModalProps> = ({
             {/* Footer */}
             <div className="mt-6 pt-4 border-t border-charcoal flex items-center justify-between flex-wrap gap-3">
               <span className="text-[11px] font-mono text-silver">
-                HireFlow Integrity & Transparency Framework • v4.0.0
+                {HIREFLOW_VERSION}
               </span>
               <button
                 type="button"
                 onClick={handleClose}
                 className="px-4 py-2 bg-near-black hover:bg-hover-gray border border-charcoal hover:border-volt text-white font-semibold text-xs uppercase tracking-[1px] rounded transition-colors cursor-pointer"
               >
-                Close & Return
+                Close
               </button>
             </div>
           </div>

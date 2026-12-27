@@ -284,7 +284,6 @@ export function ScanHistoryPage() {
                                 <Calendar className="h-3 w-3" />
                                 {s.createdAt.slice(0, 16).replace('T', ' ')}
                               </span>
-                              <span>v{s.engineVersion}</span>
                               <span>Hash: {s.targetHash.slice(0, 12)}...</span>
                             </div>
                           </div>

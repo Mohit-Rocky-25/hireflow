@@ -63,7 +63,7 @@ const SHOW_V51_DIAGNOSTICS: boolean = (() => {
 type Controller = ReturnType<typeof useAtsRoasterController>;
 type ProfileApi = ReturnType<typeof useProfile>;
 
-export interface ResumeReportProps extends Pick<Controller, 'activeTab' | 'confirmedRequirements' | 'detectedRoleTitle' | 'detectedTargetCompany' | 'engineResult' | 'handleAnalyze' | 'handleAnswerUse' | 'handleTryAnotherJob' | 'jobFileName' | 'jobRoleBridgeSkills' | 'jobText' | 'latestAuditEntry' | 'latestSnapshot' | 'presentationMode' | 'resumeFileName' | 'resumeText' | 'runShadowDiagnostics' | 'setActiveTab' | 'setIsConfirmModalOpen' | 'setParsedJdData' | 'setPresentationMode' | 'setShowFullReport' | 'retryWithAi' | 'rewriting' | 'shadowNormalizedReport' | 'showFullReport'>, Pick<ProfileApi, 'openDrawer' | 'saveFromResumeText' | 'profile'> {
+export interface ResumeReportProps extends Pick<Controller, 'activeTab' | 'confirmedRequirements' | 'detectedRoleTitle' | 'detectedTargetCompany' | 'engineResult' | 'handleAnalyze' | 'handleAnswerUse' | 'handleTryAnotherJob' | 'jobFileName' | 'jobRoleBridgeSkills' | 'jobText' | 'latestAuditEntry' | 'latestSnapshot' | 'presentationMode' | 'resumeFileName' | 'resumeText' | 'runShadowDiagnostics' | 'setActiveTab' | 'setIsConfirmModalOpen' | 'setParsedJdData' | 'setPresentationMode' | 'setShowFullReport' | 'retryWithAi' | 'rewriting' | 'shadowNormalizedReport' | 'showFullReport' | 'targetTier'>, Pick<ProfileApi, 'openDrawer' | 'saveFromResumeText' | 'profile'> {
   handleTabChange: (tab: ReportTabId) => void;
   headerRef: React.RefObject<HTMLDivElement | null>;
   reportTopRef: React.RefObject<HTMLDivElement | null>;
@@ -98,6 +98,7 @@ export default function ResumeReport(props: ResumeReportProps) {
     retryWithAi,
     shadowNormalizedReport,
     showFullReport,
+    targetTier,
     openDrawer,
     saveFromResumeText,
     profile,
@@ -380,7 +381,7 @@ export default function ResumeReport(props: ResumeReportProps) {
               <div className="flex items-center gap-3 min-w-0 text-sm">
                 <span className="text-xs font-bold text-silver uppercase tracking-[1.4px]">Target:</span>
                 <span className="font-bold text-white truncate">
-                  {engineResult.bestFitTier} ({engineResult.seniorityFit.level} Level)
+                  {detectedRoleTitle || 'This job'}{targetTier !== 'Auto' ? ` · ${targetTier}` : ''}
                 </span>
 
                 {applicationGuidance && (
@@ -417,7 +418,7 @@ export default function ResumeReport(props: ResumeReportProps) {
                     onClick={() => runShadowDiagnostics()}
                     className="px-3 py-1.5 text-xs font-mono uppercase tracking-[1px] rounded border border-info-text/50 bg-info-bg/30 text-info-text hover:border-info-text transition-colors cursor-pointer"
                   >
-                    Shadow Diagnostics (V5.1)
+                    Internal diagnostics
                   </button>
                 )}
 
@@ -554,7 +555,7 @@ export default function ResumeReport(props: ResumeReportProps) {
                             onClick={() => runShadowDiagnostics()}
                             className="px-3 py-2 text-xs font-mono uppercase tracking-[1px] rounded border border-info-text/50 bg-info-bg/30 text-info-text hover:border-info-text transition-colors cursor-pointer"
                           >
-                            Shadow Diagnostics (V5.1)
+                            Internal diagnostics
                           </button>
                         )}
                         <button
@@ -696,7 +697,7 @@ export default function ResumeReport(props: ResumeReportProps) {
                             onClick={() => runShadowDiagnostics()}
                             className="px-3 py-2 text-xs font-mono uppercase tracking-[1px] rounded border border-info-text/50 bg-info-bg/30 text-info-text hover:border-info-text transition-colors cursor-pointer"
                           >
-                            Shadow Diagnostics (V5.1)
+                            Internal diagnostics
                           </button>
                         )}
                         <Link

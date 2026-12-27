@@ -1,3 +1,4 @@
+import { versionLabel } from '@/config/release';
 import React from 'react';
 import type { AuditEntry } from '@/domain/types';
 import { ExportDossierButton } from '@/features/dossier/ExportDossierButton';
@@ -46,7 +47,7 @@ export const InspectorHeader: React.FC<InspectorHeaderProps> = ({
             </div>
             <div className="text-[11px] text-[var(--ms-muted)] mt-0.5">
               Checked on {new Date(audit.createdAt).toLocaleString()}
-              <span className="max-sm:hidden"> • Engine v{audit.engineVersion}</span>
+              <span className="max-sm:hidden"> • {versionLabel(Boolean((audit.findingsJson as { v6?: unknown } | null)?.v6))}</span>
             </div>
           </div>
         </div>

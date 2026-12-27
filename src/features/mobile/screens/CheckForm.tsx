@@ -108,7 +108,7 @@ export function CheckForm(p: CheckFormProps) {
       </CtaBar>
 
       <BottomSheet open={options} onClose={() => setOptions(false)} title="Employer and experience">
-        <OptionGroup label="Employer type" hint="Sets how strict the bar is" values={TARGET_TIERS} value={p.tier} onChange={p.onTier} />
+        <OptionGroup label="Employer type" hint="Does not change your score" values={TARGET_TIERS} value={p.tier} onChange={p.onTier} />
         <OptionGroup label="Experience" hint="Auto reads it from the job" values={EXPERIENCE_LEVELS} value={p.level} onChange={p.onLevel} />
         <button type="button" className="hm-btn hm-btn--main" style={{ marginTop: 24 }} onClick={() => setOptions(false)}>Done</button>
       </BottomSheet>

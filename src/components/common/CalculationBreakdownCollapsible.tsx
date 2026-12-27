@@ -4,6 +4,7 @@
 // versions, and explicit editorial disclaimers
 // ============================================================
 
+import { OLDER_RULES } from '@/config/release';
 import React, { useState } from 'react';
 import { ChevronDown, ChevronUp, Calculator, AlertCircle, Info, Sparkles } from 'lucide-react';
 
@@ -22,8 +23,6 @@ export interface CalculationDetails {
     name: string;
     reason: string;
   }[];
-  engineVersion?: string;
-  taxonomyVersion?: string;
   lastReviewedDate?: string;
 }
 
@@ -34,8 +33,6 @@ interface Props {
 export const CalculationBreakdownCollapsible: React.FC<Props> = ({ details }) => {
   const [isOpen, setIsOpen] = useState(false);
 
-  const engineVer = details.engineVersion || '2.4.0';
-  const taxVer = details.taxonomyVersion || '1.2.0';
   const reviewDate = details.lastReviewedDate || 'October 2026';
 
   return (
@@ -105,18 +102,14 @@ export const CalculationBreakdownCollapsible: React.FC<Props> = ({ details }) =>
           )}
 
           {/* Sensitivity & Provenance Metadata */}
-          <div className="pt-2 border-t border-border/40 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[10px] font-mono text-silver">
+          <div className="pt-2 border-t border-border/40 grid grid-cols-2 sm:grid-cols-3 gap-2 text-[10px] font-mono text-silver">
             <div>
               <span className="block text-silver">Score Range:</span>
               <span className="font-bold text-foreground">{details.scoreMin} to {details.scoreMax}</span>
             </div>
             <div>
-              <span className="block text-silver">Engine Version:</span>
-              <span className="font-bold text-foreground">v{engineVer}</span>
-            </div>
-            <div>
-              <span className="block text-silver">Taxonomy Version:</span>
-              <span className="font-bold text-foreground">v{taxVer}</span>
+              <span className="block text-silver">Scored with:</span>
+              <span className="font-bold text-foreground">{OLDER_RULES}</span>
             </div>
             <div>
               <span className="block text-silver">Last Reviewed:</span>

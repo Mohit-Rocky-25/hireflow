@@ -38,6 +38,7 @@ import { MAX_QUESTIONS } from '../../v6/questions';
 import { V6_STYLES, type V6Variant } from './styles';
 import { firstLookFixes, FIRST_LOOK_NOTE, FIRST_LOOK_TITLE } from '../../v6/firstLook';
 import { POST_TERM_LABEL } from '../../v6/postTerms';
+import { HIREFLOW_VERSION } from '../../../../config/release';
 import { ReportErrorModal } from '../../../../components/common/ReportErrorModal';
 
 interface BaseProps {
@@ -93,7 +94,7 @@ export const V6ReportWrong: React.FC<{ report: RoasterReportV6; targetRole?: str
   <ReportErrorModal
     about={targetRole ? `Resume check for ${targetRole}` : 'Resume check'}
     kind="result"
-    facts={[`Result: ${fitScoreText(report)}`, `Scoring version: ${report.modelVersion}`]}
+    facts={[`Result: ${fitScoreText(report)}`, `Version: ${HIREFLOW_VERSION}`]}
     triggerButtonText="Something looks wrong? Tell us"
     {...(className ? { triggerButtonClassName: className } : {})}
     {...(email !== undefined ? { email } : {})}
