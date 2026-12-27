@@ -46,7 +46,20 @@ const toolCount = (text: string) => new Set(scanSkillMentions(text, undefined, {
 
 const cap = (n: number, max: number) => Math.min(n, max) / max;
 
-export function substanceFeatures(text: string): Record<SubstanceFeature, number> {
+const FEATURES = new Map<string, Readonly<Record<SubstanceFeature, number>>>();
+const FEATURES_MAX = 2000;
+
+/** Several checks of one report ask this of the same line: the answer is kept. */
+export function substanceFeatures(text: string): Readonly<Record<SubstanceFeature, number>> {
+  let known = FEATURES.get(text);
+  if (!known) {
+    if (FEATURES.size >= FEATURES_MAX) FEATURES.clear();
+    FEATURES.set(text, (known = readFeatures(text)));
+  }
+  return known;
+}
+
+function readFeatures(text: string): Record<SubstanceFeature, number> {
   const words = text.split(/\s+/).filter(Boolean).length;
   const trouble = count(text, TROUBLE);
   const cause = count(text, CAUSE);
