@@ -21,6 +21,7 @@ import {
   gradeLabel,
   provisionalText,
   rangeText,
+  fitScoreText,
   fitWithheld,
   NOT_SCORED,
   FIX_RULE_LABEL,
@@ -37,6 +38,7 @@ import { MAX_QUESTIONS } from '../../v6/questions';
 import { V6_STYLES, type V6Variant } from './styles';
 import { firstLookFixes, FIRST_LOOK_NOTE, FIRST_LOOK_TITLE } from '../../v6/firstLook';
 import { POST_TERM_LABEL } from '../../v6/postTerms';
+import { ReportErrorModal } from '../../../../components/common/ReportErrorModal';
 
 interface BaseProps {
   report: RoasterReportV6;
@@ -85,6 +87,18 @@ export const V6Questions: React.FC<BaseProps & { onAnswer?: AnswerUse }> = ({ re
 };
 
 export { requiredShown };
+
+// ── "This looks wrong": an email the person sends themselves, with the score but no resume or job text ──
+export const V6ReportWrong: React.FC<{ report: RoasterReportV6; targetRole?: string | null; className?: string; email?: string | null }> = ({ report, targetRole, className, email }) => (
+  <ReportErrorModal
+    about={targetRole ? `Resume check for ${targetRole}` : 'Resume check'}
+    kind="result"
+    facts={[`Result: ${fitScoreText(report)}`, `Scoring version: ${report.modelVersion}`]}
+    triggerButtonText="Something looks wrong? Tell us"
+    {...(className ? { triggerButtonClassName: className } : {})}
+    {...(email !== undefined ? { email } : {})}
+  />
+);
 
 // ── Fit header: score, range, grade, summary, eligibility, quality ──
 export const V6FitHeader: React.FC<BaseProps & { children?: React.ReactNode; targetRole?: string | null }> = ({ report, variant, children, targetRole }) => {
@@ -179,6 +193,7 @@ export const V6FitHeader: React.FC<BaseProps & { children?: React.ReactNode; tar
           </>
         )}
       </details>
+      <V6ReportWrong report={report} targetRole={targetRole} className={s.link} />
     </section>
   );
 };

@@ -156,7 +156,7 @@ export function CompanyScreen(p: CompanyScreenProps) {
         <p>Pay bands and role summaries come from public information. HireFlow is not affiliated with {company.name}. Hiring status is not checked, so confirm openings on their site.</p>
         <div style={{ display: 'flex', gap: 20 }}>
           <DataProvenanceModal triggerButtonText="Data sources" triggerButtonClassName="hm-foot" />
-          <ReportErrorModal entityId={company.id} entityName={company.name} entityType="company" triggerButtonText="Report an error" triggerButtonClassName="hm-foot" />
+          <ReportErrorModal about={company.name} triggerButtonClassName="hm-foot" />
         </div>
       </div>
 

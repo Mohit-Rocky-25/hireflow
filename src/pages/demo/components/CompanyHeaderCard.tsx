@@ -160,10 +160,8 @@ export function CompanyHeaderCard({ company, onChangeCompany }: CompanyHeaderCar
 
           {/* Report an Error Modal */}
           <ReportErrorModal
-            entityId={company.id}
-            entityName={company.name}
-            entityType="company"
-            triggerButtonText="Report Error"
+            about={company.name}
+            triggerButtonText="Report an error"
             triggerButtonClassName="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-black hover:bg-hover-gray border border-charcoal hover:border-volt text-silver hover:text-white font-semibold text-xs uppercase tracking-wider transition-colors cursor-pointer"
           />
 

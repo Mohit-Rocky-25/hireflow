@@ -5,19 +5,17 @@
 
 import { STATUTORY_RULES_NOTE, STATUTORY_RULES_VERIFIED } from '../dataStatus';
 import { UnverifiedBanner } from '../components/UnverifiedBanner';
-import React, { useState } from 'react';
+import React from 'react';
 import { PhoneHead } from '../../features/mobile/PhoneHead';
 import { PublicNavbar } from '../../components/common/PublicNavbar';
 import { Link } from 'react-router-dom';
 import { PATHWAYS_STATUTORY_RULES } from '../facts/rules.generated';
 import { NonAffiliationFooter } from '../components/NonAffiliationFooter';
-import { FeedbackModal } from '../components/FeedbackModal';
+import { ReportErrorModal } from '../../components/common/ReportErrorModal';
 import { EvidenceChip } from '../components/EvidenceChip';
 import { EPF_WAGE_CEILING_MONTHLY, EPF_WAGE_CEILING_EFFECTIVE } from '../engine/statutoryConfig';
 
 export const AboutDataPage: React.FC = () => {
-  const [feedbackOpen, setFeedbackOpen] = useState(false);
-
   return (
     <div className="min-h-screen pt-[76px] md:pt-[88px] bg-black text-foreground flex flex-col justify-between font-sans">
       <PublicNavbar />
@@ -32,12 +30,11 @@ export const AboutDataPage: React.FC = () => {
           >
             Back to the offer calculator
           </Link>
-          <button
-            onClick={() => setFeedbackOpen(true)}
-            className="text-xs font-mono !text-white border border-white/25 bg-black hover:bg-hover-gray px-3 py-1.5 rounded transition-colors font-bold"
-          >
-            Submit Data Correction
-          </button>
+          <ReportErrorModal
+            about="Tax and pay rules"
+            kind="rules"
+            triggerButtonClassName="inline-flex items-center gap-1.5 text-xs font-semibold !text-white border border-white/25 bg-black hover:bg-hover-gray px-3 py-1.5 rounded transition-colors"
+          />
         </div>
 
         <div className="max-md:hidden">
@@ -106,14 +103,6 @@ export const AboutDataPage: React.FC = () => {
           </ul>
         </section>
       </main>
-
-      {feedbackOpen && (
-        <FeedbackModal
-          isOpen={feedbackOpen}
-          subjectId="methodology"
-          onClose={() => setFeedbackOpen(false)}
-        />
-      )}
 
       <NonAffiliationFooter />
     </div>
