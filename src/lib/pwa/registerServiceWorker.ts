@@ -3,6 +3,18 @@ import { useEffect, useState, useCallback } from 'react';
 let swRegistration: ServiceWorkerRegistration | null = null;
 let updateCallback: (() => void) | null = null;
 
+/** A tab can stay open for days, and the browser looks for a new version only when a page is opened. */
+const CHECK_EVERY_MS = 5 * 60_000;
+let lastCheck = 0;
+
+/** Asks the server whether a newer version is live. A new one shows the "Update available" note. */
+export function checkForNewVersion(now = Date.now()): void {
+  if (!swRegistration || now - lastCheck < CHECK_EVERY_MS) return;
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+  lastCheck = now;
+  swRegistration.update().catch(() => undefined);
+}
+
 export function registerServiceWorker(onUpdate?: () => void): void {
   if (typeof window === 'undefined') return;
   if (!('serviceWorker' in navigator)) return;
@@ -45,12 +57,17 @@ export function registerServiceWorker(onUpdate?: () => void): void {
       .register('/sw.js', { scope: '/' })
       .then((reg) => {
         swRegistration = reg;
+        lastCheck = Date.now();
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') checkForNewVersion();
+        });
+        window.addEventListener('focus', () => checkForNewVersion());
+        window.setInterval(() => checkForNewVersion(), CHECK_EVERY_MS);
 
         // If an updated worker is already waiting, trigger update immediately
         if (reg.waiting) {
           if (updateCallback) updateCallback();
           window.dispatchEvent(new CustomEvent('hireflow:sw-update'));
-          return;
         }
 
         reg.addEventListener('updatefound', () => {
@@ -74,13 +91,15 @@ export function registerServiceWorker(onUpdate?: () => void): void {
 export function applyServiceWorkerUpdate(): void {
   if (typeof window === 'undefined' || !navigator.serviceWorker) return;
 
-  if (swRegistration && swRegistration.waiting) {
-    swRegistration.waiting.postMessage({ type: 'SKIP_WAITING' });
+  // Already taken over from another tab: only this page is old.
+  if (!swRegistration?.waiting) {
+    window.location.reload();
+    return;
   }
-
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     window.location.reload();
   });
+  swRegistration.waiting.postMessage({ type: 'SKIP_WAITING' });
 }
 
 export function useServiceWorkerUpdate() {

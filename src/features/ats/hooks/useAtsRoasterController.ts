@@ -5,6 +5,7 @@ import { useAuthStore as useAuthStatusStore } from '../../auth/useAuthStore';
 import { useSearchParams, useNavigate, useLocation } from 'react-router-dom';
 import { useSavedJdStore } from '@/store/savedJdStore';
 import { useProfile } from '../../suite/profile/ProfileContext';
+import { checkForNewVersion } from '../../../lib/pwa/registerServiceWorker';
 import { extractFromFile } from '../../../lib/ats/fileExtractor';
 import { validateResumeAuthenticity } from '../../../lib/resumeValidator';
 import { TargetTier, ExperienceLevel, ExtractionMetaInfo } from '../components/AtsInputSection';
@@ -679,6 +680,7 @@ export function useAtsRoasterController() {
   };
 
   const handleAnalyze = () => {
+    checkForNewVersion();
     if (!resumeText.trim() || !jobText.trim()) return;
     if (!confirmedRequirements) {
       void import('./jdPreview').then(({ previewJdRequirementsForModal }) => {
