@@ -6,6 +6,7 @@ import React, { useState } from 'react';
 import { MotionConfig } from 'motion/react';
 import { CursorGlow, Reveal, Stagger, StaggerItem, trackCursor } from '../../features/landing/landingMotion';
 import { Link } from 'react-router-dom';
+import { TOOLS_HELD, heldToolAt } from '../../config/heldTools';
 import { useIsPhone } from '../../features/mobile/useIsPhone';
 import { ToolsScreen } from '../../features/mobile/screens/ToolsScreen';
 import { PublicNavbar } from '../../components/common/PublicNavbar';
@@ -63,7 +64,7 @@ export function ToolsHubPage() {
     return null;
   };
 
-  const decisionGroups: DecisionGroup[] = [
+  const everyGroup: DecisionGroup[] = [
     {
       id: 'group-a',
       groupLetter: 'A',
@@ -175,6 +176,13 @@ export function ToolsHubPage() {
     },
   ];
 
+  const isHeld = (t: { link: string }) => heldToolAt(t.link) !== null;
+  const held = everyGroup.flatMap((g) => g.tools).filter(isHeld).map((t) => ({ ...t, pill: 'Coming soon', cta: 'See why', tags: [] }));
+  const decisionGroups: DecisionGroup[] = held.length === 0 ? everyGroup : [
+    ...everyGroup.map((g) => ({ ...g, tools: g.tools.filter((t) => !isHeld(t)) })),
+    { id: 'group-soon', groupLetter: 'D', title: 'Coming soon', description: 'These two open when their results are good enough to trust.', tools: held },
+  ];
+
   const filteredGroups = decisionGroups
     .map((group) => {
       const matchingTools = group.tools.filter(
@@ -187,7 +195,7 @@ export function ToolsHubPage() {
     })
     .filter((g) => g.tools.length > 0);
 
-  const totalTools = decisionGroups.reduce((acc, g) => acc + g.tools.length, 0);
+  const totalTools = decisionGroups.reduce((acc, g) => acc + g.tools.length, 0) - held.length;
 
   if (phone) return <ToolsScreen />;
 
@@ -206,7 +214,9 @@ export function ToolsHubPage() {
             Everything you need for your next <span className="text-volt">tech role.</span>
           </h1>
           <p className="mt-5 text-[17px] text-silver max-w-2xl leading-relaxed">
-            Check your resume against real jobs, build proof for what is missing, and see where each role leads. Scores are HireFlow's estimates from fixed rules, not any company's ATS.
+            {TOOLS_HELD
+              ? 'Build proof with a real project, find programs that fit, and see where each role leads.'
+              : "Check your resume against real jobs, build proof for what is missing, and see where each role leads. Scores are HireFlow's estimates from fixed rules, not any company's ATS."}
           </p>
           <div className="mt-7 max-w-lg">
             <input
@@ -214,14 +224,14 @@ export function ToolsHubPage() {
               aria-label="Search tools"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search: resume, projects, salary…"
+              placeholder={TOOLS_HELD ? 'Search: projects, courses, salary…' : 'Search: resume, projects, salary…'}
               className="w-full px-4 py-3 rounded-xl bg-near-black border border-charcoal text-[15px] text-white placeholder:text-silver/50 focus:outline-none focus:border-sky/60 transition-colors"
             />
           </div>
         </Reveal>
 
         {/* Pick up where you left off (signed-in only with scan data) */}
-        {isAuthenticated && latestAudit && (
+        {!TOOLS_HELD && isAuthenticated && latestAudit && (
           <div className="p-4 rounded-xl border border-charcoal bg-near-black flex max-sm:flex-col sm:items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-3">
               <span className="text-[13px] text-silver">Pick up where you left off</span>

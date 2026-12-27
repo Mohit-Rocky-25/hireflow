@@ -2,7 +2,7 @@
   "id": "/",
   "name": "HireFlow",
   "short_name": "HireFlow",
-  "description": "Check your resume against any job post, see how you fit real roles, and plan your career.",
+  "description": "Build real projects, find certifications and open source programs, and plan your career.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -55,8 +55,8 @@
   "lang": "en-IN",
   "shortcuts": [
     {
-      "name": "Check my resume",
-      "url": "/tools/resume-checker",
+      "name": "Projects to build",
+      "url": "/tools/build-briefs",
       "icons": [
         {
           "src": "/icons/icon-192.png",
@@ -66,8 +66,8 @@
       ]
     },
     {
-      "name": "Companies",
-      "url": "/demo",
+      "name": "Courses and programs",
+      "url": "/tools/credential-engine",
       "icons": [
         {
           "src": "/icons/icon-192.png",

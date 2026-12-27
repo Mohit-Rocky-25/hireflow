@@ -2,7 +2,7 @@
 // company there is just a link to its careers page. Opening a program adds a history step, so Back
 // returns to the list.
 import React, { useMemo } from 'react';
-import { Link } from 'react-router-dom';
+import { OpenLink as Link } from '../../held/OpenLink';
 import { ArrowUpRight } from 'lucide-react';
 import { careers, type FresherProgram } from '../../../careers-core';
 import { officialCheckFor } from '../../../careers-core/derive/shownPrograms';

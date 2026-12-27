@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { scanUrlForSavedJd } from '../mySpaceLinks';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
+import { OpenLink as Link } from '../../held/OpenLink';
 import { Search, Trash2 } from 'lucide-react';
 import { useSavedJdStore } from '@/store/savedJdStore';
 import { useSavedRoleStore } from '@/store/savedRoleStore';

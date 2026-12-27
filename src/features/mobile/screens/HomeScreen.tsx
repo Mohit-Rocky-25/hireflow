@@ -14,6 +14,7 @@ import { useIntroDone } from '../../landing/landingMotion';
 import { openPrivacyChoices } from '../../privacy/privacyChoices';
 import { useTalentLensStore } from '../../../pages/demo/useTalentLensStore';
 import { readResumeFile, RESUME_FILE_TYPES } from '../../../pages/demo/engine/readResumeFile';
+import { TOOLS_HELD } from '../../../config/heldTools';
 import { Row } from '../ui';
 
 const CompanyLogo = React.lazy(() => import('../../../components/common/CompanyLogo').then((m) => ({ default: m.CompanyLogo })));
@@ -81,6 +82,8 @@ export function HomeScreen() {
             </>
           )}
         </h1>
+        {TOOLS_HELD ? <p className="hm-lead">Build something real, learn what is missing, and plan the way to the role you want.</p> : (
+        <>
         <p className="hm-lead">Paste a job post and see how your resume matches it, line by line.</p>
 
         <form
@@ -114,6 +117,8 @@ export function HomeScreen() {
           }}
         />
         {error && <p role="alert" className="hm-note" style={{ marginTop: 12, color: '#ff9b9b' }}>{error}</p>}
+        </>
+        )}
       </div>
 
       {last && (
@@ -131,15 +136,25 @@ export function HomeScreen() {
       )}
 
       <section className="hm-section" aria-labelledby="home-more">
-        <h2 id="home-more" style={{ marginBottom: 12 }}>What else you can do</h2>
+        <h2 id="home-more" style={{ marginBottom: 12 }}>{TOOLS_HELD ? 'Start here' : 'What else you can do'}</h2>
         <div className="hm-list">
-          <Row to="/demo" icon={Building2} title="See where you fit" sub={`${ROLES} roles at ${EMPLOYERS} employers`} />
+          {!TOOLS_HELD && <Row to="/demo" icon={Building2} title="See where you fit" sub={`${ROLES} roles at ${EMPLOYERS} employers`} />}
           <Row to="/tools/career-path/dream-job-roadmap" icon={RouteIcon} title="Plan the way to a dream job" sub="Steps, levels and pay in INR" />
           <Row to="/tools/build-briefs" icon={Hammer} title="Prove a skill with a project" sub={`${PLATFORM_DATA_META.catalogCounts.buildBriefs} projects with steps and checks`} />
           <Row to="/tools/credential-engine" icon={GraduationCap} title="Courses and programs" sub={`${PLATFORM_DATA_META.catalogCounts.opportunities} certifications, contests and fellowships`} />
         </div>
       </section>
 
+      {TOOLS_HELD ? (
+      <section className="hm-section" aria-labelledby="home-soon">
+        <h2 id="home-soon" style={{ marginBottom: 12 }}>Coming soon</h2>
+        <div className="hm-list">
+          <Row to="/tools/resume-checker" icon={FileText} title="ATS Roaster" sub="When its results are good enough to trust" />
+          <Row to="/demo" icon={Building2} title="TalentLens" sub="When its results are good enough to trust" />
+        </div>
+      </section>
+      ) : (
+      <>
       <section className="hm-section" aria-labelledby="home-companies">
         <div className="hm-section__head">
           <h2 id="home-companies" className="hm-h2">Companies</h2>
@@ -162,6 +177,8 @@ export function HomeScreen() {
         <EvidenceLedger paused={!play} />
         <p className="hm-note" style={{ marginTop: 12 }}>An example scan. Every result quotes your own resume line, so you can check it.</p>
       </section>
+      </>
+      )}
 
       <footer className="hm-section hm-note" style={{ display: 'flex', flexWrap: 'wrap', columnGap: 20, rowGap: 0 }}>
         <Link to="/methodology" className="hm-foot">How scoring works</Link>

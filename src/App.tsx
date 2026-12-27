@@ -63,6 +63,8 @@ const OfferEvaluatorPage = React.lazy(() => import('./pathways/pages/OfferEvalua
 const AboutDataPage = React.lazy(() => import('./pathways/pages/AboutDataPage').then((m) => ({ default: m.AboutDataPage })));
 
 // Overlays & Providers
+import { TOOLS_HELD } from './config/heldTools';
+import { ComingSoonPage } from './features/held/ComingSoonPage';
 import { ToastContainer } from './components/ui/Toast';
 import { ProfileProvider } from './features/suite/profile/ProfileContext';
 import { ProfileDrawer } from './features/suite/profile/components/ProfileDrawer';
@@ -71,13 +73,13 @@ import { OfflineIndicator } from './components/common/OfflineIndicator';
 import { ErrorState } from './components/ui/Components';
 
 const ROUTE_TITLES: Record<string, string> = {
-  '/': 'HireFlow: free resume checker and career tools for Indian engineers',
-  '/demo': 'TalentLens: see where your resume fits | HireFlow',
+  '/': TOOLS_HELD ? 'HireFlow: free projects and career tools for Indian engineers' : 'HireFlow: free resume checker and career tools for Indian engineers',
+  '/demo': TOOLS_HELD ? 'TalentLens: coming soon | HireFlow' : 'TalentLens: see where your resume fits | HireFlow',
   '/tools': 'All tools | HireFlow',
   '/you': 'You | HireFlow',
   '/privacy': 'Privacy Policy | HireFlow',
   '/terms': 'Terms of Use | HireFlow',
-  '/tools/resume-checker': 'Resume checker: your resume against a job post | HireFlow',
+  '/tools/resume-checker': TOOLS_HELD ? 'ATS Roaster: coming soon | HireFlow' : 'Resume checker: your resume against a job post | HireFlow',
   '/tools/build-briefs': 'Project ideas with steps | HireFlow',
   '/tools/build-briefs/method': 'How project briefs are made | HireFlow',
   '/tools/career-path': 'Career path | HireFlow',
@@ -106,7 +108,7 @@ function RouteChangeHandler() {
     if (exact) {
       document.title = exact;
     } else if (location.pathname.startsWith('/demo/company/')) {
-      document.title = 'Company roles | HireFlow';
+      document.title = TOOLS_HELD ? ROUTE_TITLES['/demo'] : 'Company roles | HireFlow';
     } else {
       document.title = 'HireFlow';
     }
@@ -286,12 +288,12 @@ export default function App() {
               {/* Public Landing & Interactive Company Demo */}
               <Route path="/" element={<LandingPage />} />
               <Route path="/you" element={<YouScreen />} />
-              <Route path="/demo" element={<MatchingDemo />} />
-              <Route path="/demo/company/:companySlug" element={<CompanyRolesPage />} />
+              <Route path="/demo" element={TOOLS_HELD ? <ComingSoonPage tool="talentlens" /> : <MatchingDemo />} />
+              <Route path="/demo/company/:companySlug" element={TOOLS_HELD ? <ComingSoonPage tool="talentlens" /> : <CompanyRolesPage />} />
 
               {/* Free ATS & Career Decision Suite Tools */}
               <Route path="/tools" element={<ToolsHubPage />} />
-              <Route path="/tools/resume-checker" element={<ResumeChecker />} />
+              <Route path="/tools/resume-checker" element={TOOLS_HELD ? <ComingSoonPage tool="roaster" /> : <ResumeChecker />} />
               <Route path="/tools/jd-compare" element={<RedirectWithSearch to="/tools/resume-checker" />} />
               <Route path="/tools/build-briefs" element={<BuildBriefsPage />} />
               <Route path="/tools/build-briefs/method" element={<BriefMethodPage />} />

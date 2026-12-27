@@ -4,6 +4,7 @@
 // ============================================================
 
 import type { AuditEntry, Gap, WatchlistTarget } from '@/domain/types';
+import { heldToolAt } from '../../config/heldTools';
 
 const enc = encodeURIComponent;
 
@@ -54,7 +55,12 @@ export interface GapResourceCounts {
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
-export function actionsForGap(
+/** What to do about one gap, leaving out steps that need a held tool. */
+export function actionsForGap(...args: Parameters<typeof everyActionForGap>): GapAction[] {
+  return everyActionForGap(...args).filter((a) => heldToolAt(a.to) === null);
+}
+
+function everyActionForGap(
   gap: Pick<Gap, 'label' | 'category'>,
   audit?: Pick<AuditEntry, 'jd'> | null,
   counts?: GapResourceCounts | null,

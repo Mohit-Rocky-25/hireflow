@@ -4,7 +4,7 @@
 // ============================================================
 
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { OpenLink as Link } from '../../held/OpenLink';
 import {
   ShieldCheck,
   Copy,

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { TOOLS_HELD } from '../../config/heldTools';
 import type { ResumeVersion, Uuid } from '@/domain/types';
 import { GitBranch, Check, Eye, Play } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
@@ -134,12 +135,12 @@ export const ResumeLineage: React.FC<ResumeLineageProps> = ({
                     {selectedForCompare?.id === version.id ? 'Select 2nd to compare' : 'Compare with...'}
                   </button>
 
-                  <button
+                  {!TOOLS_HELD && <button
                     onClick={() => handleScanVersion(version)}
                     className="inline-flex items-center gap-1 text-[var(--ms-accent-text)] hover:underline ml-auto"
                   >
                     <Play className="w-3 h-3" /> Scan this version
-                  </button>
+                  </button>}
                 </div>
               </div>
             </div>

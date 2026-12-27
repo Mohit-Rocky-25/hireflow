@@ -1,6 +1,7 @@
 // "I'm already working": where you are, where you want to be, then the plan in steps.
 import React, { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { TOOLS_HELD } from '../../../config/heldTools';
+import { OpenLink as Link } from '../../held/OpenLink';
 import { getCompanyLadder, getLevel, getLevelsForCompanyAndTrack } from '../../../data/careerLadders';
 import type { CareerTrack } from '../../../data/careerLadders/types';
 import {
@@ -297,7 +298,7 @@ function WorkingResult({ a }: { a: Answers }) {
             </li>
           ))}
         </ol>
-        {switches.length > 0 && (
+        {!TOOLS_HELD && switches.length > 0 && (
           <p className="mt-6 text-[15px] text-silver">
             Switching companies? <Link to="/tools/resume-checker" className="font-semibold text-sky hover:underline">Check your resume against a {toName.replace(/ India$/, '')} job post</Link>.
           </p>

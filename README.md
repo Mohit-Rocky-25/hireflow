@@ -62,8 +62,8 @@ HireFlow is built on four rules instead:
 
 | Tool | What it does |
 |---|---|
-| **[ATS Resume Roaster](https://hireflowco.vercel.app/tools/resume-checker)** | Scores a resume against any job post: a Fit score with a grade and range, a separate Resume quality score, eligibility checks, a quoted line for each requirement, a "Fix first" order and rewrites of weak lines. A post that names too little to judge is marked "Not scored", with the reason. Downloads as PDF, Word and Markdown. |
-| **[TalentLens](https://hireflowco.vercel.app/demo)** | Scores your resume against roles at specific employers with the same rules and the same report. Roles come from live job boards, campus programs and typical role profiles. |
+| **[ATS Resume Roaster](https://hireflowco.vercel.app/tools/resume-checker)** (coming soon) | Scores a resume against any job post: a Fit score with a grade and range, a separate Resume quality score, eligibility checks, a quoted line for each requirement, a "Fix first" order and rewrites of weak lines. A post that names too little to judge is marked "Not scored", with the reason. Downloads as PDF, Word and Markdown. |
+| **[TalentLens](https://hireflowco.vercel.app/demo)** (coming soon) | Scores your resume against roles at specific employers with the same rules and the same report. Roles come from live job boards, campus programs and typical role profiles. |
 | **[Build Briefs](https://hireflowco.vercel.app/tools/build-briefs)** | Portfolio projects across 17 engineering tracks, with milestones, self-checks and a resume line. Each brief must pass [six publication gates](https://hireflowco.vercel.app/tools/build-briefs/method). |
 | **[Opportunities](https://hireflowco.vercel.app/tools/credential-engine)** | Certifications, competitions, open-source programs and fellowships with official links, filtered by skill, role and cost in INR. |
 | **[Career Path](https://hireflowco.vercel.app/tools/career-path)** | Company levels, role ladders, switch paths and a year-by-year roadmap from campus to a target role. |

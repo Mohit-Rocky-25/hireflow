@@ -5,6 +5,7 @@
  */
 
 import React, { useState, useMemo } from 'react';
+import { TOOLS_HELD } from '../../config/heldTools';
 import { useNavigate } from 'react-router-dom';
 import { PhoneHead } from '../../features/mobile/PhoneHead';
 import { PublicNavbar } from '../../components/common/PublicNavbar';
@@ -254,14 +255,14 @@ export function SavedJdLibraryPage() {
                     <span className="text-[11px] text-silver font-mono">
                       Added: {jd.addedAt.slice(0, 10)}
                     </span>
-                    <button
+                    {!TOOLS_HELD && <button
                       type="button"
                       onClick={() => handleScanWithJd(jd.id)}
                       className="inline-flex items-center gap-1 font-mono font-semibold text-volt hover:text-volt-hover hover:underline text-xs uppercase tracking-wider"
                     >
                       <span>Scan with this JD</span>
                       <ArrowRight className="h-3.5 w-3.5 text-volt" />
-                    </button>
+                    </button>}
                   </div>
                 </div>
               );

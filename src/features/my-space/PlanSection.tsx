@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { TOOLS_HELD } from '../../config/heldTools';
 import { Link, useNavigate } from 'react-router-dom';
 import { useMySpaceStore } from './useMySpaceStore';
 import { useAuditStore } from '@/features/journal/useAuditStore';
@@ -258,7 +259,7 @@ export const PlanSection: React.FC<PlanSectionProps> = ({ planItems: propPlanIte
                               <span className="text-[11.5px] px-2 py-0.5 rounded-full bg-[var(--ms-accent)]/10 text-[var(--ms-accent-text)] border border-[var(--ms-accent)]/30 font-medium">
                                 Addressed, waiting for a re-scan
                               </span>
-                              <button
+                              {!TOOLS_HELD && <button
                                 type="button"
                                 onClick={() => {
                                   const last = Object.values(useAuditStore.getState().entries)
@@ -269,7 +270,7 @@ export const PlanSection: React.FC<PlanSectionProps> = ({ planItems: propPlanIte
                                 className="text-xs font-semibold text-[var(--ms-accent-text)] hover:underline cursor-pointer"
                               >
                                 Re-scan now
-                              </button>
+                              </button>}
                             </div>
                           )}
                         </div>
