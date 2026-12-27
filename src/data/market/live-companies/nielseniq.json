@@ -7,11 +7,31 @@
   "sector": "Consumer Intelligence & Retail Measurement Analytics",
   "headquarters": "Bengaluru, Karnataka",
   "website": "",
-  "lastSyncedAt": "2026-12-26T05:57:24.847Z",
-  "liveRoleCount": 24,
+  "lastSyncedAt": "2026-12-27T05:50:24.234Z",
+  "liveRoleCount": 25,
   "status": "verified",
   "confidence": "high",
   "roles": [
+    {
+      "id": "sr-744000169006388",
+      "title": "Data Scientist",
+      "level": "Unspecified",
+      "location": "Vadodara, GJ, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000169006388",
+      "firstSeen": "2026-12-27T05:50:24.234Z",
+      "contentHash": "488707d19bf1cbee120afb7fe5e76155af4fd3b865f1cff11e85f800246108b4",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
     {
       "id": "sr-744000168857699",
       "title": "Senior Software Engineer",

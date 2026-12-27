@@ -7,9 +7,51 @@
   "sector": "Technology",
   "headquarters": "San Francisco, CA",
   "website": "",
-  "lastSyncedAt": "1970-01-01T00:00:00.000Z",
-  "liveRoleCount": 0,
+  "lastSyncedAt": "2026-12-27T05:50:24.234Z",
+  "liveRoleCount": 1,
   "status": "verified",
   "confidence": "high",
-  "roles": []
+  "roles": [
+    {
+      "id": "wd-snapchat-R0047223-1",
+      "title": "People Tech Application Engineer",
+      "level": "Senior",
+      "location": "Delhi, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://wd1.myworkdaysite.com/recruiting/snapchat/snap/job/New-Delhi-India/People-Tech-Application-Engineer_R0047223-1",
+      "firstSeen": "2026-12-27T05:50:24.234Z",
+      "contentHash": "96a8b4422a068389a90d60ed6e74e373660fc8320a93d2536a8ba6a2f4b58cdb",
+      "competencies": [
+        "nodejs",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Express.js",
+        "System Design",
+        "Distributed Systems",
+        "Data Modeling",
+        "CI/CD Pipelines",
+        "Docker",
+        "TypeScript",
+        "Node.js",
+        "SQL",
+        "Root Cause Analysis & Debugging",
+        "Jira",
+        "Jira & Agile"
+      ],
+      "preferredSkills": [
+        "GCP"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "employment": "Full time"
+      }
+    }
+  ]
 }

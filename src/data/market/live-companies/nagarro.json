@@ -7,8 +7,8 @@
   "sector": "IT Services",
   "headquarters": "Munich, Germany",
   "website": "https://www.nagarro.com",
-  "lastSyncedAt": "2026-12-26T05:57:24.847Z",
-  "liveRoleCount": 33,
+  "lastSyncedAt": "2026-12-27T05:50:24.234Z",
+  "liveRoleCount": 32,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -199,48 +199,6 @@
         "Jira & Agile"
       ],
       "facts": {
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000166924889",
-      "title": "Associate Staff Engineer (JFrog Artifactory)",
-      "level": "Staff",
-      "location": "Gurugram, India",
-      "workplaceType": "unspecified",
-      "department": "Engineering",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Nagarro1/744000166924889",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "baaa8cbd4f7bf75cdc048cd450fd0191bfc03edab74fd382534bb9521eef6dd5",
-      "competencies": [
-        "java",
-        "python",
-        "aws",
-        "kubernetes",
-        "databases",
-        "devops",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Site Reliability Engineering",
-        "Kubernetes",
-        "Azure",
-        "Helm",
-        "GitHub Actions",
-        "CI/CD Pipelines",
-        "Git",
-        "Terraform",
-        "Ansible",
-        "Python",
-        "Shell Scripting",
-        "MySQL",
-        "Java",
-        "Prometheus",
-        "Grafana"
-      ],
-      "facts": {
-        "yearsMin": 4,
         "employment": "Full-time"
       }
     },

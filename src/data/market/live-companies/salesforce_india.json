@@ -7,32 +7,11 @@
   "sector": "Enterprise SaaS",
   "headquarters": "Hyderabad/Bangalore",
   "website": "",
-  "lastSyncedAt": "2026-12-26T05:57:24.847Z",
-  "liveRoleCount": 38,
+  "lastSyncedAt": "2026-12-27T05:50:24.234Z",
+  "liveRoleCount": 37,
   "status": "verified",
   "confidence": "high",
   "roles": [
-    {
-      "id": "wd-salesforce-JR373781",
-      "title": "Senior Salesforce Developer- SMTS",
-      "level": "Senior",
-      "location": "Bengaluru, Hyderabad, India",
-      "workplaceType": "on-site",
-      "sourceUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Hyderabad/Senior-Salesforce-Developer--SMTS_JR373781",
-      "firstSeen": "2026-12-24T06:10:43.788Z",
-      "contentHash": "eede7f405bf9e21398ad0bae33a91d579f0d9405ef2d2dc66b8f2845b00e48e2",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "Natural Language Processing"
-      ],
-      "facts": {
-        "yearsMin": 6,
-        "employment": "Full time"
-      }
-    },
     {
       "id": "wd-salesforce-JR358037",
       "title": "Technical Support Engineer",

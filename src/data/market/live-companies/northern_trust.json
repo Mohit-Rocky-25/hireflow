@@ -7,9 +7,336 @@
   "sector": "Wealth Management & Asset Servicing Global Hub",
   "headquarters": "Pune / Bengaluru",
   "website": "",
-  "lastSyncedAt": "1970-01-01T00:00:00.000Z",
-  "liveRoleCount": 0,
+  "lastSyncedAt": "2026-12-27T05:50:24.234Z",
+  "liveRoleCount": 10,
   "status": "verified",
   "confidence": "high",
-  "roles": []
+  "roles": [
+    {
+      "id": "wd-ntrs-R162019",
+      "title": "Associate Specialist, Data Analytics | Advanced Microsoft Excel (incl. VBA), Microsoft Access and SQL skills, Power BI, Power Apps / Power Automate",
+      "level": "Entry / Fresher",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://ntrs.wd1.myworkdayjobs.com/northerntrust/job/Bangalore-India/Associate-Specialist--Data-Analytics_R162019",
+      "firstSeen": "2026-12-27T05:50:24.234Z",
+      "contentHash": "0ba289db654728c0788188b355cad5a7253e1b65f9e241f7a8a6688bcfd4dc24",
+      "competencies": [
+        "python",
+        "aws",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "SQL",
+        "ETL Pipelines",
+        "Grafana",
+        "Cross-Functional Collaboration"
+      ],
+      "preferredSkills": [
+        "Azure",
+        "Python"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-ntrs-R162452",
+      "title": "Quantitative Engineer - Associate",
+      "level": "Entry / Fresher",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://ntrs.wd1.myworkdayjobs.com/northerntrust/job/Bangalore-India/Quantitative-Engineer---Associate_R162452",
+      "firstSeen": "2026-12-27T05:50:24.234Z",
+      "contentHash": "842433af82f7f5e2b26a0c62a8e938fc841a5dd952161b6faa3c7d3a22072493",
+      "competencies": [
+        "python",
+        "aws",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "ETL Pipelines",
+        "Grafana",
+        ".NET",
+        "C#",
+        "Azure",
+        "Python",
+        "System Design",
+        "CI/CD Pipelines",
+        "Distributed Systems",
+        "SQL",
+        "Data Modeling",
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-ntrs-R163688",
+      "title": "Associate, Java Fullstack",
+      "level": "Entry / Fresher",
+      "location": "Pune, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://ntrs.wd1.myworkdayjobs.com/northerntrust/job/Pune-India/Associate--Java-Fullstack_R163688",
+      "firstSeen": "2026-12-27T05:50:24.234Z",
+      "contentHash": "0d8c829bcc981f131668c9691ebfe66b405ad3e38de66bb5f8e2d41d22de6458",
+      "competencies": [
+        "java",
+        "react",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "React",
+        "SQL",
+        "REST APIs"
+      ],
+      "facts": {
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-ntrs-R153094",
+      "title": "Sr Associate, SW Full Stack Engineer",
+      "level": "Senior",
+      "location": "Pune, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://ntrs.wd1.myworkdayjobs.com/northerntrust/job/Pune-India/GPS-Full-Stack-Engineer_R153094",
+      "firstSeen": "2026-12-27T05:50:24.234Z",
+      "contentHash": "fe5304f45928bcb8c18569ec7c5402ed22ad390bfee90af8a96bf3b1b689f17c",
+      "competencies": [
+        "java",
+        "python",
+        "nodejs",
+        "react",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "Spring Boot",
+        "Cloud Architecture",
+        "Azure",
+        "Microservices",
+        "SQL",
+        "React",
+        "Node.js",
+        "CI/CD Pipelines",
+        "GitHub Actions",
+        "Docker",
+        "Kubernetes",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Python",
+        "Redis",
+        "Prometheus",
+        "Kafka"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-ntrs-R162667",
+      "title": "Senior Manager, Software Engineering | Technology Delivery Leadership — Azure Cloud, Web Applications, Salesforce, and Payments",
+      "level": "Engineering Manager",
+      "location": "Pune, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://ntrs.wd1.myworkdayjobs.com/northerntrust/job/Pune-India/Senior-Manager--Software-Engineering---Technology-Delivery-Leadership---Azure-Cloud--Web-Applications--Salesforce--and-Payments_R162667",
+      "firstSeen": "2026-12-27T05:50:24.234Z",
+      "contentHash": "ac927b61b6d78d230aa6c4edcd44a022659d5cd76a6ab47ccfcd794a49a78379",
+      "competencies": [
+        "aws",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Azure",
+        "CI/CD Pipelines",
+        "Prometheus",
+        "Cloud Architecture",
+        "DevSecOps",
+        "Release Management",
+        "Root Cause Analysis & Debugging",
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-ntrs-R160090",
+      "title": "Principal, Terraform Engineering",
+      "level": "Principal",
+      "location": "Bengaluru, Pune, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://ntrs.wd1.myworkdayjobs.com/northerntrust/job/Pune-India/Principal--Terraform-Engineering_R160090",
+      "firstSeen": "2026-12-27T05:50:24.234Z",
+      "contentHash": "d5ae822e45163b811d1611c6e1d2faaac574ca05302125a2e45189288b1380e7",
+      "competencies": [
+        "aws",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Terraform",
+        "Azure",
+        "AWS",
+        "Prometheus"
+      ],
+      "facts": {
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-ntrs-R165233",
+      "title": "Sr Manager, SW Full Stack Eng",
+      "level": "Engineering Manager",
+      "location": "Pune, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://ntrs.wd1.myworkdayjobs.com/northerntrust/job/Pune-India/Sr-Manager--SW-Full-Stack-Eng_R165233",
+      "firstSeen": "2026-12-27T05:50:24.234Z",
+      "contentHash": "f527cfec338e9f0fbc68329dbec44f98269db8f2f0b9a9e237694dfb219d37c6",
+      "competencies": [
+        "java",
+        "aws",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Prometheus",
+        "Java",
+        "Spring Boot",
+        "Microservices",
+        "REST APIs",
+        "Azure",
+        "Technical Leadership & Mentorship",
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-ntrs-R158396",
+      "title": "Director- Cloud Container Services",
+      "level": "Director / Leadership",
+      "location": "Pune, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://ntrs.wd1.myworkdayjobs.com/northerntrust/job/Pune-India/Manager---Cloud-Container-Services_R158396",
+      "firstSeen": "2026-12-27T05:50:24.234Z",
+      "contentHash": "721475fb069fdcc126fd616a7f76bf3b5ce40bb50fccb31902cb6bfc025e04d1",
+      "competencies": [
+        "aws",
+        "kubernetes",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Kubernetes",
+        "Prometheus",
+        "Terraform",
+        "Continuous Delivery",
+        "High Availability & Fault Tolerance",
+        "Cybersecurity",
+        "Cloud Cost Optimization",
+        "Statistical Analysis & A/B Testing",
+        "CI/CD Pipelines",
+        "Azure",
+        "AWS",
+        "EKS",
+        "Docker",
+        "Helm",
+        "OAuth2 & JWT"
+      ],
+      "facts": {
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-ntrs-R151260",
+      "title": "Sr Lead, SW Full Stack Eng - RAL",
+      "level": "Lead",
+      "location": "Bengaluru, Pune, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://ntrs.wd1.myworkdayjobs.com/northerntrust/job/Bangalore-India/Sr-Lead--SW-Full-Stack-Eng---RAL_R151260",
+      "firstSeen": "2026-12-27T05:50:24.234Z",
+      "contentHash": "d44ee4f8af3ea4be9cc2a3e485076f64e6fbf736f9f8644f33c324fdd9c3ab55",
+      "competencies": [
+        "java",
+        "aws",
+        "kubernetes",
+        "ml",
+        "devops",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "Spring Boot",
+        "Microservices",
+        "Azure",
+        "AWS",
+        "Docker",
+        "Kubernetes",
+        "Generative AI",
+        "System Design",
+        "REST APIs",
+        "GCP",
+        "Kafka",
+        "CI/CD Pipelines",
+        "Machine Learning",
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-ntrs-R160987",
+      "title": "Lead - Security Architecture",
+      "level": "Lead",
+      "location": "Pune, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://ntrs.wd1.myworkdayjobs.com/northerntrust/job/Pune-India/Lead---Security-Architecture_R160987",
+      "firstSeen": "2026-12-27T05:50:24.234Z",
+      "contentHash": "6cb2a471bb5055206d6d455b8145df9eb42221b64a0b7bd0c985babc7b84a617",
+      "competencies": [
+        "aws",
+        "ml",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Generative AI",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Web Security & OWASP"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "yearsMax": 10,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    }
+  ]
 }

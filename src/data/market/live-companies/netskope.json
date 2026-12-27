@@ -7,8 +7,8 @@
   "sector": "Cloud Security",
   "headquarters": "Santa Clara, USA",
   "website": "https://www.netskope.com",
-  "lastSyncedAt": "2026-12-26T05:57:24.847Z",
-  "liveRoleCount": 13,
+  "lastSyncedAt": "2026-12-27T05:50:24.234Z",
+  "liveRoleCount": 12,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -305,45 +305,6 @@
         "Cybersecurity",
         "Jira & Agile",
         "Technical Leadership & Mentorship"
-      ],
-      "facts": {
-        "yearsMin": 8
-      }
-    },
-    {
-      "id": "gh-8334578",
-      "title": "Staff Site Reliability Engineer",
-      "level": "Staff",
-      "location": "Bengaluru, Karnataka, India",
-      "workplaceType": "unspecified",
-      "department": "Site Reliability Engineering",
-      "sourceUrl": "https://www.netskope.com/company/careers/open-positions/?gh_jid=8334578",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "a900c9226df3186deb2ef7a275e7bb24d65ebe8d76f3df3cb71afa384d649da1",
-      "competencies": [
-        "java",
-        "python",
-        "kubernetes",
-        "devops",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Site Reliability Engineering",
-        "Kubernetes",
-        "Docker",
-        "Feature Engineering",
-        "Ansible",
-        "Linux",
-        "C",
-        "C++",
-        "Java",
-        "Python",
-        "Ruby",
-        "Algorithms",
-        "Data Structures",
-        "CI/CD Pipelines",
-        "Jenkins"
       ],
       "facts": {
         "yearsMin": 8

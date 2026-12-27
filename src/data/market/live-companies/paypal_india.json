@@ -7,9 +7,376 @@
   "sector": "Payments / Fintech",
   "headquarters": "Chennai/Bangalore",
   "website": "",
-  "lastSyncedAt": "1970-01-01T00:00:00.000Z",
-  "liveRoleCount": 0,
+  "lastSyncedAt": "2026-12-27T05:50:24.234Z",
+  "liveRoleCount": 11,
   "status": "verified",
   "confidence": "high",
-  "roles": []
+  "roles": [
+    {
+      "id": "wd-paypal-R0139940",
+      "title": "Machine Learning, AI Intern",
+      "level": "Intern",
+      "location": "Bengaluru, Chennai, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://wd1.myworkdaysite.com/recruiting/paypal/jobs/job/Bangalore-Karnataka-India/Machine-Learning--AI-Intern_R0139940",
+      "firstSeen": "2026-12-27T05:50:24.234Z",
+      "contentHash": "13d643fab7c07fff397f4ad80450cf5bc7e165decc6549032f23c031ae932aaf",
+      "competencies": [
+        "python",
+        "ml",
+        "databases",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "OAuth2 & JWT",
+        "Natural Language Processing",
+        "Generative AI",
+        "Python",
+        "SQL"
+      ],
+      "preferredSkills": [
+        "Deep Learning",
+        "PyTorch"
+      ],
+      "facts": {
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-paypal-R0139639",
+      "title": "Data Science Intern",
+      "level": "Intern",
+      "location": "Chennai, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://wd1.myworkdaysite.com/recruiting/paypal/jobs/job/Chennai-Tamil-Nadu-India/Data-Science-Intern_R0139639",
+      "firstSeen": "2026-12-27T05:50:24.234Z",
+      "contentHash": "6ff7528ee0af4143d10ec652ee2775d8a4fe5b424ea2e78a6235080264545ed6",
+      "competencies": [
+        "python",
+        "ml",
+        "databases",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "OAuth2 & JWT"
+      ],
+      "preferredSkills": [
+        "Grafana",
+        "SQL",
+        "Python",
+        "R",
+        "Statistical Analysis & A/B Testing",
+        "Machine Learning",
+        "Algorithms",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "PhD",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-paypal-R0137278",
+      "title": "Senior Software Engineer - Backend (Java))",
+      "level": "Senior",
+      "location": "Bengaluru, Chennai, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://wd1.myworkdaysite.com/recruiting/paypal/jobs/job/Chennai-Tamil-Nadu-India/Senior-Software-Engineer---Backend--Java--_R0137278",
+      "firstSeen": "2026-12-27T05:50:24.234Z",
+      "contentHash": "b198383f0b1f3150a163acc4a392bf0b54df15a37e832d0c67d2c544b73526e7",
+      "competencies": [
+        "java",
+        "python",
+        "aws",
+        "databases",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "OAuth2 & JWT"
+      ],
+      "preferredSkills": [
+        "Python",
+        "Ruby",
+        "Spring Boot",
+        "System Design",
+        "AWS",
+        "GCP",
+        "Azure",
+        "SQL",
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-paypal-R0137569",
+      "title": "Data Scientist",
+      "level": "Unspecified",
+      "location": "Bengaluru, Chennai, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://wd1.myworkdaysite.com/recruiting/paypal/jobs/job/Bangalore-Karnataka-India/Data-Scientist_R0137569",
+      "firstSeen": "2026-12-27T05:50:24.234Z",
+      "contentHash": "c3aa4e96dc30d87e5f6a8c4af0d43e98d56c591307f789294e0718cc9b50910b",
+      "competencies": [
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "OAuth2 & JWT",
+        "Algorithms"
+      ],
+      "facts": {
+        "degree": "Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-paypal-R0138962",
+      "title": "Staff Software Engineer, Back End",
+      "level": "Staff",
+      "location": "Bengaluru, Chennai, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://wd1.myworkdaysite.com/recruiting/paypal/jobs/job/Bangalore-Karnataka-India/Staff-Software-Engineer--Back-End_R0138962",
+      "firstSeen": "2026-12-27T05:50:24.234Z",
+      "contentHash": "27d6791e724ac333f578386eba7c39f8c95d458e545764278be0afc2074e02bd",
+      "competencies": [
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "OAuth2 & JWT"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-paypal-R0139037-1",
+      "title": "Senior Software Engineer - Fullstack",
+      "level": "Senior",
+      "location": "Bengaluru, Chennai, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://wd1.myworkdaysite.com/recruiting/paypal/jobs/job/Bangalore-Karnataka-India/Senior-Software-Engineer---Fullstack_R0139037-1",
+      "firstSeen": "2026-12-27T05:50:24.234Z",
+      "contentHash": "21ad041e90659f3ea5adc7ead955750087510756b3e47fcef8ca100bb14f94df",
+      "competencies": [
+        "java",
+        "python",
+        "nodejs",
+        "react",
+        "aws",
+        "databases",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "OAuth2 & JWT",
+        "Feature Engineering",
+        "Java",
+        "Spring Boot",
+        "Node.js",
+        "React",
+        "Python"
+      ],
+      "preferredSkills": [
+        "Linux",
+        "System Design",
+        "Django",
+        "Flask",
+        "Data Structures",
+        "Algorithms",
+        "Object-Oriented Design",
+        "Distributed Systems",
+        "REST APIs",
+        "SQL"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-paypal-R0139151",
+      "title": "Staff Machine Learning Engineer, Fraud (Crypto & Debit Card)",
+      "level": "Staff",
+      "location": "Bengaluru, Chennai, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://wd1.myworkdaysite.com/recruiting/paypal/jobs/job/Bangalore-Karnataka-India/Staff-Machine-Learning-Engineer--Fraud--Crypto---Debit-Card-_R0139151",
+      "firstSeen": "2026-12-27T05:50:24.234Z",
+      "contentHash": "6bbed03603e4b2c01b042429c3b618f0b14a49ca69ab281a5221fc6c9969cdd9",
+      "competencies": [
+        "aws",
+        "ml",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "OAuth2 & JWT",
+        "Algorithms",
+        "TensorFlow",
+        "PyTorch",
+        "Scikit-Learn",
+        "AWS",
+        "Azure",
+        "GCP"
+      ],
+      "preferredSkills": [
+        "Deep Learning"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "degree": "PhD",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-paypal-R0139212-1",
+      "title": "Sr Data Scientist",
+      "level": "Senior",
+      "location": "Bengaluru, Chennai, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://wd1.myworkdaysite.com/recruiting/paypal/jobs/job/Bangalore-Karnataka-India/Sr-Data-Scientist_R0139212-1",
+      "firstSeen": "2026-12-27T05:50:24.234Z",
+      "contentHash": "8d99a09bca20af44e4fabf7d2897c3b66222ccaae4b4e5fa02813f4159b95805",
+      "competencies": [
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "OAuth2 & JWT",
+        "Algorithms"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-paypal-R0139038",
+      "title": "Staff Software Engineer",
+      "level": "Staff",
+      "location": "Bengaluru, Chennai, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://wd1.myworkdaysite.com/recruiting/paypal/jobs/job/Bangalore-Karnataka-India/Staff-Software-Engineer_R0139038",
+      "firstSeen": "2026-12-27T05:50:24.234Z",
+      "contentHash": "9ea2e9ae544a73c072b6e18d6aa38f1bdcb83496ff02752d634d29211bb555c5",
+      "competencies": [
+        "java",
+        "python",
+        "nodejs",
+        "react",
+        "aws",
+        "databases",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "OAuth2 & JWT",
+        "Java",
+        "Spring Boot",
+        "Node.js",
+        "React",
+        "Python"
+      ],
+      "preferredSkills": [
+        "Feature Engineering",
+        "Distributed Systems",
+        "Linux",
+        "System Design",
+        "CI/CD Pipelines",
+        "REST APIs",
+        "Django",
+        "Flask",
+        "Object-Oriented Design",
+        "Data Structures"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-paypal-R0139422",
+      "title": "Manager, Quantitative Analytics",
+      "level": "Engineering Manager",
+      "location": "Bengaluru, Chennai, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://wd1.myworkdaysite.com/recruiting/paypal/jobs/job/Chennai-Tamil-Nadu-India/Manager--Quantitative-Analytics_R0139422",
+      "firstSeen": "2026-12-27T05:50:24.234Z",
+      "contentHash": "01e77040276f0b13d9f9f91dfaa12a8c7a2a08cad15b5a441de2079eb1f361f2",
+      "competencies": [
+        "python",
+        "aws",
+        "ml",
+        "databases",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "OAuth2 & JWT",
+        "ETL Pipelines",
+        "SQL",
+        "Python",
+        "Machine Learning"
+      ],
+      "preferredSkills": [
+        "Statistical Analysis & A/B Testing",
+        "Data Structures",
+        "Grafana",
+        "GCP"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-paypal-R0139494-1",
+      "title": "Software Engineer, iOS",
+      "level": "Entry / Fresher",
+      "location": "Bengaluru, Chennai, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://wd1.myworkdaysite.com/recruiting/paypal/jobs/job/Bangalore-Karnataka-India/Software-Engineer--iOS_R0139494-1",
+      "firstSeen": "2026-12-27T05:50:24.234Z",
+      "contentHash": "c17fe07b1dcb4f8017953d0387010dbb5d01ce197063847d4e184b498784334d",
+      "competencies": [
+        "devops",
+        "security",
+        "swift",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "iOS Development",
+        "OAuth2 & JWT"
+      ],
+      "preferredSkills": [
+        "Swift",
+        "GraphQL",
+        "CI/CD Pipelines",
+        "GraphQL Clients",
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {
+        "yearsMin": 1,
+        "employment": "Full time"
+      }
+    }
+  ]
 }

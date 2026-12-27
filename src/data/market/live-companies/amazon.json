@@ -7,10 +7,11 @@
   "sector": "E-commerce / Cloud",
   "headquarters": "Seattle, WA",
   "website": "https://amazon.jobs/en/job_categories/software-development",
-  "lastSyncedAt": "2026-12-26T05:57:24.847Z",
+  "lastSyncedAt": "2026-12-27T05:50:24.234Z",
   "liveRoleCount": 80,
-  "boardRoleCount": 632,
+  "boardRoleCount": 630,
   "noSkillIds": [
+    "amzn-10637640",
     "amzn-10636423",
     "amzn-10637188",
     "amzn-10632566",
@@ -1182,28 +1183,6 @@
       ],
       "facts": {
         "yearsMin": 1,
-        "employment": "full-time"
-      }
-    },
-    {
-      "id": "amzn-10630623",
-      "title": "Device Associate, Alexa AI, Alexa ADE DA team",
-      "level": "Entry / Fresher",
-      "location": "Chennai, India",
-      "workplaceType": "unspecified",
-      "department": "Operations, IT, & Support Engineering",
-      "sourceUrl": "https://www.amazon.jobs/en/jobs/10630623/device-associate-alexa-ai-alexa-ade-da-team",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "b36077e72f94bbd78ae213b7dedc9e349168be9ca047e59285a4b3a6f7d0e65e",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "Site Reliability Engineering"
-      ],
-      "facts": {
-        "degree": "Bachelor’s degree",
         "employment": "full-time"
       }
     },
@@ -2550,6 +2529,35 @@
         "Technical Leadership & Mentorship"
       ],
       "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10567650",
+      "title": "Software Development Engineer II, Infrastructure Supply Chain Automation, Infrastructure Supply Chain Automation",
+      "level": "Mid-Level",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Software Development",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10567650/software-development-engineer-ii-infrastructure-supply-chain-automation-infrastructure-supply-chain-automation",
+      "firstSeen": "2026-12-27T05:50:24.234Z",
+      "contentHash": "890d8ea7fda00da3b548c0a032584f12697da90fd394febbf1fba05935bf59b7",
+      "competencies": [
+        "aws",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS",
+        "Serverless",
+        "Feature Engineering",
+        "Data Structures",
+        "Algorithms",
+        "Object-Oriented Design",
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {
+        "yearsMin": 2,
         "degree": "Bachelor’s degree",
         "employment": "full-time"
       }
