@@ -18,7 +18,7 @@ parameters the engine uses.
 
 | Folder | Contents |
 |---|---|
-| [`ats/`](ats/), [`ats-engine/`](ats-engine/), [`scoring/`](scoring/) | Evidence engine, scoring construct and validity notes (written for V5; V6 behaviour is in `src/features/ats/v6/` and `/methodology`) |
+| [`ats/`](ats/), [`ats-engine/`](ats-engine/), [`scoring/`](scoring/) | Evidence engine, scoring construct and validity notes (written for the older rules; hireflow@2027, the current ones, are on `/methodology` and in `src/features/ats/v6/`) |
 | [`parsing/`](parsing/), [`skills/`](skills/), [`matching/`](matching/) | Resume parsing and skill-matching baselines |
 | [`pathways/`](pathways/) | Offer calculator rules: ledger and fetch log. The campus programs described in the older files were removed on 23 Dec 2026 |
 | [`companies-100/`](companies-100/), [`careers/`](careers/) | Company catalogue research and build logs |

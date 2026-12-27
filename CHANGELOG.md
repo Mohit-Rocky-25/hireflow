@@ -5,6 +5,31 @@ All notable changes to the **HireFlow** platform are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+From 27 December 2026 the product has one public version name, **hireflow@2027**, on every page, report and download.
+Internal model numbers stay in code and saved data only.
+
+---
+
+## hireflow@2027 - 2026-12-27
+
+### Changed
+- **One version name.** Internal numbers no longer show on any page, report or download. Results saved before the current rules are marked as such.
+- **How scoring works** describes only the current rules, including the limit on skills that are only listed, when there is no score and what AI does. The older rules and their live demo were removed from the page.
+- **TalentLens downloads** are now the same report as the resume checker's. The older one showed market-fit and readiness figures that disagreed with the score on screen.
+- **TalentLens results** show the current grade instead of the older label beside it, and "Why this score" no longer opens the older breakdown.
+- **Corrected text:** AI reading has no off switch, AI also suggests rewrites, a college name never adds to a score, and employer type does not change it.
+- **Computer science jobs:** a skill counts only when the resume names it. "Worked on ..." lines earn partial credit, and problems solved on practice sites count as listed.
+- A tech job that names no skill or only one is "Not scored", with the reason.
+
+### Added
+- AI rewrites for weak lines, checked word by word so that nothing is added to them.
+- "Report an error" on company pages and scan results opens an email to HireFlow.
+
+### Fixed
+- Skills missing from a resume were left out of the score when their line also asked for years of experience.
+- Job text after an empty pay field, and duties written as one paragraph, are read.
+- "Salesforce Apex" asks for both Salesforce and Apex.
+
 ---
 
 ## [4.1.1] - 2026-12-24

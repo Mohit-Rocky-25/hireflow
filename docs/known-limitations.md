@@ -1,15 +1,16 @@
 # Known limitations
 
-What HireFlow does not do, or does only within limits. Reviewed on 24 December 2026.
+What HireFlow does not do, or does only within limits. Reviewed on 27 December 2026.
 
 ## Scoring
 
 - **Not an employer's ATS.** The Fit score measures how clearly a resume shows what a job post asks for. It does not
   reproduce Workday, Greenhouse, Lever or any other system, and it does not predict interviews or offers.
-- **Provisional model.** The V6 parameters (`src/features/ats/v6/params.ts`, `calibrated: false`) are starting values. They
+- **Provisional values.** The scoring values of hireflow@2027 (`src/features/ats/v6/params.ts`, `calibrated: false`) are starting values. They
   have not yet been calibrated against decisions by human screeners.
 - **Uneven skill coverage.** Software and IT roles are covered best. When the engine cannot read enough of a post or resume
-  to score it fairly, the report says "Not scored" and gives the reason instead of a low number.
+  to score it fairly, the report says "Not scored" and gives the reason instead of a low number. The same goes for a tech job that names
+  no skill or only one.
 - **Text only.** The engine judges what the resume says. It cannot confirm that a claim is true.
 
 ## Reading resumes
@@ -22,10 +23,10 @@ What HireFlow does not do, or does only within limits. Reviewed on 24 December 2
 ## AI reading
 
 - **Limited capacity.** It runs on free tiers with daily limits per account and for the whole site. When no provider can
-  answer, the scan uses the rule engine alone and the report says so.
+  answer, the check stops and the person chooses: try again, or run on the rules alone, which the report then says.
 - **Redacted text leaves the device.** Names, emails, phone numbers and links are removed first, but the rest of the resume
-  text is sent to the AI provider. Some free tiers may use requests to improve their products. People can switch AI
-  reading off. See [`AI_PIPELINE.md`](AI_PIPELINE.md).
+  text is sent to the AI provider. Some free tiers may use requests to improve their products. Every ATS Roaster check is read by AI;
+  TalentLens only when asked. See [`AI_PIPELINE.md`](AI_PIPELINE.md).
 
 ## Accounts and storage
 
