@@ -9259,7 +9259,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "gradient": "from-cyan-600 to-blue-700",
     "dataStatus": "live_verified",
     "sourceUrl": "https://www.nagarro.com",
-    "openRoles": 32,
+    "openRoles": 31,
     "depth": "deep",
     "roles": [
       {
@@ -9385,25 +9385,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "requiredQualifications": [
           "5+ years of relevant experience",
           "Hands-on with JavaScript, Angular, Integration Testing, Root Cause Analysis & Debugging and Cross-Functional Collaboration"
-        ]
-      },
-      {
-        "title": "Associate Principal Engineer, AI Architect",
-        "level": "Lead / Staff",
-        "experienceLevel": "9+ years",
-        "desc": "Associate Principal Engineer, AI Architect at Nagarro, Engineering (remote, open to India). The posting centres on Python, Microservices, FastAPI and Node.js, plus 11 more skills. It asks for 9+ years of experience.",
-        "location": "Remote, India",
-        "competencies": [
-          "python",
-          "nodejs",
-          "react",
-          "aws",
-          "ml",
-          "devops"
-        ],
-        "requiredQualifications": [
-          "9+ years of relevant experience",
-          "Hands-on with Python, Microservices, FastAPI, Node.js, Deep Learning and Generative AI"
         ]
       },
       {
@@ -53402,798 +53383,108 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         ]
       },
       {
-        "title": "Sr. Engineer, Automation 4B",
-        "level": "Senior",
-        "experienceLevel": "Senior",
-        "desc": "Sr. Engineer, Automation 4B at Genpact (Gurugram, India). The posting centres on Snowflake, Grafana, Root Cause Analysis & Debugging and Jira, plus 2 more skills. It asks for a bachelor's or master's degree.",
+        "title": "Data Analyst 5B",
+        "level": "Entry / Fresher",
+        "experienceLevel": "1–3 years",
+        "desc": "Data Analyst 5B at Genpact (Noida, India). The posting centres on Apache Spark, SQL and Computer Science Fundamentals. It asks for 1–3 years of experience and a bachelor's or master's degree.",
         "compensation": "₹3.5-12 LPA",
-        "location": "Gurugram, India",
-        "competencies": [
-          "devops",
-          "databases",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with Snowflake, Grafana, Root Cause Analysis & Debugging, Jira, Jira & Agile and Computer Science Fundamentals"
-        ]
-      },
-      {
-        "title": "Sr. Analyst, Domain Analytics, SCM 4A",
-        "level": "Senior",
-        "experienceLevel": "Senior",
-        "desc": "Sr. Analyst, Domain Analytics, SCM 4A at Genpact (hybrid, Bengaluru, India). The posting centres on C++ and Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Bengaluru, India",
-        "competencies": [
-          "systemdesign",
-          "dsa"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with C++ and Computer Science Fundamentals"
-        ]
-      },
-      {
-        "title": "Sr. Engineer, Application Development 4B",
-        "level": "Senior",
-        "experienceLevel": "Senior",
-        "desc": "Sr. Engineer, Application Development 4B at Genpact (hybrid, Pune, India). The posting centres on Java, AWS, SQL and Python, plus 2 more skills. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Pune, India",
-        "competencies": [
-          "java",
-          "python",
-          "aws",
-          "databases",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with Java, AWS, SQL, Python, Technical Leadership & Mentorship and Computer Science Fundamentals"
-        ]
-      },
-      {
-        "title": "Sr. Engineer, Testing & QA 4B",
-        "level": "Senior",
-        "experienceLevel": "Senior",
-        "desc": "Sr. Engineer, Testing & QA 4B at Genpact (hybrid, Hyderabad, India). The posting centres on Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Hyderabad, India",
-        "competencies": [
-          "systemdesign",
-          "dsa"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with Computer Science Fundamentals"
-        ]
-      },
-      {
-        "title": "Sr. Engineer, Testing & QA 4B",
-        "level": "Senior",
-        "experienceLevel": "Senior",
-        "desc": "Sr. Engineer, Testing & QA 4B at Genpact (hybrid, Mumbai, India). The posting centres on Integration Testing and Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Mumbai, India",
-        "competencies": [
-          "systemdesign",
-          "dsa"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with Integration Testing and Computer Science Fundamentals"
-        ]
-      },
-      {
-        "title": "Sr. Engineer, Automation 4B",
-        "level": "Senior",
-        "experienceLevel": "Senior",
-        "desc": "Sr. Engineer, Automation 4B at Genpact (hybrid, Hyderabad, India). The posting centres on SQL and Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Hyderabad, India",
+        "location": "Noida, India",
         "competencies": [
           "databases",
           "systemdesign"
         ],
         "requiredQualifications": [
+          "1–3 years of relevant experience",
           "Bachelor’s or Master’s degree",
-          "Hands-on with SQL and Computer Science Fundamentals"
+          "Hands-on with Apache Spark, SQL and Computer Science Fundamentals"
         ]
       },
       {
-        "title": "Sr. Architect, SAP 3",
-        "level": "Lead / Staff",
-        "experienceLevel": "Lead / Staff",
-        "desc": "Sr. Architect, SAP 3 at Genpact (hybrid, Hyderabad, India). The posting centres on Security Compliance, Jira & Agile and Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Hyderabad, India",
-        "competencies": [
-          "security",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with Security Compliance, Jira & Agile and Computer Science Fundamentals"
-        ]
-      },
-      {
-        "title": "Sr. Architect, SAP 3",
-        "level": "Lead / Staff",
-        "experienceLevel": "Lead / Staff",
-        "desc": "Sr. Architect, SAP 3 at Genpact (hybrid, Hyderabad, India). The posting centres on Security Compliance, Jira & Agile and Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Hyderabad, India",
-        "competencies": [
-          "security",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with Security Compliance, Jira & Agile and Computer Science Fundamentals"
-        ]
-      },
-      {
-        "title": "Lead Data Engineer 4C",
-        "level": "Lead / Staff",
-        "experienceLevel": "Lead / Staff",
-        "desc": "Lead Data Engineer 4C at Genpact (remote, open to India). The posting centres on Snowflake, Grafana, Azure and Python, plus 11 more skills. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Bengaluru, India",
-        "competencies": [
-          "python",
-          "aws",
-          "ml",
-          "databases",
-          "devops",
-          "concurrency"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with Snowflake, Grafana, Azure, Python, Natural Language Processing and SQL",
-          "Nice to have: Generative AI"
-        ]
-      },
-      {
-        "title": "Sr. AI Engineer 4B",
-        "level": "Senior",
-        "experienceLevel": "Senior",
-        "desc": "Sr. AI Engineer 4B at Genpact (hybrid, Noida, India). The posting centres on Machine Learning, System Design, Feature Engineering and Statistical Analysis & A/B Testing, plus 9 more skills. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Noida, India",
-        "competencies": [
-          "python",
-          "aws",
-          "ml",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with Machine Learning, System Design, Feature Engineering, Statistical Analysis & A/B Testing, Generative AI and Python"
-        ]
-      },
-      {
-        "title": "Databricks Infrastructure Solution Architect 4D",
-        "level": "Lead / Staff",
-        "experienceLevel": "Lead / Staff",
-        "desc": "Databricks Infrastructure Solution Architect 4D at Genpact (hybrid, Hyderabad, India). The posting centres on AWS, Azure, GCP and Serverless, plus 11 more skills. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Hyderabad, India",
-        "competencies": [
-          "python",
-          "aws",
-          "databases",
-          "devops",
-          "security",
-          "concurrency"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with AWS, Azure, GCP, Serverless, System Design and OAuth2 & JWT",
-          "Nice to have: Cloud Architecture"
-        ]
-      },
-      {
-        "title": "Tech Lead, Application Support 4C",
-        "level": "Lead / Staff",
-        "experienceLevel": "Lead / Staff",
-        "desc": "Tech Lead, Application Support 4C at Genpact (hybrid, Noida, India). The posting centres on AWS, Kubernetes, Cloud Architecture and Shell Scripting, plus 2 more skills. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Noida, India",
-        "competencies": [
-          "aws",
-          "kubernetes",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with AWS, Kubernetes, Cloud Architecture, Shell Scripting, Technical Leadership & Mentorship and Computer Science Fundamentals"
-        ]
-      },
-      {
-        "title": "Sr. Engineer, Application Support 4B",
-        "level": "Senior",
-        "experienceLevel": "Senior",
-        "desc": "Sr. Engineer, Application Support 4B at Genpact (hybrid, Noida, India). The posting centres on AWS, Kubernetes, Cloud Architecture and Shell Scripting, plus 2 more skills. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Noida, India",
-        "competencies": [
-          "aws",
-          "kubernetes",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with AWS, Kubernetes, Cloud Architecture, Shell Scripting, Root Cause Analysis & Debugging and Computer Science Fundamentals"
-        ]
-      },
-      {
-        "title": "Sr. Engineer, Application Support 4B",
-        "level": "Senior",
-        "experienceLevel": "Senior",
-        "desc": "Sr. Engineer, Application Support 4B at Genpact (hybrid, Noida, India). The posting centres on AWS, Kubernetes, Cloud Architecture and Release Management, plus 3 more skills. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Noida, India",
-        "competencies": [
-          "aws",
-          "kubernetes",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with AWS, Kubernetes, Cloud Architecture, Release Management, Shell Scripting and Root Cause Analysis & Debugging"
-        ]
-      },
-      {
-        "title": "Sr. Engineer, Application Support 4B",
-        "level": "Senior",
-        "experienceLevel": "Senior",
-        "desc": "Sr. Engineer, Application Support 4B at Genpact (hybrid, Noida, India). The posting centres on AWS, Kubernetes, Cloud Architecture and Root Cause Analysis & Debugging, plus 1 more skill. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Noida, India",
-        "competencies": [
-          "aws",
-          "kubernetes",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with AWS, Kubernetes, Cloud Architecture, Root Cause Analysis & Debugging and Computer Science Fundamentals"
-        ]
-      },
-      {
-        "title": "Engineer, Application Support 4A",
+        "title": "Leader, Cybersecurity",
         "level": "Unspecified",
         "experienceLevel": "Unspecified",
-        "desc": "Engineer, Application Support 4A at Genpact (hybrid, Noida, India). The posting centres on Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Noida, India",
-        "competencies": [
-          "systemdesign",
-          "dsa"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with Computer Science Fundamentals"
-        ]
-      },
-      {
-        "title": "Engineer, Application Support 4A",
-        "level": "Unspecified",
-        "experienceLevel": "Unspecified",
-        "desc": "Engineer, Application Support 4A at Genpact (hybrid, Noida, India). The posting centres on Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Noida, India",
-        "competencies": [
-          "systemdesign",
-          "dsa"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with Computer Science Fundamentals"
-        ]
-      },
-      {
-        "title": "Engineer, Application Support 4A",
-        "level": "Unspecified",
-        "experienceLevel": "Unspecified",
-        "desc": "Engineer, Application Support 4A at Genpact (hybrid, Noida, India). The posting centres on Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Noida, India",
-        "competencies": [
-          "systemdesign",
-          "dsa"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with Computer Science Fundamentals"
-        ]
-      },
-      {
-        "title": "Engineer, Application Support 4A",
-        "level": "Unspecified",
-        "experienceLevel": "Unspecified",
-        "desc": "Engineer, Application Support 4A at Genpact (hybrid, Noida, India). The posting centres on Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Noida, India",
-        "competencies": [
-          "systemdesign",
-          "dsa"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with Computer Science Fundamentals"
-        ]
-      },
-      {
-        "title": "Full stack Tech Lead 4C",
-        "level": "Lead / Staff",
-        "experienceLevel": "Lead / Staff",
-        "desc": "Full stack Tech Lead 4C at Genpact (hybrid, Noida, India). The posting centres on System Design, Object-Oriented Design, CI/CD Pipelines and Java, plus 9 more skills. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Noida, India",
-        "competencies": [
-          "java",
-          "nodejs",
-          "react",
-          "typescript",
-          "devops",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with System Design, Object-Oriented Design, CI/CD Pipelines, Java, JavaScript and Spring Boot"
-        ]
-      },
-      {
-        "title": "Sr. Engineer, Application Development 4B",
-        "level": "Senior",
-        "experienceLevel": "Senior",
-        "desc": "Sr. Engineer, Application Development 4B at Genpact (hybrid, Noida, India). The posting centres on Java, SQL, SQL Server and Technical Leadership & Mentorship, plus 1 more skill. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Noida, India",
-        "competencies": [
-          "java",
-          "databases",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with Java, SQL, SQL Server, Technical Leadership & Mentorship and Computer Science Fundamentals"
-        ]
-      },
-      {
-        "title": "Sr. Engineer, Automation 4B",
-        "level": "Senior",
-        "experienceLevel": "Senior",
-        "desc": "Sr. Engineer, Automation 4B at Genpact (hybrid, Noida, India). The posting centres on Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Noida, India",
-        "competencies": [
-          "systemdesign",
-          "dsa"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with Computer Science Fundamentals"
-        ]
-      },
-      {
-        "title": "Sr. Engineer, Automation 4B",
-        "level": "Senior",
-        "experienceLevel": "Senior",
-        "desc": "Sr. Engineer, Automation 4B at Genpact (hybrid, Noida, India). The posting centres on Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Noida, India",
-        "competencies": [
-          "systemdesign",
-          "dsa"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with Computer Science Fundamentals"
-        ]
-      },
-      {
-        "title": "Sr. Technical Architect 3",
-        "level": "Lead / Staff",
-        "experienceLevel": "Lead / Staff",
-        "desc": "Sr. Technical Architect 3 at Genpact (hybrid, Gurugram, India). The posting centres on Java, Python, Azure and Microservices, plus 11 more skills. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Gurugram, India",
-        "competencies": [
-          "java",
-          "python",
-          "aws",
-          "kubernetes",
-          "ml",
-          "databases"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with Java, Python, Azure, Microservices, System Design and Machine Learning",
-          "Nice to have: Kafka, RabbitMQ, MLOps and PostgreSQL"
-        ]
-      },
-      {
-        "title": "DNU Sr. Developer - Application Development N 4B",
-        "level": "Senior",
-        "experienceLevel": "Senior",
-        "desc": "DNU Sr. Developer - Application Development N 4B at Genpact (hybrid, Pune, India). The posting centres on Azure, Java, AWS and SQL, plus 3 more skills. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Pune, India",
-        "competencies": [
-          "java",
-          "python",
-          "aws",
-          "databases",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with Azure, Java, AWS, SQL, Python and Technical Leadership & Mentorship"
-        ]
-      },
-      {
-        "title": "Sr. Developer, SAP 4B",
-        "level": "Senior",
-        "experienceLevel": "Senior",
-        "desc": "Sr. Developer, SAP 4B at Genpact (hybrid, Hyderabad, India). The posting centres on Grafana, Integration Testing, Jenkins and GitHub Actions, plus 2 more skills. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Hyderabad, India",
-        "competencies": [
-          "devops",
-          "security",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with Grafana, Integration Testing, Jenkins, GitHub Actions, Zero Trust Security and Computer Science Fundamentals"
-        ]
-      },
-      {
-        "title": "Specialist, Domain Analytics, SCM 4B",
-        "level": "Unspecified",
-        "experienceLevel": "Unspecified",
-        "desc": "Specialist, Domain Analytics, SCM 4B at Genpact (hybrid, Bengaluru, India). The posting centres on Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Bengaluru, India",
-        "competencies": [
-          "systemdesign",
-          "dsa"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with Computer Science Fundamentals"
-        ]
-      },
-      {
-        "title": "Sr. Manager - Security Engineering and Architecture 4D",
-        "level": "Manager",
-        "experienceLevel": "Manager",
-        "desc": "Sr. Manager - Security Engineering and Architecture 4D at Genpact (hybrid, Bengaluru, India). The posting centres on Cybersecurity, Web Security & OWASP, AWS and Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Bengaluru, India",
-        "competencies": [
-          "aws",
-          "security",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with Cybersecurity, Web Security & OWASP, AWS and Computer Science Fundamentals"
-        ]
-      },
-      {
-        "title": "Tech Lead, Application Development 4C",
-        "level": "Lead / Staff",
-        "experienceLevel": "Lead / Staff",
-        "desc": "Tech Lead, Application Development 4C at Genpact (hybrid, Mumbai, India). The posting centres on Java, Spring Boot, Microservices and REST APIs, plus 10 more skills. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Mumbai, India",
-        "competencies": [
-          "java",
-          "react",
-          "typescript",
-          "devops",
-          "security",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with Java, Spring Boot, Microservices, REST APIs, OAuth2 & JWT and Object-Oriented Design"
-        ]
-      },
-      {
-        "title": "Tech Lead, Application Development 4C",
-        "level": "Lead / Staff",
-        "experienceLevel": "Lead / Staff",
-        "desc": "Tech Lead, Application Development 4C at Genpact (hybrid, Mumbai, India). The posting centres on Java, Spring Boot, Microservices and REST APIs, plus 10 more skills. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Mumbai, India",
-        "competencies": [
-          "java",
-          "react",
-          "typescript",
-          "devops",
-          "security",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with Java, Spring Boot, Microservices, REST APIs, OAuth2 & JWT and Object-Oriented Design"
-        ]
-      },
-      {
-        "title": "Architect, Automation 4D",
-        "level": "Lead / Staff",
-        "experienceLevel": "Lead / Staff",
-        "desc": "Architect, Automation 4D at Genpact (Hyderabad, India). The posting centres on SQL and Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Hyderabad, India",
-        "competencies": [
-          "databases",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with SQL and Computer Science Fundamentals"
-        ]
-      },
-      {
-        "title": "Sr. Data Engineer 4B",
-        "level": "Senior",
-        "experienceLevel": "Senior",
-        "desc": "Sr. Data Engineer 4B at Genpact (hybrid, Hyderabad, India). The posting centres on ETL Pipelines, CI/CD Pipelines, Prometheus and Grafana, plus 5 more skills. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Hyderabad, India",
-        "competencies": [
-          "python",
-          "aws",
-          "devops",
-          "databases",
-          "concurrency",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with ETL Pipelines, CI/CD Pipelines, Prometheus, Grafana, Azure and Apache Spark"
-        ]
-      },
-      {
-        "title": "Architect, ServiceNow 4D",
-        "level": "Lead / Staff",
-        "experienceLevel": "Lead / Staff",
-        "desc": "Architect, ServiceNow 4D at Genpact (hybrid, Bengaluru, India). The posting centres on Computer Science Fundamentals and Root Cause Analysis & Debugging. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Bengaluru, India",
-        "competencies": [
-          "systemdesign",
-          "dsa"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with Computer Science Fundamentals and Root Cause Analysis & Debugging"
-        ]
-      },
-      {
-        "title": "Sr. Engineer, Application Support 4B",
-        "level": "Senior",
-        "experienceLevel": "Senior",
-        "desc": "Sr. Engineer, Application Support 4B at Genpact (Gurugram, India). The posting centres on AWS, Kubernetes, Cloud Architecture and Root Cause Analysis & Debugging, plus 1 more skill. It asks for a bachelor's or master's degree.",
+        "desc": "Leader, Cybersecurity at Genpact (hybrid, Gurugram, India). The posting centres on Cybersecurity, MLOps, Ansible and Site Reliability Engineering, plus 5 more skills. It asks for a bachelor's or master's degree.",
         "compensation": "₹3.5-12 LPA",
         "location": "Gurugram, India",
         "competencies": [
           "aws",
-          "kubernetes",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with AWS, Kubernetes, Cloud Architecture, Root Cause Analysis & Debugging and Computer Science Fundamentals"
-        ]
-      },
-      {
-        "title": "Sr. Tech Lead, Application Development 4D",
-        "level": "Lead / Staff",
-        "experienceLevel": "Lead / Staff",
-        "desc": "Sr. Tech Lead, Application Development 4D at Genpact (hybrid, Mumbai, India). The posting centres on Java, Generative AI, SQL and SQL Server, plus 3 more skills. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Mumbai, India",
-        "competencies": [
-          "java",
           "ml",
-          "databases",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with Java, Generative AI, SQL, SQL Server, MySQL and Technical Leadership & Mentorship"
-        ]
-      },
-      {
-        "title": "Tech Lead, Application Development 4C",
-        "level": "Lead / Staff",
-        "experienceLevel": "Lead / Staff",
-        "desc": "Tech Lead, Application Development 4C at Genpact (hybrid, Bengaluru, India). The posting centres on Java, Technical Leadership & Mentorship and Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Bengaluru, India",
-        "competencies": [
-          "java",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with Java, Technical Leadership & Mentorship and Computer Science Fundamentals"
-        ]
-      },
-      {
-        "title": "Sr. Engineer, Cybersecurity 4B",
-        "level": "Senior",
-        "experienceLevel": "Senior",
-        "desc": "Sr. Engineer, Cybersecurity 4B at Genpact (hybrid, Hyderabad, India). The posting centres on Cybersecurity, OAuth2 & JWT, Ansible and ETL Pipelines, plus 4 more skills. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Hyderabad, India",
-        "competencies": [
-          "aws",
           "devops",
           "security",
           "systemdesign"
         ],
         "requiredQualifications": [
           "Bachelor’s or Master’s degree",
-          "Hands-on with Cybersecurity, OAuth2 & JWT, Ansible, ETL Pipelines, Site Reliability Engineering and Azure"
+          "Hands-on with Cybersecurity, MLOps, Ansible, Site Reliability Engineering, Machine Learning and Generative AI"
         ]
       },
       {
-        "title": "Sr. Manager - Projects and Engineering 4D",
-        "level": "Manager",
-        "experienceLevel": "Manager",
-        "desc": "Sr. Manager - Projects and Engineering 4D at Genpact (hybrid, Hyderabad, India). The posting centres on Ansible and Security Compliance. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Hyderabad, India",
-        "competencies": [
-          "devops",
-          "security",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with Ansible and Security Compliance"
-        ]
-      },
-      {
-        "title": "Delivery Manager, Data Engineering 4D",
-        "level": "Manager",
-        "experienceLevel": "Manager",
-        "desc": "Delivery Manager, Data Engineering 4D at Genpact (hybrid, Bengaluru, India). The posting centres on Release Management, AWS, Azure and Site Reliability Engineering, plus 5 more skills. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Bengaluru, India",
-        "competencies": [
-          "aws",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with Release Management, AWS, Azure, Site Reliability Engineering, Jira & Agile and Computer Science Fundamentals"
-        ]
-      },
-      {
-        "title": "Sr. CloudOps Engineer 4B",
-        "level": "Senior",
-        "experienceLevel": "Senior",
-        "desc": "Sr. CloudOps Engineer 4B at Genpact (hybrid, Hyderabad, India). The posting centres on Docker, Grafana, Kubernetes and Azure, plus 2 more skills. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Hyderabad, India",
-        "competencies": [
-          "aws",
-          "kubernetes",
-          "devops",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with Docker, Grafana, Kubernetes, Azure, Root Cause Analysis & Debugging and Computer Science Fundamentals"
-        ]
-      },
-      {
-        "title": "Lead CloudOps Engineer 4C",
-        "level": "Lead / Staff",
-        "experienceLevel": "Lead / Staff",
-        "desc": "Lead CloudOps Engineer 4C at Genpact (hybrid, Hyderabad, India). The posting centres on AWS, Azure, Linux and Terraform, plus 6 more skills. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Hyderabad, India",
-        "competencies": [
-          "aws",
-          "devops",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with AWS, Azure, Linux, Terraform, CI/CD Pipelines and Scalable Logging & Monitoring"
-        ]
-      },
-      {
-        "title": "Delivery Manager, Data Engineering 4D",
-        "level": "Manager",
-        "experienceLevel": "Manager",
-        "desc": "Delivery Manager, Data Engineering 4D at Genpact (hybrid, Bengaluru, India). The posting centres on Release Management, AWS, Azure and Site Reliability Engineering, plus 5 more skills. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Bengaluru, India",
-        "competencies": [
-          "aws",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with Release Management, AWS, Azure, Site Reliability Engineering, Jira & Agile and Computer Science Fundamentals"
-        ]
-      },
-      {
-        "title": "Sr. Engineer, Service Desk 4B",
-        "level": "Senior",
-        "experienceLevel": "Senior",
-        "desc": "Sr. Engineer, Service Desk 4B at Genpact (hybrid, Hyderabad, India). The posting centres on Site Reliability Engineering, GraphQL, Root Cause Analysis & Debugging and Jira, plus 1 more skill. It asks for a bachelor's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Hyderabad, India",
-        "competencies": [
-          "systemdesign",
-          "dsa"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s degree",
-          "Hands-on with Site Reliability Engineering, GraphQL, Root Cause Analysis & Debugging, Jira and Cross-Functional Collaboration"
-        ]
-      },
-      {
-        "title": "Engineer, Cloud & Infra Services 4A",
+        "title": "Analyst, Domain Analytics, Claims & Underwriting 5B",
         "level": "Unspecified",
         "experienceLevel": "Unspecified",
-        "desc": "Engineer, Cloud & Infra Services 4A at Genpact (hybrid, Hyderabad, India). The posting centres on AWS, Azure, GCP and Cloud Architecture, plus 3 more skills. It asks for a bachelor's degree.",
+        "desc": "Analyst, Domain Analytics, Claims & Underwriting 5B at Genpact (hybrid, Gurugram, India). The posting centres on SQL Server, SQL and Computer Science Fundamentals. It asks for a bachelor's degree.",
         "compensation": "₹3.5-12 LPA",
-        "location": "Hyderabad, India",
+        "location": "Gurugram, India",
         "competencies": [
-          "aws",
-          "kubernetes",
+          "databases",
           "systemdesign"
         ],
         "requiredQualifications": [
           "Bachelor’s degree",
-          "Hands-on with AWS, Azure, GCP, Cloud Architecture, Linux and Kubernetes"
+          "Hands-on with SQL Server, SQL and Computer Science Fundamentals"
         ]
       },
       {
-        "title": "Sr. Engineer, Cybersecurity 4B",
-        "level": "Senior",
-        "experienceLevel": "Senior",
-        "desc": "Sr. Engineer, Cybersecurity 4B at Genpact (hybrid, Hyderabad, India). The posting centres on Cybersecurity, High Availability & Fault Tolerance, Security Compliance and Azure, plus 1 more skill. It asks for a bachelor's or master's degree.",
+        "title": "Specialist, Domain Analytics, Claims & Underwriting 4B",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
+        "desc": "Specialist, Domain Analytics, Claims & Underwriting 4B at Genpact (hybrid, Gurugram, India). The posting centres on SQL, SQL Server and Computer Science Fundamentals. It asks for a bachelor's degree.",
         "compensation": "₹3.5-12 LPA",
-        "location": "Hyderabad, India",
+        "location": "Gurugram, India",
         "competencies": [
-          "aws",
-          "security",
+          "databases",
           "systemdesign"
         ],
         "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with Cybersecurity, High Availability & Fault Tolerance, Security Compliance, Azure and Computer Science Fundamentals"
+          "Bachelor’s degree",
+          "Hands-on with SQL, SQL Server and Computer Science Fundamentals"
         ]
       },
       {
-        "title": "Sr. Developer, Salesforce 4B",
-        "level": "Senior",
-        "experienceLevel": "Senior",
-        "desc": "Sr. Developer, Salesforce 4B at Genpact (hybrid, Noida, India). The posting centres on Grafana, JavaScript and Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
+        "title": "Engineer, Testing & QA 4A",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
+        "desc": "Engineer, Testing & QA 4A at Genpact (hybrid, Bengaluru, India). The posting centres on Python, Java, End-to-End Testing and Object-Oriented Design, plus 8 more skills. It asks for a bachelor's or master's degree.",
         "compensation": "₹3.5-12 LPA",
-        "location": "Noida, India",
+        "location": "Bengaluru, India",
         "competencies": [
-          "typescript",
+          "java",
+          "python",
+          "aws",
           "devops",
           "systemdesign"
         ],
         "requiredQualifications": [
           "Bachelor’s or Master’s degree",
-          "Hands-on with Grafana, JavaScript and Computer Science Fundamentals"
+          "Hands-on with Python, Java, End-to-End Testing, Object-Oriented Design, CI/CD Pipelines and Spring Boot",
+          "Nice to have: GitHub Actions, Jenkins and Azure"
+        ]
+      },
+      {
+        "title": "Data Engineer 4A",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
+        "desc": "Data Engineer 4A at Genpact (hybrid, Hyderabad, India). The posting centres on ETL Pipelines, SQL, Python and Apache Spark, plus 3 more skills. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Hyderabad, India",
+        "competencies": [
+          "python",
+          "databases",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with ETL Pipelines, SQL, Python, Apache Spark, Unit Testing and Data Modeling"
         ]
       },
       {
@@ -54218,223 +53509,70 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         ]
       },
       {
-        "title": "Data Engineer 4A",
+        "title": "Engineer, Cloud & Infra Services 4A",
         "level": "Unspecified",
         "experienceLevel": "Unspecified",
-        "desc": "Data Engineer 4A at Genpact (hybrid, Hyderabad, India). The posting centres on ETL Pipelines, SQL, Python and Apache Spark, plus 3 more skills. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Hyderabad, India",
-        "competencies": [
-          "python",
-          "databases",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with ETL Pipelines, SQL, Python, Apache Spark, Unit Testing and Data Modeling"
-        ]
-      },
-      {
-        "title": "Sr. Data Engineer 4B",
-        "level": "Senior",
-        "experienceLevel": "Senior",
-        "desc": "Sr. Data Engineer 4B at Genpact (hybrid, Hyderabad, India). The posting centres on ETL Pipelines, CI/CD Pipelines, Prometheus and Grafana, plus 3 more skills. It asks for a bachelor's or master's degree.",
+        "desc": "Engineer, Cloud & Infra Services 4A at Genpact (hybrid, Hyderabad, India). The posting centres on AWS, Azure, GCP and Cloud Architecture, plus 3 more skills. It asks for a bachelor's degree.",
         "compensation": "₹3.5-12 LPA",
         "location": "Hyderabad, India",
         "competencies": [
           "aws",
-          "devops",
-          "databases",
+          "kubernetes",
           "systemdesign"
         ],
         "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with ETL Pipelines, CI/CD Pipelines, Prometheus, Grafana, Azure and Apache Spark"
+          "Bachelor’s degree",
+          "Hands-on with AWS, Azure, GCP, Cloud Architecture, Linux and Kubernetes"
         ]
       },
       {
-        "title": "Sr. Data Engineer 4B",
-        "level": "Senior",
-        "experienceLevel": "Senior",
-        "desc": "Sr. Data Engineer 4B at Genpact (hybrid, Hyderabad, India). The posting centres on ETL Pipelines, CI/CD Pipelines, Prometheus and Grafana, plus 3 more skills. It asks for a bachelor's or master's degree.",
+        "title": "Specialist, Domain Analytics, SCM 4B",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
+        "desc": "Specialist, Domain Analytics, SCM 4B at Genpact (hybrid, Bengaluru, India). The posting centres on Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
         "compensation": "₹3.5-12 LPA",
-        "location": "Hyderabad, India",
+        "location": "Bengaluru, India",
         "competencies": [
-          "aws",
-          "devops",
-          "databases",
-          "systemdesign"
+          "systemdesign",
+          "dsa"
         ],
         "requiredQualifications": [
           "Bachelor’s or Master’s degree",
-          "Hands-on with ETL Pipelines, CI/CD Pipelines, Prometheus, Grafana, Azure and Apache Spark"
+          "Hands-on with Computer Science Fundamentals"
         ]
       },
       {
-        "title": "Lead Data Engineer 4C",
-        "level": "Lead / Staff",
-        "experienceLevel": "Lead / Staff",
-        "desc": "Lead Data Engineer 4C at Genpact (hybrid, Noida, India). The posting centres on CI/CD Pipelines, Prometheus, Apache Spark and Azure, plus 3 more skills. It asks for a bachelor's or master's degree.",
+        "title": "Engineer, Application Support 4A",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
+        "desc": "Engineer, Application Support 4A at Genpact (hybrid, Noida, India). The posting centres on Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
         "compensation": "₹3.5-12 LPA",
         "location": "Noida, India",
         "competencies": [
-          "aws",
-          "devops",
-          "databases",
-          "systemdesign"
+          "systemdesign",
+          "dsa"
         ],
         "requiredQualifications": [
           "Bachelor’s or Master’s degree",
-          "Hands-on with CI/CD Pipelines, Prometheus, Apache Spark, Azure, AWS and Technical Leadership & Mentorship"
+          "Hands-on with Computer Science Fundamentals"
         ]
       },
       {
-        "title": "Engineer, Testing & QA 4A",
-        "level": "Unspecified",
-        "experienceLevel": "Unspecified",
-        "desc": "Engineer, Testing & QA 4A at Genpact (hybrid, Bengaluru, India). The posting centres on Python, Java, End-to-End Testing and Object-Oriented Design, plus 8 more skills. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Bengaluru, India",
-        "competencies": [
-          "java",
-          "python",
-          "aws",
-          "devops",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with Python, Java, End-to-End Testing, Object-Oriented Design, CI/CD Pipelines and Spring Boot",
-          "Nice to have: GitHub Actions, Jenkins and Azure"
-        ]
-      },
-      {
-        "title": "Lead Engineer, DevOps 4C",
-        "level": "Lead / Staff",
-        "experienceLevel": "Lead / Staff",
-        "desc": "Lead Engineer, DevOps 4C at Genpact (hybrid, Bengaluru, India). The posting centres on Site Reliability Engineering, CI/CD Pipelines, AWS and Azure, plus 11 more skills. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Bengaluru, India",
-        "competencies": [
-          "java",
-          "python",
-          "aws",
-          "kubernetes",
-          "databases",
-          "devops"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with Site Reliability Engineering, CI/CD Pipelines, AWS, Azure, High Availability & Fault Tolerance and System Design",
-          "Nice to have: Prometheus, Elasticsearch, Scalable Logging & Monitoring, DevSecOps and Microservices"
-        ]
-      },
-      {
-        "title": "Sr. Integration Engineer, Product 4B",
+        "title": "Sr. CloudOps Engineer 4B",
         "level": "Senior",
         "experienceLevel": "Senior",
-        "desc": "Sr. Integration Engineer, Product 4B at Genpact (hybrid, Bengaluru, India). The posting centres on REST APIs, Java, Microservices and Spring Boot, plus 5 more skills. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Bengaluru, India",
-        "competencies": [
-          "java",
-          "python",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with REST APIs, Java, Microservices, Spring Boot, System Design and Integration Testing"
-        ]
-      },
-      {
-        "title": "Architect - Enterprise Application - SAP N 4D",
-        "level": "Lead / Staff",
-        "experienceLevel": "Lead / Staff",
-        "desc": "Architect - Enterprise Application - SAP N 4D at Genpact (Hyderabad, India). The posting centres on OAuth2 & JWT and Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
+        "desc": "Sr. CloudOps Engineer 4B at Genpact (hybrid, Hyderabad, India). The posting centres on Docker, Grafana, Kubernetes and Azure, plus 2 more skills. It asks for a bachelor's or master's degree.",
         "compensation": "₹3.5-12 LPA",
         "location": "Hyderabad, India",
         "competencies": [
-          "security",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with OAuth2 & JWT and Computer Science Fundamentals"
-        ]
-      },
-      {
-        "title": "Sr. Integration Engineer, Product 4B",
-        "level": "Senior",
-        "experienceLevel": "Senior",
-        "desc": "Sr. Integration Engineer, Product 4B at Genpact (hybrid, Bengaluru, India). The posting centres on REST APIs, Java, Microservices and Spring Boot, plus 5 more skills. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Bengaluru, India",
-        "competencies": [
-          "java",
-          "python",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with REST APIs, Java, Microservices, Spring Boot, System Design and Integration Testing"
-        ]
-      },
-      {
-        "title": "Tech Lead, Enterprise Applications 4C",
-        "level": "Lead / Staff",
-        "experienceLevel": "Lead / Staff",
-        "desc": "Tech Lead, Enterprise Applications 4C at Genpact (hybrid, Bengaluru, India). The posting centres on Java, Technical Leadership & Mentorship and Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Bengaluru, India",
-        "competencies": [
-          "java",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with Java, Technical Leadership & Mentorship and Computer Science Fundamentals"
-        ]
-      },
-      {
-        "title": "Sr. AI Engineer 4B",
-        "level": "Senior",
-        "experienceLevel": "Senior",
-        "desc": "Sr. AI Engineer 4B at Genpact (hybrid, Bengaluru, India). The posting centres on Python, Git, CI/CD Pipelines and Object-Oriented Design, plus 11 more skills. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Bengaluru, India",
-        "competencies": [
-          "python",
           "aws",
           "kubernetes",
-          "ml",
-          "databases",
-          "devops"
+          "devops",
+          "systemdesign"
         ],
         "requiredQualifications": [
           "Bachelor’s or Master’s degree",
-          "Hands-on with Python, Git, CI/CD Pipelines, Object-Oriented Design, REST APIs and FastAPI",
-          "Nice to have: AWS, Scalable Logging & Monitoring, Docker and OAuth2 & JWT"
-        ]
-      },
-      {
-        "title": "Tech Lead, Application Development 4C",
-        "level": "Lead / Staff",
-        "experienceLevel": "Lead / Staff",
-        "desc": "Tech Lead, Application Development 4C at Genpact (hybrid, Bengaluru, India). The posting centres on Python, Git, CI/CD Pipelines and Object-Oriented Design, plus 11 more skills. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Bengaluru, India",
-        "competencies": [
-          "java",
-          "python",
-          "aws",
-          "kubernetes",
-          "ml",
-          "databases"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with Python, Git, CI/CD Pipelines, Object-Oriented Design, REST APIs and FastAPI",
-          "Nice to have: AWS, Scalable Logging & Monitoring, Docker and OAuth2 & JWT"
+          "Hands-on with Docker, Grafana, Kubernetes, Azure, Root Cause Analysis & Debugging and Computer Science Fundamentals"
         ]
       },
       {
@@ -54457,52 +53595,61 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         ]
       },
       {
-        "title": "Technical Architect 4D",
-        "level": "Lead / Staff",
-        "experienceLevel": "Lead / Staff",
-        "desc": "Technical Architect 4D at Genpact (hybrid, Bengaluru, India). The posting centres on Python, AWS, Generative AI and REST APIs, plus 11 more skills. It asks for a bachelor's or master's degree.",
+        "title": "Sr. Engineer, Application Support 4B",
+        "level": "Senior",
+        "experienceLevel": "Senior",
+        "desc": "Sr. Engineer, Application Support 4B at Genpact (Gurugram, India). The posting centres on AWS, Kubernetes, Cloud Architecture and Root Cause Analysis & Debugging, plus 1 more skill. It asks for a bachelor's or master's degree.",
         "compensation": "₹3.5-12 LPA",
-        "location": "Bengaluru, India",
+        "location": "Gurugram, India",
         "competencies": [
-          "python",
-          "react",
           "aws",
           "kubernetes",
-          "ml",
-          "security"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with Python, AWS, Generative AI, REST APIs, FastAPI and Flask"
-        ]
-      },
-      {
-        "title": "Tech Lead, Salesforce 4C",
-        "level": "Lead / Staff",
-        "experienceLevel": "Lead / Staff",
-        "desc": "Tech Lead, Salesforce 4C at Genpact (hybrid, Hyderabad, India). The posting centres on Python, SQL, System Design and Security Compliance, plus 5 more skills. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Hyderabad, India",
-        "competencies": [
-          "python",
-          "aws",
-          "databases",
-          "devops",
-          "security",
           "systemdesign"
         ],
         "requiredQualifications": [
           "Bachelor’s or Master’s degree",
-          "Hands-on with Python, SQL, System Design, Security Compliance, Grafana and Azure"
+          "Hands-on with AWS, Kubernetes, Cloud Architecture, Root Cause Analysis & Debugging and Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Sr. Engineer, Automation 4B",
+        "level": "Senior",
+        "experienceLevel": "Senior",
+        "desc": "Sr. Engineer, Automation 4B at Genpact (hybrid, Hyderabad, India). The posting centres on SQL and Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Hyderabad, India",
+        "competencies": [
+          "databases",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with SQL and Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Sr. Analyst, Domain Analytics, Claims & Underwriting 4A",
+        "level": "Senior",
+        "experienceLevel": "Senior",
+        "desc": "Sr. Analyst, Domain Analytics, Claims & Underwriting 4A at Genpact (hybrid, Gurugram, India). The posting centres on SQL and Computer Science Fundamentals. It asks for a bachelor's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Gurugram, India",
+        "competencies": [
+          "databases",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s degree",
+          "Hands-on with SQL and Computer Science Fundamentals"
         ]
       },
       {
         "title": "Sr. Developer, SAP 4B",
         "level": "Senior",
         "experienceLevel": "Senior",
-        "desc": "Sr. Developer, SAP 4B at Genpact (hybrid, Hyderabad, India). The posting centres on Grafana, Integration Testing, Jenkins and GitHub Actions, plus 2 more skills. It asks for a bachelor's or master's degree.",
+        "desc": "Sr. Developer, SAP 4B at Genpact (hybrid, Bengaluru, India). The posting centres on Grafana, Integration Testing, Jenkins and GitHub Actions, plus 2 more skills. It asks for a bachelor's or master's degree.",
         "compensation": "₹3.5-12 LPA",
-        "location": "Hyderabad, India",
+        "location": "Bengaluru, India",
         "competencies": [
           "devops",
           "security",
@@ -54532,20 +53679,210 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         ]
       },
       {
-        "title": "Sr. Developer, SAP 4B",
+        "title": "Sr. AI Engineer 4B",
         "level": "Senior",
         "experienceLevel": "Senior",
-        "desc": "Sr. Developer, SAP 4B at Genpact (hybrid, Bengaluru, India). The posting centres on Grafana, Integration Testing, Jenkins and GitHub Actions, plus 2 more skills. It asks for a bachelor's or master's degree.",
+        "desc": "Sr. AI Engineer 4B at Genpact (hybrid, Bengaluru, India). The posting centres on Python, Git, CI/CD Pipelines and Object-Oriented Design, plus 11 more skills. It asks for a bachelor's or master's degree.",
         "compensation": "₹3.5-12 LPA",
         "location": "Bengaluru, India",
         "competencies": [
+          "python",
+          "aws",
+          "kubernetes",
+          "ml",
+          "databases",
+          "devops"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Python, Git, CI/CD Pipelines, Object-Oriented Design, REST APIs and FastAPI",
+          "Nice to have: AWS, Scalable Logging & Monitoring, Docker and OAuth2 & JWT"
+        ]
+      },
+      {
+        "title": "Sr. Integration Engineer, Product 4B",
+        "level": "Senior",
+        "experienceLevel": "Senior",
+        "desc": "Sr. Integration Engineer, Product 4B at Genpact (hybrid, Bengaluru, India). The posting centres on REST APIs, Java, Microservices and Spring Boot, plus 5 more skills. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "java",
+          "python",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with REST APIs, Java, Microservices, Spring Boot, System Design and Integration Testing"
+        ]
+      },
+      {
+        "title": "Sr. Data Engineer 4B",
+        "level": "Senior",
+        "experienceLevel": "Senior",
+        "desc": "Sr. Data Engineer 4B at Genpact (hybrid, Hyderabad, India). The posting centres on ETL Pipelines, CI/CD Pipelines, Prometheus and Grafana, plus 3 more skills. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Hyderabad, India",
+        "competencies": [
+          "aws",
           "devops",
+          "databases",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with ETL Pipelines, CI/CD Pipelines, Prometheus, Grafana, Azure and Apache Spark"
+        ]
+      },
+      {
+        "title": "Sr. Analyst, Domain Analytics, SCM 4A",
+        "level": "Senior",
+        "experienceLevel": "Senior",
+        "desc": "Sr. Analyst, Domain Analytics, SCM 4A at Genpact (Bengaluru, India). The posting centres on Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "systemdesign",
+          "dsa"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Sr. Engineer, Cybersecurity 4B",
+        "level": "Senior",
+        "experienceLevel": "Senior",
+        "desc": "Sr. Engineer, Cybersecurity 4B at Genpact (hybrid, Hyderabad, India). The posting centres on Cybersecurity, High Availability & Fault Tolerance, Security Compliance and Azure, plus 1 more skill. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Hyderabad, India",
+        "competencies": [
+          "aws",
           "security",
           "systemdesign"
         ],
         "requiredQualifications": [
           "Bachelor’s or Master’s degree",
-          "Hands-on with Grafana, Integration Testing, Jenkins, GitHub Actions, Zero Trust Security and Computer Science Fundamentals"
+          "Hands-on with Cybersecurity, High Availability & Fault Tolerance, Security Compliance, Azure and Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Sr. Engineer, Service Desk 4B",
+        "level": "Senior",
+        "experienceLevel": "Senior",
+        "desc": "Sr. Engineer, Service Desk 4B at Genpact (hybrid, Hyderabad, India). The posting centres on Site Reliability Engineering, GraphQL, Root Cause Analysis & Debugging and Jira, plus 1 more skill. It asks for a bachelor's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Hyderabad, India",
+        "competencies": [
+          "systemdesign",
+          "dsa"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s degree",
+          "Hands-on with Site Reliability Engineering, GraphQL, Root Cause Analysis & Debugging, Jira and Cross-Functional Collaboration"
+        ]
+      },
+      {
+        "title": "Sr. Data Scientist 4B",
+        "level": "Senior",
+        "experienceLevel": "Senior",
+        "desc": "Sr. Data Scientist 4B at Genpact (hybrid, Bengaluru, India). The posting centres on Machine Learning, Algorithms, Deep Learning and AWS, plus 3 more skills. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "aws",
+          "ml",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Machine Learning, Algorithms, Deep Learning, AWS, Azure and Natural Language Processing"
+        ]
+      },
+      {
+        "title": "DNU Sr. Developer - Application Development N 4B",
+        "level": "Senior",
+        "experienceLevel": "Senior",
+        "desc": "DNU Sr. Developer - Application Development N 4B at Genpact (hybrid, Pune, India). The posting centres on Azure, Java, AWS and SQL, plus 3 more skills. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Pune, India",
+        "competencies": [
+          "java",
+          "python",
+          "aws",
+          "databases",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Azure, Java, AWS, SQL, Python and Technical Leadership & Mentorship"
+        ]
+      },
+      {
+        "title": "Sr. Engineer, Application Development 4B",
+        "level": "Senior",
+        "experienceLevel": "Senior",
+        "desc": "Sr. Engineer, Application Development 4B at Genpact (hybrid, Noida, India). The posting centres on Java, SQL, SQL Server and Technical Leadership & Mentorship, plus 1 more skill. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Noida, India",
+        "competencies": [
+          "java",
+          "databases",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Java, SQL, SQL Server, Technical Leadership & Mentorship and Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Sr. Engineer, Testing & QA 4B",
+        "level": "Senior",
+        "experienceLevel": "Senior",
+        "desc": "Sr. Engineer, Testing & QA 4B at Genpact (hybrid, Mumbai, India). The posting centres on Integration Testing and Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Mumbai, India",
+        "competencies": [
+          "systemdesign",
+          "dsa"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Integration Testing and Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Lead CloudOps Engineer 4C",
+        "level": "Lead / Staff",
+        "experienceLevel": "Lead / Staff",
+        "desc": "Lead CloudOps Engineer 4C at Genpact (hybrid, Hyderabad, India). The posting centres on AWS, Azure, Linux and Terraform, plus 6 more skills. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Hyderabad, India",
+        "competencies": [
+          "aws",
+          "devops",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with AWS, Azure, Linux, Terraform, CI/CD Pipelines and Scalable Logging & Monitoring"
+        ]
+      },
+      {
+        "title": "Tech Lead, SAP 4C",
+        "level": "Lead / Staff",
+        "experienceLevel": "Lead / Staff",
+        "desc": "Tech Lead, SAP 4C at Genpact (hybrid, Hyderabad, India). The posting centres on Unit Testing, Integration Testing, Technical Leadership & Mentorship and Root Cause Analysis & Debugging, plus 1 more skill. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Hyderabad, India",
+        "competencies": [
+          "systemdesign",
+          "dsa"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Unit Testing, Integration Testing, Technical Leadership & Mentorship, Root Cause Analysis & Debugging and Computer Science Fundamentals"
         ]
       },
       {
@@ -54567,193 +53904,126 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         ]
       },
       {
-        "title": "Tech Lead, SAP 4C",
+        "title": "Tech Lead, Salesforce 4C",
         "level": "Lead / Staff",
         "experienceLevel": "Lead / Staff",
-        "desc": "Tech Lead, SAP 4C at Genpact (hybrid, Hyderabad, India). The posting centres on Unit Testing, Integration Testing, Technical Leadership & Mentorship and Root Cause Analysis & Debugging, plus 1 more skill. It asks for a bachelor's or master's degree.",
+        "desc": "Tech Lead, Salesforce 4C at Genpact (hybrid, Hyderabad, India). The posting centres on Python, SQL, System Design and Security Compliance, plus 5 more skills. It asks for a bachelor's or master's degree.",
         "compensation": "₹3.5-12 LPA",
         "location": "Hyderabad, India",
-        "competencies": [
-          "systemdesign",
-          "dsa"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with Unit Testing, Integration Testing, Technical Leadership & Mentorship, Root Cause Analysis & Debugging and Computer Science Fundamentals"
-        ]
-      },
-      {
-        "title": "Delivery Manager, Data Engineering 4D",
-        "level": "Manager",
-        "experienceLevel": "Manager",
-        "desc": "Delivery Manager, Data Engineering 4D at Genpact (hybrid, Mumbai, India). The posting centres on Release Management, Azure, Jira & Agile and Computer Science Fundamentals, plus 1 more skill. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Mumbai, India",
-        "competencies": [
-          "aws",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with Release Management, Azure, Jira & Agile, Computer Science Fundamentals and Jira"
-        ]
-      },
-      {
-        "title": "Sr. Developer, SAP 4B",
-        "level": "Senior",
-        "experienceLevel": "Senior",
-        "desc": "Sr. Developer, SAP 4B at Genpact (hybrid, Pune, India). The posting centres on Django, Microservices and Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Pune, India",
         "competencies": [
           "python",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with Django, Microservices and Computer Science Fundamentals"
-        ]
-      },
-      {
-        "title": "Sr. Developer, SAP 4B",
-        "level": "Senior",
-        "experienceLevel": "Senior",
-        "desc": "Sr. Developer, SAP 4B at Genpact (hybrid, Hyderabad, India). The posting centres on Grafana, Integration Testing, Jenkins and GitHub Actions, plus 2 more skills. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Hyderabad, India",
-        "competencies": [
+          "aws",
+          "databases",
           "devops",
           "security",
           "systemdesign"
         ],
         "requiredQualifications": [
           "Bachelor’s or Master’s degree",
-          "Hands-on with Grafana, Integration Testing, Jenkins, GitHub Actions, Zero Trust Security and Computer Science Fundamentals"
+          "Hands-on with Python, SQL, System Design, Security Compliance, Grafana and Azure"
         ]
       },
       {
-        "title": "Tech Lead, SAP 4C",
+        "title": "Tech Lead, Application Development 4C",
         "level": "Lead / Staff",
         "experienceLevel": "Lead / Staff",
-        "desc": "Tech Lead, SAP 4C at Genpact (hybrid, Hyderabad, India). The posting centres on Grafana, SQL, Technical Leadership & Mentorship and Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Hyderabad, India",
-        "competencies": [
-          "databases",
-          "devops",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with Grafana, SQL, Technical Leadership & Mentorship and Computer Science Fundamentals"
-        ]
-      },
-      {
-        "title": "Lead Data Engineer 4C",
-        "level": "Lead / Staff",
-        "experienceLevel": "Lead / Staff",
-        "desc": "Lead Data Engineer 4C at Genpact (hybrid, Gurugram, India). The posting centres on ETL Pipelines, Apache Spark, Azure and Snowflake, plus 2 more skills. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Gurugram, India",
-        "competencies": [
-          "aws",
-          "databases",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with ETL Pipelines, Apache Spark, Azure, Snowflake, Root Cause Analysis & Debugging and Computer Science Fundamentals"
-        ]
-      },
-      {
-        "title": "Lead Data Engineer 4C",
-        "level": "Lead / Staff",
-        "experienceLevel": "Lead / Staff",
-        "desc": "Lead Data Engineer 4C at Genpact (hybrid, Bengaluru, India). The posting centres on CI/CD Pipelines, Prometheus, Apache Spark and Azure, plus 4 more skills. It asks for a bachelor's or master's degree.",
+        "desc": "Tech Lead, Application Development 4C at Genpact (hybrid, Bengaluru, India). The posting centres on Python, Git, CI/CD Pipelines and Object-Oriented Design, plus 11 more skills. It asks for a bachelor's or master's degree.",
         "compensation": "₹3.5-12 LPA",
         "location": "Bengaluru, India",
         "competencies": [
-          "aws",
-          "devops",
-          "databases",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with CI/CD Pipelines, Prometheus, Apache Spark, Azure, AWS and Data Modeling"
-        ]
-      },
-      {
-        "title": "Sr. Solution Architect 3",
-        "level": "Lead / Staff",
-        "experienceLevel": "Lead / Staff",
-        "desc": "Sr. Solution Architect 3 at Genpact (hybrid, Bengaluru, India). The posting centres on AWS and Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Bengaluru, India",
-        "competencies": [
-          "aws",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with AWS and Computer Science Fundamentals"
-        ]
-      },
-      {
-        "title": "Solution Architect - Data and Analytics 3",
-        "level": "Lead / Staff",
-        "experienceLevel": "Lead / Staff",
-        "desc": "Solution Architect - Data and Analytics 3 at Genpact (hybrid, Bengaluru, India). The posting centres on System Design and Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Bengaluru, India",
-        "competencies": [
-          "systemdesign",
-          "dsa"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with System Design and Computer Science Fundamentals"
-        ]
-      },
-      {
-        "title": "Sr. Technical Architect 3",
-        "level": "Lead / Staff",
-        "experienceLevel": "Lead / Staff",
-        "desc": "Sr. Technical Architect 3 at Genpact (hybrid, Gurugram, India). The posting centres on AWS, Kubernetes, Cloud Architecture and Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Gurugram, India",
-        "competencies": [
+          "java",
+          "python",
           "aws",
           "kubernetes",
-          "systemdesign"
+          "ml",
+          "databases"
         ],
         "requiredQualifications": [
           "Bachelor’s or Master’s degree",
-          "Hands-on with AWS, Kubernetes, Cloud Architecture and Computer Science Fundamentals"
+          "Hands-on with Python, Git, CI/CD Pipelines, Object-Oriented Design, REST APIs and FastAPI",
+          "Nice to have: AWS, Scalable Logging & Monitoring, Docker and OAuth2 & JWT"
         ]
       },
       {
-        "title": "Sr. Data Scientist 4B",
-        "level": "Senior",
-        "experienceLevel": "Senior",
-        "desc": "Sr. Data Scientist 4B at Genpact (hybrid, Bengaluru, India). The posting centres on Machine Learning, Algorithms, Deep Learning and AWS, plus 3 more skills. It asks for a bachelor's or master's degree.",
+        "title": "Tech Lead, Enterprise Applications 4C",
+        "level": "Lead / Staff",
+        "experienceLevel": "Lead / Staff",
+        "desc": "Tech Lead, Enterprise Applications 4C at Genpact (hybrid, Bengaluru, India). The posting centres on Java, Technical Leadership & Mentorship and Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
         "compensation": "₹3.5-12 LPA",
         "location": "Bengaluru, India",
         "competencies": [
-          "aws",
-          "ml",
+          "java",
           "systemdesign"
         ],
         "requiredQualifications": [
           "Bachelor’s or Master’s degree",
-          "Hands-on with Machine Learning, Algorithms, Deep Learning, AWS, Azure and Natural Language Processing"
+          "Hands-on with Java, Technical Leadership & Mentorship and Computer Science Fundamentals"
         ]
       },
       {
-        "title": "Technical Architect 4D",
+        "title": "Lead Engineer, DevOps 4C",
         "level": "Lead / Staff",
-        "experienceLevel": "10–12 years",
-        "desc": "Technical Architect 4D at Genpact (hybrid, Noida, India). The posting centres on Azure, System Design, AWS and Kubernetes, plus 2 more skills. It asks for 10–12 years of experience and a bachelor's or master's degree.",
+        "experienceLevel": "Lead / Staff",
+        "desc": "Lead Engineer, DevOps 4C at Genpact (hybrid, Bengaluru, India). The posting centres on Site Reliability Engineering, CI/CD Pipelines, AWS and Azure, plus 11 more skills. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "java",
+          "python",
+          "aws",
+          "kubernetes",
+          "databases",
+          "devops"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Site Reliability Engineering, CI/CD Pipelines, AWS, Azure, High Availability & Fault Tolerance and System Design",
+          "Nice to have: Prometheus, Elasticsearch, Scalable Logging & Monitoring, DevSecOps and Microservices"
+        ]
+      },
+      {
+        "title": "Sr. Tech Lead, Application Development 4D",
+        "level": "Lead / Staff",
+        "experienceLevel": "Lead / Staff",
+        "desc": "Sr. Tech Lead, Application Development 4D at Genpact (hybrid, Mumbai, India). The posting centres on Java, Generative AI, SQL and SQL Server, plus 3 more skills. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Mumbai, India",
+        "competencies": [
+          "java",
+          "ml",
+          "databases",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Java, Generative AI, SQL, SQL Server, MySQL and Technical Leadership & Mentorship"
+        ]
+      },
+      {
+        "title": "Full stack Tech Lead 4C",
+        "level": "Lead / Staff",
+        "experienceLevel": "Lead / Staff",
+        "desc": "Full stack Tech Lead 4C at Genpact (hybrid, Noida, India). The posting centres on System Design, Object-Oriented Design, CI/CD Pipelines and Java, plus 9 more skills. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Noida, India",
+        "competencies": [
+          "java",
+          "nodejs",
+          "react",
+          "typescript",
+          "devops",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with System Design, Object-Oriented Design, CI/CD Pipelines, Java, JavaScript and Spring Boot"
+        ]
+      },
+      {
+        "title": "Tech Lead, Application Support 4C",
+        "level": "Lead / Staff",
+        "experienceLevel": "Lead / Staff",
+        "desc": "Tech Lead, Application Support 4C at Genpact (hybrid, Noida, India). The posting centres on AWS, Kubernetes, Cloud Architecture and Shell Scripting, plus 2 more skills. It asks for a bachelor's or master's degree.",
         "compensation": "₹3.5-12 LPA",
         "location": "Noida, India",
         "competencies": [
@@ -54762,9 +54032,86 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "systemdesign"
         ],
         "requiredQualifications": [
-          "10–12 years of relevant experience",
           "Bachelor’s or Master’s degree",
-          "Hands-on with Azure, System Design, AWS, Kubernetes, Cloud Architecture and Computer Science Fundamentals"
+          "Hands-on with AWS, Kubernetes, Cloud Architecture, Shell Scripting, Technical Leadership & Mentorship and Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Databricks Infrastructure Solution Architect 4D",
+        "level": "Lead / Staff",
+        "experienceLevel": "Lead / Staff",
+        "desc": "Databricks Infrastructure Solution Architect 4D at Genpact (hybrid, Hyderabad, India). The posting centres on AWS, Azure, GCP and Serverless, plus 11 more skills. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Hyderabad, India",
+        "competencies": [
+          "python",
+          "aws",
+          "databases",
+          "devops",
+          "security",
+          "concurrency"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with AWS, Azure, GCP, Serverless, System Design and OAuth2 & JWT",
+          "Nice to have: Cloud Architecture"
+        ]
+      },
+      {
+        "title": "Architect - Enterprise Application - SAP N 4D",
+        "level": "Lead / Staff",
+        "experienceLevel": "Lead / Staff",
+        "desc": "Architect - Enterprise Application - SAP N 4D at Genpact (Hyderabad, India). The posting centres on OAuth2 & JWT and Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Hyderabad, India",
+        "competencies": [
+          "security",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with OAuth2 & JWT and Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Sr. Technical Architect 3",
+        "level": "Lead / Staff",
+        "experienceLevel": "Lead / Staff",
+        "desc": "Sr. Technical Architect 3 at Genpact (hybrid, Gurugram, India). The posting centres on Java, Python, Azure and Microservices, plus 11 more skills. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Gurugram, India",
+        "competencies": [
+          "java",
+          "python",
+          "aws",
+          "kubernetes",
+          "ml",
+          "databases"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Java, Python, Azure, Microservices, System Design and Machine Learning",
+          "Nice to have: Kafka, RabbitMQ, MLOps and PostgreSQL"
+        ]
+      },
+      {
+        "title": "Technical Architect 4D",
+        "level": "Lead / Staff",
+        "experienceLevel": "Lead / Staff",
+        "desc": "Technical Architect 4D at Genpact (hybrid, Bengaluru, India). The posting centres on Python, AWS, Generative AI and REST APIs, plus 11 more skills. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "python",
+          "react",
+          "aws",
+          "kubernetes",
+          "ml",
+          "security"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Python, AWS, Generative AI, REST APIs, FastAPI and Flask"
         ]
       },
       {
@@ -54786,10 +54133,106 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         ]
       },
       {
-        "title": "Leader, Cybersecurity",
-        "level": "Unspecified",
-        "experienceLevel": "Unspecified",
-        "desc": "Leader, Cybersecurity at Genpact (hybrid, Hyderabad, India). The posting centres on Cybersecurity, Object-Oriented Design, Ansible and Web Security & OWASP, plus 1 more skill. It asks for a bachelor's or master's degree.",
+        "title": "Solution Architect - Data and Analytics 3",
+        "level": "Lead / Staff",
+        "experienceLevel": "Lead / Staff",
+        "desc": "Solution Architect - Data and Analytics 3 at Genpact (hybrid, Bengaluru, India). The posting centres on System Design and Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "systemdesign",
+          "dsa"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with System Design and Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Sr. Solution Architect 3",
+        "level": "Lead / Staff",
+        "experienceLevel": "Lead / Staff",
+        "desc": "Sr. Solution Architect 3 at Genpact (hybrid, Bengaluru, India). The posting centres on AWS and Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "aws",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with AWS and Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Architect, ServiceNow 4D",
+        "level": "Lead / Staff",
+        "experienceLevel": "Lead / Staff",
+        "desc": "Architect, ServiceNow 4D at Genpact (hybrid, Bengaluru, India). The posting centres on Computer Science Fundamentals and Root Cause Analysis & Debugging. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "systemdesign",
+          "dsa"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Computer Science Fundamentals and Root Cause Analysis & Debugging"
+        ]
+      },
+      {
+        "title": "Architect, Automation 4D",
+        "level": "Lead / Staff",
+        "experienceLevel": "Lead / Staff",
+        "desc": "Architect, Automation 4D at Genpact (Hyderabad, India). The posting centres on SQL and Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Hyderabad, India",
+        "competencies": [
+          "databases",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with SQL and Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Sr. Architect, SAP 3",
+        "level": "Lead / Staff",
+        "experienceLevel": "Lead / Staff",
+        "desc": "Sr. Architect, SAP 3 at Genpact (hybrid, Hyderabad, India). The posting centres on Security Compliance, Jira & Agile and Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Hyderabad, India",
+        "competencies": [
+          "security",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Security Compliance, Jira & Agile and Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Delivery Manager, Data Engineering 4D",
+        "level": "Manager",
+        "experienceLevel": "Manager",
+        "desc": "Delivery Manager, Data Engineering 4D at Genpact (hybrid, Bengaluru, India). The posting centres on Release Management, AWS, Azure and Site Reliability Engineering, plus 5 more skills. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "aws",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Release Management, AWS, Azure, Site Reliability Engineering, Jira & Agile and Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Sr. Manager - Projects and Engineering 4D",
+        "level": "Manager",
+        "experienceLevel": "Manager",
+        "desc": "Sr. Manager - Projects and Engineering 4D at Genpact (hybrid, Hyderabad, India). The posting centres on Ansible and Security Compliance. It asks for a bachelor's or master's degree.",
         "compensation": "₹3.5-12 LPA",
         "location": "Hyderabad, India",
         "competencies": [
@@ -54799,7 +54242,539 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         ],
         "requiredQualifications": [
           "Bachelor’s or Master’s degree",
-          "Hands-on with Cybersecurity, Object-Oriented Design, Ansible, Web Security & OWASP and Computer Science Fundamentals"
+          "Hands-on with Ansible and Security Compliance"
+        ]
+      },
+      {
+        "title": "Sr. Manager - Security Engineering and Architecture 4D",
+        "level": "Manager",
+        "experienceLevel": "Manager",
+        "desc": "Sr. Manager - Security Engineering and Architecture 4D at Genpact (hybrid, Bengaluru, India). The posting centres on Cybersecurity, Web Security & OWASP, AWS and Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "aws",
+          "security",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Cybersecurity, Web Security & OWASP, AWS and Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Leader, Cybersecurity",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
+        "desc": "Leader, Cybersecurity at Genpact (hybrid, Gurugram, India). The posting centres on Cybersecurity, Data Encryption & SSL/TLS, Generative AI and Object-Oriented Design, plus 1 more skill. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Gurugram, India",
+        "competencies": [
+          "ml",
+          "security",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Cybersecurity, Data Encryption & SSL/TLS, Generative AI, Object-Oriented Design and Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Engineer, Application Support 4A",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
+        "desc": "Engineer, Application Support 4A at Genpact (hybrid, Noida, India). The posting centres on Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Noida, India",
+        "competencies": [
+          "systemdesign",
+          "dsa"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Sr. Developer, SAP 4B",
+        "level": "Senior",
+        "experienceLevel": "Senior",
+        "desc": "Sr. Developer, SAP 4B at Genpact (hybrid, Hyderabad, India). The posting centres on Grafana, Integration Testing, Jenkins and GitHub Actions, plus 2 more skills. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Hyderabad, India",
+        "competencies": [
+          "devops",
+          "security",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Grafana, Integration Testing, Jenkins, GitHub Actions, Zero Trust Security and Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Sr. Integration Engineer, Product 4B",
+        "level": "Senior",
+        "experienceLevel": "Senior",
+        "desc": "Sr. Integration Engineer, Product 4B at Genpact (hybrid, Bengaluru, India). The posting centres on REST APIs, Java, Microservices and Spring Boot, plus 5 more skills. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "java",
+          "python",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with REST APIs, Java, Microservices, Spring Boot, System Design and Integration Testing"
+        ]
+      },
+      {
+        "title": "Sr. Developer, Salesforce 4B",
+        "level": "Senior",
+        "experienceLevel": "Senior",
+        "desc": "Sr. Developer, Salesforce 4B at Genpact (hybrid, Noida, India). The posting centres on Grafana, JavaScript and Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Noida, India",
+        "competencies": [
+          "typescript",
+          "devops",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Grafana, JavaScript and Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Sr. Data Engineer 4B",
+        "level": "Senior",
+        "experienceLevel": "Senior",
+        "desc": "Sr. Data Engineer 4B at Genpact (hybrid, Hyderabad, India). The posting centres on ETL Pipelines, CI/CD Pipelines, Prometheus and Grafana, plus 3 more skills. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Hyderabad, India",
+        "competencies": [
+          "aws",
+          "devops",
+          "databases",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with ETL Pipelines, CI/CD Pipelines, Prometheus, Grafana, Azure and Apache Spark"
+        ]
+      },
+      {
+        "title": "Sr. Engineer, Cybersecurity 4B",
+        "level": "Senior",
+        "experienceLevel": "Senior",
+        "desc": "Sr. Engineer, Cybersecurity 4B at Genpact (hybrid, Hyderabad, India). The posting centres on Cybersecurity, OAuth2 & JWT, Ansible and ETL Pipelines, plus 4 more skills. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Hyderabad, India",
+        "competencies": [
+          "aws",
+          "devops",
+          "security",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Cybersecurity, OAuth2 & JWT, Ansible, ETL Pipelines, Site Reliability Engineering and Azure"
+        ]
+      },
+      {
+        "title": "Sr. Engineer, Automation 4B",
+        "level": "Senior",
+        "experienceLevel": "Senior",
+        "desc": "Sr. Engineer, Automation 4B at Genpact (hybrid, Noida, India). The posting centres on Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Noida, India",
+        "competencies": [
+          "systemdesign",
+          "dsa"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Sr. Engineer, Application Support 4B",
+        "level": "Senior",
+        "experienceLevel": "Senior",
+        "desc": "Sr. Engineer, Application Support 4B at Genpact (hybrid, Noida, India). The posting centres on AWS, Kubernetes, Cloud Architecture and Root Cause Analysis & Debugging, plus 1 more skill. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Noida, India",
+        "competencies": [
+          "aws",
+          "kubernetes",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with AWS, Kubernetes, Cloud Architecture, Root Cause Analysis & Debugging and Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Sr. AI Engineer 4B",
+        "level": "Senior",
+        "experienceLevel": "Senior",
+        "desc": "Sr. AI Engineer 4B at Genpact (hybrid, Noida, India). The posting centres on Machine Learning, System Design, Feature Engineering and Statistical Analysis & A/B Testing, plus 9 more skills. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Noida, India",
+        "competencies": [
+          "python",
+          "aws",
+          "ml",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Machine Learning, System Design, Feature Engineering, Statistical Analysis & A/B Testing, Generative AI and Python"
+        ]
+      },
+      {
+        "title": "Sr. Engineer, Testing & QA 4B",
+        "level": "Senior",
+        "experienceLevel": "Senior",
+        "desc": "Sr. Engineer, Testing & QA 4B at Genpact (hybrid, Hyderabad, India). The posting centres on Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Hyderabad, India",
+        "competencies": [
+          "systemdesign",
+          "dsa"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Sr. Engineer, Application Development 4B",
+        "level": "Senior",
+        "experienceLevel": "Senior",
+        "desc": "Sr. Engineer, Application Development 4B at Genpact (hybrid, Pune, India). The posting centres on Java, AWS, SQL and Python, plus 2 more skills. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Pune, India",
+        "competencies": [
+          "java",
+          "python",
+          "aws",
+          "databases",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Java, AWS, SQL, Python, Technical Leadership & Mentorship and Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Sr. Analyst, Domain Analytics, SCM 4A",
+        "level": "Senior",
+        "experienceLevel": "Senior",
+        "desc": "Sr. Analyst, Domain Analytics, SCM 4A at Genpact (hybrid, Bengaluru, India). The posting centres on C++ and Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "systemdesign",
+          "dsa"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with C++ and Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Lead Data Engineer 4C",
+        "level": "Lead / Staff",
+        "experienceLevel": "Lead / Staff",
+        "desc": "Lead Data Engineer 4C at Genpact (hybrid, Noida, India). The posting centres on CI/CD Pipelines, Prometheus, Apache Spark and Azure, plus 3 more skills. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Noida, India",
+        "competencies": [
+          "aws",
+          "devops",
+          "databases",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with CI/CD Pipelines, Prometheus, Apache Spark, Azure, AWS and Technical Leadership & Mentorship"
+        ]
+      },
+      {
+        "title": "Tech Lead, Application Development 4C",
+        "level": "Lead / Staff",
+        "experienceLevel": "Lead / Staff",
+        "desc": "Tech Lead, Application Development 4C at Genpact (hybrid, Bengaluru, India). The posting centres on Java, Technical Leadership & Mentorship and Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "java",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Java, Technical Leadership & Mentorship and Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Tech Lead, SAP 4C",
+        "level": "Lead / Staff",
+        "experienceLevel": "Lead / Staff",
+        "desc": "Tech Lead, SAP 4C at Genpact (hybrid, Hyderabad, India). The posting centres on Grafana, SQL, Technical Leadership & Mentorship and Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Hyderabad, India",
+        "competencies": [
+          "databases",
+          "devops",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Grafana, SQL, Technical Leadership & Mentorship and Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Technical Architect 4D",
+        "level": "Lead / Staff",
+        "experienceLevel": "10–12 years",
+        "desc": "Technical Architect 4D at Genpact (hybrid, Noida, India). The posting centres on Azure, System Design, AWS and Kubernetes, plus 2 more skills. It asks for 10–12 years of experience and a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Noida, India",
+        "competencies": [
+          "aws",
+          "kubernetes",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "10–12 years of relevant experience",
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Azure, System Design, AWS, Kubernetes, Cloud Architecture and Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Sr. Technical Architect 3",
+        "level": "Lead / Staff",
+        "experienceLevel": "Lead / Staff",
+        "desc": "Sr. Technical Architect 3 at Genpact (hybrid, Gurugram, India). The posting centres on AWS, Kubernetes, Cloud Architecture and Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Gurugram, India",
+        "competencies": [
+          "aws",
+          "kubernetes",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with AWS, Kubernetes, Cloud Architecture and Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Sr. Architect, SAP 3",
+        "level": "Lead / Staff",
+        "experienceLevel": "Lead / Staff",
+        "desc": "Sr. Architect, SAP 3 at Genpact (hybrid, Hyderabad, India). The posting centres on Security Compliance, Jira & Agile and Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Hyderabad, India",
+        "competencies": [
+          "security",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Security Compliance, Jira & Agile and Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Delivery Manager, Data Engineering 4D",
+        "level": "Manager",
+        "experienceLevel": "Manager",
+        "desc": "Delivery Manager, Data Engineering 4D at Genpact (hybrid, Bengaluru, India). The posting centres on Release Management, AWS, Azure and Site Reliability Engineering, plus 5 more skills. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "aws",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Release Management, AWS, Azure, Site Reliability Engineering, Jira & Agile and Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Leader, Cybersecurity",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
+        "desc": "Leader, Cybersecurity at Genpact (hybrid, Gurugram, India). The posting centres on Cybersecurity, DevSecOps, Object-Oriented Design and Kubernetes, plus 6 more skills. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Gurugram, India",
+        "competencies": [
+          "aws",
+          "kubernetes",
+          "devops",
+          "security",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Cybersecurity, DevSecOps, Object-Oriented Design, Kubernetes, Terraform and AWS"
+        ]
+      },
+      {
+        "title": "Engineer, Application Support 4A",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
+        "desc": "Engineer, Application Support 4A at Genpact (hybrid, Noida, India). The posting centres on Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Noida, India",
+        "competencies": [
+          "systemdesign",
+          "dsa"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Sr. Data Engineer 4B",
+        "level": "Senior",
+        "experienceLevel": "Senior",
+        "desc": "Sr. Data Engineer 4B at Genpact (hybrid, Bengaluru, India). The posting centres on Snowflake, Data Warehousing, SQL and OAuth2 & JWT, plus 11 more skills. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "python",
+          "aws",
+          "ml",
+          "databases",
+          "devops",
+          "security"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Snowflake, Data Warehousing, SQL, OAuth2 & JWT, AWS and Scalable Logging & Monitoring"
+        ]
+      },
+      {
+        "title": "Sr. Developer, SAP 4B",
+        "level": "Senior",
+        "experienceLevel": "Senior",
+        "desc": "Sr. Developer, SAP 4B at Genpact (hybrid, Hyderabad, India). The posting centres on Grafana, Integration Testing, Jenkins and GitHub Actions, plus 2 more skills. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Hyderabad, India",
+        "competencies": [
+          "devops",
+          "security",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Grafana, Integration Testing, Jenkins, GitHub Actions, Zero Trust Security and Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Sr. Engineer, Automation 4B",
+        "level": "Senior",
+        "experienceLevel": "Senior",
+        "desc": "Sr. Engineer, Automation 4B at Genpact (hybrid, Noida, India). The posting centres on Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Noida, India",
+        "competencies": [
+          "systemdesign",
+          "dsa"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Sr. Engineer, Application Support 4B",
+        "level": "Senior",
+        "experienceLevel": "Senior",
+        "desc": "Sr. Engineer, Application Support 4B at Genpact (hybrid, Noida, India). The posting centres on AWS, Kubernetes, Cloud Architecture and Release Management, plus 3 more skills. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Noida, India",
+        "competencies": [
+          "aws",
+          "kubernetes",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with AWS, Kubernetes, Cloud Architecture, Release Management, Shell Scripting and Root Cause Analysis & Debugging"
+        ]
+      },
+      {
+        "title": "Lead Data Engineer 4C",
+        "level": "Lead / Staff",
+        "experienceLevel": "Lead / Staff",
+        "desc": "Lead Data Engineer 4C at Genpact (hybrid, Bengaluru, India). The posting centres on CI/CD Pipelines, Prometheus, Apache Spark and Azure, plus 4 more skills. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "aws",
+          "devops",
+          "databases",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with CI/CD Pipelines, Prometheus, Apache Spark, Azure, AWS and Data Modeling"
+        ]
+      },
+      {
+        "title": "Tech Lead, Application Development 4C",
+        "level": "Lead / Staff",
+        "experienceLevel": "Lead / Staff",
+        "desc": "Tech Lead, Application Development 4C at Genpact (hybrid, Mumbai, India). The posting centres on Java, Spring Boot, Microservices and REST APIs, plus 10 more skills. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Mumbai, India",
+        "competencies": [
+          "java",
+          "react",
+          "typescript",
+          "devops",
+          "security",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Java, Spring Boot, Microservices, REST APIs, OAuth2 & JWT and Object-Oriented Design"
+        ]
+      },
+      {
+        "title": "Leader, Cybersecurity",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
+        "desc": "Leader, Cybersecurity at Genpact (hybrid, Hyderabad, India). The posting centres on Cybersecurity, Object-Oriented Design, Networking Protocols and Prisma, plus 1 more skill. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Hyderabad, India",
+        "competencies": [
+          "security",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Cybersecurity, Object-Oriented Design, Networking Protocols, Prisma and Computer Science Fundamentals"
+        ]
+      },
+      {
+        "title": "Engineer, Application Support 4A",
+        "level": "Unspecified",
+        "experienceLevel": "Unspecified",
+        "desc": "Engineer, Application Support 4A at Genpact (hybrid, Noida, India). The posting centres on Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Noida, India",
+        "competencies": [
+          "systemdesign",
+          "dsa"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Computer Science Fundamentals"
         ]
       }
     ]
@@ -66996,6 +66971,21 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         ]
       },
       {
+        "title": "Simulation Engineer",
+        "level": "Mid-Level",
+        "experienceLevel": "3–5 years",
+        "desc": "Simulation Engineer at Emerson Process Management (India) Private Limited, Engineering Project Management (hybrid, Noida, India). The posting centres on Design Systems. It asks for 3–5 years of experience.",
+        "location": "Noida, India",
+        "competencies": [
+          "systemdesign",
+          "dsa"
+        ],
+        "requiredQualifications": [
+          "3–5 years of relevant experience",
+          "Hands-on with Design Systems"
+        ]
+      },
+      {
         "title": "Firmware Development Engineer",
         "level": "Unspecified",
         "experienceLevel": "Unspecified",
@@ -67345,21 +67335,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "6–10 years of relevant experience",
           "Hands-on with Performance & Load Testing",
           "Nice to have: Python"
-        ]
-      },
-      {
-        "title": "Simulation Engineer",
-        "level": "Mid-Level",
-        "experienceLevel": "3–5 years",
-        "desc": "Simulation Engineer at Emerson Process Management (India) Private Limited, Engineering Project Management (hybrid, Noida, India). The posting centres on Design Systems. It asks for 3–5 years of experience.",
-        "location": "Noida, India",
-        "competencies": [
-          "systemdesign",
-          "dsa"
-        ],
-        "requiredQualifications": [
-          "3–5 years of relevant experience",
-          "Hands-on with Design Systems"
         ]
       }
     ]

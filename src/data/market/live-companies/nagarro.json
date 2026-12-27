@@ -7,8 +7,8 @@
   "sector": "IT Services",
   "headquarters": "Munich, Germany",
   "website": "https://www.nagarro.com",
-  "lastSyncedAt": "2026-12-27T05:50:24.234Z",
-  "liveRoleCount": 32,
+  "lastSyncedAt": "2026-12-27T10:57:58.800Z",
+  "liveRoleCount": 31,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -258,48 +258,6 @@
       ],
       "facts": {
         "yearsMin": 5,
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000164773629",
-      "title": "Associate Principal Engineer, AI Architect",
-      "level": "Principal",
-      "location": "Remote, India",
-      "workplaceType": "remote",
-      "department": "Engineering",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Nagarro1/744000164773629",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "bf6b47f2931bef66b0e1e39f50290a48c63ecb7e816f97b55dd0fb1cf9f985a4",
-      "competencies": [
-        "python",
-        "nodejs",
-        "react",
-        "aws",
-        "ml",
-        "devops",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Python",
-        "Microservices",
-        "FastAPI",
-        "Node.js",
-        "Deep Learning",
-        "Generative AI",
-        "System Design",
-        "Machine Learning",
-        "Natural Language Processing",
-        "Vector Search & Embeddings",
-        "AWS",
-        "GCP",
-        "Azure",
-        "CI/CD Pipelines",
-        "Distributed Systems"
-      ],
-      "facts": {
-        "yearsMin": 9,
         "employment": "Full-time"
       }
     },

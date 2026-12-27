@@ -7,7 +7,7 @@
   "sector": "Process Automation, Measurement Instrumentation & SCADA",
   "headquarters": "Pune, Maharashtra",
   "website": "",
-  "lastSyncedAt": "2026-12-27T05:50:24.234Z",
+  "lastSyncedAt": "2026-12-27T10:57:58.800Z",
   "liveRoleCount": 22,
   "noSkillIds": [
     "orc-hdjq-26015742",
@@ -24,6 +24,29 @@
   "status": "verified",
   "confidence": "high",
   "roles": [
+    {
+      "id": "orc-hdjq-26016022",
+      "title": "Simulation Engineer",
+      "level": "Mid-Level",
+      "location": "Noida, India",
+      "workplaceType": "hybrid",
+      "department": "Engineering Project Management",
+      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26016022",
+      "firstSeen": "2026-12-27T05:50:24.234Z",
+      "contentHash": "c0cd92d6e5d1f5ddd612659514684ea93042e713972805f45f244500cab0e70e",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Design Systems"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 5,
+        "employment": "Full time"
+      }
+    },
     {
       "id": "orc-hdjq-26015561",
       "title": "Firmware Development Engineer",
@@ -602,29 +625,6 @@
       "facts": {
         "yearsMin": 6,
         "yearsMax": 10,
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "orc-hdjq-26016022",
-      "title": "Simulation Engineer",
-      "level": "Mid-Level",
-      "location": "Noida, India",
-      "workplaceType": "hybrid",
-      "department": "Engineering Project Management",
-      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26016022",
-      "firstSeen": "2026-12-27T05:50:24.234Z",
-      "contentHash": "c0cd92d6e5d1f5ddd612659514684ea93042e713972805f45f244500cab0e70e",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "Design Systems"
-      ],
-      "facts": {
-        "yearsMin": 3,
-        "yearsMax": 5,
         "employment": "Full time"
       }
     }
