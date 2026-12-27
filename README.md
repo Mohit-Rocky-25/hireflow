@@ -107,7 +107,7 @@ The current rules are **hireflow@2027**. The resume checker, TalentLens and ever
 2. **Understand the job.** The post is split into Required, Preferred and Duties. Eligibility is checked separately, and company background is not scored.
 3. **Find the proof.** Each skill is matched to a resume line that names it, in any common spelling. "Any one of" lists and lists of examples take the best one shown, "or similar" also accepts another tool of the same kind, and lines such as "no experience with" earn nothing. On a computer science job a skill counts only when it is named; the one exception is JSON and HTTP, which REST API work shows as listed.
 4. **Give each skill a level.** Where and how it is shown decides the credit.
-5. **Score.** Fit is the weighted result: Required 70%, Preferred 20%, Duties up to 10%. A duty never weighs more than a required skill.
+5. **Score.** Fit is the weighted result: Required 70%, Preferred up to 20%, Duties up to 10%. Neither a nice-to-have nor a duty ever weighs more than a required skill.
 
 | Evidence | Credit | Credit on fresher roles |
 |---|:---:|:---:|
@@ -116,6 +116,7 @@ The current rules are **hireflow@2027**. The resume checker, TalentLens and ever
 | Named, but not what was done with it ("Worked on ...") | up to 0.60 | up to 0.60 |
 | Only listed | 0.35 | 0.40 |
 | Being learned | 0.15 | 0.15 |
+| A certificate the post asks for, passed | 1.00 | 1.00 |
 | Not found | 0 | 0 |
 
 **Grades:** A from 75, B from 55, C from 35, D below that. A failed eligibility check sets the grade to D; a gap in

@@ -21,7 +21,10 @@ Internal model numbers stay in code and saved data only.
 - **Computer science jobs:** a skill counts only when the resume names it. "Worked on ..." lines earn partial credit, and problems solved on practice sites count as listed.
 - A tech job that names no skill or only one is "Not scored", with the reason.
 - **Choices in a job post** are read from the whole line. "Jenkins, TeamCity or similar" and "frameworks such as React and Angular" are one ask, "HTML, CSS, JavaScript" is three, and each AWS service in a list gets its own row.
-- **A duty never weighs more than a required skill.** One leftover duty could count more than a must-have before.
+- **A duty or a nice-to-have never weighs more than a required skill.** A single one could count more than a must-have before.
+- **Certificates:** when a post asks for one and the resume says it was passed, it counts in full. A course about it, or an exam still to come, does not.
+- **Products are met by themselves.** BigQuery no longer answers a post that asks for Redshift, nor ASP.NET Core one that asks for Entity Framework.
+- **The report opens with its AI rewrites in place.** It waits up to ten seconds for them. The AI now thinks about each line first, and a line whose rewrites were rejected gets a second try.
 - **JSON and HTTP** count as listed when the resume shows REST API work. The report says which line they count through.
 - **PDF report:** the first five learning plans are complete and the rest are one row each, so the report is shorter.
 
@@ -39,6 +42,11 @@ Internal model numbers stay in code and saved data only.
 - The name and GitHub link are found in two-column resumes, also when the link is broken over two lines.
 - Advice no longer asks "what did you do" of a line in the present tense that says it, and does not remove an objective that holds the only word on shifts or relocation.
 - Quotes in the report end at a whole word.
+- "Strong Excel" asks for Excel, "Play Store release" is one skill, and "Room for offline storage" asks for Room.
+- "Statistics graduate" names a subject and is no longer read as work done.
+- The learning plan and suggested projects name the option the resume shows: learning React is no longer called learning Angular.
+- "From 4 seconds to under 1" is read as a result, and "Schedule 40 pipelines" as something done.
+- "Replaced fixed waits" on a line about TestNG no longer reads as having dropped TestNG.
 
 ---
 
