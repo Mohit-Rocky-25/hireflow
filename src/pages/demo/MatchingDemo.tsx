@@ -274,7 +274,7 @@ export function MatchingDemo() {
                 </div>
                 <div>
                   <h2 className="text-[20px] font-bold text-white uppercase tracking-tight">Upload Your Resume</h2>
-                  <p className="text-xs text-silver">More detail = deeper, more accurate AI analysis</p>
+                  <p className="text-xs text-silver">Say what you did and with which tools. That is what gets counted.</p>
                 </div>
               </div>
 
@@ -330,14 +330,14 @@ export function MatchingDemo() {
                 <textarea
                   value={resumeText}
                   onChange={e => setResume(e.target.value)}
-                  placeholder={`Paste your complete resume here for the most accurate analysis.
+                  placeholder={`Paste your complete resume here.
 
 Include:
-• Work experience with specific technologies used and scale (million users, requests/day, etc.)
-• Project descriptions with tech stack and measurable impact
-• Skills section with proficiency levels
-• Education (college name matters for bonus scoring)
-• Open source contributions or GitHub links`}
+• Jobs and internships: what you did, and the tools you used
+• Projects: what you built, with what, and how you checked it
+• Your skills section
+• Education: degree, branch, year and marks
+• Certificates and open source work`}
                   className="w-full h-[300px] p-4 bg-black border border-charcoal rounded text-[13.5px] text-white placeholder:text-silver font-mono resize-none focus:outline-none focus:border-volt transition-colors leading-relaxed selection:bg-volt selection:text-black"
                 />
               ) : (
@@ -673,7 +673,7 @@ Include:
                         <div className="flex items-center gap-1.5">
                           {isLiveAtsCompany(company) ? (
                             <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-success-bg/80 text-success-text border border-success-text/50 flex items-center gap-1 shadow-[0_0_8px_rgba(52,211,153,0.18)]">
-                              <span>ATS Catalog (Oct 2026)</span>
+                              <span>Live openings</span>
                             </span>
                           ) : (
                             <span className="text-[10px] font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-black text-silver border border-charcoal">
@@ -820,13 +820,13 @@ Include:
               tag: "Directory",
               value: companies ? `${companies.length}+` : '…',
               label: "Employer Profiles",
-              sub: "FAANG, unicorns and cybersecurity firms (static catalogue, Oct 2026)",
+              sub: "FAANG, unicorns and cybersecurity firms from public sources",
             },
             {
               tag: "Role Listings",
               value: companies ? `${companies.reduce((a: number, c: any) => a + c.roles.length, 0)}+` : '…',
               label: "Role Listings",
-              sub: "Representative career tracks based on public job postings",
+              sub: "Live openings, campus programs and typical role profiles",
             },
             PRIVACY_STAT,
             {

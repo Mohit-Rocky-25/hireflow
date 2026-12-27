@@ -1,3 +1,4 @@
+import { versionLabel } from '@/config/release';
 import { coursesAndOpenSource } from '@/features/suggest/doc';
 import { fixGapLabel, quoteValidityLabel, resolveDossierDimensions, type DossierModel } from './dossierModel';
 import { SCORE_DESCRIPTOR } from '../../scoring/spec/canonicalSpec';
@@ -27,7 +28,6 @@ export async function generateDocxDossier(model: DossierModel): Promise<Blob> {
   const companyName = model.target?.company || 'Unspecified Employer';
   const tierName = model.target?.tier ? ` [${model.target.tier} Tier]` : '';
   const generatedDate = model.meta?.generatedAt ? new Date(model.meta.generatedAt).toLocaleString() : new Date().toLocaleString();
-  const engineVersion = model.meta?.engineVersion || '4.0.0';
 
   const children: any[] = [
     new Paragraph({
@@ -46,7 +46,7 @@ export async function generateDocxDossier(model: DossierModel): Promise<Blob> {
         new TextRun(candidateName),
         new TextRun({ text: ` | Source File: ${resumeLabel}` }),
         new TextRun({ text: ` | Generated: ${generatedDate}` }),
-        new TextRun({ text: ` | Engine: ${isTalentLens ? 'TalentLens Market Engine' : isAtsRoast ? 'ATS Roaster' : 'HireFlow'} v${engineVersion}` }),
+        new TextRun({ text: ` | Version: ${versionLabel(Boolean(model.v6))}` }),
       ],
     }),
     new Paragraph({
@@ -687,7 +687,7 @@ export async function generateDocxDossier(model: DossierModel): Promise<Blob> {
         heading: HeadingLevel.HEADING_2,
         children: [
           new TextRun({
-            text: `EXPERIMENTAL V5.1 COMPETENCY INTELLIGENCE (${exp.experimental_scoring.designation})`,
+            text: `EXPERIMENTAL COMPETENCY INTELLIGENCE (${exp.experimental_scoring.designation})`,
             bold: true,
           }),
         ],

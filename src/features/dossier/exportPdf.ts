@@ -1,3 +1,4 @@
+import { versionLabel } from '@/config/release';
 import { coursesAndOpenSource } from '@/features/suggest/doc';
 import { fixGapLabel, quoteValidityLabel, resolveDossierDimensions, type DossierModel } from './dossierModel';
 import { SCORE_DESCRIPTOR } from '../../scoring/spec/canonicalSpec';
@@ -313,10 +314,10 @@ export async function generatePdfDossier(rawModel: DossierModel): Promise<Uint8A
   });
 
   const engineLabel = isTalentLens
-    ? `TalentLens Market Engine v${model.meta.engineVersion}`
+    ? `TalentLens ${versionLabel(Boolean(model.v6))}`
     : isAtsRoast
-    ? `ATS Roaster Engine v${model.meta.engineVersion}`
-    : `HireFlow Engine v${model.meta.engineVersion}`;
+    ? `ATS Roaster ${versionLabel(Boolean(model.v6))}`
+    : versionLabel(Boolean(model.v6));
 
   page.drawText(`Evaluated: ${new Date(model.meta.generatedAt).toLocaleString()} • ${engineLabel}`, {
     x: margin + 12,
@@ -2058,7 +2059,7 @@ export async function generatePdfDossier(rawModel: DossierModel): Promise<Uint8A
     const exp = model.experimentalCompetencyIntelligence;
     drawSubsectionBanner(
       9,
-      'Experimental V5.1 Competency Intelligence (Not Human-Calibrated)',
+      'Experimental Competency Intelligence (Not Human-Calibrated)',
       `${exp.experimental_scoring.designation} • Eval: ${exp.evaluation_id}`,
       rgb(0.35, 0.2, 0.65)
     );
@@ -2096,7 +2097,7 @@ export async function generatePdfDossier(rawModel: DossierModel): Promise<Uint8A
       thickness: 0.5,
       color: rgb(0.85, 0.88, 0.9),
     });
-    p.drawText(`HIREFLOW v${model.meta.engineVersion} • Confidential Candidate Technical Dossier • Page ${i + 1} of ${pageCount}`, {
+    p.drawText(`${versionLabel(Boolean(model.v6))} • Confidential Candidate Technical Dossier • Page ${i + 1} of ${pageCount}`, {
       x: margin,
       y: margin + 4,
       size: 7,

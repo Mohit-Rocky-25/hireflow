@@ -25,7 +25,7 @@ describe('C12: Mobile & Tablet Responsiveness Audit (C12.1 - C12.5)', () => {
   });
 
   it('verifies data tables in key tools feature horizontal scroll wrappers (overflow-x-auto)', () => {
-    const methodologyPath = path.join(rootDir, 'src/pages/methodology/MethodologyPage.tsx');
+    const methodologyPath = path.join(rootDir, 'src/pages/methodology/RoasterV6Method.tsx');
     const methodologyCode = fs.readFileSync(methodologyPath, 'utf8');
     expect(methodologyCode).toContain('overflow-x-auto');
 

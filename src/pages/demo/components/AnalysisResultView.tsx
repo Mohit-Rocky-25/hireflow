@@ -1,3 +1,5 @@
+import { gradeLabel } from '@/features/ats/v6/labels';
+import { versionLabel } from '@/config/release';
 import { inputFromReport } from '../../../features/suggest/input';
 import React, { useState, useMemo } from 'react';
 import { ChevronUp, ChevronDown } from 'lucide-react';
@@ -173,7 +175,7 @@ export function AnalysisResultView({
   );
   // The saved scan as it was, with the rewrites that arrived after it was saved.
   const saved = audit?.findingsJson as { result?: object } | undefined;
-  const effectiveAudit: AuditEntry = (audit && result !== scored && saved?.result ? { ...audit, findingsJson: { ...saved, result: { ...saved.result, bulletRewrites: result.bulletRewrites } } } : audit) || {
+  const effectiveAudit: AuditEntry = (audit && result !== scored && saved?.result ? { ...audit, findingsJson: { ...saved, result: { ...saved.result, bulletRewrites: result.bulletRewrites, v6: result.v6 } } } : audit) || {
     schemaVersion: 1,
     id: 'tl-audit-' + Date.now(),
     targetKey: `tl:${company.id || slug(company.name)}:${slug(selectedRole.title)}`,
@@ -462,11 +464,8 @@ export function AnalysisResultView({
           { icon: ListChecks, title: 'Other roles here', sub: company.name, run: onBackToRoles },
           { icon: Building2, title: 'Another company', run: onChangeCompany },
           { icon: RotateCcw, title: 'Use another resume', run: onNewResume },
-          { icon: CircleHelp, title: 'Why this score', run: () => setIsWhyScoreOpen(true) },
+          { icon: CircleHelp, title: 'How scoring works', run: () => void window.open('/methodology', '_blank', 'noopener') },
         ]}
-        footer={
-          <WhyThisScoreDrawer isOpen={isWhyScoreOpen} onClose={() => setIsWhyScoreOpen(false)} trace={result.trace} toolName="TalentLens" />
-        }
       />
     );
   }
@@ -565,7 +564,7 @@ export function AnalysisResultView({
             <strong className="text-white">Your privacy:</strong> {reportPrivacyText(result.v6?.readMode === 'rules_plus_ai', savedToAccount)}
           </span>
         </div>
-        <span className="text-[11px] text-silver/60 shrink-0 hidden sm:inline">Canonical Spec v{result.trace?.specVersion || '4.1.0'}</span>
+        <span className="text-[11px] text-silver/60 shrink-0 hidden sm:inline">{versionLabel(Boolean(result.v6))}</span>
       </div>
 
       {resumeText && (
@@ -608,7 +607,18 @@ export function AnalysisResultView({
                 label="Download TalentLens Report"
               />
             )}
-            {!isInvalid && (
+            {useV6View && (
+              <a
+                href="/methodology"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center text-xs font-bold uppercase tracking-wider !text-white py-2 px-3.5 rounded-lg border border-white/25 bg-black hover:bg-hover-gray transition-colors"
+              >
+                How scoring works
+              </a>
+            )}
+            {/* The old five-part breakdown explains only results saved before the current rules. */}
+            {!isInvalid && !useV6View && (
               <button
                 type="button"
                 onClick={() => setIsWhyScoreOpen(true)}
@@ -623,7 +633,7 @@ export function AnalysisResultView({
             <span
               className={`px-3.5 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider border ${roleFitStyles}`}
             >
-              {result.readinessLabel || roleFitStatus}
+              {useV6View && result.v6 ? gradeLabel(result.v6) : result.readinessLabel || roleFitStatus}
             </span>
             <div className="text-right">
               {isInvalid ? (
@@ -696,6 +706,8 @@ export function AnalysisResultView({
               </span>
             </div>
           </div>
+        ) : useV6View ? (
+          selectedRole.desc && <p className="text-base sm:text-lg text-silver/90 leading-relaxed font-normal">{selectedRole.desc}</p>
         ) : (
           <p className="text-base sm:text-lg text-silver/90 leading-relaxed font-normal">
             Based on evidence found in your resume text, your profile currently demonstrates a{' '}
@@ -738,8 +750,6 @@ export function AnalysisResultView({
                     reason: p.notApplicableReason || 'Not applicable for candidate context',
                   }))
               : [],
-            engineVersion: result.trace?.engineVersion || '4.0.0',
-            taxonomyVersion: '2026.1',
             lastReviewedDate: 'October 2026',
           };
           return <CalculationBreakdownCollapsible details={calcDetails} />;
@@ -911,11 +921,10 @@ export function AnalysisResultView({
         {/* Stored Company Benchmark Provenance Box */}
         <div className="text-xs font-mono text-silver bg-black p-3 rounded border border-charcoal flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span className="font-bold text-white">Benchmark Source:</span> HireFlow Curated
-            Benchmark Index (Oct 2026 snapshot) | <span className="font-bold text-white">Spec Version:</span> v{result.trace?.specVersion || '4.1.0'}
-            | <span className="font-bold text-white">Benchmark Confidence:</span> Grounded on public intake criteria
+            <span className="font-bold text-white">Role data:</span> HireFlow&rsquo;s own summary of public information
+            | <span className="font-bold text-white">Scored with:</span> {versionLabel(Boolean(result.v6))}
           </div>
-          <div className="text-[11px] text-silver/60">Directional diagnostic benchmark. Not an automated hiring decision.</div>
+          <div className="text-[11px] text-silver/60">An estimate to help you prepare, not a hiring decision.</div>
         </div>
       </div>
 
@@ -1407,12 +1416,14 @@ export function AnalysisResultView({
         />
       </div>
 
-      <WhyThisScoreDrawer
-        isOpen={isWhyScoreOpen}
-        onClose={() => setIsWhyScoreOpen(false)}
-        trace={result.trace}
-        toolName="TalentLens"
-      />
+      {!useV6View && (
+        <WhyThisScoreDrawer
+          isOpen={isWhyScoreOpen}
+          onClose={() => setIsWhyScoreOpen(false)}
+          trace={result.trace}
+          toolName="TalentLens"
+        />
+      )}
     </div>
   );
 }

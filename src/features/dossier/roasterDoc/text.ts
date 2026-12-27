@@ -4,7 +4,7 @@ import type { Block, RoasterDocument } from './types';
 const esc = (v: string) => v.replace(/\|/g, '\\|').replace(/[\r\n]+/g, ' ');
 
 export function roasterMarkdown(d: RoasterDocument): string {
-  const out: string[] = [`# ${d.title}: ${d.candidate}`, '', `- **Target**: ${d.target}`, `- **Generated**: ${d.generated}`, `- **Engine**: ${d.engine}`, '', `**${d.cover.score}${d.cover.outOf ? ` ${d.cover.outOf}` : ''}** · ${d.cover.facts.join(' · ')}`, '', `**${d.cover.verdict}**`, '', d.cover.summary, '', `_${d.cover.next}_`, ''];
+  const out: string[] = [`# ${d.title}: ${d.candidate}`, '', `- **Target**: ${d.target}`, `- **Generated**: ${d.generated}`, `- **Version**: ${d.engine}`, '', `**${d.cover.score}${d.cover.outOf ? ` ${d.cover.outOf}` : ''}** · ${d.cover.facts.join(' · ')}`, '', `**${d.cover.verdict}**`, '', d.cover.summary, '', `_${d.cover.next}_`, ''];
   d.sections.forEach((s, i) => {
     out.push(`## ${i + 1}. ${s.title}`, '');
     if (s.intro) out.push(`_${s.intro}_`, '');
@@ -112,7 +112,7 @@ export async function roasterDocx(d: RoasterDocument): Promise<Blob> {
               new Paragraph({ spacing: { after: 160 }, children: [run('HireFlow  ', { bold: true, color: DOCX.volt, size: 20 }), run(d.title, { color: 'C9CCC3', size: 20 })] }),
               para(d.candidate, { font: HEAD_FONT, bold: true, size: 48, color: 'FFFFFF', after: 60 }),
               para(d.target, { color: 'C9CCC3', size: 22, after: 60 }),
-              para(`Generated ${d.generated} · Engine ${d.engine}`, { color: '8B8E86', size: 15, after: 0 }),
+              para(`Generated ${d.generated} · ${d.engine}`, { color: '8B8E86', size: 15, after: 0 }),
             ],
           }),
           new TableCell({

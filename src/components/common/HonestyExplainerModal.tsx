@@ -4,6 +4,7 @@
 // Always one click away on TalentLens and ATS Resume Roaster
 // ============================================================
 
+import { HIREFLOW_VERSION } from '@/config/release';
 import { DialogNav } from './DialogNav';
 import React from 'react';
 import { ShieldAlert, CheckCircle2, XCircle, Info, X, ExternalLink, HelpCircle } from 'lucide-react';
@@ -69,7 +70,7 @@ export const HonestyExplainerModal: React.FC<Props> = ({
                   What This Tool Is & What It Isn't
                 </h2>
                 <p className="text-xs text-silver">
-                  Clear disclosure for {resolvedToolName} | Measurement & Transparency Policy
+                  Clear disclosure for {resolvedToolName} | {HIREFLOW_VERSION}
                 </p>
               </div>
             </div>
@@ -78,7 +79,7 @@ export const HonestyExplainerModal: React.FC<Props> = ({
           {/* Core Principle Notice */}
           <div className="p-4 rounded-xl bg-warning-text/10 border border-warning-text/20 text-warning-text/90 text-xs leading-normal">
             <span className="font-bold text-warning-text">Core Principle: </span>
-            This tool simulates and estimates match signals based on text parsing heuristics. It does not certify, verify, guarantee, or predict real-world hiring outcomes.
+            This score is an estimate from fixed rules that read your text. It does not certify or guarantee anything, and it does not predict who gets hired.
           </div>
 
           {/* Side-by-side What It Is vs What It Isn't */}
@@ -95,11 +96,11 @@ export const HonestyExplainerModal: React.FC<Props> = ({
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-success-text mt-0.5">•</span>
-                  <span><strong>A pre-flight checklist</strong> to catch missing core technologies, passive duty phrasing, and unquantified bullets before submitting.</span>
+                  <span><strong>A pre-flight checklist</strong> to catch missing skills and lines that do not say what you did, before you apply.</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-success-text mt-0.5">•</span>
-                  <span><strong>An educational tool</strong> to help freshers and engineers structure their accomplishments with concrete metrics.</span>
+                  <span><strong>An educational tool</strong> to help freshers and engineers show their real work clearly. Numbers help, but are not required.</span>
                 </li>
               </ul>
             </div>
@@ -133,8 +134,8 @@ export const HonestyExplainerModal: React.FC<Props> = ({
               About "Found in your resume" vs "AI Interpretation":
             </div>
             <p>
-              When this tool quotes text under <em>"Found in your resume"</em>, a deterministic check proved that the exact phrase exists in your submitted text. 
-              However, this check only proves the words were typed—it does not prove the claim was truthful or that the AI interpretation of that claim is fair. Always verify recommendations yourself.
+              When this tool quotes text under <em>"Found in your resume"</em>, HireFlow has checked that the exact phrase is in the text you gave. 
+              However, this check only proves the words were typed—it does not prove the claim was truthful or that the AI understood it fairly. Always verify recommendations yourself.
             </p>
           </div>
         </div>

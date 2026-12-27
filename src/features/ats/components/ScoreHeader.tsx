@@ -264,8 +264,6 @@ export const ScoreHeader: React.FC<Props> = ({ result, headerRef }) => {
                             name: d.name,
                             reason: 'Weight redistributed to active dimensions when seniority gate is inactive.',
                           })),
-                    engineVersion: trace?.engineVersion || result.engineVersion || ATS_ENGINE_VERSION,
-                    taxonomyVersion: trace?.specVersion || result.specVersion || ATS_SPEC_VERSION,
                     lastReviewedDate: 'October 2026',
                   }}
                 />

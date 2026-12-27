@@ -452,6 +452,7 @@ export function ResumeChecker() {
               rewriting={rewriting}
               shadowNormalizedReport={shadowNormalizedReport}
               showFullReport={showFullReport}
+              targetTier={targetTier}
               openDrawer={openDrawer}
               saveFromResumeText={saveFromResumeText}
               profile={profile}

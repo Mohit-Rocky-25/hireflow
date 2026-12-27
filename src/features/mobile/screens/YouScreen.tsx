@@ -76,7 +76,7 @@ export function YouScreen() {
           {canInstall && <Row onClick={() => void install()} icon={Download} title="Install the app" sub="Opens full screen from your home screen" />}
           <Row to="/jd-library" icon={Bookmark} title="Saved jobs" sub="Job posts you kept" />
           <Row to="/methodology" icon={BookOpen} title="How scoring works" sub="The rules behind every score" />
-          <Row onClick={openPrivacyChoices} icon={SlidersHorizontal} title="Privacy choices" sub="AI reading and usage counts" />
+          <Row onClick={openPrivacyChoices} icon={SlidersHorizontal} title="Privacy choices" sub="What we store, and usage counts" />
           <Row to="/data" icon={Database} title="Your data" sub="Export it or delete it" />
           <Row to="/privacy" icon={ShieldCheck} title="Privacy policy" />
           <Row to="/terms" icon={FileText} title="Terms of use" />

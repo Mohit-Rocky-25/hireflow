@@ -5,6 +5,7 @@
 // nothing is scored or invented here. Buttons, toggles and the Yes / No quick check stay on the screen.
 // ============================================================
 
+import { HIREFLOW_VERSION } from '@/config/release';
 import type { AtsEngineResult, WeakBulletRewrite } from '@/features/ats/engine/types';
 import { fillDraft } from '@/features/ats/v6/joinAnswer';
 import { NO_VERSION, REWRITES_NOTE, TIP_LABEL } from '@/features/ats/aiRewrites';
@@ -48,6 +49,8 @@ import type { Block, Cell, DocSection, RoasterDocument, Tone } from './types';
 
 export interface RoasterDocInput {
   result: AtsEngineResult & { v6: RoasterReportV6 };
+  /** "ATS Resume Report" unless said otherwise. */
+  title?: string;
   resumeText: string;
   jobText: string;
   candidate: string;
@@ -424,7 +427,7 @@ function formatSection(r: RoasterDocInput['result'], resumeText: string): DocSec
   const missing = ([['Name', ci.name], ['Email', ci.email], ['Phone', ci.phone], ['LinkedIn', ci.linkedin], ['GitHub', ci.github], ['Portfolio', ci.portfolio]] as Array<[string, string | null | undefined]>).filter(([, v]) => !v).map(([k]) => k);
   const standard: Array<[string, string]> = [['experience', 'Work experience'], ['projects', 'Projects'], ['education', 'Education'], ['skills', 'Skills'], ['summary', 'Summary']];
   const noHeader = standard.filter(([id]) => !a.sectionsFound.includes(id)).map(([, n]) => n);
-  blocks.push(label('What the reader found in the file'), p(`${a.wordCount} words · ${plural(a.experienceEntriesCount, 'job')} · ${plural(a.projectsCount, 'project')} · ${plural(a.bulletsCount, 'bullet')}.${missing.length ? ` Contact details not found: ${missing.join(', ')}.` : ' All contact details found.'}${noHeader.length ? ` Section headings not found (heuristic): ${noHeader.join(', ')}.` : ''}`));
+  blocks.push(label('What the reader found in the file'), p(`${a.wordCount} words · ${plural(a.experienceEntriesCount, 'job')} · ${plural(a.projectsCount, 'project')} · ${plural(a.bulletsCount, 'bullet')}.${missing.length ? ` Contact details not found: ${missing.join(', ')}.` : ' All contact details found.'}${noHeader.length ? ` Section headings not found: ${noHeader.join(', ')}.` : ''}`));
   blocks.push(p('Text alone cannot show columns or text boxes. Open your PDF and check it is one column and that the text can be selected and copied.', { tone: 'muted' }));
   // Years are told once, under the Fit score; the breakdown is only here when the post states no years.
   const sm = r.seniorityMatchResult;
@@ -529,7 +532,7 @@ function aboutSection(i: RoasterDocInput): DocSection {
         ? `Evidence source: AI reading (${r.evidencePipeline?.model}) plus HireFlow's rule engine. Each quote the AI gave was checked word for word against your resume before it counted. The score itself is computed by HireFlow's fixed rules, not written by the AI.`
         : "Evidence source: HireFlow's rule engine only (no AI reading for this scan). The same inputs always give the same result."),
       p('Company and product names belong to their owners. HireFlow is not connected to any employer named here.', { tone: 'muted' }),
-      p("The Fit score is computed by HireFlow's V6 rules from the resume and job post you provided; the AI never writes a number. Rewrites and resume lines are templates built from your own words: check every fact before you use them. Real hiring is done by people and ATS systems differ; treat this as a structured self-review, not a hiring prediction.", { tone: 'muted' }),
+      p("The Fit score is computed by HireFlow's fixed rules from the resume and job post you provided; the AI never writes a number. Rewrites and resume lines are templates built from your own words: check every fact before you use them. Real hiring is done by people and ATS systems differ; treat this as a structured self-review, not a hiring prediction.", { tone: 'muted' }),
     ],
   };
 }
@@ -579,19 +582,19 @@ export function buildRoasterDocument(i: RoasterDocInput): RoasterDocument {
     fixFirstSection(r.v6, site),
     linesSection(r.v6),
     skillsSection(r, site),
-    formatSection(r, i.resumeText),
-    learningSection(r, i.planItems ?? [], i.suggestions?.ownProject?.title),
+    r.audit && formatSection(r, i.resumeText),
+    r.learningPath && learningSection(r, i.planItems ?? [], i.suggestions?.ownProject?.title),
     nextSection(i.suggestions, r.v6.requirements.some((x) => !x.notScored), site),
     readingSection(r),
     realitySection(i.factors ?? currentRealityFactors()),
     aboutSection(i),
   ].filter((s): s is DocSection => Boolean(s));
   const doc: RoasterDocument = {
-    title: 'ATS Resume Report',
+    title: i.title ?? 'ATS Resume Report',
     candidate: i.candidate,
     target: `${role}${i.company ? ` at ${i.company}` : ''}`,
     generated: i.generatedAt.slice(0, 10),
-    engine: r.engineVersion ? `${r.engineVersion}${r.v6 ? `+v${r.v6.modelVersion}` : ''}` : `v${r.v6.modelVersion}`,
+    engine: HIREFLOW_VERSION,
     cover: {
       score: fitWithheld(r.v6) ? NOT_SCORED : String(r.v6.fit.value),
       outOf: fitWithheld(r.v6) ? '' : '/ 100',

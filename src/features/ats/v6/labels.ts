@@ -105,8 +105,8 @@ export function rangeText(r: { value: number; low: number; high: number }): stri
   return r.low === r.high ? `${r.value}` : `${r.low}–${r.high}`;
 }
 
-export function provisionalText(report: Pick<RoasterReportV6, 'calibrated' | 'modelVersion'>): string | null {
-  return report.calibrated ? null : `Provisional (model ${report.modelVersion})`;
+export function provisionalText(report: Pick<RoasterReportV6, 'calibrated'>): string | null {
+  return report.calibrated ? null : 'Provisional score';
 }
 
 /** Plain explanation of how the Fit score is worked out, with the live parameter values. */
@@ -118,6 +118,7 @@ export function fitMethodLines(): string[] {
     `Credit per level: used at work 1, used in a project ${p.thetaProjectThin} to ${p.thetaProjectDeep} depending on how much real work the project shows, only listed ${p.thetaListed}, learning ${p.thetaLearning}, not found or "not used" 0.`,
     `For posts open to freshers, projects earn ${p.fresher.thetaProjectThin} to ${p.fresher.thetaProjectDeep} and listed skills ${p.fresher.thetaListed}, because a fresher has projects, not jobs.`,
     `A line that names a skill and not what you did with it ("Involved in …", "Worked on …") earns at most ${NEAR_WORK_CREDIT}. Problems solved on a practice site count as listed.`,
+    `A long skills list does not raise the score by itself: ${p.listedAllowanceBase} listed skills earn full listed credit (${p.fresher.listedAllowanceBase} on fresher posts), and ${p.listedAllowancePerEvidenced} more for each skill your work or projects show. The rest earn ${p.thetaLearning}, or nothing when ${p.stuffedListMin} or more skills are listed and none is shown.`,
     'Trainee jobs, apprenticeships and articleships count like any job. Internships count fully for fresher posts and slightly less for others. Industrial training counts a little less than that, and courses, virtual internships and industrial visits count far less.',
     `Fit score = weighted average credit: Required ${pct(1 - p.wPreferred - p.wDuties)}, Preferred ${pct(p.wPreferred)}, Duties ${pct(p.wDuties)}. A group the post does not have is left out.`,
     `Grade: A from ${p.cutA}, B from ${p.cutB}, C from ${p.cutC}, otherwise D. Failing a stated eligibility condition makes it D. A gap in years makes it D only when it is large and certain; otherwise it is shown beside the score.`,

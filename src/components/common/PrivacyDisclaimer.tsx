@@ -140,7 +140,7 @@ export function PrivacyDisclaimer() {
                   <EyeOff className="w-4 h-4 text-success-text shrink-0 mt-0.5" />
                   <div>
                     <strong className="text-text block font-medium">Where your resume is read</strong>
-                    Your resume is parsed and scored in your browser. When AI reading is on, its text and the job post go to a free AI service, after your name, email, phone and links are removed. We never send your documents to analytics or advertising trackers.
+                    Your resume is parsed and scored in your browser. For AI reading, its text and the job post go to a free AI service, after your name, email, phone and links are removed. We never send your documents to analytics or advertising trackers.
                   </div>
                 </div>
 

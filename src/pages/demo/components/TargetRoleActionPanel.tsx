@@ -61,9 +61,9 @@ export function TargetRoleActionPanel({
                 )}
               </div>
               <div className="mt-3 pt-2.5 border-t border-charcoal flex items-center justify-between text-xs">
-                <span className="text-silver uppercase tracking-wider font-semibold">Target Competencies</span>
+                <span className="text-silver uppercase tracking-wider font-semibold">Skills for this role</span>
                 <span className="font-bold text-volt text-sm">
-                  {selectedRole.competencies.length} to analyze
+                  {selectedRole.competencies.length} to check
                 </span>
               </div>
             </div>
@@ -71,7 +71,7 @@ export function TargetRoleActionPanel({
             {/* Competency signal tags */}
             <div className="mb-4">
               <div className="text-xs font-semibold text-silver uppercase tracking-wider mb-2">
-                Cognitive layers evaluated:
+                What the check looks for:
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {selectedRole.competencies.map((comp) => (
@@ -191,7 +191,7 @@ export function TargetRoleActionPanel({
 
         {/* Corporate Sourcing & Disclosures */}
         <div className="mt-4 pt-3 border-t border-charcoal/80 flex items-center justify-between text-xs text-silver">
-          <span>Corporate Job Intelligence</span>
+          <span>About this role data</span>
           <DataProvenanceModal
             triggerButtonText="Data Sources & Legal"
             triggerButtonClassName="text-volt hover:underline cursor-pointer"

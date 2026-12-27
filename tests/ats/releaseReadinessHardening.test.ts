@@ -302,7 +302,7 @@ Preferred:
     expect(dossier.experimentalCompetencyIntelligence).toBeTruthy();
 
     const md = generateMarkdownDossier(dossier);
-    expect(md).toContain('Experimental V5.1 Competency Intelligence');
+    expect(md).toContain('Experimental Competency Intelligence');
     expect(md).toContain('HEURISTIC_EXPERIMENTAL');
     expect(md).toContain('José Álvarez-García');
     expect(md).not.toContain('session_user_id');
@@ -311,7 +311,7 @@ Preferred:
     const zip = await JSZip.loadAsync(docxBytes);
     const docXml = await zip.file('word/document.xml')?.async('string');
     expect(docXml).toBeTruthy();
-    expect(docXml).toContain('EXPERIMENTAL V5.1 COMPETENCY INTELLIGENCE');
+    expect(docXml).toContain('EXPERIMENTAL COMPETENCY INTELLIGENCE');
     expect(docXml).toContain('José Álvarez-García (RESOLVED)');
     expect(docXml).toContain('HEURISTIC_EXPERIMENTAL');
     expect(docXml).not.toContain('session_user_id');
@@ -332,7 +332,7 @@ Preferred:
       pageTexts.push(content.items.map((it: any) => it.str).join(' '));
     }
     const extractedPdfText = pageTexts.join('\n');
-    expect(extractedPdfText.toUpperCase()).toContain('EXPERIMENTAL V5.1 COMPETENCY INTELLIGENCE');
+    expect(extractedPdfText.toUpperCase()).toContain('EXPERIMENTAL COMPETENCY INTELLIGENCE');
     expect(extractedPdfText.toUpperCase()).toContain('NOT HUMAN-CALIBRATED');
     expect(extractedPdfText).toContain('HEURISTIC_EXPERIMENTAL');
     expect(extractedPdfText).toContain('José Álvarez-García');

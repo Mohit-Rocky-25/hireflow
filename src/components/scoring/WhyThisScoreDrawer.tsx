@@ -5,6 +5,7 @@
 // Strictly adheres to Rule A2 (Zero UI arithmetic) & Dark Theme
 // ============================================================
 
+import { OLDER_RULES } from '@/config/release';
 import { DialogNav } from '../common/DialogNav';
 import React, { useState, useEffect, useMemo } from 'react';
 import { SCORE_DESCRIPTOR } from '../../scoring/spec/canonicalSpec';
@@ -163,7 +164,7 @@ export const WhyThisScoreDrawer: React.FC<WhyThisScoreDrawerProps> = ({
               Why This Score?
             </h2>
             <p className="text-xs text-silver mt-1 leading-relaxed">
-              Transparent, mathematical calculation trace derived from <span className="font-mono text-white">Canonical Spec v{trace.specVersion}</span>. Zero black-box AI guessing.
+              How the older rules worked out this saved score.
             </p>
           </div>
 
@@ -263,27 +264,10 @@ export const WhyThisScoreDrawer: React.FC<WhyThisScoreDrawerProps> = ({
 
           </div>
 
-          {/* 2. SPEC & TELEMETRY TOOLBAR */}
-          <div className="p-3 bg-[#101114] rounded-xl border border-charcoal text-[11px] font-mono grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-silver">
-            <div className="bg-black/50 p-2.5 rounded-lg border border-charcoal/40">
-              <span className="block text-[10px] uppercase text-silver/60 tracking-wider">Spec Version</span>
-              <span className="font-bold text-white text-xs">v{trace.specVersion}</span>
-            </div>
-            <div className="bg-black/50 p-2.5 rounded-lg border border-charcoal/40">
-              <span className="block text-[10px] uppercase text-silver/60 tracking-wider">Engine Build</span>
-              <span className="font-bold text-white text-xs">v{trace.engineVersion}</span>
-            </div>
-            <div className="bg-black/50 p-2.5 rounded-lg border border-charcoal/40">
-              <span className="block text-[10px] uppercase text-silver/60 tracking-wider">Active Rubric</span>
-              <span className="font-bold text-volt text-xs capitalize">{trace.profileId} Candidate</span>
-            </div>
-            <div className="bg-black/50 p-2.5 rounded-lg border border-charcoal/40">
-              <span className="block text-[10px] uppercase text-silver/60 tracking-wider">Deterministic SHA</span>
-              <span className="font-bold text-white text-xs truncate block" title={trace.specFingerprint}>
-                #{trace.specFingerprint.substring(0, 10)}…
-              </span>
-            </div>
-          </div>
+          {/* 2. Which rules made this score */}
+          <p className="p-3 bg-[#101114] rounded-xl border border-charcoal text-[12px] text-silver">
+            Scored with {OLDER_RULES}. Check the resume again for a score from the current rules.
+          </p>
 
           {/* 3. SEGMENTED FILTER TABS */}
           <div className="flex items-center justify-between border-b border-charcoal pb-3 flex-wrap gap-2">

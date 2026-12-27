@@ -72,7 +72,7 @@ describe('Phase 10.5 Workstream B — UI State, Contracts & Scan Lifecycle Integ
       const result = buildFresherEngineResult();
       const html = renderToString(React.createElement(ScoreHeader, { result }));
       expect(result.specVersion).toBe('3.0.0');
-      expect(html).not.toContain('Scoring Spec Updated');
+      expect(html).not.toContain('The scoring rules have changed');
     });
 
     it('DOES show stale version banner when specVersion is outdated (e.g. 2.4.0) or fingerprint mismatches', () => {
@@ -87,9 +87,9 @@ describe('Phase 10.5 Workstream B — UI State, Contracts & Scan Lifecycle Integ
           },
         })
       ).replace(/<!-- -->/g, '');
-      expect(oldVersionHtml).toContain('Scoring Spec Updated');
-      expect(oldVersionHtml).toContain('v2.4.0');
-      expect(oldVersionHtml).toContain('v3.0.0');
+      expect(oldVersionHtml).toContain('The scoring rules have changed');
+      // The person is told the rules changed, not the internal numbers.
+      expect(oldVersionHtml).not.toMatch(/v\d+\.\d+/);
 
       const mismatchedFpHtml = renderToString(
         React.createElement(ScoreHeader, {
@@ -100,7 +100,7 @@ describe('Phase 10.5 Workstream B — UI State, Contracts & Scan Lifecycle Integ
           },
         })
       ).replace(/<!-- -->/g, '');
-      expect(mismatchedFpHtml).toContain('Scoring Spec Updated');
+      expect(mismatchedFpHtml).toContain('The scoring rules have changed');
 
       // TalentLens caller without custom currentSpecVersion retains 2.4.0 default comparison
       const talentLensHtml = renderToString(
@@ -109,8 +109,7 @@ describe('Phase 10.5 Workstream B — UI State, Contracts & Scan Lifecycle Integ
           storedFingerprint: 'legacy',
         })
       ).replace(/<!-- -->/g, '');
-      expect(talentLensHtml).toContain('Scoring Spec Updated');
-      expect(talentLensHtml).toContain('v3.0.0');
+      expect(talentLensHtml).toContain('The scoring rules have changed');
     });
 
     it('renders canonical skill labels (never undefined) in Top Reasons Moving This Estimate', () => {

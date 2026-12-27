@@ -2,7 +2,7 @@
 
 HireFlow is a single-page React application served as static files from Vercel, with two small serverless
 functions and a Supabase backend. Everything that scores a resume runs in the browser; the server only
-reads text with AI (optional) and stores data for signed-in users.
+reads text with AI and stores data for signed-in users.
 
 ## Runtime components
 
@@ -21,12 +21,12 @@ reads text with AI (optional) and stores data for signed-in users.
 | Path | Contents |
 |---|---|
 | `src/App.tsx` | Routes, lazy page loading, app-wide sign-in sheet and phone tab bar |
-| `src/features/ats/` | ATS Resume Roaster: `v6/` (live scorer), `engine/` (V5 evidence layer), `v51/` (shadow), report components |
+| `src/features/ats/` | ATS Resume Roaster: `v6/` (the live hireflow@2027 scorer), `engine/` (reading and evidence), `v51/` (internal experiment, never shown), report components. Folder names keep the internal model numbers; people only ever see `HIREFLOW_VERSION` (`src/config/release.ts`) |
 | `src/features/auth/` | Google sign-in and sign-in gates (what needs an account: `src/config/guestAccess.ts`) |
 | `src/features/landing/`, `my-space/`, `career-path/`, `suite/`, `dossier/` | Landing page, saved work, career tools, briefs and opportunities, PDF/DOCX/Markdown exports |
 | `src/pages/` | Route pages; TalentLens lives under `pages/demo/` |
 | `src/pathways/` | Offer calculator: tax and pay rules, engine, pages |
-| `src/features/suggest/` | Projects, certificates and open source for one job post and one resume; reads the V6 requirements, never changes a score |
+| `src/features/suggest/` | Projects, certificates and open source for one job post and one resume; reads the scored requirements, never changes a score |
 | `src/careers-core/` | Company and role catalogue schema, registry and derivations |
 | `src/server/` | AI provider router, quotas, Supabase user verification (imported by `api/`) |
 | `src/sync/` | Supabase gateway, cloud sync, account erasure |
@@ -42,20 +42,21 @@ resume file ──► parse (pdf.js / Mammoth) ──► sections + lines
 job post    ──► tag sentences: Required / Preferred / Duty / Eligibility / Context
                     │
                     ▼
-        V5 evidence layer: skill taxonomy, aliases, OR groups,
+        Evidence layer: skill list, spellings, OR groups,
         negation, bare-list detection, quote checks
                     │            ▲
-                    │            └── optional AI reading ──► checked in V6 (aiRows.ts)
+                    │            └── optional AI reading ──► checked by the rules (aiRows.ts)
                     ▼
-        V6: evidence level per requirement → Fit, grade, range, Fix first
+        hireflow@2027: evidence level per requirement → Fit, grade, range, Fix first
 ```
 
 The AI reading (`src/features/ats/v6/aiRows.ts`) may raise a row shown in other words, or add a requirement the
 skill list does not know. Its quote must be verbatim in the resume, a tool must be named, and AI-read rows are
-labelled "read by AI" and counted cautiously in the score range. When a line may show a skill without naming it, the
-report asks a Yes / No question, and the answer updates the score. See [`AI_PIPELINE.md`](AI_PIPELINE.md).
+labelled "read by AI" and counted cautiously in the score range. On a computer science job a skill counts only when the
+resume names it. On other jobs a line that may show a skill without naming it becomes a Yes / No question, and the answer
+updates the score. TalentLens uses the same scorer, the same report and the same downloads. See [`AI_PIPELINE.md`](AI_PIPELINE.md).
 
-V6 parameters live in `V6_PARAMS` (`src/features/ats/v6/params.ts`). They change only with calibration
+The parameters live in `V6_PARAMS` (`src/features/ats/v6/params.ts`). They change only with calibration
 results from `scripts/v6/fit-params.ts` or explicit owner approval.
 
 ## Access and data

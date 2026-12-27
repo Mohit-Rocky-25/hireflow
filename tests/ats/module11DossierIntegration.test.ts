@@ -131,7 +131,7 @@ Excel, HTML
     });
 
     const md = generateMarkdownDossier(dossier);
-    expect(md).toContain('Experimental V5.1 Competency Intelligence');
+    expect(md).toContain('Experimental Competency Intelligence');
     expect(md).toContain('HEURISTIC_EXPERIMENTAL — NOT HUMAN_CALIBRATED');
     expect(md).not.toContain('secret_session_user_999');
 
