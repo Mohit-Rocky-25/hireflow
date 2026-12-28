@@ -8,7 +8,20 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getSupabase, isSupabaseRuntimeConfigured } from './supabaseClient';
 import { useAuthStore } from './useAuthStore';
+import { readGoogleReturn, type GoogleReturn } from './googleDirect';
 import { explainAuthError, validateReturnToPath, type AuthProblem } from './authErrors';
+
+// Read once and kept, because React may run the effect twice and the answer is only good once.
+let answer: GoogleReturn | null = null;
+function takeGoogleReturn(): GoogleReturn | null {
+  const found = readGoogleReturn(window.location.hash);
+  if (found) {
+    answer = found;
+    // The token must not stay in the address bar or the browser history.
+    window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
+  }
+  return answer;
+}
 
 export const AuthCallbackPage: React.FC = () => {
   const navigate = useNavigate();
@@ -27,6 +40,13 @@ export const AuthCallbackPage: React.FC = () => {
       const errorParam = params.get('error');
       const errorDesc = params.get('error_description');
       const codeParam = params.get('code');
+      const google = takeGoogleReturn();
+
+      if (google && 'error' in google) {
+        if (!active) return;
+        setErrorInfo(explainAuthError(google.error));
+        return;
+      }
 
       if (errorParam) {
         if (!active) return;
@@ -47,7 +67,9 @@ export const AuthCallbackPage: React.FC = () => {
         let {
           data: { session },
           error,
-        } = await supabase.auth.getSession();
+        } = google
+          ? await supabase.auth.signInWithIdToken({ provider: 'google', token: google.token, nonce: google.nonce })
+          : await supabase.auth.getSession();
 
         if (!session && !error && codeParam) {
           const exchanged = await supabase.auth.exchangeCodeForSession(codeParam);
