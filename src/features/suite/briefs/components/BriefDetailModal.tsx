@@ -13,7 +13,7 @@ import { HIREFLOW_VERSION } from '@/config/release';
 import { useIsPhone } from '../../../mobile/useIsPhone';
 // Opened from reports that live only in their page, so every link here opens in a new tab.
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { OpenLink as Link } from '../../../held/OpenLink';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { CheckCircle2, ExternalLink, ArrowRight } from 'lucide-react';
 import { DialogNav } from '../../../../components/common/DialogNav';

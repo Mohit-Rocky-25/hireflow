@@ -7,18 +7,19 @@
 // ============================================================
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowLeft, Building2, FileCheck2, Home, Route as RouteIcon, UserRound } from 'lucide-react';
+import { ArrowLeft, Building2, FileCheck2, GraduationCap, Hammer, Home, Route as RouteIcon, UserRound } from 'lucide-react';
 import { HireFlowMark } from '../../components/brand/HireFlowLogo';
 import { UserAvatar } from '../../components/common/UserAvatar';
 import { useAuthStore } from '../auth/useAuthStore';
 import { useSafeBack } from '../../lib/nav/useSafeBack';
 import { APP_TABS, hidesTabBar, isTabRoot, tabFor, titleFor, type AppTab } from './appNav';
+import { TOOLS_HELD } from '../../config/heldTools';
 import { useAppBarStore } from './useAppBar';
 
 const ICONS: Record<AppTab['id'], React.ComponentType<{ className?: string; strokeWidth?: number }>> = {
   home: Home,
-  check: FileCheck2,
-  companies: Building2,
+  check: TOOLS_HELD ? Hammer : FileCheck2,
+  companies: TOOLS_HELD ? GraduationCap : Building2,
   career: RouteIcon,
   you: UserRound,
 };

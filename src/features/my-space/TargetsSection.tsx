@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { TOOLS_HELD } from '../../config/heldTools';
 import { useNavigate } from 'react-router-dom';
 import { useMySpaceStore } from './useMySpaceStore';
 import { useAuditStore } from '@/features/journal/useAuditStore';
@@ -244,13 +245,13 @@ export const TargetsSection: React.FC<TargetsSectionProps> = ({
                         )}
                       </div>
 
-                      <button
+                      {!TOOLS_HELD && <button
                         type="button"
                         onClick={() => handleScan(row)}
                         className="px-3 py-1.5 rounded-full border border-[var(--ms-border)] text-xs font-semibold text-[var(--ms-ink)] hover:border-[var(--ms-accent)]/40 hover:text-[var(--ms-accent-text)] transition-colors cursor-pointer"
                       >
                         Scan again
-                      </button>
+                      </button>}
 
                       {row.lastAuditId && (
                         <button
@@ -262,7 +263,7 @@ export const TargetsSection: React.FC<TargetsSectionProps> = ({
                         </button>
                       )}
                     </>
-                  ) : (
+                  ) : !TOOLS_HELD && (
                     <button
                       type="button"
                       onClick={() => handleScan(row)}

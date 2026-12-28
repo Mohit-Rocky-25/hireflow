@@ -5,7 +5,7 @@
 // ============================================================
 
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { OpenLink as Link } from '../../held/OpenLink';
 import { Dropdown } from '../../../components/career-path/Dropdown';
 import { sanitizeUrl } from '@/lib/security';
 import { CompanyLogo } from '../../../components/common/CompanyLogo';

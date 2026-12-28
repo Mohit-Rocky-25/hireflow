@@ -13,6 +13,7 @@ Internal model numbers stay in code and saved data only.
 ## hireflow@2027 - 2026-12-27
 
 ### Changed
+- **ATS Roaster and TalentLens are held back** with a "Coming soon" page that says why: on real resumes and job posts they read about 8 in 10 skills correctly. Home, menus, the phone app's tabs and every other page now lead to Build Briefs, Opportunities and Career Path. Saved scans can still be opened. One switch in `src/config/heldTools.ts` opens both tools again.
 - **One version name.** Internal numbers no longer show on any page, report or download. Results saved before the current rules are marked as such.
 - **How scoring works** describes only the current rules, including the limit on skills that are only listed, when there is no score and what AI does. The older rules and their live demo were removed from the page.
 - **TalentLens downloads** are now the same report as the resume checker's. The older one showed market-fit and readiness figures that disagreed with the score on screen.

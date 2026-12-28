@@ -5,7 +5,8 @@
 // ============================================================
 
 import React, { useState, useMemo, useRef, useLayoutEffect, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { TOOLS_HELD } from '../../../config/heldTools';
+import { OpenLink as Link } from '../../held/OpenLink';
 import { Dropdown } from '../../../components/career-path/Dropdown';
 import {
   DEGREE_BRANCH_CATALOG,
@@ -71,7 +72,9 @@ export function SkillsToClosePanel() {
         </div>
         <div className="bg-black/80 border border-charcoal rounded-lg p-5 text-xs space-y-3">
           <p className="text-silver text-sm leading-relaxed">
-            No recent resume scan found. Run a scan in ATS Resume Roaster to detect skill gaps for your target path and see your targeted skills to close.
+            {TOOLS_HELD
+              ? 'This list fills in from a resume scan. The ATS Roaster is coming soon; until then, start with a project in Build Briefs.'
+              : 'No recent resume scan found. Run a scan in ATS Resume Roaster to detect skill gaps for your target path and see your targeted skills to close.'}
           </p>
           <div className="pt-2 flex flex-wrap gap-3">
             <Link

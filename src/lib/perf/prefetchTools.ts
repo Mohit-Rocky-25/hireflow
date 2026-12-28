@@ -1,6 +1,8 @@
 // After the home page has settled, fetch the code for the two main tools in the background so that
 // "Check my resume" and TalentLens open almost instantly. Skipped on slow connections and Data Saver.
 
+import { TOOLS_HELD } from '../../config/heldTools';
+
 type NetInfo = { saveData?: boolean; effectiveType?: string };
 
 let started = false;
@@ -17,7 +19,7 @@ function whenIdle(run: () => void, delayMs: number): void {
 }
 
 export function prefetchMainTools(): void {
-  if (started || typeof window === 'undefined' || slowOrSaving()) return;
+  if (TOOLS_HELD || started || typeof window === 'undefined' || slowOrSaving()) return;
   started = true;
   whenIdle(() => {
     void import('../../pages/tools/ResumeChecker').catch(() => {});

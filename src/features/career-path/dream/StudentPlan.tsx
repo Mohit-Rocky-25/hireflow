@@ -1,6 +1,7 @@
 // "I'm in college": a short form, then the roadmap from today to the dream level.
 // Every answer lives in the URL; "Build my roadmap" adds a history step, so Back returns to the answers.
 import React, { useMemo } from 'react';
+import { TOOLS_HELD } from '../../../config/heldTools';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Dropdown } from '../../../components/career-path/Dropdown';
 import { DEGREE_BRANCH_CATALOG } from '../../../data/careerLadders/degreesAndBranches';
@@ -375,7 +376,7 @@ function StudentResult({ a }: { a: Answers }) {
       <Section id="next" eyebrow="5 · Now" title="What to do this semester">
         <ol className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {[
-            { t: 'Know where you stand', b: 'Run your resume against a real job post to see which skills it already proves.', to: '/tools/resume-checker', cta: 'Check my resume' },
+            ...(TOOLS_HELD ? [] : [{ t: 'Know where you stand', b: 'Run your resume against a real job post to see which skills it already proves.', to: '/tools/resume-checker', cta: 'Check my resume' }]),
             { t: 'Build proof', b: 'Two solid projects that show the skills this company screens for.', to: '/tools/build-briefs', cta: 'Find projects' },
             { t: 'Prepare for the rounds', b: `Timed coding and core CS for the ${plan.entryRoutes[0]?.selectionRounds.length ?? 'usual'} rounds of your top route${plan.entryRoutes[0] ? ` (${plan.entryRoutes[0].name})` : ''}.`, to: '/tools/credential-engine', cta: 'Find courses' },
           ].map((x, i) => (

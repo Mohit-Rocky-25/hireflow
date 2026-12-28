@@ -7,7 +7,9 @@
 // ============================================================
 
 import React, { useMemo } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { TOOLS_HELD, heldToolAt } from '../../config/heldTools';
+import { useNavigate } from 'react-router-dom';
+import { OpenLink as Link } from '../held/OpenLink';
 import { UserAvatar } from '@/components/common/UserAvatar';
 import { useSkillResourceCounts } from './useSkillResourceCounts';
 import { useAuditStore } from '@/features/journal/useAuditStore';
@@ -248,7 +250,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
       to: '/tools/career-path',
       line: 'Levels, ladders and a roadmap to your target role',
     },
-  ];
+  ].filter((t) => heldToolAt(t.to) === null);
 
 
   return (
@@ -334,7 +336,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
               </div>
               <div className="mt-4 flex-1">
                 <Sparkline scores={focusHistory} />
-                {focusHistory.length < 2 && (
+                {!TOOLS_HELD && focusHistory.length < 2 && (
                   <p className="text-xs text-[var(--ms-muted)]">Scan this job again after you update your resume to see your trend.</p>
                 )}
               </div>
@@ -347,6 +349,8 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
                 </Link>
               </div>
             </>
+          ) : TOOLS_HELD ? (
+            <p className="mt-3 text-[14px] leading-relaxed text-[var(--ms-body)]">No scans here. The ATS Roaster and TalentLens are coming soon.</p>
           ) : (
             <div className="mt-3 space-y-3">
               <p className="text-[14px] leading-relaxed text-[var(--ms-body)]">

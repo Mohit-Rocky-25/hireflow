@@ -6,8 +6,10 @@
 // ============================================================
 
 import { useSignOutConfirm } from '@/features/auth/SignOutConfirm';
+import { heldToolAt } from '../../config/heldTools';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, NavLink, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { NavLink, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { OpenLink as Link } from '../held/OpenLink';
 import { HireFlowMark } from '@/components/brand/HireFlowLogo';
 import { UserAvatar } from '@/components/common/UserAvatar';
 import { AccountMenu } from './components/AccountMenu';
@@ -53,7 +55,7 @@ const TOOLS = [
   { label: 'Build Briefs', to: '/tools/build-briefs' },
   { label: 'Opportunities', to: '/tools/credential-engine' },
   { label: 'Career Path', to: '/tools/career-path' },
-];
+].filter((t) => heldToolAt(t.to) === null);
 
 const sectionPath = (id: WorkspaceSectionId) => (id === 'overview' ? '/my-space' : `/my-space/${id}`);
 

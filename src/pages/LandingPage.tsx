@@ -14,6 +14,8 @@ import { LogoMarquee } from '../features/landing/LogoMarquee';
 import { PLATFORM_DATA_META, getCompanyCountsSummary, formatCount } from '../data/meta';
 import { DataProvenanceModal } from '../components/common/DataProvenanceModal';
 import { LandingStory } from '../features/landing/LandingStory';
+import { TOOLS_HELD } from '../config/heldTools';
+import { HeldHeroCard, HeldHeroCopy, HeldSections } from '../features/held/HeldLanding';
 import { HeroScan } from '../features/landing/HeroScan';
 import { MotionConfig, motion } from 'motion/react';
 import { useIsPhone } from '../features/mobile/useIsPhone';
@@ -91,6 +93,8 @@ function DesktopLanding() {
                 <RiseWords text="career." delay={0.29} className="hf-hero-shine" play={play} />
               </h1>
 
+              {TOOLS_HELD ? <HeldHeroCopy play={play} /> : (
+              <>
               <motion.p
                 initial={{ opacity: 0, y: 14 }}
                 animate={play ? { opacity: 1, y: 0 } : undefined}
@@ -122,6 +126,8 @@ function DesktopLanding() {
                   All tools
                 </Link>
               </motion.div>
+              </>
+              )}
             </div>
 
             {/* Right: the example scan, reading live */}
@@ -131,10 +137,12 @@ function DesktopLanding() {
               transition={{ duration: 0.8, delay: 0.2, ease: EASE }}
               className="w-full max-w-[580px] mx-auto lg:mx-0 lg:justify-self-end pb-20"
             >
-              <HeroScan trackRef={heroRef} play={play} />
+              {TOOLS_HELD ? <HeldHeroCard /> : <HeroScan trackRef={heroRef} play={play} />}
             </motion.div>
           </div>
 
+          {TOOLS_HELD ? <HeldSections /> : (
+          <>
           {/* ── 2. Stats Bento Grid (High-Density Telemetry) ── */}
           <div className="mt-16 sm:mt-24 max-w-[1280px] mx-auto">
             <Stagger className="grid grid-cols-1 md:grid-cols-3 gap-5 text-left" gap={0.1}>
@@ -255,11 +263,13 @@ function DesktopLanding() {
             </div>
             <LogoMarquee companies={TOP_COMPANIES} />
           </div>
+          </>
+          )}
         </div>
       </section>
 
       {/* ── 3. The story below the employers: problem, how it works, sample report, promises, audiences, FAQ ── */}
-      <LandingStory variant="classic" />
+      {!TOOLS_HELD && <LandingStory variant="classic" />}
 
       {/* ── 7. Minimal Footer ── */}
       <footer className="border-t border-charcoal bg-black pb-24 md:pb-12">
@@ -272,7 +282,7 @@ function DesktopLanding() {
               <Link to="/tools" className="text-silver hover:text-volt transition-colors">Tools Hub</Link>
               <Link to="/methodology" className="text-silver hover:text-volt transition-colors">Methodology</Link>
               <Link to="/data" className="text-silver hover:text-volt transition-colors">Your Data</Link>
-              <Link to="/demo" className="text-silver hover:text-volt transition-colors">TalentLens</Link>
+              {!TOOLS_HELD && <Link to="/demo" className="text-silver hover:text-volt transition-colors">TalentLens</Link>}
               <Link to="/privacy" className="text-silver hover:text-volt transition-colors">Privacy</Link>
               <button type="button" onClick={openPrivacyChoices} className="text-silver hover:text-white transition-colors cursor-pointer">Privacy choices</button>
               <Link to="/terms" className="text-silver hover:text-volt transition-colors">Terms</Link>

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { TOOLS_HELD } from '../../config/heldTools';
+import { OpenLink as Link } from '../held/OpenLink';
 import { useAuditStore } from '@/features/journal/useAuditStore';
 import { humanizeEnum } from '@/lib/ui/copy';
 import { formatDelta } from '@/features/journal/deltaEngine';
@@ -230,7 +231,9 @@ export const ScansSection: React.FC<ScansSectionProps> = ({
           <div>
             <h3 className="text-base font-bold text-[var(--ms-ink)]">No Scans Recorded Yet</h3>
             <p className="text-[var(--ms-muted)] text-xs mt-1 max-w-md mx-auto leading-relaxed">
-              Run your first resume scan with ATS Resume Roaster or calibrate against target companies with TalentLens.
+              {TOOLS_HELD
+                ? 'Scans you made earlier stay here. New scans open when the ATS Roaster and TalentLens are ready.'
+                : 'Run your first resume scan with ATS Resume Roaster or calibrate against target companies with TalentLens.'}
             </p>
           </div>
           <div className="flex justify-center gap-3 pt-2">

@@ -3,6 +3,7 @@
  * so this page cannot drift from the score.
  */
 
+import { TOOLS_HELD } from '../../config/heldTools';
 import React from 'react';
 import { Info, Scale } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -32,6 +33,12 @@ export function MethodologyPage() {
           </p>
           <p className="mt-2 text-xs font-mono text-silver max-w-4xl">{SCORE_DESCRIPTOR}</p>
         </div>
+
+        {TOOLS_HELD && (
+          <p className="text-[15px] leading-relaxed text-silver max-w-4xl">
+            The ATS Roaster and TalentLens are coming soon. These are the rules they use, kept here for people with saved scans.
+          </p>
+        )}
 
         <RoasterV6Method />
 

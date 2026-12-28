@@ -4,7 +4,9 @@
 // ============================================================
 
 import React, { useEffect, useRef, useState } from 'react';
-import { Link, useSearchParams, Navigate } from 'react-router-dom';
+import { TOOLS_HELD } from '../../../config/heldTools';
+import { useSearchParams, Navigate } from 'react-router-dom';
+import { OpenLink as Link } from '../../../features/held/OpenLink';
 import {
   Compass,
   Building2,
@@ -171,7 +173,7 @@ export function CareerPathHub() {
 
       {/* Candidate Market Tier Positioning Card */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 mb-12">
-        {!tierStatus ? (
+        {!tierStatus ? !TOOLS_HELD && (
           <div className="rounded-lg bg-near-black border border-charcoal p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded bg-black border border-charcoal flex items-center justify-center text-silver shrink-0">

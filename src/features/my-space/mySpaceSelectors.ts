@@ -1,4 +1,5 @@
 import { actionsForGap, gapSkillName, rescanUrlForAudit, scanUrlForTarget } from './mySpaceLinks';
+import { heldToolAt } from '../../config/heldTools';
 import type {
   AuditEntry,
   CandidateProfile,
@@ -151,7 +152,18 @@ export interface NextBestAction {
  * 3. Watchlist target has never been scanned -> Scan against <target>
  * 4. No scans exist -> Scan your resume
  */
-export function getNextBestAction(
+export function getNextBestAction(...args: Parameters<typeof everyNextAction>): NextBestAction {
+  const next = everyNextAction(...args);
+  if (!heldToolAt(next.actionUrl)) return next;
+  return {
+    title: 'Build one project you can show',
+    description: 'Pick a project with steps you can check yourself. Finished work is the strongest line on a resume.',
+    buttonText: 'Find a project',
+    actionUrl: '/tools/build-briefs',
+  };
+}
+
+function everyNextAction(
   audits: readonly AuditEntry[],
   targets: readonly WatchlistTarget[],
   planItems: readonly PlanItem[],
@@ -184,6 +196,7 @@ export function getNextBestAction(
         if (!plannedGapIds.has(g.id)) {
           const targetName = a.jd.company || 'your target';
           const first = actionsForGap(g, a)[0];
+          if (!first) continue;
           return {
             title: `Close your ${gapSkillName(g)} gap`,
             description: `Closing this gap is the highest-impact step toward ${targetName}. ${first.hint}.`,
@@ -383,7 +396,7 @@ export function buildContinueWorkItems(input: {
     });
   }
 
-  return items.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+  return items.filter((i) => heldToolAt(i.to) === null).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
 }
 
 export function buildUnifiedActivityFeed(input: {

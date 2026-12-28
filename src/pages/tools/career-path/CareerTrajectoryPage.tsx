@@ -5,7 +5,9 @@
 // (how many roles, how many companies, which sources, when they were checked).
 // ============================================================
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, NavLink, useSearchParams } from 'react-router-dom';
+import { TOOLS_HELD } from '../../../config/heldTools';
+import { NavLink, useSearchParams } from 'react-router-dom';
+import { OpenLink as Link } from '../../../features/held/OpenLink';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { PublicNavbar } from '@/components/common/PublicNavbar';
 import { useUrlState } from '@/lib/useUrlState';
@@ -469,7 +471,9 @@ function MyTrajectory() {
             <>
               <h2 className="mt-2 text-[24px] text-white">No scan yet</h2>
               <p className="mt-1 text-[14.5px] leading-relaxed text-silver">
-                Scan your resume once and this page will check which next-step skills your resume already shows. Until then, pick your role and step below.
+                {TOOLS_HELD
+                  ? 'Resume scans are coming soon. For now, pick your role and step below.'
+                  : 'Scan your resume once and this page will check which next-step skills your resume already shows. Until then, pick your role and step below.'}
               </p>
               <Link to="/tools/resume-checker" className="mt-4 inline-flex h-10 items-center rounded-xl bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 px-4 text-[14px] font-bold">
                 Check my resume

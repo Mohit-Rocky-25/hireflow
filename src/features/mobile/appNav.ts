@@ -2,6 +2,8 @@
 // Phone app: where each page sits. Pure, so the back arrow, the bottom bar and the tests share one map.
 // ============================================================
 
+import { TOOLS_HELD, heldToolAt } from '../../config/heldTools';
+
 export interface AppTab {
   id: 'home' | 'check' | 'companies' | 'career' | 'you';
   label: string;
@@ -10,8 +12,8 @@ export interface AppTab {
 
 export const APP_TABS: readonly AppTab[] = [
   { id: 'home', label: 'Home', href: '/' },
-  { id: 'check', label: 'Check', href: '/tools/resume-checker' },
-  { id: 'companies', label: 'Companies', href: '/demo' },
+  TOOLS_HELD ? { id: 'check', label: 'Projects', href: '/tools/build-briefs' } : { id: 'check', label: 'Check', href: '/tools/resume-checker' },
+  TOOLS_HELD ? { id: 'companies', label: 'Courses', href: '/tools/credential-engine' } : { id: 'companies', label: 'Companies', href: '/demo' },
   { id: 'career', label: 'Career', href: '/tools/career-path' },
   { id: 'you', label: 'You', href: '/you' },
 ];
@@ -23,6 +25,9 @@ const clean = (path: string) => path.replace(/\/+$/, '') || '/';
 export function tabFor(pathname: string): AppTab['id'] | null {
   const p = clean(pathname);
   if (p === '/') return 'home';
+  if (heldToolAt(p)) return null;
+  if (TOOLS_HELD && under(p, '/tools/build-briefs')) return 'check';
+  if (TOOLS_HELD && under(p, '/tools/credential-engine')) return 'companies';
   if (under(p, '/tools/resume-checker')) return 'check';
   if (under(p, '/demo')) return 'companies';
   if (['/tools/career-path', '/tools/offer-calculator', '/tools/cgpa-calculator', '/tools/build-briefs', '/tools/credential-engine'].some((b) => under(p, b))) return 'career';
@@ -44,6 +49,7 @@ export function hidesTabBar(pathname: string): boolean {
 export function upFrom(pathname: string, search: string): string {
   const p = clean(pathname);
   if (search && search !== '?') return p;
+  if (heldToolAt(p)) return '/';
   if (p.startsWith('/demo/')) return '/demo';
   if (/^\/tools\/(offer-calculator|cgpa-calculator|build-briefs|credential-engine)$/.test(p)) return '/tools/career-path';
   if (['/my-space', '/tools', '/data', '/history', '/jd-library', '/methodology', '/privacy', '/terms', '/login', '/register'].includes(p)) return '/you';
@@ -84,5 +90,7 @@ const TITLES: ReadonlyArray<[RegExp, string]> = [
 
 export function titleFor(pathname: string): string {
   const p = clean(pathname);
+  const held = heldToolAt(p);
+  if (held) return held === 'roaster' ? 'ATS Roaster' : 'TalentLens';
   return TITLES.find(([re]) => re.test(p))?.[1] ?? 'HireFlow';
 }

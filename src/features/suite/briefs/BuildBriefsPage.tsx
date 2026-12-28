@@ -8,9 +8,11 @@
 // ============================================================
 
 import { readSkillQuery } from '../skillQuery';
+import { TOOLS_HELD } from '../../../config/heldTools';
 import { briefsForSkill } from './briefSkillMatch';
 import React, { useState, useMemo, useEffect, useCallback } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
+import { OpenLink as Link } from '../../held/OpenLink';
 import { LatestJobSuggestions } from '../../suggest/LatestJobSuggestions';
 import { PhoneHead } from '../../mobile/PhoneHead';
 import { PublicNavbar } from '../../../components/common/PublicNavbar';
@@ -298,7 +300,7 @@ export function BuildBriefsPage() {
         )}
 
         {/* Resume gap suggestions banner (only with a real scan) */}
-        {!canPersonalise && (
+        {!TOOLS_HELD && !canPersonalise && (
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-charcoal bg-near-black p-4 text-sm">
             <p className="text-silver">
               Want briefs sorted by the exact skills missing from your resume? Run a Resume Checker scan first.
