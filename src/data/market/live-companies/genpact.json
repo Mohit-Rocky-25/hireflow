@@ -7,9 +7,9 @@
   "sector": "Consulting",
   "headquarters": "India",
   "website": "",
-  "lastSyncedAt": "2026-12-27T10:57:58.800Z",
+  "lastSyncedAt": "2026-12-28T06:43:07.523Z",
   "liveRoleCount": 80,
-  "boardRoleCount": 91,
+  "boardRoleCount": 92,
   "noSkillIds": [
     "wd-genpact-JR10034943"
   ],
@@ -804,6 +804,122 @@
       }
     },
     {
+      "id": "wd-genpact-JR10037918",
+      "title": "Full stack Tech Lead 4C",
+      "level": "Lead",
+      "location": "Bengaluru, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-GIPL-Prestige-Technology-Park-IV-Bangalore/Full-stack-Tech-Lead-4C_JR10037918",
+      "firstSeen": "2026-12-28T06:43:07.523Z",
+      "contentHash": "e82f8c90567eb3f4725314991bc4a92a14ef427cf082c7796648f2d04113b48e",
+      "competencies": [
+        "java",
+        "nodejs",
+        "react",
+        "typescript",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "Angular",
+        "System Design",
+        "Object-Oriented Design",
+        "CI/CD Pipelines",
+        "JavaScript",
+        "Spring Boot",
+        "Node.js",
+        "PHP",
+        "React",
+        "SQL",
+        "TypeScript",
+        "Technical Leadership & Mentorship",
+        "Jira & Agile",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-genpact-JR10039254",
+      "title": "Lead Engineer, Application Support 4C",
+      "level": "Lead",
+      "location": "Hyderabad, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-Floor-1-to-12-Hafeezpet-Phoenix-Hyderabad/Lead-Engineer--Application-Support-4C_JR10039254",
+      "firstSeen": "2026-12-28T06:43:07.523Z",
+      "contentHash": "64b6a21243db8668f1e8de4076187d23a4b8a37b9cc59c836c59dc4bf880c856",
+      "competencies": [
+        "react",
+        "aws",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "C#",
+        ".NET",
+        "Angular",
+        "SQL Server",
+        "Azure",
+        "Prometheus",
+        "React",
+        "React Native",
+        "GitHub Actions",
+        "Postman",
+        "REST APIs",
+        "AWS",
+        "Release Management",
+        "Shell Scripting",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-genpact-JR10039259",
+      "title": "Tech Lead, Application Development 4C",
+      "level": "Lead",
+      "location": "Hyderabad, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-Floor-1-to-12-Hafeezpet-Phoenix-Hyderabad/Tech-Lead--Application-Development-4C_JR10039259",
+      "firstSeen": "2026-12-28T06:43:07.523Z",
+      "contentHash": "d136baecbb98ac8178c381b2810aceec6c9cc2ec7e4152aec41d7e43c5a6ae47",
+      "competencies": [
+        "java",
+        "react",
+        "ml",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "C#",
+        ".NET",
+        "Angular",
+        "SQL Server",
+        "React",
+        "React Native",
+        "GitHub Actions",
+        "Postman",
+        "REST APIs",
+        "Java",
+        "Generative AI",
+        "SQL",
+        "MySQL",
+        "Technical Leadership & Mentorship",
+        "Jira & Agile"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
       "id": "wd-genpact-JR10040723-1",
       "title": "Tech Lead, SAP 4C",
       "level": "Lead",
@@ -886,54 +1002,6 @@
         "Technical Leadership & Mentorship",
         "Jira & Agile",
         "Computer Science Fundamentals"
-      ],
-      "facts": {
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-genpact-JR10042362",
-      "title": "Tech Lead, Application Development 4C",
-      "level": "Lead",
-      "location": "Bengaluru, India",
-      "workplaceType": "hybrid",
-      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India--GF11-Pritech-Park-Bangalore/Tech-Lead--Application-Development-4C_JR10042362",
-      "firstSeen": "2026-12-22T11:47:54.674Z",
-      "contentHash": "220aacff7881099203b5caa2bc169360f455c2014d4541f30241970b2a7319b8",
-      "competencies": [
-        "java",
-        "python",
-        "aws",
-        "kubernetes",
-        "ml",
-        "databases",
-        "devops",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Python",
-        "Git",
-        "CI/CD Pipelines",
-        "Object-Oriented Design",
-        "REST APIs",
-        "FastAPI",
-        "Flask",
-        "Django",
-        "SQL",
-        "Generative AI",
-        "LangChain",
-        "LlamaIndex",
-        "Unit Testing",
-        "Java",
-        "MySQL"
-      ],
-      "preferredSkills": [
-        "AWS",
-        "Scalable Logging & Monitoring",
-        "Docker",
-        "OAuth2 & JWT"
       ],
       "facts": {
         "degree": "Bachelor’s or Master’s degree",
@@ -1042,43 +1110,6 @@
       }
     },
     {
-      "id": "wd-genpact-JR10042931-1",
-      "title": "Full stack Tech Lead 4C",
-      "level": "Lead",
-      "location": "Noida, India",
-      "workplaceType": "hybrid",
-      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-Pegasus-2-Plot-A-8A-Noida-UP/Full-stack-Tech-Lead-4C_JR10042931-1",
-      "firstSeen": "2026-12-26T05:57:24.847Z",
-      "contentHash": "206cd57a6b72827f3906203ae67076a31093775a91b1197c33d048d5b47b9097",
-      "competencies": [
-        "java",
-        "nodejs",
-        "react",
-        "typescript",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "System Design",
-        "Object-Oriented Design",
-        "CI/CD Pipelines",
-        "Java",
-        "JavaScript",
-        "Spring Boot",
-        "Angular",
-        "Node.js",
-        "PHP",
-        "TypeScript",
-        "Technical Leadership & Mentorship",
-        "Jira & Agile",
-        "Computer Science Fundamentals"
-      ],
-      "facts": {
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
       "id": "wd-genpact-JR10042947",
       "title": "Tech Lead, Application Support 4C",
       "level": "Lead",
@@ -1099,6 +1130,29 @@
         "Shell Scripting",
         "Technical Leadership & Mentorship",
         "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-genpact-JR10043212",
+      "title": "Tech Lead, ServiceNow 4C",
+      "level": "Lead",
+      "location": "Bengaluru, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-GIPL-Prestige-Technology-Park-IV-Bangalore/Tech-Lead--ServiceNow-4C_JR10043212",
+      "firstSeen": "2026-12-28T06:43:07.523Z",
+      "contentHash": "b5a3c49654d9acd986d8ce8af04fff817239de5d21c72ff4df9b978089e9ea6e",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Technical Leadership & Mentorship",
+        "Computer Science Fundamentals",
+        "Root Cause Analysis & Debugging"
       ],
       "facts": {
         "degree": "Bachelor’s or Master’s degree",
@@ -1818,6 +1872,54 @@
       }
     },
     {
+      "id": "wd-genpact-JR10042362",
+      "title": "Tech Lead, Application Development 4C",
+      "level": "Lead",
+      "location": "Bengaluru, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India--GF11-Pritech-Park-Bangalore/Tech-Lead--Application-Development-4C_JR10042362",
+      "firstSeen": "2026-12-22T11:47:54.674Z",
+      "contentHash": "220aacff7881099203b5caa2bc169360f455c2014d4541f30241970b2a7319b8",
+      "competencies": [
+        "java",
+        "python",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "Git",
+        "CI/CD Pipelines",
+        "Object-Oriented Design",
+        "REST APIs",
+        "FastAPI",
+        "Flask",
+        "Django",
+        "SQL",
+        "Generative AI",
+        "LangChain",
+        "LlamaIndex",
+        "Unit Testing",
+        "Java",
+        "MySQL"
+      ],
+      "preferredSkills": [
+        "AWS",
+        "Scalable Logging & Monitoring",
+        "Docker",
+        "OAuth2 & JWT"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
       "id": "wd-genpact-JR10042414",
       "title": "Lead Data Engineer 4C",
       "level": "Lead",
@@ -1847,29 +1949,6 @@
       }
     },
     {
-      "id": "wd-genpact-JR10042599",
-      "title": "Tech Lead, Application Development 4C",
-      "level": "Lead",
-      "location": "Bengaluru, India",
-      "workplaceType": "hybrid",
-      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India--GF11-Pritech-Park-Bangalore/Tech-Lead--Application-Development-4C_JR10042599",
-      "firstSeen": "2026-12-23T06:05:15.337Z",
-      "contentHash": "2ebecdf159dfef21965e915c71101d36bb302dd97cb87928aefcf8c3403c213d",
-      "competencies": [
-        "java",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Java",
-        "Technical Leadership & Mentorship",
-        "Computer Science Fundamentals"
-      ],
-      "facts": {
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
       "id": "wd-genpact-JR10042920",
       "title": "Tech Lead, SAP 4C",
       "level": "Lead",
@@ -1888,6 +1967,66 @@
         "SQL",
         "Technical Leadership & Mentorship",
         "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-genpact-JR10042931-1",
+      "title": "Full stack Tech Lead 4C",
+      "level": "Lead",
+      "location": "Noida, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-Pegasus-2-Plot-A-8A-Noida-UP/Full-stack-Tech-Lead-4C_JR10042931-1",
+      "firstSeen": "2026-12-26T05:57:24.847Z",
+      "contentHash": "206cd57a6b72827f3906203ae67076a31093775a91b1197c33d048d5b47b9097",
+      "competencies": [
+        "java",
+        "nodejs",
+        "react",
+        "typescript",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Object-Oriented Design",
+        "CI/CD Pipelines",
+        "Java",
+        "JavaScript",
+        "Spring Boot",
+        "Angular",
+        "Node.js",
+        "PHP",
+        "TypeScript",
+        "Technical Leadership & Mentorship",
+        "Jira & Agile",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-genpact-JR10043213",
+      "title": "Tech Lead, ServiceNow 4C",
+      "level": "Lead",
+      "location": "Bengaluru, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-GIPL-Prestige-Technology-Park-IV-Bangalore/Tech-Lead--ServiceNow-4C_JR10043213",
+      "firstSeen": "2026-12-28T06:43:07.523Z",
+      "contentHash": "b5a3c49654d9acd986d8ce8af04fff817239de5d21c72ff4df9b978089e9ea6e",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Technical Leadership & Mentorship",
+        "Computer Science Fundamentals",
+        "Root Cause Analysis & Debugging"
       ],
       "facts": {
         "degree": "Bachelor’s or Master’s degree",
@@ -2163,120 +2302,6 @@
         "Release Management",
         "Shell Scripting",
         "Root Cause Analysis & Debugging",
-        "Computer Science Fundamentals"
-      ],
-      "facts": {
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-genpact-JR10042684",
-      "title": "Lead Data Engineer 4C",
-      "level": "Lead",
-      "location": "Bengaluru, India",
-      "workplaceType": "hybrid",
-      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1415-GERC-Prestige-Technology-Park-IV-Bangalore/Lead-Data-Engineer-4C_JR10042684",
-      "firstSeen": "2026-12-27T05:50:24.234Z",
-      "contentHash": "6f6efdee84a37ad1eaee89754c45fa37680e3e86cf29daf9e6660dd93ff43299",
-      "competencies": [
-        "aws",
-        "devops",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "CI/CD Pipelines",
-        "Prometheus",
-        "Apache Spark",
-        "Azure",
-        "AWS",
-        "Data Modeling",
-        "Technical Leadership & Mentorship",
-        "Computer Science Fundamentals"
-      ],
-      "facts": {
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-genpact-JR10042730",
-      "title": "Tech Lead, Application Development 4C",
-      "level": "Lead",
-      "location": "Mumbai, India",
-      "workplaceType": "hybrid",
-      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-GIPL-The-Square-4th-Floor-Andheri-East-Mumbai/Tech-Lead--Application-Development-4C_JR10042730",
-      "firstSeen": "2026-12-24T06:10:43.788Z",
-      "contentHash": "67991dd4ca5b0130f24570cc1bfb59c5e746267cded01012586d6a2969ae88f3",
-      "competencies": [
-        "java",
-        "react",
-        "typescript",
-        "devops",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Java",
-        "Spring Boot",
-        "Microservices",
-        "REST APIs",
-        "OAuth2 & JWT",
-        "Object-Oriented Design",
-        "Unit Testing",
-        "Linux",
-        "JavaScript",
-        "React",
-        "Git",
-        "CI/CD Pipelines",
-        "Technical Leadership & Mentorship",
-        "Computer Science Fundamentals"
-      ],
-      "facts": {
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-genpact-JR10041968",
-      "title": "Leader, Cybersecurity",
-      "level": "Unspecified",
-      "location": "Hyderabad, India",
-      "workplaceType": "hybrid",
-      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-2FL-14-46-Phoenix-Tower-Uppal-Hyderabad/Leader--Cybersecurity-2_JR10041968",
-      "firstSeen": "2026-12-27T10:57:58.800Z",
-      "contentHash": "e524c7ca2e695415cd39791dd55b7ad7132e7609732bed3f9e68ba226e656173",
-      "competencies": [
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Cybersecurity",
-        "Object-Oriented Design",
-        "Networking Protocols",
-        "Prisma",
-        "Computer Science Fundamentals"
-      ],
-      "facts": {
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-genpact-JR10042937",
-      "title": "Engineer, Application Support 4A",
-      "level": "Unspecified",
-      "location": "Noida, India",
-      "workplaceType": "hybrid",
-      "sourceUrl": "https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-Pegasus-2-Plot-A-8A-Noida-UP/Engineer--Application-Support-4A_JR10042937",
-      "firstSeen": "2026-12-26T05:57:24.847Z",
-      "contentHash": "23b8f84bc0b9aea5419ed11f779ddc4450c0e38ec6d1a8960f8a786c4a10af6b",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
         "Computer Science Fundamentals"
       ],
       "facts": {

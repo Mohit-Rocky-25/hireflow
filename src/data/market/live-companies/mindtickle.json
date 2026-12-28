@@ -7,8 +7,8 @@
   "sector": "Sales Enablement SaaS",
   "headquarters": "San Francisco, USA",
   "website": "https://www.mindtickle.com",
-  "lastSyncedAt": "2026-12-27T10:57:58.800Z",
-  "liveRoleCount": 4,
+  "lastSyncedAt": "2026-12-28T06:43:07.523Z",
+  "liveRoleCount": 5,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -142,6 +142,44 @@
       ],
       "facts": {
         "employment": "Full-Time"
+      }
+    },
+    {
+      "id": "lever-6a259094-d468-4a1c-8102-f62dba03adfb",
+      "title": "Software Development Engineer -Intern",
+      "level": "Intern",
+      "location": "Pune, Maharashtra",
+      "workplaceType": "hybrid",
+      "team": "Engineering",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.lever.co/mindtickle/6a259094-d468-4a1c-8102-f62dba03adfb",
+      "firstSeen": "2026-12-28T06:43:07.523Z",
+      "contentHash": "a30f1b9d9bf66a962b24af6b5642662a74c74605be981b42fccae44ff8ce8bfd",
+      "competencies": [
+        "python",
+        "nodejs",
+        "aws",
+        "ml",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Data Structures",
+        "Algorithms",
+        "Git",
+        "Operating Systems",
+        "MySQL",
+        "Redis",
+        "MongoDB",
+        "AWS",
+        "Python",
+        "Node.js",
+        "Elasticsearch",
+        "Generative AI",
+        "Jira"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree"
       }
     }
   ]

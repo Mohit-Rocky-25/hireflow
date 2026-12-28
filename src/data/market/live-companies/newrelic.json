@@ -7,8 +7,8 @@
   "sector": "Observability",
   "headquarters": "San Francisco, USA",
   "website": "https://newrelic.com",
-  "lastSyncedAt": "2026-12-27T10:57:58.800Z",
-  "liveRoleCount": 1,
+  "lastSyncedAt": "2026-12-28T06:43:07.523Z",
+  "liveRoleCount": 2,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -51,6 +51,45 @@
         "OAuth2 & JWT"
       ],
       "facts": {}
+    },
+    {
+      "id": "gh-5414835008",
+      "title": "Senior Software Engineer - Networking",
+      "level": "Senior",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Telemetry Data Platform",
+      "sourceUrl": "https://job-boards.greenhouse.io/newrelic/jobs/5414835008",
+      "firstSeen": "2026-12-28T06:43:07.523Z",
+      "contentHash": "ccdea7638524ab69ecb05c05314841160b68270c47c2821ed4e824a483b95e2a",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Prometheus",
+        "Load Balancing",
+        "Networking Protocols",
+        "Python",
+        "AWS",
+        "CI/CD Pipelines",
+        "GitHub Actions",
+        "Jenkins",
+        "Kubernetes",
+        "Terraform"
+      ],
+      "preferredSkills": [
+        "API Gateway",
+        "Distributed Tracing",
+        "Azure"
+      ],
+      "facts": {
+        "yearsMin": 5
+      }
     }
   ]
 }

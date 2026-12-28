@@ -7,11 +7,35 @@
   "sector": "Enterprise SaaS",
   "headquarters": "Hyderabad/Bangalore",
   "website": "",
-  "lastSyncedAt": "2026-12-27T10:57:58.800Z",
-  "liveRoleCount": 37,
+  "lastSyncedAt": "2026-12-28T06:43:07.523Z",
+  "liveRoleCount": 35,
   "status": "verified",
   "confidence": "high",
   "roles": [
+    {
+      "id": "wd-salesforce-JR372187",
+      "title": "Manager/Senior Manager , Technical Consulting ,Revenue Cloud/Comms Cloud (Salesforce Exp mandatory)",
+      "level": "Engineering Manager",
+      "location": "Bengaluru, Hyderabad, Pune, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Bangalore/Manager-Senior-Manager---Technical-Consulting--Revenue-Cloud-Comms-Cloud-exp-_JR372187",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "6c790b333393077bbfc6db4ed55274c77fe119d8e48a6271a763fbeda4c1c70d",
+      "competencies": [
+        "typescript",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Object-Oriented Design",
+        "HTML5",
+        "CSS3",
+        "JavaScript"
+      ],
+      "facts": {
+        "yearsMin": 16,
+        "employment": "Full time"
+      }
+    },
     {
       "id": "wd-salesforce-JR358037",
       "title": "Technical Support Engineer",
@@ -59,33 +83,6 @@
       }
     },
     {
-      "id": "wd-salesforce-JR372520",
-      "title": "Software Engineering SMTS-SDET",
-      "level": "Senior",
-      "location": "Bengaluru, Hyderabad, India",
-      "workplaceType": "on-site",
-      "sourceUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Bangalore/Software-Engineering-SMTS-SDET_JR372520",
-      "firstSeen": "2026-12-23T06:05:15.337Z",
-      "contentHash": "0a02d684c9ac18264e86fb0e41c28887a42b377348b8460c9dae0392c77ccb34",
-      "competencies": [
-        "java",
-        "typescript",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Java",
-        "Operating Systems",
-        "JavaScript",
-        "Integration Testing",
-        "End-to-End Testing",
-        "Jira & Agile"
-      ],
-      "facts": {
-        "yearsMin": 7,
-        "employment": "Full time"
-      }
-    },
-    {
       "id": "wd-salesforce-JR372191",
       "title": "AI/ML Technical Architect/Senior Technical Architect",
       "level": "Staff",
@@ -129,41 +126,6 @@
       }
     },
     {
-      "id": "wd-salesforce-JR368314",
-      "title": "LMTS - Lead AI/ML Engineer (LLM Post-Training)",
-      "level": "Lead",
-      "location": "Bengaluru, Hyderabad, India",
-      "workplaceType": "on-site",
-      "sourceUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Bangalore/LMTS---Lead-AI-ML-Engineer--LLM-Post-Training-_JR368314",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "4e73539e7bc0c364f877dcdafa347b6602f1888a0668d6802d3535edf9902884",
-      "competencies": [
-        "python",
-        "ml",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Machine Learning",
-        "System Design",
-        "Prometheus",
-        "Python",
-        "REST APIs",
-        "Git",
-        "Generative AI",
-        "Technical Leadership & Mentorship"
-      ],
-      "preferredSkills": [
-        "Natural Language Processing",
-        "PyTorch"
-      ],
-      "facts": {
-        "yearsMin": 10,
-        "degree": "PhD",
-        "employment": "Full time"
-      }
-    },
-    {
       "id": "wd-salesforce-JR369576",
       "title": "Product Management Director, AI SRE and Event Intelligence",
       "level": "Director / Leadership",
@@ -186,30 +148,6 @@
       ],
       "facts": {
         "yearsMin": 12,
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-salesforce-JR372187",
-      "title": "Manager/Senior Manager , Technical Consulting ,Revenue Cloud/Comms Cloud (Salesforce Exp mandatory)",
-      "level": "Engineering Manager",
-      "location": "Bengaluru, Hyderabad, Pune, India",
-      "workplaceType": "on-site",
-      "sourceUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Bangalore/Manager-Senior-Manager---Technical-Consulting--Revenue-Cloud-Comms-Cloud-exp-_JR372187",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "6c790b333393077bbfc6db4ed55274c77fe119d8e48a6271a763fbeda4c1c70d",
-      "competencies": [
-        "typescript",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Object-Oriented Design",
-        "HTML5",
-        "CSS3",
-        "JavaScript"
-      ],
-      "facts": {
-        "yearsMin": 16,
         "employment": "Full time"
       }
     },

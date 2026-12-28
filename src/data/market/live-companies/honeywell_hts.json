@@ -7,8 +7,8 @@
   "sector": "Aerospace, Industrial Automation & Connected Software",
   "headquarters": "Bengaluru, Karnataka",
   "website": "",
-  "lastSyncedAt": "2026-12-27T10:57:58.800Z",
-  "liveRoleCount": 5,
+  "lastSyncedAt": "2026-12-28T06:43:07.523Z",
+  "liveRoleCount": 4,
   "status": "verified",
   "confidence": "high",
   "roles": [
@@ -139,37 +139,6 @@
       ],
       "facts": {
         "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "orc-ibqbjb-159038",
-      "title": "Advanced Cyber Sec Archt/Engr",
-      "level": "Senior",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "Engineering",
-      "sourceUrl": "https://ibqbjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/159038",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "d53ff594b7890b1b44b2a3623a3a3e08afd55f55c989b245dfcc278f0e7fb871",
-      "competencies": [
-        "python",
-        "aws",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Cybersecurity",
-        "Scalable Logging & Monitoring",
-        "Linux",
-        "Operating Systems",
-        "Azure",
-        "AWS",
-        "Python",
-        "Computer Science Fundamentals"
-      ],
-      "facts": {
-        "yearsMin": 5,
         "employment": "Full time"
       }
     }

@@ -7,33 +7,11 @@
   "sector": "Autonomous Mobility, ADAS & Vehicle Safety Electronics",
   "headquarters": "Bengaluru, Karnataka",
   "website": "",
-  "lastSyncedAt": "2026-12-27T10:57:58.800Z",
-  "liveRoleCount": 6,
+  "lastSyncedAt": "2026-12-28T06:43:07.523Z",
+  "liveRoleCount": 5,
   "status": "verified",
   "confidence": "high",
   "roles": [
-    {
-      "id": "sr-744000155161549",
-      "title": "Digital Service Engineer",
-      "level": "Senior",
-      "location": "Meerut, UttarPradesh, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/continental/744000155161549",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "106e68753f9a878478bef4c740fe9b7c4f786544ee6664b3d6ead19e5937b661",
-      "competencies": [
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Cybersecurity"
-      ],
-      "facts": {
-        "yearsMin": 5,
-        "degree": "Bachelor’s degree",
-        "employment": "Full-time"
-      }
-    },
     {
       "id": "sr-744000154002299",
       "title": "Java Full Stack Developer",

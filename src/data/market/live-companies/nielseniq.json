@@ -7,8 +7,8 @@
   "sector": "Consumer Intelligence & Retail Measurement Analytics",
   "headquarters": "Bengaluru, Karnataka",
   "website": "",
-  "lastSyncedAt": "2026-12-27T10:57:58.800Z",
-  "liveRoleCount": 25,
+  "lastSyncedAt": "2026-12-28T06:43:07.523Z",
+  "liveRoleCount": 23,
   "status": "verified",
   "confidence": "high",
   "roles": [
@@ -29,87 +29,6 @@
         "Python"
       ],
       "facts": {
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000168857699",
-      "title": "Senior Software Engineer",
-      "level": "Senior",
-      "location": "Chennai, TN, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000168857699",
-      "firstSeen": "2026-12-25T06:06:43.113Z",
-      "contentHash": "fce56410a2be2f05b2a6f94575b8c698083e3f8a3a84ade704d60eb42e012df8",
-      "competencies": [
-        "python",
-        "aws",
-        "kubernetes",
-        "ml",
-        "devops",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Grafana",
-        "Azure",
-        "Site Reliability Engineering",
-        "Cloud Architecture",
-        "Distributed Tracing",
-        "Continuous Delivery",
-        "Python",
-        "Prometheus",
-        "Generative AI",
-        "LangChain",
-        "Root Cause Analysis & Debugging"
-      ],
-      "preferredSkills": [
-        "Kubernetes"
-      ],
-      "facts": {
-        "yearsMin": 7,
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000168857419",
-      "title": "Software Engineer",
-      "level": "Senior",
-      "location": "Chennai, TN, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000168857419",
-      "firstSeen": "2026-12-25T06:06:43.113Z",
-      "contentHash": "8a877ac4af98cac9237d11faec805c296b4a6fe225f341c98ddf9fb80dbd5547",
-      "competencies": [
-        "python",
-        "aws",
-        "kubernetes",
-        "ml",
-        "devops",
-        "security",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Grafana",
-        "Azure",
-        "Site Reliability Engineering",
-        "Cloud Architecture",
-        "Distributed Tracing",
-        "Continuous Delivery",
-        "Python",
-        "Prometheus",
-        "Generative AI",
-        "LangChain",
-        "System Design",
-        "High Availability & Fault Tolerance",
-        "Kubernetes"
-      ],
-      "preferredSkills": [
-        "Security Compliance"
-      ],
-      "facts": {
-        "yearsMin": 5,
         "employment": "Full-time"
       }
     },

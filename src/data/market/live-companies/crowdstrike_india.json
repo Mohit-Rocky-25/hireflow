@@ -7,101 +7,11 @@
   "sector": "Cloud & Endpoint Security",
   "headquarters": "Pune / Bengaluru, India",
   "website": "",
-  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
-  "liveRoleCount": 10,
+  "lastSyncedAt": "2026-12-28T06:43:07.523Z",
+  "liveRoleCount": 11,
   "status": "verified",
   "confidence": "high",
   "roles": [
-    {
-      "id": "wd-crowdstrike-R31204",
-      "title": "Sr. Engineer II - Cloud",
-      "level": "Senior",
-      "location": "Pune, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/India---Pune-World-Trade-Center---Tower-5/Sr-Engineer-II---Cloud_R31204",
-      "firstSeen": "2026-12-23T06:05:15.337Z",
-      "contentHash": "374a9b1544f863e8736c9d7d5b7fb24d906c03b2dbff4be56f858fefe85ea199",
-      "competencies": [
-        "python",
-        "golang",
-        "aws",
-        "databases",
-        "devops",
-        "security",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Cybersecurity",
-        "Distributed Systems",
-        "Statistical Analysis & A/B Testing",
-        "Go",
-        "Microservices",
-        "PostgreSQL",
-        "Redis",
-        "ETL Pipelines",
-        "Grafana",
-        "System Design",
-        "Python",
-        "Kafka",
-        "Cassandra",
-        "Elasticsearch",
-        "AWS"
-      ],
-      "preferredSkills": [
-        "Data Structures & Algorithms",
-        "Real-Time Analytics",
-        "Big Data Technologies",
-        "Apache Spark"
-      ],
-      "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-crowdstrike-R29204",
-      "title": "Sr. Software Developer - Observability Tracing (Hybrid)",
-      "level": "Senior",
-      "location": "Pune, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/India---Pune-World-Trade-Center---Tower-5/Sr-Engineer---Observability-Tracing--Hybrid-_R29204",
-      "firstSeen": "2026-12-23T06:05:15.337Z",
-      "contentHash": "80a4d8eeba031f6aaf2e12642f80d31709c77ebd7152be2d54929ac9ad8248f7",
-      "competencies": [
-        "python",
-        "aws",
-        "kubernetes",
-        "devops",
-        "security",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Prometheus",
-        "Cybersecurity",
-        "Distributed Systems",
-        "Statistical Analysis & A/B Testing",
-        "Distributed Tracing",
-        "Microservices",
-        "Kubernetes",
-        "Python",
-        "Shell Scripting",
-        "Linux",
-        "AWS",
-        "GCP",
-        "Unit Testing",
-        "CI/CD Pipelines"
-      ],
-      "preferredSkills": [
-        "Site Reliability Engineering",
-        "Continuous Delivery"
-      ],
-      "facts": {
-        "yearsMin": 8,
-        "employment": "Full time"
-      }
-    },
     {
       "id": "wd-crowdstrike-R31186",
       "title": "Sr. Salesforce Developer",
@@ -351,51 +261,6 @@
       }
     },
     {
-      "id": "wd-crowdstrike-R30701",
-      "title": "Platform Professional Services Senior Consultant - Cloud (IND Remote)",
-      "level": "Senior",
-      "location": "Pune, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/Pune/Senior-Consultant---AIDR_R30701",
-      "firstSeen": "2026-12-23T06:05:15.337Z",
-      "contentHash": "6ad98f595771230802e5b1b1db7fb1ee4ee831f5635fca792ad2dd91269c6815",
-      "competencies": [
-        "python",
-        "aws",
-        "kubernetes",
-        "devops",
-        "security",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Cybersecurity",
-        "Distributed Systems",
-        "Statistical Analysis & A/B Testing",
-        "Ansible",
-        "CI/CD Pipelines",
-        "Docker",
-        "Terraform",
-        "Web Security & OWASP",
-        "Shell Scripting",
-        "Elastic Container Service",
-        "GCP",
-        "Helm",
-        "Kubernetes",
-        "AWS",
-        "Azure"
-      ],
-      "preferredSkills": [
-        "EKS",
-        "Serverless",
-        "Jenkins"
-      ],
-      "facts": {
-        "yearsMin": 8,
-        "employment": "Full time"
-      }
-    },
-    {
       "id": "wd-crowdstrike-R30168",
       "title": "Engineer II - Virtualization (Shift 8AM - 5PM IST) (Remote, IND)",
       "level": "Mid-Level",
@@ -434,6 +299,165 @@
       ],
       "facts": {
         "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-crowdstrike-R29461",
+      "title": "Infrastructure Engineer, TechOps CICD (Hybrid, IND)",
+      "level": "Unspecified",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/India---Bangalore/Infrastructure-Engineer--TechOps-CICD_R29461",
+      "firstSeen": "2026-12-28T06:43:07.523Z",
+      "contentHash": "dc37843d8d7bd0c486eb6f8cbbf37b9d0bcde269f220e8ec7b092d89a60ed763",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity",
+        "Distributed Systems",
+        "Statistical Analysis & A/B Testing",
+        "Terraform",
+        "Python",
+        "Shell Scripting",
+        "Ansible",
+        "Git",
+        "Linux",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "AWS",
+        "Azure",
+        "GCP",
+        "Kubernetes",
+        "Jenkins",
+        "GitLab CI"
+      ],
+      "facts": {
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-crowdstrike-R29752",
+      "title": "Sr. Engineer - Vulnerability Detection",
+      "level": "Senior",
+      "location": "Pune, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/India---Pune-World-Trade-Center---Tower-5/Manager--Engineering---Vulnerability-Detection_R29752",
+      "firstSeen": "2026-12-28T06:43:07.523Z",
+      "contentHash": "36b78fa91b6cf57860f0d345233bdbbc8a0ea5910b0458271243ef51b2a46d71",
+      "competencies": [
+        "python",
+        "golang",
+        "ml",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity",
+        "Distributed Systems",
+        "Statistical Analysis & A/B Testing",
+        "Generative AI",
+        "Python",
+        "Go"
+      ],
+      "facts": {
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-crowdstrike-R30127",
+      "title": "Sr. Engineer - Cloud",
+      "level": "Senior",
+      "location": "Pune, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/India---Pune-World-Trade-Center---Tower-5/Sr-Engineer---Cloud_R30127",
+      "firstSeen": "2026-12-28T06:43:07.523Z",
+      "contentHash": "1849014d2e4c36a050eae226ed098b4a2b45f779626fb1cbb93b6c2b952e8e51",
+      "competencies": [
+        "python",
+        "golang",
+        "aws",
+        "databases",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity",
+        "Distributed Systems",
+        "Statistical Analysis & A/B Testing",
+        "Microservices",
+        "System Design",
+        "AWS",
+        "OAuth2 & JWT",
+        "CI/CD Pipelines",
+        "Cloud Architecture",
+        "Python",
+        "Go",
+        "REST APIs",
+        "SQL",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Azure",
+        "GCP"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-crowdstrike-R23714",
+      "title": "Sr. Software Engineer - Rust (Remote, IND)",
+      "level": "Senior",
+      "location": "Remote, India",
+      "workplaceType": "remote",
+      "sourceUrl": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/India---Remote-KA/Sr-Software-Engineer---C-----Remote-_R23714",
+      "firstSeen": "2026-12-28T06:43:07.523Z",
+      "contentHash": "a7939306fa3b50fe5809dc6f5050c227ea43ff556e733eecacbb550d2699e6a4",
+      "competencies": [
+        "python",
+        "aws",
+        "ml",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity",
+        "Machine Learning",
+        "C++",
+        "Unit Testing",
+        "Integration Testing",
+        "C",
+        "Python",
+        "Linux",
+        "Algorithms",
+        "Git",
+        "Jenkins",
+        "CI/CD Pipelines",
+        "Continuous Delivery",
+        "Jira"
+      ],
+      "preferredSkills": [
+        "AWS",
+        "GCP",
+        "Azure"
+      ],
+      "facts": {
+        "yearsMin": 12,
         "employment": "Full time"
       }
     }

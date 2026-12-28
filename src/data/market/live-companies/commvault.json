@@ -7,8 +7,8 @@
   "sector": "Data Protection",
   "headquarters": "Tinton Falls, USA",
   "website": "https://www.commvault.com",
-  "lastSyncedAt": "2026-12-27T10:57:58.800Z",
-  "liveRoleCount": 4,
+  "lastSyncedAt": "2026-12-28T06:43:07.523Z",
+  "liveRoleCount": 3,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -80,38 +80,6 @@
       ],
       "facts": {
         "yearsMin": 10,
-        "degree": "Bachelor’s degree"
-      }
-    },
-    {
-      "id": "gh-5484909008",
-      "title": "Principal Engineer- Backend",
-      "level": "Principal",
-      "location": "Bangalore, India",
-      "workplaceType": "unspecified",
-      "department": "Clumio - R&D",
-      "sourceUrl": "https://job-boards.greenhouse.io/commvault/jobs/5484909008",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "6f9a6239645c5255718fba8b476c2cdcb5356f0792449d4d206c007da54ac666",
-      "competencies": [
-        "java",
-        "python",
-        "golang",
-        "devops",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Prometheus",
-        "Distributed Systems",
-        "System Design",
-        "Go",
-        "Python",
-        "Java",
-        "Rust"
-      ],
-      "facts": {
-        "yearsMin": 8,
         "degree": "Bachelor’s degree"
       }
     },

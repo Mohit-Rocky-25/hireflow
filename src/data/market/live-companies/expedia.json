@@ -7,88 +7,12 @@
   "sector": "Travel Tech",
   "headquarters": "Seattle, USA",
   "website": "https://www.expediagroup.com",
-  "lastSyncedAt": "2026-12-27T10:57:58.800Z",
-  "liveRoleCount": 6,
+  "lastSyncedAt": "2026-12-28T06:43:07.523Z",
+  "liveRoleCount": 4,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
   "roles": [
-    {
-      "id": "wd-expedia-R-111636",
-      "title": "Software Development Engineer III",
-      "level": "Senior",
-      "location": "Gurugram, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://expedia.wd108.myworkdayjobs.com/search/job/India---Gurgaon/Software-Development-Engineer-III_R-111636",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "1ad447612faf2f529d477815d767eb376a1ef7a6733736a8493aea00655e8b25",
-      "competencies": [
-        "java",
-        "aws",
-        "devops",
-        "kotlin",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Java",
-        "Kotlin",
-        "gRPC",
-        "GraphQL",
-        "Root Cause Analysis & Debugging",
-        "Technical Leadership & Mentorship"
-      ],
-      "preferredSkills": [
-        "AWS",
-        "CI/CD Pipelines",
-        "Git",
-        "Scalable Logging & Monitoring"
-      ],
-      "facts": {
-        "yearsMin": 5,
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-expedia-R-111696",
-      "title": "Data Engineer III",
-      "level": "Senior",
-      "location": "Gurugram, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://expedia.wd108.myworkdayjobs.com/search/job/India---Gurgaon/Data-Engineer-III_R-111696",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "a458254530285429d1b37b21dfb3acb3b417230bd6d1907a057bf453aaf2afc4",
-      "competencies": [
-        "java",
-        "python",
-        "ml",
-        "databases",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Machine Learning",
-        "ETL Pipelines",
-        "Statistical Analysis & A/B Testing",
-        "Data Modeling",
-        "REST APIs",
-        "Prometheus",
-        "CI/CD Pipelines",
-        "Java",
-        "Python",
-        "SQL",
-        "Real-Time Analytics",
-        "Data Warehousing",
-        "Technical Leadership & Mentorship"
-      ],
-      "preferredSkills": [
-        "System Design",
-        "Grafana"
-      ],
-      "facts": {
-        "yearsMin": 5,
-        "employment": "Full time"
-      }
-    },
     {
       "id": "wd-expedia-R-112012",
       "title": "Data Engineer III",

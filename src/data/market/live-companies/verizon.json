@@ -7,47 +7,12 @@
   "sector": "Telecom",
   "headquarters": "New York, USA",
   "website": "https://www.verizon.com",
-  "lastSyncedAt": "2026-12-27T10:57:58.800Z",
-  "liveRoleCount": 6,
+  "lastSyncedAt": "2026-12-28T06:43:07.523Z",
+  "liveRoleCount": 2,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
   "roles": [
-    {
-      "id": "wd-verizon-R-1097660",
-      "title": "Infrastructure & Cloud Security Engineer",
-      "level": "Unspecified",
-      "location": "Hyderabad, Chennai, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://verizon.wd12.myworkdayjobs.com/verizon-careers/job/Chennai-India/Infrastructure---Cloud-Security-Engineer_R-1097660",
-      "firstSeen": "2026-12-24T06:10:43.788Z",
-      "contentHash": "79845f90774211b25219f1247aeb60b74ff3a6a60c77f5ecf2ef9c820ce49891",
-      "competencies": [
-        "aws",
-        "databases",
-        "devops",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Cybersecurity",
-        "Grafana",
-        "Web Security & OWASP",
-        "Networking Protocols",
-        "Scalable Logging & Monitoring",
-        "Elasticsearch",
-        "Big Data Technologies",
-        "Ansible",
-        "AWS",
-        "Azure",
-        "Operating Systems",
-        "Linux",
-        "Cross-Functional Collaboration"
-      ],
-      "facts": {
-        "employment": "Full time"
-      }
-    },
     {
       "id": "wd-verizon-R-1103049-1",
       "title": "Engineer Network Engineering II",
@@ -103,125 +68,6 @@
         "Python",
         "SQL",
         "Computer Science Fundamentals"
-      ],
-      "facts": {
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-verizon-R-1104124",
-      "title": "Sr Engr Cslt-AI/ML Engineering",
-      "level": "Senior",
-      "location": "Hyderabad, Chennai, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://verizon.wd12.myworkdayjobs.com/verizon-careers/job/Chennai-India/Sr-Engr-Cslt-AI-ML-Engineering_R-1104124",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "14dc14a47411ef82a148b5b9eac411b74f662189364b6de3e038f8cfb514dddd",
-      "competencies": [
-        "java",
-        "python",
-        "nodejs",
-        "react",
-        "typescript",
-        "aws",
-        "kubernetes",
-        "ml",
-        "databases",
-        "devops",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Machine Learning",
-        "ETL Pipelines",
-        "React",
-        "Generative AI",
-        "Kafka",
-        "Apache Spark",
-        "Real-Time Analytics",
-        "MLOps",
-        "DevSecOps",
-        "CI/CD Pipelines",
-        "Kubernetes",
-        "Grafana",
-        "Prometheus",
-        "Statistical Analysis & A/B Testing",
-        "Next.js"
-      ],
-      "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-verizon-R-1104263",
-      "title": "Princ Engr-AI Science",
-      "level": "Senior",
-      "location": "Hyderabad, Chennai, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://verizon.wd12.myworkdayjobs.com/verizon-careers/job/Chennai-India/Princ-Engr-AI-Science_R-1104263",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "5dd1058f7cb29d3cbf3b3c7ac35aad25e85e33d1b1259fc836806ada0b8a1af5",
-      "competencies": [
-        "python",
-        "nodejs",
-        "react",
-        "typescript",
-        "aws",
-        "kubernetes",
-        "ml",
-        "databases",
-        "devops",
-        "security",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Generative AI",
-        "Machine Learning",
-        "ETL Pipelines",
-        "WebSockets",
-        "Cloud Cost Optimization",
-        "Security Compliance",
-        "Object-Oriented Design",
-        "React",
-        "Next.js",
-        "TypeScript",
-        "State Management",
-        "Python",
-        "FastAPI",
-        "Node.js",
-        "LlamaIndex"
-      ],
-      "facts": {
-        "yearsMin": 10,
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-verizon-R-1104262",
-      "title": "Engr II-AI Science",
-      "level": "Mid-Level",
-      "location": "Bengaluru, Hyderabad, Chennai, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://verizon.wd12.myworkdayjobs.com/verizon-careers/job/Chennai-India/Engr-II-AI-Science_R-1104262",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "fcd537cb744204ef17a7292667552e3cf59fc22a6807a44422fb6394f117e142",
-      "competencies": [
-        "python",
-        "typescript",
-        "ml",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Generative AI",
-        "Machine Learning",
-        "Python",
-        "CI/CD Pipelines",
-        "JavaScript",
-        "Algorithms",
-        "Deep Learning"
       ],
       "facts": {
         "employment": "Full time"
