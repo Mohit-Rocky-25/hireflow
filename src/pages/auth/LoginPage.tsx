@@ -4,6 +4,7 @@
 // Zero localStorage password hashes, zero fake Google choosers.
 // ============================================================
 
+import { TOOLS_HELD } from '../../config/heldTools';
 import React, { useState } from 'react';
 import { demoModeAvailable } from '../../features/auth/demoAvailability';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
@@ -155,8 +156,8 @@ export function LoginPage({ initialMode }: { initialMode?: 'signin' | 'signup' }
               {mode === 'signin' ? 'Sign in to your account' : 'Create your cloud account'}
             </h1>
             <p className="text-xs text-silver mt-1 leading-relaxed">
-              <span className="max-md:hidden">Sign in with Google to check your resume and keep your scans in a private account.</span>
-              <span className="md:hidden">Your scans, resumes and plan, saved privately to your own account.</span>
+              <span className="max-md:hidden">{TOOLS_HELD ? 'Sign in with Google to keep your plan and saved work in a private account.' : 'Sign in with Google to check your resume and keep your scans in a private account.'}</span>
+              <span className="md:hidden">{TOOLS_HELD ? 'Your plan and saved work, kept privately in your own account.' : 'Your scans, resumes and plan, saved privately to your own account.'}</span>
             </p>
           </div>
 

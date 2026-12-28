@@ -166,10 +166,11 @@ export const OfferEvaluatorPage: React.FC = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="block text-xs font-mono text-silver mb-1">
+              <label htmlFor="offer-input-1" className="block text-xs font-mono text-silver mb-1">
                 Annual Fixed Pay (₹)
               </label>
               <input
+                id="offer-input-1"
                 type="number"
                 step="10000"
                 value={fixedAnnual}
@@ -180,10 +181,11 @@ export const OfferEvaluatorPage: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-mono text-silver mb-1">
+              <label htmlFor="offer-input-2" className="block text-xs font-mono text-silver mb-1">
                 Variable Pay Target (₹)
               </label>
               <input
+                id="offer-input-2"
                 type="number"
                 step="5000"
                 value={variableAnnual}
@@ -194,10 +196,11 @@ export const OfferEvaluatorPage: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-mono text-silver mb-1">
+              <label htmlFor="offer-input-3" className="block text-xs font-mono text-silver mb-1">
                 Joining Bonus (₹)
               </label>
               <input
+                id="offer-input-3"
                 type="number"
                 step="5000"
                 value={joiningBonus}
@@ -294,10 +297,11 @@ export const OfferEvaluatorPage: React.FC = () => {
               </h3>
 
               <div>
-                <label className="block text-xs font-mono text-silver mb-1">
+                <label htmlFor="offer-input-4" className="block text-xs font-mono text-silver mb-1">
                   Basic Pay Monthly (₹)
                 </label>
                 <input
+                  id="offer-input-4"
                   type="number"
                   step="1000"
                   value={basicMonthly}
@@ -309,6 +313,7 @@ export const OfferEvaluatorPage: React.FC = () => {
               <div className="flex items-center justify-between text-xs pt-1">
                 <span className="text-foreground">Employer PF Inside Fixed?</span>
                 <input
+                  aria-label="Employer PF Inside Fixed?"
                   type="checkbox"
                   checked={employerPfInsideFixed}
                   onChange={(e) => setEmployerPfInsideFixed(e.target.checked)}
@@ -319,6 +324,7 @@ export const OfferEvaluatorPage: React.FC = () => {
               <div className="flex items-center justify-between text-xs">
                 <span className="text-foreground">Gratuity Inside Fixed?</span>
                 <input
+                  aria-label="Gratuity Inside Fixed?"
                   type="checkbox"
                   checked={gratuityInsideFixed}
                   onChange={(e) => setGratuityInsideFixed(e.target.checked)}
@@ -327,10 +333,11 @@ export const OfferEvaluatorPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-mono text-silver mb-1">
+                <label htmlFor="offer-input-5" className="block text-xs font-mono text-silver mb-1">
                   Insurance Premium Provision (Annual ₹)
                 </label>
                 <input
+                  id="offer-input-5"
                   type="number"
                   step="1000"
                   value={insuranceAnnual}
@@ -348,10 +355,11 @@ export const OfferEvaluatorPage: React.FC = () => {
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-xs font-mono text-silver mb-1">
+                  <label htmlFor="offer-input-6" className="block text-xs font-mono text-silver mb-1">
                     Service Bond (₹)
                   </label>
                   <input
+                    id="offer-input-6"
                     type="number"
                     step="25000"
                     value={bondAmount}
@@ -360,10 +368,11 @@ export const OfferEvaluatorPage: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-mono text-silver mb-1">
+                  <label htmlFor="offer-input-7" className="block text-xs font-mono text-silver mb-1">
                     Bond Duration (Months)
                   </label>
                   <input
+                    id="offer-input-7"
                     type="number"
                     value={bondMonths}
                     onChange={(e) => setBondMonths(Number(e.target.value) || 0)}
@@ -375,6 +384,7 @@ export const OfferEvaluatorPage: React.FC = () => {
               <div className="flex items-center justify-between text-xs pt-1">
                 <span className="text-foreground">Pro-rata Bond Reduction?</span>
                 <input
+                  aria-label="Pro-rata Bond Reduction?"
                   type="checkbox"
                   checked={bondProRata}
                   onChange={(e) => setBondProRata(e.target.checked)}
@@ -536,6 +546,7 @@ export const OfferEvaluatorPage: React.FC = () => {
                   type="checkbox"
                   checked={!!checkedQuestions[idx]}
                   onChange={() => {}}
+                  aria-label={q}
                   className="mt-0.5 accent-emerald-500"
                 />
                 <span className={checkedQuestions[idx] ? 'line-through text-silver' : 'text-foreground'}>
@@ -576,8 +587,9 @@ export const OfferEvaluatorPage: React.FC = () => {
               <div className="p-3 bg-black rounded-lg border border-charcoal space-y-2">
                 <div className="font-bold text-white text-xs">Comparison Offer (Offer B)</div>
                 <div>
-                  <label className="block text-[11px] font-mono text-silver">Fixed Annual</label>
+                  <label htmlFor="offer-input-8" className="block text-[11px] font-mono text-silver">Fixed Annual</label>
                   <input
+                    id="offer-input-8"
                     type="number"
                     value={offerBFixed}
                     onChange={(e) => setOfferBFixed(Number(e.target.value) || 0)}
@@ -585,8 +597,9 @@ export const OfferEvaluatorPage: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-mono text-silver">Variable Annual</label>
+                  <label htmlFor="offer-input-9" className="block text-[11px] font-mono text-silver">Variable Annual</label>
                   <input
+                    id="offer-input-9"
                     type="number"
                     value={offerBVariable}
                     onChange={(e) => setOfferBVariable(Number(e.target.value) || 0)}

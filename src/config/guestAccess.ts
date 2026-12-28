@@ -5,6 +5,8 @@
 // needs a Google sign-in. There are no guest scans and nothing is kept in the browser for guests.
 // ============================================================
 
+import { TOOLS_HELD } from './heldTools';
+
 /** Why the sign-in sheet opened: decides its one-line reason. */
 export type SignInReason = 'roaster' | 'ai_reading' | 'talentlens_score' | 'save';
 
@@ -17,11 +19,22 @@ export const SIGN_IN_REASON_TITLE: Record<SignInReason, string> = {
 };
 
 /** What signing in gives, shown on the sheet. Keep each line short and true. */
-export const SIGN_IN_BENEFITS = [
-  'Check your resume against any job, with AI reading',
-  'Every scan, score and plan kept in My Space',
-  'The same work on your phone and your laptop',
-] as const;
+export const SIGN_IN_BENEFITS: readonly string[] = TOOLS_HELD
+  ? [
+      'Your build plan and saved work kept in My Space',
+      'The same work on your phone and your laptop',
+      'Resume checks will use the same account when they open',
+    ]
+  : [
+      'Check your resume against any job, with AI reading',
+      'Every scan, score and plan kept in My Space',
+      'The same work on your phone and your laptop',
+    ];
+
+/** Line under the sign-in heading when nothing specific asked for it. */
+export const SIGN_IN_DEFAULT_TEXT = TOOLS_HELD
+  ? 'Keep your plan and saved work in one place.'
+  : 'Check resumes, score your fit for roles and keep your plan in one place.';
 
 export const SIGN_IN_REASON_TEXT: Record<SignInReason, string> = {
   roaster: 'One tap with Google. Your scores, gaps and fixes are saved to My Space as you go.',

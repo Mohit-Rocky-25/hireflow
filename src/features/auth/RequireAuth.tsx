@@ -48,7 +48,7 @@ export const RequireAuth: React.FC<RequireAuthProps> = ({
           <FlaskConical className="w-3 h-3" />
           Protected Workspace
         </div>
-        <h2 className="text-lg font-bold text-[#f1f1e8]">{title}</h2>
+        <h1 className="text-lg font-bold text-[#f1f1e8]">{title}</h1>
         <p className="text-xs text-[#9b9b8c] leading-relaxed">{description}</p>
         <div className="flex flex-col gap-2.5 pt-1">
           {demoModeAvailable() && (

@@ -2,6 +2,7 @@
 // HireFlow — Google OAuth Sign-In Dialog (Zero Demo Bypasses)
 // ============================================================
 
+import { TOOLS_HELD } from '../../config/heldTools';
 import { DialogNav } from '../../components/common/DialogNav';
 import React, { useState } from 'react';
 import { X, ShieldAlert } from 'lucide-react';
@@ -49,7 +50,9 @@ export const SignInDialog: React.FC<SignInDialogProps> = ({ isOpen, onClose, ret
             </h2>
             <p className="text-xs text-silver mt-1">
               {dialogReason ||
-                'Save your resumes, scans and target roles in your own private account.'}
+                (TOOLS_HELD
+                  ? 'Keep your plan and saved work in your own private account.'
+                  : 'Save your resumes, scans and target roles in your own private account.')}
             </p>
           </div>
           <DialogNav onClose={onClose} closeLabel="Close sign in dialog" />
@@ -109,7 +112,9 @@ export const SignInDialog: React.FC<SignInDialogProps> = ({ isOpen, onClose, ret
           </button>
 
           <p className="text-[11px] text-silver leading-relaxed text-center">
-            Without signing in, your scans are cleared when you close or reload the page.
+            {TOOLS_HELD
+              ? 'Without signing in, your work is cleared when you close or reload the page.'
+              : 'Without signing in, your scans are cleared when you close or reload the page.'}
           </p>
         </div>
       </div>

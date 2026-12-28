@@ -15,6 +15,26 @@ import { ReportErrorModal } from '../../components/common/ReportErrorModal';
 import { EvidenceChip } from '../components/EvidenceChip';
 import { EPF_WAGE_CEILING_MONTHLY, EPF_WAGE_CEILING_EFFECTIVE } from '../engine/statutoryConfig';
 
+const RULE_NAMES: Record<string, string> = {
+  'epf.employeeRate': 'EPF: employee share of basic pay',
+  'epf.wageCeiling': 'EPF: monthly wage ceiling',
+  'tax.standardDeduction': 'Standard deduction',
+  'tax.rebate87A.threshold': 'Section 87A rebate: income limit',
+  'tax.rebate87A.maxRebate': 'Section 87A rebate: most it can be',
+  'tax.cessRate': 'Health and education cess',
+  'labour.wageDefinition.minRatio': 'Wages: least share of total pay',
+  'labour.wageDefinition.gratuityDays': 'Gratuity: days of pay per year',
+  'labour.wageDefinition.gratuityDivisor': 'Gratuity: days counted in a month',
+  'labour.wageDefinition.gratuityVestingYears': 'Gratuity: years of service needed',
+};
+
+/** Plain name for a stored rule; the raw key is only a fallback. */
+function ruleName(field: string): string {
+  const slab = /^tax\.newRegime\.slab(\d+)(Max|Rate)$/.exec(field);
+  if (slab) return `New tax regime, slab ${slab[1]}: ${slab[2] === 'Max' ? 'upper limit' : 'tax rate'}`;
+  return RULE_NAMES[field] ?? field;
+}
+
 export const AboutDataPage: React.FC = () => {
   return (
     <div className="min-h-screen pt-[76px] md:pt-[88px] bg-black text-foreground flex flex-col justify-between font-sans">
@@ -62,7 +82,7 @@ export const AboutDataPage: React.FC = () => {
                 className="p-3 bg-black/60 rounded-lg border border-charcoal/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2"
               >
                 <div>
-                  <div className="font-mono text-foreground font-medium">{rule.field}</div>
+                  <div className="text-foreground font-medium">{ruleName(rule.field)}</div>
                   {STATUTORY_RULES_VERIFIED && (
                     <div className="text-silver text-[11px] italic">
                       &quot;{rule.snippet}&quot;
