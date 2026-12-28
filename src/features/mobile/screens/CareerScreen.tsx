@@ -1,4 +1,5 @@
 // The Career tab: one clear first step, then the other ways to look ahead.
+import { TOOLS_HELD } from '../../../config/heldTools';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeftRight, ArrowRight, Award, Calculator, ChartNoAxesColumnIncreasing, Columns3, GraduationCap, Hammer, Target, TrendingUp } from 'lucide-react';
@@ -46,7 +47,7 @@ export function CareerScreen({ position }: { position: { tier: string; next: str
           {position ? (
             <Row to="/tools/career-path/my-trajectory" icon={Target} title={`You are at ${position.tier}`} sub={`${position.ready}% ready for ${position.next} (estimate from your resume)`} />
           ) : (
-            <Row to="/tools/career-path/my-trajectory" icon={Target} title="My trajectory" sub="Your next step, from your latest scan" />
+            <Row to="/tools/career-path/my-trajectory" icon={Target} title="My trajectory" sub={TOOLS_HELD ? 'Your next step, from the role you pick' : 'Your next step, from your latest scan'} />
           )}
           <Row to="/tools/career-path/company-levels" icon={ChartNoAxesColumnIncreasing} title="Levels and pay" sub="What each level earns, company by company" />
           <Row to="/tools/career-path/role-ladders" icon={TrendingUp} title="Role ladders" sub="Fresher to senior in each kind of role" />

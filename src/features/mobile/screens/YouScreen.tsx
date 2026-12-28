@@ -1,4 +1,5 @@
 // The You tab: who is signed in, their saved work, and everything about the app itself.
+import { TOOLS_HELD } from '../../../config/heldTools';
 import React from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { BookOpen, Bookmark, Database, Download, FileText, FolderOpen, LayoutGrid, ListChecks, LogOut, ScanLine, ShieldCheck, SlidersHorizontal, UserRound } from 'lucide-react';
@@ -50,7 +51,7 @@ export function YouScreen() {
         <div className="hm-card" style={{ padding: 24, marginBottom: 24 }}>
           <HireFlowMark size={44} />
           <h1 className="hm-h1" style={{ marginTop: 16 }}>Keep your work</h1>
-          <p className="hm-lead">Sign in to save scans, resumes and your plan, on your phone and your laptop.</p>
+          <p className="hm-lead">{TOOLS_HELD ? 'Sign in to keep your plan and saved work, on your phone and your laptop.' : 'Sign in to save scans, resumes and your plan, on your phone and your laptop.'}</p>
           <button type="button" className="hm-btn hm-btn--main" style={{ marginTop: 20 }} disabled={status === 'loading'} onClick={() => openSignIn()}>
             Sign in with Google
           </button>

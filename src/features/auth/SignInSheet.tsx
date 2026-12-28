@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { X } from 'lucide-react';
 import { useSignInSheet } from './signInGate';
 import { useAuthStore } from './useAuthStore';
-import { SIGN_IN_BENEFITS, SIGN_IN_REASON_TEXT, SIGN_IN_REASON_TITLE } from '../../config/guestAccess';
+import { SIGN_IN_BENEFITS, SIGN_IN_DEFAULT_TEXT, SIGN_IN_REASON_TEXT, SIGN_IN_REASON_TITLE } from '../../config/guestAccess';
 import { HireFlowMark } from '../../components/brand/HireFlowLogo';
 
 /** Google's four-colour mark, drawn inline so no external image is loaded. */
@@ -83,7 +83,7 @@ export function SignInSheet() {
               {reason ? SIGN_IN_REASON_TITLE[reason] : 'Sign in to HireFlow'}
             </h2>
             <p className="mt-2.5 text-[15.5px] leading-[1.55] text-[var(--app-ink)] opacity-80">
-              {reason ? SIGN_IN_REASON_TEXT[reason] : 'Check resumes, score your fit for roles and keep your plan in one place.'}
+              {reason ? SIGN_IN_REASON_TEXT[reason] : SIGN_IN_DEFAULT_TEXT}
             </p>
 
             <ul className="mt-5 space-y-2.5">

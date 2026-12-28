@@ -155,7 +155,7 @@ export function TargetPicker({
                   role="radio"
                   aria-checked={on}
                   onClick={() => onChange({ ...value, levelCode: l.levelCode })}
-                  className={`flex max-md:flex-col max-md:items-start max-md:gap-1 items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left transition-colors cursor-pointer ${
+                  className={`flex flex-col items-start gap-1 rounded-xl border px-4 py-3 text-left transition-colors cursor-pointer ${
                     on ? 'border-volt/60 bg-volt/[0.07]' : 'border-charcoal bg-black hover:border-volt/30'
                   }`}
                 >
@@ -167,7 +167,7 @@ export function TargetPicker({
                       {getEquivalenceHumanLabel(l.equivalenceGroup)} · {l.yoeTypicalMin}–{l.yoeTypicalMax} yrs
                     </span>
                   </span>
-                  <span className="shrink-0 text-[13px] text-silver">{payDisplay(l).text}</span>
+                  <span className="text-[13px] text-silver">{payDisplay(l).text}</span>
                 </button>
               );
             })}

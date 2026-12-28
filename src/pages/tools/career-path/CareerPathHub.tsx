@@ -34,7 +34,7 @@ import { DataProvenanceModal } from '../../../components/common/DataProvenanceMo
 const TRAJECTORY_CARDS = [
   { to: '/tools/career-path/role-ladders', title: 'Role ladders', body: 'Entry to staff in each kind of role: skills, years and pay at every step.' },
   { to: '/tools/career-path/company-ladders', title: 'Company ladders', body: 'Compare level names and pay across up to four companies.' },
-  { to: '/tools/career-path/my-trajectory', title: 'My trajectory', body: 'Your next step, what your resume already shows, and what to build.' },
+  { to: '/tools/career-path/my-trajectory', title: 'My trajectory', body: TOOLS_HELD ? 'Pick your role and see your next step and what to build.' : 'Your next step, what your resume already shows, and what to build.' },
   { to: '/tools/career-path/switch-paths', title: 'Switch paths', body: 'Moving roles? See what carries over and what you would need to add.' },
 ];
 

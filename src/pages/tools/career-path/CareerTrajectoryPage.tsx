@@ -41,7 +41,7 @@ const MIN_ROLES = 5; // below this a step has too few real profiles to describe
 const VIEWS: { id: TrajectoryView; label: string; lead: string }[] = [
   { id: 'role-ladders', label: 'Role ladders', lead: 'From fresher to senior in each kind of role: the skills, years and pay at every step.' },
   { id: 'company-ladders', label: 'Company ladders', lead: 'Level names and pay at each company, lined up so you can compare them side by side.' },
-  { id: 'my-trajectory', label: 'My trajectory', lead: 'Where your latest scan puts you, the next step, and what to build to get there.' },
+  { id: 'my-trajectory', label: 'My trajectory', lead: TOOLS_HELD ? 'Pick your role and step, then see the next step and what to build to get there.' : 'Where your latest scan puts you, the next step, and what to build to get there.' },
   { id: 'switch-paths', label: 'Switch paths', lead: 'Moving between roles: what you already bring, and what you would need to add.' },
 ];
 

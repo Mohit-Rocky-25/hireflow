@@ -4,6 +4,7 @@
 // through HireFlow's server, optional account sync, Vercel Analytics and an error log without resume text.
 // Drafts for the owner's review; not legal advice.
 // ============================================================
+import { TOOLS_HELD } from '../../config/heldTools';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { PublicNavbar } from '../../components/common/PublicNavbar';
@@ -54,6 +55,7 @@ export function PrivacyPage() {
     <Layout title="Privacy policy" lead="HireFlow is built so that your resume stays with you. This page explains what we handle, where it goes, and how to remove it.">
       <S h="The short version">
         <ul className={ul}>
+          {TOOLS_HELD && <li>The resume check is coming soon and is not open yet. What this page says about it applies when it opens, and to checks already saved.</li>}
           <li>Browsing HireFlow needs no account. Checking a resume needs a Google sign-in; the parsing and scoring still run in your browser.</li>
           <li>Signing in uses Google only. Once you sign in, your scans and saved items sync to your private account so you can use them on other devices.</li>
           <li>Every resume check is read by AI, after you sign in. Your resume (with name, email, phone and links removed) and the job text are sent to a free AI service through our server: Google Gemini by default, or Groq, Cerebras, Mistral or OpenRouter when Gemini is busy and the site has them set up. The result names the service that read it.</li>
@@ -148,7 +150,7 @@ export function TermsPage() {
     <Layout title="Terms of use" lead="The rules for using HireFlow. Plain language, kept short.">
       <S h="What HireFlow is">
         <p>
-          HireFlow offers free career tools: resume checks against a job post, role and company comparisons, project ideas, courses and career-path information for the Indian job market. It is run by {LEGAL.operator} in {LEGAL.country}.
+          HireFlow offers free career tools: resume checks against a job post, role and company comparisons, project ideas, courses and career-path information for the Indian job market. It is run by {LEGAL.operator} in {LEGAL.country}.{TOOLS_HELD && ' Resume checks and company comparisons (ATS Roaster and TalentLens) are coming soon and are not open yet.'}
         </p>
       </S>
       <S h="Guidance, not a guarantee">

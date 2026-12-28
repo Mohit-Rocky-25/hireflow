@@ -197,7 +197,9 @@ export function SavedJdLibraryPage() {
             <Briefcase className="h-8 w-8 text-silver mx-auto" />
             <h3 className="text-sm font-mono font-semibold text-white uppercase tracking-wider">No Job Descriptions Match</h3>
             <p className="text-xs font-mono text-silver">
-              Save job descriptions during ATS scanning or paste them into your library.
+              {TOOLS_HELD
+                ? 'Saving new job posts opens with the resume check, which is coming soon.'
+                : 'Save job descriptions during ATS scanning or paste them into your library.'}
             </p>
           </div>
         ) : (

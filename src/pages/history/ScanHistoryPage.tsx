@@ -4,6 +4,7 @@
  * and side-by-side scan delta comparison with engine version checks.
  */
 
+import { TOOLS_HELD } from '../../config/heldTools';
 import React, { useState, useMemo } from 'react';
 import { PhoneHead } from '../../features/mobile/PhoneHead';
 import { PublicNavbar } from '../../components/common/PublicNavbar';
@@ -92,7 +93,9 @@ export function ScanHistoryPage() {
             <History className="h-10 w-10 text-silver mx-auto" />
             <h3 className="text-base font-mono font-semibold text-white uppercase tracking-wider">No Scan Records Yet</h3>
             <p className="text-xs font-mono text-silver max-w-sm mx-auto">
-              Run an ATS Resume scan or JD Match evaluation to automatically begin recording your progression.
+              {TOOLS_HELD
+                ? 'Resume checks are coming soon. Your checks will appear here once they open.'
+                : 'Run an ATS Resume scan or JD Match evaluation to automatically begin recording your progression.'}
             </p>
           </div>
         ) : (
