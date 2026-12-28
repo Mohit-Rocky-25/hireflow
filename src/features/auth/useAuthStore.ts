@@ -4,6 +4,7 @@
 // Zero demo bypasses, zero localStorage password hashes.
 // ============================================================
 
+import { googleClientId, googleSignInUrl } from './googleDirect';
 import { create } from 'zustand';
 import type { Session } from '@supabase/supabase-js';
 import {
@@ -428,6 +429,11 @@ export const useAuthStore = create<AuthState>()((set, get) => ({
 
     set({ error: null });
     try {
+      const clientId = googleClientId();
+      if (clientId) {
+        window.location.assign(await googleSignInUrl(clientId, getAuthRedirectUrl()));
+        return;
+      }
       const supabase = await getSupabase();
       const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
