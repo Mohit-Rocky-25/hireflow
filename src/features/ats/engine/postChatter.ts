@@ -14,7 +14,7 @@ const COMPANY_SAYS_WHAT_IT_IS =
 
 const FOLLOW_US = /\b(?:connect|follow|like|visit|find|join)\b[^.!?\n]{0,30}\b(?:on|at|via)\b[^.!?\n]{0,30}\b(?:social\s+media|facebook|twitter|linkedin|instagram|youtube)\b/i;
 
-/** "Regards, Shipra, Talent Acquisition Expert": the name and title up to the end of the line. "With regards to" is not one. */
+/** "Regards, R. Sample, Talent Acquisition Expert": the name and title up to the end of the line. "With regards to" is not one. */
 const SIGN_OFF = /(?:^|[\s.,;!])(?:thanks?\s*(?:(?:&|and|n)\s*)?|(?:with\s+)?(?:best|warm|kind|warmest)\s+)?regards\b(?!\s+(?:to|the|of|for|this|with)\b)[\s,:.\-]*[^\n]{0,260}$/gim;
 
 /** The resume's file type, in the sentence that asks for the resume. */
