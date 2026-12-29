@@ -18,6 +18,9 @@ const words = (list: string) => new RegExp(`(?<![A-Za-z0-9])(?:${list})`, 'i');
 type Row = [name: string, skill: string, own: string, never?: string, flags?: string];
 
 const ROWS: Row[] = [
+  // Slab casting on a site is concrete work; reading drawings is not designing them (29 Dec 2026).
+  ['Casting', 'casting', 'sand|die|metal|foundry|mou?ld|pattern|alumini|alloy|iron|steel|ingot|forg|weld|machin|melt|core|gating|riser|defect|manufactur', 'slab|concrete|curing|rcc|columns?|shutter|formwork|footing|beam|cast(?:ing)? (?:director|crew|agency|vote)|model|actor', 'any'],
+  ['Architectural Drawings', 'architectural_design', 'prepar|design|draft|revit|autocad|sketchup|produc|develop|creat|draw|plan|detail', 'read|interpret|understand', 'any'],
   // ---- Mechanical, production, automobile
   ['CAM', 'cam_software', 'cnc|tool ?path|mastercam|g-?code|machin|mill|nc\\b|cad|post.?process|powermill|hypermill|fusion|solidcam|edgecam|esprit|lathe|manufactur|pocket|cutter', 'follower|camshaft|camera|web ?cam|lobe|valve|profile of the cam|dwell|ip cam|cam ?shaft|cardioid'],
   ['Creo', 'creo', 'cad|model|parametric|assembl|draw|design|solidworks|catia|nx|autocad|part|sketch|ptc|windchill|sheet', 'que\\b|yo\\b|en\\b|spanish|palabra|team creo'],

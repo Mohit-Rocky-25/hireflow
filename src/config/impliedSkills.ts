@@ -129,6 +129,8 @@ export const USED_THROUGH: Readonly<Record<string, readonly string[]>> = {
   rest_apis: ['fastapi'],
   jwt_rbac: ['jwt', 'jwt_auth'],
   jwt_auth: ['jwt', 'jwt_rbac', 'oauth'],
+  // Firmware on a microcontroller, AUTOSAR or embedded Linux is embedded work.
+  embedded_systems: ['microcontrollers', 'embedded_linux', 'autosar', 'rtos', 'device_drivers'],
   // testing
   unit_testing: ['junit', 'pytest', 'jest', 'vitest', 'jasmine', 'mockito', 'react_testing_library', 'espresso'],
   browser_e2e_testing: ['selenium', 'cypress', 'playwright'],

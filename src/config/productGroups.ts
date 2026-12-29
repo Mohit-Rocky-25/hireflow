@@ -122,6 +122,15 @@ export const ALSO_WRITTEN: Readonly<Record<string, readonly string[]>> = {
   'SSL/TLS': ["Let's Encrypt", 'Certbot'],
   'IDS/IPS': ['Zeek', 'OSSEC'],
   'Distributed Task Queue': ['Celery', 'Sidekiq', 'BullMQ'],
+  // Kinds of work, answered by the way people tell them (29 Dec 2026).
+  'Technical Support': ['Help Desk', 'helpdesk support', 'Service Desk', 'desktop support', 'end user support', 'IT help desk'],
+  'Material Design': ['Angular Material', 'Material UI', 'MUI', 'Vuetify'],
+  'System Administration': ['Linux Administration', 'Windows Administration', 'Server Administration', 'Unix Administration', 'Sysadmin', 'server maintenance'],
+  'Data Analysis': ['Data Analyst', 'analyzed data', 'analysed data', 'analyzing data', 'analysing data', 'analyze data', 'data analytics'],
+  'Hardware Troubleshooting': ['hardware installation', 'hardware repair', 'hardware upgrades', 'hardware support', 'hardware maintenance', 'hardware configuration', 'PC repair', 'computer repair'],
+  'UI/UX': ['UI Designer', 'UX Designer', 'Web Designer', 'website designer', 'user interface design', 'wireframes'],
+  'UX Design': ['UX Designer', 'user research', 'usability testing', 'wireframes'],
+  'Defect Tracking': ['Bugzilla', 'MantisBT', 'bug reports', 'bug reporting', 'defect reports', 'logged defects', 'reported bugs'],
 };
 
 /**
