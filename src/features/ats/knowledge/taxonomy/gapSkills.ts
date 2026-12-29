@@ -14,7 +14,6 @@ export const GAP_SKILLS: TaxonomySkill[] = [
   s('security_audit', 'security', 'Security Audit', 'Security Audits', 'Security Auditing', 'Security Assessment', 'Security Assessments'),
   s('secure_sdlc', 'security', 'Secure SDLC', 'SSDLC', 'Security Development Lifecycle', 'Secure Development Lifecycle', 'Secure Software Development Lifecycle'),
   s('system_internals', 'security', 'System Internals', 'OS Internals', 'Windows Internals'),
-  s('common_vulnerabilities', 'security', 'Common Vulnerabilities', 'Common Web Vulnerabilities', 'Common Security Vulnerabilities'),
   // Networking and support
   s('routing_switching', 'cloud_devops', 'Routing Protocols', 'Network Switching', 'Switching Protocols', 'Inter-VLAN Routing'),
   s('network_troubleshooting', 'cloud_devops', 'Network Troubleshooting', 'Troubleshooting Networks', 'Network Diagnostics'),
