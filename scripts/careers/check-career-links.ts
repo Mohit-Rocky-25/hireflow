@@ -12,6 +12,8 @@ const PARALLEL = 12;
 /** A link that ends on a homepage or an error page opened, but the careers page behind it is gone. */
 function lostItsPage(asked: string, got: string): boolean {
   const [a, g] = [new URL(asked), new URL(got)];
+  // A bot check: the site is there and is only turning robots away.
+  if (/(?:^|\.)perfdrive\.com$/.test(g.hostname)) return false;
   if (/\/(?:error|404|not-found)\b/i.test(g.pathname)) return true;
   return a.pathname.length > 1 && g.pathname.length <= 1 && g.hash === '' && !/career|jobs?\b/i.test(g.hostname);
 }

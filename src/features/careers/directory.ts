@@ -19,7 +19,7 @@ export const LINK_ONLY: readonly LinkOnlyCompany[] = [
   row('nvidia', 'NVIDIA', 'chips', 'https://www.nvidia.com/en-us/about-nvidia/careers/'),
   row('qualcomm', 'Qualcomm', 'chips', 'https://www.qualcomm.com/careers'),
   row('samsung', 'Samsung', 'chips', 'https://www.samsung.com/in/about-us/careers/'),
-  row('nxp', 'NXP', 'chips', 'https://www.nxp.com/company/about-nxp/careers'),
+  row('nxp', 'NXP', 'chips', 'https://www.nxp.com/company/about-nxp/careers:CAREERS'),
   row('stmicro', 'STMicroelectronics', 'chips', 'https://www.st.com/content/st_com/en/about/careers.html'),
   row('lamresearch', 'Lam Research', 'chips', 'https://careers.lamresearch.com'),
   row('seagate', 'Seagate', 'chips', 'https://www.seagate.com/in/en/jobs'),
