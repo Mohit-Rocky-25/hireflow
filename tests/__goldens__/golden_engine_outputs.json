@@ -8981,7 +8981,21 @@
         },
         "eligibility": [],
         "fresherRole": true,
-        "experience": null,
+        "experience": {
+          "asked": 0,
+          "askedMax": null,
+          "shown": 0.25,
+          "possible": 0.25,
+          "parts": [
+            {
+              "type": "internship",
+              "years": 0.3,
+              "counted": 0.3
+            }
+          ],
+          "undated": [],
+          "fresherRole": true
+        },
         "requirements": [
           {
             "id": "required:communication_skills",
@@ -37009,7 +37023,15 @@
         },
         "eligibility": [],
         "fresherRole": true,
-        "experience": null,
+        "experience": {
+          "asked": 0,
+          "askedMax": null,
+          "shown": 0,
+          "possible": 0,
+          "parts": [],
+          "undated": [],
+          "fresherRole": true
+        },
         "requirements": [
           {
             "id": "required:communication_skills",
@@ -45325,7 +45347,15 @@
         },
         "eligibility": [],
         "fresherRole": true,
-        "experience": null,
+        "experience": {
+          "asked": 0,
+          "askedMax": null,
+          "shown": 0,
+          "possible": 0,
+          "parts": [],
+          "undated": [],
+          "fresherRole": true
+        },
         "requirements": [
           {
             "id": "required:communication_skills",
@@ -56076,7 +56106,21 @@
         },
         "eligibility": [],
         "fresherRole": true,
-        "experience": null,
+        "experience": {
+          "asked": 0,
+          "askedMax": null,
+          "shown": 0.25,
+          "possible": 0.25,
+          "parts": [
+            {
+              "type": "internship",
+              "years": 0.3,
+              "counted": 0.3
+            }
+          ],
+          "undated": [],
+          "fresherRole": true
+        },
         "requirements": [
           {
             "id": "required:communication_skills",

@@ -107,6 +107,13 @@ const once = <T>(make: () => T): (() => T) => {
   return () => (made ??= { value: make() }).value;
 };
 
+/**
+ * The line tells what the product is, or is a field of a form: "Synopsis: ...", "This project is used to ...", "Status: Completed".
+ * Blanks around it make no sentence a person would write, so it gets no draft. The check "Lines that say what you did" names it.
+ */
+const ABOUT_THE_PRODUCT =
+  /^(?:(?:project\s+)?(?:synopsis|abstract|description|summary|overview|objective|purpose|aim|scope|status|duration|period|team\s*size|position|role|title|name|domain|client|platform|language\s+of\s+implementation|(?:technolog(?:y|ies)|tools?|languages?|databases?|software|hardware|frameworks?|environment|operating\s+systems?)(?:\s+(?:used|details?))?)\s*[:\-\u2013])|^(?:this|the|it|our)\s+(?:[\w-]+\s+){0,3}(?:project|system|website|web\s?site|application|app|software|portal|tool|product|module|purpose|aim|objective)s?\s+(?:is|was|are|has|have|will|can|allows?|provides?|helps?|offers?|aims?|consists?|contains?|includes?|deals?|enables?|of)\b/i;
+
 export interface RewriteContext {
   jdText: string;
   /** The post is a computer science post. */
@@ -145,7 +152,7 @@ export function rewriteWeakLines(lines: readonly string[], context: RewriteConte
   return lines
     .map((line) => ({ line: line.trim(), proof: readBullet(line) }))
     .filter(({ line, proof }) => {
-      if (seen.has(line.toLowerCase()) || nothingToAsk(line, proof) || isHeadline(line) || ENTRY_WITH_LENGTH.test(line) || namedAndShown(line, proof)) return false;
+      if (seen.has(line.toLowerCase()) || nothingToAsk(line, proof) || isHeadline(line) || ABOUT_THE_PRODUCT.test(line) || ENTRY_WITH_LENGTH.test(line) || namedAndShown(line, proof)) return false;
       seen.add(line.toLowerCase());
       return proof.bareNumber || proof.score < NEEDS_WORK || (!proof.clear && isBare(line)) || (HIDES_ACTION.test(line) && !HIDES_ACTION.test(reworded(line, context.skillResults).text)) || (!proof.clear && (HIDES_ACTION.test(line) || !proof.shown.includes('did')));
     })

@@ -9,6 +9,7 @@
 // same resume and post), so everyone applying to one job is not told to build the same thing.
 // Every reason shown is taken from the post, the resume or the catalogue. Nothing here changes a score.
 import type { EvidenceLevel, ScoredTag } from '../ats/v6/types';
+import { readPost } from '../ats/facts/post';
 import { BRIEF_LIST } from '../suite/briefs/briefIndex';
 import type { ProjectBrief } from '../suite/briefs/briefCore';
 import { ALL_OPPORTUNITIES } from '../suite/credentials/data/opportunitiesData';
@@ -194,7 +195,7 @@ const isShown = (l: EvidenceLevel) => l === 'work' || l === 'project';
 
 function read(input: SuggestInput): Reading {
   library();
-  const work = workText(input.jobText);
+  const work = workText(readPost(input.jobText).work);
   const titleSkills = skillsOf([input.roleTitle]);
   const needs: Need[] = input.needs.map((r) => {
     const ids = r.skillIds.length ? [...new Set(r.skillIds.map(canon))] : [...skillsOf([r.label])];
@@ -455,7 +456,7 @@ function namedCertificate(name: string, acronyms: string[], lines: string[]): bo
 }
 
 function pickCertificates(r: Reading, input: SuggestInput): SuggestedCertificate[] {
-  const lines = workText(input.jobText).split('\n');
+  const lines = workText(readPost(input.jobText).work).split('\n');
   const title = new Set(wordsOf(input.roleTitle));
   const scored = certificates().flatMap((c) => {
     if (namedCertificate(c.o.name, c.acronyms, input.resumeText.split('\n').filter((l) => /certif|badge|licen/i.test(l)))) return [];

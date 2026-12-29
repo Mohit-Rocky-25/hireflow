@@ -5,6 +5,8 @@
 // ============================================================
 
 export const AI_PIPELINE = {
+  /** The AI also fills the fact sheet (jobs, dates, degrees, what the post does not ask). Off until it is measured on real resumes. */
+  factSheet: false as boolean,
   /** Weight for a must-have the AI found in the JD that the rule parser missed (V5 role weights run 3 to 5). */
   addedMustWeight: 3,
   /** Weight for an AI-found nice-to-have the rule parser missed. */

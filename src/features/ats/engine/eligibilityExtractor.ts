@@ -8,6 +8,9 @@
 // A condition the post does not state is never shown.
 // ============================================================
 
+import { compareDegree } from '../facts/degrees';
+import type { DegreeAsk, DegreeFact } from '../facts/types';
+
 export type EligibilityKind =
   | 'years'
   | 'degree'
@@ -29,6 +32,8 @@ export interface EligibilityCheck {
 }
 
 export interface EligibilityInput {
+  /** The degrees both sides state (facts/degrees.ts). With them the raw text is not searched again. */
+  degrees?: { asked: DegreeAsk | null; held: readonly DegreeFact[] };
   jdText: string;
   resumeText: string;
   /** Minimum years the post asks for (from the JD analysis), if any. */
@@ -172,7 +177,13 @@ export function extractEligibility(input: EligibilityInput): EligibilityCheck[] 
   const namesDegree = (l: string) => DEGREE_PATTERNS.some((d) => d.re.test(maskEverydayDegrees(l).replace(/\b(?:graduat(?:e|ion)|undergraduate)\b/gi, '__')));
   const degreeLine = degreeLines.find(namesDegree) ?? degreeLines.find((l) => l !== jd[0]) ?? degreeLines[0] ?? null;
   const accepted = degreeLine ? lowestAcceptedDegree(degreeLine) : null;
-  if (degreeLine && accepted) {
+  if (input.degrees) {
+    const { asked, held } = input.degrees;
+    if (asked) {
+      const v = compareDegree(asked, held);
+      out.push({ kind: 'degree', jdQuote: asked.quote, status: v.status, resumeQuote: v.degree?.quote ?? null, note: v.note });
+    }
+  } else if (degreeLine && accepted) {
     const have = highestDegree(resumeText);
     const status = !have ? 'check' : LEVEL_RANK[have.level] >= LEVEL_RANK[accepted] ? 'pass' : 'fail';
     out.push({

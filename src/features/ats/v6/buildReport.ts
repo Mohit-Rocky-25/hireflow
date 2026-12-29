@@ -28,6 +28,8 @@ import { firstLook } from './firstLook';
 import { readPostTerms } from './postTerms';
 import { workBullets, aboutPerson, headingsOf, onlyNearWork } from './bulletProof';
 import { kindOfSection, projectTexts, readResumeLines } from './lineContext';
+import { readFacts, readPost } from '../facts';
+import { jobsWithAi } from '../facts/withAi';
 import { qualityChecks, qualityScore } from './quality';
 import { readableSections } from './spelling';
 import { applyAiReading, type AiReadingInput } from './aiRows';
@@ -325,11 +327,14 @@ export function buildRoasterReportV6(given: BuildReportInput): RoasterReportV6 {
   const input = { ...own, skillResults: asked.results };
   const lines = asked.lines;
   const bodyLines = title ? lines.filter((l) => l.section !== 'title' || l.tag !== 'required') : lines;
-  const yearsReading = readYearsAsk(input.jdText, lines);
+  const yearsReading = readYearsAsk(readPost(input.jdText).work, lines);
   const fresherRole = yearsReading.fresherRole;
   const roleParams = paramsForRole(input.params ?? V6_PARAMS, fresherRole);
   const resumeLines = readResumeLines(input.sections ?? []);
-  const experience = readExperience(resumeLines, input.today ?? new Date());
+  const today = input.today ?? new Date();
+  const ruleExperience = readExperience(resumeLines, today);
+  const experience = { ...ruleExperience, entries: jobsWithAi(ruleExperience.entries, input.aiExtraction?.facts, today) };
+  const facts = readFacts({ postText: input.jdText, resumeLines, entries: experience.entries, ai: input.aiExtraction?.facts });
   const mentionIndex = indexResumeMentions(input.sections ?? [], asked.ids);
   const profile = resumeSkillProfile(
     mentionIndex,
@@ -366,7 +371,7 @@ export function buildRoasterReportV6(given: BuildReportInput): RoasterReportV6 {
   const atWork = requiredRows.filter((r) => r.level === 'work').length / Math.max(1, requiredRows.length);
   const yearsRow = yearsCheck(years, yearsReading, experience.entries, atWork, jobTitle);
   const yearsShort = yearsRow?.status === 'check' && !ask?.preferred && (years?.shown ?? 0) + SMALL_GAP_YEARS < (years?.asked ?? 0);
-  const eligibility = [...(yearsRow ? [yearsRow] : []), ...extractEligibility({ jdText: input.jdText, resumeText: input.resumeText })];
+  const eligibility = [...(yearsRow ? [yearsRow] : []), ...extractEligibility({ jdText: facts.post.work, resumeText: input.resumeText, degrees: { asked: facts.post.degree, held: facts.resume.degrees } })];
   const notEligible = eligibility.some((e) => e.status === 'fail');
   const scoredRows = rows.filter((r) => !r.notScored);
   const fitRange = { ...(fitWithRange(scoredRows, p, allowance) ?? { value: 0, low: 0, high: 0 }) };
@@ -482,7 +487,7 @@ export function buildRoasterReportV6(given: BuildReportInput): RoasterReportV6 {
     counts: countLevels(scoredRows),
     eligibility,
     fresherRole,
-    experience: yearsRow ? years : null,
+    experience: years,
     requirements: rows,
     qualityChecks: checks,
     fixFirst: orderFixFirst(rows, eligibility, checks, input.jd.jdKind ?? 'standard'),

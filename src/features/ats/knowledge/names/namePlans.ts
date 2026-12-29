@@ -7,7 +7,7 @@ import { WIDE_NAMES, type NameField } from './wideNames';
 
 type Parts = [why: string, topics: string[], build: string, line: string, evidence: string[], effort: CatalogEntry['effort']];
 
-const PLANS: Record<NameField | 'other' | 'exchange' | 'packageCode', (n: string) => Parts> = {
+const PLANS: Record<NameField | 'other' | 'insideCode' | 'exchange' | 'packageCode', (n: string) => Parts> = {
   languages: (n) => [
     `Teams that name ${n} have code in it to read and change from the start.`,
     [`Reading and running a small ${n} example`, 'Its everyday building blocks', 'Handling errors and odd input', 'Testing and debugging it'],
@@ -112,6 +112,12 @@ const PLANS: Record<NameField | 'other' | 'exchange' | 'packageCode', (n: string
     `Before paying for the exam, build one lab or case that covers its largest topic. Done when: you can explain every step to someone who has not seen it.`,
     `Preparing for ${n}: built [lab or case] covering [topic]`, ['The lab or case with notes', 'The certificate, once you have passed'], 'Large',
   ],
+  insideCode: (n) => [
+    `${n} is used inside other code, so interviews ask for a case where you needed it.`,
+    [`What ${n} solves, and when plain code is enough`, 'Its everyday parts, tried one at a time', 'A case where it goes wrong', 'Explaining it in two minutes'],
+    `Take a project you already have and use ${n} where it makes one part simpler or faster. Done when: you can show that part before and after, and say what got better.`,
+    `Used ${n} in [project] to [what it made simpler or faster], checked by [how]`, ['The part before and after', 'Two lines on why you chose it'], 'Small',
+  ],
   other: (n) => [
     `The post names ${n}, and your resume does not show it yet.`,
     [`What ${n} is for, from its official pages`, 'Trying its smallest useful example', 'Using it in something of your own', 'What it does badly'],
@@ -133,10 +139,13 @@ export function fieldOfSkill(names: readonly string[]): NameField | undefined {
 /** Formats and protocols of web services, whatever part of the list they stand in. */
 const EXCHANGED = /^(?:JSON(?:-LD)?|XML|XSD|YAML|Protobuf|Avro|HTTPS?(?:\/HTTPS?)?|REST(?:ful)?(?: APIs?)?|SOAP(?: .*)?|WSDL|WebSockets?|AJAX)$/i;
 
+/** Written inside another language, or a way of working: nobody writes "a small tool in Regular Expressions". */
+const NOT_A_LANGUAGE = /^(?:regular\s+expressions?|regex\w*|xpath|xquery|xslt?|dtd|data\s+structures?.*|algorithms?|oops?.*|object[\s-]oriented.*|design\s+patterns?|multi[\s-]?threading|concurrency|batch\s+files?|markdown|uml|swig|cython|jni)$/i;
+
 const PACKAGE_CODE = /^(?:Apex(?: .*)?|LWCs?|Lightning Web Components?(?: .*)?|Visualforce(?: Pages)?|Visual Force(?: Pages)?|Aura(?: Components)?|SOQL|ABAP(?: .*)?|SAP ABAP|SAP UI5|SAPUI5|X\+\+|Salesforce Development(?: .*)?)$/i;
 
 export function planForName(field: NameField | undefined, name: string): CatalogEntry {
-  const kind = EXCHANGED.test(name.trim()) ? 'exchange' : PACKAGE_CODE.test(name.trim()) ? 'packageCode' : (field ?? 'other');
+  const kind = EXCHANGED.test(name.trim()) ? 'exchange' : PACKAGE_CODE.test(name.trim()) ? 'packageCode' : NOT_A_LANGUAGE.test(name.trim()) ? 'insideCode' : (field ?? 'other');
   const [whyItMatters, topics, proofProject, resumeAction, evidence, effort] = PLANS[kind](name);
   return { whyItMatters, concepts: `Learn ${name}: ${topics.join('; ')}.`, topics, proofProject, resumeAction, evidence, effort };
 }

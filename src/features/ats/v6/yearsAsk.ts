@@ -139,7 +139,9 @@ export function readYearsAsk(jdText: string, tagged: readonly AskLine[] = []): Y
       const alternative = fresherHere || OTHER_PROOF.test(line.slice(m.index!)) || (INTERNSHIPS_COUNT.test(line) && /\binternships?\s+or\b/i.test(line));
       const whole = line.replace(/^[\s\-*\u2022]+/, '');
       const quote = whole.length > LONG_LINE ? sentenceAt(line, m.index!) : whole;
-      const preferred = PREFERRED.test(quote) || tagOf.get(whole) === 'preferred';
+      // "Immediate joiners are preferred" further down the same paragraph says nothing about the years.
+      const beside = line.slice(Math.max(0, m.index! - 70), m.index! + m[0].length + 90).split(/(?<=[a-z0-9)])[.;]\s/).find((t) => t.includes(m[0].trim())) ?? quote;
+      const preferred = PREFERRED.test(quote.length > LONG_LINE ? beside : quote) || tagOf.get(whole) === 'preferred';
       asks.push({ min: alternative ? 0 : low, max: b, quote, field: fieldOf(after), preferred });
     }
   }
