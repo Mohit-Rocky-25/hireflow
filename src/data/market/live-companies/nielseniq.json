@@ -7,8 +7,8 @@
   "sector": "Consumer Intelligence & Retail Measurement Analytics",
   "headquarters": "Bengaluru, Karnataka",
   "website": "",
-  "lastSyncedAt": "2026-12-28T06:43:07.523Z",
-  "liveRoleCount": 23,
+  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "liveRoleCount": 21,
   "status": "verified",
   "confidence": "high",
   "roles": [
@@ -102,42 +102,6 @@
       "facts": {
         "yearsMin": 4,
         "degree": "Bachelor’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000167861688",
-      "title": "Senior Manager, Engineering",
-      "level": "Engineering Manager",
-      "location": "Chennai, TN, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000167861688",
-      "firstSeen": "2026-12-19T05:16:59.524Z",
-      "contentHash": "ffb8cc3058cc193e87809ba11c3de949adae24003b261360eff7a415fdb737c2",
-      "competencies": [
-        "java",
-        "python",
-        "aws",
-        "devops",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Java",
-        "DevSecOps",
-        "Python",
-        "REST APIs",
-        "Flask",
-        "Azure",
-        "Prometheus",
-        "Security Compliance",
-        "DBMS",
-        "CI/CD Pipelines",
-        "Root Cause Analysis & Debugging",
-        "Cross-Functional Collaboration"
-      ],
-      "facts": {
-        "yearsMin": 10,
         "employment": "Full-time"
       }
     },
@@ -385,37 +349,6 @@
       "facts": {
         "yearsMin": 3,
         "degree": "Master’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000164863204",
-      "title": "Software Engineer (Core Python, PLSQL)",
-      "level": "Entry / Fresher",
-      "location": "Chennai, TN, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000164863204",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "04aef4d18c1e4160dbc6c9d2f48870c0218b80a2c35358963529b962b36e45f1",
-      "competencies": [
-        "python",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Python",
-        "Unit Testing",
-        "SQL",
-        "Shell Scripting",
-        "Linux",
-        "System Design",
-        "Data Structures",
-        "Jira & Agile",
-        "Technical Leadership & Mentorship"
-      ],
-      "facts": {
-        "yearsMin": 1,
-        "yearsMax": 3,
         "employment": "Full-time"
       }
     },

@@ -7,8 +7,8 @@
   "sector": "Marketing SaaS",
   "headquarters": "Dallas, USA",
   "website": "https://www.gohighlevel.com",
-  "lastSyncedAt": "2026-12-28T06:43:07.523Z",
-  "liveRoleCount": 39,
+  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "liveRoleCount": 40,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -214,6 +214,54 @@
         "Statistical Analysis & A/B Testing"
       ],
       "facts": {
+        "employment": "Employee India"
+      }
+    },
+    {
+      "id": "lever-423a5f0e-04ae-413f-b9bd-ccd78636723a",
+      "title": "Lead Backend Engineer - Platform Data",
+      "level": "Lead",
+      "location": "India",
+      "workplaceType": "remote",
+      "team": "Platform",
+      "department": "Platform",
+      "sourceUrl": "https://jobs.lever.co/gohighlevel/423a5f0e-04ae-413f-b9bd-ccd78636723a",
+      "firstSeen": "2026-12-29T07:12:48.191Z",
+      "contentHash": "a4ade58ffe83e257c5d75129d8cd02403634e3f070ee63b0fa20f34b234ab69e",
+      "competencies": [
+        "nodejs",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "Microservices",
+        "System Design",
+        "SQL",
+        "PostgreSQL",
+        "MongoDB",
+        "Elasticsearch",
+        "Real-Time Analytics",
+        "Distributed Systems",
+        "Feature Engineering",
+        "Serverless Databases",
+        "Redis",
+        "Prometheus",
+        "CI/CD Pipelines",
+        "Docker"
+      ],
+      "preferredSkills": [
+        "Cloud Architecture",
+        "Kafka",
+        "Apache Spark",
+        "Big Data Technologies"
+      ],
+      "facts": {
+        "yearsMin": 7,
         "employment": "Employee India"
       }
     },

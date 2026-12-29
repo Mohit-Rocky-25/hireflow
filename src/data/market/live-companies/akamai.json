@@ -7,38 +7,12 @@
   "sector": "Cloud & Security",
   "headquarters": "Cambridge, USA",
   "website": "https://www.akamai.com",
-  "lastSyncedAt": "2026-12-28T06:43:07.523Z",
-  "liveRoleCount": 2,
+  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "liveRoleCount": 1,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
   "roles": [
-    {
-      "id": "orc-fa-extu-saasfaprod1-4763",
-      "title": "Senior Solutions Engineer - Delhi",
-      "level": "Senior",
-      "location": "India",
-      "workplaceType": "hybrid",
-      "department": "Solutions Engineering",
-      "sourceUrl": "https://fa-extu-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/4763",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "ac9968c7eff5753ceafa6afdae6c21ed310653b87c9c5abed53a646273090be0",
-      "competencies": [
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Web Security & OWASP",
-        "Networking Protocols",
-        "Data Encryption & SSL/TLS",
-        "Cybersecurity",
-        "Feature Engineering"
-      ],
-      "facts": {
-        "yearsMin": 10,
-        "yearsMax": 12
-      }
-    },
     {
       "id": "orc-fa-extu-saasfaprod1-4098",
       "title": "Senior Partner Solutions Engineer (Bangalore)",

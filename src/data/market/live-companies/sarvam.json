@@ -7,8 +7,8 @@
   "sector": "AI Research & Platform",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://www.sarvam.ai",
-  "lastSyncedAt": "2026-12-28T06:43:07.523Z",
-  "liveRoleCount": 24,
+  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "liveRoleCount": 25,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -381,39 +381,6 @@
       }
     },
     {
-      "id": "ashby-fcb15601-6440-41f7-aa79-b9992057a4b2",
-      "title": "Platform Engineer, AI Infrastructure",
-      "level": "Unspecified",
-      "location": "Bengaluru",
-      "workplaceType": "on-site",
-      "team": "Infrastructure ",
-      "department": "Infrastructure ",
-      "sourceUrl": "https://jobs.ashbyhq.com/sarvam/fcb15601-6440-41f7-aa79-b9992057a4b2",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "57194bfbc27f88f04da7a2b4d1bd9e8d481df86a3fd58d8b54578543c8fec5bb",
-      "competencies": [
-        "python",
-        "kubernetes",
-        "ml",
-        "devops",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Feature Engineering",
-        "Machine Learning",
-        "OAuth2 & JWT",
-        "Prometheus",
-        "Kubernetes",
-        "Python",
-        "Load Balancing",
-        "Terraform"
-      ],
-      "facts": {
-        "employment": "FullTime"
-      }
-    },
-    {
       "id": "ashby-72783205-b637-4431-9a0e-676a8223b063",
       "title": "Performance Engineer, Kernels",
       "level": "Unspecified",
@@ -432,33 +399,6 @@
         "Natural Language Processing",
         "Site Reliability Engineering",
         "Machine Learning"
-      ],
-      "facts": {
-        "employment": "FullTime"
-      }
-    },
-    {
-      "id": "ashby-7d2faba2-21a1-4a8a-aff5-f708a6959195",
-      "title": "Performance Engineer, Inference",
-      "level": "Unspecified",
-      "location": "Bengaluru",
-      "workplaceType": "on-site",
-      "team": "Infrastructure ",
-      "department": "Infrastructure ",
-      "sourceUrl": "https://jobs.ashbyhq.com/sarvam/7d2faba2-21a1-4a8a-aff5-f708a6959195",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "de324408db4bb7f34464f66730a2f930b4bd342d56d81033e3df7919c486d8c7",
-      "competencies": [
-        "python",
-        "ml",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Natural Language Processing",
-        "Site Reliability Engineering",
-        "Machine Learning",
-        "Python",
-        "C++"
       ],
       "facts": {
         "employment": "FullTime"
@@ -874,6 +814,99 @@
         "Python"
       ],
       "facts": {
+        "employment": "FullTime"
+      }
+    },
+    {
+      "id": "ashby-c2e2e658-aa79-4805-a5ca-b33b9092b75b",
+      "title": "Senior iOS Engineer, Kivi",
+      "level": "Senior",
+      "location": "Bengaluru",
+      "workplaceType": "on-site",
+      "team": "Engineering",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.ashbyhq.com/sarvam/c2e2e658-aa79-4805-a5ca-b33b9092b75b",
+      "firstSeen": "2026-12-29T07:12:48.191Z",
+      "contentHash": "8e35f6a9290d120e965fc5f3cb73fb22b119a0485afdce1da6ae46c0477b67d5",
+      "competencies": [
+        "swift",
+        "kotlin",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "iOS Development",
+        "Android Development",
+        "Rust",
+        "Mobile App Deployment",
+        "Swift"
+      ],
+      "facts": {
+        "employment": "FullTime"
+      }
+    },
+    {
+      "id": "ashby-9b015b98-4dc8-4e28-9ea8-15152157a87e",
+      "title": "Customer Experience Intern",
+      "level": "Intern",
+      "location": "Bengaluru",
+      "workplaceType": "on-site",
+      "team": "Product",
+      "department": "Product",
+      "sourceUrl": "https://jobs.ashbyhq.com/sarvam/9b015b98-4dc8-4e28-9ea8-15152157a87e",
+      "firstSeen": "2026-12-29T07:12:48.191Z",
+      "contentHash": "ba4f7f08af553fcf963dbb142259d4ff4e3f28e065ebf55b809ddcdb79b81be7",
+      "competencies": [
+        "python",
+        "typescript",
+        "databases",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Grafana",
+        "Natural Language Processing",
+        "Postman",
+        "Python",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "SQL",
+        "JavaScript",
+        "OAuth2 & JWT",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "employment": "Intern"
+      }
+    },
+    {
+      "id": "ashby-ea60e03a-dc05-4fe3-818e-f94f98404e19",
+      "title": "Full Stack Engineer, Kivi",
+      "level": "Mid-Level",
+      "location": "Bengaluru",
+      "workplaceType": "on-site",
+      "team": "Engineering",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.ashbyhq.com/sarvam/ea60e03a-dc05-4fe3-818e-f94f98404e19",
+      "firstSeen": "2026-12-29T07:12:48.191Z",
+      "contentHash": "51a179e47a15f6258882251558bca96229935ab72c4a3fe1cd2641b3167908bb",
+      "competencies": [
+        "golang",
+        "databases",
+        "kotlin",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Android Development",
+        "Rust",
+        "Go",
+        "C++",
+        "PostgreSQL"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "yearsMax": 8,
         "employment": "FullTime"
       }
     }

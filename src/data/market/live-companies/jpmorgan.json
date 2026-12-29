@@ -7,8 +7,8 @@
   "sector": "Banking / Tech",
   "headquarters": "New York (India: Hyderabad)",
   "website": "https://careers.jpmorgan.com/",
-  "lastSyncedAt": "2026-12-28T06:43:07.523Z",
-  "liveRoleCount": 3,
+  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "liveRoleCount": 5,
   "status": "verified",
   "confidence": "high",
   "roles": [
@@ -108,6 +108,88 @@
         "Apache Spark",
         "Big Data Technologies",
         "Terraform"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-jpmc-210808681",
+      "title": "Site Reliability Engineer II",
+      "level": "Mid-Level",
+      "location": "Mumbai, India",
+      "workplaceType": "unspecified",
+      "department": "Software Engineering",
+      "sourceUrl": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210808681",
+      "firstSeen": "2026-12-29T07:12:48.191Z",
+      "contentHash": "11d90fccb8ebfc46ad40bec10837c7564d240020725ad6d6085a422be3f02f4e",
+      "competencies": [
+        "java",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Prometheus",
+        "Grafana",
+        "Site Reliability Engineering",
+        "API Gateway",
+        "Docker",
+        "Linux",
+        "CI/CD Pipelines",
+        "Continuous Delivery",
+        "Technical Leadership & Mentorship",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Java",
+        "Microservices",
+        "AWS",
+        "Kubernetes",
+        "Elastic Container Service",
+        "Terraform",
+        "PostgreSQL",
+        "Jira & Agile"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-jpmc-210818688",
+      "title": "Senior Lead Site Reliability Engineer",
+      "level": "Lead",
+      "location": "Mumbai, India",
+      "workplaceType": "unspecified",
+      "department": "Software Engineering",
+      "sourceUrl": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210818688",
+      "firstSeen": "2026-12-29T07:12:48.191Z",
+      "contentHash": "263ab6c309632fe00b845ea3999c8884649056a85c312e28a49d947c548add10",
+      "competencies": [
+        "java",
+        "python",
+        "kubernetes",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Site Reliability Engineering",
+        "CI/CD Pipelines",
+        "API Gateway",
+        "System Design",
+        "Python",
+        "Java",
+        "Spring Boot",
+        ".NET",
+        "Prometheus",
+        "Grafana",
+        "Continuous Delivery",
+        "Kubernetes",
+        "Root Cause Analysis & Debugging"
       ],
       "facts": {
         "yearsMin": 10,

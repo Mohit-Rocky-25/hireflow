@@ -7,7 +7,7 @@
   "sector": "Process Automation, Measurement Instrumentation & SCADA",
   "headquarters": "Pune, Maharashtra",
   "website": "",
-  "lastSyncedAt": "2026-12-28T06:43:07.523Z",
+  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
   "liveRoleCount": 22,
   "noSkillIds": [
     "orc-hdjq-26015742",
@@ -17,9 +17,9 @@
     "orc-hdjq-26013854",
     "orc-hdjq-26012540",
     "orc-hdjq-26012839",
-    "orc-hdjq-26013164",
     "orc-hdjq-26012273",
-    "orc-hdjq-26011979"
+    "orc-hdjq-26011979",
+    "orc-hdjq-26015803"
   ],
   "status": "verified",
   "confidence": "high",

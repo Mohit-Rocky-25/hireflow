@@ -7,8 +7,8 @@
   "sector": "Databases",
   "headquarters": "Santa Clara, USA",
   "website": "https://www.couchbase.com",
-  "lastSyncedAt": "2026-12-28T06:43:07.523Z",
-  "liveRoleCount": 6,
+  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "liveRoleCount": 7,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -155,6 +155,41 @@
       "facts": {
         "yearsMin": 3,
         "yearsMax": 6
+      }
+    },
+    {
+      "id": "gh-4733833006",
+      "title": "Sr Software Engineer II",
+      "level": "Senior",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "110 R&D Core",
+      "sourceUrl": "https://job-boards.greenhouse.io/couchbaseinc/jobs/4733833006",
+      "firstSeen": "2026-12-29T07:12:48.191Z",
+      "contentHash": "4f0770b1e7dcd483f5d83ed46ffafe09ca442723793d79ccfb8c02a7074bcff5",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "aws",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Distributed Systems",
+        "Java",
+        "AWS",
+        "GCP",
+        "Azure",
+        "Go",
+        "Python",
+        "Data Lake Architecture"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "yearsMax": 7,
+        "degree": "PhD"
       }
     },
     {

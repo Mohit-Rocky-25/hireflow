@@ -7,9 +7,9 @@
   "sector": "E-commerce / Cloud",
   "headquarters": "Seattle, WA",
   "website": "https://amazon.jobs/en/job_categories/software-development",
-  "lastSyncedAt": "2026-12-28T06:43:07.523Z",
+  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
   "liveRoleCount": 80,
-  "boardRoleCount": 629,
+  "boardRoleCount": 632,
   "noSkillIds": [
     "amzn-10637640",
     "amzn-10636423",
@@ -43,6 +43,31 @@
   "status": "verified",
   "confidence": "high",
   "roles": [
+    {
+      "id": "amzn-10563243",
+      "title": "Technical Infrastructure Program Manager Intern",
+      "level": "Intern",
+      "location": "Mumbai, India",
+      "workplaceType": "unspecified",
+      "department": "Administrative Support",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10563243/technical-infrastructure-program-manager-intern",
+      "firstSeen": "2026-12-29T07:12:48.191Z",
+      "contentHash": "a08470bb569ba7dea63d5538b82b1fbb6f4d9a2e3fb90acc3d936e634b0356e3",
+      "competencies": [
+        "aws",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS",
+        "Grafana",
+        "Root Cause Analysis & Debugging",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "employment": "full-time"
+      }
+    },
     {
       "id": "amzn-10627610",
       "title": "Data Center Security Intern, Data Center Security",
@@ -761,17 +786,18 @@
       }
     },
     {
-      "id": "amzn-10615634",
+      "id": "amzn-10615635",
       "title": "Support Engineer - Intelligent Document Processing, CORS - Rapid Solutions",
       "level": "Entry / Fresher",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
-      "department": "Administrative Support",
-      "sourceUrl": "https://www.amazon.jobs/en/jobs/10615634/support-engineer-intelligent-document-processing-cors-rapid-solutions",
+      "department": "Operations, IT, & Support Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10615635/support-engineer-intelligent-document-processing-cors-rapid-solutions",
       "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "f049495417aa9bd0566604c162fa76196721731987c2a9f9b563bcb6bdc25dfb",
+      "contentHash": "299537263b7911929b01334d079c117dc827a0cae86ab2d44b9b9beefb3f07be",
       "competencies": [
         "aws",
+        "devops",
         "security",
         "systemdesign"
       ],
@@ -787,6 +813,8 @@
         "Algorithms",
         "Data Structures",
         "AWS",
+        "Scalable Logging & Monitoring",
+        "CI/CD Pipelines",
         "Computer Science Fundamentals"
       ],
       "facts": {
@@ -796,14 +824,14 @@
       }
     },
     {
-      "id": "amzn-10615635",
+      "id": "amzn-10615636",
       "title": "Support Engineer - Intelligent Document Processing, CORS - Rapid Solutions",
       "level": "Entry / Fresher",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "Operations, IT, & Support Engineering",
-      "sourceUrl": "https://www.amazon.jobs/en/jobs/10615635/support-engineer-intelligent-document-processing-cors-rapid-solutions",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10615636/support-engineer-intelligent-document-processing-cors-rapid-solutions",
+      "firstSeen": "2026-12-29T07:12:48.191Z",
       "contentHash": "299537263b7911929b01334d079c117dc827a0cae86ab2d44b9b9beefb3f07be",
       "competencies": [
         "aws",
@@ -1294,6 +1322,41 @@
       ],
       "facts": {
         "yearsMin": 1,
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10635021",
+      "title": "Business Intel Engineer I, FinOps",
+      "level": "Entry / Fresher",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Business Intelligence",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10635021/business-intel-engineer-i-finops",
+      "firstSeen": "2026-12-29T07:12:48.191Z",
+      "contentHash": "64ec785927cf31c499ed013e510a9a2f6b421de2ec183bba26060edfa16832b4",
+      "competencies": [
+        "java",
+        "python",
+        "aws",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cloud Cost Optimization",
+        "Data Warehousing",
+        "Grafana",
+        "SQL",
+        "Python",
+        "Java",
+        "R"
+      ],
+      "preferredSkills": [
+        "Data Modeling"
+      ],
+      "facts": {
+        "degree": "Master’s degree",
         "employment": "full-time"
       }
     },
@@ -2498,66 +2561,6 @@
         "Technical Leadership & Mentorship"
       ],
       "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "full-time"
-      }
-    },
-    {
-      "id": "amzn-10566722",
-      "title": "SDE-II, Alexa Subscriptions Growth",
-      "level": "Mid-Level",
-      "location": "Hyderabad, India",
-      "workplaceType": "unspecified",
-      "department": "Software Development",
-      "sourceUrl": "https://www.amazon.jobs/en/jobs/10566722/sde-ii-alexa-subscriptions-growth",
-      "firstSeen": "2026-12-25T06:06:43.113Z",
-      "contentHash": "66571047fd8f6cf2eafbad98289c2065b61e33e68aa0ae6502364a01d9bc94e2",
-      "competencies": [
-        "java",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Java",
-        "C++",
-        "C#",
-        "Feature Engineering",
-        "High Availability & Fault Tolerance",
-        "System Design",
-        "Object-Oriented Design"
-      ],
-      "preferredSkills": [
-        "Technical Leadership & Mentorship"
-      ],
-      "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "full-time"
-      }
-    },
-    {
-      "id": "amzn-10567650",
-      "title": "Software Development Engineer II, Infrastructure Supply Chain Automation, Infrastructure Supply Chain Automation",
-      "level": "Mid-Level",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "Software Development",
-      "sourceUrl": "https://www.amazon.jobs/en/jobs/10567650/software-development-engineer-ii-infrastructure-supply-chain-automation-infrastructure-supply-chain-automation",
-      "firstSeen": "2026-12-27T05:50:24.234Z",
-      "contentHash": "890d8ea7fda00da3b548c0a032584f12697da90fd394febbf1fba05935bf59b7",
-      "competencies": [
-        "aws",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "AWS",
-        "Serverless",
-        "Feature Engineering",
-        "Data Structures",
-        "Algorithms",
-        "Object-Oriented Design",
-        "Technical Leadership & Mentorship"
-      ],
-      "facts": {
-        "yearsMin": 2,
         "degree": "Bachelor’s degree",
         "employment": "full-time"
       }

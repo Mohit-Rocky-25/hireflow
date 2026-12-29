@@ -7,7 +7,7 @@
   "sector": "Data, Analytics & AI Platform",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://www.databricks.com",
-  "lastSyncedAt": "2026-12-28T06:43:07.523Z",
+  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
   "liveRoleCount": 35,
   "status": "verified",
   "confidence": "high",
@@ -286,41 +286,6 @@
       }
     },
     {
-      "id": "gh-8918882002",
-      "title": "Senior Solutions Engineer",
-      "level": "Senior",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "Field Engineering - Other",
-      "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8918882002",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "contentHash": "e9f9c4f496f5a9d3dbba6aa317ca02dfad1eabf1be1c30462e0dc259d7986e70",
-      "competencies": [
-        "python",
-        "aws",
-        "ml",
-        "databases",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Machine Learning",
-        "Python",
-        "SQL",
-        "AWS",
-        "Azure",
-        "GCP",
-        "Apache Spark",
-        "Data Lake Architecture",
-        "Big Data Technologies",
-        "Kafka",
-        "MLOps"
-      ],
-      "facts": {
-        "degree": "Bachelor’s or Master’s degree"
-      }
-    },
-    {
       "id": "gh-8972003002",
       "title": "Senior Solutions Engineer",
       "level": "Senior",
@@ -364,6 +329,41 @@
       "department": "Field Engineering - Other",
       "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8972004002",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "contentHash": "e9f9c4f496f5a9d3dbba6aa317ca02dfad1eabf1be1c30462e0dc259d7986e70",
+      "competencies": [
+        "python",
+        "aws",
+        "ml",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Python",
+        "SQL",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Apache Spark",
+        "Data Lake Architecture",
+        "Big Data Technologies",
+        "Kafka",
+        "MLOps"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree"
+      }
+    },
+    {
+      "id": "gh-8918882002",
+      "title": "Senior Solutions Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Field Engineering - Other",
+      "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8918882002",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "contentHash": "e9f9c4f496f5a9d3dbba6aa317ca02dfad1eabf1be1c30462e0dc259d7986e70",
       "competencies": [
         "python",
@@ -515,40 +515,6 @@
       }
     },
     {
-      "id": "gh-8795446002",
-      "title": "Solutions Architect",
-      "level": "Staff",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "Field Engineering - Other",
-      "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8795446002",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "contentHash": "67b147c5dd44d3698267d032d84a2b91bd5b36e23d1d699e7667c4d436fb2910",
-      "competencies": [
-        "java",
-        "python",
-        "aws",
-        "ml",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Machine Learning",
-        "Generative AI",
-        "Data Warehousing",
-        "Data Lake Architecture",
-        "MLOps",
-        "Apache Spark",
-        "Python",
-        "SQL",
-        "Java",
-        "AWS",
-        "Azure",
-        "GCP"
-      ],
-      "facts": {}
-    },
-    {
       "id": "gh-8874900002",
       "title": "Solutions Architect",
       "level": "Staff",
@@ -583,6 +549,40 @@
       "facts": {
         "yearsMin": 10
       }
+    },
+    {
+      "id": "gh-8795446002",
+      "title": "Solutions Architect",
+      "level": "Staff",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Field Engineering - Other",
+      "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8795446002",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
+      "contentHash": "67b147c5dd44d3698267d032d84a2b91bd5b36e23d1d699e7667c4d436fb2910",
+      "competencies": [
+        "java",
+        "python",
+        "aws",
+        "ml",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Generative AI",
+        "Data Warehousing",
+        "Data Lake Architecture",
+        "MLOps",
+        "Apache Spark",
+        "Python",
+        "SQL",
+        "Java",
+        "AWS",
+        "Azure",
+        "GCP"
+      ],
+      "facts": {}
     },
     {
       "id": "gh-8637781002",
@@ -621,15 +621,15 @@
       }
     },
     {
-      "id": "gh-8585164002",
+      "id": "gh-8593505002",
       "title": "Specialist Solutions Architect - AI/ML",
       "level": "Staff",
-      "location": "Bengaluru, India",
+      "location": "Mumbai, India",
       "workplaceType": "unspecified",
       "department": "Field Engineering - Other",
-      "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8585164002",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "contentHash": "60cf5e9ee4ff841807766263850b1821664e68bb2313ff5258ccea12de9c5a40",
+      "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8593505002",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "contentHash": "4b8b6493a3c329bf708f97d62d7cfd90d946a7954fed6cfd42f98c3bd5e1bf0b",
       "competencies": [
         "aws",
         "ml",
@@ -652,15 +652,15 @@
       "facts": {}
     },
     {
-      "id": "gh-8593505002",
+      "id": "gh-8585164002",
       "title": "Specialist Solutions Architect - AI/ML",
       "level": "Staff",
-      "location": "Mumbai, India",
+      "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "Field Engineering - Other",
-      "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8593505002",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "4b8b6493a3c329bf708f97d62d7cfd90d946a7954fed6cfd42f98c3bd5e1bf0b",
+      "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8585164002",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
+      "contentHash": "60cf5e9ee4ff841807766263850b1821664e68bb2313ff5258ccea12de9c5a40",
       "competencies": [
         "aws",
         "ml",
@@ -772,15 +772,15 @@
       }
     },
     {
-      "id": "gh-8476064002",
+      "id": "gh-8874902002",
       "title": "Sr. Solutions Architect",
       "level": "Staff",
-      "location": "Bengaluru, India",
+      "location": "Mumbai, India",
       "workplaceType": "unspecified",
       "department": "Field Engineering - Other",
-      "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8476064002",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "87598aa35bc34464329427d35b5e166a289a5bfcdcc16cd851ddef56019f9d65",
+      "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8874902002",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
+      "contentHash": "5b972a70ed3d14834c8b9c4e4a91f9f3ba55a783f0ce2fea528636a238a4eae5",
       "competencies": [
         "java",
         "python",
@@ -804,7 +804,7 @@
         "GCP"
       ],
       "facts": {
-        "yearsMin": 8
+        "yearsMin": 10
       }
     },
     {
@@ -844,15 +844,15 @@
       }
     },
     {
-      "id": "gh-8874902002",
+      "id": "gh-8476064002",
       "title": "Sr. Solutions Architect",
       "level": "Staff",
-      "location": "Mumbai, India",
+      "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "Field Engineering - Other",
-      "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8874902002",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "contentHash": "5b972a70ed3d14834c8b9c4e4a91f9f3ba55a783f0ce2fea528636a238a4eae5",
+      "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8476064002",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "contentHash": "87598aa35bc34464329427d35b5e166a289a5bfcdcc16cd851ddef56019f9d65",
       "competencies": [
         "java",
         "python",
@@ -876,7 +876,7 @@
         "GCP"
       ],
       "facts": {
-        "yearsMin": 10
+        "yearsMin": 8
       }
     },
     {

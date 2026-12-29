@@ -7,8 +7,8 @@
   "sector": "Identity & Device Management",
   "headquarters": "Louisville, USA",
   "website": "https://jumpcloud.com",
-  "lastSyncedAt": "2026-12-28T06:43:07.523Z",
-  "liveRoleCount": 12,
+  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "liveRoleCount": 10,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -160,64 +160,6 @@
       ],
       "facts": {
         "yearsMin": 10,
-        "degree": "Bachelor’s degree",
-        "employment": "Full Time"
-      }
-    },
-    {
-      "id": "lever-2eeaedae-6d0b-49d1-874d-1651e735e6e7",
-      "title": "Principal Cloud Platform Engineer - India",
-      "level": "Principal",
-      "location": "Bangalore, India - Remote",
-      "workplaceType": "remote",
-      "team": "Software Engineering",
-      "department": "Engineering",
-      "sourceUrl": "https://jobs.lever.co/jumpcloud/2eeaedae-6d0b-49d1-874d-1651e735e6e7",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "e1e4af58e0e6c89c908a051b448589c3b2c49b0108cba306be58e4421864ba08",
-      "competencies": [
-        "java",
-        "python",
-        "golang",
-        "aws",
-        "kubernetes",
-        "databases",
-        "devops",
-        "security",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "AWS",
-        "GCP",
-        "Kubernetes",
-        "Python",
-        "CI/CD Pipelines",
-        "Continuous Delivery",
-        "Cloud Architecture",
-        "High Availability & Fault Tolerance",
-        "Site Reliability Engineering",
-        "System Design",
-        "Load Balancing",
-        "Networking Protocols",
-        "Terraform",
-        "Cloud Cost Optimization",
-        "Continuous Documentation"
-      ],
-      "preferredSkills": [
-        "Zero Trust Security",
-        "API Gateway",
-        "Nginx",
-        "Rate Limiting & Throttling",
-        "Feature Engineering",
-        "PostgreSQL",
-        "MongoDB",
-        "Redis",
-        "Kafka",
-        "DevSecOps"
-      ],
-      "facts": {
-        "yearsMin": 12,
         "degree": "Bachelor’s degree",
         "employment": "Full Time"
       }
@@ -409,47 +351,6 @@
         "OAuth2 & JWT"
       ],
       "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "Full Time"
-      }
-    },
-    {
-      "id": "lever-70b35b11-8ce1-4eea-a9fd-44f30fe617f5",
-      "title": "Staff Engineer, Cloud Platform - India",
-      "level": "Staff",
-      "location": "Bangalore, India - Remote",
-      "workplaceType": "remote",
-      "team": "Software Engineering",
-      "department": "Engineering",
-      "sourceUrl": "https://jobs.lever.co/jumpcloud/70b35b11-8ce1-4eea-a9fd-44f30fe617f5",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "c76936f9bcf54e01927840d144d92d9f94c94dabd2677e9a5827e10e04b5027d",
-      "competencies": [
-        "python",
-        "aws",
-        "kubernetes",
-        "devops",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Prometheus",
-        "Cloud Cost Optimization",
-        "High Availability & Fault Tolerance",
-        "AWS",
-        "GCP",
-        "Scalable Logging & Monitoring",
-        "Grafana",
-        "Distributed Tracing",
-        "Site Reliability Engineering",
-        "Python",
-        "ETL Pipelines",
-        "Terraform",
-        "Kubernetes",
-        "Root Cause Analysis & Debugging"
-      ],
-      "facts": {
-        "yearsMin": 10,
         "degree": "Bachelor’s degree",
         "employment": "Full Time"
       }

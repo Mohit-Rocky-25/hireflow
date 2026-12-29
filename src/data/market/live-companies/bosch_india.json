@@ -7,8 +7,8 @@
   "sector": "Automotive Software / IoT",
   "headquarters": "Bangalore",
   "website": "",
-  "lastSyncedAt": "2026-12-28T06:43:07.523Z",
-  "liveRoleCount": 35,
+  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "liveRoleCount": 34,
   "status": "verified",
   "confidence": "high",
   "roles": [
@@ -987,28 +987,6 @@
       "facts": {
         "yearsMin": 3,
         "yearsMax": 5,
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000166875770",
-      "title": "IN_RBIC_Senior Engineer_FLM_ChkP/MFO2.1",
-      "level": "Entry / Fresher",
-      "location": "Kurli, MH, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000166875770",
-      "firstSeen": "2026-12-24T06:10:43.788Z",
-      "contentHash": "524372c297709d45418395854d1e50279b44c12f2646486ec7a101954ccc4170",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "Cross-Functional Collaboration"
-      ],
-      "facts": {
-        "yearsMin": 1,
-        "degree": "Bachelor’s degree",
         "employment": "Full-time"
       }
     }

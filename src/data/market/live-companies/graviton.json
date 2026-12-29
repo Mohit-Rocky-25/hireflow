@@ -7,8 +7,8 @@
   "sector": "High Frequency Trading & Quantitative Research",
   "headquarters": "Gurugram, Haryana",
   "website": "",
-  "lastSyncedAt": "2026-12-28T06:43:07.523Z",
-  "liveRoleCount": 5,
+  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "liveRoleCount": 4,
   "status": "verified",
   "confidence": "high",
   "roles": [
@@ -48,33 +48,6 @@
       "facts": {
         "yearsMin": 2,
         "yearsMax": 5
-      }
-    },
-    {
-      "id": "gh-8456543002",
-      "title": "Machine Learning Researcher",
-      "level": "Unspecified",
-      "location": "Gurugram, Haryana, India",
-      "workplaceType": "unspecified",
-      "department": "Quantitative Trading ",
-      "sourceUrl": "https://job-boards.greenhouse.io/gravitonresearchcapital/jobs/8456543002",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "5e82815e7acbf7c52a737b64844c4a3a7211c694539f3c760d2c3a4c168b0186",
-      "competencies": [
-        "python",
-        "ml",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Machine Learning",
-        "Deep Learning",
-        "Python",
-        "C++",
-        "TensorFlow",
-        "PyTorch"
-      ],
-      "facts": {
-        "degree": "Master’s degree"
       }
     },
     {

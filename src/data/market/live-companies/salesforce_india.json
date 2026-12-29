@@ -7,8 +7,8 @@
   "sector": "Enterprise SaaS",
   "headquarters": "Hyderabad/Bangalore",
   "website": "",
-  "lastSyncedAt": "2026-12-28T06:43:07.523Z",
-  "liveRoleCount": 35,
+  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "liveRoleCount": 36,
   "status": "verified",
   "confidence": "high",
   "roles": [
@@ -33,52 +33,6 @@
       ],
       "facts": {
         "yearsMin": 16,
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-salesforce-JR358037",
-      "title": "Technical Support Engineer",
-      "level": "Mid-Level",
-      "location": "Bengaluru, Hyderabad, India",
-      "workplaceType": "on-site",
-      "sourceUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Hyderabad/Technical-Support-Engineer_JR358037",
-      "firstSeen": "2026-12-23T06:05:15.337Z",
-      "contentHash": "ad2c92f9b9f25d146ddd34511ddcf597b588a4757443c313064a11face2058c6",
-      "competencies": [
-        "java",
-        "python",
-        "nodejs",
-        "kubernetes",
-        "databases",
-        "devops",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Computer Networks",
-        "PostgreSQL",
-        "MongoDB",
-        "Redis",
-        "Networking Protocols",
-        "REST APIs",
-        "Python",
-        "Java",
-        "Shell Scripting",
-        "Node.js",
-        "Distributed Systems",
-        "Root Cause Analysis & Debugging"
-      ],
-      "preferredSkills": [
-        "Scalable Logging & Monitoring",
-        "Grafana",
-        "Linux",
-        "Operating Systems",
-        "Kubernetes",
-        "Docker"
-      ],
-      "facts": {
-        "yearsMin": 3,
         "employment": "Full time"
       }
     },
@@ -1021,6 +975,74 @@
       "facts": {
         "yearsMin": 9,
         "yearsMax": 14,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-salesforce-JR372194",
+      "title": "Salesforce Health Cloud - Manager / Senior Manager",
+      "level": "Engineering Manager",
+      "location": "Bengaluru, Hyderabad, Pune, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Bangalore/Salesforce-Health-Cloud---Manager---Senior-Manager_JR372194",
+      "firstSeen": "2026-12-29T07:12:48.191Z",
+      "contentHash": "dff1c97727239ce07d0e94e6cc1a5932d5ac8ac691e81fb1ba265b8ec78907c5",
+      "competencies": [
+        "typescript",
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Generative AI",
+        "Object-Oriented Design",
+        "HTML5",
+        "CSS3",
+        "JavaScript"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "yearsMax": 18,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-salesforce-JR372173",
+      "title": "Director, Technical Consulting (Data & AI)",
+      "level": "Director / Leadership",
+      "location": "Bengaluru, Hyderabad, Pune, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Bangalore/Director--Technical-Consulting--AI---Data_JR372173",
+      "firstSeen": "2026-12-29T07:12:48.191Z",
+      "contentHash": "11a617be605d3a7c16e5b44386e463c63a1e0b5ccb1b292d1758f1dd6895a150",
+      "competencies": [
+        "aws",
+        "ml",
+        "devops",
+        "security",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Generative AI",
+        "Machine Learning",
+        "Cloud Architecture",
+        "ETL Pipelines",
+        "Webpack & Vite",
+        "Natural Language Processing",
+        "Security Compliance",
+        "Prometheus",
+        "AWS",
+        "Azure",
+        "Data Governance & Quality",
+        "Cross-Functional Collaboration"
+      ],
+      "preferredSkills": [
+        "Data Modeling",
+        "Data Warehousing",
+        "Snowflake"
+      ],
+      "facts": {
+        "yearsMin": 15,
         "employment": "Full time"
       }
     }

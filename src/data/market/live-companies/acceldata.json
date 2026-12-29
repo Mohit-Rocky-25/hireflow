@@ -7,8 +7,8 @@
   "sector": "Data Observability",
   "headquarters": "Campbell, USA",
   "website": "https://www.acceldata.io",
-  "lastSyncedAt": "2026-12-28T06:43:07.523Z",
-  "liveRoleCount": 13,
+  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "liveRoleCount": 12,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -181,46 +181,6 @@
         "Feature Engineering"
       ],
       "facts": {
-        "employment": "Full-Time"
-      }
-    },
-    {
-      "id": "lever-c1d6cc81-a14e-4663-aac3-2ac21e8d2172",
-      "title": "Senior SDET - Open Data Platform (ODP)",
-      "level": "Senior",
-      "location": "Bengaluru",
-      "workplaceType": "on-site",
-      "team": "ODP",
-      "department": "Engineering",
-      "sourceUrl": "https://jobs.lever.co/acceldata/c1d6cc81-a14e-4663-aac3-2ac21e8d2172",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "8d0a546021b4b1f49364f0d4c1dc1f73159e0f0e6323296c5f1a1851692f28ca",
-      "competencies": [
-        "java",
-        "kubernetes",
-        "databases",
-        "devops",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Java",
-        "System Design",
-        "Big Data Technologies",
-        "Integration Testing",
-        "CI/CD Pipelines",
-        "Git",
-        "Jenkins",
-        "SQL",
-        "Data Lake Architecture",
-        "Real-Time Analytics",
-        "Kubernetes",
-        "Distributed Systems"
-      ],
-      "facts": {
-        "yearsMin": 6,
-        "yearsMax": 10,
-        "degree": "Bachelor’s degree",
         "employment": "Full-Time"
       }
     },

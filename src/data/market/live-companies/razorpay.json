@@ -7,11 +7,40 @@
   "sector": "Fintech",
   "headquarters": "Bangalore",
   "website": "https://razorpay.com/jobs",
-  "lastSyncedAt": "2026-12-28T06:43:07.523Z",
-  "liveRoleCount": 2,
+  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "liveRoleCount": 3,
   "status": "verified",
   "confidence": "high",
   "roles": [
+    {
+      "id": "gh-4767143005",
+      "title": "Lead Software Development Engineer",
+      "level": "Lead",
+      "location": "Bengaluru",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4767143005",
+      "firstSeen": "2026-12-29T07:12:48.191Z",
+      "contentHash": "9a33bfbaaefee30e20e76ef96bf10e9037079a4bf26f5f2797e92cdbd10ed40c",
+      "competencies": [
+        "java",
+        "python",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Object-Oriented Design",
+        "REST APIs",
+        "Java",
+        "Python",
+        "Distributed Systems",
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {
+        "yearsMin": 5
+      }
+    },
     {
       "id": "gh-4750360005",
       "title": "Product Manager II - AI",

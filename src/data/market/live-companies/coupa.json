@@ -7,8 +7,8 @@
   "sector": "Business Spend SaaS",
   "headquarters": "Foster City, USA",
   "website": "https://www.coupa.com",
-  "lastSyncedAt": "2026-12-28T06:43:07.523Z",
-  "liveRoleCount": 7,
+  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "liveRoleCount": 5,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -51,38 +51,6 @@
         "AWS",
         "GCP",
         "Jenkins"
-      ],
-      "facts": {
-        "yearsMin": 8,
-        "employment": "Mid-Senior Level"
-      }
-    },
-    {
-      "id": "lever-31c6b714-8bf8-4063-93b6-7943ff51d433",
-      "title": "Lead Software Engineer (10+ years)_ROR - #12000",
-      "level": "Lead",
-      "location": "Pune, India",
-      "workplaceType": "hybrid",
-      "team": "Coupa Advantage",
-      "department": "Development",
-      "sourceUrl": "https://jobs.lever.co/coupa/31c6b714-8bf8-4063-93b6-7943ff51d433",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "ab0c27c9e1fc639692204a0a82aa485bb5e6e2fcd46786336578ce73c0deb28f",
-      "competencies": [
-        "react",
-        "typescript",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Ruby",
-        "Microservices",
-        "Object-Oriented Design",
-        "REST APIs",
-        "React",
-        "JavaScript",
-        "CSS3",
-        "MySQL"
       ],
       "facts": {
         "yearsMin": 8,
@@ -240,44 +208,6 @@
         "yearsMin": 10,
         "degree": "Bachelor’s degree",
         "employment": "Mid Level"
-      }
-    },
-    {
-      "id": "lever-0145c259-eeed-4fde-ba34-ce73d4f9718f",
-      "title": "Sr. Lead Software Engineer (12+ years) - ROR - 12005",
-      "level": "Lead",
-      "location": "Pune, India",
-      "workplaceType": "hybrid",
-      "team": "Coupa Advantage",
-      "department": "Development",
-      "sourceUrl": "https://jobs.lever.co/coupa/0145c259-eeed-4fde-ba34-ce73d4f9718f",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "013895d179b63652d673f9c40bea2b7f1508816e253fb466af8903f1cc7b95e8",
-      "competencies": [
-        "java",
-        "python",
-        "golang",
-        "databases",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Ruby",
-        "Python",
-        "Java",
-        "Go",
-        "C++",
-        "Kafka",
-        "SQL",
-        "MySQL",
-        "Redis",
-        "MongoDB",
-        "Technical Leadership & Mentorship",
-        "Jira & Agile"
-      ],
-      "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "Mid-Senior Level"
       }
     }
   ]

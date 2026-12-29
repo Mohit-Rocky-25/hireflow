@@ -7,8 +7,8 @@
   "sector": "Aerospace, Industrial Automation & Connected Software",
   "headquarters": "Bengaluru, Karnataka",
   "website": "",
-  "lastSyncedAt": "2026-12-28T06:43:07.523Z",
-  "liveRoleCount": 4,
+  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "liveRoleCount": 2,
   "status": "verified",
   "confidence": "high",
   "roles": [
@@ -71,73 +71,6 @@
       ],
       "facts": {
         "yearsMin": 10,
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "orc-ibqbjb-161707",
-      "title": "Software Engr II",
-      "level": "Mid-Level",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "Engineering",
-      "sourceUrl": "https://ibqbjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/161707",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "a24c86c1a8b355e963e76cdbdfc73fc031b79e4666b8b598e0adb7e2ff66e91e",
-      "competencies": [
-        "nodejs",
-        "react",
-        "typescript",
-        "kubernetes",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "React",
-        "CSS3",
-        ".NET",
-        "Node.js",
-        "Jest",
-        "C#",
-        "Object-Oriented Programming",
-        "SQL Server",
-        "Design Systems",
-        "Docker",
-        "Kubernetes",
-        "JavaScript",
-        "gRPC",
-        "GraphQL",
-        "Computer Science Fundamentals"
-      ],
-      "facts": {
-        "yearsMin": 3,
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "orc-ibqbjb-157471",
-      "title": "Sr Director Engineering",
-      "level": "Director / Leadership",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "Engineering",
-      "sourceUrl": "https://ibqbjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/157471",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "591b5399fab4f5fe831dfd4b05849fbdcd10397ac1b1f90db813fabccf16f682",
-      "competencies": [
-        "aws",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Performance & Load Testing",
-        "Operating Systems",
-        "GCP",
-        "Cybersecurity",
-        "Technical Leadership & Mentorship"
-      ],
-      "facts": {
         "degree": "Bachelor’s or Master’s degree",
         "employment": "Full time"
       }

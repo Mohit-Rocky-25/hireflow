@@ -7,8 +7,8 @@
   "sector": "Developer Hiring",
   "headquarters": "Mountain View, USA",
   "website": "https://www.hackerrank.com",
-  "lastSyncedAt": "2026-12-28T06:43:07.523Z",
-  "liveRoleCount": 12,
+  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "liveRoleCount": 11,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -189,51 +189,6 @@
         "ETL Pipelines"
       ],
       "facts": {}
-    },
-    {
-      "id": "gh-7693789",
-      "title": "Senior Backend Engineer",
-      "level": "Senior",
-      "location": "Hybrid in Bangalore, India",
-      "workplaceType": "hybrid",
-      "department": "Engineering",
-      "sourceUrl": "https://job-boards.greenhouse.io/hackerrank/jobs/7693789",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "4b53b1e14c5e7f0ac200ba335200afe18147fc29079f4d53951e565020e1155a",
-      "competencies": [
-        "java",
-        "python",
-        "golang",
-        "nodejs",
-        "aws",
-        "kubernetes",
-        "ml",
-        "databases",
-        "devops",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "System Design",
-        "Python",
-        "Ruby",
-        "Go",
-        "Java",
-        "Node.js",
-        "Distributed Systems",
-        "High Availability & Fault Tolerance",
-        "Prometheus",
-        "PostgreSQL",
-        "MySQL",
-        "Data Modeling",
-        "Caching Strategies",
-        "Redis",
-        "Distributed Cache Invalidation"
-      ],
-      "facts": {
-        "yearsMin": 3,
-        "yearsMax": 6
-      }
     },
     {
       "id": "gh-8358510",
