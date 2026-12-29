@@ -7,8 +7,8 @@
   "sector": "Automotive Software / IoT",
   "headquarters": "Bangalore",
   "website": "",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
-  "liveRoleCount": 34,
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 32,
   "status": "verified",
   "confidence": "high",
   "roles": [
@@ -27,6 +27,9 @@
       ],
       "requiredSkills": [
         "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Excel"
       ],
       "facts": {
         "employment": "Full-time"
@@ -64,6 +67,19 @@
         "Jira",
         "Jira & Agile"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "SQL",
+        "HTML / CSS",
+        "Angular",
+        ".NET",
+        "MongoDB",
+        "REST APIs",
+        "Jira",
+        "Agile / Scrum"
+      ],
       "facts": {
         "yearsMin": 3,
         "yearsMax": 5,
@@ -86,6 +102,9 @@
       "requiredSkills": [
         "Distributed Systems",
         "System Design"
+      ],
+      "named": [
+        "System design"
       ],
       "facts": {
         "degree": "Bachelor’s degree",
@@ -111,6 +130,12 @@
         "SQL Server",
         "Root Cause Analysis & Debugging"
       ],
+      "named": [
+        "C#",
+        "SQL",
+        ".NET",
+        "SQL Server"
+      ],
       "facts": {
         "degree": "Bachelor’s degree",
         "employment": "Full-time"
@@ -132,6 +157,9 @@
       "requiredSkills": [
         "System Design",
         "Performance & Load Testing"
+      ],
+      "named": [
+        "System design"
       ],
       "facts": {
         "yearsMin": 10,
@@ -172,6 +200,24 @@
         "Grafana",
         "Shell Scripting"
       ],
+      "named": [
+        "Python",
+        "Shell scripting",
+        "Elasticsearch",
+        "AWS",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "Linux",
+        "Prometheus",
+        "Grafana",
+        "Datadog",
+        "Networking",
+        "IAM"
+      ],
       "facts": {
         "degree": "Bachelor’s degree",
         "employment": "Full-time"
@@ -192,6 +238,9 @@
       ],
       "requiredSkills": [],
       "preferredSkills": [
+        "Python"
+      ],
+      "named": [
         "Python"
       ],
       "facts": {
@@ -216,6 +265,9 @@
       "requiredSkills": [
         "C"
       ],
+      "named": [
+        "C"
+      ],
       "facts": {
         "degree": "Master’s degree",
         "employment": "Full-time"
@@ -234,11 +286,9 @@
         "python",
         "typescript",
         "ml",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Prometheus",
         "JavaScript",
         "Enterprise Integration Patterns",
         "Root Cause Analysis & Debugging"
@@ -248,6 +298,15 @@
         "REST APIs",
         "Git",
         "Python"
+      ],
+      "named": [
+        "Python",
+        "JavaScript",
+        "Shell scripting",
+        "Generative AI / LLMs",
+        "Git",
+        "REST APIs",
+        "ServiceNow"
       ],
       "facts": {
         "degree": "Master’s degree",
@@ -280,6 +339,16 @@
         "Python",
         "CI/CD Pipelines"
       ],
+      "named": [
+        "Python",
+        "JavaScript",
+        "Shell scripting",
+        "CI/CD",
+        "Git",
+        "REST APIs",
+        "Test automation",
+        "ServiceNow"
+      ],
       "facts": {
         "degree": "Master’s degree",
         "employment": "Full-time"
@@ -303,6 +372,9 @@
         "Release Management",
         "Cross-Functional Collaboration"
       ],
+      "named": [
+        "SAP"
+      ],
       "facts": {
         "degree": "Bachelor’s or Master’s degree",
         "employment": "Full-time"
@@ -321,11 +393,9 @@
         "python",
         "aws",
         "databases",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Grafana",
         "SQL",
         "Data Warehousing",
         "ETL Pipelines",
@@ -334,6 +404,15 @@
       "preferredSkills": [
         "Azure",
         "Python"
+      ],
+      "named": [
+        "Python",
+        "R",
+        "SQL",
+        "ETL / data pipelines",
+        "Power BI",
+        "Azure",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 8,
@@ -357,6 +436,9 @@
       "requiredSkills": [
         "Distributed Systems",
         "System Design"
+      ],
+      "named": [
+        "System design"
       ],
       "facts": {
         "degree": "Bachelor’s degree",
@@ -391,6 +473,17 @@
         "Jenkins",
         "Web Security & OWASP",
         "Clean Architecture"
+      ],
+      "named": [
+        "Swift",
+        "Android",
+        "iOS",
+        "Azure",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "REST APIs",
+        "Security testing"
       ],
       "facts": {
         "yearsMin": 6,
@@ -427,6 +520,16 @@
         "Web Security & OWASP",
         "Clean Architecture"
       ],
+      "named": [
+        "Java",
+        "Kotlin",
+        "Android",
+        "CI/CD",
+        "Git",
+        "REST APIs",
+        "Security testing",
+        "Agile / Scrum"
+      ],
       "facts": {
         "degree": "Bachelor’s or Master’s degree",
         "employment": "Full-time"
@@ -457,8 +560,17 @@
         "Object-Oriented Design",
         "CI/CD Pipelines",
         "Figma",
-        "Technical Leadership & Mentorship",
-        "Computer Science Fundamentals"
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Java",
+        "Kotlin",
+        "Swift",
+        "iOS",
+        "CI/CD",
+        "REST APIs",
+        "Object-oriented programming",
+        "Figma"
       ],
       "facts": {
         "degree": "Bachelor’s degree",
@@ -480,6 +592,11 @@
       ],
       "requiredSkills": [
         "Object-Oriented Programming"
+      ],
+      "named": [
+        "Object-oriented programming",
+        "SAP",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 8,
@@ -509,6 +626,12 @@
         "Integration Testing",
         "Code Review & Quality Standards"
       ],
+      "named": [
+        "Embedded C / firmware",
+        "Data structures and algorithms",
+        "Test automation",
+        "Unit testing"
+      ],
       "facts": {
         "employment": "Full-time"
       }
@@ -531,6 +654,12 @@
         "C",
         "Cybersecurity",
         "CI/CD Pipelines"
+      ],
+      "named": [
+        "C",
+        "Embedded C / firmware",
+        "CI/CD",
+        "Test automation"
       ],
       "facts": {
         "yearsMin": 11,
@@ -560,6 +689,15 @@
         "End-to-End Testing",
         "Technical Leadership & Mentorship"
       ],
+      "named": [
+        "Angular",
+        ".NET",
+        "Generative AI / LLMs",
+        "CI/CD",
+        "Git",
+        "REST APIs",
+        "Playwright / Cypress"
+      ],
       "facts": {
         "degree": "Bachelor’s degree",
         "employment": "Full-time"
@@ -584,7 +722,6 @@
         "kubernetes",
         "ml",
         "devops",
-        "security",
         "systemdesign"
       ],
       "requiredSkills": [
@@ -597,12 +734,12 @@
         "Python",
         "Node.js",
         "System Design",
-        "OAuth2 & JWT",
         "Enterprise Integration Patterns",
         "Generative AI",
         "CI/CD Pipelines",
         "Git",
-        "Prometheus"
+        "Ansible",
+        "TypeScript"
       ],
       "preferredSkills": [
         "Docker",
@@ -611,6 +748,30 @@
         "AWS",
         "Azure",
         "Jenkins"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "TypeScript",
+        "Shell scripting",
+        "HTML / CSS",
+        "React",
+        "Angular",
+        "Node.js",
+        "Spring Boot",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Kubernetes",
+        "Docker",
+        "Ansible",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "Test automation",
+        "ServiceNow",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 7,
@@ -647,6 +808,18 @@
         "Jenkins",
         "Python"
       ],
+      "named": [
+        "Python",
+        "C++",
+        "Shell scripting",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "Linux",
+        "Object-oriented programming",
+        "Unit testing",
+        "Agile / Scrum"
+      ],
       "facts": {
         "degree": "Bachelor’s degree",
         "employment": "Full-time"
@@ -677,6 +850,14 @@
         "Concurrency & Multithreading",
         "Technical Leadership & Mentorship"
       ],
+      "named": [
+        "Python",
+        "C++",
+        "C",
+        "Docker",
+        "Git",
+        "Linux"
+      ],
       "facts": {
         "degree": "Bachelor’s degree",
         "employment": "Full-time"
@@ -705,6 +886,15 @@
         "Operating Systems",
         "Deep Learning",
         "Computer Science Fundamentals"
+      ],
+      "named": [
+        "C++",
+        "C",
+        "Android",
+        "Deep learning",
+        "Data structures and algorithms",
+        "Object-oriented programming",
+        "Operating systems"
       ],
       "facts": {
         "yearsMin": 5,
@@ -736,8 +926,13 @@
         "Concurrency & Multithreading",
         "Technical Leadership & Mentorship",
         "Cross-Functional Collaboration",
-        "Computer Science Fundamentals",
         "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Python",
+        "C++",
+        "CI/CD",
+        "Object-oriented programming"
       ],
       "facts": {
         "degree": "Bachelor’s degree",
@@ -765,6 +960,12 @@
         "MongoDB",
         "Git",
         "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "MongoDB",
+        "Kubernetes",
+        "Docker",
+        "Git"
       ],
       "facts": {
         "yearsMin": 7,
@@ -805,6 +1006,24 @@
         "MySQL",
         "MongoDB"
       ],
+      "named": [
+        "Scala",
+        "SQL",
+        "PostgreSQL",
+        "MySQL",
+        "MongoDB",
+        "Cassandra",
+        "Spark",
+        "Snowflake",
+        "Databricks",
+        "ETL / data pipelines",
+        "Tableau",
+        "Power BI",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud"
+      ],
       "facts": {
         "yearsMin": 2,
         "degree": "Bachelor’s or Master’s degree",
@@ -829,6 +1048,10 @@
         "Root Cause Analysis & Debugging",
         "Cross-Functional Collaboration"
       ],
+      "named": [
+        "Generative AI / LLMs",
+        "SAP"
+      ],
       "facts": {
         "employment": "Full-time"
       }
@@ -851,6 +1074,7 @@
         "Cybersecurity",
         "Cross-Functional Collaboration"
       ],
+      "named": [],
       "facts": {
         "yearsMin": 10,
         "yearsMax": 15,
@@ -873,6 +1097,10 @@
       ],
       "requiredSkills": [
         "Jira & Agile"
+      ],
+      "named": [
+        "SAP",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 10,
@@ -900,6 +1128,12 @@
         "SQL Server",
         "Root Cause Analysis & Debugging"
       ],
+      "named": [
+        "C#",
+        "SQL",
+        ".NET",
+        "SQL Server"
+      ],
       "facts": {
         "degree": "Bachelor’s degree",
         "employment": "Full-time"
@@ -924,69 +1158,14 @@
         "Git",
         "CI/CD Pipelines"
       ],
+      "named": [
+        "C++",
+        "CI/CD",
+        "Git",
+        "Linux"
+      ],
       "facts": {
         "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000166913364",
-      "title": "Network Engineer",
-      "level": "Mid-Level",
-      "location": "bangalore, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000166913364",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "fb3611e468727183776c56560f51837b4f9e510ef889f48d28cf6fc6d20af244",
-      "competencies": [
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Ansible",
-        "Computer Science Fundamentals",
-        "Root Cause Analysis & Debugging"
-      ],
-      "facts": {
-        "yearsMin": 2,
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000166910799",
-      "title": "Software Engineer_Full_Stack",
-      "level": "Mid-Level",
-      "location": "bangalore, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000166910799",
-      "firstSeen": "2026-12-24T06:10:43.788Z",
-      "contentHash": "9e2e8c1daf50e0c0a2a70e465b6bf60b45b0c129ee4876bdac67649d0f2c7c76",
-      "competencies": [
-        "java",
-        "python",
-        "react",
-        "typescript",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "HTML5",
-        "CSS3",
-        "JavaScript",
-        "Angular",
-        "Java",
-        ".NET",
-        "Python",
-        "SQL",
-        "MongoDB",
-        "REST APIs",
-        "Technical Leadership & Mentorship",
-        "Jira",
-        "Jira & Agile"
-      ],
-      "facts": {
-        "yearsMin": 3,
-        "yearsMax": 5,
         "employment": "Full-time"
       }
     }

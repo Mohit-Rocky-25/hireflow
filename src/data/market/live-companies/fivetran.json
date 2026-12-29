@@ -7,7 +7,7 @@
   "sector": "Data Integration",
   "headquarters": "Oakland, USA",
   "website": "https://www.fivetran.com",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
   "liveRoleCount": 14,
   "standalone": true,
   "status": "verified",
@@ -50,6 +50,23 @@
         "Linux",
         "Operating Systems"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "Go",
+        "SQL",
+        "Shell scripting",
+        "PostgreSQL",
+        "dbt",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Terraform",
+        "Ansible",
+        "Linux",
+        "Operating systems"
+      ],
       "facts": {
         "yearsMin": 6
       }
@@ -88,6 +105,23 @@
         "Concurrency & Multithreading",
         "Azure",
         "Jenkins"
+      ],
+      "named": [
+        "Java",
+        "dbt",
+        "ETL / data pipelines",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "Jenkins",
+        "CI/CD",
+        "Distributed systems",
+        "Object-oriented programming",
+        "Test automation"
       ],
       "facts": {
         "yearsMin": 5
@@ -135,9 +169,79 @@
         "SQL Server",
         "MySQL"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "SQL",
+        "Shell scripting",
+        "PostgreSQL",
+        "MySQL",
+        "SQL Server",
+        "Snowflake",
+        "BigQuery",
+        "dbt",
+        "ETL / data pipelines",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "Prometheus",
+        "Grafana",
+        "Datadog",
+        "Distributed systems",
+        "Object-oriented programming",
+        "Test automation",
+        "Unit testing",
+        "SAP"
+      ],
       "facts": {
         "yearsMin": 6
       }
+    },
+    {
+      "id": "gh-7787913003",
+      "title": "Senior Software Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, Karnataka, India, APAC",
+      "workplaceType": "unspecified",
+      "department": "Engineering Department",
+      "sourceUrl": "https://www.fivetran.com/careers/job?gh_jid=7787913003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "ae9113e4b7efe000ec31e954bb093c56ab26a82f5adbdecc8410088ef131edc7",
+      "competencies": [
+        "python",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Data Warehousing",
+        "SQL",
+        "Snowflake",
+        "Continuous Documentation",
+        "Python"
+      ],
+      "preferredSkills": [
+        "CI/CD Pipelines",
+        "GitHub Actions"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Snowflake",
+        "Databricks",
+        "BigQuery",
+        "dbt",
+        "CI/CD",
+        "Git"
+      ],
+      "facts": {}
     },
     {
       "id": "gh-8046982003",
@@ -175,39 +279,26 @@
         "System Design",
         "Root Cause Analysis & Debugging"
       ],
+      "named": [
+        "Java",
+        "SQL",
+        "PostgreSQL",
+        "Databricks",
+        "BigQuery",
+        "dbt",
+        "ETL / data pipelines",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Grafana",
+        "Distributed systems",
+        "System design"
+      ],
       "facts": {
         "yearsMin": 5
       }
-    },
-    {
-      "id": "gh-7787913003",
-      "title": "Senior Software Engineer",
-      "level": "Senior",
-      "location": "Bengaluru, Karnataka, India, APAC",
-      "workplaceType": "unspecified",
-      "department": "Engineering Department",
-      "sourceUrl": "https://www.fivetran.com/careers/job?gh_jid=7787913003",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "ae9113e4b7efe000ec31e954bb093c56ab26a82f5adbdecc8410088ef131edc7",
-      "competencies": [
-        "python",
-        "databases",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Data Warehousing",
-        "SQL",
-        "Snowflake",
-        "Prometheus",
-        "Continuous Documentation",
-        "Python"
-      ],
-      "preferredSkills": [
-        "CI/CD Pipelines",
-        "GitHub Actions"
-      ],
-      "facts": {}
     },
     {
       "id": "gh-8046052003",
@@ -233,6 +324,13 @@
       "preferredSkills": [
         "Big Data Technologies",
         "Real-Time Analytics"
+      ],
+      "named": [
+        "C++",
+        "Go",
+        "Rust",
+        "Spark",
+        "dbt"
       ],
       "facts": {
         "yearsMin": 6
@@ -272,6 +370,23 @@
         "Concurrency & Multithreading",
         "Azure",
         "Jenkins"
+      ],
+      "named": [
+        "Java",
+        "dbt",
+        "ETL / data pipelines",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "Jenkins",
+        "CI/CD",
+        "Distributed systems",
+        "Object-oriented programming",
+        "Test automation"
       ],
       "facts": {
         "yearsMin": 3,
@@ -315,6 +430,23 @@
         "Linux",
         "Operating Systems"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "Go",
+        "SQL",
+        "Shell scripting",
+        "PostgreSQL",
+        "dbt",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Terraform",
+        "Ansible",
+        "Linux",
+        "Operating systems"
+      ],
       "facts": {
         "yearsMin": 9
       }
@@ -350,14 +482,29 @@
         "Grafana",
         "Distributed Systems",
         "Algorithms",
-        "Data Structures",
-        "Prometheus"
+        "Data Structures"
       ],
       "preferredSkills": [
         "Snowflake",
         "SQL Server",
         "Docker",
         "DBMS"
+      ],
+      "named": [
+        "Java",
+        "SQL",
+        "SQL Server",
+        "Snowflake",
+        "dbt",
+        "ETL / data pipelines",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Grafana",
+        "Distributed systems",
+        "Data structures and algorithms"
       ],
       "facts": {
         "yearsMin": 8
@@ -385,12 +532,19 @@
         "Linux",
         "System Design",
         "Distributed Systems",
-        "High Availability & Fault Tolerance",
-        "Computer Science Fundamentals"
+        "High Availability & Fault Tolerance"
       ],
       "preferredSkills": [
         "Go",
         "Rust"
+      ],
+      "named": [
+        "Python",
+        "Go",
+        "Rust",
+        "dbt",
+        "Linux",
+        "Distributed systems"
       ],
       "facts": {
         "yearsMin": 6
@@ -412,7 +566,6 @@
         "typescript",
         "kubernetes",
         "databases",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
@@ -421,13 +574,27 @@
         "TypeScript",
         "Kubernetes",
         "React",
-        "PostgreSQL",
-        "Prometheus"
+        "PostgreSQL"
       ],
       "preferredSkills": [
         "SQL",
         "Snowflake",
         "Rust"
+      ],
+      "named": [
+        "Python",
+        "TypeScript",
+        "Go",
+        "Rust",
+        "SQL",
+        "React",
+        "PostgreSQL",
+        "Snowflake",
+        "Databricks",
+        "BigQuery",
+        "dbt",
+        "Generative AI / LLMs",
+        "Kubernetes"
       ],
       "facts": {}
     },
@@ -453,6 +620,13 @@
         "C++",
         "Big Data Technologies",
         "Real-Time Analytics"
+      ],
+      "named": [
+        "C++",
+        "Go",
+        "Rust",
+        "Spark",
+        "dbt"
       ],
       "facts": {
         "yearsMin": 6
@@ -481,7 +655,6 @@
         "GCP",
         "Azure",
         "AWS",
-        "Feature Engineering",
         "Terraform",
         "Kubernetes",
         "Python",
@@ -491,6 +664,18 @@
         "Go",
         "Scalable Logging & Monitoring",
         "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Python",
+        "Go",
+        "Shell scripting",
+        "dbt",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Terraform",
+        "Datadog"
       ],
       "facts": {
         "yearsMin": 10
@@ -517,7 +702,6 @@
         "Data Warehousing",
         "ETL Pipelines",
         "Python",
-        "Grafana",
         "REST APIs",
         "OAuth2 & JWT",
         "Jira",
@@ -528,6 +712,16 @@
         "Git",
         "SQL",
         "Terraform"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "dbt",
+        "ETL / data pipelines",
+        "Terraform",
+        "Git",
+        "REST APIs",
+        "Jira"
       ],
       "facts": {
         "yearsMin": 2,

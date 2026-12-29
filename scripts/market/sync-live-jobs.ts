@@ -54,6 +54,8 @@ export interface LiveVerifiedRole {
   requiredSkills: string[];
   preferredSkills?: string[];
   toolsAndTech: string[];
+  /** Skills the posting names in so many words. Missing on roles read before 29 Dec 2026 and not opened again yet. */
+  named?: string[];
   facts?: RoleFacts;
   /** Older syncs stored copied text here; no longer written. Kept optional for type compatibility. */
   responsibilities?: string[];
@@ -386,12 +388,21 @@ export function chooseRoles(roles: LiveVerifiedRole[], max = MAX_ROLES_PER_EMPLO
   return withRepeat.sort((a, b) => a.repeat - b.repeat || rank(a.r) - rank(b.r) || a.r.id.localeCompare(b.r.id)).slice(0, max).map((x) => x.r);
 }
 
+const KEEP_UNOPENED_DAYS = 3;
+/** Roles read before the postings' own skill words were kept: a few are opened again each day, a different few every time. */
+function toOpenAgain(previous: readonly LiveVerifiedRole[], nowIso: string, max: number): string[] {
+  const old = previous.filter((r) => !r.named).map((r) => r.id).sort();
+  const from = old.length > max ? (Math.floor(Date.parse(nowIso) / 86_400_000) * max) % old.length : 0;
+  return [...old, ...old].slice(from, from + Math.min(max, old.length));
+}
+
 /** India tech postings from one board, as copyright-safe role facts. */
 export async function fetchCompanyRoles(company: FlagshipRegistryEntry, nowIso: string, previous: LiveVerifiedRole[] = [], noSkillIds: string[] = []): Promise<LiveVerifiedRole[]> {
   const skipped = new Set(noSkillIds.splice(0));
   const before = new Map(previous.map((r) => [r.id, r]));
+  const again = isEnterprise(company.ats) ? toOpenAgain(previous, nowIso, company.ats === 'workday' ? 4 : 20) : [];
   const raw = isEnterprise(company.ats)
-    ? await readEnterpriseBoard(company.ats, company.slug, { wanted: wantedRole, known: new Set([...before.keys(), ...skipped]), maxDetails: company.ats === 'workday' ? 12 : MAX_ROLES_PER_EMPLOYER, maxListed: company.ats === 'workday' ? 400 : undefined })
+    ? await readEnterpriseBoard(company.ats, company.slug, { wanted: wantedRole, known: new Set([...before.keys(), ...skipped].filter((id) => !again.includes(id))), maxDetails: company.ats === 'workday' ? 12 : MAX_ROLES_PER_EMPLOYER, maxListed: company.ats === 'workday' ? 400 : undefined })
     : await fetchRawPostings(company.ats, company.slug);
   const roles: LiveVerifiedRole[] = [];
   for (const p of raw) {
@@ -434,8 +445,15 @@ export async function fetchCompanyRoles(company: FlagshipRegistryEntry, nowIso: 
       requiredSkills: ex.requiredSkills,
       preferredSkills: ex.preferredSkills,
       toolsAndTech: [...ex.requiredSkills, ...ex.preferredSkills].slice(0, 15),
+      named: ex.named,
       facts: ex.facts,
     });
+  }
+  // Asked for again but not opened this time: keep what is known, for a few days at most.
+  const got = new Set(roles.map((r) => r.id));
+  for (const id of again) {
+    const old = before.get(id);
+    if (old && !got.has(id) && Date.parse(nowIso) - Date.parse(old.lastVerified) < KEEP_UNOPENED_DAYS * 86_400_000) roles.push(old);
   }
   return roles;
 }

@@ -7,8 +7,8 @@
   "sector": "Data, Analytics & AI Platform",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://www.databricks.com",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
-  "liveRoleCount": 35,
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 34,
   "status": "verified",
   "confidence": "high",
   "roles": [
@@ -31,6 +31,12 @@
         "Data Structures & Algorithms",
         "Python",
         "SQL"
+      ],
+      "named": [
+        "Python",
+        "Scala",
+        "SQL",
+        "Databricks"
       ],
       "facts": {
         "yearsMin": 10,
@@ -62,8 +68,17 @@
         "Java",
         "JavaScript",
         "TypeScript",
+        "Snowflake"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "TypeScript",
         "Snowflake",
-        "Computer Science Fundamentals"
+        "Databricks",
+        "BigQuery",
+        "Machine learning"
       ],
       "facts": {
         "yearsMin": 3
@@ -94,6 +109,16 @@
         "Azure",
         "GCP"
       ],
+      "named": [
+        "Cassandra",
+        "Spark",
+        "Hadoop",
+        "Databricks",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud"
+      ],
       "facts": {
         "yearsMin": 12
       }
@@ -119,8 +144,16 @@
         "AWS",
         "Azure",
         "GCP",
-        "Cross-Functional Collaboration",
-        "Computer Science Fundamentals"
+        "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "Databricks",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Statistics",
+        "AWS",
+        "Azure",
+        "Google Cloud"
       ],
       "facts": {}
     },
@@ -140,10 +173,13 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "Feature Engineering",
         "Machine Learning",
-        "Distributed Systems",
-        "Computer Science Fundamentals"
+        "Distributed Systems"
+      ],
+      "named": [
+        "Databricks",
+        "Machine learning",
+        "Distributed systems"
       ],
       "facts": {
         "yearsMin": 10
@@ -174,8 +210,17 @@
         "Java",
         "JavaScript",
         "TypeScript",
+        "Snowflake"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "TypeScript",
         "Snowflake",
-        "Computer Science Fundamentals"
+        "Databricks",
+        "BigQuery",
+        "Machine learning"
       ],
       "facts": {
         "yearsMin": 6
@@ -203,8 +248,15 @@
         "Kafka",
         "Machine Learning",
         "Distributed Systems",
-        "Root Cause Analysis & Debugging",
-        "Computer Science Fundamentals"
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Kafka",
+        "Spark",
+        "Hadoop",
+        "Databricks",
+        "Machine learning",
+        "Distributed systems"
       ],
       "facts": {}
     },
@@ -223,7 +275,6 @@
         "python",
         "aws",
         "ml",
-        "devops",
         "databases",
         "concurrency",
         "systemdesign"
@@ -233,9 +284,7 @@
         "Generative AI",
         "ETL Pipelines",
         "Distributed Systems",
-        "Grafana",
         "MLOps",
-        "Prometheus",
         "Natural Language Processing",
         "Vector Search & Embeddings",
         "Feature Engineering",
@@ -243,7 +292,26 @@
         "Java",
         "AWS",
         "Azure",
-        "GCP"
+        "GCP",
+        "Apache Spark",
+        "Algorithms"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Scala",
+        "Spark",
+        "Databricks",
+        "ETL / data pipelines",
+        "Machine learning",
+        "Deep learning",
+        "Generative AI / LLMs",
+        "NLP",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Distributed systems",
+        "Data structures and algorithms"
       ],
       "facts": {
         "yearsMin": 8
@@ -281,8 +349,71 @@
         "Azure",
         "GCP"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "Scala",
+        "R",
+        "SQL",
+        "Cassandra",
+        "Spark",
+        "Hadoop",
+        "Databricks",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Google Cloud"
+      ],
       "facts": {
         "yearsMin": 10
+      }
+    },
+    {
+      "id": "gh-8972004002",
+      "title": "Senior Solutions Engineer",
+      "level": "Senior",
+      "location": "Delhi, India",
+      "workplaceType": "unspecified",
+      "department": "Field Engineering - Other",
+      "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8972004002",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "contentHash": "e9f9c4f496f5a9d3dbba6aa317ca02dfad1eabf1be1c30462e0dc259d7986e70",
+      "competencies": [
+        "python",
+        "aws",
+        "ml",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Python",
+        "SQL",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Apache Spark",
+        "Data Lake Architecture",
+        "Big Data Technologies",
+        "Kafka",
+        "MLOps"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Kafka",
+        "Spark",
+        "Hadoop",
+        "Databricks",
+        "ETL / data pipelines",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Google Cloud"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree"
       }
     },
     {
@@ -316,40 +447,18 @@
         "Kafka",
         "MLOps"
       ],
-      "facts": {
-        "degree": "Bachelor’s or Master’s degree"
-      }
-    },
-    {
-      "id": "gh-8972004002",
-      "title": "Senior Solutions Engineer",
-      "level": "Senior",
-      "location": "Delhi, India",
-      "workplaceType": "unspecified",
-      "department": "Field Engineering - Other",
-      "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8972004002",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "e9f9c4f496f5a9d3dbba6aa317ca02dfad1eabf1be1c30462e0dc259d7986e70",
-      "competencies": [
-        "python",
-        "aws",
-        "ml",
-        "databases",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Machine Learning",
+      "named": [
         "Python",
         "SQL",
+        "Kafka",
+        "Spark",
+        "Hadoop",
+        "Databricks",
+        "ETL / data pipelines",
+        "Machine learning",
         "AWS",
         "Azure",
-        "GCP",
-        "Apache Spark",
-        "Data Lake Architecture",
-        "Big Data Technologies",
-        "Kafka",
-        "MLOps"
+        "Google Cloud"
       ],
       "facts": {
         "degree": "Bachelor’s or Master’s degree"
@@ -386,6 +495,19 @@
         "Kafka",
         "MLOps"
       ],
+      "named": [
+        "Python",
+        "SQL",
+        "Kafka",
+        "Spark",
+        "Hadoop",
+        "Databricks",
+        "ETL / data pipelines",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Google Cloud"
+      ],
       "facts": {
         "degree": "Bachelor’s or Master’s degree"
       }
@@ -405,12 +527,17 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "Feature Engineering",
         "Operating Systems",
         "Distributed Systems",
         "Algorithms",
         "Data Structures",
         "Computer Science Fundamentals"
+      ],
+      "named": [
+        "Databricks",
+        "Distributed systems",
+        "Data structures and algorithms",
+        "Operating systems"
       ],
       "facts": {
         "yearsMin": 10,
@@ -432,12 +559,17 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "Feature Engineering",
         "Operating Systems",
         "Distributed Systems",
         "Algorithms",
         "Data Structures",
         "Computer Science Fundamentals"
+      ],
+      "named": [
+        "Databricks",
+        "Distributed systems",
+        "Data structures and algorithms",
+        "Operating systems"
       ],
       "facts": {
         "yearsMin": 10,
@@ -458,21 +590,28 @@
         "java",
         "golang",
         "kubernetes",
-        "devops",
         "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Feature Engineering",
-        "Prometheus",
         "System Design",
         "Distributed Systems",
         "Rust",
         "Java",
         "C++",
         "Go",
+        "Kubernetes"
+      ],
+      "named": [
+        "Java",
+        "C++",
+        "Go",
+        "Rust",
+        "Scala",
+        "Databricks",
         "Kubernetes",
-        "Computer Science Fundamentals"
+        "Distributed systems",
+        "Networking"
       ],
       "facts": {
         "yearsMin": 10,
@@ -510,6 +649,18 @@
         "Kafka",
         "CI/CD Pipelines"
       ],
+      "named": [
+        "Kafka",
+        "Spark",
+        "Hadoop",
+        "Databricks",
+        "ETL / data pipelines",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "CI/CD",
+        "Linux"
+      ],
       "facts": {
         "yearsMin": 7
       }
@@ -545,6 +696,21 @@
         "AWS",
         "Azure",
         "GCP"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Scala",
+        "R",
+        "SQL",
+        "Cassandra",
+        "Spark",
+        "Hadoop",
+        "Databricks",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Google Cloud"
       ],
       "facts": {
         "yearsMin": 10
@@ -582,6 +748,19 @@
         "Azure",
         "GCP"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "Scala",
+        "SQL",
+        "Spark",
+        "Databricks",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud"
+      ],
       "facts": {}
     },
     {
@@ -616,40 +795,24 @@
         "Azure",
         "GCP"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "Scala",
+        "R",
+        "SQL",
+        "Cassandra",
+        "Spark",
+        "Hadoop",
+        "Databricks",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Google Cloud"
+      ],
       "facts": {
         "yearsMin": 8
       }
-    },
-    {
-      "id": "gh-8593505002",
-      "title": "Specialist Solutions Architect - AI/ML",
-      "level": "Staff",
-      "location": "Mumbai, India",
-      "workplaceType": "unspecified",
-      "department": "Field Engineering - Other",
-      "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8593505002",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "4b8b6493a3c329bf708f97d62d7cfd90d946a7954fed6cfd42f98c3bd5e1bf0b",
-      "competencies": [
-        "aws",
-        "ml",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Machine Learning",
-        "Generative AI",
-        "MLOps",
-        "Prometheus",
-        "Feature Engineering",
-        "AWS",
-        "Azure",
-        "GCP",
-        "Natural Language Processing",
-        "LangChain",
-        "Computer Science Fundamentals"
-      ],
-      "facts": {}
     },
     {
       "id": "gh-8585164002",
@@ -664,21 +827,64 @@
       "competencies": [
         "aws",
         "ml",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
         "Machine Learning",
         "Generative AI",
         "MLOps",
-        "Prometheus",
         "Feature Engineering",
         "AWS",
         "Azure",
         "GCP",
         "Natural Language Processing",
-        "LangChain",
-        "Computer Science Fundamentals"
+        "LangChain"
+      ],
+      "named": [
+        "Databricks",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Statistics",
+        "AWS",
+        "Azure",
+        "Google Cloud"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8593505002",
+      "title": "Specialist Solutions Architect - AI/ML",
+      "level": "Staff",
+      "location": "Mumbai, India",
+      "workplaceType": "unspecified",
+      "department": "Field Engineering - Other",
+      "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8593505002",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "contentHash": "4b8b6493a3c329bf708f97d62d7cfd90d946a7954fed6cfd42f98c3bd5e1bf0b",
+      "competencies": [
+        "aws",
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Generative AI",
+        "MLOps",
+        "Feature Engineering",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Natural Language Processing",
+        "LangChain"
+      ],
+      "named": [
+        "Databricks",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Statistics",
+        "AWS",
+        "Azure",
+        "Google Cloud"
       ],
       "facts": {}
     },
@@ -710,28 +916,20 @@
         "Azure",
         "GCP"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "TypeScript",
+        "Databricks",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud"
+      ],
       "facts": {
         "yearsMin": 15
       }
-    },
-    {
-      "id": "gh-8587088002",
-      "title": "Sr. Recruiter, GTM – Field Engineering (Contract)",
-      "level": "Senior",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "Recruiting",
-      "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8587088002",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "bcc6e2b737ce92638846d4673ecf2ceaa31ed2ba85540bd3f1e7279a138356a4",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "Feature Engineering"
-      ],
-      "facts": {}
     },
     {
       "id": "gh-8679982002",
@@ -752,13 +950,11 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "Natural Language Processing",
         "React",
         "Python",
         "LangChain",
         "Webpack & Vite",
         "Node.js",
-        "Prometheus",
         "System Design",
         "Generative AI",
         "GraphQL",
@@ -767,8 +963,71 @@
       "preferredSkills": [
         "CI/CD Pipelines"
       ],
+      "named": [
+        "Python",
+        "React",
+        "Node.js",
+        "Databricks",
+        "Generative AI / LLMs",
+        "CI/CD",
+        "GraphQL",
+        "System design",
+        "Salesforce",
+        "Agile / Scrum"
+      ],
       "facts": {
         "yearsMin": 5
+      }
+    },
+    {
+      "id": "gh-8476064002",
+      "title": "Sr. Solutions Architect",
+      "level": "Staff",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Field Engineering - Other",
+      "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8476064002",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "contentHash": "87598aa35bc34464329427d35b5e166a289a5bfcdcc16cd851ddef56019f9d65",
+      "competencies": [
+        "java",
+        "python",
+        "aws",
+        "ml",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "SQL",
+        "Data Lake Architecture",
+        "MLOps",
+        "Big Data Technologies",
+        "Apache Spark",
+        "Cassandra",
+        "Python",
+        "Java",
+        "AWS",
+        "Azure",
+        "GCP"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Scala",
+        "R",
+        "SQL",
+        "Cassandra",
+        "Spark",
+        "Hadoop",
+        "Databricks",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Google Cloud"
+      ],
+      "facts": {
+        "yearsMin": 8
       }
     },
     {
@@ -802,6 +1061,21 @@
         "AWS",
         "Azure",
         "GCP"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Scala",
+        "R",
+        "SQL",
+        "Cassandra",
+        "Spark",
+        "Hadoop",
+        "Databricks",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Google Cloud"
       ],
       "facts": {
         "yearsMin": 10
@@ -839,41 +1113,20 @@
         "Azure",
         "GCP"
       ],
-      "facts": {
-        "yearsMin": 8
-      }
-    },
-    {
-      "id": "gh-8476064002",
-      "title": "Sr. Solutions Architect",
-      "level": "Staff",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "Field Engineering - Other",
-      "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8476064002",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "87598aa35bc34464329427d35b5e166a289a5bfcdcc16cd851ddef56019f9d65",
-      "competencies": [
-        "java",
-        "python",
-        "aws",
-        "ml",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Machine Learning",
-        "SQL",
-        "Data Lake Architecture",
-        "MLOps",
-        "Big Data Technologies",
-        "Apache Spark",
-        "Cassandra",
+      "named": [
         "Python",
         "Java",
+        "Scala",
+        "R",
+        "SQL",
+        "Cassandra",
+        "Spark",
+        "Hadoop",
+        "Databricks",
+        "Machine learning",
         "AWS",
         "Azure",
-        "GCP"
+        "Google Cloud"
       ],
       "facts": {
         "yearsMin": 8
@@ -891,19 +1144,23 @@
       "contentHash": "ad082935ba5602bfed50c2239b4d18fe58639a19a4b98ff26ca848632f0ac379",
       "competencies": [
         "java",
-        "devops",
         "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Feature Engineering",
-        "Prometheus",
         "System Design",
         "Distributed Systems",
         "Rust",
         "Java",
+        "C++"
+      ],
+      "named": [
+        "Java",
         "C++",
-        "Computer Science Fundamentals"
+        "Rust",
+        "Scala",
+        "Databricks",
+        "Distributed systems"
       ],
       "facts": {
         "yearsMin": 10,
@@ -940,6 +1197,17 @@
         "Azure",
         "Cross-Functional Collaboration"
       ],
+      "named": [
+        "Python",
+        "Scala",
+        "Kafka",
+        "Spark",
+        "Databricks",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud"
+      ],
       "facts": {
         "yearsMin": 15
       }
@@ -966,7 +1234,6 @@
         "Machine Learning",
         "MLOps",
         "Distributed Systems",
-        "Feature Engineering",
         "Algorithms",
         "Data Structures",
         "System Design",
@@ -977,6 +1244,21 @@
         "Docker",
         "Kubernetes",
         "Computer Science Fundamentals"
+      ],
+      "named": [
+        "Java",
+        "Scala",
+        "Databricks",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Distributed systems",
+        "System design",
+        "Data structures and algorithms"
       ],
       "facts": {
         "yearsMin": 10
@@ -994,19 +1276,22 @@
       "contentHash": "30d00fe36fe817edd5cc04898164e24a9b4211483c3c6aed0dc408ba85f26e2a",
       "competencies": [
         "databases",
-        "devops",
         "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Feature Engineering",
         "ETL Pipelines",
-        "Grafana",
         "SQL",
         "Distributed Systems",
         "Algorithms",
         "Data Structures",
         "Computer Science Fundamentals"
+      ],
+      "named": [
+        "SQL",
+        "Databricks",
+        "Distributed systems",
+        "Data structures and algorithms"
       ],
       "facts": {
         "yearsMin": 8,
@@ -1030,13 +1315,19 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "Feature Engineering",
         "System Design",
         "Distributed Systems",
         "Python",
         "Java",
+        "C++"
+      ],
+      "named": [
+        "Python",
+        "Java",
         "C++",
-        "Computer Science Fundamentals"
+        "Scala",
+        "Databricks",
+        "Distributed systems"
       ],
       "facts": {
         "yearsMin": 8,
@@ -1074,6 +1365,18 @@
         "Kafka",
         "CI/CD Pipelines"
       ],
+      "named": [
+        "Kafka",
+        "Spark",
+        "Hadoop",
+        "Databricks",
+        "ETL / data pipelines",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "CI/CD",
+        "Linux"
+      ],
       "facts": {
         "yearsMin": 12
       }
@@ -1109,6 +1412,17 @@
         "Python",
         "Root Cause Analysis & Debugging"
       ],
+      "named": [
+        "Python",
+        "Databricks",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Prometheus",
+        "Grafana"
+      ],
       "facts": {
         "yearsMin": 6,
         "degree": "Master’s degree"
@@ -1139,6 +1453,15 @@
         "JavaScript",
         "REST APIs",
         "SQL"
+      ],
+      "named": [
+        "JavaScript",
+        "SQL",
+        "Databricks",
+        "CI/CD",
+        "REST APIs",
+        "Unit testing",
+        "Salesforce"
       ],
       "facts": {
         "yearsMin": 4

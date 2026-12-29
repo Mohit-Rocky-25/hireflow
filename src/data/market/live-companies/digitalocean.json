@@ -1,0 +1,542 @@
+{
+  "companyId": "digitalocean",
+  "companyName": "DigitalOcean",
+  "ats": "greenhouse",
+  "slug": "digitalocean98",
+  "tier": "MNC",
+  "sector": "Cloud Infrastructure",
+  "headquarters": "Broomfield, USA",
+  "website": "https://www.digitalocean.com",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 12,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-8325573",
+      "title": "Cloud Support Engineer",
+      "level": "Unspecified",
+      "location": "Hyderabad",
+      "workplaceType": "unspecified",
+      "department": "Customer Support",
+      "sourceUrl": "https://www.digitalocean.com/careers/position/apply/?gh_jid=8325573",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "a934604f28f27025c332417a34ce281736ecdcc852d392d2e9a7abe65e33b71f",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Linux",
+        "Site Reliability Engineering",
+        "Networking Protocols",
+        "Data Encryption & SSL/TLS",
+        "Root Cause Analysis & Debugging",
+        "Jira"
+      ],
+      "named": [
+        "Linux",
+        "Networking",
+        "Salesforce",
+        "Jira"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8096333",
+      "title": "Cloud Support Engineer",
+      "level": "Unspecified",
+      "location": "Hyderabad",
+      "workplaceType": "unspecified",
+      "department": "Customer Support",
+      "sourceUrl": "https://www.digitalocean.com/careers/position/apply/?gh_jid=8096333",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "a058057529aa3332f820fc29e9730ae17bc28a8eac797e2f9ee230ef4b19fefa",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Linux",
+        "Site Reliability Engineering",
+        "Networking Protocols",
+        "Data Encryption & SSL/TLS",
+        "Root Cause Analysis & Debugging",
+        "Jira"
+      ],
+      "named": [
+        "Linux",
+        "Networking",
+        "Salesforce",
+        "Jira"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-7975057",
+      "title": "Principal Software Engineer - Security",
+      "level": "Principal",
+      "location": "Bengaluru",
+      "workplaceType": "unspecified",
+      "department": "Security",
+      "sourceUrl": "https://www.digitalocean.com/careers/position/apply/?gh_jid=7975057",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "774825a06bbfa990e32a9aa5204765f12636ddbf643b9c7cb8da6b40019dc2ba",
+      "competencies": [
+        "python",
+        "ml",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Cybersecurity",
+        "ETL Pipelines",
+        "Generative AI",
+        "Python",
+        "Feature Engineering",
+        "Web Security & OWASP"
+      ],
+      "named": [
+        "Python",
+        "Go",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Security testing"
+      ],
+      "facts": {
+        "yearsMin": 15
+      }
+    },
+    {
+      "id": "gh-7917780",
+      "title": "Senior Product Security Engineer [Security Platform]",
+      "level": "Senior",
+      "location": "Bengaluru",
+      "workplaceType": "unspecified",
+      "department": "Security",
+      "sourceUrl": "https://www.digitalocean.com/careers/position/apply/?gh_jid=7917780",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "5e3fb71eeed841a4814baf08b0bba1a7ccbd42ee81f1bb2097265e9379354143",
+      "competencies": [
+        "python",
+        "golang",
+        "typescript",
+        "kubernetes",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Vulnerability Scanning",
+        "Python",
+        "Go",
+        "JavaScript",
+        "Web Security & OWASP"
+      ],
+      "preferredSkills": [
+        "gRPC",
+        "Docker",
+        "Prometheus",
+        "Kubernetes",
+        "GitHub Actions",
+        "Microservices"
+      ],
+      "named": [
+        "Python",
+        "JavaScript",
+        "Go",
+        "Kubernetes",
+        "Docker",
+        "Git",
+        "Prometheus",
+        "gRPC",
+        "Microservices",
+        "Security testing"
+      ],
+      "facts": {
+        "yearsMin": 5
+      }
+    },
+    {
+      "id": "gh-8374170",
+      "title": "Senior Software Engineer I-DigitalOcean Kubernetes (DOKS)",
+      "level": "Senior",
+      "location": "Hyderabad",
+      "workplaceType": "unspecified",
+      "department": "Core Cloud",
+      "sourceUrl": "https://www.digitalocean.com/careers/position/apply/?gh_jid=8374170",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "7b988fa8ec29c7c83cb3b88eaee23d9a12d6c0665be05a2cd89b4e24b91e0d36",
+      "competencies": [
+        "golang",
+        "aws",
+        "kubernetes",
+        "ml",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Kubernetes",
+        "Machine Learning",
+        "Grafana",
+        "Linux",
+        "Distributed Systems",
+        "Go",
+        "Networking Protocols",
+        "Load Balancing",
+        "Technical Leadership & Mentorship"
+      ],
+      "preferredSkills": [
+        "EKS",
+        "GCP",
+        "Azure",
+        "Prometheus"
+      ],
+      "named": [
+        "Go",
+        "Machine learning",
+        "Kubernetes",
+        "Linux",
+        "Prometheus",
+        "Grafana",
+        "Distributed systems",
+        "Networking"
+      ],
+      "facts": {
+        "yearsMin": 5
+      }
+    },
+    {
+      "id": "gh-7986946",
+      "title": "Senior Software Engineer II - Billing Engineering",
+      "level": "Senior",
+      "location": "Bengaluru",
+      "workplaceType": "unspecified",
+      "department": "Security",
+      "sourceUrl": "https://www.digitalocean.com/careers/position/apply/?gh_jid=7986946",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "44a67634032360e8a875a2aa838821f64a0a6abf0d2d447cf2b1a844785c2486",
+      "competencies": [
+        "python",
+        "kubernetes",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Ruby",
+        "Distributed Systems",
+        "Microservices",
+        "Docker",
+        "Kubernetes",
+        "gRPC",
+        "Kafka",
+        "MySQL",
+        "Redis",
+        "Python",
+        "Shell Scripting"
+      ],
+      "named": [
+        "Python",
+        "Go",
+        "Ruby",
+        "SQL",
+        "Shell scripting",
+        "MySQL",
+        "Redis",
+        "Kafka",
+        "Kubernetes",
+        "Docker",
+        "gRPC",
+        "Microservices",
+        "Distributed systems"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-8374157",
+      "title": "Senior Software Engineer II-DigitalOcean Kubernetes (DOKS)",
+      "level": "Senior",
+      "location": "Hyderabad",
+      "workplaceType": "unspecified",
+      "department": "Core Cloud",
+      "sourceUrl": "https://www.digitalocean.com/careers/position/apply/?gh_jid=8374157",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "ff4c3486cee2f1b3c2a2517c59601d78a74664644f0f97eff23738cf56723d6f",
+      "competencies": [
+        "golang",
+        "aws",
+        "kubernetes",
+        "ml",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Kubernetes",
+        "Machine Learning",
+        "Distributed Systems",
+        "Go",
+        "Linux"
+      ],
+      "preferredSkills": [
+        "EKS",
+        "GCP",
+        "Azure"
+      ],
+      "named": [
+        "Go",
+        "Machine learning",
+        "Kubernetes",
+        "Linux",
+        "Distributed systems",
+        "Networking"
+      ],
+      "facts": {
+        "yearsMin": 8
+      }
+    },
+    {
+      "id": "gh-7938687",
+      "title": "Senior Software Engineer, Security Products",
+      "level": "Senior",
+      "location": "Bengaluru",
+      "workplaceType": "unspecified",
+      "department": "Security",
+      "sourceUrl": "https://www.digitalocean.com/careers/position/apply/?gh_jid=7938687",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "c7a6b2b06147fd678dfd05d76eb1d30742909cae580404b00f58ef28e746ed2f",
+      "competencies": [
+        "python",
+        "golang",
+        "nodejs",
+        "typescript",
+        "aws",
+        "ml",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Design Systems",
+        "System Design",
+        "Distributed Systems",
+        "Go",
+        "JavaScript",
+        "Node.js",
+        "Python",
+        "Rust",
+        "Cloud Architecture",
+        "AWS",
+        "GCP",
+        "Azure",
+        "Terraform",
+        "Helm"
+      ],
+      "preferredSkills": [
+        "Data Encryption & SSL/TLS",
+        "Security Compliance"
+      ],
+      "named": [
+        "Python",
+        "JavaScript",
+        "Go",
+        "Rust",
+        "Node.js",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Terraform",
+        "Microservices",
+        "Distributed systems",
+        "System design",
+        "IAM"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "degree": "Bachelor’s or Master’s degree"
+      }
+    },
+    {
+      "id": "gh-7776000",
+      "title": "Sr.Cloud Support Engineer-Database",
+      "level": "Senior",
+      "location": "Hyderabad",
+      "workplaceType": "unspecified",
+      "department": "Customer Support",
+      "sourceUrl": "https://www.digitalocean.com/careers/position/apply/?gh_jid=7776000",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "5695b81d8d3e7920b80adf6f4be73c25e8be3338b9f41320c289f78a903cd7ce",
+      "competencies": [
+        "python",
+        "nodejs",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "MySQL",
+        "PostgreSQL",
+        "Redis",
+        "MongoDB",
+        "Real-Time Analytics",
+        "Kubernetes",
+        "Ansible",
+        "Site Reliability Engineering",
+        "Kafka",
+        "Linux",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Elasticsearch",
+        "AWS",
+        "Azure",
+        "Distributed Systems",
+        "Terraform",
+        "Helm",
+        "PHP",
+        "Python",
+        "Node.js"
+      ],
+      "named": [
+        "Python",
+        "PHP",
+        "SQL",
+        "Node.js",
+        "PostgreSQL",
+        "MySQL",
+        "MongoDB",
+        "Redis",
+        "Elasticsearch",
+        "Kafka",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Terraform",
+        "Ansible",
+        "Linux",
+        "Distributed systems"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "yearsMax": 5
+      }
+    },
+    {
+      "id": "gh-7986414",
+      "title": "Staff Software Engineer, Applied ML",
+      "level": "Staff",
+      "location": "Hyderabad",
+      "workplaceType": "unspecified",
+      "department": "Agentic AI",
+      "sourceUrl": "https://www.digitalocean.com/careers/position/apply/?gh_jid=7986414",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "7318666ddbef2689d55d872bb7ab10484a4baca7d483741f59925f8625a7dd29",
+      "competencies": [
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Algorithms",
+        "Statistical Analysis & A/B Testing",
+        "Performance & Load Testing"
+      ],
+      "named": [
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Data structures and algorithms"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-7986418",
+      "title": "Staff Software Engineer, Applied ML",
+      "level": "Staff",
+      "location": "Bengaluru",
+      "workplaceType": "unspecified",
+      "department": "Agentic AI",
+      "sourceUrl": "https://www.digitalocean.com/careers/position/apply/?gh_jid=7986418",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "569063d9f71cf8df723da1c33d6bf4d42f8e0e15cca80e3c45137a999b48e2ea",
+      "competencies": [
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Algorithms",
+        "Statistical Analysis & A/B Testing",
+        "Performance & Load Testing"
+      ],
+      "named": [
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Data structures and algorithms"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8193084",
+      "title": "Staff Software Engineer - Managed Kubernetes products",
+      "level": "Staff",
+      "location": "Hyderabad",
+      "workplaceType": "unspecified",
+      "department": "Core Cloud",
+      "sourceUrl": "https://www.digitalocean.com/careers/position/apply/?gh_jid=8193084",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "23643dab18ff44cbd78129303af3531ba7a1185ce7b552799b206ac6e645c624",
+      "competencies": [
+        "golang",
+        "aws",
+        "kubernetes",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Kubernetes",
+        "Serverless",
+        "REST APIs",
+        "System Design",
+        "Distributed Systems",
+        "Go",
+        "gRPC",
+        "Microservices",
+        "Message Queuing Patterns",
+        "Cloud Architecture",
+        "SQL",
+        "MySQL",
+        "PostgreSQL"
+      ],
+      "preferredSkills": [
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Go",
+        "SQL",
+        "PostgreSQL",
+        "MySQL",
+        "Kubernetes",
+        "gRPC",
+        "Microservices",
+        "Distributed systems",
+        "System design"
+      ],
+      "facts": {
+        "yearsMin": 10
+      }
+    }
+  ]
+}

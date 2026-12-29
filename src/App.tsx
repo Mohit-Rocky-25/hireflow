@@ -25,10 +25,13 @@ const MatchingDemo = React.lazy(() => import('./pages/demo/MatchingDemo').then((
 const CompanyRolesPage = React.lazy(() => import('./pages/demo/CompanyRolesPage').then((m) => ({ default: m.CompanyRolesPage })));
 
 const ResumeChecker = React.lazy(() => import('./pages/tools/ResumeChecker').then((m) => ({ default: m.ResumeChecker })));
-const CareerPathHub = React.lazy(() => import('./pages/tools/career-path/CareerPathHub').then((m) => ({ default: m.CareerPathHub })));
-const DreamJobRoadmapPage = React.lazy(() => import('./pages/tools/career-path/DreamJobRoadmapPage').then((m) => ({ default: m.DreamJobRoadmapPage })));
-const CompanyLevelsPage = React.lazy(() => import('./pages/tools/career-path/CompanyLevelsPage').then((m) => ({ default: m.CompanyLevelsPage })));
-const CareerTrajectoryPage = React.lazy(() => import('./pages/tools/career-path/CareerTrajectoryPage').then((m) => ({ default: m.CareerTrajectoryPage })));
+const CareerHome = React.lazy(() => import('./pages/tools/careers/CareerHome').then((m) => ({ default: m.CareerHome })));
+const JobsPage = React.lazy(() => import('./pages/tools/careers/JobsPage').then((m) => ({ default: m.JobsPage })));
+const CompaniesPage = React.lazy(() => import('./pages/tools/careers/CompaniesPage').then((m) => ({ default: m.CompaniesPage })));
+const CompanyPage = React.lazy(() => import('./pages/tools/careers/CompanyPage').then((m) => ({ default: m.CompanyPage })));
+const RolesPage = React.lazy(() => import('./pages/tools/careers/RolesPage').then((m) => ({ default: m.RolesPage })));
+const RolePage = React.lazy(() => import('./pages/tools/careers/RolesPage').then((m) => ({ default: m.RolePage })));
+const FreshersPage = React.lazy(() => import('./pages/tools/careers/FreshersPage').then((m) => ({ default: m.FreshersPage })));
 const ToolsHubPage = React.lazy(() => import('./pages/tools/ToolsHubPage').then((m) => ({ default: m.ToolsHubPage })));
 const BuildBriefsPage = React.lazy(() => import('./features/suite/briefs/BuildBriefsPage').then((m) => ({ default: m.BuildBriefsPage })));
 const BriefMethodPage = React.lazy(() => import('./features/suite/briefs/BriefMethodPage').then((m) => ({ default: m.BriefMethodPage })));
@@ -82,16 +85,14 @@ const ROUTE_TITLES: Record<string, string> = {
   '/tools/resume-checker': TOOLS_HELD ? 'ATS Roaster: coming soon | HireFlow' : 'Resume checker: your resume against a job post | HireFlow',
   '/tools/build-briefs': 'Project ideas with steps | HireFlow',
   '/tools/build-briefs/method': 'How project briefs are made | HireFlow',
-  '/tools/career-path': 'Career path | HireFlow',
-  '/tools/career-path/dream-job-roadmap': 'Dream Job Roadmap | HireFlow',
-  '/tools/career-path/company-levels': 'Company levels | HireFlow',
-  '/tools/career-path/role-ladders': 'Role Ladders | HireFlow',
-  '/tools/career-path/company-ladders': 'Compare Company Ladders | HireFlow',
-  '/tools/career-path/my-trajectory': 'My Career Trajectory | HireFlow',
+  '/tools/career-path': 'Careers: who is hiring in India | HireFlow',
+  '/tools/career-path/jobs': 'Open tech jobs in India | HireFlow',
+  '/tools/career-path/companies': 'Companies | HireFlow',
+  '/tools/career-path/roles': 'Roles and the skills they ask for | HireFlow',
+  '/tools/career-path/freshers': 'Freshers and internships | HireFlow',
   '/tools/offer-calculator': 'Offer Calculator: Take-Home Pay | HireFlow',
   '/tools/offer-calculator/rules': 'Tax and Pay Rules Used | HireFlow',
   '/tools/cgpa-calculator': 'CGPA Calculator | HireFlow',
-  '/tools/career-path/switch-paths': 'Switch Paths Between Roles | HireFlow',
   '/tools/credential-engine': 'Certificates and programs | HireFlow',
   '/data': 'Your data | HireFlow',
   '/history': 'Your scans | HireFlow',
@@ -297,17 +298,24 @@ export default function App() {
               <Route path="/tools/jd-compare" element={<RedirectWithSearch to="/tools/resume-checker" />} />
               <Route path="/tools/build-briefs" element={<BuildBriefsPage />} />
               <Route path="/tools/build-briefs/method" element={<BriefMethodPage />} />
-              <Route path="/tools/career-path" element={<CareerPathHub />} />
-            <Route path="/tools/career-path/dream-job-roadmap" element={<DreamJobRoadmapPage />} />
-            <Route path="/tools/career-path/company-levels" element={<CompanyLevelsPage />} />
-            <Route path="/tools/career-path/role-ladders" element={<CareerTrajectoryPage view="role-ladders" />} />
-            <Route path="/tools/career-path/company-ladders" element={<CareerTrajectoryPage view="company-ladders" />} />
-            <Route path="/tools/career-path/my-trajectory" element={<CareerTrajectoryPage view="my-trajectory" />} />
-            <Route path="/tools/career-path/switch-paths" element={<CareerTrajectoryPage view="switch-paths" />} />
-            <Route path="/tools/career-path/promotion-simulator" element={<Navigate to="/tools/career-path/dream-job-roadmap" replace />} />
-            <Route path="/tools/career-path/company-ladder" element={<Navigate to="/tools/career-path/company-levels" replace />} />
-            <Route path="/tools/career-path/simulator" element={<Navigate to="/tools/career-path/dream-job-roadmap" replace />} />
-            <Route path="/tools/career-path/explorer" element={<Navigate to="/tools/career-path/company-levels" replace />} />
+              <Route path="/tools/career-path" element={<CareerHome />} />
+              <Route path="/tools/career-path/jobs" element={<JobsPage />} />
+              <Route path="/tools/career-path/companies" element={<CompaniesPage />} />
+              <Route path="/tools/career-path/companies/:companyId" element={<CompanyPage />} />
+              <Route path="/tools/career-path/roles" element={<RolesPage />} />
+              <Route path="/tools/career-path/roles/:roleId" element={<RolePage />} />
+              <Route path="/tools/career-path/freshers" element={<FreshersPage />} />
+              {/* The estimated ladders, pay bands and roadmaps were removed on 29 Dec 2026: their figures had no source. */}
+              <Route path="/tools/career-path/dream-job-roadmap" element={<Navigate to="/tools/career-path/freshers" replace />} />
+              <Route path="/tools/career-path/company-levels" element={<Navigate to="/tools/career-path/companies" replace />} />
+              <Route path="/tools/career-path/role-ladders" element={<Navigate to="/tools/career-path/roles" replace />} />
+              <Route path="/tools/career-path/company-ladders" element={<Navigate to="/tools/career-path/companies" replace />} />
+              <Route path="/tools/career-path/my-trajectory" element={<Navigate to="/tools/career-path/roles" replace />} />
+              <Route path="/tools/career-path/switch-paths" element={<Navigate to="/tools/career-path/roles" replace />} />
+              <Route path="/tools/career-path/promotion-simulator" element={<Navigate to="/tools/career-path/roles" replace />} />
+              <Route path="/tools/career-path/company-ladder" element={<Navigate to="/tools/career-path/companies" replace />} />
+              <Route path="/tools/career-path/simulator" element={<Navigate to="/tools/career-path/roles" replace />} />
+              <Route path="/tools/career-path/explorer" element={<Navigate to="/tools/career-path/companies" replace />} />
             <Route path="/talentlens" element={<Navigate to="/demo" replace />} />
             <Route path="/talent-lens" element={<Navigate to="/demo" replace />} />
             <Route path="/demo/talentlens" element={<Navigate to="/demo" replace />} />
@@ -324,7 +332,7 @@ export default function App() {
             <Route path="/tools/briefs" element={<RedirectWithSearch to="/tools/build-briefs" />} />
             <Route path="/tools/tracker" element={<RedirectWithSearch to="/history" />} />
             <Route path="/tools/company-compare" element={<RedirectWithSearch to="/tools/resume-checker" />} />
-            <Route path="/tools/offer-decoder" element={<RedirectWithSearch to="/tools/career-path/company-levels" />} />
+            <Route path="/tools/offer-decoder" element={<Navigate to="/tools/offer-calculator" replace />} />
             <Route path="/tools/resume-roaster" element={<RedirectWithSearch to="/tools/resume-checker" />} />
             <Route path="/tools/roaster" element={<RedirectWithSearch to="/tools/resume-checker" />} />
             <Route path="/tools/checker" element={<RedirectWithSearch to="/tools/resume-checker" />} />

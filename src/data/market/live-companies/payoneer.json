@@ -1,0 +1,651 @@
+{
+  "companyId": "payoneer",
+  "companyName": "Payoneer",
+  "ats": "greenhouse",
+  "slug": "payoneer",
+  "tier": "MNC",
+  "sector": "Fintech",
+  "headquarters": "New York, USA",
+  "website": "https://www.payoneer.com",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 14,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-8509063",
+      "title": "Application Security Engineer",
+      "level": "Mid-Level",
+      "location": "Gurugram, India",
+      "workplaceType": "unspecified",
+      "department": "IT & Security",
+      "sourceUrl": "https://www.payoneer.com/careers/position/8509063/?gh_jid=8509063",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "aeba1eb941063c53f3450491641bb77b4565cc470507d08df143d0d1f0b135fd",
+      "competencies": [
+        "python",
+        "nodejs",
+        "aws",
+        "kubernetes",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Web Security & OWASP",
+        "DevSecOps",
+        "CI/CD Pipelines",
+        "Vulnerability Scanning",
+        "Cybersecurity",
+        "Azure",
+        "Code Review & Quality Standards",
+        "AWS",
+        "GCP",
+        "Kubernetes",
+        "GitHub Actions",
+        ".NET",
+        "Node.js",
+        "Python",
+        "Security Compliance"
+      ],
+      "named": [
+        "Python",
+        "Node.js",
+        ".NET",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "CI/CD",
+        "Git",
+        "Security testing"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-8273615",
+      "title": "Lead, Data & AI Solutions – Enterprise Risk",
+      "level": "Lead",
+      "location": "Gurugram, India",
+      "workplaceType": "unspecified",
+      "department": "Legal & Regulatory",
+      "sourceUrl": "https://www.payoneer.com/careers/position/8273615/?gh_jid=8273615",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "d3599dddc591b2e51f5e168ba5360c620c3a672e470bdc4b828b47cfab5bf3d4",
+      "competencies": [
+        "python",
+        "ml",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Generative AI",
+        "SQL",
+        "Python",
+        "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Tableau",
+        "Power BI",
+        "Generative AI / LLMs"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8211155",
+      "title": "Principal Engineer",
+      "level": "Principal",
+      "location": "Gurugram, India",
+      "workplaceType": "unspecified",
+      "department": "Business Applications",
+      "sourceUrl": "https://www.payoneer.com/careers/position/8211155/?gh_jid=8211155",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "bd7a2d459b302eed15851d60313ceccceb836790298488d581c8db1859e73a74",
+      "competencies": [
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Distributed Systems",
+        "Microservices",
+        "High Availability & Fault Tolerance",
+        "Database Transactions",
+        "Operating Systems"
+      ],
+      "named": [
+        "Generative AI / LLMs",
+        "Microservices",
+        "Distributed systems",
+        "System design",
+        "Operating systems"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8352345",
+      "title": "QA Lead",
+      "level": "Lead",
+      "location": "Gurugram, India",
+      "workplaceType": "unspecified",
+      "department": "Business Applications",
+      "sourceUrl": "https://www.payoneer.com/careers/position/8352345/?gh_jid=8352345",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "9cf791f0d93a3c8f66cb4d9318566d8eb08e95fc4a7b5c29342046bc218c025c",
+      "competencies": [
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Microservices",
+        "Integration Testing",
+        "SQL",
+        "Postman",
+        "CI/CD Pipelines",
+        "Root Cause Analysis & Debugging",
+        "Jira & Agile"
+      ],
+      "preferredSkills": [
+        "MongoDB",
+        "RabbitMQ",
+        "Distributed Systems"
+      ],
+      "named": [
+        "SQL",
+        "MongoDB",
+        "CI/CD",
+        "Microservices",
+        "API testing",
+        "Agile / Scrum"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8493110",
+      "title": "R&D Team lead",
+      "level": "Lead",
+      "location": "Gurugram, India",
+      "workplaceType": "unspecified",
+      "department": "CLM",
+      "sourceUrl": "https://www.payoneer.com/careers/position/8493110/?gh_jid=8493110",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "d47daae1102bc0de884af7739aeaf39f17b587886f90c299014caa6e7002a5c9",
+      "competencies": [
+        "java",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Site Reliability Engineering",
+        "System Design",
+        "Java",
+        "C#",
+        ".NET",
+        "REST APIs",
+        "SQL",
+        "SQL Server",
+        "MySQL",
+        "PostgreSQL",
+        "Grafana",
+        "RabbitMQ",
+        "Kafka",
+        "Object-Oriented Programming",
+        "Object-Oriented Design"
+      ],
+      "preferredSkills": [
+        "Kubernetes",
+        "AWS",
+        "Azure",
+        "MongoDB",
+        "Redis"
+      ],
+      "named": [
+        "Java",
+        "C#",
+        "SQL",
+        ".NET",
+        "PostgreSQL",
+        "MySQL",
+        "SQL Server",
+        "MongoDB",
+        "Redis",
+        "Kafka",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Grafana",
+        "REST APIs",
+        "Object-oriented programming",
+        "Unit testing",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-8019863",
+      "title": "R&D Team Lead",
+      "level": "Lead",
+      "location": "Gurugram, India",
+      "workplaceType": "unspecified",
+      "department": "Business Applications",
+      "sourceUrl": "https://www.payoneer.com/careers/position/8019863/?gh_jid=8019863",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "80894432d4d1adcdc9d1d4386dc60d7fef19671a1108c93907c859c56a70c23b",
+      "competencies": [
+        "nodejs",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "C#",
+        "Node.js",
+        "Object-Oriented Programming",
+        "REST APIs",
+        "RabbitMQ",
+        "Kafka",
+        "Grafana",
+        "Object-Oriented Design",
+        "Microservices",
+        "Redis",
+        "Technical Leadership & Mentorship",
+        "Jira & Agile"
+      ],
+      "named": [
+        "C#",
+        "Node.js",
+        "Redis",
+        "Kafka",
+        "Grafana",
+        "REST APIs",
+        "Microservices",
+        "Object-oriented programming",
+        "Unit testing",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 7
+      }
+    },
+    {
+      "id": "gh-8414116",
+      "title": "Salesforce Engineer",
+      "level": "Mid-Level",
+      "location": "Gurugram, India",
+      "workplaceType": "unspecified",
+      "department": "Product Compliance",
+      "sourceUrl": "https://www.payoneer.com/careers/position/8414116/?gh_jid=8414116",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "3ff0729266156cb4640c6e2145511879cb207654f55f1a5b51e564f59d932e6b",
+      "competencies": [
+        "aws",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Azure",
+        "Git",
+        "CI/CD Pipelines",
+        "Jira & Agile"
+      ],
+      "named": [
+        "Azure",
+        "CI/CD",
+        "Git",
+        "Salesforce",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 3
+      }
+    },
+    {
+      "id": "gh-7431102",
+      "title": "Senior AI-Native Engineer",
+      "level": "Senior",
+      "location": "Gurugram, India",
+      "workplaceType": "unspecified",
+      "department": "Business Applications",
+      "sourceUrl": "https://www.payoneer.com/careers/position/7431102/?gh_jid=7431102",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "6f8ea87e544c9081e94037699ffb0fbe9ade707321775c55cebe052ac8983adf",
+      "competencies": [
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Generative AI",
+        "ETL Pipelines"
+      ],
+      "named": [
+        "ETL / data pipelines",
+        "Machine learning"
+      ],
+      "facts": {
+        "yearsMin": 5
+      }
+    },
+    {
+      "id": "gh-7431091",
+      "title": "Senior Backend Engineer",
+      "level": "Senior",
+      "location": "Gurugram, India",
+      "workplaceType": "unspecified",
+      "department": "Business Applications",
+      "sourceUrl": "https://www.payoneer.com/careers/position/7431091/?gh_jid=7431091",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "08bc0d92dce41bf0968725e52fe80e415a7e46f83169610b96211311f5b2f4ea",
+      "competencies": [
+        "nodejs",
+        "aws",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Microservices",
+        "System Design",
+        ".NET",
+        "Node.js",
+        "SQL",
+        "Kafka",
+        "RabbitMQ",
+        "Data Structures",
+        "Algorithms",
+        "Root Cause Analysis & Debugging",
+        "Technical Leadership & Mentorship",
+        "Cross-Functional Collaboration"
+      ],
+      "preferredSkills": [
+        "AWS",
+        "Azure",
+        "MongoDB"
+      ],
+      "named": [
+        "SQL",
+        "Node.js",
+        ".NET",
+        "MongoDB",
+        "Kafka",
+        "AWS",
+        "Azure",
+        "Git",
+        "Microservices",
+        "System design",
+        "Data structures and algorithms",
+        "Object-oriented programming",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "yearsMax": 10
+      }
+    },
+    {
+      "id": "gh-7431120",
+      "title": "Senior Backend Engineer",
+      "level": "Senior",
+      "location": "Gurugram, India",
+      "workplaceType": "unspecified",
+      "department": "Money Movement Platform",
+      "sourceUrl": "https://www.payoneer.com/careers/position/7431120/?gh_jid=7431120",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "2276313f80e4752c3e21704848d1c5e4d56ceb88541af32ddc8931d082acb712",
+      "competencies": [
+        "java",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "C#",
+        ".NET",
+        "Java",
+        "SQL Server",
+        "MySQL",
+        "RabbitMQ",
+        "Kafka",
+        "Microservices",
+        "MongoDB"
+      ],
+      "named": [
+        "Java",
+        "C#",
+        "SQL",
+        ".NET",
+        "MySQL",
+        "SQL Server",
+        "MongoDB",
+        "Kafka",
+        "Microservices",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 4
+      }
+    },
+    {
+      "id": "gh-7256653",
+      "title": "Senior Platform Engineer, Observability",
+      "level": "Senior",
+      "location": "Gurugram, India",
+      "workplaceType": "unspecified",
+      "department": "Platform Engineering",
+      "sourceUrl": "https://www.payoneer.com/careers/position/7256653/?gh_jid=7256653",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "28f9db20e436df154909fc7729244aebdf415f4789db553dac686589925f5339",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Prometheus",
+        "Grafana",
+        "Distributed Tracing",
+        "Site Reliability Engineering",
+        "Web Performance Optimization",
+        "JavaScript",
+        "Kubernetes",
+        "Cloud Cost Optimization",
+        "Scalable Logging & Monitoring",
+        "Go",
+        "Python",
+        "TypeScript",
+        "Java"
+      ],
+      "preferredSkills": [
+        "ETL Pipelines"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "TypeScript",
+        "Go",
+        "ETL / data pipelines",
+        "Generative AI / LLMs",
+        "Kubernetes",
+        "Prometheus",
+        "Grafana",
+        "Datadog"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "yearsMax": 9
+      }
+    },
+    {
+      "id": "gh-8472806",
+      "title": "Senior Software Engineer (C#/.Net)",
+      "level": "Senior",
+      "location": "Gurugram, India",
+      "workplaceType": "unspecified",
+      "department": "Core Platforms & Data",
+      "sourceUrl": "https://www.payoneer.com/careers/position/8472806/?gh_jid=8472806",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "5e299692a8584b466831e33f8b22716ca1fe13f85ab5eec433feae529425dccd",
+      "competencies": [
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "C#",
+        ".NET",
+        "System Design",
+        "SQL Server",
+        "RabbitMQ",
+        "Kafka",
+        "Data Structures",
+        "Algorithms",
+        "Microservices",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "C#",
+        "SQL",
+        ".NET",
+        "SQL Server",
+        "Kafka",
+        "Microservices",
+        "System design",
+        "Data structures and algorithms",
+        "Unit testing"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "yearsMax": 10,
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-7431085",
+      "title": "Tech Lead",
+      "level": "Lead",
+      "location": "Gurugram, India",
+      "workplaceType": "unspecified",
+      "department": "Business Applications",
+      "sourceUrl": "https://www.payoneer.com/careers/position/7431085/?gh_jid=7431085",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "84c8300ef09b4b213589d9cbe45cf6693d2bffbf2a33653f3455f8f5369d87af",
+      "competencies": [
+        "nodejs",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "CI/CD Pipelines",
+        "Node.js",
+        "C#",
+        "SQL",
+        "SQL Server",
+        "MySQL",
+        "PostgreSQL",
+        "Distributed Systems",
+        "AWS",
+        "Docker",
+        "Kubernetes",
+        "EKS",
+        "RabbitMQ",
+        "Kafka"
+      ],
+      "preferredSkills": [
+        "Redis"
+      ],
+      "named": [
+        "C#",
+        "SQL",
+        "Node.js",
+        "PostgreSQL",
+        "MySQL",
+        "SQL Server",
+        "Redis",
+        "Kafka",
+        "AWS",
+        "Kubernetes",
+        "Docker",
+        "CI/CD",
+        "Microservices",
+        "Distributed systems",
+        "Object-oriented programming",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 10
+      }
+    },
+    {
+      "id": "gh-8043205",
+      "title": "Tech Lead- Mobile",
+      "level": "Lead",
+      "location": "Gurugram, India",
+      "workplaceType": "unspecified",
+      "department": "Core Platforms & Data",
+      "sourceUrl": "https://www.payoneer.com/careers/position/8043205/?gh_jid=8043205",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "9bc525b2186deed7962c7462174e1bfe64569f46d5f944b4eaa0492b4023ed7f",
+      "competencies": [
+        "react",
+        "devops",
+        "swift",
+        "kotlin",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Continuous Delivery",
+        "iOS Development",
+        "Android Development",
+        "Flutter",
+        "React Native",
+        "Kotlin",
+        "State Management",
+        "Mobile Performance Optimization",
+        "CI/CD Pipelines",
+        "Swift",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Kotlin",
+        "Swift",
+        "React",
+        "React Native",
+        "Flutter",
+        "Android",
+        "iOS",
+        "CI/CD"
+      ],
+      "facts": {}
+    }
+  ]
+}

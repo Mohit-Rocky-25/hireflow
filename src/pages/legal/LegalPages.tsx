@@ -150,7 +150,7 @@ export function TermsPage() {
     <Layout title="Terms of use" lead="The rules for using HireFlow. Plain language, kept short.">
       <S h="What HireFlow is">
         <p>
-          HireFlow offers free career tools: resume checks against a job post, role and company comparisons, project ideas, courses and career-path information for the Indian job market. It is run by {LEGAL.operator} in {LEGAL.country}.{TOOLS_HELD && ' Resume checks and company comparisons (ATS Roaster and TalentLens) are coming soon and are not open yet.'}
+          HireFlow offers free career tools: resume checks against a job post, role and company comparisons, project ideas, courses and open jobs for the Indian job market. It is run by {LEGAL.operator} in {LEGAL.country}.{TOOLS_HELD && ' Resume checks and company comparisons (ATS Roaster and TalentLens) are coming soon and are not open yet.'}
         </p>
       </S>
       <S h="Guidance, not a guarantee">

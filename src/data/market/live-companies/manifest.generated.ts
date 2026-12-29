@@ -7,36 +7,51 @@ import c_akamai from './akamai.json';
 import c_alphagrep from './alphagrep.json';
 import c_amazon from './amazon.json';
 import c_analog_devices_india from './analog_devices_india.json';
+import c_anaplan from './anaplan.json';
 import c_anthropic from './anthropic.json';
+import c_appian from './appian.json';
 import c_applied_materials_india from './applied_materials_india.json';
+import c_appsflyer from './appsflyer.json';
 import c_aptiv_india from './aptiv_india.json';
+import c_aqr from './aqr.json';
 import c_arcesium from './arcesium.json';
 import c_arista from './arista.json';
+import c_armorcode from './armorcode.json';
 import c_atlan from './atlan.json';
+import c_averydennison from './averydennison.json';
+import c_aviatrix from './aviatrix.json';
+import c_backblaze from './backblaze.json';
 import c_bitgo from './bitgo.json';
 import c_blackrock from './blackrock.json';
 import c_bny_mellon_tech from './bny_mellon_tech.json';
 import c_bosch_india from './bosch_india.json';
 import c_broadcom from './broadcom.json';
+import c_c3ai from './c3ai.json';
 import c_celonis from './celonis.json';
 import c_citi from './citi.json';
 import c_coinbase from './coinbase.json';
 import c_commvault from './commvault.json';
+import c_contentstack from './contentstack.json';
 import c_continental_automotive from './continental_automotive.json';
 import c_couchbase from './couchbase.json';
 import c_coupa from './coupa.json';
 import c_cred from './cred.json';
 import c_crowdstrike_india from './crowdstrike_india.json';
+import c_crunchyroll from './crunchyroll.json';
 import c_cummins from './cummins.json';
 import c_cyware from './cyware.json';
 import c_databricks from './databricks.json';
 import c_datadog from './datadog.json';
 import c_devrev from './devrev.json';
+import c_digitalocean from './digitalocean.json';
 import c_discord from './discord.json';
+import c_dragos from './dragos.json';
 import c_druva from './druva.json';
 import c_dxc_technology from './dxc_technology.json';
 import c_elastic from './elastic.json';
 import c_emerson_india from './emerson_india.json';
+import c_endava from './endava.json';
+import c_eurofins from './eurofins.json';
 import c_expedia from './expedia.json';
 import c_experian from './experian.json';
 import c_fampay from './fampay.json';
@@ -49,7 +64,10 @@ import c_freshworks from './freshworks.json';
 import c_genpact from './genpact.json';
 import c_gitlab from './gitlab.json';
 import c_glance from './glance.json';
+import c_glean from './glean.json';
 import c_goldman from './goldman.json';
+import c_grab from './grab.json';
+import c_graphcore from './graphcore.json';
 import c_graviton from './graviton.json';
 import c_groww from './groww.json';
 import c_gusto from './gusto.json';
@@ -58,16 +76,20 @@ import c_harness from './harness.json';
 import c_hevodata from './hevodata.json';
 import c_highlevel from './highlevel.json';
 import c_highradius from './highradius.json';
+import c_hitachisolutions from './hitachisolutions.json';
 import c_honeywell_hts from './honeywell_hts.json';
 import c_hp from './hp.json';
 import c_hpe from './hpe.json';
 import c_imc from './imc.json';
+import c_informa from './informa.json';
 import c_inmobi from './inmobi.json';
 import c_instacart from './instacart.json';
 import c_intel from './intel.json';
 import c_jpmorgan from './jpmorgan.json';
 import c_jumpcloud from './jumpcloud.json';
+import c_jumptrading from './jumptrading.json';
 import c_kla_india from './kla_india.json';
+import c_komodohealth from './komodohealth.json';
 import c_kpmg from './kpmg.json';
 import c_linkedin from './linkedin.json';
 import c_logitech from './logitech.json';
@@ -75,9 +97,13 @@ import c_mastercard from './mastercard.json';
 import c_meesho from './meesho.json';
 import c_micron_india from './micron_india.json';
 import c_mindtickle from './mindtickle.json';
+import c_mixpanel from './mixpanel.json';
 import c_mongodb from './mongodb.json';
 import c_morgan from './morgan.json';
 import c_nagarro from './nagarro.json';
+import c_nasuni from './nasuni.json';
+import c_navan from './navan.json';
+import c_neo4j from './neo4j.json';
 import c_netskope from './netskope.json';
 import c_newrelic from './newrelic.json';
 import c_nielseniq from './nielseniq.json';
@@ -85,55 +111,86 @@ import c_nokia from './nokia.json';
 import c_northern_trust from './northern_trust.json';
 import c_observeai from './observeai.json';
 import c_okta from './okta.json';
+import c_onetrust from './onetrust.json';
 import c_openai from './openai.json';
 import c_optiver from './optiver.json';
 import c_oracle from './oracle.json';
 import c_pagerduty from './pagerduty.json';
+import c_payoneer from './payoneer.json';
 import c_paypal_india from './paypal_india.json';
 import c_paytm from './paytm.json';
 import c_pinterest from './pinterest.json';
+import c_point72 from './point72.json';
 import c_postman from './postman.json';
+import c_project44 from './project44.json';
+import c_pubmatic from './pubmatic.json';
 import c_purestorage from './purestorage.json';
 import c_razorpay from './razorpay.json';
 import c_reddit from './reddit.json';
 import c_redhat from './redhat.json';
 import c_renesas_india from './renesas_india.json';
 import c_roblox from './roblox.json';
+import c_rockstargames from './rockstargames.json';
+import c_roku from './roku.json';
 import c_rubrik from './rubrik.json';
 import c_safe_security from './safe_security.json';
 import c_salesforce_india from './salesforce_india.json';
+import c_salesloft from './salesloft.json';
+import c_sambanova from './sambanova.json';
 import c_samsara from './samsara.json';
 import c_sarvam from './sarvam.json';
 import c_scaler_tech from './scaler_tech.json';
+import c_scopely from './scopely.json';
 import c_sentinelone from './sentinelone.json';
 import c_sgs_india from './sgs_india.json';
+import c_showpad from './showpad.json';
 import c_sigmoid from './sigmoid.json';
 import c_singlestore from './singlestore.json';
+import c_sixsense from './sixsense.json';
 import c_slice from './slice.json';
 import c_smarsh from './smarsh.json';
+import c_smartsheet from './smartsheet.json';
 import c_snap from './snap.json';
 import c_snowflake from './snowflake.json';
+import c_soprasteria from './soprasteria.json';
 import c_spotify from './spotify.json';
+import c_squarepoint from './squarepoint.json';
+import c_starburst from './starburst.json';
 import c_state_street_india from './state_street_india.json';
+import c_stockx from './stockx.json';
 import c_stripe from './stripe.json';
 import c_sumologic from './sumologic.json';
+import c_sutherland from './sutherland.json';
 import c_swiggy from './swiggy.json';
+import c_tenstorrent from './tenstorrent.json';
 import c_texas_instruments_india from './texas_instruments_india.json';
 import c_toast from './toast.json';
 import c_towerresearch from './towerresearch.json';
+import c_turing from './turing.json';
 import c_twilio from './twilio.json';
 import c_ubisoft from './ubisoft.json';
 import c_verizon from './verizon.json';
+import c_version1 from './version1.json';
+import c_wabtec from './wabtec.json';
 import c_walmart_global_tech from './walmart_global_tech.json';
+import c_waymo from './waymo.json';
 import c_wellsfargo from './wellsfargo.json';
 import c_western_digital_india from './western_digital_india.json';
 import c_wise from './wise.json';
+import c_wiz from './wiz.json';
+import c_wns from './wns.json';
 import c_workday from './workday.json';
 import c_worldquant_india from './worldquant_india.json';
+import c_yext from './yext.json';
 import c_yugabyte from './yugabyte.json';
+import c_zenoti from './zenoti.json';
 import c_zensar from './zensar.json';
 import c_zeta from './zeta.json';
+import c_zetaglobal from './zetaglobal.json';
+import c_zocdoc from './zocdoc.json';
+import c_zoominfo from './zoominfo.json';
 import c_zscaler_india from './zscaler_india.json';
+import c_zuora from './zuora.json';
 
 export const LIVE_COMPANY_FILES: Record<string, StoredCompanyData> = {
   "acceldata": c_acceldata as unknown as StoredCompanyData,
@@ -143,36 +200,51 @@ export const LIVE_COMPANY_FILES: Record<string, StoredCompanyData> = {
   "alphagrep": c_alphagrep as unknown as StoredCompanyData,
   "amazon": c_amazon as unknown as StoredCompanyData,
   "analog_devices_india": c_analog_devices_india as unknown as StoredCompanyData,
+  "anaplan": c_anaplan as unknown as StoredCompanyData,
   "anthropic": c_anthropic as unknown as StoredCompanyData,
+  "appian": c_appian as unknown as StoredCompanyData,
   "applied_materials_india": c_applied_materials_india as unknown as StoredCompanyData,
+  "appsflyer": c_appsflyer as unknown as StoredCompanyData,
   "aptiv_india": c_aptiv_india as unknown as StoredCompanyData,
+  "aqr": c_aqr as unknown as StoredCompanyData,
   "arcesium": c_arcesium as unknown as StoredCompanyData,
   "arista": c_arista as unknown as StoredCompanyData,
+  "armorcode": c_armorcode as unknown as StoredCompanyData,
   "atlan": c_atlan as unknown as StoredCompanyData,
+  "averydennison": c_averydennison as unknown as StoredCompanyData,
+  "aviatrix": c_aviatrix as unknown as StoredCompanyData,
+  "backblaze": c_backblaze as unknown as StoredCompanyData,
   "bitgo": c_bitgo as unknown as StoredCompanyData,
   "blackrock": c_blackrock as unknown as StoredCompanyData,
   "bny_mellon_tech": c_bny_mellon_tech as unknown as StoredCompanyData,
   "bosch_india": c_bosch_india as unknown as StoredCompanyData,
   "broadcom": c_broadcom as unknown as StoredCompanyData,
+  "c3ai": c_c3ai as unknown as StoredCompanyData,
   "celonis": c_celonis as unknown as StoredCompanyData,
   "citi": c_citi as unknown as StoredCompanyData,
   "coinbase": c_coinbase as unknown as StoredCompanyData,
   "commvault": c_commvault as unknown as StoredCompanyData,
+  "contentstack": c_contentstack as unknown as StoredCompanyData,
   "continental_automotive": c_continental_automotive as unknown as StoredCompanyData,
   "couchbase": c_couchbase as unknown as StoredCompanyData,
   "coupa": c_coupa as unknown as StoredCompanyData,
   "cred": c_cred as unknown as StoredCompanyData,
   "crowdstrike_india": c_crowdstrike_india as unknown as StoredCompanyData,
+  "crunchyroll": c_crunchyroll as unknown as StoredCompanyData,
   "cummins": c_cummins as unknown as StoredCompanyData,
   "cyware": c_cyware as unknown as StoredCompanyData,
   "databricks": c_databricks as unknown as StoredCompanyData,
   "datadog": c_datadog as unknown as StoredCompanyData,
   "devrev": c_devrev as unknown as StoredCompanyData,
+  "digitalocean": c_digitalocean as unknown as StoredCompanyData,
   "discord": c_discord as unknown as StoredCompanyData,
+  "dragos": c_dragos as unknown as StoredCompanyData,
   "druva": c_druva as unknown as StoredCompanyData,
   "dxc_technology": c_dxc_technology as unknown as StoredCompanyData,
   "elastic": c_elastic as unknown as StoredCompanyData,
   "emerson_india": c_emerson_india as unknown as StoredCompanyData,
+  "endava": c_endava as unknown as StoredCompanyData,
+  "eurofins": c_eurofins as unknown as StoredCompanyData,
   "expedia": c_expedia as unknown as StoredCompanyData,
   "experian": c_experian as unknown as StoredCompanyData,
   "fampay": c_fampay as unknown as StoredCompanyData,
@@ -185,7 +257,10 @@ export const LIVE_COMPANY_FILES: Record<string, StoredCompanyData> = {
   "genpact": c_genpact as unknown as StoredCompanyData,
   "gitlab": c_gitlab as unknown as StoredCompanyData,
   "glance": c_glance as unknown as StoredCompanyData,
+  "glean": c_glean as unknown as StoredCompanyData,
   "goldman": c_goldman as unknown as StoredCompanyData,
+  "grab": c_grab as unknown as StoredCompanyData,
+  "graphcore": c_graphcore as unknown as StoredCompanyData,
   "graviton": c_graviton as unknown as StoredCompanyData,
   "groww": c_groww as unknown as StoredCompanyData,
   "gusto": c_gusto as unknown as StoredCompanyData,
@@ -194,16 +269,20 @@ export const LIVE_COMPANY_FILES: Record<string, StoredCompanyData> = {
   "hevodata": c_hevodata as unknown as StoredCompanyData,
   "highlevel": c_highlevel as unknown as StoredCompanyData,
   "highradius": c_highradius as unknown as StoredCompanyData,
+  "hitachisolutions": c_hitachisolutions as unknown as StoredCompanyData,
   "honeywell_hts": c_honeywell_hts as unknown as StoredCompanyData,
   "hp": c_hp as unknown as StoredCompanyData,
   "hpe": c_hpe as unknown as StoredCompanyData,
   "imc": c_imc as unknown as StoredCompanyData,
+  "informa": c_informa as unknown as StoredCompanyData,
   "inmobi": c_inmobi as unknown as StoredCompanyData,
   "instacart": c_instacart as unknown as StoredCompanyData,
   "intel": c_intel as unknown as StoredCompanyData,
   "jpmorgan": c_jpmorgan as unknown as StoredCompanyData,
   "jumpcloud": c_jumpcloud as unknown as StoredCompanyData,
+  "jumptrading": c_jumptrading as unknown as StoredCompanyData,
   "kla_india": c_kla_india as unknown as StoredCompanyData,
+  "komodohealth": c_komodohealth as unknown as StoredCompanyData,
   "kpmg": c_kpmg as unknown as StoredCompanyData,
   "linkedin": c_linkedin as unknown as StoredCompanyData,
   "logitech": c_logitech as unknown as StoredCompanyData,
@@ -211,9 +290,13 @@ export const LIVE_COMPANY_FILES: Record<string, StoredCompanyData> = {
   "meesho": c_meesho as unknown as StoredCompanyData,
   "micron_india": c_micron_india as unknown as StoredCompanyData,
   "mindtickle": c_mindtickle as unknown as StoredCompanyData,
+  "mixpanel": c_mixpanel as unknown as StoredCompanyData,
   "mongodb": c_mongodb as unknown as StoredCompanyData,
   "morgan": c_morgan as unknown as StoredCompanyData,
   "nagarro": c_nagarro as unknown as StoredCompanyData,
+  "nasuni": c_nasuni as unknown as StoredCompanyData,
+  "navan": c_navan as unknown as StoredCompanyData,
+  "neo4j": c_neo4j as unknown as StoredCompanyData,
   "netskope": c_netskope as unknown as StoredCompanyData,
   "newrelic": c_newrelic as unknown as StoredCompanyData,
   "nielseniq": c_nielseniq as unknown as StoredCompanyData,
@@ -221,53 +304,84 @@ export const LIVE_COMPANY_FILES: Record<string, StoredCompanyData> = {
   "northern_trust": c_northern_trust as unknown as StoredCompanyData,
   "observeai": c_observeai as unknown as StoredCompanyData,
   "okta": c_okta as unknown as StoredCompanyData,
+  "onetrust": c_onetrust as unknown as StoredCompanyData,
   "openai": c_openai as unknown as StoredCompanyData,
   "optiver": c_optiver as unknown as StoredCompanyData,
   "oracle": c_oracle as unknown as StoredCompanyData,
   "pagerduty": c_pagerduty as unknown as StoredCompanyData,
+  "payoneer": c_payoneer as unknown as StoredCompanyData,
   "paypal_india": c_paypal_india as unknown as StoredCompanyData,
   "paytm": c_paytm as unknown as StoredCompanyData,
   "pinterest": c_pinterest as unknown as StoredCompanyData,
+  "point72": c_point72 as unknown as StoredCompanyData,
   "postman": c_postman as unknown as StoredCompanyData,
+  "project44": c_project44 as unknown as StoredCompanyData,
+  "pubmatic": c_pubmatic as unknown as StoredCompanyData,
   "purestorage": c_purestorage as unknown as StoredCompanyData,
   "razorpay": c_razorpay as unknown as StoredCompanyData,
   "reddit": c_reddit as unknown as StoredCompanyData,
   "redhat": c_redhat as unknown as StoredCompanyData,
   "renesas_india": c_renesas_india as unknown as StoredCompanyData,
   "roblox": c_roblox as unknown as StoredCompanyData,
+  "rockstargames": c_rockstargames as unknown as StoredCompanyData,
+  "roku": c_roku as unknown as StoredCompanyData,
   "rubrik": c_rubrik as unknown as StoredCompanyData,
   "safe_security": c_safe_security as unknown as StoredCompanyData,
   "salesforce_india": c_salesforce_india as unknown as StoredCompanyData,
+  "salesloft": c_salesloft as unknown as StoredCompanyData,
+  "sambanova": c_sambanova as unknown as StoredCompanyData,
   "samsara": c_samsara as unknown as StoredCompanyData,
   "sarvam": c_sarvam as unknown as StoredCompanyData,
   "scaler_tech": c_scaler_tech as unknown as StoredCompanyData,
+  "scopely": c_scopely as unknown as StoredCompanyData,
   "sentinelone": c_sentinelone as unknown as StoredCompanyData,
   "sgs_india": c_sgs_india as unknown as StoredCompanyData,
+  "showpad": c_showpad as unknown as StoredCompanyData,
   "sigmoid": c_sigmoid as unknown as StoredCompanyData,
   "singlestore": c_singlestore as unknown as StoredCompanyData,
+  "sixsense": c_sixsense as unknown as StoredCompanyData,
   "slice": c_slice as unknown as StoredCompanyData,
   "smarsh": c_smarsh as unknown as StoredCompanyData,
+  "smartsheet": c_smartsheet as unknown as StoredCompanyData,
   "snap": c_snap as unknown as StoredCompanyData,
   "snowflake": c_snowflake as unknown as StoredCompanyData,
+  "soprasteria": c_soprasteria as unknown as StoredCompanyData,
   "spotify": c_spotify as unknown as StoredCompanyData,
+  "squarepoint": c_squarepoint as unknown as StoredCompanyData,
+  "starburst": c_starburst as unknown as StoredCompanyData,
   "state_street_india": c_state_street_india as unknown as StoredCompanyData,
+  "stockx": c_stockx as unknown as StoredCompanyData,
   "stripe": c_stripe as unknown as StoredCompanyData,
   "sumologic": c_sumologic as unknown as StoredCompanyData,
+  "sutherland": c_sutherland as unknown as StoredCompanyData,
   "swiggy": c_swiggy as unknown as StoredCompanyData,
+  "tenstorrent": c_tenstorrent as unknown as StoredCompanyData,
   "texas_instruments_india": c_texas_instruments_india as unknown as StoredCompanyData,
   "toast": c_toast as unknown as StoredCompanyData,
   "towerresearch": c_towerresearch as unknown as StoredCompanyData,
+  "turing": c_turing as unknown as StoredCompanyData,
   "twilio": c_twilio as unknown as StoredCompanyData,
   "ubisoft": c_ubisoft as unknown as StoredCompanyData,
   "verizon": c_verizon as unknown as StoredCompanyData,
+  "version1": c_version1 as unknown as StoredCompanyData,
+  "wabtec": c_wabtec as unknown as StoredCompanyData,
   "walmart_global_tech": c_walmart_global_tech as unknown as StoredCompanyData,
+  "waymo": c_waymo as unknown as StoredCompanyData,
   "wellsfargo": c_wellsfargo as unknown as StoredCompanyData,
   "western_digital_india": c_western_digital_india as unknown as StoredCompanyData,
   "wise": c_wise as unknown as StoredCompanyData,
+  "wiz": c_wiz as unknown as StoredCompanyData,
+  "wns": c_wns as unknown as StoredCompanyData,
   "workday": c_workday as unknown as StoredCompanyData,
   "worldquant_india": c_worldquant_india as unknown as StoredCompanyData,
+  "yext": c_yext as unknown as StoredCompanyData,
   "yugabyte": c_yugabyte as unknown as StoredCompanyData,
+  "zenoti": c_zenoti as unknown as StoredCompanyData,
   "zensar": c_zensar as unknown as StoredCompanyData,
   "zeta": c_zeta as unknown as StoredCompanyData,
+  "zetaglobal": c_zetaglobal as unknown as StoredCompanyData,
+  "zocdoc": c_zocdoc as unknown as StoredCompanyData,
+  "zoominfo": c_zoominfo as unknown as StoredCompanyData,
   "zscaler_india": c_zscaler_india as unknown as StoredCompanyData,
+  "zuora": c_zuora as unknown as StoredCompanyData,
 };

@@ -1,0 +1,188 @@
+{
+  "companyId": "wiz",
+  "companyName": "Wiz",
+  "ats": "greenhouse",
+  "slug": "wizinc",
+  "tier": "MNC",
+  "sector": "Cloud Security",
+  "headquarters": "New York, USA",
+  "website": "https://www.wiz.io",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 4,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-4728256006",
+      "title": "Senior Solutions Engineer - South India",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "SE",
+      "sourceUrl": "https://www.wiz.io/careers/job/4728256006/:title?gh_jid=4728256006",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "e5db412dc6364fc4208c1a3dc7d142d12d56fa4f6b504af75ce617800f0dfb45",
+      "competencies": [
+        "aws",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS",
+        "Azure",
+        "GCP",
+        "Operating Systems"
+      ],
+      "preferredSkills": [
+        "CI/CD Pipelines"
+      ],
+      "named": [
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "CI/CD",
+        "Operating systems"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-4694462006",
+      "title": "Solutions Engineer - West India",
+      "level": "Unspecified",
+      "location": "Mumbai, India",
+      "workplaceType": "unspecified",
+      "department": "SE",
+      "sourceUrl": "https://www.wiz.io/careers/job/4694462006/:title?gh_jid=4694462006",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "96ecb8e64396f349e83c5d588456dec2a17b77971942eb813923bb521602a9cd",
+      "competencies": [
+        "aws",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS",
+        "Azure",
+        "GCP",
+        "Operating Systems"
+      ],
+      "preferredSkills": [
+        "CI/CD Pipelines"
+      ],
+      "named": [
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "CI/CD",
+        "Operating systems"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-4714932006",
+      "title": "Solutions Support Engineer",
+      "level": "Unspecified",
+      "location": "Remote - India",
+      "workplaceType": "remote",
+      "department": "Support ",
+      "sourceUrl": "https://www.wiz.io/careers/job/4714932006/:title?gh_jid=4714932006",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "2e339558145c3d303e4c0a9a80d828b470a91da291c717e32c83fca0445c10a5",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "ml",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS",
+        "Azure",
+        "GCP",
+        "Kubernetes",
+        "Python",
+        "JavaScript",
+        "Java",
+        "Go",
+        "Terraform",
+        "Linux",
+        "Operating Systems",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Cybersecurity",
+        "Generative AI",
+        "Helm",
+        "CI/CD Pipelines",
+        "GraphQL",
+        "Security Compliance",
+        "Vulnerability Scanning",
+        "DevSecOps",
+        "Git",
+        "Jira"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "Go",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Terraform",
+        "CI/CD",
+        "Linux",
+        "REST APIs",
+        "GraphQL",
+        "Operating systems",
+        "Security testing",
+        "SIEM",
+        "IAM",
+        "ServiceNow",
+        "Jira"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-4736123006",
+      "title": "Sr. Solutions Engineer - North India",
+      "level": "Senior",
+      "location": "Delhi, India",
+      "workplaceType": "unspecified",
+      "department": "SE",
+      "sourceUrl": "https://www.wiz.io/careers/job/4736123006/:title?gh_jid=4736123006",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "0847f5f0abdcb1c0a2e2edd95943a3051ad3556506df694163a90e09710763b0",
+      "competencies": [
+        "aws",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS",
+        "Azure",
+        "GCP",
+        "Operating Systems"
+      ],
+      "preferredSkills": [
+        "CI/CD Pipelines"
+      ],
+      "named": [
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "CI/CD",
+        "Operating systems"
+      ],
+      "facts": {}
+    }
+  ]
+}

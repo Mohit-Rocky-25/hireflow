@@ -1,0 +1,116 @@
+{
+  "companyId": "starburst",
+  "companyName": "Starburst",
+  "ats": "greenhouse",
+  "slug": "starburst",
+  "tier": "MNC",
+  "sector": "Data Analytics",
+  "headquarters": "Boston, USA",
+  "website": "https://www.starburst.io",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 3,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-4884854008",
+      "title": "Head of Engineering, AI Platform",
+      "level": "Director / Leadership",
+      "location": "India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/starburst/jobs/4884854008",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "30ac2edf3d59fc7ca05e4a8a8fc19500c8b7f88476183b3c4b0d0999c6bb689d",
+      "competencies": [
+        "python",
+        "ml",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Big Data Technologies",
+        "Data Lake Architecture"
+      ],
+      "preferredSkills": [
+        "Python",
+        "SQL",
+        "Machine Learning"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Machine learning",
+        "Generative AI / LLMs"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-4947885008",
+      "title": "Senior Software Engineer",
+      "level": "Senior",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/starburst/jobs/4947885008",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "457f2eeef08245fe82da415d9ff9d7d9e7404d7b12a92b6de561c024871012de",
+      "competencies": [
+        "java",
+        "typescript",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Big Data Technologies",
+        "Data Lake Architecture",
+        "System Design",
+        "Java",
+        "TypeScript",
+        "Terraform",
+        "CI/CD Pipelines"
+      ],
+      "named": [
+        "Java",
+        "TypeScript",
+        "Terraform",
+        "CI/CD"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-5218575008",
+      "title": "Senior Systems Software Engineer, Build & Delivery",
+      "level": "Senior",
+      "location": "India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/starburst/jobs/5218575008",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "b5f276300a43e4f56062cbb90f5e9edfc796a6207aaddc562a04c8eb7fcf2188",
+      "competencies": [
+        "java",
+        "typescript",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Big Data Technologies",
+        "Data Lake Architecture",
+        "System Design",
+        "Java",
+        "TypeScript",
+        "Terraform",
+        "CI/CD Pipelines"
+      ],
+      "named": [
+        "Java",
+        "TypeScript",
+        "Terraform",
+        "CI/CD"
+      ],
+      "facts": {}
+    }
+  ]
+}

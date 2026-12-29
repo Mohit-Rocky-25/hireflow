@@ -1,0 +1,67 @@
+{
+  "companyId": "mixpanel",
+  "companyName": "Mixpanel",
+  "ats": "greenhouse",
+  "slug": "mixpanel",
+  "tier": "MNC",
+  "sector": "Product Analytics",
+  "headquarters": "San Francisco, USA",
+  "website": "https://mixpanel.com",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 2,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-8198286",
+      "title": "Customer Value Architect",
+      "level": "Staff",
+      "location": "Bengaluru, Karnataka, India (Hybrid)",
+      "workplaceType": "hybrid",
+      "department": "Revenue",
+      "sourceUrl": "https://job-boards.greenhouse.io/mixpanel/jobs/8198286",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "d4590509dcd9793bd2df9d877509ba4a49f01a65ba84359fe080eabd7983b54f",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Generative AI / LLMs"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 5
+      }
+    },
+    {
+      "id": "gh-8198277",
+      "title": "Senior Customer Value Architect",
+      "level": "Staff",
+      "location": "Bengaluru, Karnataka, India (Hybrid)",
+      "workplaceType": "hybrid",
+      "department": "Revenue",
+      "sourceUrl": "https://job-boards.greenhouse.io/mixpanel/jobs/8198277",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "d3f693a4ff1ae0d979e04f473e459646b7e0fccdea1cfd48c73acdf149e74c63",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Generative AI / LLMs"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "yearsMax": 8
+      }
+    }
+  ]
+}

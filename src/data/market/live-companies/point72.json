@@ -1,0 +1,1219 @@
+{
+  "companyId": "point72",
+  "companyName": "Point72",
+  "ats": "greenhouse",
+  "slug": "point72",
+  "tier": "MNC",
+  "sector": "Quantitative Trading",
+  "headquarters": "Stamford, USA",
+  "website": "https://point72.com",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 31,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-8996505002",
+      "title": "Application Support Engineer, Risk Technology",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8996505002?gh_jid=8996505002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "687c4e227ae3711ff35e973da083cea15712b243fb56d0a21dfb9371594dff7b",
+      "competencies": [
+        "python",
+        "typescript",
+        "aws",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS",
+        ".NET",
+        "SQL Server",
+        "Python",
+        "C#",
+        "JavaScript",
+        "Jira & Agile",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Python",
+        "JavaScript",
+        "C#",
+        "SQL",
+        "Shell scripting",
+        ".NET",
+        "SQL Server",
+        "AWS",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 30
+      }
+    },
+    {
+      "id": "gh-8729687002",
+      "title": "Cloud Computing Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8729687002?gh_jid=8729687002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "2b77c45ed16b6115805c292291cc051fcd7cd3d5d0ca5c2b7ec885d4b5a5c5ba",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Kubernetes",
+        "EKS",
+        "AWS",
+        "Elastic Container Service",
+        "Terraform",
+        "Python",
+        "Linux",
+        "CI/CD Pipelines",
+        "Continuous Delivery",
+        "Azure",
+        "GCP",
+        "Jira & Agile"
+      ],
+      "named": [
+        "Python",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Terraform",
+        "CI/CD",
+        "Linux",
+        "Networking",
+        "IAM",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 30,
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-8729686002",
+      "title": "Cloud Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8729686002?gh_jid=8729686002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "a2b6cfc17bae5ae083429cacf23a2725f25f55eae66cc3f4455f74187e96d016",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Terraform",
+        "AWS",
+        "GCP",
+        "Azure",
+        "High Availability & Fault Tolerance",
+        "Python",
+        "Serverless",
+        "Kubernetes",
+        "CI/CD Pipelines",
+        "Jira & Agile"
+      ],
+      "named": [
+        "Python",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Terraform",
+        "CI/CD",
+        "IAM",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "yearsMax": 10
+      }
+    },
+    {
+      "id": "gh-8749944002",
+      "title": "Cloud Security Specialist",
+      "level": "Senior",
+      "location": "India",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8749944002?gh_jid=8749944002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "aae99cc54e1d7bc74ba2ca9fe240e9e1614cc673b0e59fac95342511e5907d1f",
+      "competencies": [
+        "aws",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS",
+        "GCP",
+        "Azure",
+        "Cloud Architecture",
+        "Prisma",
+        "Jira & Agile"
+      ],
+      "named": [
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "IAM",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 30
+      }
+    },
+    {
+      "id": "gh-8932203002",
+      "title": "Compliance Tech Lead",
+      "level": "Lead",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8932203002?gh_jid=8932203002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "ae34fba55d9c9cc19c4c1b2df1cbec3cf59c5f6f72458f365490170476cf1b16",
+      "competencies": [
+        "nodejs",
+        "react",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Node.js",
+        "C#",
+        ".NET",
+        "React",
+        "Angular",
+        "SQL Server",
+        "SQL",
+        "Technical Leadership & Mentorship",
+        "Jira & Agile"
+      ],
+      "named": [
+        "C#",
+        "SQL",
+        "React",
+        "Angular",
+        "Node.js",
+        ".NET",
+        "SQL Server",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 10
+      }
+    },
+    {
+      "id": "gh-8985349002",
+      "title": "Database Support Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8985349002?gh_jid=8985349002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "5130b3b601d33e93d46f9d3d801b669298ccfa493506fc5fb04cc3020742d7dd",
+      "competencies": [
+        "python",
+        "aws",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "SQL",
+        "PostgreSQL",
+        "MongoDB",
+        "AWS",
+        "Python"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Shell scripting",
+        "PostgreSQL",
+        "MongoDB",
+        "AWS",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 7
+      }
+    },
+    {
+      "id": "gh-8864086002",
+      "title": "DevOps Cloud Engineer, Market Intelligence",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "MI - Proprietary Research",
+      "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8864086002?gh_jid=8864086002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "e7e73773cb7e71b84266b62736399584fc23a4652955c83b0f8dfb2f7c6ab017",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Kubernetes",
+        "EKS",
+        "PostgreSQL",
+        "Airflow",
+        "Terraform",
+        "AWS",
+        "Cybersecurity",
+        "Prometheus",
+        "Grafana",
+        "Elasticsearch",
+        "CI/CD Pipelines",
+        "Jenkins",
+        "GitHub Actions",
+        "Helm",
+        "Continuous Delivery"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Shell scripting",
+        "PostgreSQL",
+        "Elasticsearch",
+        "Airflow",
+        "AWS",
+        "Kubernetes",
+        "Terraform",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "Linux",
+        "Prometheus",
+        "Grafana",
+        "IAM",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 30,
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-8985352002",
+      "title": "Engineer II",
+      "level": "Mid-Level",
+      "location": "India",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8985352002?gh_jid=8985352002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "e20207c6198553482c9a4548781cd06ff3bd52cdf197afd40712c2f61aedfaab",
+      "competencies": [
+        "aws",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "Networking Protocols",
+        "Azure",
+        "AWS",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Shell scripting",
+        "AWS",
+        "Azure",
+        "Networking",
+        "Operating systems",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 30
+      }
+    },
+    {
+      "id": "gh-8932970002",
+      "title": "Identity Security Engineer",
+      "level": "Senior",
+      "location": "India",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8932970002?gh_jid=8932970002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "d64b5cfee3cf1986c8502cda82dbff528d5f680018e71f5cfa5cf9efdc9e5000",
+      "competencies": [
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "OAuth2 & JWT",
+        "Cybersecurity",
+        "Jira & Agile"
+      ],
+      "named": [
+        "Security testing",
+        "SIEM",
+        "IAM",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 30
+      }
+    },
+    {
+      "id": "gh-8236937002",
+      "title": "It Operations Engineer, Application Support",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8236937002?gh_jid=8236937002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "a46ab2a6dbc4c286cc113c9c170556f617a27085af34cb643ffc706b12979b2b",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Linux"
+      ],
+      "named": [
+        "Linux",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 7
+      }
+    },
+    {
+      "id": "gh-8244769002",
+      "title": "IT Operations Engineer, Application Support",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8244769002?gh_jid=8244769002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "5b92ce5f71a80fa8cde6939bbb48260bcec52e81de8f08bb625f6b1ebe34171b",
+      "competencies": [
+        "java",
+        "python",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        ".NET",
+        "Java",
+        "C#",
+        "SQL"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "C#",
+        "SQL",
+        "Shell scripting",
+        ".NET",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 30,
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-8881651002",
+      "title": "Linux Support Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8881651002?gh_jid=8881651002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "50e16035c39813df7745087688dd6d90f956c0453dd6d681593d1006383a1847",
+      "competencies": [
+        "python",
+        "aws",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Linux",
+        "Ansible",
+        "Git",
+        "Shell Scripting",
+        "Python",
+        "Networking Protocols",
+        "AWS",
+        "Azure",
+        "Jira & Agile",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Python",
+        "Shell scripting",
+        "AWS",
+        "Azure",
+        "Ansible",
+        "Git",
+        "Linux",
+        "Networking",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 7
+      }
+    },
+    {
+      "id": "gh-8487494002",
+      "title": "Machine Learning Engineer, GenAI Technology",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8487494002?gh_jid=8487494002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "42a94307ba668bb3196c4a4316bfc7894023ff4f2851f00300f52b9cf14414b7",
+      "competencies": [
+        "java",
+        "python",
+        "aws",
+        "kubernetes",
+        "ml",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Generative AI",
+        "System Design",
+        "Site Reliability Engineering",
+        "Python",
+        "Java",
+        "C++",
+        "Distributed Systems",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Docker",
+        "Kubernetes",
+        "CI/CD Pipelines",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "C++",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "CI/CD",
+        "Distributed systems",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 14,
+        "degree": "Bachelor’s or Master’s degree"
+      }
+    },
+    {
+      "id": "gh-8100112002",
+      "title": "Network Security Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8100112002?gh_jid=8100112002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "a34cc6e1b5777a9029ee02b43a1fdbbc42e29b72fe17b1b13beae081ad5543df",
+      "competencies": [
+        "aws",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Prisma",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Web Security & OWASP",
+        "Security Compliance"
+      ],
+      "named": [
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Security testing",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "yearsMax": 7
+      }
+    },
+    {
+      "id": "gh-8541455002",
+      "title": "Observability Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8541455002?gh_jid=8541455002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "86d3bcccf95cb2f725ea4c31ddcb194c7d7f0342ebf11ba9043f7eb4032205c4",
+      "competencies": [
+        "python",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Scalable Logging & Monitoring",
+        "Python",
+        "Distributed Systems",
+        "High Availability & Fault Tolerance",
+        "Operating Systems",
+        "Jira & Agile",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Python",
+        "Datadog",
+        "Distributed systems",
+        "Operating systems",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "yearsMax": 17
+      }
+    },
+    {
+      "id": "gh-8551296002",
+      "title": "QA Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8551296002?gh_jid=8551296002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "83a5c9c2c1bdbd5e2810e3e273cc3023d244d933d69a8e7c1d654f7d1a1dfce7",
+      "competencies": [
+        "java",
+        "python",
+        "typescript",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Integration Testing",
+        "Distributed Systems",
+        "SQL",
+        "Kafka",
+        "Java",
+        "JavaScript",
+        "C#",
+        "Python"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "C#",
+        "SQL",
+        "Kafka",
+        "Test automation",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 5
+      }
+    },
+    {
+      "id": "gh-8929684002",
+      "title": "Quantitative Developer, Risk Technology",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8929684002?gh_jid=8929684002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "f2d22218568e734742152b61fefc9a1fd995fedcd34d637203d6ecce250abcf5",
+      "competencies": [
+        "python",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Python",
+        "R",
+        "SQL",
+        "Algorithms",
+        "Data Structures",
+        "Jira & Agile",
+        "Computer Science Fundamentals"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "System design",
+        "Data structures and algorithms",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 5
+      }
+    },
+    {
+      "id": "gh-8239406002",
+      "title": "Reference Data Engineer",
+      "level": "Mid-Level",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Cubist/P72 Data Services",
+      "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8239406002?gh_jid=8239406002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "87b3163633f7e0d4ab2987bed3f6c38563bbe3c527cb386c6fb50cc59a012497",
+      "competencies": [
+        "python",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        ".NET",
+        "Python",
+        "CI/CD Pipelines",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Python",
+        ".NET",
+        "Statistics",
+        "CI/CD"
+      ],
+      "facts": {
+        "yearsMin": 3
+      }
+    },
+    {
+      "id": "gh-8555513002",
+      "title": "SDLC Engineer",
+      "level": "Senior",
+      "location": "India",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8555513002?gh_jid=8555513002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "7b71b0edd558ae7514a9db1396635e67984793cde41849afad337832b6c19d01",
+      "competencies": [
+        "python",
+        "kubernetes",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "CI/CD Pipelines",
+        "GitHub Actions",
+        "Jenkins",
+        "DevSecOps",
+        "Vulnerability Scanning",
+        "Ansible",
+        "Release Management",
+        "Terraform",
+        "Docker",
+        "Kubernetes",
+        "Python",
+        "Shell Scripting",
+        "Jira & Agile"
+      ],
+      "named": [
+        "Python",
+        "Shell scripting",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "Ansible",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "Test automation",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 5
+      }
+    },
+    {
+      "id": "gh-8746699002",
+      "title": "Service Desk Engineer, Technology",
+      "level": "Mid-Level",
+      "location": "India",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8746699002?gh_jid=8746699002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "0856dbac6d307113758a5150db0f7b74528327f537d34f67b1421f8110f29e28",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Root Cause Analysis & Debugging",
+        "Jira"
+      ],
+      "named": [
+        "ServiceNow",
+        "Jira",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 3
+      }
+    },
+    {
+      "id": "gh-8525045002",
+      "title": "Site Reliability Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8525045002?gh_jid=8525045002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "6aab31dbc3562f50f4d52afddc369c31eb853a2cb0ce1ea3bcfb901fc37b99b3",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Site Reliability Engineering",
+        "Python",
+        "C#",
+        "Linux",
+        "Operating Systems",
+        "AWS",
+        "Terraform",
+        "Ansible",
+        "Docker",
+        "Kubernetes",
+        "EKS",
+        "Elastic Container Service"
+      ],
+      "named": [
+        "Python",
+        "C#",
+        "Shell scripting",
+        "AWS",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "Ansible",
+        "Linux",
+        "Operating systems",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 7,
+        "yearsMax": 10
+      }
+    },
+    {
+      "id": "gh-8985348002",
+      "title": "Software Engineer, BPA",
+      "level": "Mid-Level",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8985348002?gh_jid=8985348002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "7ea457f76f3b4a57a624d5d57e789095a35ae9f00bf3c7e1f3ce32a73f1f9cf4",
+      "competencies": [
+        "python",
+        "ml",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "Machine Learning",
+        "High Availability & Fault Tolerance",
+        "SQL",
+        "Scalable Logging & Monitoring",
+        "SQL Server",
+        "Snowflake",
+        "CI/CD Pipelines",
+        "Jira & Agile",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Shell scripting",
+        "SQL Server",
+        "Snowflake",
+        "Databricks",
+        "Machine learning",
+        "CI/CD",
+        "Datadog",
+        "REST APIs",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 3
+      }
+    },
+    {
+      "id": "gh-8389781002",
+      "title": "Software Engineer, Bpm",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8389781002?gh_jid=8389781002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "fe656415537bf4fd1fa5b7f71a5b1b89e760f204bef642e0e708a1f04f3f0d1b",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 6
+      }
+    },
+    {
+      "id": "gh-8783744002",
+      "title": "Software Engineer, Corporate Systems Technology",
+      "level": "Mid-Level",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8783744002?gh_jid=8783744002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "48c0af311ce7dcd8fd5271e02938f248c81341e9db78cdc8d351e24ec2baa8e4",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "CI/CD Pipelines",
+        "System Design",
+        "Python",
+        "Java",
+        "Go",
+        ".NET",
+        "Data Modeling",
+        "Continuous Delivery",
+        "Distributed Systems",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Go",
+        ".NET",
+        "CI/CD",
+        "Distributed systems",
+        "Test automation",
+        "Salesforce",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 4
+      }
+    },
+    {
+      "id": "gh-8864085002",
+      "title": "Software Engineer - Data & AI",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "MI - Proprietary Research",
+      "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8864085002?gh_jid=8864085002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "b486551df2f4821574ebfc758faa091c6566cf247e1fb70ad226e7c0c8a1c35b",
+      "competencies": [
+        "python",
+        "aws",
+        "ml",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "ETL Pipelines",
+        "Statistical Analysis & A/B Testing",
+        "Distributed Systems",
+        "Performance & Load Testing",
+        "Python",
+        "System Design",
+        "AWS",
+        "GCP",
+        "Azure",
+        "Airflow",
+        "LangChain",
+        "Generative AI",
+        "NoSQL Architecture"
+      ],
+      "named": [
+        "Python",
+        "Spark",
+        "Airflow",
+        "ETL / data pipelines",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Distributed systems",
+        "System design"
+      ],
+      "facts": {
+        "yearsMin": 5
+      }
+    },
+    {
+      "id": "gh-8568266002",
+      "title": "Software Engineer, Risk Technology",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8568266002?gh_jid=8568266002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "a5983dac578bce8582d60705aa1c10075f84ff04e097be2f868a6160b9e3525d",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "Algorithms",
+        "Data Structures",
+        "Computer Science Fundamentals"
+      ],
+      "named": [
+        "Python",
+        "Data structures and algorithms",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-8576953002",
+      "title": "Software Engineer, Treasury Technology",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8576953002?gh_jid=8576953002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "e4dfa790a006b364149291dbe930aca4f6626768ef05a21e04f83d6f84e45d30",
+      "competencies": [
+        "kubernetes",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Jenkins",
+        "Object-Oriented Programming",
+        "C#",
+        ".NET",
+        "SQL Server",
+        "Unit Testing",
+        "Distributed Systems",
+        "Microservices",
+        "Docker",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "C#",
+        "SQL",
+        ".NET",
+        "SQL Server",
+        "Docker",
+        "Jenkins",
+        "Git",
+        "Microservices",
+        "Distributed systems",
+        "Object-oriented programming",
+        "Test automation",
+        "Unit testing",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 30
+      }
+    },
+    {
+      "id": "gh-8932971002",
+      "title": "System Engineer, Endpoint Engineering - Windows Desktop SCCM Intune",
+      "level": "Senior",
+      "location": "India",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8932971002?gh_jid=8932971002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "2b5f391e3f4756a478b4c8f2f4c7b96cd2b4a4fc00617dc1402f506e552c3816",
+      "competencies": [
+        "python",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "OAuth2 & JWT",
+        "Python",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Python",
+        "Shell scripting",
+        "Operating systems",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 30
+      }
+    },
+    {
+      "id": "gh-8099477002",
+      "title": "System Engineer, Linux Technology",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8099477002?gh_jid=8099477002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "9f46bff82ff357bae8b57b02bafcaea275a452bfcdc52c3c7ff2909113940e50",
+      "competencies": [
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Linux",
+        "Shell Scripting",
+        "Networking Protocols",
+        "Grafana",
+        "Prometheus",
+        "Scalable Logging & Monitoring",
+        "Jira & Agile"
+      ],
+      "named": [
+        "Shell scripting",
+        "Linux",
+        "Prometheus",
+        "Grafana",
+        "Datadog",
+        "Networking",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 5
+      }
+    },
+    {
+      "id": "gh-8488736002",
+      "title": "Systems Engineer, Mobility, Endpoint Engineering",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8488736002?gh_jid=8488736002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "c375ecb4156ffea35f18133f0d3f2b7662dd00f1db580588c437c37e93654041",
+      "competencies": [
+        "aws",
+        "swift",
+        "kotlin",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "iOS Development",
+        "Android Development",
+        "Azure",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Shell scripting",
+        "Android",
+        "iOS",
+        "Azure",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 30
+      }
+    },
+    {
+      "id": "gh-8749943002",
+      "title": "Vulnerability Management Engineer, Technology",
+      "level": "Senior",
+      "location": "India",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8749943002?gh_jid=8749943002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "96d071f497d15b2edd0a844a0a12ba60c21c160b09589ed6b6496739ae2fa33d",
+      "competencies": [
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity",
+        "Jira & Agile"
+      ],
+      "named": [
+        "Security testing",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 30
+      }
+    }
+  ]
+}

@@ -54,7 +54,7 @@ const TOOLS = [
   { label: 'TalentLens', to: '/demo' },
   { label: 'Build Briefs', to: '/tools/build-briefs' },
   { label: 'Opportunities', to: '/tools/credential-engine' },
-  { label: 'Career Path', to: '/tools/career-path' },
+  { label: 'Careers', to: '/tools/career-path' },
 ].filter((t) => heldToolAt(t.to) === null);
 
 const sectionPath = (id: WorkspaceSectionId) => (id === 'overview' ? '/my-space' : `/my-space/${id}`);

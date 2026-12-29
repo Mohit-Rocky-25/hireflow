@@ -1,0 +1,273 @@
+{
+  "companyId": "showpad",
+  "companyName": "Showpad",
+  "ats": "greenhouse",
+  "slug": "showpad",
+  "tier": "MNC",
+  "sector": "Sales Software",
+  "headquarters": "Ghent, Belgium",
+  "website": "https://www.showpad.com",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 5,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-8319730",
+      "title": "AI Engineer - GTM",
+      "level": "Unspecified",
+      "location": "Pune",
+      "workplaceType": "unspecified",
+      "department": "Marketing",
+      "sourceUrl": "https://job-boards.greenhouse.io/showpad/jobs/8319730",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "13c5ed391caa60117ad62c2ea222822541b67d73e6a80d5f1d07b39b90248bb6",
+      "competencies": [
+        "python",
+        "typescript",
+        "aws",
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS",
+        "Serverless",
+        "API Gateway",
+        "Scalable Logging & Monitoring",
+        "Python",
+        "TypeScript",
+        "Generative AI",
+        "REST APIs",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Data Warehousing"
+      ],
+      "named": [
+        "Python",
+        "TypeScript",
+        "Generative AI / LLMs",
+        "AWS",
+        "REST APIs",
+        "IAM",
+        "Salesforce"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8245399",
+      "title": "Junior Web Developer",
+      "level": "Entry / Fresher",
+      "location": "Pune",
+      "workplaceType": "unspecified",
+      "department": "Marketing",
+      "sourceUrl": "https://job-boards.greenhouse.io/showpad/jobs/8245399",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "3119f8763a62012cf0ebf6a60af86cec84826394c5cf10e1be71064fb83ceacd",
+      "competencies": [
+        "react",
+        "typescript",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Next.js",
+        "React",
+        "JavaScript",
+        "TypeScript",
+        "HTML5",
+        "CSS3",
+        "Tailwind CSS",
+        "Git",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Web Performance Optimization",
+        "Web Accessibility"
+      ],
+      "named": [
+        "JavaScript",
+        "TypeScript",
+        "HTML / CSS",
+        "React",
+        "Next.js",
+        "Git"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "yearsMax": 4
+      }
+    },
+    {
+      "id": "gh-8245394",
+      "title": "Lead Web Developer",
+      "level": "Lead",
+      "location": "Pune",
+      "workplaceType": "unspecified",
+      "department": "Marketing",
+      "sourceUrl": "https://job-boards.greenhouse.io/showpad/jobs/8245394",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "3e729123a2b25a8f453124b3be19486278281edae36863ced3a10290f423f4fb",
+      "competencies": [
+        "react",
+        "typescript",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Search Engine Optimization",
+        "Next.js",
+        "React",
+        "HTML5",
+        "CSS3",
+        "Tailwind CSS",
+        "JavaScript"
+      ],
+      "named": [
+        "JavaScript",
+        "HTML / CSS",
+        "React",
+        "Next.js",
+        "Git"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8387598",
+      "title": "Principal Software Engineer",
+      "level": "Principal",
+      "location": "Pune",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/showpad/jobs/8387598",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "adb30cfe3e2e22dfcb9a3c584cd7c30c5f161eeebb5e1932ed67372d33eb0284",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Generative AI",
+        "Distributed Systems",
+        "System Design",
+        "Microservices",
+        "ETL Pipelines",
+        "CI/CD Pipelines",
+        "Distributed Tracing",
+        "NoSQL Architecture",
+        "Machine Learning",
+        "Python",
+        "Java",
+        "Go",
+        "Data Structures & Algorithms",
+        "AWS",
+        "Azure"
+      ],
+      "preferredSkills": [
+        "Neo4j",
+        "Elasticsearch",
+        "Vector Search & Embeddings",
+        "LangChain",
+        "LlamaIndex",
+        "Terraform",
+        "Kafka",
+        "Redis",
+        "PostgreSQL",
+        "High Availability & Fault Tolerance"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Go",
+        "SQL",
+        "PostgreSQL",
+        "Redis",
+        "Elasticsearch",
+        "Kafka",
+        "ETL / data pipelines",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "CI/CD",
+        "Microservices",
+        "Distributed systems",
+        "System design",
+        "Data structures and algorithms",
+        "Test automation"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "yearsMax": 15
+      }
+    },
+    {
+      "id": "gh-8273477",
+      "title": "Staff Engineer",
+      "level": "Staff",
+      "location": "Pune",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/showpad/jobs/8273477",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "b85ad1bc624ed051b5049def80f2d9ec6071fc9b463f348dcc3afe6a9590e2cd",
+      "competencies": [
+        "python",
+        "nodejs",
+        "react",
+        "typescript",
+        "aws",
+        "databases",
+        "devops",
+        "kotlin",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Angular",
+        "TypeScript",
+        "ETL Pipelines",
+        "Object-Oriented Design",
+        "AWS",
+        "Terraform",
+        "PostgreSQL",
+        "REST APIs"
+      ],
+      "preferredSkills": [
+        "Design Systems",
+        "Node.js",
+        "Python",
+        "Kotlin",
+        "PHP",
+        "GraphQL",
+        "Kafka"
+      ],
+      "named": [
+        "Python",
+        "TypeScript",
+        "Kotlin",
+        "PHP",
+        "Angular",
+        "Node.js",
+        "PostgreSQL",
+        "Kafka",
+        "ETL / data pipelines",
+        "AWS",
+        "Terraform",
+        "GraphQL"
+      ],
+      "facts": {}
+    }
+  ]
+}

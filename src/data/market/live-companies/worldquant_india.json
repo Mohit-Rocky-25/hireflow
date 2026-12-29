@@ -7,7 +7,7 @@
   "sector": "Quantitative Investment Management & Alpha Research",
   "headquarters": "Mumbai, Maharashtra",
   "website": "",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
   "liveRoleCount": 1,
   "status": "verified",
   "confidence": "high",
@@ -24,7 +24,6 @@
       "contentHash": "f971ac5e9d8116401cd578025b8a7b417909895eeac9bed8771ba556ba76da00",
       "competencies": [
         "python",
-        "kubernetes",
         "devops",
         "concurrency",
         "systemdesign"
@@ -39,9 +38,17 @@
         "Distributed Systems",
         "ETL Pipelines",
         "CI/CD Pipelines",
-        "Prometheus",
-        "Docker",
-        "Computer Science Fundamentals",
+        "Jira"
+      ],
+      "named": [
+        "Python",
+        "C++",
+        "Go",
+        "ETL / data pipelines",
+        "CI/CD",
+        "Git",
+        "Linux",
+        "Distributed systems",
         "Jira"
       ],
       "facts": {

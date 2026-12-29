@@ -7,13 +7,13 @@ const read = (p: string) => fs.readFileSync(p, 'utf8');
 // The campus programs and action plan were removed on 23 Dec 2026 (owner decision): none of their
 // figures was ever confirmed on an official page. The two calculators stayed.
 describe('the calculators are reachable and the campus programs are gone', () => {
-  it('the tool hub, the menu, Career Path and the sitemap lead to the calculators', () => {
+  it('the tool hub, the menu, the Career pages and the sitemap lead to the calculators', () => {
     const hub = read('src/pages/tools/ToolsHubPage.tsx');
     for (const to of ['/tools/offer-calculator', '/tools/cgpa-calculator']) {
       expect(hub).toContain(`link: '${to}'`);
       expect(SITEMAP_ROUTES).toContain(to);
       expect(read('src/components/common/PublicNavbar.tsx')).toContain(`to: '${to}'`);
-      expect(read('src/pages/tools/career-path/CareerPathHub.tsx')).toContain(`to: '${to}'`);
+      expect(read('src/pages/tools/careers/CareerHome.tsx')).toContain(`to: '${to}'`);
     }
   });
 

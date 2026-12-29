@@ -7,7 +7,7 @@
   "sector": "Data Protection",
   "headquarters": "Tinton Falls, USA",
   "website": "https://www.commvault.com",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
   "liveRoleCount": 3,
   "standalone": true,
   "status": "verified",
@@ -27,18 +27,22 @@
         "aws",
         "ml",
         "databases",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
         "SQL",
-        "Ansible",
-        "Grafana",
         "Azure"
       ],
       "preferredSkills": [
         "Machine Learning",
         "Git"
+      ],
+      "named": [
+        "SQL",
+        "Machine learning",
+        "Azure",
+        "Git",
+        "Salesforce"
       ],
       "facts": {
         "yearsMin": 1,
@@ -67,8 +71,6 @@
         "Generative AI",
         "MLOps",
         "CI/CD Pipelines",
-        "Prometheus",
-        "Ansible",
         "SQL",
         "Data Warehousing",
         "ETL Pipelines",
@@ -77,6 +79,17 @@
       "preferredSkills": [
         "Azure",
         "GitHub Actions"
+      ],
+      "named": [
+        "SQL",
+        "Databricks",
+        "ETL / data pipelines",
+        "Power BI",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Azure",
+        "CI/CD",
+        "Git"
       ],
       "facts": {
         "yearsMin": 10,
@@ -102,9 +115,7 @@
       "requiredSkills": [
         "Azure",
         "CI/CD Pipelines",
-        "Prometheus",
         "ETL Pipelines",
-        "Grafana",
         "Site Reliability Engineering",
         "Terraform",
         "GitHub Actions",
@@ -115,6 +126,16 @@
       "preferredSkills": [
         "MLOps",
         "Cloud Cost Optimization"
+      ],
+      "named": [
+        "Python",
+        "Shell scripting",
+        "Databricks",
+        "ETL / data pipelines",
+        "Azure",
+        "Terraform",
+        "CI/CD",
+        "Git"
       ],
       "facts": {
         "yearsMin": 8,

@@ -1,6 +1,6 @@
 // "All tools" on phones: the whole app in one list.
 import React from 'react';
-import { ArrowLeftRight, Award, Building2, Calculator, ChartNoAxesColumnIncreasing, FileCheck2, GraduationCap, Hammer, Route as RouteIcon } from 'lucide-react';
+import { Award, Building2, Calculator, ChartNoAxesColumnIncreasing, FileCheck2, GraduationCap, Hammer, Route as RouteIcon } from 'lucide-react';
 import { PLATFORM_DATA_META, formatCount } from '../../../data/meta';
 import { TOOLS_HELD } from '../../../config/heldTools';
 import { PhoneHead } from '../PhoneHead';
@@ -20,9 +20,9 @@ export function ToolsScreen() {
             <Row to="/demo" icon={Building2} title="See where you fit" sub={`${formatCount(C.totalRoles)} roles at ${C.totalPlatformListings} employers`} />
           </>
         )}
-        <Row to="/tools/career-path/dream-job-roadmap" icon={RouteIcon} title="Dream job roadmap" sub="The steps from here to there" />
-        <Row to="/tools/career-path/company-levels" icon={ChartNoAxesColumnIncreasing} title="Levels and pay" sub="Company by company, in INR" />
-        <Row to="/tools/career-path/switch-paths" icon={ArrowLeftRight} title="Switch roles" sub="What carries over and what to add" />
+        <Row to="/tools/career-path/freshers" icon={RouteIcon} title="Fresher jobs" sub="Open now, with campus programmes" />
+        <Row to="/tools/career-path/companies" icon={Building2} title="Companies hiring" sub="Open jobs, skills asked and careers pages" />
+        <Row to="/tools/career-path/roles" icon={ChartNoAxesColumnIncreasing} title="Roles" sub="What each step asks for, and how to switch" />
         <Row to="/tools/cgpa-calculator" icon={GraduationCap} title="CGPA calculator" sub="What you need to average from here" />
         <Row to="/tools/offer-calculator" icon={Calculator} title="Offer calculator" sub="Take-home pay from any CTC" />
         <Row to="/tools/build-briefs" icon={Hammer} title="Projects to build" sub={`${K.buildBriefs} projects that prove a skill`} />

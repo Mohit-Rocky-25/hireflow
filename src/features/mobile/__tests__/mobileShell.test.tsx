@@ -18,7 +18,7 @@ describe('phone app: which tab a page belongs to', () => {
     expect(tabFor('/')).toBe('home');
     expect(tabFor('/tools/resume-checker')).toBe('check');
     expect(tabFor('/demo/company/tcs')).toBe('companies');
-    expect(tabFor('/tools/career-path/role-ladders')).toBe('career');
+    expect(tabFor('/tools/career-path/roles')).toBe('career');
     expect(tabFor('/tools/build-briefs')).toBe('career');
     expect(tabFor('/tools/offer-calculator')).toBe('career');
     expect(tabFor('/tools/cgpa-calculator')).toBe('career');
@@ -42,7 +42,7 @@ describe('phone app: the back arrow', () => {
       expect(isTabRoot(t.href)).toBe(true);
       expect(at(t.href)).not.toContain('aria-label="Go back"');
     }
-    for (const p of ['/demo/company/tcs', '/tools/career-path/role-ladders', '/my-space', '/privacy']) {
+    for (const p of ['/demo/company/tcs', '/tools/career-path/roles', '/my-space', '/privacy']) {
       expect(isTabRoot(p)).toBe(false);
       expect(at(p)).toContain('aria-label="Go back"');
     }
@@ -51,7 +51,7 @@ describe('phone app: the back arrow', () => {
   it('goes one level up when a page was opened directly', () => {
     expect(upFrom('/demo/company/tcs', '')).toBe('/demo');
     expect(upFrom('/demo/company/tcs', '?view=analysis')).toBe('/demo/company/tcs');
-    expect(upFrom('/tools/career-path/role-ladders', '')).toBe('/tools/career-path');
+    expect(upFrom('/tools/career-path/roles', '')).toBe('/tools/career-path');
     expect(upFrom('/tools/offer-calculator', '')).toBe('/tools/career-path');
     expect(upFrom('/tools/offer-calculator/rules', '')).toBe('/tools/offer-calculator');
     expect(upFrom('/my-space/scans', '')).toBe('/my-space');

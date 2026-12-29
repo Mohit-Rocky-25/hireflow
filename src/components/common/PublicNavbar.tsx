@@ -23,7 +23,7 @@ const TOOL_MENU = [
   ...(TOOLS_HELD ? [] : ROASTER_AND_LENS),
   { to: '/tools/build-briefs', name: 'Build Briefs', note: `${K.buildBriefs} projects that close a gap` },
   { to: '/tools/credential-engine', name: 'Opportunities', note: `${K.opportunities} courses and programs` },
-  { to: '/tools/career-path', name: 'Career Path', note: 'Levels, pay and a roadmap' },
+  { to: '/tools/career-path', name: 'Careers', note: 'Who is hiring and what they ask for' },
   { to: '/tools/offer-calculator', name: 'Offer calculator', note: 'Take-home pay from any CTC' },
   { to: '/tools/cgpa-calculator', name: 'CGPA calculator', note: 'What you need to average from here' },
   { to: '/my-space', name: 'My Space', note: 'Your scans, library and plan' },
@@ -217,7 +217,7 @@ export function PublicNavbar() {
           ...(TOOLS_HELD ? [] : [['/tools/resume-checker', 'ATS Roaster'], ['/demo', 'TalentLens']]),
           ['/tools/build-briefs', 'Build Briefs'],
           ...(TOOLS_HELD ? [['/tools/credential-engine', 'Opportunities']] : []),
-          ['/tools/career-path', 'Career Path'],
+          ['/tools/career-path', 'Careers'],
         ].map(([to, label]) => {
           const active = location.pathname.startsWith(to);
           return (

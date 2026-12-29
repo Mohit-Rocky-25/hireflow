@@ -7,7 +7,7 @@
   "sector": "Gaming",
   "headquarters": "Saint-Mandé, France",
   "website": "https://www.ubisoft.com",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
   "liveRoleCount": 1,
   "standalone": true,
   "status": "verified",
@@ -25,7 +25,6 @@
       "contentHash": "bdcea53760130b107ec2eec7c4642431926bd9462e488f45247dd149a814c32a",
       "competencies": [
         "python",
-        "kubernetes",
         "ml",
         "devops",
         "concurrency",
@@ -43,11 +42,21 @@
         "Technical Leadership & Mentorship"
       ],
       "preferredSkills": [
-        "Natural Language Processing",
         "Computer Vision",
         "Distributed Systems",
-        "Docker",
         "CI/CD Pipelines"
+      ],
+      "named": [
+        "Python",
+        "C++",
+        "C#",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Computer vision",
+        "CI/CD",
+        "Distributed systems",
+        "System design",
+        "Test automation"
       ],
       "facts": {
         "yearsMin": 12,

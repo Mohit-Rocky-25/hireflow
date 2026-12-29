@@ -7,7 +7,7 @@
   "sector": "Networking",
   "headquarters": "Santa Clara, USA",
   "website": "https://www.arista.com",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
   "liveRoleCount": 21,
   "standalone": true,
   "status": "verified",
@@ -25,7 +25,6 @@
       "contentHash": "c28efe6b01d7591bfb3984e858c812a305be5d85812589a763fd1e0f63533d3e",
       "competencies": [
         "typescript",
-        "devops",
         "security",
         "systemdesign"
       ],
@@ -33,11 +32,17 @@
         "Site Reliability Engineering",
         "OAuth2 & JWT",
         "JavaScript",
-        "Grafana",
         "Cross-Functional Collaboration",
         "Root Cause Analysis & Debugging"
       ],
       "preferredSkills": [
+        "Jira"
+      ],
+      "named": [
+        "JavaScript",
+        "Excel",
+        "Test automation",
+        "Salesforce",
         "Jira"
       ],
       "facts": {
@@ -65,6 +70,14 @@
         "System Design",
         "Technical Leadership & Mentorship"
       ],
+      "named": [
+        "Python",
+        "Shell scripting",
+        "Verilog / SystemVerilog",
+        "System design",
+        "Networking",
+        "Test automation"
+      ],
       "facts": {
         "employment": "Full-time"
       }
@@ -86,6 +99,9 @@
       "requiredSkills": [
         "Linux Kernel & Systems Programming"
       ],
+      "named": [
+        "Test automation"
+      ],
       "facts": {
         "employment": "Full-time"
       }
@@ -103,7 +119,6 @@
       "competencies": [
         "python",
         "aws",
-        "security",
         "systemdesign"
       ],
       "requiredSkills": [
@@ -112,10 +127,18 @@
         "Integration Testing",
         "Networking Protocols",
         "Data Encryption & SSL/TLS",
-        "OAuth2 & JWT",
         "Azure",
         "Python",
         "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Python",
+        "Go",
+        "Azure",
+        "Linux",
+        "Networking",
+        "Test automation",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 5,
@@ -145,8 +168,17 @@
         "C++",
         "Python",
         "Distributed Systems",
-        "Computer Science Fundamentals",
         "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Python",
+        "C++",
+        "C",
+        "Linux",
+        "Distributed systems",
+        "Networking",
+        "Operating systems",
+        "Test automation"
       ],
       "facts": {
         "yearsMin": 5,
@@ -191,6 +223,27 @@
         "System Design",
         "Python"
       ],
+      "named": [
+        "Python",
+        "Go",
+        "SQL",
+        "Shell scripting",
+        "PostgreSQL",
+        "Elasticsearch",
+        "Kafka",
+        "Hadoop",
+        "Machine learning",
+        "TensorFlow",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "CI/CD",
+        "Git",
+        "Linux",
+        "Prometheus",
+        "Grafana",
+        "Test automation"
+      ],
       "facts": {
         "yearsMin": 5,
         "degree": "Bachelor’s degree",
@@ -216,6 +269,12 @@
         "System Design",
         "C++"
       ],
+      "named": [
+        "C++",
+        "C",
+        "Data structures and algorithms",
+        "Test automation"
+      ],
       "facts": {
         "employment": "Full-time"
       }
@@ -239,6 +298,12 @@
         "Linux",
         "System Design",
         "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Linux",
+        "Networking",
+        "Test automation",
+        "Agile / Scrum"
       ],
       "facts": {
         "degree": "Bachelor’s or Master’s degree",
@@ -267,8 +332,15 @@
         "Python",
         "Linux",
         "Distributed Systems",
-        "Computer Science Fundamentals",
         "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Python",
+        "C++",
+        "C",
+        "Linux",
+        "Distributed systems",
+        "Test automation"
       ],
       "facts": {
         "yearsMin": 4,
@@ -309,6 +381,24 @@
         "CI/CD Pipelines",
         "GitLab CI"
       ],
+      "named": [
+        "Python",
+        "Go",
+        "SQL",
+        "Shell scripting",
+        "MySQL",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "Ansible",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "Linux",
+        "Prometheus",
+        "Grafana",
+        "Test automation"
+      ],
       "facts": {
         "yearsMin": 5,
         "degree": "Bachelor’s degree",
@@ -338,8 +428,16 @@
         "Git",
         "C++",
         "Networking Protocols",
-        "Technical Leadership & Mentorship",
-        "Computer Science Fundamentals"
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Python",
+        "C++",
+        "C",
+        "Shell scripting",
+        "Linux",
+        "Networking",
+        "Test automation"
       ],
       "facts": {
         "yearsMin": 5,
@@ -368,6 +466,13 @@
         "Data Encryption & SSL/TLS",
         "Computer Science Fundamentals"
       ],
+      "named": [
+        "C++",
+        "C",
+        "Linux",
+        "Operating systems",
+        "Test automation"
+      ],
       "facts": {
         "employment": "Full-time"
       }
@@ -392,6 +497,13 @@
         "Operating Systems",
         "Data Encryption & SSL/TLS",
         "Computer Science Fundamentals"
+      ],
+      "named": [
+        "C++",
+        "C",
+        "Linux",
+        "Operating systems",
+        "Test automation"
       ],
       "facts": {
         "employment": "Full-time"
@@ -418,6 +530,13 @@
         "Data Encryption & SSL/TLS",
         "Computer Science Fundamentals"
       ],
+      "named": [
+        "C++",
+        "C",
+        "Linux",
+        "Operating systems",
+        "Test automation"
+      ],
       "facts": {
         "employment": "Full-time"
       }
@@ -442,6 +561,13 @@
         "Operating Systems",
         "Data Encryption & SSL/TLS",
         "Computer Science Fundamentals"
+      ],
+      "named": [
+        "C++",
+        "C",
+        "Linux",
+        "Operating systems",
+        "Test automation"
       ],
       "facts": {
         "employment": "Full-time"
@@ -477,6 +603,19 @@
         "Python",
         "Root Cause Analysis & Debugging"
       ],
+      "named": [
+        "Python",
+        "SQL",
+        "Elasticsearch",
+        "Kafka",
+        "Spark",
+        "Hadoop",
+        "Linux",
+        "Microservices",
+        "Distributed systems",
+        "Networking",
+        "Test automation"
+      ],
       "facts": {
         "yearsMin": 10,
         "yearsMax": 15,
@@ -507,6 +646,15 @@
         "JavaScript",
         "Root Cause Analysis & Debugging"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "C++",
+        "Linux",
+        "Networking",
+        "Test automation"
+      ],
       "facts": {
         "degree": "Master’s degree",
         "employment": "Full-time"
@@ -536,14 +684,28 @@
         "AWS",
         "Terraform",
         "CI/CD Pipelines",
-        "Prometheus",
-        "Grafana",
         "Python",
         "Go",
         "Shell Scripting",
         "C",
         "C++",
         "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Python",
+        "C++",
+        "Go",
+        "C",
+        "Rust",
+        "Scala",
+        "Shell scripting",
+        "AWS",
+        "Terraform",
+        "CI/CD",
+        "Linux",
+        "Networking",
+        "Test automation",
+        "IAM"
       ],
       "facts": {
         "employment": "Full-time"
@@ -567,6 +729,12 @@
         "Algorithms",
         "System Design",
         "C++"
+      ],
+      "named": [
+        "C++",
+        "C",
+        "Data structures and algorithms",
+        "Test automation"
       ],
       "facts": {
         "employment": "Full-time"
@@ -600,6 +768,16 @@
         "Redis",
         "Docker"
       ],
+      "named": [
+        "Python",
+        "C++",
+        "C",
+        "Redis",
+        "Docker",
+        "Microservices",
+        "Data structures and algorithms",
+        "Test automation"
+      ],
       "facts": {
         "yearsMin": 3,
         "yearsMax": 9,
@@ -628,8 +806,17 @@
         "C++",
         "Python",
         "Distributed Systems",
-        "Computer Science Fundamentals",
         "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Python",
+        "C++",
+        "C",
+        "Linux",
+        "Distributed systems",
+        "Networking",
+        "Operating systems",
+        "Test automation"
       ],
       "facts": {
         "yearsMin": 2,

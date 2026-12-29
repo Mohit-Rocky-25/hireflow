@@ -149,13 +149,13 @@ export function CompanyHeaderCard({ company, onChangeCompany }: CompanyHeaderCar
             <span>Opportunities</span>
           </Link>
 
-          {/* Decode offer link */}
+          {/* Open jobs link */}
           <Link
-            to={`/tools/career-path/company-levels?company=${company.id}`}
+            to={`/tools/career-path/companies?q=${encodeURIComponent(company.name)}`}
             className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-black hover:bg-hover-gray border border-charcoal hover:border-volt text-white font-semibold text-xs uppercase tracking-wider transition-colors"
           >
-            <span className="text-volt text-sm font-bold">₹</span>
-            <span>Decode Offer</span>
+            <span className="text-volt text-sm font-bold">→</span>
+            <span>Open jobs</span>
           </Link>
 
           {/* Report an Error Modal */}

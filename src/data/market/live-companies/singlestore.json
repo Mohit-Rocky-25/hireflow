@@ -7,7 +7,7 @@
   "sector": "Databases",
   "headquarters": "San Francisco, USA",
   "website": "https://www.singlestore.com",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
   "liveRoleCount": 5,
   "standalone": true,
   "status": "verified",
@@ -45,6 +45,21 @@
         "Java",
         "ETL Pipelines"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "SQL",
+        "PostgreSQL",
+        "SQL Server",
+        "MongoDB",
+        "Snowflake",
+        "Databricks",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Kubernetes",
+        "Linux",
+        "Distributed systems"
+      ],
       "facts": {}
     },
     {
@@ -74,18 +89,31 @@
         "AWS",
         "GCP",
         "Azure",
-        "Prometheus",
         "Continuous Delivery",
         "GitHub Actions",
         "Helm",
         "Go",
         "Python",
-        "Grafana",
-        "Site Reliability Engineering"
+        "Site Reliability Engineering",
+        "Git",
+        "Networking Protocols"
       ],
       "preferredSkills": [
-        "Cloud Cost Optimization",
-        "Computer Science Fundamentals"
+        "Cloud Cost Optimization"
+      ],
+      "named": [
+        "Python",
+        "Go",
+        "SQL",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Terraform",
+        "CI/CD",
+        "Git",
+        "Linux",
+        "Networking"
       ],
       "facts": {
         "yearsMin": 4,
@@ -109,54 +137,29 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "Feature Engineering",
         "High Availability & Fault Tolerance",
         "Distributed Systems",
         "C++",
         "Python",
         "Shell Scripting",
-        "Root Cause Analysis & Debugging",
-        "Computer Science Fundamentals"
+        "Root Cause Analysis & Debugging"
       ],
       "preferredSkills": [
         "SQL"
+      ],
+      "named": [
+        "Python",
+        "C++",
+        "Go",
+        "C",
+        "SQL",
+        "Shell scripting",
+        "Generative AI / LLMs",
+        "REST APIs",
+        "Distributed systems"
       ],
       "facts": {
         "yearsMin": 5
-      }
-    },
-    {
-      "id": "gh-7866479",
-      "title": "Sr./Principal Software Engineer",
-      "level": "Principal",
-      "location": "United States, Portugal, India",
-      "workplaceType": "unspecified",
-      "department": "Engineering",
-      "sourceUrl": "https://job-boards.greenhouse.io/singlestore/jobs/7866479",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "9d05f4a4d756c177c9a81608ae6713677af964de934823f6d9d8050084293b38",
-      "competencies": [
-        "golang",
-        "react",
-        "kubernetes",
-        "databases",
-        "devops",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Distributed Systems",
-        "Grafana",
-        "System Design",
-        "Go",
-        "Kubernetes"
-      ],
-      "preferredSkills": [
-        "React",
-        "SQL"
-      ],
-      "facts": {
-        "yearsMin": 6
       }
     },
     {
@@ -174,13 +177,11 @@
         "react",
         "kubernetes",
         "databases",
-        "devops",
         "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
         "Distributed Systems",
-        "Grafana",
         "System Design",
         "Go",
         "Kubernetes"
@@ -188,6 +189,54 @@
       "preferredSkills": [
         "React",
         "SQL"
+      ],
+      "named": [
+        "Go",
+        "SQL",
+        "React",
+        "Kubernetes",
+        "Distributed systems",
+        "System design"
+      ],
+      "facts": {
+        "yearsMin": 6
+      }
+    },
+    {
+      "id": "gh-7866479",
+      "title": "Sr./Principal Software Engineer",
+      "level": "Principal",
+      "location": "United States, Portugal, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/singlestore/jobs/7866479",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "9d05f4a4d756c177c9a81608ae6713677af964de934823f6d9d8050084293b38",
+      "competencies": [
+        "golang",
+        "react",
+        "kubernetes",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Distributed Systems",
+        "System Design",
+        "Go",
+        "Kubernetes"
+      ],
+      "preferredSkills": [
+        "React",
+        "SQL"
+      ],
+      "named": [
+        "Go",
+        "SQL",
+        "React",
+        "Kubernetes",
+        "Distributed systems",
+        "System design"
       ],
       "facts": {
         "yearsMin": 6

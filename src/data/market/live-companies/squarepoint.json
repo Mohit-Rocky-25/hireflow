@@ -1,0 +1,402 @@
+{
+  "companyId": "squarepoint",
+  "companyName": "Squarepoint Capital",
+  "ats": "greenhouse",
+  "slug": "squarepointcapital",
+  "tier": "MNC",
+  "sector": "Quantitative Trading",
+  "headquarters": "London, UK",
+  "website": "https://www.squarepoint-capital.com",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 9,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-6069464",
+      "title": "Junior Quant Researcher - ML Alpha Research",
+      "level": "Entry / Fresher",
+      "location": "London, New York, Singapore, Boston, Paris, Zug, Geneva, Hong Kong, Bangalore",
+      "workplaceType": "unspecified",
+      "department": "Investment",
+      "sourceUrl": "https://www.squarepoint-capital.com/open-opportunities?id=6069464&gh_jid=6069464",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "6cbfb2b1f338c50914096445c92f7c4cadc87a4ce3ac553daee8e4de31d68968",
+      "competencies": [
+        "python",
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Natural Language Processing",
+        "Python"
+      ],
+      "named": [
+        "Python",
+        "Machine learning",
+        "NLP",
+        "Statistics"
+      ],
+      "facts": {
+        "degree": "Master’s degree"
+      }
+    },
+    {
+      "id": "gh-6119781",
+      "title": "Platform Compute Specialist",
+      "level": "Unspecified",
+      "location": "Montreal, New York, London, Singapore, Bangalore",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://www.squarepoint-capital.com/open-opportunities?id=6119781&gh_jid=6119781",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "4b4f0bb8519912dc8e66cbb03985672ccf04d2c71816737632d4711f2f703752",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Prometheus",
+        "Ansible",
+        "Grafana",
+        "System Design",
+        "Linux",
+        "Python",
+        "AWS",
+        "GCP",
+        "Azure",
+        "Terraform",
+        "Scalable Logging & Monitoring",
+        "Distributed Tracing",
+        "EKS",
+        "Serverless",
+        "Git"
+      ],
+      "preferredSkills": [
+        "CI/CD Pipelines",
+        "GitLab CI",
+        "Jenkins",
+        "Cloud Architecture",
+        "Docker",
+        "Kubernetes",
+        "Helm"
+      ],
+      "named": [
+        "Python",
+        "Go",
+        "Rust",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "Ansible",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "Linux",
+        "Prometheus",
+        "Grafana",
+        "Datadog",
+        "System design",
+        "Test automation",
+        "IAM",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree"
+      }
+    },
+    {
+      "id": "gh-1433622",
+      "title": "Quant Developer (Python)",
+      "level": "Unspecified",
+      "location": "London, Montreal, Warsaw, Hong Kong, Singapore, Madrid, Houston, Bangalore",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://www.squarepoint-capital.com/open-opportunities?id=1433622&gh_jid=1433622",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "73468c095bc7aefee100d12cd455ea795ffe18060f0d0a031e891e7de542f4b3",
+      "competencies": [
+        "python",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "C++",
+        "Git"
+      ],
+      "preferredSkills": [
+        "CI/CD Pipelines"
+      ],
+      "named": [
+        "Python",
+        "C++",
+        "CI/CD",
+        "Agile / Scrum"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-953511",
+      "title": "Software Developer - Data Pipelines (Python)",
+      "level": "Mid-Level",
+      "location": "London, Montreal, Madrid, Bangalore",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://www.squarepoint-capital.com/open-opportunities?id=953511&gh_jid=953511",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "bdf81402129c30dc732aec073054be4d3a14cab1613e995a274662a08d35e851",
+      "competencies": [
+        "python",
+        "aws",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "ETL Pipelines",
+        "Python",
+        "SQL",
+        "DBMS",
+        "PostgreSQL",
+        "AWS",
+        "Distributed Systems",
+        "C++",
+        "Rust",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Python",
+        "C++",
+        "Rust",
+        "SQL",
+        "PostgreSQL",
+        "ETL / data pipelines",
+        "AWS",
+        "Distributed systems"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-4346989",
+      "title": "Software Developer - Data Products and Services",
+      "level": "Mid-Level",
+      "location": "Montreal, London, Singapore, Bangalore",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://www.squarepoint-capital.com/open-opportunities?id=4346989&gh_jid=4346989",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "ba0d1878722ea0b942bea2f615e2fd78f042b23f8b0835a589380817882d04e7",
+      "competencies": [
+        "python",
+        "react",
+        "typescript",
+        "ml",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Microservices",
+        "Python",
+        "React"
+      ],
+      "preferredSkills": [
+        "Rust",
+        "Distributed Systems",
+        "JavaScript"
+      ],
+      "named": [
+        "Python",
+        "JavaScript",
+        "Rust",
+        "React",
+        "Machine learning",
+        "Microservices",
+        "Distributed systems"
+      ],
+      "facts": {
+        "yearsMin": 4
+      }
+    },
+    {
+      "id": "gh-8092644",
+      "title": "Software Developer - Data Reliability",
+      "level": "Mid-Level",
+      "location": "London, Warsaw, Singapore, Bangalore, Montreal",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://www.squarepoint-capital.com/open-opportunities?id=8092644&gh_jid=8092644",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "7ddb1390b7d5c4ad24f1776649ce09bc008c2660af0b2f04a65231a48d714f13",
+      "competencies": [
+        "python",
+        "aws",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Prometheus",
+        "ETL Pipelines",
+        "Python",
+        "Git",
+        "Linux",
+        "SQL",
+        "PostgreSQL",
+        "Jira"
+      ],
+      "preferredSkills": [
+        "Grafana",
+        "AWS"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "PostgreSQL",
+        "ETL / data pipelines",
+        "AWS",
+        "Google Cloud",
+        "Git",
+        "Linux",
+        "Prometheus",
+        "Grafana",
+        "Jira"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-271708",
+      "title": "Software Developer - Risk Data Pipelines",
+      "level": "Mid-Level",
+      "location": "London, Montreal, Warsaw, Bangalore",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://www.squarepoint-capital.com/open-opportunities?id=271708&gh_jid=271708",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "e069fadf74ecdb9130b27933e940a416e5c149d3e0df0940f6305ac078a56281",
+      "competencies": [
+        "python",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "ETL Pipelines",
+        "Python",
+        "DBMS",
+        "SQL"
+      ],
+      "preferredSkills": [
+        "Pandas"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "ETL / data pipelines",
+        "pandas / NumPy"
+      ],
+      "facts": {
+        "yearsMin": 4
+      }
+    },
+    {
+      "id": "gh-6212106",
+      "title": "Software Developer - Risk Technology",
+      "level": "Unspecified",
+      "location": "Singapore, Montreal, Bangalore",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://www.squarepoint-capital.com/open-opportunities?id=6212106&gh_jid=6212106",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "5b824691612751d687812544452920a8ccf1c97a77e75628d7bd8e536e9ba85f",
+      "competencies": [
+        "python",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "C++",
+        "Linux",
+        "Data Structures",
+        "Algorithms",
+        "Computer Science Fundamentals"
+      ],
+      "preferredSkills": [
+        "Distributed Systems",
+        "Microservices",
+        "Kafka",
+        "Python",
+        "Shell Scripting"
+      ],
+      "named": [
+        "Python",
+        "C++",
+        "Shell scripting",
+        "Kafka",
+        "Linux",
+        "Distributed systems",
+        "Data structures and algorithms"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-6751046",
+      "title": "Technology Integration Specialist",
+      "level": "Senior",
+      "location": "London, Montreal, Bangalore",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://www.squarepoint-capital.com/open-opportunities?id=6751046&gh_jid=6751046",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "7644af7ba33c7bba9262c06d983510dba2ed30449ebd24fb18a4539068e7c34e",
+      "competencies": [
+        "python",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Grafana",
+        "Linux",
+        "Shell Scripting",
+        "Python",
+        "SQL",
+        "PostgreSQL",
+        "MySQL",
+        "SQL Server",
+        "Jira",
+        "Jira & Agile"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Shell scripting",
+        "PostgreSQL",
+        "MySQL",
+        "Tableau",
+        "Linux",
+        "Grafana",
+        "Jira"
+      ],
+      "facts": {
+        "yearsMin": 5
+      }
+    }
+  ]
+}

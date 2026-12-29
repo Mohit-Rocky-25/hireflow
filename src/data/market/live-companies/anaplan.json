@@ -1,0 +1,789 @@
+{
+  "companyId": "anaplan",
+  "companyName": "Anaplan",
+  "ats": "greenhouse",
+  "slug": "anaplan",
+  "tier": "MNC",
+  "sector": "Planning Software",
+  "headquarters": "Miami, USA",
+  "website": "https://www.anaplan.com",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 18,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-8552009002",
+      "title": "Associate Support Analyst",
+      "level": "Entry / Fresher",
+      "location": "Gurugram, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/anaplan/jobs/8552009002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "6227c266b0bb2eba57b8500ff8fdb927aa73f5d7b55f601a0755832beba5ba8a",
+      "competencies": [
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Grafana"
+      ],
+      "named": [
+        "Excel",
+        "Grafana"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-8921005002",
+      "title": "Business Analytics Specialist II",
+      "level": "Mid-Level",
+      "location": "Gurugram, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering Operations",
+      "sourceUrl": "https://job-boards.greenhouse.io/anaplan/jobs/8921005002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "fca65e9cb94485ab960fe5c52609104e8119b0039463e95762240153fae7c777",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Jira",
+        "Jira & Agile",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "REST APIs"
+      ],
+      "named": [
+        "REST APIs",
+        "Jira",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "yearsMax": 5,
+        "degree": "Bachelor’s or Master’s degree"
+      }
+    },
+    {
+      "id": "gh-8893775002",
+      "title": "Engineer II - DBA Engineer",
+      "level": "Mid-Level",
+      "location": "Gurugram",
+      "workplaceType": "unspecified",
+      "department": "Infrastructure Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/anaplan/jobs/8893775002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "d63626fcc26f8f9cc8f9c3f3b56679d84ed2d432b9d940f4ef19b119d7b4366f",
+      "competencies": [
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "MySQL",
+        "PostgreSQL",
+        "SQL Server",
+        "Docker",
+        "Kubernetes",
+        "Git"
+      ],
+      "preferredSkills": [
+        "Azure",
+        "SQL",
+        "AWS",
+        "GCP",
+        "Grafana",
+        "Prometheus",
+        "Terraform",
+        "CI/CD Pipelines",
+        "Jenkins"
+      ],
+      "named": [
+        "SQL",
+        "Shell scripting",
+        "PostgreSQL",
+        "MySQL",
+        "SQL Server",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "Prometheus",
+        "Grafana"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-8926294002",
+      "title": "Engineer II, Infrastructure",
+      "level": "Mid-Level",
+      "location": "Gurugram",
+      "workplaceType": "unspecified",
+      "department": "Infrastructure Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/anaplan/jobs/8926294002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "cbff3d84940bcaff85737a65a6f6b76e08301bb8e33e331aef5019a9e7fcb95d",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cloud Architecture",
+        "AWS",
+        "GCP",
+        "Azure",
+        "Terraform",
+        "Docker",
+        "System Design",
+        "Python",
+        "Shell Scripting",
+        "Git",
+        "Linux",
+        "Operating Systems",
+        "REST APIs"
+      ],
+      "preferredSkills": [
+        "Grafana",
+        "Prometheus",
+        "CI/CD Pipelines",
+        "Jenkins",
+        "Kubernetes",
+        "Ansible"
+      ],
+      "named": [
+        "Python",
+        "Shell scripting",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "Ansible",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "Linux",
+        "Prometheus",
+        "Grafana",
+        "REST APIs",
+        "Networking",
+        "Operating systems"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-8893771002",
+      "title": "Engineer II (Infrastructure Engineer) 3+ YEARS",
+      "level": "Mid-Level",
+      "location": "Gurugram",
+      "workplaceType": "unspecified",
+      "department": "Infrastructure Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/anaplan/jobs/8893771002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "21c74583557270150a56e91464141ef30ccdeb2f6f61a4c0d45d405aca27bf4f",
+      "competencies": [
+        "python",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Grafana",
+        "Linux",
+        "Terraform",
+        "Ansible",
+        "System Design",
+        "Python",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Python",
+        "Embedded C / firmware",
+        "Terraform",
+        "Ansible",
+        "Linux",
+        "Grafana"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-8896899002",
+      "title": "Engineer III (Platform Infrastructure Engineer)",
+      "level": "Senior",
+      "location": "Gurugram",
+      "workplaceType": "unspecified",
+      "department": "Infrastructure Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/anaplan/jobs/8896899002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "f439f7e0f44f921d9d84eacea76ad7d5f6f0e0980a23764569ac5188859d4492",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Kubernetes",
+        "Prometheus",
+        "Grafana",
+        "AWS",
+        "GCP",
+        "Azure",
+        "Linux",
+        "Terraform",
+        "Distributed Tracing",
+        "Python",
+        "Shell Scripting",
+        "Technical Leadership & Mentorship",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Nginx",
+        "Zero Trust Security",
+        "Ansible",
+        "Jira & Agile"
+      ],
+      "named": [
+        "Python",
+        "Go",
+        "Shell scripting",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Terraform",
+        "Ansible",
+        "Linux",
+        "Prometheus",
+        "Grafana",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-8893770002",
+      "title": "Engineer II - Network Engineer (3+ years)",
+      "level": "Mid-Level",
+      "location": "Gurugram",
+      "workplaceType": "unspecified",
+      "department": "Infrastructure Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/anaplan/jobs/8893770002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "660c118ccd7d46a066e8e884a2d2cd042cf3958de0cef36fd99ac46d923499ea",
+      "competencies": [
+        "python",
+        "aws",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS",
+        "GCP",
+        "Azure",
+        "Linux",
+        "Ansible",
+        "Git",
+        "Networking Protocols",
+        "Grafana",
+        "Terraform",
+        "Operating Systems",
+        "Python",
+        "CI/CD Pipelines",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Python",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Terraform",
+        "Ansible",
+        "CI/CD",
+        "Git",
+        "Linux",
+        "Grafana",
+        "Networking",
+        "Operating systems"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-8610356002",
+      "title": "Engineer II, QA",
+      "level": "Mid-Level",
+      "location": "Gurugram",
+      "workplaceType": "unspecified",
+      "department": "Product Management - Applications",
+      "sourceUrl": "https://job-boards.greenhouse.io/anaplan/jobs/8610356002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "8ded8adf635ad4bc43d75cfe2642d5c686afa41fc5e0fe0cf41a05d0de3116ab",
+      "competencies": [
+        "python",
+        "typescript",
+        "ml",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Generative AI",
+        "Machine Learning",
+        "Python",
+        "JavaScript",
+        "End-to-End Testing",
+        "Integration Testing",
+        "Postman",
+        "CI/CD Pipelines"
+      ],
+      "preferredSkills": [
+        "Jira"
+      ],
+      "named": [
+        "Python",
+        "JavaScript",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "CI/CD",
+        "Playwright / Cypress",
+        "Test automation",
+        "API testing",
+        "Jira"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-8474339002",
+      "title": "Engineer IV , QA",
+      "level": "Senior",
+      "location": "Gurugram, India",
+      "workplaceType": "unspecified",
+      "department": "AI Product Management and Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/anaplan/jobs/8474339002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "db3f9cf761756eef1124bbb48faed1b09e41a29fcc645802793a721bc1b22f92",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "ml",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "CI/CD Pipelines",
+        "Python",
+        "Integration Testing"
+      ],
+      "preferredSkills": [
+        "System Design",
+        "AWS",
+        "GCP",
+        "Azure",
+        "Docker",
+        "Kubernetes"
+      ],
+      "named": [
+        "Python",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "CI/CD",
+        "REST APIs",
+        "Test automation",
+        "API testing",
+        "Unit testing"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "degree": "Bachelor’s or Master’s degree"
+      }
+    },
+    {
+      "id": "gh-8906540002",
+      "title": "Enginner II, Infrastructure (Platform Engineer)",
+      "level": "Mid-Level",
+      "location": "Gurugram",
+      "workplaceType": "unspecified",
+      "department": "Infrastructure Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/anaplan/jobs/8906540002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "170d78c060611e3959eac092fd6694abfb16af6ef9a2afeb3ab8dfdf003795c9",
+      "competencies": [
+        "golang",
+        "kubernetes",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Kubernetes",
+        "Continuous Delivery",
+        "CI/CD Pipelines",
+        "Terraform",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Go",
+        "Prometheus",
+        "Grafana",
+        "Scalable Logging & Monitoring"
+      ],
+      "named": [
+        "Go",
+        "Kubernetes",
+        "Terraform",
+        "CI/CD",
+        "Prometheus",
+        "Grafana",
+        "Test automation",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 6,
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-8634036002",
+      "title": "Principal Platform Engineer (High Availability & Disaster Recovery)",
+      "level": "Principal",
+      "location": "Gurugram, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/anaplan/jobs/8634036002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "707207df64410573a9b4783a9ab6f6822abe84cc8a11dea7be207f4250196640",
+      "competencies": [
+        "aws",
+        "kubernetes",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "High Availability & Fault Tolerance",
+        "Cloud Architecture",
+        "Load Balancing",
+        "Site Reliability Engineering",
+        "AWS",
+        "GCP",
+        "Azure",
+        "Terraform",
+        "Ansible",
+        "Linux",
+        "Kubernetes",
+        "Networking Protocols",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Terraform",
+        "Ansible",
+        "Linux",
+        "Networking"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-8415218002",
+      "title": "Seasoned AI System Architect-Agentic AI & Conversational AI",
+      "level": "Staff",
+      "location": "Gurugram, India",
+      "workplaceType": "unspecified",
+      "department": "AI Product Management and Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/anaplan/jobs/8415218002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "65625c1bb976e565f7044af4b75357243a15f23e09b8322e76ef3aa489607df7",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "aws",
+        "ml",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Generative AI",
+        "System Design",
+        "Distributed Systems",
+        "Python",
+        "Java",
+        "C#",
+        "Go",
+        "Microservices",
+        "High Availability & Fault Tolerance",
+        "Security Compliance",
+        "Machine Learning",
+        "Object-Oriented Design",
+        "Cloud Architecture",
+        "Statistical Analysis & A/B Testing",
+        "LangChain"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "C#",
+        "Go",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Azure",
+        "Microservices",
+        "Distributed systems"
+      ],
+      "facts": {
+        "yearsMin": 12,
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-8865691002",
+      "title": "Security Engineer III (~Senior Identity Security Engineer)",
+      "level": "Senior",
+      "location": "Gurugram, India",
+      "workplaceType": "unspecified",
+      "department": "Information Security & Privacy",
+      "sourceUrl": "https://job-boards.greenhouse.io/anaplan/jobs/8865691002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "e80d2297b3e02b04b663ee9cf07449fdb8dd61af4f4f5920c40da2b814c0f732",
+      "competencies": [
+        "java",
+        "python",
+        "aws",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "OAuth2 & JWT",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Python",
+        "Java"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Shell scripting",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "IAM"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-8865692002",
+      "title": "Security Engineer III -SOC",
+      "level": "Senior",
+      "location": "Gurugram, India",
+      "workplaceType": "unspecified",
+      "department": "Information Security & Privacy",
+      "sourceUrl": "https://job-boards.greenhouse.io/anaplan/jobs/8865692002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "78c3198677a9e23c954fdfc30fe4c87000f434a76bae20d6985179e61cdb84a1",
+      "competencies": [
+        "python",
+        "golang",
+        "ml",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity",
+        "ETL Pipelines",
+        "Git",
+        "System Design",
+        "Machine Learning",
+        "DevSecOps",
+        "Scalable Logging & Monitoring",
+        "Python",
+        "Go",
+        "Shell Scripting",
+        "Web Security & OWASP",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Python",
+        "Go",
+        "Shell scripting",
+        "ETL / data pipelines",
+        "Machine learning",
+        "Splunk",
+        "Test automation",
+        "Security testing",
+        "SIEM"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-8624597002",
+      "title": "Security Engineer III -SOC",
+      "level": "Senior",
+      "location": "Gurugram, India",
+      "workplaceType": "unspecified",
+      "department": "Information Security & Privacy",
+      "sourceUrl": "https://job-boards.greenhouse.io/anaplan/jobs/8624597002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "800813bbf4320e2c4b822a82f5594038538e199a231edf06501933ce2ddab3af",
+      "competencies": [
+        "python",
+        "golang",
+        "ml",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity",
+        "ETL Pipelines",
+        "Git",
+        "System Design",
+        "Machine Learning",
+        "DevSecOps",
+        "Scalable Logging & Monitoring",
+        "Python",
+        "Go",
+        "Shell Scripting",
+        "Web Security & OWASP",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Python",
+        "Go",
+        "Shell scripting",
+        "ETL / data pipelines",
+        "Machine learning",
+        "Splunk",
+        "Test automation",
+        "Security testing",
+        "SIEM"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-8578160002",
+      "title": "Sr. Application Developer - Anaplan Model Builder",
+      "level": "Senior",
+      "location": "Gurugram, India",
+      "workplaceType": "unspecified",
+      "department": "Integrated Business Applications",
+      "sourceUrl": "https://job-boards.greenhouse.io/anaplan/jobs/8578160002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "088b75e7b7c629916632051ba23c6880897377cf919cff6189bb5cf8ce604285",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "System Design"
+      ],
+      "named": [],
+      "facts": {
+        "yearsMin": 8,
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-8869814002",
+      "title": "Sr. Applications Developer",
+      "level": "Senior",
+      "location": "Gurugram, India",
+      "workplaceType": "unspecified",
+      "department": "Product Management - Applications",
+      "sourceUrl": "https://job-boards.greenhouse.io/anaplan/jobs/8869814002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "19280e7a73635c7b4744a1885d639c4f429b1013798ce71c4e18f2c8ed018873",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "System Design"
+      ],
+      "named": [
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "yearsMax": 12,
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-8869815002",
+      "title": "Sr. Applications Developer - Anaplan Model Builder",
+      "level": "Senior",
+      "location": "Gurugram, India",
+      "workplaceType": "unspecified",
+      "department": "Product Management - Applications",
+      "sourceUrl": "https://job-boards.greenhouse.io/anaplan/jobs/8869815002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "276671eae2ca70f707bfb73066b0ffbedd6a7de3b233a00efe43281494897455",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "System Design"
+      ],
+      "named": [
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "yearsMax": 12,
+        "degree": "Bachelor’s degree"
+      }
+    }
+  ]
+}

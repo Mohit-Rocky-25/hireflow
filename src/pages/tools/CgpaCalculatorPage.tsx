@@ -93,7 +93,7 @@ export function CgpaCalculatorPage() {
         </p>
         <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
           <Link to="/tools/offer-calculator" className="font-semibold text-sky hover:underline">Work out take-home pay</Link>
-          <Link to="/tools/career-path/dream-job-roadmap" className="font-semibold text-sky hover:underline">Plan a dream job</Link>
+          <Link to="/tools/career-path/freshers" className="font-semibold text-sky hover:underline">See fresher jobs</Link>
         </p>
       </main>
     </div>

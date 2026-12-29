@@ -7,7 +7,7 @@
   "sector": "AdTech & AI Consumer Platforms",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://www.inmobi.com",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
   "liveRoleCount": 9,
   "status": "verified",
   "confidence": "high",
@@ -33,6 +33,11 @@
         "Statistical Analysis & A/B Testing",
         "SQL"
       ],
+      "named": [
+        "SQL",
+        "Machine learning",
+        "Generative AI / LLMs"
+      ],
       "facts": {}
     },
     {
@@ -54,6 +59,11 @@
         "Generative AI",
         "Cross-Functional Collaboration"
       ],
+      "named": [
+        "Excel",
+        "Machine learning",
+        "Generative AI / LLMs"
+      ],
       "facts": {
         "yearsMin": 10,
         "degree": "Bachelor’s degree"
@@ -72,18 +82,21 @@
       "competencies": [
         "ml",
         "databases",
-        "devops",
         "security",
         "systemdesign"
       ],
       "requiredSkills": [
         "Machine Learning",
         "Generative AI",
-        "Grafana",
         "SQL"
       ],
       "preferredSkills": [
         "Security Compliance"
+      ],
+      "named": [
+        "SQL",
+        "Machine learning",
+        "Generative AI / LLMs"
       ],
       "facts": {}
     },
@@ -107,6 +120,11 @@
         "Generative AI",
         "SQL"
       ],
+      "named": [
+        "SQL",
+        "Machine learning",
+        "Generative AI / LLMs"
+      ],
       "facts": {}
     },
     {
@@ -122,20 +140,26 @@
       "competencies": [
         "kubernetes",
         "ml",
-        "devops",
         "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
         "Machine Learning",
         "Generative AI",
-        "Prometheus",
         "Statistical Analysis & A/B Testing",
         "Feature Engineering",
         "ETL Pipelines",
         "Distributed Systems",
         "Kubernetes",
         "MLOps"
+      ],
+      "named": [
+        "Spark",
+        "ETL / data pipelines",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Kubernetes",
+        "Distributed systems"
       ],
       "facts": {
         "yearsMin": 6
@@ -158,6 +182,12 @@
       "requiredSkills": [
         "Machine Learning",
         "Generative AI",
+        "Figma"
+      ],
+      "named": [
+        "React",
+        "Machine learning",
+        "Generative AI / LLMs",
         "Figma"
       ],
       "facts": {}
@@ -189,8 +219,6 @@
         "Distributed Systems",
         "CI/CD Pipelines",
         "Python",
-        "Prometheus",
-        "Grafana",
         "Kafka",
         "Apache Spark",
         "GitHub Actions",
@@ -198,6 +226,21 @@
         "System Design",
         "GCP",
         "Azure"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Kafka",
+        "Spark",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Azure",
+        "Google Cloud",
+        "CI/CD",
+        "Git",
+        "Distributed systems",
+        "Test automation",
+        "Salesforce"
       ],
       "facts": {
         "yearsMin": 10
@@ -238,6 +281,26 @@
         "Algorithms",
         "Big Data Technologies"
       ],
+      "named": [
+        "Python",
+        "React",
+        "Spark",
+        "Hadoop",
+        "ETL / data pipelines",
+        "Machine learning",
+        "Deep learning",
+        "Generative AI / LLMs",
+        "NLP",
+        "PyTorch",
+        "TensorFlow",
+        "Statistics",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "REST APIs",
+        "Data structures and algorithms",
+        "Agile / Scrum"
+      ],
       "facts": {
         "yearsMin": 8,
         "degree": "Bachelor’s degree"
@@ -262,6 +325,11 @@
         "Generative AI",
         "Algorithms",
         "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Data structures and algorithms"
       ],
       "facts": {}
     }

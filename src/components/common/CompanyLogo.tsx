@@ -9,6 +9,7 @@
 import React from 'react';
 import { EXTENDED_ALIASES, EXTENDED_LOGO_COMPONENTS } from './companyLogosExtended';
 import { BRAND_MARKS, brandLogoComponents } from './companyLogosBrand';
+import { HAND_DRAWN_LOGOS } from './handDrawnLogos';
 
 export interface CompanyLogoProps {
   company: { id?: string; name?: string; logo?: string; tier?: string } | string;
@@ -16,6 +17,8 @@ export interface CompanyLogoProps {
   className?: string;
   showBorder?: boolean;
   interactive?: boolean;
+  /** Show initials instead of a mark that is not the brand's own artwork. */
+  realOnly?: boolean;
 }
 
 const SIZE_MAP = {
@@ -32,13 +35,14 @@ export function CompanyLogo({
   className = '',
   showBorder = true,
   interactive = true,
+  realOnly = false,
 }: CompanyLogoProps) {
   const companyName = typeof company === 'string' ? company : company?.name || '';
   const companyId = typeof company === 'string' ? company : company?.id || '';
 
   const config = SIZE_MAP[size];
   const normalizedKey = normalizeCompanyKey(companyId, companyName);
-  const LogoSvg = LOGO_COMPONENTS[normalizedKey];
+  const LogoSvg = realOnly && !BRAND_MARKS[normalizedKey] && HAND_DRAWN_LOGOS.has(normalizedKey) ? undefined : LOGO_COMPONENTS[normalizedKey];
   const lightTile = Boolean(LogoSvg) && logoTileTone(normalizedKey) === 'light';
 
   const containerClasses = [

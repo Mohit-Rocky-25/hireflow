@@ -1,0 +1,143 @@
+{
+  "companyId": "armorcode",
+  "companyName": "ArmorCode",
+  "ats": "greenhouse",
+  "slug": "armorcode",
+  "tier": "MNC",
+  "sector": "Application Security",
+  "headquarters": "Palo Alto, USA",
+  "website": "https://www.armorcode.com",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 3,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-5300506007",
+      "title": "AI Transformation Lead",
+      "level": "Lead",
+      "location": "Gurugram",
+      "workplaceType": "unspecified",
+      "department": "Business & Technology Automation",
+      "sourceUrl": "https://job-boards.greenhouse.io/armorcode/jobs/5300506007",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "4db15ea34becbb0f2848bfebedda998c527f4f0cc5d5e814ac276851e836a96c",
+      "competencies": [
+        "python",
+        "ml",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "Generative AI",
+        "System Design",
+        "REST APIs",
+        "Cybersecurity",
+        "Cross-Functional Collaboration",
+        "Root Cause Analysis & Debugging",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Python",
+        "Generative AI / LLMs",
+        "REST APIs",
+        "System design",
+        "Test automation"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "yearsMax": 10
+      }
+    },
+    {
+      "id": "gh-5294442007",
+      "title": "Director of Engineering",
+      "level": "Director / Leadership",
+      "location": "Gurugram",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/armorcode/jobs/5294442007",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "0e4477433b0e35869242ce01ec430dd9cb390235020ffe95a30f56c56add81dd",
+      "competencies": [
+        "aws",
+        "ml",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Site Reliability Engineering",
+        "State Management",
+        "AWS",
+        "System Design",
+        "Generative AI",
+        "Cybersecurity"
+      ],
+      "named": [
+        "Generative AI / LLMs",
+        "AWS",
+        "System design"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-5299215007",
+      "title": "Senior DevOps Engineer",
+      "level": "Senior",
+      "location": "Gurugram",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/armorcode/jobs/5299215007",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "7d840aae4808d87e44c46faeaa5828a431bef6e2fa2d9738b7df3e6c7653243e",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "CI/CD Pipelines",
+        "AWS",
+        "Kubernetes",
+        "System Design",
+        "Cloud Architecture",
+        "Terraform",
+        "Microservices",
+        "EKS",
+        "Elastic Container Service",
+        "Prometheus",
+        "Scalable Logging & Monitoring",
+        "Grafana",
+        "SQL",
+        "Elasticsearch"
+      ],
+      "preferredSkills": [
+        "Shell Scripting",
+        "Python",
+        "Cloud Cost Optimization",
+        "Cybersecurity"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Shell scripting",
+        "Elasticsearch",
+        "AWS",
+        "Kubernetes",
+        "Terraform",
+        "CI/CD",
+        "Prometheus",
+        "Grafana",
+        "Microservices",
+        "Agile / Scrum"
+      ],
+      "facts": {}
+    }
+  ]
+}

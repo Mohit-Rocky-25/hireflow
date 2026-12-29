@@ -7,7 +7,7 @@
   "sector": "Global Financial Infrastructure",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://stripe.com",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
   "liveRoleCount": 8,
   "status": "verified",
   "confidence": "high",
@@ -36,9 +36,13 @@
         "Cross-Functional Collaboration"
       ],
       "preferredSkills": [
-        "Feature Engineering",
-        "Cloud Architecture",
-        "Computer Science Fundamentals"
+        "Cloud Architecture"
+      ],
+      "named": [
+        "Python",
+        "R",
+        "SQL",
+        "Statistics"
       ],
       "facts": {
         "yearsMin": 10,
@@ -70,12 +74,18 @@
       ],
       "preferredSkills": [
         "Cloud Architecture",
-        "Docker",
         "Kubernetes",
-        "Feature Engineering",
         "Go",
         "Ruby",
         "Java"
+      ],
+      "named": [
+        "Java",
+        "Go",
+        "Ruby",
+        "AWS",
+        "Kubernetes",
+        "Distributed systems"
       ],
       "facts": {
         "yearsMin": 10
@@ -98,6 +108,11 @@
       "requiredSkills": [
         "Machine Learning",
         "ETL Pipelines"
+      ],
+      "named": [
+        "ETL / data pipelines",
+        "Machine learning",
+        "Generative AI / LLMs"
       ],
       "facts": {
         "yearsMin": 5
@@ -139,6 +154,20 @@
         "Distributed Systems",
         "Microservices"
       ],
+      "named": [
+        "Ruby",
+        "SQL",
+        "MySQL",
+        "ETL / data pipelines",
+        "Machine learning",
+        "AWS",
+        "Kubernetes",
+        "Docker",
+        "GraphQL",
+        "gRPC",
+        "Microservices",
+        "Distributed systems"
+      ],
       "facts": {
         "yearsMin": 8
       }
@@ -157,7 +186,6 @@
         "java",
         "golang",
         "databases",
-        "devops",
         "concurrency",
         "systemdesign"
       ],
@@ -167,13 +195,21 @@
         "Distributed Systems",
         "Microservices",
         "Distributed Tracing",
-        "Grafana",
         "Ruby",
         "Java",
         "Go",
         "MongoDB",
         "MySQL",
         "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Java",
+        "Go",
+        "Ruby",
+        "SQL",
+        "MySQL",
+        "Microservices",
+        "Distributed systems"
       ],
       "facts": {
         "yearsMin": 8
@@ -206,14 +242,24 @@
         "Kubernetes",
         "CI/CD Pipelines",
         "Distributed Systems",
-        "Feature Engineering",
         "Azure",
-        "GCP",
-        "Grafana"
+        "GCP"
       ],
       "preferredSkills": [
-        "Prometheus",
         "Terraform"
+      ],
+      "named": [
+        "SQL",
+        "PostgreSQL",
+        "MongoDB",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Terraform",
+        "CI/CD",
+        "Linux",
+        "Distributed systems"
       ],
       "facts": {
         "yearsMin": 12,
@@ -237,6 +283,10 @@
       "requiredSkills": [
         "ETL Pipelines",
         "Distributed Systems"
+      ],
+      "named": [
+        "ETL / data pipelines",
+        "Distributed systems"
       ],
       "facts": {
         "degree": "Bachelor’s degree"
@@ -268,6 +318,15 @@
         "TypeScript",
         "Ruby",
         "Java"
+      ],
+      "named": [
+        "Java",
+        "JavaScript",
+        "TypeScript",
+        "Ruby",
+        "React",
+        "Generative AI / LLMs",
+        "Distributed systems"
       ],
       "facts": {}
     }

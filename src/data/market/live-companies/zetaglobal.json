@@ -1,0 +1,948 @@
+{
+  "companyId": "zetaglobal",
+  "companyName": "Zeta Global",
+  "ats": "greenhouse",
+  "slug": "zetaglobal",
+  "tier": "MNC",
+  "sector": "Marketing Technology",
+  "headquarters": "New York, USA",
+  "website": "https://zetaglobal.com",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 19,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-6021920004",
+      "title": "Agentic Quality Engineer",
+      "level": "Unspecified",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/zetaglobal/jobs/6021920004",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "87491a3055c9463a9394e113aec78a731b50a73934ced7f7d74d7861268e0a6e",
+      "competencies": [
+        "ml",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Unit Testing",
+        "Integration Testing",
+        "End-to-End Testing",
+        "Performance & Load Testing",
+        "CI/CD Pipelines",
+        "System Design",
+        "Distributed Systems",
+        "SQL"
+      ],
+      "preferredSkills": [
+        "Machine Learning"
+      ],
+      "named": [
+        "SQL",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "CI/CD",
+        "Distributed systems",
+        "Test automation",
+        "Unit testing"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-6210607004",
+      "title": "AI Ops Application Operations Lead",
+      "level": "Lead",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "Business Operations",
+      "sourceUrl": "https://job-boards.greenhouse.io/zetaglobal/jobs/6210607004",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "1f4958bc5f31755084c51e240dee72004be095f6144bdbc65740961150ebed7c",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Release Management"
+      ],
+      "preferredSkills": [
+        "Statistical Analysis & A/B Testing",
+        "Git",
+        "HTML5",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "HTML / CSS",
+        "Generative AI / LLMs"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-6233567004",
+      "title": "Application Platform Architect",
+      "level": "Staff",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/zetaglobal/jobs/6233567004",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "6c60acf7e8f653459baf5d2df680b6b6db969eee39a2858d8d8799b032be8181",
+      "competencies": [
+        "java",
+        "python",
+        "aws",
+        "kubernetes",
+        "ml",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Microservices",
+        "System Design",
+        "High Availability & Fault Tolerance",
+        "Java",
+        "Python",
+        "AWS",
+        "Docker",
+        "Kubernetes",
+        "CI/CD Pipelines",
+        "Terraform",
+        "Ansible",
+        "Cross-Functional Collaboration"
+      ],
+      "preferredSkills": [
+        "Machine Learning",
+        "LangChain",
+        "LlamaIndex",
+        "Zero Trust Security",
+        "Cybersecurity"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Scala",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "AWS",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "Ansible",
+        "CI/CD",
+        "REST APIs",
+        "Microservices",
+        "IAM"
+      ],
+      "facts": {
+        "yearsMin": 10
+      }
+    },
+    {
+      "id": "gh-5987393004",
+      "title": "Director of Engineering",
+      "level": "Director / Leadership",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/zetaglobal/jobs/5987393004",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "40799a4af8568238ca5a6efde8fedc6accf1deaac6d97a571f7272fc6d6aaf0a",
+      "competencies": [
+        "aws",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "ETL Pipelines",
+        "Distributed Tracing",
+        "Object-Oriented Design",
+        "Snowflake",
+        "Airflow",
+        "DynamoDB",
+        "AWS"
+      ],
+      "named": [
+        "DynamoDB",
+        "Spark",
+        "Airflow",
+        "Snowflake",
+        "BigQuery",
+        "AWS",
+        "Distributed systems"
+      ],
+      "facts": {
+        "yearsMin": 10
+      }
+    },
+    {
+      "id": "gh-5978699004",
+      "title": "Lead Backend Engineer",
+      "level": "Lead",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/zetaglobal/jobs/5978699004",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "ed948ef88ffe9cd32516ba7af2ab438997a11f56bf4493648c731c580bd94b4b",
+      "competencies": [
+        "java",
+        "python",
+        "aws",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Distributed Systems",
+        "System Design",
+        "Java",
+        "Python",
+        "Ruby",
+        "Kafka",
+        "Elasticsearch",
+        "Data Warehousing",
+        "Snowflake",
+        "Real-Time Analytics",
+        "CI/CD Pipelines",
+        "AWS",
+        "REST APIs",
+        "Microservices",
+        "Unit Testing"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Ruby",
+        "Elasticsearch",
+        "Kafka",
+        "Snowflake",
+        "ETL / data pipelines",
+        "AWS",
+        "CI/CD",
+        "REST APIs",
+        "Microservices",
+        "Distributed systems",
+        "System design",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "degree": "Master’s degree"
+      }
+    },
+    {
+      "id": "gh-5824252004",
+      "title": "Lead Full Stack Engineer",
+      "level": "Lead",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/zetaglobal/jobs/5824252004",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "71f0aeb21dacf4364a5c52c20d7086f26259e7731d9b99f0d474bac1bc574676",
+      "competencies": [
+        "java",
+        "python",
+        "nodejs",
+        "react",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Continuous Delivery",
+        "React",
+        "TypeScript",
+        "CI/CD Pipelines",
+        "Python",
+        "Java",
+        "Ruby",
+        "Node.js",
+        "AWS",
+        "Unit Testing"
+      ],
+      "preferredSkills": [
+        "Real-Time Analytics",
+        "MySQL",
+        "Snowflake",
+        "DynamoDB",
+        "Figma",
+        "Kubernetes",
+        "EKS",
+        "Cassandra"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "TypeScript",
+        "Ruby",
+        "SQL",
+        "React",
+        "Node.js",
+        "MySQL",
+        "DynamoDB",
+        "Snowflake",
+        "Generative AI / LLMs",
+        "AWS",
+        "Kubernetes",
+        "CI/CD",
+        "Figma",
+        "Agile / Scrum"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-6110468004",
+      "title": "Lead Site Reliability Engineer",
+      "level": "Lead",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/zetaglobal/jobs/6110468004",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "8c04fc8b6633baf3c32767ed656eaf02f6c9b88264b5adacf82ad98a1b758321",
+      "competencies": [
+        "python",
+        "golang",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Site Reliability Engineering",
+        "Prometheus",
+        "Grafana",
+        "AWS",
+        "Kubernetes",
+        "EKS",
+        "Terraform",
+        "Linux",
+        "Elasticsearch",
+        "Scalable Logging & Monitoring",
+        "Python",
+        "Go",
+        "Shell Scripting",
+        "Distributed Tracing",
+        "CI/CD Pipelines"
+      ],
+      "preferredSkills": [
+        "Distributed Systems"
+      ],
+      "named": [
+        "Python",
+        "Go",
+        "Shell scripting",
+        "Statistics",
+        "AWS",
+        "Kubernetes",
+        "Terraform",
+        "CI/CD",
+        "Linux",
+        "Prometheus",
+        "Grafana",
+        "Distributed systems"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 5
+      }
+    },
+    {
+      "id": "gh-6240760004",
+      "title": "Lead Software Engineer",
+      "level": "Lead",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/zetaglobal/jobs/6240760004",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "e78c9f937bea421297a02b7b71c38faf41ede7448e0e0c072dd4d8c5adeb6498",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Distributed Systems",
+        "Cloud Architecture",
+        "Python",
+        "Microservices",
+        "Unit Testing",
+        "ETL Pipelines",
+        "Big Data Technologies",
+        "Apache Spark",
+        "Elasticsearch",
+        "Kafka",
+        "Data Warehousing",
+        "Snowflake",
+        "Real-Time Analytics"
+      ],
+      "preferredSkills": [
+        "AWS",
+        "Azure",
+        "Docker",
+        "Kubernetes"
+      ],
+      "named": [
+        "Python",
+        "Elasticsearch",
+        "Kafka",
+        "Spark",
+        "Snowflake",
+        "ETL / data pipelines",
+        "AWS",
+        "Azure",
+        "Kubernetes",
+        "Docker",
+        "Microservices",
+        "Distributed systems",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 10
+      }
+    },
+    {
+      "id": "gh-6162295004",
+      "title": "Senior Analyst, Analytics and Insights (Programmatic)",
+      "level": "Senior",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Data Science & Analytics",
+      "sourceUrl": "https://job-boards.greenhouse.io/zetaglobal/jobs/6162295004",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "e083d921c13b205e420f317e2c5fe05ed32f8ad9751146538248018ee257b0e0",
+      "competencies": [
+        "python",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [],
+      "preferredSkills": [
+        "SQL",
+        "Python",
+        "Pandas",
+        "GraphQL"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Tableau",
+        "Excel",
+        "Statistics"
+      ],
+      "facts": {
+        "yearsMin": 2
+      }
+    },
+    {
+      "id": "gh-6234720004",
+      "title": "Senior Analyst, Analytics & Insights - Programmatic",
+      "level": "Senior",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Data Science & Analytics",
+      "sourceUrl": "https://job-boards.greenhouse.io/zetaglobal/jobs/6234720004",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "5451854900101b8c54ad4df352eacc5428a852a23209273802edbf635c5400f2",
+      "competencies": [
+        "python",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [],
+      "preferredSkills": [
+        "SQL",
+        "Python",
+        "Pandas",
+        "GraphQL"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Tableau",
+        "Excel",
+        "Statistics"
+      ],
+      "facts": {
+        "yearsMin": 2
+      }
+    },
+    {
+      "id": "gh-5117219004",
+      "title": "Senior Backend Engineer",
+      "level": "Senior",
+      "location": "Bangalore, IN",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/zetaglobal/jobs/5117219004",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "ea05324ecc5e1d6a0766d1d14f584b9a0185dc2e35c0ec922e934aed3696d284",
+      "competencies": [
+        "java",
+        "python",
+        "aws",
+        "ml",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Distributed Systems",
+        "Cloud Architecture",
+        "Java",
+        "Ruby",
+        "Python",
+        "Kafka",
+        "Elasticsearch",
+        "AWS",
+        "Object-Oriented Programming",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Ruby",
+        "HTML / CSS",
+        "Elasticsearch",
+        "Kafka",
+        "Machine learning",
+        "AWS",
+        "Distributed systems",
+        "System design",
+        "Object-oriented programming",
+        "Unit testing"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "degree": "Bachelor’s or Master’s degree"
+      }
+    },
+    {
+      "id": "gh-5978700004",
+      "title": "Senior Backend Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/zetaglobal/jobs/5978700004",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "6447cc332f8fe28881a9c20b1aa378229a304c01d52770a88d98efb735c2c0cf",
+      "competencies": [
+        "java",
+        "python",
+        "aws",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Distributed Systems",
+        "Cloud Architecture",
+        "Java",
+        "Ruby",
+        "Python",
+        "Kafka",
+        "Elasticsearch",
+        "AWS",
+        "Object-Oriented Programming",
+        "HTML5",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Ruby",
+        "HTML / CSS",
+        "Elasticsearch",
+        "Kafka",
+        "AWS",
+        "Distributed systems",
+        "System design",
+        "Object-oriented programming",
+        "Unit testing"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "degree": "Master’s degree"
+      }
+    },
+    {
+      "id": "gh-6008972004",
+      "title": "Senior Data Analyst",
+      "level": "Senior",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "Data Science & Analytics",
+      "sourceUrl": "https://job-boards.greenhouse.io/zetaglobal/jobs/6008972004",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "501e0edb2fdd47961fd4aa7428761f2eac2a5acabe705b8ff5a8b538f1575afd",
+      "competencies": [
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "SQL",
+        "HTML5",
+        "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "SQL",
+        "HTML / CSS",
+        "Excel",
+        "Statistics"
+      ],
+      "facts": {
+        "yearsMin": 5
+      }
+    },
+    {
+      "id": "gh-6184166004",
+      "title": "Senior Engineer, Data Platform",
+      "level": "Senior",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/zetaglobal/jobs/6184166004",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "0d9479d83c4207207389f19daf6155e75f02dc120138764e0e4d9ac37af4f22c",
+      "competencies": [
+        "java",
+        "python",
+        "aws",
+        "kubernetes",
+        "ml",
+        "devops",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "ETL Pipelines",
+        "Apache Spark",
+        "Big Data Technologies",
+        "AWS",
+        "Cloud Cost Optimization",
+        "Airflow",
+        "Python",
+        "Java",
+        "Distributed Systems",
+        "Data Lake Architecture",
+        "Kubernetes",
+        "Terraform",
+        "Real-Time Analytics",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Scala",
+        "Spark",
+        "Hadoop",
+        "Airflow",
+        "ETL / data pipelines",
+        "Machine learning",
+        "AWS",
+        "Kubernetes",
+        "Terraform",
+        "Distributed systems",
+        "IAM"
+      ],
+      "facts": {
+        "yearsMin": 7
+      }
+    },
+    {
+      "id": "gh-5671126004",
+      "title": "Senior Software Engineer",
+      "level": "Senior",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/zetaglobal/jobs/5671126004",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "93584de1cffb298a85800c15fe9d96c0eee4389c1021e24e76006f9e0e5769c0",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS",
+        "Data Lake Architecture",
+        "Microservices",
+        "ETL Pipelines",
+        "Python",
+        "Distributed Tracing",
+        "Site Reliability Engineering",
+        "Kubernetes",
+        "Docker",
+        "SQL",
+        "Snowflake",
+        "Technical Leadership & Mentorship"
+      ],
+      "preferredSkills": [
+        "Apache Spark",
+        "Serverless"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Spark",
+        "Snowflake",
+        "ETL / data pipelines",
+        "AWS",
+        "Kubernetes",
+        "Docker",
+        "Microservices"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-6147722004",
+      "title": "Senior Software Engineer - Automation & Tooling",
+      "level": "Senior",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/zetaglobal/jobs/6147722004",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "d510c80c00886f97e9c4fab3785aaeed6cb8ff7453be0349eb2d34679bc67fe6",
+      "competencies": [
+        "java",
+        "python",
+        "typescript",
+        "ml",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Python",
+        "Java",
+        "JavaScript",
+        "CI/CD Pipelines"
+      ],
+      "preferredSkills": [
+        "Machine Learning",
+        "Generative AI",
+        "LangChain",
+        "LlamaIndex",
+        "MLOps"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "CI/CD",
+        "Test automation",
+        "Agile / Scrum"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-6179913004",
+      "title": "Senior Software Engineer – Forecasting & Recommendations",
+      "level": "Senior",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/zetaglobal/jobs/6179913004",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "854ed923d06f33d8a58c44bb84428359fe742af8d457e561e7193c9459a8d1d4",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "aws",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Distributed Systems",
+        "Kafka",
+        "Elasticsearch",
+        "AWS",
+        "System Design",
+        "Data Modeling",
+        "CI/CD Pipelines",
+        "Microservices",
+        "Python",
+        "Java",
+        "Ruby",
+        "Go",
+        "Object-Oriented Programming",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Go",
+        "Scala",
+        "Ruby",
+        "Elasticsearch",
+        "Kafka",
+        "Generative AI / LLMs",
+        "AWS",
+        "CI/CD",
+        "Microservices",
+        "Distributed systems",
+        "System design",
+        "Object-oriented programming",
+        "Unit testing"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "yearsMax": 12
+      }
+    },
+    {
+      "id": "gh-5594986004",
+      "title": "Sr. Systems Engineer",
+      "level": "Senior",
+      "location": "Hyderabad, Telangana, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/zetaglobal/jobs/5594986004",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "a62494c19624b37b63ccf1c47516ea49d0a4046d270f09b6dcd5690f9c395d85",
+      "competencies": [
+        "java",
+        "python",
+        "typescript",
+        "aws",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "System Design",
+        "Ansible",
+        "Linux",
+        "Shell Scripting",
+        "Ruby",
+        "Python",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "AWS",
+        "Azure",
+        "Java",
+        "C++",
+        "C#",
+        "PHP",
+        "HTML5",
+        "JavaScript",
+        "CI/CD Pipelines",
+        "Jenkins"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "C++",
+        "C#",
+        "Ruby",
+        "PHP",
+        "Shell scripting",
+        "HTML / CSS",
+        "Excel",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Ansible",
+        "Jenkins",
+        "CI/CD",
+        "Linux",
+        "Operating systems",
+        "Figma"
+      ],
+      "facts": {
+        "yearsMin": 5
+      }
+    },
+    {
+      "id": "gh-6179911004",
+      "title": "Staff Software Engineer",
+      "level": "Staff",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/zetaglobal/jobs/6179911004",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "157b5b9df59788cc48d04026c68546a918ac791f36d85ccf6195d956c8f30fb6",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "aws",
+        "kubernetes",
+        "ml",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Distributed Systems",
+        "ETL Pipelines",
+        "LangChain",
+        "System Design",
+        "Data Modeling",
+        "Machine Learning",
+        "AWS",
+        "Kubernetes",
+        "Microservices",
+        "CI/CD Pipelines",
+        "Python",
+        "Java",
+        "Go"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Go",
+        "Scala",
+        "ETL / data pipelines",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "AWS",
+        "Kubernetes",
+        "CI/CD",
+        "Git",
+        "Microservices",
+        "Distributed systems",
+        "System design"
+      ],
+      "facts": {
+        "yearsMin": 12
+      }
+    }
+  ]
+}

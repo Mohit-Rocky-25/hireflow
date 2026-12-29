@@ -7,7 +7,7 @@
   "sector": "Observability",
   "headquarters": "Redwood City, USA",
   "website": "https://www.sumologic.com",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
   "liveRoleCount": 5,
   "standalone": true,
   "status": "verified",
@@ -27,12 +27,10 @@
         "python",
         "aws",
         "ml",
-        "devops",
         "security",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Prometheus",
         "Cybersecurity",
         "Machine Learning",
         "Site Reliability Engineering",
@@ -46,6 +44,17 @@
         "Real-Time Analytics",
         "Cross-Functional Collaboration",
         "Computer Science Fundamentals"
+      ],
+      "named": [
+        "Python",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Microservices",
+        "Data structures and algorithms",
+        "SIEM",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 2,
@@ -86,8 +95,24 @@
         "Message Queuing Patterns",
         "Data Governance & Quality",
         "Machine Learning",
-        "Natural Language Processing",
-        "Cybersecurity"
+        "Cybersecurity",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Spark",
+        "Databricks",
+        "ETL / data pipelines",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "AWS",
+        "CI/CD",
+        "Git",
+        "REST APIs",
+        "Test automation",
+        "SIEM",
+        "IAM"
       ],
       "facts": {
         "yearsMin": 5
@@ -105,17 +130,19 @@
       "contentHash": "d18a79860e5f467eafa3a405b5bde5438fa508274e7cf4e09f078bc522304cec",
       "competencies": [
         "aws",
-        "devops",
         "security",
         "systemdesign"
       ],
       "requiredSkills": [
         "Cloud Cost Optimization",
         "Site Reliability Engineering",
-        "Prometheus",
         "ETL Pipelines",
-        "Grafana",
         "Cybersecurity"
+      ],
+      "named": [
+        "Scala",
+        "ETL / data pipelines",
+        "SIEM"
       ],
       "facts": {
         "yearsMin": 3,
@@ -159,6 +186,23 @@
         "Terraform",
         "Cybersecurity"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "Go",
+        "Scala",
+        "Shell scripting",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Terraform",
+        "Jenkins",
+        "CI/CD",
+        "System design",
+        "SIEM",
+        "Agile / Scrum"
+      ],
       "facts": {
         "yearsMin": 8,
         "yearsMax": 10
@@ -195,8 +239,18 @@
         "REST APIs",
         "DevSecOps",
         "CI/CD Pipelines",
-        "Real-Time Analytics",
-        "Prometheus"
+        "Real-Time Analytics"
+      ],
+      "named": [
+        "Python",
+        "Shell scripting",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "CI/CD",
+        "Splunk",
+        "REST APIs",
+        "SIEM"
       ],
       "facts": {
         "yearsMin": 3,

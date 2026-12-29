@@ -7,8 +7,8 @@
   "sector": "Credit & Data Analytics",
   "headquarters": "Dublin, Ireland",
   "website": "https://www.experian.com",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
-  "liveRoleCount": 20,
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 19,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -35,7 +35,6 @@
         "Terraform",
         "Ansible",
         "Site Reliability Engineering",
-        "Prometheus",
         "AWS",
         "Azure",
         "CI/CD Pipelines",
@@ -43,6 +42,18 @@
         "SQL",
         "Shell Scripting",
         "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Shell scripting",
+        "Oracle Database",
+        "AWS",
+        "Azure",
+        "Terraform",
+        "Ansible",
+        "CI/CD",
+        "Salesforce"
       ],
       "facts": {
         "yearsMin": 12,
@@ -78,6 +89,21 @@
         "Object-Oriented Design",
         "Technical Leadership & Mentorship"
       ],
+      "named": [
+        "C#",
+        "SQL",
+        "React",
+        "Vue",
+        ".NET",
+        "SQL Server",
+        "AWS",
+        "CI/CD",
+        "Git",
+        "Microservices",
+        "Object-oriented programming",
+        "Test automation",
+        "Agile / Scrum"
+      ],
       "facts": {
         "yearsMin": 6,
         "employment": "Full-time"
@@ -98,8 +124,11 @@
         "dsa"
       ],
       "requiredSkills": [
-        "Jira & Agile",
-        "Computer Science Fundamentals"
+        "Jira & Agile"
+      ],
+      "named": [
+        "Unit testing",
+        "Agile / Scrum"
       ],
       "facts": {
         "employment": "Full-time"
@@ -124,6 +153,10 @@
         "AWS",
         "Root Cause Analysis & Debugging"
       ],
+      "named": [
+        "AWS",
+        "Azure"
+      ],
       "facts": {
         "employment": "Full-time"
       }
@@ -142,18 +175,15 @@
         "python",
         "typescript",
         "aws",
-        "devops",
         "security",
         "systemdesign"
       ],
       "requiredSkills": [
         "Python",
         "JavaScript",
-        "Grafana",
         "Security Compliance",
         "AWS",
         "REST APIs",
-        "OAuth2 & JWT",
         "DevSecOps",
         "Cybersecurity",
         "Root Cause Analysis & Debugging",
@@ -161,6 +191,17 @@
       ],
       "preferredSkills": [
         "Azure"
+      ],
+      "named": [
+        "Python",
+        "JavaScript",
+        "Shell scripting",
+        "AWS",
+        "Azure",
+        "REST APIs",
+        "IAM",
+        "ServiceNow",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 3,
@@ -192,6 +233,13 @@
         "CI/CD Pipelines",
         "Jira",
         "Jira & Agile"
+      ],
+      "named": [
+        "Java",
+        "AWS",
+        "CI/CD",
+        "Jira",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 12,
@@ -228,8 +276,22 @@
         "EKS",
         "CI/CD Pipelines",
         "Jenkins",
-        "Generative AI",
-        "Computer Science Fundamentals"
+        "Generative AI"
+      ],
+      "named": [
+        "TypeScript",
+        "C#",
+        "SQL",
+        "React",
+        ".NET",
+        "SQL Server",
+        "Generative AI / LLMs",
+        "AWS",
+        "Kubernetes",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "Test automation"
       ],
       "facts": {
         "yearsMin": 7,
@@ -262,8 +324,17 @@
         "Data Lake Architecture",
         "Scikit-Learn",
         "MLOps",
-        "Distributed Tracing",
-        "Computer Science Fundamentals"
+        "Distributed Tracing"
+      ],
+      "named": [
+        "Kafka",
+        "Spark",
+        "Databricks",
+        "ETL / data pipelines",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Statistics",
+        "Azure"
       ],
       "facts": {
         "yearsMin": 10,
@@ -290,6 +361,10 @@
         "Machine Learning",
         "Python",
         "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "Python",
+        "Machine learning"
       ],
       "facts": {
         "yearsMin": 8,
@@ -323,15 +398,30 @@
         "Azure",
         "Kubernetes",
         "High Availability & Fault Tolerance",
-        "Docker",
         "Serverless",
         "CI/CD Pipelines",
-        "Terraform",
         "C#",
         "SQL",
         "Machine Learning",
         "SQL Server",
-        "Angular"
+        "Angular",
+        "Vue.js",
+        "React"
+      ],
+      "named": [
+        "C#",
+        "SQL",
+        "React",
+        "Angular",
+        "Vue",
+        ".NET",
+        "SQL Server",
+        "ETL / data pipelines",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Azure",
+        "Kubernetes",
+        "CI/CD"
       ],
       "facts": {
         "yearsMin": 4,
@@ -369,36 +459,17 @@
         "Kubernetes",
         "Microservices"
       ],
-      "facts": {
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000161730729",
-      "title": "Senior Security Service Edge Engineer",
-      "level": "Senior",
-      "location": "Hyderabad, India",
-      "workplaceType": "unspecified",
-      "department": "Technology",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Experian/744000161730729",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "979308f74b5052cc65f60e1ed028ea54d6cafc059531b5721c79bda624a6e61a",
-      "competencies": [
-        "aws",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "OAuth2 & JWT",
-        "Cloud Architecture",
+      "named": [
+        "Machine learning",
         "AWS",
-        "Azure",
-        "GCP",
-        "Root Cause Analysis & Debugging"
+        "Kubernetes",
+        "Docker",
+        "CI/CD",
+        "Prometheus",
+        "Grafana",
+        "Microservices"
       ],
       "facts": {
-        "yearsMin": 5,
-        "degree": "Bachelor’s degree",
         "employment": "Full-time"
       }
     },
@@ -421,6 +492,10 @@
         "Machine Learning",
         "Python",
         "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "Python",
+        "Machine learning"
       ],
       "facts": {
         "yearsMin": 8,
@@ -450,6 +525,11 @@
         "REST APIs",
         "Node.js",
         "Design Systems"
+      ],
+      "named": [
+        "JavaScript",
+        "TypeScript",
+        "React"
       ],
       "facts": {
         "degree": "Bachelor’s degree",
@@ -489,6 +569,22 @@
         "Azure",
         "Jira & Agile"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "C#",
+        "Ruby",
+        "SQL",
+        "Generative AI / LLMs",
+        "Azure",
+        "CI/CD",
+        "Git",
+        "Selenium",
+        "Playwright / Cypress",
+        "Test automation",
+        "Agile / Scrum"
+      ],
       "facts": {
         "yearsMin": 5,
         "degree": "Bachelor’s degree",
@@ -518,6 +614,14 @@
         "Grafana",
         "Prometheus",
         "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "SQL",
+        "SQL Server",
+        "AWS",
+        "Prometheus",
+        "Grafana",
+        "Splunk"
       ],
       "facts": {
         "yearsMin": 13,
@@ -551,6 +655,16 @@
         "Scalable Logging & Monitoring",
         "Root Cause Analysis & Debugging"
       ],
+      "named": [
+        "SQL",
+        "SQL Server",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Prometheus",
+        "Grafana",
+        "Splunk"
+      ],
       "facts": {
         "yearsMin": 9,
         "employment": "Full-time"
@@ -569,13 +683,10 @@
       "competencies": [
         "ml",
         "databases",
-        "devops",
         "security",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Grafana",
-        "OAuth2 & JWT",
         "REST APIs",
         "Unit Testing",
         "Web Security & OWASP",
@@ -584,6 +695,16 @@
         "Generative AI",
         "Data Modeling",
         "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "SQL",
+        "Oracle Database",
+        "Generative AI / LLMs",
+        "Linux",
+        "REST APIs",
+        "Unit testing",
+        "Security testing",
+        "Salesforce"
       ],
       "facts": {
         "employment": "Full-time"
@@ -601,14 +722,12 @@
       "contentHash": "dd32d58741123f39861052ae225b9ede72369260eab4a87bd1784b4ae4445494",
       "competencies": [
         "aws",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Grafana",
-        "Cloud Cost Optimization",
-        "Computer Science Fundamentals"
+        "Cloud Cost Optimization"
       ],
+      "named": [],
       "facts": {
         "degree": "Bachelor’s degree",
         "employment": "Full-time"
@@ -637,6 +756,15 @@
         "Feature Engineering",
         "Git",
         "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Spark",
+        "Databricks",
+        "Machine learning",
+        "Statistics",
+        "Git"
       ],
       "facts": {
         "yearsMin": 3,

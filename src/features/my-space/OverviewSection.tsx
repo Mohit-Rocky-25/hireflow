@@ -246,9 +246,9 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
       line: 'See how you match roles at real companies',
     },
     {
-      label: 'Career Path',
+      label: 'Careers',
       to: '/tools/career-path',
-      line: 'Levels, ladders and a roadmap to your target role',
+      line: 'Who is hiring and the skills they ask for',
     },
   ].filter((t) => heldToolAt(t.to) === null);
 

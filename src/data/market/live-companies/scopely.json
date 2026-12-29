@@ -1,0 +1,187 @@
+{
+  "companyId": "scopely",
+  "companyName": "Scopely",
+  "ats": "greenhouse",
+  "slug": "scopely",
+  "tier": "MNC",
+  "sector": "Mobile Games",
+  "headquarters": "Culver City, USA",
+  "website": "https://www.scopely.com",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 4,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-5347405008",
+      "title": "Principal Software Engineer (Unity) - WWE Champions",
+      "level": "Principal",
+      "location": "IN - Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Live Games Portfolio",
+      "sourceUrl": "https://job-boards.greenhouse.io/scopely/jobs/5347405008?gh_jid=5347405008",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "6e670045cd86ee649c591c9e112863e2222c538dfa83a3d4c100b46ec51ff676",
+      "competencies": [
+        "devops",
+        "swift",
+        "kotlin",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "C#",
+        "Continuous Delivery",
+        "ETL Pipelines",
+        "iOS Development",
+        "Android Development",
+        "CI/CD Pipelines"
+      ],
+      "named": [
+        "C#",
+        "Android",
+        "iOS",
+        "ETL / data pipelines",
+        "CI/CD",
+        "Object-oriented programming"
+      ],
+      "facts": {
+        "yearsMin": 8
+      }
+    },
+    {
+      "id": "gh-5501990008",
+      "title": "QA Manager - WWE Champions",
+      "level": "Engineering Manager",
+      "location": "IN - Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Live Games Portfolio",
+      "sourceUrl": "https://job-boards.greenhouse.io/scopely/jobs/5501990008?gh_jid=5501990008",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "374c2df246ccb862e285f8515c98527b4752eea5c89032320fb3b99a1b5ccb96",
+      "competencies": [
+        "swift",
+        "kotlin",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Integration Testing",
+        "iOS Development",
+        "Android Development",
+        "Jira"
+      ],
+      "named": [
+        "Android",
+        "iOS",
+        "Test automation",
+        "Jira"
+      ],
+      "facts": {
+        "yearsMin": 8
+      }
+    },
+    {
+      "id": "gh-5501992008",
+      "title": "Senior Software Engineer ( Web Full Stack) - WWE Champions",
+      "level": "Senior",
+      "location": "IN - Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Live Games Portfolio",
+      "sourceUrl": "https://job-boards.greenhouse.io/scopely/jobs/5501992008?gh_jid=5501992008",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "20dcf6fe40d97ba432a3e93a0023cf988560ed811db29dc7c1a5e69d214f4ba5",
+      "competencies": [
+        "nodejs",
+        "react",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "React",
+        "Next.js",
+        "TypeScript",
+        "Node.js",
+        "NestJS",
+        "CI/CD Pipelines",
+        "JavaScript",
+        "REST APIs",
+        "PostgreSQL",
+        "Data Modeling",
+        "Redis",
+        "AWS",
+        "Docker",
+        "Technical Leadership & Mentorship",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "JavaScript",
+        "TypeScript",
+        "SQL",
+        "React",
+        "Next.js",
+        "Node.js",
+        "PostgreSQL",
+        "Redis",
+        "AWS",
+        "Docker",
+        "CI/CD",
+        "REST APIs",
+        "Test automation"
+      ],
+      "facts": {
+        "yearsMin": 5
+      }
+    },
+    {
+      "id": "gh-5501988008",
+      "title": "Software Engineer (Backend) - WWE Champions",
+      "level": "Mid-Level",
+      "location": "IN - Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Live Games Portfolio",
+      "sourceUrl": "https://job-boards.greenhouse.io/scopely/jobs/5501988008?gh_jid=5501988008",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "0682a907d587b4ec6be36bd1b2e5eeb703148562be0c0644733c44e350d98066",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "Django",
+        "Object-Oriented Programming",
+        "Data Modeling",
+        "DynamoDB",
+        "Redis",
+        "Git",
+        "Data Structures",
+        "Algorithms",
+        "Docker",
+        "AWS",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Python",
+        "Django / Flask / FastAPI",
+        "Redis",
+        "DynamoDB",
+        "AWS",
+        "Docker",
+        "REST APIs",
+        "Data structures and algorithms",
+        "Object-oriented programming",
+        "Test automation"
+      ],
+      "facts": {
+        "yearsMin": 2
+      }
+    }
+  ]
+}

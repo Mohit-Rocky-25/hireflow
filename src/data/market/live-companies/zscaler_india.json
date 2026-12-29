@@ -7,8 +7,8 @@
   "sector": "Cybersecurity & Cloud Security",
   "headquarters": "Bengaluru / Chandigarh",
   "website": "https://www.zscaler.com",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
-  "liveRoleCount": 43,
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 44,
   "status": "verified",
   "confidence": "high",
   "roles": [
@@ -49,6 +49,25 @@
         "Go",
         "Python"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "Go",
+        "Rust",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "CI/CD",
+        "Git",
+        "gRPC",
+        "Microservices",
+        "System design",
+        "Test automation",
+        "Agile / Scrum"
+      ],
       "facts": {}
     },
     {
@@ -69,6 +88,9 @@
         "Data Encryption & SSL/TLS",
         "Root Cause Analysis & Debugging"
       ],
+      "named": [
+        "Agile / Scrum"
+      ],
       "facts": {
         "yearsMin": 8,
         "degree": "Bachelor’s degree"
@@ -87,7 +109,6 @@
       "competencies": [
         "python",
         "ml",
-        "security",
         "systemdesign"
       ],
       "requiredSkills": [
@@ -95,8 +116,13 @@
         "Linux",
         "Python",
         "Data Encryption & SSL/TLS",
-        "OAuth2 & JWT",
         "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Python",
+        "Machine learning",
+        "Networking",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 8
@@ -115,22 +141,25 @@
       "competencies": [
         "python",
         "ml",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
         "Site Reliability Engineering",
         "System Design",
-        "Prometheus",
-        "Grafana",
-        "Ansible",
         "Machine Learning",
         "Python",
         "Networking Protocols",
         "Linux",
         "High Availability & Fault Tolerance",
-        "Feature Engineering",
         "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Python",
+        "Go",
+        "Machine learning",
+        "Linux",
+        "Networking",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 8
@@ -163,16 +192,28 @@
         "High Availability & Fault Tolerance",
         "Distributed Systems",
         "Machine Learning",
-        "Feature Engineering",
         "Cloud Architecture",
         "Go",
         "Java",
         "Python",
         "Kubernetes",
-        "Terraform",
         "CI/CD Pipelines",
         "PostgreSQL",
         "Redis"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Go",
+        "SQL",
+        "PostgreSQL",
+        "Redis",
+        "Machine learning",
+        "Kubernetes",
+        "CI/CD",
+        "Microservices",
+        "Distributed systems",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 10
@@ -210,11 +251,26 @@
         "EKS",
         "Microservices",
         "Kafka",
-        "Prometheus",
         "Python",
         "AWS",
         "Site Reliability Engineering",
-        "Load Balancing"
+        "Load Balancing",
+        "State Management"
+      ],
+      "named": [
+        "Python",
+        "Go",
+        "Kafka",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "AWS",
+        "Kubernetes",
+        "Terraform",
+        "CI/CD",
+        "Linux",
+        "Microservices",
+        "IAM",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 10
@@ -245,7 +301,6 @@
         "PyTorch",
         "SQL",
         "Feature Engineering",
-        "Natural Language Processing",
         "Generative AI",
         "Deep Learning",
         "Operating Systems",
@@ -253,6 +308,20 @@
         "Azure",
         "GCP",
         "MLOps"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Spark",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "PyTorch",
+        "pandas / NumPy",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Operating systems",
+        "Agile / Scrum"
       ],
       "facts": {}
     },
@@ -269,7 +338,6 @@
       "competencies": [
         "aws",
         "ml",
-        "devops",
         "security",
         "concurrency",
         "systemdesign"
@@ -277,17 +345,24 @@
       "requiredSkills": [
         "Machine Learning",
         "Cybersecurity",
-        "OAuth2 & JWT",
-        "Prometheus",
         "Distributed Systems",
         "High Availability & Fault Tolerance",
         "Microservices",
         "AWS",
         "GCP",
         "Azure",
-        "Natural Language Processing",
-        "Serverless",
-        "Computer Science Fundamentals"
+        "Serverless"
+      ],
+      "named": [
+        "Machine learning",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Microservices",
+        "Distributed systems",
+        "System design",
+        "Agile / Scrum"
       ],
       "facts": {}
     },
@@ -315,6 +390,14 @@
         "Azure",
         "Root Cause Analysis & Debugging",
         "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "C",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Linux",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 10
@@ -352,6 +435,19 @@
         "Networking Protocols",
         "Technical Leadership & Mentorship"
       ],
+      "named": [
+        "C++",
+        "Go",
+        "C",
+        "Rust",
+        "Machine learning",
+        "CI/CD",
+        "Linux",
+        "gRPC",
+        "Distributed systems",
+        "Networking",
+        "Agile / Scrum"
+      ],
       "facts": {
         "yearsMin": 14
       }
@@ -387,6 +483,19 @@
         "Go",
         "Networking Protocols",
         "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "C++",
+        "Go",
+        "C",
+        "Rust",
+        "Machine learning",
+        "CI/CD",
+        "Linux",
+        "gRPC",
+        "Distributed systems",
+        "Networking",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 14
@@ -428,6 +537,23 @@
         "Networking Protocols",
         "Linux"
       ],
+      "named": [
+        "Python",
+        "C++",
+        "Go",
+        "C",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Terraform",
+        "Ansible",
+        "Linux",
+        "Prometheus",
+        "Grafana",
+        "Networking",
+        "Agile / Scrum"
+      ],
       "facts": {
         "yearsMin": 2,
         "yearsMax": 3
@@ -446,7 +572,6 @@
       "competencies": [
         "python",
         "ml",
-        "security",
         "systemdesign"
       ],
       "requiredSkills": [
@@ -454,8 +579,13 @@
         "Linux",
         "Python",
         "Data Encryption & SSL/TLS",
-        "OAuth2 & JWT",
         "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Python",
+        "Machine learning",
+        "Networking",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 6
@@ -484,6 +614,15 @@
         "C",
         "Microservices",
         "Linux"
+      ],
+      "named": [
+        "Rust",
+        "Machine learning",
+        "Linux",
+        "Microservices",
+        "Distributed systems",
+        "Networking",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 14
@@ -514,10 +653,18 @@
         "Go",
         "High Availability & Fault Tolerance",
         "State Management",
-        "Feature Engineering",
         "Cybersecurity",
         "Root Cause Analysis & Debugging",
         "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Go",
+        "Rust",
+        "Generative AI / LLMs",
+        "Distributed systems",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 12
@@ -536,17 +683,26 @@
       "competencies": [
         "kubernetes",
         "ml",
-        "security",
         "systemdesign"
       ],
       "requiredSkills": [
         "gRPC",
-        "OAuth2 & JWT",
         "Machine Learning",
         "Integration Testing",
         "Microservices",
         "Docker",
         "Kubernetes"
+      ],
+      "named": [
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Kubernetes",
+        "Docker",
+        "gRPC",
+        "Microservices",
+        "Test automation",
+        "API testing",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 3
@@ -564,24 +720,30 @@
       "contentHash": "bccdc6b56d5d36ef13437785bf4bbb946ab5d2adb865834026264704e7033771",
       "competencies": [
         "java",
-        "golang",
         "ml",
         "databases",
-        "devops",
         "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Natural Language Processing",
         "Machine Learning",
-        "Grafana",
-        "Go",
         "Java",
         "Distributed Systems",
         "gRPC",
         "Message Queuing Patterns",
         "PostgreSQL",
         "Operating Systems"
+      ],
+      "named": [
+        "Java",
+        "SQL",
+        "PostgreSQL",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "gRPC",
+        "Distributed systems",
+        "Operating systems",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 5,
@@ -614,8 +776,16 @@
         "Java",
         "C++",
         "Rust",
+        "JavaScript"
+      ],
+      "named": [
+        "Java",
         "JavaScript",
-        "Feature Engineering"
+        "C++",
+        "Go",
+        "Rust",
+        "Machine learning",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 10
@@ -633,20 +803,24 @@
       "contentHash": "fb22fa65f88a1d14259db6f68eb50ea4c21dd67c754831ae722e55c7e950b951",
       "competencies": [
         "ml",
-        "devops",
         "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
         "gRPC",
         "ETL Pipelines",
-        "Grafana",
         "Concurrency & Multithreading",
         "Machine Learning",
         "C++",
         "Rust",
-        "Linux Kernel & Systems Programming",
-        "Feature Engineering"
+        "Linux Kernel & Systems Programming"
+      ],
+      "named": [
+        "C++",
+        "Rust",
+        "ETL / data pipelines",
+        "Machine learning",
+        "Agile / Scrum"
       ],
       "facts": {}
     },
@@ -671,6 +845,12 @@
         "Data Encryption & SSL/TLS",
         "Load Balancing",
         "System Design"
+      ],
+      "named": [
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Networking",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 8
@@ -712,9 +892,88 @@
         "Networking Protocols",
         "Linux"
       ],
+      "named": [
+        "Python",
+        "C++",
+        "Go",
+        "C",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Terraform",
+        "Ansible",
+        "Linux",
+        "Prometheus",
+        "Grafana",
+        "Networking",
+        "Agile / Scrum"
+      ],
       "facts": {
         "yearsMin": 3,
         "yearsMax": 5
+      }
+    },
+    {
+      "id": "gh-5324348007",
+      "title": "Sr. Site Reliability Engineer (Linux/Network Troubleshooting/Automation)",
+      "level": "Senior",
+      "location": "Bangalore, IND",
+      "workplaceType": "unspecified",
+      "department": "Zero Trust Exchange",
+      "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5324348007",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "82fb0aea05d403b4ae87a287132cadcd12b8d526022d84bd93eeb4f42782025d",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Linux",
+        "Site Reliability Engineering",
+        "Grafana",
+        "Machine Learning",
+        "Distributed Systems",
+        "C",
+        "Java",
+        "Go",
+        "Python",
+        "AWS",
+        "Terraform",
+        "Ansible",
+        "Kubernetes",
+        "EKS",
+        "GCP"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Go",
+        "SQL",
+        "Machine learning",
+        "AWS",
+        "Kubernetes",
+        "Terraform",
+        "Ansible",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "Linux",
+        "Grafana",
+        "Distributed systems",
+        "Networking",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 3
       }
     },
     {
@@ -740,6 +999,15 @@
         "Computer Science Fundamentals",
         "Root Cause Analysis & Debugging"
       ],
+      "named": [
+        "C",
+        "Git",
+        "Linux",
+        "Data structures and algorithms",
+        "Networking",
+        "Operating systems",
+        "Agile / Scrum"
+      ],
       "facts": {
         "yearsMin": 3
       }
@@ -759,7 +1027,6 @@
         "aws",
         "ml",
         "databases",
-        "devops",
         "concurrency",
         "systemdesign"
       ],
@@ -768,7 +1035,6 @@
         "ETL Pipelines",
         "Feature Engineering",
         "State Management",
-        "Prometheus",
         "Machine Learning",
         "Spring Boot",
         "Redis",
@@ -778,6 +1044,20 @@
         "AWS",
         "Generative AI",
         "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Java",
+        "Spring Boot",
+        "Redis",
+        "BigQuery",
+        "ETL / data pipelines",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Distributed systems",
+        "Agile / Scrum"
       ],
       "facts": {}
     },
@@ -817,40 +1097,27 @@
         "Networking Protocols",
         "Linux"
       ],
+      "named": [
+        "Python",
+        "C++",
+        "Go",
+        "C",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Terraform",
+        "Ansible",
+        "Linux",
+        "Prometheus",
+        "Grafana",
+        "Networking",
+        "Agile / Scrum"
+      ],
       "facts": {
         "yearsMin": 7,
         "yearsMax": 11
       }
-    },
-    {
-      "id": "gh-5253925007",
-      "title": "Sr. Staff Software Development Engineer",
-      "level": "Staff",
-      "location": "Bangalore, IND",
-      "workplaceType": "unspecified",
-      "department": "Zero Trust Exchange",
-      "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5253925007",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "017d32bc3906ce254e3e9d849ac05d3dfebe80e09ddf68d874bc984c696ab0d6",
-      "competencies": [
-        "java",
-        "aws",
-        "kubernetes",
-        "ml",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "AWS",
-        "OAuth2 & JWT",
-        "Machine Learning",
-        "Java",
-        "Object-Oriented Programming",
-        "Spring Boot",
-        "Docker",
-        "Kubernetes"
-      ],
-      "facts": {}
     },
     {
       "id": "gh-5287169007",
@@ -891,6 +1158,27 @@
         "AWS",
         "Azure"
       ],
+      "named": [
+        "Java",
+        "Go",
+        "Rust",
+        "SQL",
+        "PostgreSQL",
+        "MySQL",
+        "MongoDB",
+        "Cassandra",
+        "Kafka",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Prometheus",
+        "Grafana",
+        "Microservices",
+        "Agile / Scrum"
+      ],
       "facts": {}
     },
     {
@@ -907,24 +1195,69 @@
         "python",
         "golang",
         "ml",
-        "devops",
         "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
         "Distributed Systems",
-        "Ansible",
         "Machine Learning",
         "Python",
         "Go",
         "Linux",
         "Networking Protocols",
-        "Feature Engineering",
         "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Python",
+        "Go",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Linux",
+        "Distributed systems",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 5
       }
+    },
+    {
+      "id": "gh-5253925007",
+      "title": "Sr. Staff Software Development Engineer",
+      "level": "Staff",
+      "location": "Bangalore, IND",
+      "workplaceType": "unspecified",
+      "department": "Zero Trust Exchange",
+      "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5253925007",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "contentHash": "017d32bc3906ce254e3e9d849ac05d3dfebe80e09ddf68d874bc984c696ab0d6",
+      "competencies": [
+        "java",
+        "kubernetes",
+        "ml",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "OAuth2 & JWT",
+        "Machine Learning",
+        "Java",
+        "Object-Oriented Programming",
+        "Spring Boot",
+        "Docker",
+        "Kubernetes"
+      ],
+      "named": [
+        "Java",
+        "Spring Boot",
+        "Machine learning",
+        "Kubernetes",
+        "Docker",
+        "REST APIs",
+        "Object-oriented programming",
+        "IAM",
+        "Agile / Scrum"
+      ],
+      "facts": {}
     },
     {
       "id": "gh-5287177007",
@@ -951,6 +1284,14 @@
         "Root Cause Analysis & Debugging",
         "Technical Leadership & Mentorship"
       ],
+      "named": [
+        "C",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Linux",
+        "Agile / Scrum"
+      ],
       "facts": {
         "yearsMin": 7
       }
@@ -976,7 +1317,6 @@
       "requiredSkills": [
         "C++",
         "Linux",
-        "OAuth2 & JWT",
         "Performance & Load Testing",
         "Machine Learning",
         "Data Encryption & SSL/TLS",
@@ -985,10 +1325,18 @@
         "Distributed Systems",
         "Python",
         "CI/CD Pipelines",
-        "Grafana",
-        "Message Queuing Patterns",
-        "Prometheus",
-        "Computer Science Fundamentals"
+        "Message Queuing Patterns"
+      ],
+      "named": [
+        "Python",
+        "C++",
+        "C",
+        "Machine learning",
+        "CI/CD",
+        "Linux",
+        "Distributed systems",
+        "Networking",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 7
@@ -1021,14 +1369,29 @@
         "GCP",
         "Azure",
         "Continuous Delivery",
-        "Feature Engineering",
         "CI/CD Pipelines",
         "Vulnerability Scanning",
         "Zero Trust Security",
         "Data Encryption & SSL/TLS",
         "REST APIs",
-        "Natural Language Processing",
-        "Generative AI"
+        "Generative AI",
+        "Web Security & OWASP",
+        "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "Python",
+        "Go",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "CI/CD",
+        "Git",
+        "REST APIs",
+        "Microservices",
+        "Security testing",
+        "IAM",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 8
@@ -1066,6 +1429,19 @@
         "Kubernetes",
         "Root Cause Analysis & Debugging"
       ],
+      "named": [
+        "Python",
+        "Go",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Kubernetes",
+        "Docker",
+        "Linux",
+        "Networking",
+        "Unit testing",
+        "Agile / Scrum"
+      ],
       "facts": {
         "yearsMin": 9,
         "degree": "Bachelor’s or Master’s degree"
@@ -1097,8 +1473,17 @@
         "Machine Learning",
         "Python",
         "SQL",
-        "OAuth2 & JWT",
         "Vulnerability Scanning"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "ETL / data pipelines",
+        "Machine learning",
+        "Security testing",
+        "SIEM",
+        "ServiceNow",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 5,
@@ -1141,6 +1526,23 @@
         "Networking Protocols",
         "Linux"
       ],
+      "named": [
+        "Python",
+        "C++",
+        "Go",
+        "C",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Terraform",
+        "Ansible",
+        "Linux",
+        "Prometheus",
+        "Grafana",
+        "Networking",
+        "Agile / Scrum"
+      ],
       "facts": {
         "yearsMin": 5,
         "yearsMax": 7
@@ -1170,6 +1572,13 @@
         "SQL",
         "Python",
         "Vulnerability Scanning"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Machine learning",
+        "Security testing",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 5,
@@ -1207,6 +1616,18 @@
         "AWS",
         "Kubernetes"
       ],
+      "named": [
+        "JavaScript",
+        "TypeScript",
+        "C++",
+        "Machine learning",
+        "AWS",
+        "Kubernetes",
+        "CI/CD",
+        "gRPC",
+        "Test automation",
+        "Agile / Scrum"
+      ],
       "facts": {}
     },
     {
@@ -1239,11 +1660,24 @@
         "GCP",
         "Azure",
         "Distributed Systems",
-        "Feature Engineering",
-        "Natural Language Processing",
         "CI/CD Pipelines",
         "Technical Leadership & Mentorship",
         "Jira & Agile"
+      ],
+      "named": [
+        "Java",
+        "Go",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "CI/CD",
+        "Distributed systems",
+        "Test automation",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 5
@@ -1283,9 +1717,25 @@
         "Grafana",
         "Distributed Tracing",
         "DevSecOps",
-        "Natural Language Processing",
         "Zero Trust Security",
-        "Cloud Architecture"
+        "Cloud Architecture",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Go",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Terraform",
+        "CI/CD",
+        "Prometheus",
+        "Grafana",
+        "Microservices",
+        "Distributed systems",
+        "Test automation",
+        "Security testing",
+        "Agile / Scrum"
       ],
       "facts": {}
     },
@@ -1312,6 +1762,13 @@
         "Operating Systems",
         "Computer Science Fundamentals"
       ],
+      "named": [
+        "C",
+        "Linux",
+        "Data structures and algorithms",
+        "Operating systems",
+        "Agile / Scrum"
+      ],
       "facts": {
         "yearsMin": 5
       }
@@ -1336,6 +1793,12 @@
         "Machine Learning",
         "Kotlin",
         "Data Encryption & SSL/TLS"
+      ],
+      "named": [
+        "Kotlin",
+        "Android",
+        "Machine learning",
+        "Agile / Scrum"
       ],
       "facts": {}
     },
@@ -1371,6 +1834,19 @@
         "Kubernetes",
         "Root Cause Analysis & Debugging"
       ],
+      "named": [
+        "Python",
+        "Go",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Kubernetes",
+        "Docker",
+        "Linux",
+        "Networking",
+        "Unit testing",
+        "Agile / Scrum"
+      ],
       "facts": {
         "yearsMin": 7,
         "degree": "Bachelor’s or Master’s degree"
@@ -1399,7 +1875,6 @@
       "requiredSkills": [
         "Java",
         "Distributed Systems",
-        "Prometheus",
         "CI/CD Pipelines",
         "Machine Learning",
         "AWS",
@@ -1411,7 +1886,29 @@
         "PostgreSQL",
         "Redis",
         "Terraform",
-        "Ansible"
+        "Ansible",
+        "NoSQL Architecture"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Go",
+        "SQL",
+        "PostgreSQL",
+        "Redis",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Terraform",
+        "Ansible",
+        "CI/CD",
+        "GraphQL",
+        "Microservices",
+        "Distributed systems",
+        "Test automation",
+        "IAM",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 5
@@ -1440,7 +1937,6 @@
       "requiredSkills": [
         "Java",
         "Distributed Systems",
-        "Prometheus",
         "CI/CD Pipelines",
         "Machine Learning",
         "AWS",
@@ -1452,7 +1948,29 @@
         "PostgreSQL",
         "Redis",
         "Terraform",
-        "Ansible"
+        "Ansible",
+        "NoSQL Architecture"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Go",
+        "SQL",
+        "PostgreSQL",
+        "Redis",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Terraform",
+        "Ansible",
+        "CI/CD",
+        "GraphQL",
+        "Microservices",
+        "Distributed systems",
+        "Test automation",
+        "IAM",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 5
@@ -1476,11 +1994,16 @@
         "Data Encryption & SSL/TLS",
         "Zero Trust Security",
         "Linux Kernel & Systems Programming",
-        "OAuth2 & JWT",
         "gRPC",
         "C++",
         "Rust",
         "C#"
+      ],
+      "named": [
+        "C++",
+        "C#",
+        "Rust",
+        "Agile / Scrum"
       ],
       "facts": {}
     }

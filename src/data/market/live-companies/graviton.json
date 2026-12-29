@@ -7,7 +7,7 @@
   "sector": "High Frequency Trading & Quantitative Research",
   "headquarters": "Gurugram, Haryana",
   "website": "",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
   "liveRoleCount": 4,
   "status": "verified",
   "confidence": "high",
@@ -36,14 +36,24 @@
         "Python",
         "Shell Scripting",
         "Linux",
-        "SQL",
-        "Computer Science Fundamentals"
+        "SQL"
       ],
       "preferredSkills": [
         "Elasticsearch",
         "Kafka",
         "Redis",
         "CI/CD Pipelines"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Shell scripting",
+        "Redis",
+        "Kafka",
+        "CI/CD",
+        "Linux",
+        "Prometheus",
+        "Grafana"
       ],
       "facts": {
         "yearsMin": 2,
@@ -76,6 +86,15 @@
       ],
       "preferredSkills": [
         "System Design"
+      ],
+      "named": [
+        "Python",
+        "JavaScript",
+        "Shell scripting",
+        "HTML / CSS",
+        "Linux",
+        "System design",
+        "Object-oriented programming"
       ],
       "facts": {
         "yearsMin": 3,
@@ -112,6 +131,20 @@
         "Big Data Technologies",
         "Apache Spark"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "C++",
+        "C",
+        "Scala",
+        "Shell scripting",
+        "Spark",
+        "Hadoop",
+        "Linux",
+        "Data structures and algorithms",
+        "Object-oriented programming",
+        "Networking"
+      ],
       "facts": {
         "yearsMin": 3,
         "yearsMax": 5
@@ -130,18 +163,22 @@
       "competencies": [
         "python",
         "databases",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
         "Python",
-        "Grafana",
         "Data Structures",
         "Algorithms",
         "Object-Oriented Programming",
         "System Design",
         "SQL",
         "Pandas"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Data structures and algorithms",
+        "Object-oriented programming"
       ],
       "facts": {}
     }

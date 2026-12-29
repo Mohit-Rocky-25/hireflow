@@ -7,7 +7,7 @@
   "sector": "Databases",
   "headquarters": "Sunnyvale, USA",
   "website": "https://www.yugabyte.com",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
   "liveRoleCount": 4,
   "standalone": true,
   "status": "verified",
@@ -27,7 +27,6 @@
         "python",
         "aws",
         "databases",
-        "devops",
         "security",
         "systemdesign"
       ],
@@ -35,11 +34,16 @@
         "PostgreSQL",
         "Cloud Architecture",
         "SQL",
-        "Grafana",
         "Cybersecurity",
-        "Ansible",
         "Shell Scripting",
         "Python"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Shell scripting",
+        "PostgreSQL",
+        "Security testing"
       ],
       "facts": {
         "yearsMin": 5,
@@ -61,8 +65,6 @@
         "golang",
         "nodejs",
         "databases",
-        "devops",
-        "security",
         "concurrency",
         "systemdesign"
       ],
@@ -72,16 +74,25 @@
         "System Design",
         "gRPC",
         "Node.js",
-        "Prometheus",
         "Distributed Systems",
         "C++",
         "Operating Systems",
         "Java",
         "Go",
         "Rust",
-        "OAuth2 & JWT",
-        "Computer Science Fundamentals",
         "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Java",
+        "C++",
+        "Go",
+        "C",
+        "Rust",
+        "SQL",
+        "PostgreSQL",
+        "Distributed systems",
+        "System design",
+        "Operating systems"
       ],
       "facts": {
         "yearsMin": 5,
@@ -125,6 +136,22 @@
         "Shell Scripting",
         "Git"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "C++",
+        "SQL",
+        "Shell scripting",
+        "PostgreSQL",
+        "SQL Server",
+        "Generative AI / LLMs",
+        "CI/CD",
+        "Git",
+        "Linux",
+        "Distributed systems",
+        "Data structures and algorithms",
+        "Test automation"
+      ],
       "facts": {
         "yearsMin": 5,
         "yearsMax": 8,
@@ -163,6 +190,18 @@
       ],
       "preferredSkills": [
         "Site Reliability Engineering"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "SQL",
+        "Shell scripting",
+        "PostgreSQL",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Linux",
+        "Distributed systems"
       ],
       "facts": {
         "yearsMin": 3,

@@ -7,7 +7,7 @@
   "sector": "CRM & Support SaaS",
   "headquarters": "Palo Alto, USA",
   "website": "https://devrev.ai",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
   "liveRoleCount": 1,
   "standalone": true,
   "status": "verified",
@@ -25,14 +25,16 @@
       "contentHash": "f13bc7ef8adc6e33218a97988bdb773970ae3e8213a4e0f3cc0fd2de63294c2b",
       "competencies": [
         "ml",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Ansible",
         "ETL Pipelines",
         "Machine Learning",
         "Generative AI"
+      ],
+      "named": [
+        "ETL / data pipelines",
+        "Machine learning"
       ],
       "facts": {
         "yearsMin": 12,

@@ -1,0 +1,54 @@
+{
+  "companyId": "stockx",
+  "companyName": "StockX",
+  "ats": "greenhouse",
+  "slug": "stockx",
+  "tier": "MNC",
+  "sector": "E-commerce",
+  "headquarters": "Detroit, USA",
+  "website": "https://stockx.com",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 1,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-8980341002",
+      "title": "Engineering Manager",
+      "level": "Engineering Manager",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering & Technology",
+      "sourceUrl": "https://job-boards.greenhouse.io/stockx/jobs/8980341002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "1f7c402554f2609148c4f953ea1ac0c6c8a2e8c64f606d7d865c37ede6f60796",
+      "competencies": [
+        "aws",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "SQL",
+        "Data Structures",
+        "Algorithms",
+        "Object-Oriented Design",
+        "Microservices",
+        "Distributed Systems",
+        "AWS"
+      ],
+      "named": [
+        "SQL",
+        "Generative AI / LLMs",
+        "AWS",
+        "Microservices",
+        "Distributed systems",
+        "Data structures and algorithms"
+      ],
+      "facts": {
+        "yearsMin": 10
+      }
+    }
+  ]
+}

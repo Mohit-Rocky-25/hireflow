@@ -1,0 +1,51 @@
+{
+  "companyId": "rockstargames",
+  "companyName": "Rockstar Games",
+  "ats": "greenhouse",
+  "slug": "rockstargames",
+  "tier": "MNC",
+  "sector": "Video Games",
+  "headquarters": "New York, USA",
+  "website": "https://www.rockstargames.com",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 1,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-7827676003",
+      "title": "Senior Security Vulnerability Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "unspecified",
+      "department": "Security IT",
+      "sourceUrl": "https://job-boards.greenhouse.io/rockstargames/jobs/7827676003",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "c7689a659918efce5dabfb96ba1799ada67edd76dcc9020c4b5aeceabfa62e26",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Vulnerability Scanning",
+        "Python",
+        "Networking Protocols",
+        "Linux",
+        "REST APIs",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Python",
+        "Shell scripting",
+        "Linux",
+        "REST APIs",
+        "Networking",
+        "Security testing"
+      ],
+      "facts": {
+        "yearsMin": 5
+      }
+    }
+  ]
+}

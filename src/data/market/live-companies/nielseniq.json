@@ -7,11 +7,62 @@
   "sector": "Consumer Intelligence & Retail Measurement Analytics",
   "headquarters": "Bengaluru, Karnataka",
   "website": "",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
-  "liveRoleCount": 21,
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 20,
   "status": "verified",
   "confidence": "high",
   "roles": [
+    {
+      "id": "sr-744000169205697",
+      "title": "Manager, Engineering",
+      "level": "Engineering Manager",
+      "location": "Chennai, TN, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000169205697",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "4ea74c04a18564c0a02c2ac22428a5ec709f6291095f02bc0856add8f6b1af6e",
+      "competencies": [
+        "java",
+        "python",
+        "aws",
+        "kubernetes",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "Spring Boot",
+        "Python",
+        "REST APIs",
+        "Flask",
+        "Azure",
+        "CI/CD Pipelines",
+        "DevSecOps",
+        "Vulnerability Scanning",
+        "Docker",
+        "Kubernetes",
+        "DBMS",
+        "Jira & Agile"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Spring Boot",
+        "Django / Flask / FastAPI",
+        "pandas / NumPy",
+        "Azure",
+        "Kubernetes",
+        "Docker",
+        "CI/CD",
+        "REST APIs",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "yearsMax": 12,
+        "employment": "Full-time"
+      }
+    },
     {
       "id": "sr-744000169006388",
       "title": "Data Scientist",
@@ -27,6 +78,11 @@
       ],
       "requiredSkills": [
         "Python"
+      ],
+      "named": [
+        "Python",
+        "R",
+        "Statistics"
       ],
       "facts": {
         "employment": "Full-time"
@@ -49,6 +105,11 @@
       "requiredSkills": [
         "Python",
         "SQL"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Statistics"
       ],
       "facts": {
         "yearsMin": 3,
@@ -99,6 +160,31 @@
         "CI/CD Pipelines",
         "Kubernetes"
       ],
+      "named": [
+        "Python",
+        "SQL",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "NLP",
+        "Computer vision",
+        "PyTorch",
+        "TensorFlow",
+        "pandas / NumPy",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "CI/CD",
+        "Git",
+        "Linux",
+        "Grafana",
+        "Distributed systems",
+        "Object-oriented programming",
+        "Unit testing",
+        "Jira",
+        "Agile / Scrum"
+      ],
       "facts": {
         "yearsMin": 4,
         "degree": "Bachelor’s degree",
@@ -122,6 +208,7 @@
         "Release Management",
         "Statistical Analysis & A/B Testing"
       ],
+      "named": [],
       "facts": {
         "yearsMin": 7,
         "degree": "Bachelor’s or Master’s degree",
@@ -149,6 +236,15 @@
         "Python",
         "Azure"
       ],
+      "named": [
+        "Python",
+        "SQL",
+        "Tableau",
+        "Power BI",
+        "Azure",
+        "Git",
+        "Agile / Scrum"
+      ],
       "facts": {
         "yearsMin": 3,
         "employment": "Full-time"
@@ -169,6 +265,10 @@
       ],
       "requiredSkills": [
         "Python"
+      ],
+      "named": [
+        "Python",
+        "Statistics"
       ],
       "facts": {
         "yearsMin": 2,
@@ -197,7 +297,6 @@
         "Machine Learning",
         "Generative AI",
         "System Design",
-        "Natural Language Processing",
         "Python",
         "SQL",
         "Apache Spark",
@@ -205,8 +304,21 @@
         "GCP",
         "MLOps",
         "Git",
-        "CI/CD Pipelines",
-        "Computer Science Fundamentals"
+        "CI/CD Pipelines"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Spark",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Statistics",
+        "Azure",
+        "Google Cloud",
+        "CI/CD",
+        "Git",
+        "System design",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 10,
@@ -233,7 +345,6 @@
       ],
       "requiredSkills": [
         "Machine Learning",
-        "Natural Language Processing",
         "Deep Learning",
         "PyTorch",
         "TensorFlow",
@@ -249,31 +360,26 @@
       "preferredSkills": [
         "Algorithms"
       ],
+      "named": [
+        "Python",
+        "SQL",
+        "Spark",
+        "Databricks",
+        "ETL / data pipelines",
+        "Machine learning",
+        "Deep learning",
+        "PyTorch",
+        "TensorFlow",
+        "Statistics",
+        "Azure",
+        "CI/CD",
+        "Git",
+        "Data structures and algorithms",
+        "Agile / Scrum"
+      ],
       "facts": {
         "yearsMin": 6,
         "degree": "PhD",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000166302571",
-      "title": "Digital Content & Learning Technology Specialist",
-      "level": "Entry / Fresher",
-      "location": "Pune, MH, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000166302571",
-      "firstSeen": "2026-12-11T02:56:47.319Z",
-      "contentHash": "69c2890b8d4b869bc39346f9ccce509f5586ced51aa089599ecd44c91024b5c6",
-      "competencies": [
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Grafana"
-      ],
-      "facts": {
-        "yearsMin": 1,
-        "yearsMax": 3,
         "employment": "Full-time"
       }
     },
@@ -296,6 +402,9 @@
       "preferredSkills": [
         "OAuth2 & JWT"
       ],
+      "named": [
+        "Salesforce"
+      ],
       "facts": {
         "employment": "Full-time"
       }
@@ -311,15 +420,18 @@
       "contentHash": "65faaa30398856bd7c5db7e4db11724f7a5a682254418409fea8f8b94599b314",
       "competencies": [
         "databases",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Grafana",
         "Root Cause Analysis & Debugging"
       ],
       "preferredSkills": [
         "SQL"
+      ],
+      "named": [
+        "SQL",
+        "Tableau",
+        "Power BI"
       ],
       "facts": {
         "yearsMin": 2,
@@ -345,6 +457,15 @@
         "Data Modeling",
         "Data Structures",
         "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "Python",
+        "ETL / data pipelines",
+        "Excel",
+        "Statistics",
+        "Linux",
+        "Data structures and algorithms",
+        "SAP"
       ],
       "facts": {
         "yearsMin": 3,
@@ -377,8 +498,18 @@
         "Postman"
       ],
       "preferredSkills": [
+        "Microservices"
+      ],
+      "named": [
+        "Java",
+        "JavaScript",
+        "TypeScript",
+        "CI/CD",
         "Microservices",
-        "Grafana"
+        "Selenium",
+        "Playwright / Cypress",
+        "Test automation",
+        "API testing"
       ],
       "facts": {
         "yearsMin": 8,
@@ -411,6 +542,19 @@
         "Git",
         "Jira & Agile"
       ],
+      "named": [
+        "Python",
+        "SQL",
+        "Spark",
+        "Databricks",
+        "Machine learning",
+        "Statistics",
+        "Azure",
+        "Google Cloud",
+        "Git",
+        "Data structures and algorithms",
+        "Agile / Scrum"
+      ],
       "facts": {
         "yearsMin": 6,
         "yearsMax": 10,
@@ -436,6 +580,12 @@
         "Jira",
         "Jira & Agile"
       ],
+      "named": [
+        "Excel",
+        "Machine learning",
+        "Jira",
+        "Agile / Scrum"
+      ],
       "facts": {
         "yearsMin": 6,
         "employment": "Full-time"
@@ -451,59 +601,19 @@
       "firstSeen": "2026-12-11T02:27:35.612Z",
       "contentHash": "e76352658827884d4f8975d8e5f009b0e499877da3ede7e3c7dc4044f68cb839",
       "competencies": [
-        "aws",
         "security",
         "systemdesign"
       ],
       "requiredSkills": [
-        "AWS",
         "Security Compliance",
         "System Design"
       ],
-      "facts": {
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000162481749",
-      "title": "AI Analyst, BI",
-      "level": "Senior",
-      "location": "Pune, MH, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000162481749",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "d9d3254171d5201f86258a84c683508b6d8ceb74a78d047c61280e0e7222fb84",
-      "competencies": [
-        "python",
-        "aws",
-        "kubernetes",
-        "ml",
-        "databases",
-        "devops",
-        "security",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Python",
-        "Azure",
-        "Generative AI",
-        "System Design",
-        "Object-Oriented Programming",
-        "Object-Oriented Design",
-        "Pandas",
-        "SQL Server",
-        "REST APIs",
-        "LangChain",
-        "Microservices",
-        "AWS",
-        "GCP",
-        "SQL",
-        "CI/CD Pipelines"
+      "named": [
+        "IAM",
+        "Salesforce",
+        "SAP"
       ],
       "facts": {
-        "yearsMin": 6,
-        "yearsMax": 8,
         "employment": "Full-time"
       }
     },
@@ -545,6 +655,26 @@
         "Pandas",
         "Deep Learning"
       ],
+      "named": [
+        "Python",
+        "Spark",
+        "Databricks",
+        "ETL / data pipelines",
+        "Machine learning",
+        "Deep learning",
+        "Generative AI / LLMs",
+        "NLP",
+        "pandas / NumPy",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "CI/CD",
+        "Git",
+        "Microservices",
+        "Object-oriented programming",
+        "Test automation",
+        "Agile / Scrum"
+      ],
       "facts": {
         "yearsMin": 8,
         "employment": "Full-time"
@@ -579,6 +709,19 @@
         "Python",
         "Pandas"
       ],
+      "named": [
+        "Python",
+        "Spark",
+        "Databricks",
+        "ETL / data pipelines",
+        "Machine learning",
+        "pandas / NumPy",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "System design",
+        "Agile / Scrum"
+      ],
       "facts": {
         "yearsMin": 10,
         "employment": "Full-time"
@@ -603,6 +746,13 @@
         "Statistical Analysis & A/B Testing",
         "Deep Learning",
         "Python",
+        "Git"
+      ],
+      "named": [
+        "Python",
+        "Machine learning",
+        "Deep learning",
+        "Statistics",
         "Git"
       ],
       "facts": {
@@ -630,6 +780,13 @@
         "Statistical Analysis & A/B Testing",
         "Deep Learning",
         "Python",
+        "Git"
+      ],
+      "named": [
+        "Python",
+        "Machine learning",
+        "Deep learning",
+        "Statistics",
         "Git"
       ],
       "facts": {

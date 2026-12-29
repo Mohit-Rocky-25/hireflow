@@ -1,0 +1,1122 @@
+{
+  "companyId": "pubmatic",
+  "companyName": "PubMatic",
+  "ats": "greenhouse",
+  "slug": "pubmatic",
+  "tier": "MNC",
+  "sector": "Advertising Technology",
+  "headquarters": "Redwood City, USA",
+  "website": "https://pubmatic.com",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 22,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-5481192008",
+      "title": "Architect, Machine Learning Platform",
+      "level": "Staff",
+      "location": "Pune, IN",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://pubmatic.com/job/?gh_jid=5481192008",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "340acdcac1c9aa6eca6d1a61fd950237446bd9cdbf9841a0226a28a9049b5f5a",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "ml",
+        "devops",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Kubernetes",
+        "MLOps",
+        "CI/CD Pipelines",
+        "Feature Engineering",
+        "Statistical Analysis & A/B Testing",
+        "System Design",
+        "Distributed Systems",
+        "Python",
+        "Docker",
+        "Linux",
+        "Apache Spark",
+        "Big Data Technologies",
+        "Technical Leadership & Mentorship"
+      ],
+      "preferredSkills": [
+        "PyTorch",
+        "TensorFlow",
+        "AWS",
+        "Generative AI"
+      ],
+      "named": [
+        "Python",
+        "Spark",
+        "Hadoop",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "PyTorch",
+        "TensorFlow",
+        "AWS",
+        "Kubernetes",
+        "Docker",
+        "CI/CD",
+        "Git",
+        "Linux",
+        "Distributed systems"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-5419108008",
+      "title": "Manager, Engineering - Data & Analytics",
+      "level": "Engineering Manager",
+      "location": "Pune, IN",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://pubmatic.com/job/?gh_jid=5419108008",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "0f4199a0c14795b5e0e1692737c715bf174d4b7ee3abb139d5855f90d56c440c",
+      "competencies": [
+        "ml",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "System Design",
+        "Kafka",
+        "Apache Spark",
+        "Snowflake",
+        "Big Data Technologies",
+        "Data Governance & Quality",
+        "Statistical Analysis & A/B Testing",
+        "ETL Pipelines",
+        "Data Modeling",
+        "Generative AI",
+        "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "Kafka",
+        "Spark",
+        "Snowflake",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Git"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-5519989008",
+      "title": "Principal/Senior Software Engineer, Adtech Platform (Mobile App Monetization)",
+      "level": "Principal",
+      "location": "Pune, IN",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://pubmatic.com/job/?gh_jid=5519989008",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "451b1703e2f3a50c9d49e0bd444a483b522199bf7b54ddd49ed449af622c4657",
+      "competencies": [
+        "ml",
+        "security",
+        "kotlin",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Site Reliability Engineering",
+        "Machine Learning",
+        "System Design",
+        "Load Balancing",
+        "Security Compliance",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Android Development",
+        "Generative AI",
+        "Statistical Analysis & A/B Testing"
+      ],
+      "named": [
+        "Android",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Git",
+        "System design"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-5369682008",
+      "title": "Principal/Senior/Software Engineer - AgenticOS",
+      "level": "Principal",
+      "location": "Pune, IN",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://pubmatic.com/job/?gh_jid=5369682008",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "b3b237f90ae644726d228be46ad0290bdbf5df0c6331e38bd93131c97e1a8a42",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Generative AI",
+        "Vector Search & Embeddings",
+        "Algorithms",
+        "System Design",
+        "Python",
+        "Machine Learning",
+        "TensorFlow",
+        "PyTorch"
+      ],
+      "preferredSkills": [
+        "Deep Learning",
+        "AWS",
+        "GCP",
+        "Azure",
+        "Docker",
+        "Kubernetes"
+      ],
+      "named": [
+        "Python",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "PyTorch",
+        "TensorFlow",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Data structures and algorithms",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "yearsMax": 10
+      }
+    },
+    {
+      "id": "gh-5169456008",
+      "title": "Principal/Senior Software Engineer - Java",
+      "level": "Principal",
+      "location": "Pune, IN",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://pubmatic.com/job/?gh_jid=5169456008",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "b41dc6e2889469a517b9cfbe8b54139fde77bd338fd862d32e2efcaa95a28653",
+      "competencies": [
+        "java",
+        "react",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "Generative AI",
+        "Spring Boot",
+        "RabbitMQ",
+        "Elasticsearch",
+        "MySQL",
+        "PostgreSQL",
+        "Prometheus",
+        "Grafana",
+        "Scalable Logging & Monitoring",
+        "Object-Oriented Design",
+        "Distributed Systems",
+        "Data Modeling",
+        "Kafka",
+        "Redis"
+      ],
+      "named": [
+        "Java",
+        "SQL",
+        "Angular",
+        "Spring Boot",
+        "PostgreSQL",
+        "MySQL",
+        "Redis",
+        "Elasticsearch",
+        "Kafka",
+        "Generative AI / LLMs",
+        "Kubernetes",
+        "Docker",
+        "CI/CD",
+        "Prometheus",
+        "Grafana",
+        "REST APIs",
+        "Distributed systems"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 8
+      }
+    },
+    {
+      "id": "gh-5519976008",
+      "title": "Principal/Senior Software Engineer - Mobile Monetization (Data Analytics)",
+      "level": "Principal",
+      "location": "Pune, IN",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://pubmatic.com/job/?gh_jid=5519976008",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "4e4f3f5ff938277a8c15d38e162ff7799e581e7e5836ce66512dff9a65d826ab",
+      "competencies": [
+        "java",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Real-Time Analytics",
+        "Distributed Systems",
+        "Big Data Technologies",
+        "Generative AI",
+        "Machine Learning",
+        "High Availability & Fault Tolerance",
+        "ETL Pipelines",
+        "Kafka",
+        "Apache Spark",
+        "Snowflake",
+        "Java",
+        "REST APIs",
+        "LangChain",
+        "LlamaIndex",
+        "Design Systems"
+      ],
+      "preferredSkills": [
+        "CI/CD Pipelines",
+        "Docker",
+        "Kubernetes",
+        "Grafana",
+        "Scalable Logging & Monitoring",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Java",
+        "Scala",
+        "SQL",
+        "Kafka",
+        "Spark",
+        "Hadoop",
+        "Snowflake",
+        "ETL / data pipelines",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "AWS",
+        "Kubernetes",
+        "Docker",
+        "CI/CD",
+        "Prometheus",
+        "Grafana",
+        "Datadog",
+        "REST APIs",
+        "Distributed systems",
+        "Data structures and algorithms",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 6
+      }
+    },
+    {
+      "id": "gh-5282036008",
+      "title": "Principal/Senior Software Engineer - Performance Advertising",
+      "level": "Principal",
+      "location": "Gurugram, IN",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://pubmatic.com/job/?gh_jid=5282036008",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "0771f3f6949d1cdaf8a2e617936853d2bf0abeb8f607bc7a5943265826f3a02e",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "ml",
+        "kotlin",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Algorithms",
+        "ETL Pipelines",
+        "Android Development",
+        "Python",
+        "Go",
+        "Java",
+        "C++",
+        "Apache Spark",
+        "Big Data Technologies",
+        "Kafka",
+        "Data Warehousing",
+        "Snowflake",
+        "Machine Learning",
+        "Performance & Load Testing"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "C++",
+        "Go",
+        "Android",
+        "Kafka",
+        "Spark",
+        "Snowflake",
+        "BigQuery",
+        "ETL / data pipelines",
+        "Machine learning",
+        "Data structures and algorithms"
+      ],
+      "facts": {
+        "yearsMin": 5
+      }
+    },
+    {
+      "id": "gh-5281957008",
+      "title": "Principal/Senior Software Engineer - Performance Advertising",
+      "level": "Principal",
+      "location": "Pune, IN",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://pubmatic.com/job/?gh_jid=5281957008",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "0771f3f6949d1cdaf8a2e617936853d2bf0abeb8f607bc7a5943265826f3a02e",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "ml",
+        "kotlin",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Algorithms",
+        "ETL Pipelines",
+        "Android Development",
+        "Python",
+        "Go",
+        "Java",
+        "C++",
+        "Apache Spark",
+        "Big Data Technologies",
+        "Kafka",
+        "Data Warehousing",
+        "Snowflake",
+        "Machine Learning",
+        "Performance & Load Testing"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "C++",
+        "Go",
+        "Android",
+        "Kafka",
+        "Spark",
+        "Snowflake",
+        "BigQuery",
+        "ETL / data pipelines",
+        "Machine learning",
+        "Data structures and algorithms"
+      ],
+      "facts": {
+        "yearsMin": 5
+      }
+    },
+    {
+      "id": "gh-5371158008",
+      "title": "Principal Software Engineer - Activate (Bidding Platform)",
+      "level": "Principal",
+      "location": "Pune, IN",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://pubmatic.com/job/?gh_jid=5371158008",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "2ef2d2b008674a75706e1c08e2e17705c11baa13df564c76fd270d69cef94816",
+      "competencies": [
+        "golang",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Go",
+        "Algorithms",
+        "Machine Learning",
+        "C++",
+        "ETL Pipelines",
+        "Kafka",
+        "Big Data Technologies",
+        "System Design",
+        "High Availability & Fault Tolerance",
+        "Distributed Systems",
+        "Apache Spark",
+        "SQL",
+        "PostgreSQL",
+        "Snowflake",
+        "AWS"
+      ],
+      "named": [
+        "C++",
+        "Go",
+        "C",
+        "SQL",
+        "PostgreSQL",
+        "Kafka",
+        "Spark",
+        "Snowflake",
+        "BigQuery",
+        "ETL / data pipelines",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Git",
+        "Distributed systems",
+        "System design",
+        "Data structures and algorithms"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-5123853008",
+      "title": "Principal Software Engineer - C/C++ Linux/Unix, Cloud",
+      "level": "Principal",
+      "location": "Pune, IN",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://pubmatic.com/job/?gh_jid=5123853008",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "feb8812364b50488129f49381775bf288a0bd2410c05680927acbd395e3c959c",
+      "competencies": [
+        "python",
+        "ml",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "C++",
+        "Linux",
+        "Algorithms",
+        "Data Structures",
+        "Generative AI",
+        "Python",
+        "MySQL",
+        "Statistical Analysis & A/B Testing",
+        "Computer Science Fundamentals"
+      ],
+      "named": [
+        "Python",
+        "C++",
+        "C",
+        "SQL",
+        "MySQL",
+        "Generative AI / LLMs",
+        "Git",
+        "Linux",
+        "Data structures and algorithms"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-5365264008",
+      "title": "Principal Software Engineer - Golang",
+      "level": "Principal",
+      "location": "Pune, IN",
+      "workplaceType": "unspecified",
+      "department": "Development: General Development",
+      "sourceUrl": "https://pubmatic.com/job/?gh_jid=5365264008",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "a3465df539a2e7f1bc4f8c0d79159e4be7d1fafdf3ddbf11b81cded4ca6062fb",
+      "competencies": [
+        "golang",
+        "kubernetes",
+        "ml",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Go",
+        "Linux",
+        "Generative AI",
+        "Kubernetes",
+        "Data Structures",
+        "Algorithms",
+        "Operating Systems",
+        "Release Management",
+        "PostgreSQL",
+        "High Availability & Fault Tolerance",
+        "Statistical Analysis & A/B Testing",
+        "Jira & Agile",
+        "Computer Science Fundamentals",
+        "Technical Leadership & Mentorship",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Go",
+        "SQL",
+        "PostgreSQL",
+        "Generative AI / LLMs",
+        "Kubernetes",
+        "Git",
+        "Linux",
+        "Data structures and algorithms",
+        "Operating systems",
+        "Test automation",
+        "Agile / Scrum"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-5514711008",
+      "title": "Senior Data Engineer Analyst",
+      "level": "Senior",
+      "location": "Pune, IN",
+      "workplaceType": "unspecified",
+      "department": "Finance",
+      "sourceUrl": "https://pubmatic.com/job/?gh_jid=5514711008",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "67ea658d385b87b836bc7c17b109d0578029d1a192b9e435493ac51e8a632821",
+      "competencies": [
+        "python",
+        "typescript",
+        "ml",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "SQL",
+        "Big Data Technologies",
+        "Snowflake",
+        "Generative AI",
+        "MySQL",
+        "HTML5",
+        "PHP",
+        "JavaScript",
+        "Python"
+      ],
+      "named": [
+        "Python",
+        "JavaScript",
+        "PHP",
+        "SQL",
+        "HTML / CSS",
+        "MySQL",
+        "Snowflake",
+        "ETL / data pipelines",
+        "Excel",
+        "Generative AI / LLMs",
+        "Statistics"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "yearsMax": 7
+      }
+    },
+    {
+      "id": "gh-5121514008",
+      "title": "Senior Machine Learning Engineer",
+      "level": "Senior",
+      "location": "Pune, IN",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://pubmatic.com/job/?gh_jid=5121514008",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "5a923de625aa6fb848f3dfc6bb79260c027a3ef6b3e905261957963ffbb118c2",
+      "competencies": [
+        "python",
+        "ml",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Algorithms",
+        "R",
+        "Python",
+        "Scikit-Learn",
+        "Pandas",
+        "SQL"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "ETL / data pipelines",
+        "Machine learning",
+        "pandas / NumPy",
+        "Statistics",
+        "Data structures and algorithms"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-5157318008",
+      "title": "Senior Machine Learning Platform Engineer",
+      "level": "Senior",
+      "location": "Pune, IN",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://pubmatic.com/job/?gh_jid=5157318008",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "d5e4b801aa8575a1fba84e1e4fd52224f0537199acbdbc516f212b4931e06589",
+      "competencies": [
+        "java",
+        "python",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Statistical Analysis & A/B Testing",
+        "Performance & Load Testing",
+        "Generative AI",
+        "Feature Engineering",
+        "Distributed Systems",
+        "Apache Spark",
+        "Big Data Technologies",
+        "Kafka",
+        "Snowflake",
+        "CI/CD Pipelines",
+        "SQL",
+        "Python",
+        "Pandas",
+        "Neo4j"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Scala",
+        "SQL",
+        "Kafka",
+        "Spark",
+        "Hadoop",
+        "Airflow",
+        "Snowflake",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "pandas / NumPy",
+        "Kubernetes",
+        "Docker",
+        "CI/CD",
+        "Grafana",
+        "Distributed systems"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-5452327008",
+      "title": "Senior Product Manager - Analytics and Agentic Platform",
+      "level": "Engineering Manager",
+      "location": "Pune, IN",
+      "workplaceType": "unspecified",
+      "department": "General Product",
+      "sourceUrl": "https://pubmatic.com/job/?gh_jid=5452327008",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "3677b1aaddc645fd0535c46270adf5398dcf315535f0e2d682f6a342c099286c",
+      "competencies": [
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Generative AI",
+        "Statistical Analysis & A/B Testing"
+      ],
+      "named": [
+        "Generative AI / LLMs"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "yearsMax": 8
+      }
+    },
+    {
+      "id": "gh-5154663008",
+      "title": "Senior Security Engineer",
+      "level": "Senior",
+      "location": "Gurugram, IN",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://pubmatic.com/job/?gh_jid=5154663008",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "1f3dd19bfcc61ff4eeb40eed50f7dd8f1f61b91bef33f215ae37881489b8a78a",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "ml",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Zero Trust Security",
+        "AWS",
+        "Linux",
+        "Web Security & OWASP",
+        "Site Reliability Engineering",
+        "Cybersecurity",
+        "Machine Learning",
+        "Python",
+        "Shell Scripting",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Kubernetes",
+        "Azure",
+        "GCP",
+        "Generative AI"
+      ],
+      "named": [
+        "Python",
+        "Shell scripting",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Linux",
+        "Networking",
+        "Security testing",
+        "SIEM",
+        "IAM"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-4994052008",
+      "title": "Senior Security Engineer",
+      "level": "Senior",
+      "location": "Pune, IN",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://pubmatic.com/job/?gh_jid=4994052008",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "1f3dd19bfcc61ff4eeb40eed50f7dd8f1f61b91bef33f215ae37881489b8a78a",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "ml",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Zero Trust Security",
+        "AWS",
+        "Linux",
+        "Web Security & OWASP",
+        "Site Reliability Engineering",
+        "Cybersecurity",
+        "Machine Learning",
+        "Python",
+        "Shell Scripting",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Kubernetes",
+        "Azure",
+        "GCP",
+        "Generative AI"
+      ],
+      "named": [
+        "Python",
+        "Shell scripting",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Linux",
+        "Networking",
+        "Security testing",
+        "SIEM",
+        "IAM"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-5250558008",
+      "title": "Senior/Software Engineer - Agentic AI",
+      "level": "Senior",
+      "location": "Pune, IN",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://pubmatic.com/job/?gh_jid=5250558008",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "a6b06ca76b3481995861f64f03be3f9365eae0421e82116e01f22b2252f5a811",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Generative AI",
+        "Vector Search & Embeddings",
+        "Algorithms",
+        "System Design",
+        "Python",
+        "Machine Learning",
+        "TensorFlow",
+        "PyTorch"
+      ],
+      "preferredSkills": [
+        "Deep Learning",
+        "AWS",
+        "GCP",
+        "Azure",
+        "Docker",
+        "Kubernetes"
+      ],
+      "named": [
+        "Python",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "PyTorch",
+        "TensorFlow",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Data structures and algorithms",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "yearsMax": 5
+      }
+    },
+    {
+      "id": "gh-5148540008",
+      "title": "Senior Software Engineer - C/C++, Linux/ Unix, Cloud",
+      "level": "Senior",
+      "location": "Pune, IN",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://pubmatic.com/job/?gh_jid=5148540008",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "456b77d3d708d6bba3a305236b4e6b42c54d6195b4552bbe4993bf4e1641e395",
+      "competencies": [
+        "python",
+        "ml",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "C++",
+        "Linux"
+      ],
+      "preferredSkills": [
+        "Data Structures",
+        "Algorithms",
+        "Generative AI",
+        "Python",
+        "MySQL",
+        "Statistical Analysis & A/B Testing",
+        "Computer Science Fundamentals"
+      ],
+      "named": [
+        "Python",
+        "C++",
+        "C",
+        "SQL",
+        "MySQL",
+        "Generative AI / LLMs",
+        "Git",
+        "Linux",
+        "Data structures and algorithms"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-5146913008",
+      "title": "Senior/Software Engineer - Data Analytics",
+      "level": "Senior",
+      "location": "Pune, IN",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://pubmatic.com/job/?gh_jid=5146913008",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "10a679722fe020d190c91a27324feb9af7edc0edf047518bc82f889ac804a832",
+      "competencies": [
+        "java",
+        "python",
+        "aws",
+        "ml",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Big Data Technologies",
+        "Apache Spark",
+        "Kafka",
+        "Python",
+        "Java",
+        "REST APIs",
+        "AWS",
+        "ETL Pipelines",
+        "Snowflake",
+        "Generative AI",
+        "LangChain",
+        "LlamaIndex",
+        "System Design",
+        "Data Structures",
+        "Algorithms"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Scala",
+        "Kafka",
+        "Spark",
+        "Hadoop",
+        "Snowflake",
+        "ETL / data pipelines",
+        "Generative AI / LLMs",
+        "AWS",
+        "REST APIs",
+        "Distributed systems",
+        "Data structures and algorithms",
+        "Jira",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 5
+      }
+    },
+    {
+      "id": "gh-5395205008",
+      "title": "Senior Solutions Engineer/Solutions Engineer",
+      "level": "Senior",
+      "location": "Gurugram, IN",
+      "workplaceType": "unspecified",
+      "department": "Solutions Engineering",
+      "sourceUrl": "https://pubmatic.com/job/?gh_jid=5395205008",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "e0677a4cee462cb93d9cfd331a19b2971f03085c0b2035aef58abdd65965baf5",
+      "competencies": [
+        "python",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "SQL",
+        "Jira",
+        "Jira & Agile"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Salesforce",
+        "Jira"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "yearsMax": 8,
+        "degree": "Bachelor’s or Master’s degree"
+      }
+    },
+    {
+      "id": "gh-5370112008",
+      "title": "Staff Engineer - CTV (Ad Server)",
+      "level": "Staff",
+      "location": "Pune, IN",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://pubmatic.com/job/?gh_jid=5370112008",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "02cd9a090484ea0aea77d4f7843e38da085d0bea181b333b246010254e24ad3d",
+      "competencies": [
+        "python",
+        "ml",
+        "databases",
+        "kotlin",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Generative AI",
+        "C++",
+        "Linux",
+        "Distributed Systems",
+        "Algorithms",
+        "Data Structures",
+        "Python",
+        "MySQL",
+        "Technical Leadership & Mentorship",
+        "Computer Science Fundamentals"
+      ],
+      "preferredSkills": [
+        "Operating Systems",
+        "Android Development",
+        "Statistical Analysis & A/B Testing"
+      ],
+      "named": [
+        "Python",
+        "C++",
+        "C",
+        "SQL",
+        "Android",
+        "MySQL",
+        "Generative AI / LLMs",
+        "Git",
+        "Linux",
+        "Distributed systems",
+        "Data structures and algorithms",
+        "Operating systems"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree"
+      }
+    }
+  ]
+}

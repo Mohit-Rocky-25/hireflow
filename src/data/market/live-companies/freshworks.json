@@ -7,7 +7,7 @@
   "sector": "SaaS / CRM",
   "headquarters": "Chennai",
   "website": "",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
   "liveRoleCount": 9,
   "status": "verified",
   "confidence": "high",
@@ -23,20 +23,23 @@
       "contentHash": "73b78c4c954c3994e83f4b8bb32b5313e3867724859cd9d805e62e1bd172ee23",
       "competencies": [
         "aws",
-        "devops",
         "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Feature Engineering",
         "High Availability & Fault Tolerance",
         "Distributed Systems",
         "Microservices"
       ],
       "preferredSkills": [
         "AWS",
-        "GCP",
-        "Prometheus"
+        "GCP"
+      ],
+      "named": [
+        "AWS",
+        "Google Cloud",
+        "Microservices",
+        "Distributed systems"
       ],
       "facts": {
         "employment": "Full-time"
@@ -60,7 +63,6 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "Feature Engineering",
         "System Design",
         "Site Reliability Engineering",
         "Linux",
@@ -70,11 +72,23 @@
         "Ansible",
         "Cloud Architecture",
         "AWS",
-        "Grafana",
         "Scalable Logging & Monitoring",
         "Elasticsearch",
         "Prometheus",
-        "Distributed Tracing"
+        "Distributed Tracing",
+        "Distributed Systems"
+      ],
+      "named": [
+        "AWS",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "Ansible",
+        "Linux",
+        "Prometheus",
+        "Datadog",
+        "Splunk",
+        "Distributed systems"
       ],
       "facts": {
         "yearsMin": 10,
@@ -104,7 +118,6 @@
         "Data Modeling",
         "High Availability & Fault Tolerance",
         "Security Compliance",
-        "Prometheus",
         "Memory Profiling & Optimization",
         "Object-Oriented Programming",
         "Data Structures & Algorithms",
@@ -113,7 +126,20 @@
         "DBMS",
         "Caching Strategies",
         "State Management",
-        "CI/CD Pipelines"
+        "CI/CD Pipelines",
+        "AWS"
+      ],
+      "named": [
+        "Generative AI / LLMs",
+        "AWS",
+        "Google Cloud",
+        "CI/CD",
+        "Git",
+        "REST APIs",
+        "Microservices",
+        "System design",
+        "Data structures and algorithms",
+        "Object-oriented programming"
       ],
       "facts": {
         "yearsMin": 10,
@@ -130,7 +156,6 @@
       "firstSeen": "2026-12-11T02:27:35.612Z",
       "contentHash": "3736ae084cc4b73923a2787cbbd16938882d55e15d50bda65583fc9fea1845c7",
       "competencies": [
-        "devops",
         "security",
         "systemdesign"
       ],
@@ -141,15 +166,22 @@
         "Site Reliability Engineering",
         "High Availability & Fault Tolerance",
         "Security Compliance",
-        "Prometheus",
         "REST APIs",
         "Data Structures",
         "Algorithms",
         "Data Structures & Algorithms",
         "Data Modeling",
         "DBMS",
-        "Feature Engineering",
-        "Root Cause Analysis & Debugging"
+        "Root Cause Analysis & Debugging",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "REST APIs",
+        "Microservices",
+        "System design",
+        "Data structures and algorithms",
+        "Object-oriented programming",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 5,
@@ -172,13 +204,21 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "Natural Language Processing",
         "Generative AI",
         "LlamaIndex",
         "Machine Learning",
         "AWS",
         "Azure",
         "GCP",
+        "Jira"
+      ],
+      "named": [
+        "Machine learning",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "ServiceNow",
         "Jira"
       ],
       "facts": {
@@ -200,13 +240,21 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "Natural Language Processing",
         "Generative AI",
         "LlamaIndex",
         "Machine Learning",
         "AWS",
         "Azure",
         "GCP",
+        "Jira"
+      ],
+      "named": [
+        "Machine learning",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "ServiceNow",
         "Jira"
       ],
       "facts": {
@@ -231,6 +279,11 @@
         "JavaScript",
         "Node.js"
       ],
+      "named": [
+        "JavaScript",
+        "Node.js",
+        "REST APIs"
+      ],
       "facts": {
         "yearsMin": 10,
         "employment": "Full-time"
@@ -246,7 +299,6 @@
       "firstSeen": "2026-12-11T02:27:35.612Z",
       "contentHash": "3736ae084cc4b73923a2787cbbd16938882d55e15d50bda65583fc9fea1845c7",
       "competencies": [
-        "devops",
         "security",
         "systemdesign"
       ],
@@ -257,15 +309,22 @@
         "Site Reliability Engineering",
         "High Availability & Fault Tolerance",
         "Security Compliance",
-        "Prometheus",
         "REST APIs",
         "Data Structures",
         "Algorithms",
         "Data Structures & Algorithms",
         "Data Modeling",
         "DBMS",
-        "Feature Engineering",
-        "Root Cause Analysis & Debugging"
+        "Root Cause Analysis & Debugging",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "REST APIs",
+        "Microservices",
+        "System design",
+        "Data structures and algorithms",
+        "Object-oriented programming",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 5,
@@ -295,7 +354,6 @@
         "Data Modeling",
         "High Availability & Fault Tolerance",
         "Security Compliance",
-        "Prometheus",
         "Memory Profiling & Optimization",
         "Object-Oriented Programming",
         "Data Structures & Algorithms",
@@ -304,7 +362,20 @@
         "DBMS",
         "Caching Strategies",
         "State Management",
-        "CI/CD Pipelines"
+        "CI/CD Pipelines",
+        "AWS"
+      ],
+      "named": [
+        "Generative AI / LLMs",
+        "AWS",
+        "Google Cloud",
+        "CI/CD",
+        "Git",
+        "REST APIs",
+        "Microservices",
+        "System design",
+        "Data structures and algorithms",
+        "Object-oriented programming"
       ],
       "facts": {
         "yearsMin": 10,

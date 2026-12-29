@@ -1,0 +1,449 @@
+{
+  "companyId": "sambanova",
+  "companyName": "SambaNova",
+  "ats": "greenhouse",
+  "slug": "sambanovasystems",
+  "tier": "MNC",
+  "sector": "AI Chips & Systems",
+  "headquarters": "Palo Alto, USA",
+  "website": "https://sambanova.ai",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 8,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-6149146004",
+      "title": "Cloud Platform Architect",
+      "level": "Staff",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "unspecified",
+      "department": "Software",
+      "sourceUrl": "https://sambanova.ai/sambanova-available-positions/?gh_jid=6149146004",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "da31d3c4d93b797bfdc8ac320da131dc14e00e0a0ca3821e47e53ca3f482bc01",
+      "competencies": [
+        "python",
+        "golang",
+        "aws",
+        "kubernetes",
+        "ml",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Kubernetes",
+        "Terraform",
+        "AWS",
+        "GCP",
+        "Azure",
+        "Site Reliability Engineering",
+        "Python",
+        "Go",
+        "Rust",
+        "EKS",
+        "Networking Protocols",
+        "Load Balancing"
+      ],
+      "preferredSkills": [
+        "Machine Learning",
+        "CI/CD Pipelines",
+        "GitLab CI",
+        "Jenkins",
+        "Zero Trust Security"
+      ],
+      "named": [
+        "Python",
+        "Go",
+        "Rust",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Terraform",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "Networking",
+        "IAM"
+      ],
+      "facts": {
+        "yearsMin": 7
+      }
+    },
+    {
+      "id": "gh-6271382004",
+      "title": "Cloud Platform Engineer Intern (India)",
+      "level": "Intern",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "unspecified",
+      "department": "Software",
+      "sourceUrl": "https://sambanova.ai/sambanova-available-positions/?gh_jid=6271382004",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "15f1f27ed14712394c6205b0b7cfe30d9f3c19eb16c532e5cefbb4acefd9bc70",
+      "competencies": [
+        "python",
+        "golang",
+        "aws",
+        "kubernetes",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Grafana",
+        "Kubernetes",
+        "Terraform",
+        "Prometheus",
+        "Scalable Logging & Monitoring",
+        "Ansible",
+        "CI/CD Pipelines",
+        "Python",
+        "Go",
+        "Linux",
+        "Distributed Systems",
+        "Networking Protocols",
+        "Docker",
+        "AWS",
+        "GCP"
+      ],
+      "named": [
+        "Python",
+        "Go",
+        "AWS",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "Ansible",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "Linux",
+        "Prometheus",
+        "Grafana",
+        "Datadog",
+        "Distributed systems",
+        "Networking"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-6115612004",
+      "title": "Forward Deployment Engineer",
+      "level": "Unspecified",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "unspecified",
+      "department": "Customer Success",
+      "sourceUrl": "https://sambanova.ai/sambanova-available-positions/?gh_jid=6115612004",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "773a004568c33e349a73fd810288c9ba82fdabcba27d2ef1594a8493d4760f08",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Generative AI",
+        "Machine Learning",
+        "LangChain",
+        "LlamaIndex",
+        "Performance & Load Testing",
+        "Python",
+        "C++",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Docker",
+        "Kubernetes",
+        "MLOps"
+      ],
+      "named": [
+        "Python",
+        "C++",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-6145212004",
+      "title": "Principal Engineer - SambaRack",
+      "level": "Principal",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "unspecified",
+      "department": "Software",
+      "sourceUrl": "https://sambanova.ai/sambanova-available-positions/?gh_jid=6145212004",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "ccfb73cc8dd1c34d65368a3461248e5e842c5121a6636332ba2a72c06c9cf079",
+      "competencies": [
+        "python",
+        "golang",
+        "kubernetes",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Distributed Systems",
+        "Prometheus",
+        "Grafana",
+        "Go",
+        "Rust",
+        "Python",
+        "C++",
+        "Linux"
+      ],
+      "preferredSkills": [
+        "Kubernetes",
+        "Helm"
+      ],
+      "named": [
+        "Python",
+        "C++",
+        "Go",
+        "C",
+        "Rust",
+        "Kubernetes",
+        "Linux",
+        "Prometheus",
+        "Grafana",
+        "Distributed systems"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "yearsMax": 8
+      }
+    },
+    {
+      "id": "gh-6105132004",
+      "title": "Senior Principal Cloud Platform Engineer",
+      "level": "Principal",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "unspecified",
+      "department": "Software",
+      "sourceUrl": "https://sambanova.ai/sambanova-available-positions/?gh_jid=6105132004",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "f4aa406c4d514f8cbf0084cd554400bcc30a0f8d188f5fc754f28ca1cb8213ee",
+      "competencies": [
+        "java",
+        "python",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Site Reliability Engineering",
+        "Cloud Architecture",
+        "Grafana",
+        "Prometheus",
+        "Scalable Logging & Monitoring",
+        "Terraform",
+        "Ansible",
+        "CI/CD Pipelines",
+        "AWS",
+        "GCP",
+        "Azure",
+        "Python",
+        "Java",
+        "Docker",
+        "Kubernetes"
+      ],
+      "preferredSkills": [
+        "Machine Learning",
+        "SQL",
+        "Redis",
+        "Distributed Cache Invalidation"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Go",
+        "SQL",
+        "Redis",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "Ansible",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "Linux",
+        "Prometheus",
+        "Grafana",
+        "Datadog"
+      ],
+      "facts": {
+        "yearsMin": 10
+      }
+    },
+    {
+      "id": "gh-6145209004",
+      "title": "Senior Principal Engineer - SambaRack",
+      "level": "Principal",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "unspecified",
+      "department": "Software",
+      "sourceUrl": "https://sambanova.ai/sambanova-available-positions/?gh_jid=6145209004",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "4caff78e1cb8db06e9d3b51ea68da56d5bee4a9555bcde516b95dca786b2329a",
+      "competencies": [
+        "python",
+        "golang",
+        "kubernetes",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Distributed Systems",
+        "Prometheus",
+        "Grafana",
+        "Go",
+        "Rust",
+        "Python",
+        "C++",
+        "Linux"
+      ],
+      "preferredSkills": [
+        "Kubernetes",
+        "Helm"
+      ],
+      "named": [
+        "Python",
+        "C++",
+        "Go",
+        "C",
+        "Rust",
+        "Kubernetes",
+        "Linux",
+        "Prometheus",
+        "Grafana",
+        "Distributed systems"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "yearsMax": 12
+      }
+    },
+    {
+      "id": "gh-6145186004",
+      "title": "Senior Principal Engineer - SambaStack",
+      "level": "Principal",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "unspecified",
+      "department": "Software",
+      "sourceUrl": "https://sambanova.ai/sambanova-available-positions/?gh_jid=6145186004",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "0c9a73b572b9fdb52974818cc68aaedf81d1b2ef23c35e154ac74c888440d8bc",
+      "competencies": [
+        "python",
+        "golang",
+        "kubernetes",
+        "ml",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Generative AI",
+        "System Design",
+        "Machine Learning",
+        "Python",
+        "Rust",
+        "Go",
+        "Unit Testing",
+        "Integration Testing",
+        "End-to-End Testing",
+        "Kubernetes",
+        "Helm",
+        "Distributed Systems"
+      ],
+      "named": [
+        "Python",
+        "Go",
+        "Rust",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Kubernetes",
+        "Distributed systems",
+        "Unit testing"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "yearsMax": 12
+      }
+    },
+    {
+      "id": "gh-6145198004",
+      "title": "Software Architect - SambaRack",
+      "level": "Staff",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "unspecified",
+      "department": "Software",
+      "sourceUrl": "https://sambanova.ai/sambanova-available-positions/?gh_jid=6145198004",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "982ca76a125baa5c8ec77cb7e73bf6ed84a9ecd910cc28bfec0c5536a7c92165",
+      "competencies": [
+        "python",
+        "golang",
+        "kubernetes",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Prometheus",
+        "Grafana",
+        "Distributed Systems",
+        "Go",
+        "Rust",
+        "Python",
+        "C++",
+        "Linux"
+      ],
+      "preferredSkills": [
+        "Kubernetes",
+        "Helm"
+      ],
+      "named": [
+        "Python",
+        "C++",
+        "Go",
+        "C",
+        "Rust",
+        "Kubernetes",
+        "Linux",
+        "Prometheus",
+        "Grafana",
+        "Distributed systems"
+      ],
+      "facts": {
+        "yearsMin": 12,
+        "yearsMax": 15
+      }
+    }
+  ]
+}

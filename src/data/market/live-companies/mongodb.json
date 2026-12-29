@@ -7,8 +7,8 @@
   "sector": "Modern Database Systems & Cloud Data",
   "headquarters": "Bengaluru / Gurgaon",
   "website": "https://www.mongodb.com",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
-  "liveRoleCount": 49,
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 47,
   "status": "verified",
   "confidence": "high",
   "roles": [
@@ -36,7 +36,6 @@
         "MongoDB",
         "Java",
         "Generative AI",
-        "Ansible",
         "SQL",
         "Spring Boot",
         "CI/CD Pipelines",
@@ -51,6 +50,23 @@
         "AWS",
         "Azure",
         "GCP"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "SQL",
+        "Spring Boot",
+        "MongoDB",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "CI/CD",
+        "Git",
+        "Microservices",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 4,
@@ -99,6 +115,27 @@
         "Scalable Logging & Monitoring",
         "Prometheus"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "C++",
+        "C#",
+        "C",
+        "Ruby",
+        "PHP",
+        "Node.js",
+        "MongoDB",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Linux",
+        "Prometheus",
+        "Datadog",
+        "Distributed systems",
+        "Networking",
+        "Operating systems"
+      ],
       "facts": {
         "yearsMin": 3,
         "yearsMax": 5
@@ -146,39 +183,31 @@
         "Scalable Logging & Monitoring",
         "Prometheus"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "C++",
+        "C#",
+        "C",
+        "Ruby",
+        "PHP",
+        "Node.js",
+        "MongoDB",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Linux",
+        "Prometheus",
+        "Datadog",
+        "Distributed systems",
+        "Networking",
+        "Operating systems"
+      ],
       "facts": {
         "yearsMin": 3,
         "yearsMax": 5
       }
-    },
-    {
-      "id": "gh-8456862",
-      "title": "Director, Analytics",
-      "level": "Director / Leadership",
-      "location": "Bengaluru",
-      "workplaceType": "unspecified",
-      "department": "Analytics",
-      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8456862",
-      "firstSeen": "2026-12-11T02:56:47.319Z",
-      "contentHash": "6d16ee4bbbda899cd6b9095b7c0cc141990f3011912e476581f4391b7934c1c2",
-      "competencies": [
-        "python",
-        "aws",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "MongoDB",
-        "Cloud Cost Optimization",
-        "Statistical Analysis & A/B Testing",
-        "Feature Engineering",
-        "SQL",
-        "Python",
-        "R",
-        "AWS",
-        "Azure"
-      ],
-      "facts": {}
     },
     {
       "id": "gh-8466524",
@@ -200,12 +229,59 @@
         "MongoDB",
         "Cloud Cost Optimization",
         "Statistical Analysis & A/B Testing",
-        "Feature Engineering",
         "SQL",
         "Python",
         "R",
         "AWS",
         "Azure"
+      ],
+      "named": [
+        "Python",
+        "R",
+        "SQL",
+        "MongoDB",
+        "Statistics",
+        "AWS",
+        "Azure",
+        "Google Cloud"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8456862",
+      "title": "Director, Analytics",
+      "level": "Director / Leadership",
+      "location": "Bengaluru",
+      "workplaceType": "unspecified",
+      "department": "Analytics",
+      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8456862",
+      "firstSeen": "2026-12-11T02:56:47.319Z",
+      "contentHash": "6d16ee4bbbda899cd6b9095b7c0cc141990f3011912e476581f4391b7934c1c2",
+      "competencies": [
+        "python",
+        "aws",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "MongoDB",
+        "Cloud Cost Optimization",
+        "Statistical Analysis & A/B Testing",
+        "SQL",
+        "Python",
+        "R",
+        "AWS",
+        "Azure"
+      ],
+      "named": [
+        "Python",
+        "R",
+        "SQL",
+        "MongoDB",
+        "Statistics",
+        "AWS",
+        "Azure",
+        "Google Cloud"
       ],
       "facts": {}
     },
@@ -228,6 +304,13 @@
         "MongoDB",
         "AWS",
         "Azure"
+      ],
+      "named": [
+        "MongoDB",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Security testing"
       ],
       "facts": {
         "yearsMin": 12,
@@ -253,8 +336,13 @@
         "MongoDB",
         "AWS",
         "Azure",
-        "Cross-Functional Collaboration",
-        "Computer Science Fundamentals"
+        "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "MongoDB",
+        "AWS",
+        "Azure",
+        "Google Cloud"
       ],
       "facts": {
         "yearsMin": 12
@@ -283,10 +371,19 @@
         "Azure",
         "GCP",
         "Operating Systems",
-        "Feature Engineering",
         "Go",
         "Java",
         "C#"
+      ],
+      "named": [
+        "Java",
+        "C#",
+        "Go",
+        "MongoDB",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Operating systems"
       ],
       "facts": {
         "yearsMin": 6
@@ -311,14 +408,12 @@
         "aws",
         "kubernetes",
         "databases",
-        "devops",
         "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
         "MongoDB",
         "System Design",
-        "Prometheus",
         "Kubernetes",
         "Data Modeling",
         "Java",
@@ -329,8 +424,26 @@
         "Python",
         "Go",
         "Distributed Systems",
-        "Docker",
-        "Microservices"
+        "Microservices",
+        "Kafka",
+        "AWS"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "TypeScript",
+        "C#",
+        "Go",
+        "Node.js",
+        ".NET",
+        "MongoDB",
+        "Kafka",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Microservices",
+        "Distributed systems"
       ],
       "facts": {}
     },
@@ -347,13 +460,11 @@
       "competencies": [
         "java",
         "python",
-        "golang",
         "nodejs",
         "typescript",
         "aws",
         "kubernetes",
         "databases",
-        "security",
         "systemdesign"
       ],
       "requiredSkills": [
@@ -369,17 +480,34 @@
         "C#",
         "JavaScript",
         "Node.js",
-        "Go",
         "Linux",
-        "Networking Protocols"
+        "Networking Protocols",
+        "AWS"
       ],
       "preferredSkills": [
         "SQL",
-        "OAuth2 & JWT",
         "Git",
         "Kubernetes",
-        "Feature Engineering",
         "TypeScript"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "C++",
+        "C#",
+        "C",
+        "Ruby",
+        "SQL",
+        "Node.js",
+        "MongoDB",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Git",
+        "Linux",
+        "Networking"
       ],
       "facts": {
         "yearsMin": 2
@@ -404,6 +532,12 @@
         "MongoDB",
         "AWS",
         "Azure"
+      ],
+      "named": [
+        "MongoDB",
+        "AWS",
+        "Azure",
+        "Google Cloud"
       ],
       "facts": {
         "yearsMin": 3,
@@ -430,6 +564,12 @@
         "AWS",
         "Azure"
       ],
+      "named": [
+        "MongoDB",
+        "AWS",
+        "Azure",
+        "Google Cloud"
+      ],
       "facts": {
         "yearsMin": 3,
         "degree": "Bachelor’s degree"
@@ -455,6 +595,12 @@
         "AWS",
         "Azure"
       ],
+      "named": [
+        "MongoDB",
+        "AWS",
+        "Azure",
+        "Google Cloud"
+      ],
       "facts": {
         "yearsMin": 3,
         "degree": "Bachelor’s degree"
@@ -477,7 +623,6 @@
         "aws",
         "databases",
         "devops",
-        "security",
         "systemdesign"
       ],
       "requiredSkills": [
@@ -488,10 +633,22 @@
         "Python",
         "JavaScript",
         "React",
-        "OAuth2 & JWT",
         "AWS",
         "Azure",
         "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Python",
+        "JavaScript",
+        "React",
+        "MongoDB",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "CI/CD",
+        "Git",
+        "System design",
+        "Salesforce"
       ],
       "facts": {}
     },
@@ -522,6 +679,17 @@
         "Root Cause Analysis & Debugging",
         "Technical Leadership & Mentorship",
         "Jira & Agile"
+      ],
+      "named": [
+        "MongoDB",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "CI/CD",
+        "Git",
+        "System design",
+        "Salesforce",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 8
@@ -561,6 +729,18 @@
         "Python",
         "Node.js"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "SQL",
+        "Node.js",
+        "PostgreSQL",
+        "MongoDB",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud"
+      ],
       "facts": {
         "yearsMin": 10
       }
@@ -579,66 +759,28 @@
         "python",
         "aws",
         "databases",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
         "MongoDB",
         "SQL",
         "Python",
-        "Grafana",
         "Pandas",
         "AWS",
         "Azure"
       ],
+      "named": [
+        "Python",
+        "R",
+        "SQL",
+        "MongoDB",
+        "Tableau",
+        "AWS",
+        "Azure",
+        "Google Cloud"
+      ],
       "facts": {
         "yearsMin": 5
-      }
-    },
-    {
-      "id": "gh-8221293",
-      "title": "Senior Engineer - Enterprise Architecture",
-      "level": "Senior",
-      "location": "Gurugram",
-      "workplaceType": "unspecified",
-      "department": "Enterprise Architecture",
-      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8221293",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "contentHash": "fe35982107c67e2770b9141be48172166f7e201f5ce541d96a857d21a101bd89",
-      "competencies": [
-        "python",
-        "golang",
-        "react",
-        "typescript",
-        "aws",
-        "kubernetes",
-        "ml",
-        "databases",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "MongoDB",
-        "Statistical Analysis & A/B Testing",
-        "Python",
-        "TypeScript",
-        "Go",
-        "Rust",
-        "Natural Language Processing",
-        "Generative AI"
-      ],
-      "preferredSkills": [
-        "ETL Pipelines",
-        "Next.js",
-        "FastAPI",
-        "React",
-        "Kubernetes",
-        "CI/CD Pipelines",
-        "AWS",
-        "Azure"
-      ],
-      "facts": {
-        "yearsMin": 6
       }
     },
     {
@@ -668,6 +810,17 @@
         "Azure",
         "Root Cause Analysis & Debugging"
       ],
+      "named": [
+        "JavaScript",
+        "MongoDB",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "CI/CD",
+        "Git",
+        "Salesforce",
+        "Agile / Scrum"
+      ],
       "facts": {
         "yearsMin": 9,
         "degree": "Bachelor’s or Master’s degree"
@@ -684,7 +837,6 @@
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "contentHash": "aa219f0a5df61b8b3087e06116f0f5d0dee14d3b34ed596c75c01bd6cdfb615c",
       "competencies": [
-        "golang",
         "aws",
         "kubernetes",
         "databases",
@@ -702,13 +854,27 @@
         "Prometheus",
         "Grafana",
         "Distributed Systems",
-        "Go",
         "Site Reliability Engineering",
         "Distributed Tracing",
         "Linux",
         "Networking Protocols",
         "OAuth2 & JWT",
-        "CI/CD Pipelines"
+        "CI/CD Pipelines",
+        "Azure"
+      ],
+      "named": [
+        "MongoDB",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Terraform",
+        "CI/CD",
+        "Linux",
+        "Prometheus",
+        "Grafana",
+        "Distributed systems",
+        "Networking"
       ],
       "facts": {}
     },
@@ -740,6 +906,18 @@
         "Cross-Functional Collaboration",
         "Root Cause Analysis & Debugging",
         "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "JavaScript",
+        "MongoDB",
+        "ETL / data pipelines",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "CI/CD",
+        "Git",
+        "Salesforce",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 6
@@ -782,6 +960,24 @@
         "Data Structures",
         "Distributed Systems"
       ],
+      "named": [
+        "Java",
+        "JavaScript",
+        "SQL",
+        "React",
+        "Spring Boot",
+        "PostgreSQL",
+        "MySQL",
+        "MongoDB",
+        "Kafka",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "CI/CD",
+        "Microservices",
+        "Distributed systems",
+        "Data structures and algorithms"
+      ],
       "facts": {
         "yearsMin": 6
       }
@@ -808,10 +1004,18 @@
         "AWS",
         "Azure",
         "GCP",
-        "Feature Engineering",
         "Go",
         "Java",
         "C#"
+      ],
+      "named": [
+        "Java",
+        "C#",
+        "Go",
+        "MongoDB",
+        "AWS",
+        "Azure",
+        "Google Cloud"
       ],
       "facts": {
         "yearsMin": 6
@@ -853,9 +1057,25 @@
         "C#",
         "Docker",
         "Kubernetes",
-        "Grafana",
         "AWS",
         "Azure",
+        "Jira"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "TypeScript",
+        "C#",
+        "Go",
+        "Rust",
+        "MongoDB",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "CI/CD",
+        "Test automation",
         "Jira"
       ],
       "facts": {
@@ -900,50 +1120,23 @@
         "Python",
         "Computer Science Fundamentals"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "Go",
+        "React",
+        "MongoDB",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Distributed systems",
+        "Data structures and algorithms"
+      ],
       "facts": {
         "yearsMin": 7
-      }
-    },
-    {
-      "id": "gh-8476006",
-      "title": "Senior Solutions Architect",
-      "level": "Staff",
-      "location": "Mumbai",
-      "workplaceType": "unspecified",
-      "department": "Solutions Architecture, APAC",
-      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8476006",
-      "firstSeen": "2026-12-16T13:18:40.893Z",
-      "contentHash": "f5b5ce0f774d207a3ccedf700c06a4891c20ddc79afaa21fcd337f6caa0398ab",
-      "competencies": [
-        "java",
-        "python",
-        "nodejs",
-        "aws",
-        "kubernetes",
-        "ml",
-        "databases",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "MongoDB",
-        "Python",
-        "Node.js",
-        "SQL",
-        "C++",
-        "Java",
-        "C#",
-        "Distributed Systems",
-        "Machine Learning",
-        "Real-Time Analytics",
-        "Kafka",
-        "Kubernetes",
-        "Object-Oriented Design",
-        "Microservices",
-        "Generative AI"
-      ],
-      "facts": {
-        "yearsMin": 8
       }
     },
     {
@@ -984,6 +1177,86 @@
         "Microservices",
         "Generative AI"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "C++",
+        "C#",
+        "C",
+        "SQL",
+        "Node.js",
+        "MongoDB",
+        "Kafka",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Microservices",
+        "Distributed systems"
+      ],
+      "facts": {
+        "yearsMin": 8
+      }
+    },
+    {
+      "id": "gh-8476006",
+      "title": "Senior Solutions Architect",
+      "level": "Staff",
+      "location": "Mumbai",
+      "workplaceType": "unspecified",
+      "department": "Solutions Architecture, APAC",
+      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8476006",
+      "firstSeen": "2026-12-16T13:18:40.893Z",
+      "contentHash": "f5b5ce0f774d207a3ccedf700c06a4891c20ddc79afaa21fcd337f6caa0398ab",
+      "competencies": [
+        "java",
+        "python",
+        "nodejs",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "MongoDB",
+        "Python",
+        "Node.js",
+        "SQL",
+        "C++",
+        "Java",
+        "C#",
+        "Distributed Systems",
+        "Machine Learning",
+        "Real-Time Analytics",
+        "Kafka",
+        "Kubernetes",
+        "Object-Oriented Design",
+        "Microservices",
+        "Generative AI"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "C++",
+        "C#",
+        "C",
+        "SQL",
+        "Node.js",
+        "MongoDB",
+        "Kafka",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Microservices",
+        "Distributed systems"
+      ],
       "facts": {
         "yearsMin": 8
       }
@@ -1013,12 +1286,21 @@
         "Distributed Systems",
         "Python",
         "Java",
-        "Docker",
         "Kubernetes",
         "AWS",
         "Azure",
-        "Technical Leadership & Mentorship",
-        "Computer Science Fundamentals"
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Go",
+        "MongoDB",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Distributed systems"
       ],
       "facts": {
         "yearsMin": 15
@@ -1046,13 +1328,23 @@
         "Object-Oriented Design",
         "Python",
         "Ruby",
-        "Prometheus",
         "CI/CD Pipelines",
         "REST APIs",
         "System Design",
         "AWS",
+        "Azure"
+      ],
+      "named": [
+        "Python",
+        "Ruby",
+        "MongoDB",
+        "AWS",
         "Azure",
-        "Computer Science Fundamentals"
+        "Google Cloud",
+        "CI/CD",
+        "REST APIs",
+        "System design",
+        "Salesforce"
       ],
       "facts": {
         "yearsMin": 5,
@@ -1081,10 +1373,18 @@
         "AWS",
         "Azure",
         "GCP",
-        "Feature Engineering",
         "Go",
         "Java",
         "C#"
+      ],
+      "named": [
+        "Java",
+        "C#",
+        "Go",
+        "MongoDB",
+        "AWS",
+        "Azure",
+        "Google Cloud"
       ],
       "facts": {
         "yearsMin": 3
@@ -1128,141 +1428,23 @@
         "Python",
         "Computer Science Fundamentals"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "Go",
+        "React",
+        "MongoDB",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Distributed systems",
+        "Data structures and algorithms"
+      ],
       "facts": {
         "yearsMin": 4
-      }
-    },
-    {
-      "id": "gh-8221290",
-      "title": "Software Engineer 3 - Enterprise Architecture",
-      "level": "Mid-Level",
-      "location": "Gurugram",
-      "workplaceType": "unspecified",
-      "department": "Enterprise Architecture",
-      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8221290",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "contentHash": "16789c132d05156f0303ce91cae6e4fa11dc9806801bc4a76e45df1232940575",
-      "competencies": [
-        "python",
-        "golang",
-        "react",
-        "typescript",
-        "aws",
-        "kubernetes",
-        "ml",
-        "databases",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "MongoDB",
-        "Statistical Analysis & A/B Testing",
-        "Python",
-        "TypeScript",
-        "Go",
-        "Rust",
-        "Natural Language Processing",
-        "Generative AI"
-      ],
-      "preferredSkills": [
-        "ETL Pipelines",
-        "Next.js",
-        "FastAPI",
-        "React",
-        "Kubernetes",
-        "CI/CD Pipelines",
-        "AWS",
-        "Azure"
-      ],
-      "facts": {
-        "yearsMin": 2,
-        "yearsMax": 5
-      }
-    },
-    {
-      "id": "gh-8432647",
-      "title": "Solutions Architect",
-      "level": "Staff",
-      "location": "Gurugram",
-      "workplaceType": "unspecified",
-      "department": "Scaled Solutions Architecture",
-      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8432647",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "2bcb3ee3e8f48b0797b724ee386cc89ed88ef094b4f778261641d3801ba88f94",
-      "competencies": [
-        "java",
-        "python",
-        "nodejs",
-        "aws",
-        "kubernetes",
-        "ml",
-        "databases",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "MongoDB",
-        "Python",
-        "Node.js",
-        "SQL",
-        "C++",
-        "Java",
-        "C#",
-        "Distributed Systems",
-        "Machine Learning",
-        "Real-Time Analytics",
-        "Kafka",
-        "Kubernetes",
-        "Object-Oriented Design",
-        "Microservices",
-        "Generative AI"
-      ],
-      "facts": {
-        "yearsMin": 6,
-        "yearsMax": 10
-      }
-    },
-    {
-      "id": "gh-8443331",
-      "title": "Solutions Architect",
-      "level": "Staff",
-      "location": "Gurugram",
-      "workplaceType": "unspecified",
-      "department": "Solutions Architecture, APAC",
-      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8443331",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "contentHash": "a49b957f9c74dd7134b6d343b81cc1828cbb226098b8d30589fa3b4a3f60e4fe",
-      "competencies": [
-        "java",
-        "python",
-        "nodejs",
-        "aws",
-        "kubernetes",
-        "ml",
-        "databases",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "MongoDB",
-        "Python",
-        "Node.js",
-        "SQL",
-        "C++",
-        "Java",
-        "C#",
-        "Distributed Systems",
-        "Machine Learning",
-        "Real-Time Analytics",
-        "Kafka",
-        "Kubernetes",
-        "Object-Oriented Design",
-        "Microservices",
-        "Generative AI"
-      ],
-      "facts": {
-        "yearsMin": 8,
-        "yearsMax": 11
       }
     },
     {
@@ -1303,71 +1485,24 @@
         "Microservices",
         "Generative AI"
       ],
-      "facts": {
-        "yearsMin": 6,
-        "yearsMax": 10
-      }
-    },
-    {
-      "id": "gh-8484337",
-      "title": "Solutions Architect",
-      "level": "Staff",
-      "location": "Hyderabad",
-      "workplaceType": "unspecified",
-      "department": "Scaled Solutions Architecture",
-      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8484337",
-      "firstSeen": "2026-12-16T13:18:40.893Z",
-      "contentHash": "5bdaa7a45e592ed465000858399040fd651f9b16181025363ab930333accdc96",
-      "competencies": [
-        "aws",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "MongoDB",
-        "Cloud Architecture",
-        "AWS",
-        "Azure"
-      ],
-      "facts": {}
-    },
-    {
-      "id": "gh-8418729",
-      "title": "Solutions Architect",
-      "level": "Staff",
-      "location": "Mumbai",
-      "workplaceType": "unspecified",
-      "department": "Scaled Solutions Architecture",
-      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8418729",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "aa234b6a8f772ed9afaf5a4c7b92b595b150cfe1e618e9965717172025199b74",
-      "competencies": [
-        "java",
-        "python",
-        "nodejs",
-        "aws",
-        "kubernetes",
-        "ml",
-        "databases",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "MongoDB",
+      "named": [
         "Python",
-        "Node.js",
-        "SQL",
-        "C++",
         "Java",
+        "C++",
         "C#",
-        "Distributed Systems",
-        "Machine Learning",
-        "Real-Time Analytics",
+        "C",
+        "SQL",
+        "Node.js",
+        "MongoDB",
         "Kafka",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud",
         "Kubernetes",
-        "Object-Oriented Design",
         "Microservices",
-        "Generative AI"
+        "Distributed systems"
       ],
       "facts": {
         "yearsMin": 6,
@@ -1412,9 +1547,243 @@
         "Microservices",
         "Generative AI"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "C++",
+        "C#",
+        "C",
+        "SQL",
+        "Node.js",
+        "MongoDB",
+        "Kafka",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Microservices",
+        "Distributed systems"
+      ],
       "facts": {
         "yearsMin": 6,
         "yearsMax": 10
+      }
+    },
+    {
+      "id": "gh-8484337",
+      "title": "Solutions Architect",
+      "level": "Staff",
+      "location": "Hyderabad",
+      "workplaceType": "unspecified",
+      "department": "Scaled Solutions Architecture",
+      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8484337",
+      "firstSeen": "2026-12-16T13:18:40.893Z",
+      "contentHash": "5bdaa7a45e592ed465000858399040fd651f9b16181025363ab930333accdc96",
+      "competencies": [
+        "aws",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "MongoDB",
+        "Cloud Architecture",
+        "AWS",
+        "Azure"
+      ],
+      "named": [
+        "MongoDB",
+        "AWS",
+        "Azure",
+        "Google Cloud"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8418729",
+      "title": "Solutions Architect",
+      "level": "Staff",
+      "location": "Mumbai",
+      "workplaceType": "unspecified",
+      "department": "Scaled Solutions Architecture",
+      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8418729",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "contentHash": "aa234b6a8f772ed9afaf5a4c7b92b595b150cfe1e618e9965717172025199b74",
+      "competencies": [
+        "java",
+        "python",
+        "nodejs",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "MongoDB",
+        "Python",
+        "Node.js",
+        "SQL",
+        "C++",
+        "Java",
+        "C#",
+        "Distributed Systems",
+        "Machine Learning",
+        "Real-Time Analytics",
+        "Kafka",
+        "Kubernetes",
+        "Object-Oriented Design",
+        "Microservices",
+        "Generative AI"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "C++",
+        "C#",
+        "C",
+        "SQL",
+        "Node.js",
+        "MongoDB",
+        "Kafka",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Microservices",
+        "Distributed systems"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "yearsMax": 10
+      }
+    },
+    {
+      "id": "gh-8432647",
+      "title": "Solutions Architect",
+      "level": "Staff",
+      "location": "Gurugram",
+      "workplaceType": "unspecified",
+      "department": "Scaled Solutions Architecture",
+      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8432647",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "contentHash": "2bcb3ee3e8f48b0797b724ee386cc89ed88ef094b4f778261641d3801ba88f94",
+      "competencies": [
+        "java",
+        "python",
+        "nodejs",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "MongoDB",
+        "Python",
+        "Node.js",
+        "SQL",
+        "C++",
+        "Java",
+        "C#",
+        "Distributed Systems",
+        "Machine Learning",
+        "Real-Time Analytics",
+        "Kafka",
+        "Kubernetes",
+        "Object-Oriented Design",
+        "Microservices",
+        "Generative AI"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "C++",
+        "C#",
+        "C",
+        "SQL",
+        "Node.js",
+        "MongoDB",
+        "Kafka",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Microservices",
+        "Distributed systems"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "yearsMax": 10
+      }
+    },
+    {
+      "id": "gh-8443331",
+      "title": "Solutions Architect",
+      "level": "Staff",
+      "location": "Gurugram",
+      "workplaceType": "unspecified",
+      "department": "Solutions Architecture, APAC",
+      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8443331",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
+      "contentHash": "a49b957f9c74dd7134b6d343b81cc1828cbb226098b8d30589fa3b4a3f60e4fe",
+      "competencies": [
+        "java",
+        "python",
+        "nodejs",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "MongoDB",
+        "Python",
+        "Node.js",
+        "SQL",
+        "C++",
+        "Java",
+        "C#",
+        "Distributed Systems",
+        "Machine Learning",
+        "Real-Time Analytics",
+        "Kafka",
+        "Kubernetes",
+        "Object-Oriented Design",
+        "Microservices",
+        "Generative AI"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "C++",
+        "C#",
+        "C",
+        "SQL",
+        "Node.js",
+        "MongoDB",
+        "Kafka",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Microservices",
+        "Distributed systems"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "yearsMax": 11
       }
     },
     {
@@ -1437,6 +1806,47 @@
         "Cloud Architecture",
         "AWS",
         "Azure"
+      ],
+      "named": [
+        "MongoDB",
+        "AWS",
+        "Azure",
+        "Google Cloud"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8206794",
+      "title": "Staff Engineer",
+      "level": "Staff",
+      "location": "Gurugram",
+      "workplaceType": "unspecified",
+      "department": "App Modernization ENG",
+      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8206794",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "contentHash": "d54a130f68e8902df26255ebb52412b27a30f856ace0dae6d841c132b93e4306",
+      "competencies": [
+        "aws",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "MongoDB",
+        "System Design",
+        "Continuous Delivery",
+        "AWS",
+        "Azure",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "MongoDB",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "CI/CD",
+        "System design",
+        "Test automation"
       ],
       "facts": {}
     },
@@ -1478,39 +1888,24 @@
         "Go",
         "Python"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "Go",
+        "React",
+        "MongoDB",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Distributed systems",
+        "Data structures and algorithms"
+      ],
       "facts": {
         "yearsMin": 12
       }
-    },
-    {
-      "id": "gh-8206794",
-      "title": "Staff Engineer",
-      "level": "Staff",
-      "location": "Gurugram",
-      "workplaceType": "unspecified",
-      "department": "App Modernization ENG",
-      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8206794",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "d54a130f68e8902df26255ebb52412b27a30f856ace0dae6d841c132b93e4306",
-      "competencies": [
-        "aws",
-        "databases",
-        "devops",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "MongoDB",
-        "System Design",
-        "Prometheus",
-        "Continuous Delivery",
-        "OAuth2 & JWT",
-        "Grafana",
-        "AWS",
-        "Azure",
-        "Root Cause Analysis & Debugging"
-      ],
-      "facts": {}
     },
     {
       "id": "gh-7778981",
@@ -1533,7 +1928,6 @@
       ],
       "requiredSkills": [
         "System Design",
-        "Prometheus",
         "Kafka",
         "OAuth2 & JWT",
         "REST APIs",
@@ -1541,11 +1935,23 @@
         "MongoDB",
         "Python",
         "Ruby",
-        "Grafana",
         "AWS",
         "Azure",
         "Technical Leadership & Mentorship",
         "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Python",
+        "Ruby",
+        "MongoDB",
+        "Kafka",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "CI/CD",
+        "REST APIs",
+        "System design",
+        "Salesforce"
       ],
       "facts": {
         "yearsMin": 12,
@@ -1586,6 +1992,20 @@
         "AWS",
         "Azure"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "C#",
+        "SQL",
+        "PostgreSQL",
+        "SQL Server",
+        "MongoDB",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Microservices"
+      ],
       "facts": {
         "yearsMin": 10
       }
@@ -1625,53 +2045,21 @@
         "Azure",
         "Root Cause Analysis & Debugging"
       ],
+      "named": [
+        "Python",
+        "SQL",
+        "Shell scripting",
+        "MongoDB",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Linux",
+        "Operating systems"
+      ],
       "facts": {
         "yearsMin": 5
-      }
-    },
-    {
-      "id": "gh-8007613",
-      "title": "Technical Services Engineer",
-      "level": "Senior",
-      "location": "Bengaluru",
-      "workplaceType": "unspecified",
-      "department": "Technical Support APAC",
-      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8007613",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "65821635792747cb77d7bf6edbec7a3c0f65efb777a50f7ea024ede1f77a5fd9",
-      "competencies": [
-        "java",
-        "python",
-        "nodejs",
-        "typescript",
-        "aws",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "MongoDB",
-        "Performance & Load Testing",
-        "Linux",
-        "Networking Protocols",
-        "Data Encryption & SSL/TLS",
-        "System Design",
-        "Computer Science Fundamentals",
-        "Root Cause Analysis & Debugging"
-      ],
-      "preferredSkills": [
-        "Java",
-        "Python",
-        "Ruby",
-        "C",
-        "C++",
-        "C#",
-        "JavaScript",
-        "Node.js",
-        "PHP",
-        "AWS"
-      ],
-      "facts": {
-        "yearsMin": 6
       }
     },
     {
@@ -1687,18 +2075,14 @@
       "competencies": [
         "java",
         "python",
-        "golang",
         "nodejs",
         "typescript",
         "aws",
         "databases",
-        "devops",
-        "security",
         "systemdesign"
       ],
       "requiredSkills": [
         "MongoDB",
-        "Grafana",
         "Data Modeling",
         "GCP",
         "Azure",
@@ -1711,11 +2095,27 @@
         "Ruby",
         "C",
         "C++",
-        "C#"
+        "C#",
+        "JavaScript"
       ],
       "preferredSkills": [
-        "DBMS",
-        "OAuth2 & JWT"
+        "DBMS"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "C++",
+        "C#",
+        "C",
+        "Ruby",
+        "Node.js",
+        "MongoDB",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Linux",
+        "Networking"
       ],
       "facts": {
         "yearsMin": 5
@@ -1756,8 +2156,82 @@
         "Azure",
         "Root Cause Analysis & Debugging"
       ],
+      "named": [
+        "Python",
+        "SQL",
+        "Shell scripting",
+        "MongoDB",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Linux",
+        "Operating systems"
+      ],
       "facts": {
         "yearsMin": 5
+      }
+    },
+    {
+      "id": "gh-8007613",
+      "title": "Technical Services Engineer",
+      "level": "Senior",
+      "location": "Bengaluru",
+      "workplaceType": "unspecified",
+      "department": "Technical Support APAC",
+      "sourceUrl": "https://www.mongodb.com/careers/job/?gh_jid=8007613",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "contentHash": "65821635792747cb77d7bf6edbec7a3c0f65efb777a50f7ea024ede1f77a5fd9",
+      "competencies": [
+        "java",
+        "python",
+        "nodejs",
+        "typescript",
+        "aws",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "MongoDB",
+        "Performance & Load Testing",
+        "Linux",
+        "Networking Protocols",
+        "Data Encryption & SSL/TLS",
+        "System Design",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Java",
+        "Python",
+        "Ruby",
+        "C",
+        "C++",
+        "C#",
+        "JavaScript",
+        "Node.js",
+        "PHP",
+        "AWS"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "C++",
+        "C#",
+        "C",
+        "Ruby",
+        "PHP",
+        "Node.js",
+        "MongoDB",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Linux",
+        "Networking"
+      ],
+      "facts": {
+        "yearsMin": 6
       }
     },
     {
@@ -1798,6 +2272,22 @@
         "PHP",
         "AWS"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "C++",
+        "C#",
+        "C",
+        "Ruby",
+        "PHP",
+        "Node.js",
+        "MongoDB",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Distributed systems"
+      ],
       "facts": {
         "yearsMin": 4,
         "degree": "Bachelor’s degree"
@@ -1829,6 +2319,17 @@
         "Azure",
         "Technical Leadership & Mentorship",
         "Jira & Agile"
+      ],
+      "named": [
+        "MongoDB",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "CI/CD",
+        "Git",
+        "System design",
+        "Salesforce",
+        "Agile / Scrum"
       ],
       "facts": {
         "degree": "Bachelor’s or Master’s degree"

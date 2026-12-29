@@ -7,7 +7,7 @@
   "sector": "Zero Trust Data Security & Cloud Storage",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://www.rubrik.com",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
   "liveRoleCount": 21,
   "status": "verified",
   "confidence": "high",
@@ -52,6 +52,20 @@
         "Data Governance & Quality",
         "Database Migrations"
       ],
+      "named": [
+        "Python",
+        "Go",
+        "SQL",
+        "PostgreSQL",
+        "MySQL",
+        "Kafka",
+        "BigQuery",
+        "Google Cloud",
+        "Terraform",
+        "Linux",
+        "Prometheus",
+        "Grafana"
+      ],
       "facts": {}
     },
     {
@@ -73,12 +87,42 @@
       ],
       "requiredSkills": [
         "Distributed Systems",
-        "Natural Language Processing",
         "Go",
         "Java",
         "C++",
+        "Python"
+      ],
+      "named": [
         "Python",
-        "Feature Engineering"
+        "Java",
+        "C++",
+        "Go",
+        "C",
+        "Scala",
+        "Generative AI / LLMs"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8345283",
+      "title": "Product Management Intern",
+      "level": "Intern",
+      "location": "Bangalore",
+      "workplaceType": "unspecified",
+      "department": "Product",
+      "sourceUrl": "https://www.rubrik.com/company/careers/departments/job.8345283?gh_jid=8345283",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "069bdcff1bb784f5c2cf21e0384ea53f7da5e2e7b3c919b931c694613a4f8d80",
+      "competencies": [
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity"
+      ],
+      "named": [
+        "ETL / data pipelines",
+        "IAM"
       ],
       "facts": {}
     },
@@ -97,44 +141,23 @@
         "dsa"
       ],
       "requiredSkills": [
-        "Linux",
-        "Computer Science Fundamentals"
+        "Linux"
+      ],
+      "named": [
+        "Linux"
       ],
       "facts": {
         "degree": "Bachelor’s degree"
       }
     },
     {
-      "id": "gh-8345283",
-      "title": "Product Management Intern",
-      "level": "Intern",
-      "location": "Bangalore",
-      "workplaceType": "unspecified",
-      "department": "Product",
-      "sourceUrl": "https://www.rubrik.com/company/careers/departments/job.8345283?gh_jid=8345283",
-      "firstSeen": "2026-12-23T06:05:15.337Z",
-      "contentHash": "069bdcff1bb784f5c2cf21e0384ea53f7da5e2e7b3c919b931c694613a4f8d80",
-      "competencies": [
-        "aws",
-        "devops",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Grafana",
-        "AWS",
-        "Cybersecurity"
-      ],
-      "facts": {}
-    },
-    {
-      "id": "gh-8273717",
+      "id": "gh-8273834",
       "title": "Senior AI Engineer - Enterprise Agentic Systems",
       "level": "Senior",
       "location": "Bangalore",
       "workplaceType": "unspecified",
       "department": "Information Technology & Services",
-      "sourceUrl": "https://www.rubrik.com/company/careers/departments/job.8273717?gh_jid=8273717",
+      "sourceUrl": "https://www.rubrik.com/company/careers/departments/job.8273834?gh_jid=8273834",
       "firstSeen": "2026-11-07T08:33:13.906Z",
       "contentHash": "54f6a4aff6b0dd0944bce2aa4a3c795766e22a7c5cb4c522971bbad60608d74a",
       "competencies": [
@@ -160,11 +183,11 @@
         "React",
         "Next.js",
         "Natural Language Processing",
-        "Prometheus",
         "Generative AI",
         "JavaScript",
         "State Management",
-        "Server-Side Rendering"
+        "Server-Side Rendering",
+        "Python"
       ],
       "preferredSkills": [
         "Docker",
@@ -174,121 +197,37 @@
         "Zustand",
         "AWS",
         "GCP",
-        "Terraform",
         "Deep Learning",
-        "Pandas"
+        "Pandas",
+        "SQL"
       ],
-      "facts": {
-        "yearsMin": 8,
-        "degree": "Bachelor’s or Master’s degree"
-      }
-    },
-    {
-      "id": "gh-8318071",
-      "title": "Senior AI Engineer - Enterprise Agentic Systems",
-      "level": "Senior",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "Information Technology & Services",
-      "sourceUrl": "https://www.rubrik.com/company/careers/departments/job.8318071?gh_jid=8318071",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "54f6a4aff6b0dd0944bce2aa4a3c795766e22a7c5cb4c522971bbad60608d74a",
-      "competencies": [
-        "python",
-        "react",
-        "typescript",
-        "aws",
-        "kubernetes",
-        "ml",
-        "databases",
-        "devops",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Distributed Systems",
-        "Machine Learning",
-        "CI/CD Pipelines",
-        "System Design",
-        "High Availability & Fault Tolerance",
-        "GraphQL",
-        "gRPC",
+      "named": [
+        "Python",
+        "JavaScript",
+        "SQL",
         "React",
         "Next.js",
-        "Natural Language Processing",
-        "Prometheus",
-        "Generative AI",
-        "JavaScript",
-        "State Management",
-        "Server-Side Rendering"
-      ],
-      "preferredSkills": [
-        "Docker",
-        "Git",
-        "Tailwind CSS",
-        "Redux",
-        "Zustand",
+        "Django / Flask / FastAPI",
+        "PostgreSQL",
+        "MySQL",
+        "SQL Server",
+        "MongoDB",
+        "Machine learning",
+        "Deep learning",
+        "Generative AI / LLMs",
+        "NLP",
+        "pandas / NumPy",
         "AWS",
-        "GCP",
-        "Terraform",
-        "Deep Learning",
-        "Pandas"
-      ],
-      "facts": {
-        "yearsMin": 8,
-        "degree": "Bachelor’s or Master’s degree"
-      }
-    },
-    {
-      "id": "gh-8273724",
-      "title": "Senior AI Engineer - Enterprise Agentic Systems",
-      "level": "Senior",
-      "location": "Bangalore",
-      "workplaceType": "unspecified",
-      "department": "Information Technology & Services",
-      "sourceUrl": "https://www.rubrik.com/company/careers/departments/job.8273724?gh_jid=8273724",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "54f6a4aff6b0dd0944bce2aa4a3c795766e22a7c5cb4c522971bbad60608d74a",
-      "competencies": [
-        "python",
-        "react",
-        "typescript",
-        "aws",
-        "kubernetes",
-        "ml",
-        "databases",
-        "devops",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Distributed Systems",
-        "Machine Learning",
-        "CI/CD Pipelines",
-        "System Design",
-        "High Availability & Fault Tolerance",
+        "Azure",
+        "Google Cloud",
+        "Docker",
+        "CI/CD",
+        "Git",
+        "REST APIs",
         "GraphQL",
         "gRPC",
-        "React",
-        "Next.js",
-        "Natural Language Processing",
-        "Prometheus",
-        "Generative AI",
-        "JavaScript",
-        "State Management",
-        "Server-Side Rendering"
-      ],
-      "preferredSkills": [
-        "Docker",
-        "Git",
-        "Tailwind CSS",
-        "Redux",
-        "Zustand",
-        "AWS",
-        "GCP",
-        "Terraform",
-        "Deep Learning",
-        "Pandas"
+        "Distributed systems",
+        "System design"
       ],
       "facts": {
         "yearsMin": 8,
@@ -328,11 +267,11 @@
         "React",
         "Next.js",
         "Natural Language Processing",
-        "Prometheus",
         "Generative AI",
         "JavaScript",
         "State Management",
-        "Server-Side Rendering"
+        "Server-Side Rendering",
+        "Python"
       ],
       "preferredSkills": [
         "Docker",
@@ -342,9 +281,37 @@
         "Zustand",
         "AWS",
         "GCP",
-        "Terraform",
         "Deep Learning",
-        "Pandas"
+        "Pandas",
+        "SQL"
+      ],
+      "named": [
+        "Python",
+        "JavaScript",
+        "SQL",
+        "React",
+        "Next.js",
+        "Django / Flask / FastAPI",
+        "PostgreSQL",
+        "MySQL",
+        "SQL Server",
+        "MongoDB",
+        "Machine learning",
+        "Deep learning",
+        "Generative AI / LLMs",
+        "NLP",
+        "pandas / NumPy",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Docker",
+        "CI/CD",
+        "Git",
+        "REST APIs",
+        "GraphQL",
+        "gRPC",
+        "Distributed systems",
+        "System design"
       ],
       "facts": {
         "yearsMin": 8,
@@ -352,13 +319,13 @@
       }
     },
     {
-      "id": "gh-8273834",
+      "id": "gh-8273717",
       "title": "Senior AI Engineer - Enterprise Agentic Systems",
       "level": "Senior",
       "location": "Bangalore",
       "workplaceType": "unspecified",
       "department": "Information Technology & Services",
-      "sourceUrl": "https://www.rubrik.com/company/careers/departments/job.8273834?gh_jid=8273834",
+      "sourceUrl": "https://www.rubrik.com/company/careers/departments/job.8273717?gh_jid=8273717",
       "firstSeen": "2026-11-07T08:33:13.906Z",
       "contentHash": "54f6a4aff6b0dd0944bce2aa4a3c795766e22a7c5cb4c522971bbad60608d74a",
       "competencies": [
@@ -384,11 +351,11 @@
         "React",
         "Next.js",
         "Natural Language Processing",
-        "Prometheus",
         "Generative AI",
         "JavaScript",
         "State Management",
-        "Server-Side Rendering"
+        "Server-Side Rendering",
+        "Python"
       ],
       "preferredSkills": [
         "Docker",
@@ -398,9 +365,121 @@
         "Zustand",
         "AWS",
         "GCP",
-        "Terraform",
         "Deep Learning",
-        "Pandas"
+        "Pandas",
+        "SQL"
+      ],
+      "named": [
+        "Python",
+        "JavaScript",
+        "SQL",
+        "React",
+        "Next.js",
+        "Django / Flask / FastAPI",
+        "PostgreSQL",
+        "MySQL",
+        "SQL Server",
+        "MongoDB",
+        "Machine learning",
+        "Deep learning",
+        "Generative AI / LLMs",
+        "NLP",
+        "pandas / NumPy",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Docker",
+        "CI/CD",
+        "Git",
+        "REST APIs",
+        "GraphQL",
+        "gRPC",
+        "Distributed systems",
+        "System design"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "degree": "Bachelor’s or Master’s degree"
+      }
+    },
+    {
+      "id": "gh-8273724",
+      "title": "Senior AI Engineer - Enterprise Agentic Systems",
+      "level": "Senior",
+      "location": "Bangalore",
+      "workplaceType": "unspecified",
+      "department": "Information Technology & Services",
+      "sourceUrl": "https://www.rubrik.com/company/careers/departments/job.8273724?gh_jid=8273724",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "contentHash": "54f6a4aff6b0dd0944bce2aa4a3c795766e22a7c5cb4c522971bbad60608d74a",
+      "competencies": [
+        "python",
+        "react",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Distributed Systems",
+        "Machine Learning",
+        "CI/CD Pipelines",
+        "System Design",
+        "High Availability & Fault Tolerance",
+        "GraphQL",
+        "gRPC",
+        "React",
+        "Next.js",
+        "Natural Language Processing",
+        "Generative AI",
+        "JavaScript",
+        "State Management",
+        "Server-Side Rendering",
+        "Python"
+      ],
+      "preferredSkills": [
+        "Docker",
+        "Git",
+        "Tailwind CSS",
+        "Redux",
+        "Zustand",
+        "AWS",
+        "GCP",
+        "Deep Learning",
+        "Pandas",
+        "SQL"
+      ],
+      "named": [
+        "Python",
+        "JavaScript",
+        "SQL",
+        "React",
+        "Next.js",
+        "Django / Flask / FastAPI",
+        "PostgreSQL",
+        "MySQL",
+        "SQL Server",
+        "MongoDB",
+        "Machine learning",
+        "Deep learning",
+        "Generative AI / LLMs",
+        "NLP",
+        "pandas / NumPy",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Docker",
+        "CI/CD",
+        "Git",
+        "REST APIs",
+        "GraphQL",
+        "gRPC",
+        "Distributed systems",
+        "System design"
       ],
       "facts": {
         "yearsMin": 8,
@@ -440,11 +519,11 @@
         "React",
         "Next.js",
         "Natural Language Processing",
-        "Prometheus",
         "Generative AI",
         "JavaScript",
         "State Management",
-        "Server-Side Rendering"
+        "Server-Side Rendering",
+        "Python"
       ],
       "preferredSkills": [
         "Docker",
@@ -454,9 +533,121 @@
         "Zustand",
         "AWS",
         "GCP",
-        "Terraform",
         "Deep Learning",
-        "Pandas"
+        "Pandas",
+        "SQL"
+      ],
+      "named": [
+        "Python",
+        "JavaScript",
+        "SQL",
+        "React",
+        "Next.js",
+        "Django / Flask / FastAPI",
+        "PostgreSQL",
+        "MySQL",
+        "SQL Server",
+        "MongoDB",
+        "Machine learning",
+        "Deep learning",
+        "Generative AI / LLMs",
+        "NLP",
+        "pandas / NumPy",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Docker",
+        "CI/CD",
+        "Git",
+        "REST APIs",
+        "GraphQL",
+        "gRPC",
+        "Distributed systems",
+        "System design"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "degree": "Bachelor’s or Master’s degree"
+      }
+    },
+    {
+      "id": "gh-8318071",
+      "title": "Senior AI Engineer - Enterprise Agentic Systems",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Information Technology & Services",
+      "sourceUrl": "https://www.rubrik.com/company/careers/departments/job.8318071?gh_jid=8318071",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "contentHash": "54f6a4aff6b0dd0944bce2aa4a3c795766e22a7c5cb4c522971bbad60608d74a",
+      "competencies": [
+        "python",
+        "react",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Distributed Systems",
+        "Machine Learning",
+        "CI/CD Pipelines",
+        "System Design",
+        "High Availability & Fault Tolerance",
+        "GraphQL",
+        "gRPC",
+        "React",
+        "Next.js",
+        "Natural Language Processing",
+        "Generative AI",
+        "JavaScript",
+        "State Management",
+        "Server-Side Rendering",
+        "Python"
+      ],
+      "preferredSkills": [
+        "Docker",
+        "Git",
+        "Tailwind CSS",
+        "Redux",
+        "Zustand",
+        "AWS",
+        "GCP",
+        "Deep Learning",
+        "Pandas",
+        "SQL"
+      ],
+      "named": [
+        "Python",
+        "JavaScript",
+        "SQL",
+        "React",
+        "Next.js",
+        "Django / Flask / FastAPI",
+        "PostgreSQL",
+        "MySQL",
+        "SQL Server",
+        "MongoDB",
+        "Machine learning",
+        "Deep learning",
+        "Generative AI / LLMs",
+        "NLP",
+        "pandas / NumPy",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Docker",
+        "CI/CD",
+        "Git",
+        "REST APIs",
+        "GraphQL",
+        "gRPC",
+        "Distributed systems",
+        "System design"
       ],
       "facts": {
         "yearsMin": 8,
@@ -496,11 +687,11 @@
         "React",
         "Next.js",
         "Natural Language Processing",
-        "Prometheus",
         "Generative AI",
         "JavaScript",
         "State Management",
-        "Server-Side Rendering"
+        "Server-Side Rendering",
+        "Python"
       ],
       "preferredSkills": [
         "Docker",
@@ -510,9 +701,37 @@
         "Zustand",
         "AWS",
         "GCP",
-        "Terraform",
         "Deep Learning",
-        "Pandas"
+        "Pandas",
+        "SQL"
+      ],
+      "named": [
+        "Python",
+        "JavaScript",
+        "SQL",
+        "React",
+        "Next.js",
+        "Django / Flask / FastAPI",
+        "PostgreSQL",
+        "MySQL",
+        "SQL Server",
+        "MongoDB",
+        "Machine learning",
+        "Deep learning",
+        "Generative AI / LLMs",
+        "NLP",
+        "pandas / NumPy",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Docker",
+        "CI/CD",
+        "Git",
+        "REST APIs",
+        "GraphQL",
+        "gRPC",
+        "Distributed systems",
+        "System design"
       ],
       "facts": {
         "yearsMin": 8,
@@ -537,6 +756,9 @@
         "Distributed Systems",
         "Jira & Agile"
       ],
+      "named": [
+        "Distributed systems"
+      ],
       "facts": {}
     },
     {
@@ -554,9 +776,9 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "Security Compliance",
-        "Computer Science Fundamentals"
+        "Security Compliance"
       ],
+      "named": [],
       "facts": {
         "yearsMin": 5
       }
@@ -593,6 +815,15 @@
       "preferredSkills": [
         "Redis"
       ],
+      "named": [
+        "C#",
+        "Go",
+        "Shell scripting",
+        ".NET",
+        "Redis",
+        "Linux",
+        "Distributed systems"
+      ],
       "facts": {}
     },
     {
@@ -614,12 +845,21 @@
       "requiredSkills": [
         "System Design",
         "Performance & Load Testing",
-        "Natural Language Processing",
         "Distributed Systems",
         "C++",
         "Java",
         "Python",
         "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "C++",
+        "Go",
+        "Scala",
+        "Generative AI / LLMs",
+        "Distributed systems",
+        "System design"
       ],
       "facts": {
         "yearsMin": 5,
@@ -659,6 +899,15 @@
       "preferredSkills": [
         "Redis"
       ],
+      "named": [
+        "C#",
+        "Go",
+        "Shell scripting",
+        ".NET",
+        "Redis",
+        "Linux",
+        "Distributed systems"
+      ],
       "facts": {}
     },
     {
@@ -680,8 +929,15 @@
         "Object-Oriented Programming",
         "Java",
         "C++",
+        "Python"
+      ],
+      "named": [
         "Python",
-        "Computer Science Fundamentals"
+        "Java",
+        "C++",
+        "C",
+        "Scala",
+        "Object-oriented programming"
       ],
       "facts": {}
     },
@@ -717,8 +973,22 @@
         "Docker",
         "Kubernetes",
         "Microservices",
-        "Object-Oriented Design",
-        "Computer Science Fundamentals"
+        "Object-Oriented Design"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "C++",
+        "Go",
+        "C",
+        "Scala",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Microservices",
+        "Distributed systems"
       ],
       "facts": {
         "yearsMin": 2
@@ -736,14 +1006,12 @@
       "contentHash": "7e134299fecdfb3a857accf383a14899037d60eea87640158bba09b97de20a3e",
       "competencies": [
         "golang",
-        "aws",
         "databases",
         "security",
         "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
-        "AWS",
         "OAuth2 & JWT",
         "Go",
         "Data Encryption & SSL/TLS",
@@ -757,6 +1025,16 @@
       ],
       "preferredSkills": [
         "Redis"
+      ],
+      "named": [
+        "C#",
+        "Go",
+        "Shell scripting",
+        ".NET",
+        "Redis",
+        "Linux",
+        "Distributed systems",
+        "IAM"
       ],
       "facts": {}
     },
@@ -798,6 +1076,24 @@
         "TypeScript",
         "Jenkins"
       ],
+      "named": [
+        "Python",
+        "JavaScript",
+        "TypeScript",
+        "SQL",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "Microservices",
+        "Selenium",
+        "Playwright / Cypress",
+        "Test automation"
+      ],
       "facts": {
         "yearsMin": 5,
         "yearsMax": 8
@@ -838,6 +1134,21 @@
         "Microservices",
         "Terraform",
         "Ansible"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Go",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "Ansible",
+        "CI/CD",
+        "Microservices",
+        "SIEM"
       ],
       "facts": {
         "yearsMin": 15,

@@ -139,7 +139,7 @@ export function HomeScreen() {
         <h2 id="home-more" style={{ marginBottom: 12 }}>{TOOLS_HELD ? 'Start here' : 'What else you can do'}</h2>
         <div className="hm-list">
           {!TOOLS_HELD && <Row to="/demo" icon={Building2} title="See where you fit" sub={`${ROLES} roles at ${EMPLOYERS} employers`} />}
-          <Row to="/tools/career-path/dream-job-roadmap" icon={RouteIcon} title="Plan the way to a dream job" sub="Steps, levels and pay in INR" />
+          <Row to="/tools/career-path" icon={RouteIcon} title="See who is hiring" sub="Open tech jobs in India and the skills they ask for" />
           <Row to="/tools/build-briefs" icon={Hammer} title="Prove a skill with a project" sub={`${PLATFORM_DATA_META.catalogCounts.buildBriefs} projects with steps and checks`} />
           <Row to="/tools/credential-engine" icon={GraduationCap} title="Courses and programs" sub={`${PLATFORM_DATA_META.catalogCounts.opportunities} certifications, contests and fellowships`} />
         </div>

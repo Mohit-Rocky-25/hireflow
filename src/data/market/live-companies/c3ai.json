@@ -1,0 +1,53 @@
+{
+  "companyId": "c3ai",
+  "companyName": "C3 AI",
+  "ats": "greenhouse",
+  "slug": "c3iot",
+  "tier": "MNC",
+  "sector": "AI & Enterprise Software",
+  "headquarters": "Redwood City, USA",
+  "website": "https://c3.ai",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 1,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-8760309002",
+      "title": "Software Engineer - Customer support",
+      "level": "Mid-Level",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "unspecified",
+      "department": "Customer Support",
+      "sourceUrl": "https://c3.ai/job-description/8760309002?gh_jid=8760309002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "a33a6494e87d392a9a06f53c104256c917d26d3eb9ff7cda219cf6ffac36e668",
+      "competencies": [
+        "python",
+        "typescript",
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "JavaScript",
+        "Python"
+      ],
+      "preferredSkills": [
+        "Jira"
+      ],
+      "named": [
+        "Python",
+        "JavaScript",
+        "Machine learning",
+        "Test automation",
+        "Unit testing",
+        "Jira"
+      ],
+      "facts": {
+        "yearsMin": 2
+      }
+    }
+  ]
+}

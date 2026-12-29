@@ -1,0 +1,957 @@
+{
+  "companyId": "sutherland",
+  "companyName": "Sutherland",
+  "ats": "smartrecruiters",
+  "slug": "Sutherland",
+  "tier": "MNC",
+  "sector": "IT Services",
+  "headquarters": "Rochester, USA",
+  "website": "https://www.sutherlandglobal.com",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 24,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "sr-744000168890109",
+      "title": "Forward Deployed Engineer (FDE) - L3",
+      "level": "Mid-Level",
+      "location": "Chennai, TN, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Sutherland/744000168890109",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "0f4965d6f61d7180da7fb44fabdd15a4710df4e74fffaf95125a7af025dedb2d",
+      "competencies": [
+        "python",
+        "react",
+        "typescript",
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "React",
+        "Angular",
+        "Python",
+        "Generative AI"
+      ],
+      "named": [
+        "Python",
+        "JavaScript",
+        "HTML / CSS",
+        "React",
+        "Angular"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 5,
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000168854519",
+      "title": "Quality Assurance Engineer (Forward Deployed / Agentic AI) - L3",
+      "level": "Unspecified",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Sutherland/744000168854519",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "5cfaff99a30fa3d97a3395d1c0a1916bb09611efd7c574c302c3088d97e7511e",
+      "competencies": [
+        "java",
+        "python",
+        "react",
+        "typescript",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Integration Testing",
+        "Generative AI",
+        "REST APIs",
+        "Kafka",
+        "Message Queuing Patterns",
+        "OAuth2 & JWT",
+        "Security Compliance",
+        "SQL",
+        "State Management",
+        "React",
+        "Angular",
+        "JavaScript",
+        "TypeScript",
+        "Python",
+        "Java"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "TypeScript",
+        "SQL",
+        "React",
+        "Angular",
+        "Kafka",
+        "Generative AI / LLMs",
+        "Kubernetes",
+        "Docker",
+        "CI/CD",
+        "Git",
+        "REST APIs",
+        "Microservices",
+        "Test automation"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000168472459",
+      "title": "Engineer - Data & Analytics",
+      "level": "Mid-Level",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Sutherland/744000168472459",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "0bea95a5075de852ff7239057bee97c7d6df40cb8b5d3041eeb963d6343f9ba5",
+      "competencies": [
+        "python",
+        "aws",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Azure",
+        "SQL",
+        "Apache Spark",
+        "Data Structures",
+        "Distributed Systems",
+        "Data Lake Architecture",
+        "CI/CD Pipelines",
+        "Git",
+        "ETL Pipelines",
+        "Python"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Spark",
+        "Databricks",
+        "ETL / data pipelines",
+        "Power BI",
+        "Azure",
+        "CI/CD",
+        "Git",
+        "Data structures and algorithms",
+        "Test automation"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "yearsMax": 7,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000167843649",
+      "title": "L4-Data Engineering-CRL",
+      "level": "Senior",
+      "location": "Bengaluru, //KA, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Sutherland/744000167843649",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "1e0b62f1369c66326770eef535b3a8f718f30cd210b812418de7eedbc029d30a",
+      "competencies": [
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "SQL"
+      ],
+      "named": [
+        "SQL",
+        "Tableau",
+        "Power BI",
+        "System design",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000167812373",
+      "title": "L3-Data Analyst-CRL",
+      "level": "Senior",
+      "location": "Hyderabad, //TS, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Sutherland/744000167812373",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "b2cb39e355f59915779bc06aaa0ddfaad5401f8feaecf0decb769afc84369a75",
+      "competencies": [
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "SQL"
+      ],
+      "named": [
+        "SQL",
+        "Tableau",
+        "Power BI",
+        "System design",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000167812529",
+      "title": "L4-Data Engineering-CRL",
+      "level": "Senior",
+      "location": "Hyderabad, //TS, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Sutherland/744000167812529",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "1e0b62f1369c66326770eef535b3a8f718f30cd210b812418de7eedbc029d30a",
+      "competencies": [
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "SQL"
+      ],
+      "named": [
+        "SQL",
+        "Tableau",
+        "Power BI",
+        "System design",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000167805819",
+      "title": "Sr Tech Lead-Data Engr",
+      "level": "Lead",
+      "location": "Hyderabad, //TS, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Sutherland/744000167805819",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "e461ccd7ab9b41d75271681dd98c5fd4403932e17f9f2f041bb33395c9c63545",
+      "competencies": [
+        "python",
+        "aws",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "ETL Pipelines",
+        "Azure",
+        "SQL",
+        "Apache Spark",
+        "Distributed Systems",
+        "Data Lake Architecture",
+        "Server-Side Rendering",
+        "CI/CD Pipelines",
+        "Python",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Spark",
+        "Databricks",
+        "ETL / data pipelines",
+        "Azure",
+        "CI/CD",
+        "Git",
+        "Test automation"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000167659759",
+      "title": "L3-Data Science-CRL",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Sutherland/744000167659759",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "f46b454c2b956563b33d4572eaca16d9d41081b51a95bb630b618e814485e956",
+      "competencies": [
+        "python",
+        "ml",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Generative AI",
+        "Machine Learning",
+        "SQL",
+        "Apache Spark",
+        "Python",
+        "Pandas",
+        "Jira & Agile"
+      ],
+      "named": [
+        "Python",
+        "Scala",
+        "SQL",
+        "Spark",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "pandas / NumPy",
+        "Statistics",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000167123650",
+      "title": "Machine Learning  Developer",
+      "level": "Mid-Level",
+      "location": "Chennai, TN, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Sutherland/744000167123650",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "0ce2700f40a828bb077d74e67587a92238e644b0c56b47f42f3b414af924de26",
+      "competencies": [
+        "java",
+        "python",
+        "aws",
+        "ml",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Natural Language Processing",
+        "ETL Pipelines",
+        "Generative AI",
+        "Algorithms",
+        "Azure",
+        "Object-Oriented Design",
+        "Unit Testing",
+        "Python",
+        "TensorFlow",
+        "PyTorch",
+        "Scikit-Learn",
+        "Pandas",
+        "Statistical Analysis & A/B Testing",
+        "Airflow"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "C++",
+        "C",
+        "SQL",
+        "Airflow",
+        "Databricks",
+        "ETL / data pipelines",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "NLP",
+        "PyTorch",
+        "TensorFlow",
+        "pandas / NumPy",
+        "Azure",
+        "Data structures and algorithms",
+        "Object-oriented programming"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000167089189",
+      "title": "IBM DataStage Support Engineer",
+      "level": "Unspecified",
+      "location": "Hyderabad, TS, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Sutherland/744000167089189",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "cd455f107136b15b8b02e8ae897d66f48e3f9d5605f1d2fc60a86794c0454fae",
+      "competencies": [
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "SQL",
+        "Data Warehousing",
+        "Linux",
+        "Shell Scripting",
+        "SQL Server",
+        "Site Reliability Engineering",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "SQL",
+        "Shell scripting",
+        "SQL Server",
+        "ETL / data pipelines",
+        "Linux",
+        "ServiceNow"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000166034150",
+      "title": "AWS Cloud & AMI Lifecycle Engineer",
+      "level": "Mid-Level",
+      "location": "Hyderabad, TS, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Sutherland/744000166034150",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "a432a9dc0bef253c0c791c7a52ba4b385099ea41c030650559bc6b4ce84a1f59",
+      "competencies": [
+        "aws",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS",
+        "Terraform",
+        "Ansible",
+        "CI/CD Pipelines",
+        "Jenkins",
+        "Distributed Tracing",
+        "Git",
+        "Site Reliability Engineering",
+        "Scalable Logging & Monitoring",
+        "Linux",
+        "Security Compliance",
+        "Distributed Systems",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "AWS",
+        "Terraform",
+        "Ansible",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "Linux",
+        "Distributed systems",
+        "IAM"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "yearsMax": 4,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000166037230",
+      "title": "IAM Architect",
+      "level": "Staff",
+      "location": "Hyderabad, TS, India",
+      "workplaceType": "remote",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Sutherland/744000166037230",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "016003e016f6af688ccada24b4363b449b93d0736823269190f11a610f710c3c",
+      "competencies": [
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "OAuth2 & JWT",
+        "REST APIs",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Cybersecurity"
+      ],
+      "named": [
+        "REST APIs",
+        "SIEM",
+        "IAM",
+        "ServiceNow"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000164292380",
+      "title": "L4-Data Analyst-CRL",
+      "level": "Senior",
+      "location": "Bengaluru, //KA, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Sutherland/744000164292380",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "43d11089db32b37f5d7f2b7b2c25f34f5473420000f6c33f8158b77b77252725",
+      "competencies": [
+        "python",
+        "aws",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "SQL",
+        "Azure",
+        "Data Structures",
+        "ETL Pipelines",
+        "Computer Science Fundamentals"
+      ],
+      "preferredSkills": [
+        "Apache Spark",
+        "Python"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Spark",
+        "Databricks",
+        "ETL / data pipelines",
+        "Statistics",
+        "Azure",
+        "Data structures and algorithms",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000163393659",
+      "title": "DES - CyberArk Implementation Engineer",
+      "level": "Unspecified",
+      "location": "Hyderabad, TS, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Sutherland/744000163393659",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "dea98dde524e65c0f2920101fc4d38feb90cbafb7e63b9f3465a91e5dc3e2e86",
+      "competencies": [
+        "python",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity",
+        "Linux",
+        "Python",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Python",
+        "Shell scripting",
+        "Linux",
+        "REST APIs",
+        "SIEM",
+        "IAM"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000159330900",
+      "title": "Senior Oracle Applications Developer - Order Management",
+      "level": "Senior",
+      "location": "Hyderabad, //TS, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Sutherland/744000159330900",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "23e790d9636662ed54fb129f0648dc177b7da2bcd092e485672d1623b45eafcf",
+      "competencies": [
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "SQL",
+        "Operating Systems",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "SQL",
+        "Oracle Database",
+        "Linux",
+        "Operating systems"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "yearsMax": 12,
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000152885943",
+      "title": "Platform Engineer & Cloud Ops Engineer",
+      "level": "Unspecified",
+      "location": "Hyderabad, //TS, India",
+      "workplaceType": "remote",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Sutherland/744000152885943",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "b39d59c3e9db40a0ca0e332facdf1fd3b7cc70a2034e7c1349265bd729c1f0ec",
+      "competencies": [
+        "python",
+        "golang",
+        "aws",
+        "kubernetes",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "GCP",
+        "AWS",
+        "Terraform",
+        "Cloud Cost Optimization",
+        "System Design",
+        "High Availability & Fault Tolerance",
+        "Kubernetes",
+        "Helm",
+        "Zero Trust Security",
+        "CI/CD Pipelines",
+        "Scalable Logging & Monitoring",
+        "Load Balancing",
+        "EKS"
+      ],
+      "preferredSkills": [
+        "Continuous Delivery",
+        "Python",
+        "Go",
+        "Shell Scripting",
+        "Security Compliance",
+        "Linux",
+        "Site Reliability Engineering"
+      ],
+      "named": [
+        "Python",
+        "Go",
+        "Shell scripting",
+        "AWS",
+        "Google Cloud",
+        "Kubernetes",
+        "Terraform",
+        "CI/CD",
+        "Git",
+        "Linux",
+        "Datadog",
+        "IAM"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000152464832",
+      "title": "Power Platform Developer",
+      "level": "Unspecified",
+      "location": "Hyderabad, TS, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Sutherland/744000152464832",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "61cc0b160bada9ca12470e0a1f758dba39fc3958b60ab2e4fc3750b253a682d1",
+      "competencies": [
+        "typescript",
+        "aws",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Data Modeling",
+        "SQL",
+        "Azure",
+        "JavaScript",
+        "C#",
+        ".NET",
+        "REST APIs"
+      ],
+      "named": [
+        "JavaScript",
+        "C#",
+        "SQL",
+        ".NET",
+        "Power BI",
+        "Azure",
+        "REST APIs"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000152345930",
+      "title": "Tech Lead - QA - Performance Testing",
+      "level": "Lead",
+      "location": "Hyderabad, TS, India",
+      "workplaceType": "remote",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Sutherland/744000152345930",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "f7f7521d4876e458b8a8c0645d07b79078e42fb6d5b5a19d6ad9783b412b7bfc",
+      "competencies": [
+        "python",
+        "typescript",
+        "aws",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Performance & Load Testing",
+        "JavaScript",
+        "TypeScript",
+        "Python",
+        "End-to-End Testing",
+        "Azure",
+        "Grafana",
+        "CI/CD Pipelines",
+        "Technical Leadership & Mentorship",
+        "Jira & Agile"
+      ],
+      "preferredSkills": [
+        "Scalable Logging & Monitoring"
+      ],
+      "named": [
+        "Python",
+        "JavaScript",
+        "TypeScript",
+        "ETL / data pipelines",
+        "Tableau",
+        "Power BI",
+        "Azure",
+        "CI/CD",
+        "Git",
+        "Grafana",
+        "Datadog",
+        "Playwright / Cypress",
+        "Test automation",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000148163514",
+      "title": "COE Head – Infrastructure & Cloud Management",
+      "level": "Senior",
+      "location": "Hyderabad, //TS, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Sutherland/744000148163514",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "a05869529542563219bb70b4bfb29cae0b19992ab1f77649f5f5eb8a53495dd7",
+      "competencies": [
+        "aws",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Site Reliability Engineering",
+        "AWS",
+        "GCP"
+      ],
+      "named": [
+        "AWS",
+        "Google Cloud"
+      ],
+      "facts": {
+        "yearsMin": 20,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000147418629",
+      "title": "Senior CloudOps Engineer",
+      "level": "Senior",
+      "location": "Hyderabad, //TS, India",
+      "workplaceType": "remote",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Sutherland/744000147418629",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "e6152973ee1fc5a7c4b5de9fc2898c79e294d6eb931a8a9aabea8819d5210e2e",
+      "competencies": [
+        "aws",
+        "kubernetes",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS",
+        "GCP",
+        "Kubernetes",
+        "EKS",
+        "Azure",
+        "Terraform"
+      ],
+      "named": [
+        "AWS",
+        "Google Cloud",
+        "Kubernetes",
+        "Terraform"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000146927689",
+      "title": "Enterprise Architect",
+      "level": "Staff",
+      "location": "Chennai, TN, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Sutherland/744000146927689",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "a2cd5daffb2b63a98c572068ab456fdf54d93685d276818aa07a10f9ec551b44",
+      "competencies": [
+        "aws",
+        "ml",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS",
+        "DynamoDB",
+        "Azure",
+        "High Availability & Fault Tolerance",
+        "Generative AI"
+      ],
+      "named": [
+        "DynamoDB",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000146425589",
+      "title": "CyberArk Architect",
+      "level": "Staff",
+      "location": "Hyderabad, //TS, India",
+      "workplaceType": "remote",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Sutherland/744000146425589",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "e3d4425f458a2e24b2e9538f244b74a0312673fefde4c0ba85de57cb3bbde71e",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Linux",
+        "REST APIs",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Shell scripting",
+        "Linux",
+        "REST APIs"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000145952419",
+      "title": "Airflow Python Developer",
+      "level": "Mid-Level",
+      "location": "Hyderabad, //TS, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Sutherland/744000145952419",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "0baa6c7cdabcb14870372c59f44cc5a1a1ac38a20e427e1e11b55bcd9748478b",
+      "competencies": [
+        "python",
+        "aws",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Airflow",
+        "Python",
+        "Snowflake",
+        "AWS",
+        "ETL Pipelines",
+        "SQL",
+        "High Availability & Fault Tolerance",
+        "Data Warehousing",
+        "Git",
+        "Jira"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Airflow",
+        "Snowflake",
+        "Databricks",
+        "BigQuery",
+        "ETL / data pipelines",
+        "AWS",
+        "Git",
+        "Jira"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "yearsMax": 4,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000145905779",
+      "title": "Cyber Ark transformation lead",
+      "level": "Lead",
+      "location": "Hyderabad, ////TS, India",
+      "workplaceType": "remote",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Sutherland/744000145905779",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "8132025eadbdd0ce95d97aca0f65c75cb3c73b382799c84ba7b5b8b5f0a7511c",
+      "competencies": [
+        "aws",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS",
+        "Linux",
+        "Azure",
+        "GCP"
+      ],
+      "named": [
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Linux",
+        "IAM"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    }
+  ]
+}

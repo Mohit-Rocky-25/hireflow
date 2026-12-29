@@ -7,7 +7,7 @@
   "sector": "Cloud Security",
   "headquarters": "Santa Clara, USA",
   "website": "https://www.netskope.com",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
   "liveRoleCount": 12,
   "standalone": true,
   "status": "verified",
@@ -35,7 +35,6 @@
       ],
       "requiredSkills": [
         "Distributed Systems",
-        "Grafana",
         "Real-Time Analytics",
         "Data Lake Architecture",
         "NoSQL Architecture",
@@ -48,7 +47,22 @@
         "AWS",
         "Go",
         "Java",
-        "Python"
+        "Python",
+        "Microservices"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Go",
+        "Kafka",
+        "Spark",
+        "BigQuery",
+        "Generative AI / LLMs",
+        "AWS",
+        "CI/CD",
+        "Microservices",
+        "Distributed systems",
+        "IAM"
       ],
       "facts": {
         "yearsMin": 12
@@ -90,6 +104,22 @@
         "CI/CD Pipelines",
         "Jenkins"
       ],
+      "named": [
+        "Python",
+        "C++",
+        "Go",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Jenkins",
+        "CI/CD",
+        "Linux",
+        "REST APIs",
+        "Data structures and algorithms"
+      ],
       "facts": {
         "yearsMin": 12
       }
@@ -112,6 +142,9 @@
       "requiredSkills": [
         "Cybersecurity",
         "Machine Learning"
+      ],
+      "named": [
+        "Machine learning"
       ],
       "facts": {
         "yearsMin": 10
@@ -139,7 +172,6 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "Feature Engineering",
         "Linux",
         "Networking Protocols",
         "Data Encryption & SSL/TLS",
@@ -153,7 +185,26 @@
         "SQL",
         "CI/CD Pipelines",
         "AWS",
-        "GCP"
+        "GCP",
+        "Grafana"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Go",
+        "SQL",
+        "AWS",
+        "Google Cloud",
+        "Kubernetes",
+        "Ansible",
+        "CI/CD",
+        "Linux",
+        "Prometheus",
+        "Grafana",
+        "Microservices",
+        "Distributed systems",
+        "Data structures and algorithms",
+        "Networking"
       ],
       "facts": {
         "yearsMin": 5
@@ -170,7 +221,6 @@
       "firstSeen": "2026-12-22T11:32:29.820Z",
       "contentHash": "48c1e0c28b7422dc35b84f57fc9482ce32e6efea3847f099186c014acaf2e84a",
       "competencies": [
-        "kubernetes",
         "concurrency",
         "systemdesign"
       ],
@@ -180,11 +230,17 @@
         "Distributed Systems",
         "System Design",
         "High Availability & Fault Tolerance",
-        "Docker",
         "Data Structures",
         "Algorithms",
         "Unit Testing",
         "Computer Science Fundamentals"
+      ],
+      "named": [
+        "C++",
+        "gRPC",
+        "Distributed systems",
+        "Data structures and algorithms",
+        "Unit testing"
       ],
       "facts": {
         "yearsMin": 3
@@ -203,14 +259,11 @@
       "competencies": [
         "python",
         "ml",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
         "Machine Learning",
         "System Design",
-        "Prometheus",
-        "Data Encryption & SSL/TLS",
         "Data Structures",
         "Algorithms",
         "C",
@@ -225,6 +278,16 @@
         "LangChain",
         "LlamaIndex",
         "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Python",
+        "C++",
+        "C",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Linux",
+        "Data structures and algorithms",
+        "Unit testing"
       ],
       "facts": {
         "yearsMin": 15
@@ -268,6 +331,26 @@
         "AWS",
         "GCP"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "Redis",
+        "Kafka",
+        "ETL / data pipelines",
+        "Machine learning",
+        "AWS",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "Linux",
+        "REST APIs",
+        "Selenium",
+        "Test automation",
+        "Unit testing"
+      ],
       "facts": {
         "yearsMin": 12,
         "degree": "Bachelor’s or Master’s degree"
@@ -306,6 +389,18 @@
         "Jira & Agile",
         "Technical Leadership & Mentorship"
       ],
+      "named": [
+        "Java",
+        "Go",
+        "Scala",
+        "PostgreSQL",
+        "AWS",
+        "Kubernetes",
+        "Docker",
+        "CI/CD",
+        "REST APIs",
+        "gRPC"
+      ],
       "facts": {
         "yearsMin": 8
       }
@@ -322,7 +417,6 @@
       "contentHash": "5cb62e57909f74e25ae854b5367fcae7cafdf44583ffeb3ce9a5d78508afe0c0",
       "competencies": [
         "ml",
-        "devops",
         "concurrency",
         "systemdesign"
       ],
@@ -330,12 +424,16 @@
         "C++",
         "Distributed Systems",
         "High Availability & Fault Tolerance",
-        "Prometheus",
         "Machine Learning",
-        "Grafana",
         "Message Queuing Patterns",
         "Data Structures",
         "Algorithms"
+      ],
+      "named": [
+        "C++",
+        "Machine learning",
+        "Distributed systems",
+        "Data structures and algorithms"
       ],
       "facts": {
         "yearsMin": 10
@@ -361,6 +459,10 @@
         "C++",
         "C",
         "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "C++",
+        "Data structures and algorithms"
       ],
       "facts": {
         "yearsMin": 12
@@ -389,7 +491,6 @@
         "Operating Systems",
         "C++",
         "System Design",
-        "Prometheus",
         "Data Structures",
         "Algorithms",
         "Networking Protocols",
@@ -397,6 +498,18 @@
         "CI/CD Pipelines",
         "Jenkins",
         "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "C++",
+        "Android",
+        "iOS",
+        "Jenkins",
+        "CI/CD",
+        "Linux",
+        "Data structures and algorithms",
+        "Networking",
+        "Operating systems",
+        "Unit testing"
       ],
       "facts": {
         "yearsMin": 10
@@ -418,7 +531,6 @@
         "aws",
         "kubernetes",
         "devops",
-        "security",
         "swift",
         "kotlin",
         "systemdesign"
@@ -428,9 +540,7 @@
         "Android Development",
         "iOS Development",
         "Operating Systems",
-        "Grafana",
         "Python",
-        "Natural Language Processing",
         "Java",
         "CI/CD Pipelines",
         "End-to-End Testing",
@@ -438,7 +548,28 @@
         "Kubernetes",
         "AWS",
         "Azure",
-        "GCP"
+        "GCP",
+        "Root Cause Analysis & Debugging",
+        "Jira"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Android",
+        "iOS",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "CI/CD",
+        "Git",
+        "Linux",
+        "Operating systems",
+        "Selenium",
+        "Unit testing",
+        "Jira"
       ],
       "facts": {}
     }

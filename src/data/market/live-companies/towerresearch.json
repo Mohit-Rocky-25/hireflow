@@ -7,7 +7,7 @@
   "sector": "Quantitative Trading",
   "headquarters": "New York, USA",
   "website": "https://www.tower-research.com",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
   "liveRoleCount": 9,
   "standalone": true,
   "status": "verified",
@@ -37,6 +37,15 @@
         "C",
         "C++"
       ],
+      "named": [
+        "Python",
+        "C++",
+        "C",
+        "Shell scripting",
+        "Verilog / SystemVerilog",
+        "Machine learning",
+        "Linux"
+      ],
       "facts": {
         "yearsMin": 5,
         "yearsMax": 10
@@ -54,7 +63,6 @@
       "contentHash": "41ffbee0850b7220e862a05001ba0b81f6bd483818ce4317b6ff2318b3f55419",
       "competencies": [
         "python",
-        "aws",
         "ml",
         "security",
         "systemdesign"
@@ -64,15 +72,26 @@
         "System Design",
         "Python",
         "Shell Scripting",
-        "AWS",
         "Cybersecurity",
         "Linux",
-        "OAuth2 & JWT",
         "Web Security & OWASP",
         "C++",
         "Root Cause Analysis & Debugging",
         "Jira",
         "Jira & Agile"
+      ],
+      "named": [
+        "Python",
+        "C++",
+        "C",
+        "SQL",
+        "Shell scripting",
+        "Machine learning",
+        "Linux",
+        "Security testing",
+        "SIEM",
+        "IAM",
+        "Jira"
       ],
       "facts": {
         "yearsMin": 5
@@ -99,8 +118,14 @@
         "C++",
         "Linux",
         "Python",
-        "Computer Science Fundamentals",
         "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Python",
+        "C++",
+        "C",
+        "Machine learning",
+        "Linux"
       ],
       "facts": {
         "yearsMin": 3,
@@ -123,7 +148,6 @@
         "golang",
         "kubernetes",
         "ml",
-        "devops",
         "databases",
         "concurrency",
         "systemdesign"
@@ -137,13 +161,21 @@
         "Go",
         "C++",
         "Linux",
-        "Terraform",
-        "Ansible",
-        "Prometheus",
         "Distributed Systems",
         "Kafka",
         "Networking Protocols",
         "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Python",
+        "C++",
+        "Go",
+        "Rust",
+        "Kafka",
+        "Machine learning",
+        "Kubernetes",
+        "Linux",
+        "Distributed systems"
       ],
       "facts": {
         "yearsMin": 3,
@@ -177,8 +209,16 @@
         "Linux",
         "C++",
         "CI/CD Pipelines",
-        "Elasticsearch",
-        "Prometheus"
+        "Elasticsearch"
+      ],
+      "named": [
+        "Python",
+        "C++",
+        "ETL / data pipelines",
+        "Machine learning",
+        "pandas / NumPy",
+        "CI/CD",
+        "Linux"
       ],
       "facts": {
         "yearsMin": 3,
@@ -206,8 +246,14 @@
         "C++",
         "Linux",
         "Python",
-        "Computer Science Fundamentals",
         "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Python",
+        "C++",
+        "C",
+        "Machine learning",
+        "Linux"
       ],
       "facts": {
         "degree": "Bachelor’s degree"
@@ -243,6 +289,18 @@
         "MongoDB",
         "Elasticsearch",
         "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "SQL",
+        "Shell scripting",
+        "PostgreSQL",
+        "MySQL",
+        "MongoDB",
+        "Elasticsearch",
+        "Machine learning",
+        "Linux"
       ],
       "facts": {
         "yearsMin": 2,
@@ -281,6 +339,19 @@
         "SQL",
         "Shell Scripting"
       ],
+      "named": [
+        "Python",
+        "SQL",
+        "Shell scripting",
+        "ETL / data pipelines",
+        "Machine learning",
+        "Deep learning",
+        "PyTorch",
+        "TensorFlow",
+        "CI/CD",
+        "Git",
+        "Linux"
+      ],
       "facts": {
         "yearsMin": 2,
         "yearsMax": 6,
@@ -300,7 +371,6 @@
       "competencies": [
         "python",
         "ml",
-        "devops",
         "security",
         "systemdesign"
       ],
@@ -309,12 +379,21 @@
         "System Design",
         "Operating Systems",
         "Networking Protocols",
-        "Ansible",
         "Python",
         "Cybersecurity",
         "Linux",
         "Root Cause Analysis & Debugging",
         "Jira & Agile",
+        "Jira"
+      ],
+      "named": [
+        "Python",
+        "Shell scripting",
+        "Machine learning",
+        "Linux",
+        "Networking",
+        "Operating systems",
+        "Security testing",
         "Jira"
       ],
       "facts": {

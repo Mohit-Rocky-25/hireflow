@@ -7,7 +7,7 @@
   "sector": "Cybersecurity",
   "headquarters": "Mountain View, USA",
   "website": "https://www.sentinelone.com",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
   "liveRoleCount": 8,
   "standalone": true,
   "status": "verified",
@@ -45,13 +45,31 @@
         "TypeScript",
         "End-to-End Testing",
         "Generative AI",
-        "Natural Language Processing",
         "Docker",
         "Java",
         "CI/CD Pipelines",
         "Kubernetes",
         "Kafka",
-        "Jenkins"
+        "Jenkins",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "TypeScript",
+        "Kafka",
+        "Generative AI / LLMs",
+        "AWS",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "Playwright / Cypress",
+        "Test automation",
+        "Unit testing",
+        "Agile / Scrum"
       ],
       "facts": {
         "degree": "Bachelor’s degree"
@@ -76,12 +94,19 @@
       "requiredSkills": [
         "Cybersecurity",
         "Real-Time Analytics",
-        "Grafana",
         "Python",
         "C++",
         "CI/CD Pipelines",
         "Jenkins",
         "Integration Testing"
+      ],
+      "named": [
+        "Python",
+        "C++",
+        "C",
+        "Jenkins",
+        "CI/CD",
+        "SIEM"
       ],
       "facts": {}
     },
@@ -113,13 +138,29 @@
         "Integration Testing",
         "End-to-End Testing",
         "Microservices",
-        "OAuth2 & JWT",
         "Jenkins",
         "Kafka",
         "AWS",
         "GCP",
         "Jira",
         "Jira & Agile"
+      ],
+      "named": [
+        "Python",
+        "TypeScript",
+        "Kafka",
+        "Generative AI / LLMs",
+        "AWS",
+        "Google Cloud",
+        "Jenkins",
+        "Git",
+        "Microservices",
+        "Object-oriented programming",
+        "Playwright / Cypress",
+        "Test automation",
+        "API testing",
+        "Unit testing",
+        "Jira"
       ],
       "facts": {
         "yearsMin": 2,
@@ -151,15 +192,24 @@
         "CI/CD Pipelines",
         "Continuous Delivery",
         "EKS",
-        "Prometheus",
         "High Availability & Fault Tolerance",
-        "Grafana",
         "Jenkins",
         "Kubernetes",
         "GitHub Actions",
         "Code Review & Quality Standards",
         "Terraform",
-        "AWS"
+        "AWS",
+        "Generative AI",
+        "Vector Search & Embeddings"
+      ],
+      "named": [
+        "Generative AI / LLMs",
+        "AWS",
+        "Kubernetes",
+        "Terraform",
+        "Jenkins",
+        "CI/CD",
+        "Git"
       ],
       "facts": {
         "yearsMin": 10,
@@ -180,7 +230,6 @@
         "python",
         "aws",
         "kubernetes",
-        "devops",
         "security",
         "databases",
         "concurrency",
@@ -189,9 +238,7 @@
       "requiredSkills": [
         "Cybersecurity",
         "Real-Time Analytics",
-        "Feature Engineering",
         "Distributed Systems",
-        "Prometheus",
         "Python",
         "Data Structures",
         "Algorithms",
@@ -201,7 +248,24 @@
         "Kafka",
         "REST APIs",
         "Operating Systems",
-        "AWS"
+        "AWS",
+        "GCP",
+        "Azure"
+      ],
+      "named": [
+        "Python",
+        "Go",
+        "Kafka",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Docker",
+        "Microservices",
+        "Distributed systems",
+        "System design",
+        "Data structures and algorithms",
+        "Networking",
+        "Operating systems"
       ],
       "facts": {}
     },
@@ -221,7 +285,6 @@
         "aws",
         "kubernetes",
         "databases",
-        "devops",
         "security",
         "concurrency",
         "systemdesign"
@@ -230,7 +293,6 @@
         "Cybersecurity",
         "Real-Time Analytics",
         "Java",
-        "Prometheus",
         "Go",
         "Distributed Systems",
         "Microservices",
@@ -242,6 +304,20 @@
         "Redis",
         "Kafka",
         "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Java",
+        "Go",
+        "PostgreSQL",
+        "Redis",
+        "Kafka",
+        "AWS",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Microservices",
+        "Distributed systems",
+        "SIEM"
       ],
       "facts": {}
     },
@@ -283,6 +359,27 @@
         "GitHub Actions",
         "System Design"
       ],
+      "named": [
+        "Java",
+        "Go",
+        "Rust",
+        "Kotlin",
+        "SQL",
+        "Spring Boot",
+        "PostgreSQL",
+        "Kafka",
+        "ETL / data pipelines",
+        "Generative AI / LLMs",
+        "AWS",
+        "Google Cloud",
+        "Kubernetes",
+        "CI/CD",
+        "Git",
+        "Microservices",
+        "System design",
+        "Unit testing",
+        "SIEM"
+      ],
       "facts": {}
     },
     {
@@ -307,6 +404,12 @@
         "AWS",
         "Azure",
         "GCP"
+      ],
+      "named": [
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "SIEM"
       ],
       "facts": {
         "degree": "Bachelor’s degree"
