@@ -52,6 +52,14 @@ function yearsOf(jobs: readonly PastJob[], asOf: Date): { years: number; undated
   return { years: ([...seen.values()].reduce((a, b) => a + b, 0) + loose) / 12, undated };
 }
 
+/** `mayHoldMore`: a job without dates may hold the rest of the years, so the answer is not known. */
+export function compareYears({ asked, shown, mayHoldMore }: { asked: number | null; shown: number; mayHoldMore: boolean }): ExperienceAnswer {
+  if (!asked) return 'not_asked';
+  if (shown + R.yearsSlack >= asked) return 'met';
+  if (mayHoldMore) return 'unknown';
+  return shown < asked * R.farShortShare && asked - shown >= R.farShortYears ? 'far_short' : 'short';
+}
+
 function experienceOf(r: MatchReading, asOf: Date): MatchDecision['experience'] {
   const askedYears = yearsAskedIn(r.yearsAsked);
   const { years, undated } = yearsOf(r.jobs.filter((j) => j.relevant), asOf);
@@ -59,21 +67,22 @@ function experienceOf(r: MatchReading, asOf: Date): MatchDecision['experience'] 
   const shown = Math.max(years, said);
   const known = shown > 0 || undated.length === 0;
   const shownYears = known ? Math.round(shown * 10) / 10 : null;
-  const answer = ((): ExperienceAnswer => {
-    if (r.freshersWelcome || !askedYears) return 'not_asked';
-    if (shown + R.yearsSlack >= askedYears) return 'met';
-    // A job without dates may hold the rest of the years.
-    if (undated.length > 0) return 'unknown';
-    return shown < askedYears * R.farShortShare && askedYears - shown >= R.farShortYears ? 'far_short' : 'short';
-  })();
+  const answer = compareYears({ asked: r.freshersWelcome ? null : askedYears, shown, mayHoldMore: undated.length > 0 });
   return { answer, askedYears, shownYears, undated };
 }
 
 export function decideMatch(r: MatchReading, options: { asOf: Date; degree?: DegreeVerdict['status'] | null }): MatchDecision {
+  return answerFrom({ kind: r.kind, skills: r.skills, experience: experienceOf(r, options.asOf), degree: options.degree });
+}
+
+export interface MatchFacts { kind: MatchReading['kind']; skills: readonly SkillReading[]; experience: MatchDecision['experience']; degree?: DegreeVerdict['status'] | null; /** False when the post's title names no skill, so which ones are main is a guess. */ sureOfMain?: boolean }
+
+/** The four answers, whoever read the two documents: the AI (matchContract.ts) or the rules alone (withoutAi.ts). */
+export function answerFrom(r: MatchFacts): MatchDecision {
   const main = r.skills.filter((s) => s.need === 'main');
   const mainShare = share(main);
   const mustShare = share(r.skills.filter((s) => s.need !== 'nice'));
-  const experience = experienceOf(r, options.asOf);
+  const { experience } = r;
   const missing = [...r.skills].filter((s) => s.shown === 'missing').sort((a, b) => R.needOrder[a.need] - R.needOrder[b.need]);
   const facts = { kind: r.kind, mainShare, mustShare, experience, missing };
   if (mainShare === null || mustShare === null) return { ...facts, level: 'unclear', because: [] };
@@ -84,13 +93,14 @@ export function decideMatch(r: MatchReading, options: { asOf: Date; degree?: Deg
     if (lower(level, to) !== level) because.push(why);
     level = lower(level, to);
   };
-  hold(mainShare >= R.main.strong ? 'strong' : mainShare >= R.main.good ? 'good' : mainShare >= R.main.partial ? 'partial' : 'weak', 'main_skills');
+  // A guess at the main skills can lower the answer, and cannot rule the person out on its own.
+  hold(mainShare >= R.main.strong ? 'strong' : mainShare >= R.main.good ? 'good' : mainShare >= R.main.partial || (r.sureOfMain === false && r.kind === 'same') ? 'partial' : 'weak', 'main_skills');
   hold(mustShare >= R.must.strong ? 'strong' : mustShare >= R.must.good ? 'good' : 'partial', 'must_skills');
   if (r.kind === 'different') hold('weak', 'kind');
-  else if (r.kind === 'close') hold('partial', 'kind');
+  else if (r.kind !== 'same') hold('partial', 'kind');
   if (experience.answer === 'far_short') hold('weak', 'experience');
   else if (experience.answer === 'short') hold('partial', 'experience');
   else if (experience.answer === 'unknown') hold('good', 'dates');
-  if (options.degree === 'fail') hold('weak', 'degree');
+  if (r.degree === 'fail') hold('weak', 'degree');
   return { ...facts, level, because };
 }
