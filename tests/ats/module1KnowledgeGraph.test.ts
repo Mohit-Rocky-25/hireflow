@@ -46,7 +46,8 @@ describe('Module 1 — Unified Governed Knowledge Graph', () => {
     // 517 + 506 engineering skills of every branch (engineeringPack.json).
     // 1023 + 57 skills of healthcare, pharma, teaching, hotels, tax, insurance, trades and farming (serviceSkills.ts).
     // 1080 + Pinia, Jasmine and Azure DevOps (26 Dec 2026).
-    expect(diag1.sourcesLoaded.taxonomySkills).toBe(1083);
+    // 1083 + 1272 software names from O*NET (openSkills.json) + 40 missing skills (gapSkills.ts), 29 Dec 2026.
+    expect(diag1.sourcesLoaded.taxonomySkills).toBe(2395);
     expect(diag1.sourcesLoaded.ontologyNodes).toBe(38);
 
     // Canonical IDs strictly unique and deterministic
