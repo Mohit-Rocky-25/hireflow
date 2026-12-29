@@ -27,6 +27,24 @@ const ONLY_SEEN = /\b(?:only\s+(?:read|seen|heard|watched)|(?:read|seen|heard)\s
 /** "I have not used Docker yet, planning to learn it": the plain statement wins over the plan. */
 const NOT_USED = /\b(?:not|never|haven['’]?t|didn['’]?t)\s+(?:yet\s+)?(?:used|worked)\b|\bno\s+(?:\w+\s+)?experience\b/i;
 const WANTS = /\b(?:eager|keen|excited|want|wants|would\s+like|like|hope|plan|planning)\s+to\s+(?:learn|study|explore)\b/i;
+/**
+ * "I would like to work with Node.js", "Looking for a React developer position": what the person hopes for, not what they
+ * have done. Each pattern covers the words that carry the hope, so a skill outside them still counts.
+ */
+const HOPES: readonly RegExp[] = [
+  /\b(?:would\s+(?:like|love)|['\u2019]d\s+(?:like|love)|hop(?:e|ing)|wish(?:ing)?|eager|keen|excited|(?<!not\s)want(?:ing)?|plan(?:ning)?)\s+to\s+(?:work|use|try|get|gain|switch|move|become|start|grow|improve)\b(?:[^.;]|\.(?=\S))*/gi,
+  /(?<!\b(?:had|got|gave|given|have|the|with|this)\s+(?:me\s+)?(?:an?\s+|the\s+)?)\bopportunit(?:y|ies)\s+to\s+(?:work|use|learn|try)\b(?:[^.;]|\.(?=\S))*/gi,
+  /\b(?:looking\s+for|seeking|searching\s+for|apply(?:ing)?\s+(?:to|for))\b(?:[^.;,]|\.(?=\S))*?\b(?:position|role|job|opportunit(?:y|ies)|internship|vacancy|opening)s?\b/gi,
+  /\b(?:interested\s+in|open\s+to)\s+(?:working|roles?|jobs?|positions?|opportunit(?:y|ies))\b(?:[^.;]|\.(?=\S))*/gi,
+];
+/** "Eager to use my Python skills" says the skill is there. */
+const HAS_IT = /\bmy\b(?:[^.;]|\.(?=\S)){0,60}\b(?:skills?|experience|knowledge|expertise|background)\b|\b(?:utili[sz]e|leverage)\b/i;
+const onlyHopedFor = (sentence: string, ids: ReadonlySet<string>): boolean => {
+  if (HAS_IT.test(sentence)) return false;
+  const rest = HOPES.reduce((t, re) => t.replace(re, ' '), sentence);
+  return rest !== sentence && namesOf(rest, ids).length === 0;
+};
+
 /** A heading or label whose skills are all still being learned: "LEARNING", "Learning now: Kubernetes", "Want to learn". */
 export const LEARNING_LABEL =
   /^(?:(?:currently|now|also|presently)\s+)?(?:learning|studying|exploring|upskilling|(?:want|wish|plan(?:ning)?|like)\s+to\s+learn|to\s+learn|skills?\s+(?:i\s+am\s+)?(?:learning|in\s+progress))(?:\s+(?:now|currently|goals?|next))?\s*(?::|$)/i;
@@ -54,7 +72,7 @@ export function stanceOf(ids: ReadonlySet<string>, m: DirectMention): Stance {
   // Only the sentences that name the skill speak for it.
   const own = sentencesOf(m.line).filter((t) => namesOf(t, ids).length > 0);
   if (own.length > 0 && own.every((t) => ONLY_SEEN.test(t) || (NOT_USED.test(t) && isNotUsageOf(ids, t)))) return 'denied';
-  if (own.length > 0 && own.every((t) => WANTS.test(t))) return 'learning';
+  if (own.length > 0 && own.every((t) => WANTS.test(t) || onlyHopedFor(t, ids))) return 'learning';
   if (!isNotUsageOf(ids, m.line)) return 'claims';
   const sentence = m.line.split(/(?<=[a-z0-9)][.;!?])\s+/i).find((t) => DENIED.test(t));
   if (sentence) return 'denied';

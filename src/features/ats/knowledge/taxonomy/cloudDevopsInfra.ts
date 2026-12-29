@@ -37,7 +37,7 @@ export const CLOUD_DEVOPS_INFRA: TaxonomySkill[] = [
     id: 'docker',
     canonical: 'Docker',
     category: 'cloud_devops',
-    aliases: ['Docker', 'Dockerized', 'Dockerised', 'Dockerizing', 'Dockerising', 'Docker Compose', 'Containerization', 'Containers'],
+    aliases: ['Docker', 'Dockers', 'Dockerized', 'Dockerised', 'Dockerizing', 'Dockerising', 'Docker Compose', 'Containerization', 'Containers'],
     substitutes: [{ id: 'podman', similarity: 0.85 }],
     weight: 5,
   },
