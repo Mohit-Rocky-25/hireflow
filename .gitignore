@@ -99,3 +99,4 @@ ai-eval-results.json
 
 # Rewrite trial: real resume lines, kept off GitHub
 rewrite-trial-cases*.json
+match-trial-cases*.json
