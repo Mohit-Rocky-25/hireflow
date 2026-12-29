@@ -17,6 +17,9 @@ const PLURAL_MIN = 4;
 /** The shortest name that may carry a version without a space ("Java17", not "A4"). */
 const VERSION_MIN = 4;
 
+/** The shortest name read next to a joining plus. */
+const JOINED_BY_PLUS_MIN = 3;
+
 const VERSION = '(?:\\d{1,2}(?:\\.\\d+)*)?';
 
 /** Written as two words these are ordinary English ("in design", "test flight"). */
@@ -60,7 +63,10 @@ export function nameSource(name: string): string {
 
 /** Edges that keep "Node" out of "Node.js" and "Java" out of "JavaScript", and allow "Kotlin." at the end of a sentence. */
 export const nameRegex = (name: string, flags: string): RegExp =>
-  new RegExp(`(?<![A-Za-z0-9+#.])${nameSource(name)}(?![A-Za-z0-9+#]|\\.[A-Za-z0-9])`, flags);
+  // "iOS+Java", "Java+Spring": a plus that joins two names. Short names keep the strict edge, so "C" never reads "C++".
+  name.length >= JOINED_BY_PLUS_MIN && /^[A-Za-z]/.test(name)
+    ? new RegExp(`(?<![A-Za-z0-9#.]|\\+\\+|(?<![A-Za-z]\\d?)\\+)${nameSource(name)}(?![A-Za-z0-9#]|\\+(?![A-Za-z]{3})|\\.[A-Za-z0-9])`, flags)
+    : new RegExp(`(?<![A-Za-z0-9+#.])${nameSource(name)}(?![A-Za-z0-9+#]|\\.[A-Za-z0-9])`, flags);
 
 /** Lower-case pieces that must all be in a line for the name to be there: a cheap first check. */
 export function namePieces(name: string): string[] {

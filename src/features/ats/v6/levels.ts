@@ -159,14 +159,30 @@ export function sentencesOf(line: string): string[] {
   return out;
 }
 
-/** "Removed 2 unused packages", "villages not used in training": something else was removed or unused, not the skill. */
-const OTHER_THING = /\b(?:remov(?:ed|ing)|replac(?:ed|ing)|stopp(?:ed|ing)|dropp(?:ed|ing))\b/gi;
+/** "Removed 2 unused packages", "Assessed slow queries in PostgreSQL": the verb is about something else, not the skill. */
+const OTHER_THING =
+  /\b(?:remov(?:ed|ing)|replac(?:ed|ing)|stopp(?:ed|ing)|dropp(?:ed|ing)|decommission(?:ed|ing)|deprecat(?:ed|ing)|retir(?:ed|ing)|sunset|phased\s+out|(?:migrat|mov|transition|switch)(?:ed|ing)\s+away\s+from|evaluat(?:ed|ing)|assess(?:ed|ing)|consider(?:ed|ing)|investigat(?:ed|ing)|trial(?:ed|ing)|pilot(?:ed|ing)|review(?:ed|ing)|examin(?:ed|ing))\b/gi;
+/** Words between such a verb and the skill that make the skill the place or the tool of the work: "slow queries in PostgreSQL". */
+const TOOL_OF_IT = /\S\s+(?:in|with|using|via|by)\s+(?:the\s+|a\s+|our\s+)?$|\band\s+(?:then\s+)?(?:[a-z]+ed|built|rebuilt|wrote|rewrote|made|set\s+up|ran)\b/i;
+const MOVED_TO = /\bto\s+(?:the\s+|a\s+)?$/i;
+/** "Experience in creating test documentation" makes papers, "taught Python in workshops" gives them: neither is learning. */
+const MAKES_PAPERS = /\b((?:creat|writ|prepar|maintain|develop|produc|updat|author|manag)\w*\s+(?:[\w-]+\s+){0,3})(?:documentation|docs|videos?|tutorials?|courses?|workshops?)\b/gi;
+const TEACHES = /\b(?:taught|teaching|mentored|delivered|conducted|hosted|organi[sz]ed|led)\b/i;
 const REACH = 24;
 function notUsageHere(text: string, at: Array<{ start: number; end: number }>, skillIds: ReadonlySet<string>): boolean {
   if (!isNotUsage(text)) return false;
   if (at.length > 0) {
     const cleared = text
-      .replace(OTHER_THING, (w, i: number) => (at.some((m) => m.start >= i && m.start - (i + w.length) <= REACH) ? w : 'changed'))
+      .replace(OTHER_THING, (w, i: number) => {
+        const about = at.filter((m) => m.start >= i && m.start - (i + w.length) <= REACH);
+        const besides = (m: { start: number }) => {
+          const between = text.slice(i + w.length, m.start);
+          return TOOL_OF_IT.test(between) || (/away/i.test(w) && MOVED_TO.test(between));
+        };
+        return about.every(besides) ? 'changed' : w;
+      })
+      .replace(MAKES_PAPERS, '$1papers')
+      .replace(/\b(?:workshops?|courses?|seminars?|webinars?|tutorials?)\b/gi, (w) => (TEACHES.test(text) ? 'sessions' : w))
       .replace(/\bunused\b/gi, 'extra')
       .replace(/\bnot\s+(?:used|seen|included)\s+in\s+(?:the\s+)?(?:training|train\s+set)\b/gi, 'held out');
     if (!isNotUsage(cleared)) return false;

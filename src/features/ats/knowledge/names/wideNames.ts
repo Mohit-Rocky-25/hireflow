@@ -430,6 +430,7 @@ Unity Catalog
 DataHub
 Apache Atlas
 Tableau
+Power BI|PowerBI|Microsoft Power BI
 Amazon QuickSight|QuickSight
 EViews
 Sybase|SAP ASE
@@ -738,6 +739,7 @@ Rasa!
 Chatbots|Chatbot Development|Chatbot
 `,
   cloud: `
+Zipkin
 Azure Pipelines
 Bitbucket Pipelines
 Datadog
@@ -904,6 +906,8 @@ Gerrit
 SourceTree
 `,
   networks: `
+Cisco ACI
+VXLAN
 Cisco|Cisco Systems
 Cisco IOS
 Cisco ASA|ASA Firewall|ASA Firewalls
@@ -1166,6 +1170,9 @@ Device Drivers|Device Driver Development
 ITIL
 `,
   security: `
+Azure Key Vault|Key Vault
+AWS Secrets Manager
+SonarCloud
 Wireshark
 Cortex XDR
 Sumo Logic
