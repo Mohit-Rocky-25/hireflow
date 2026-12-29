@@ -6,7 +6,7 @@
 
 import { LARGE_GAP_SHARE, LARGE_GAP_YEARS, SMALL_GAP_YEARS, TRAINING_TYPES, YEARS_SHARE, type ExperienceType } from '../../../config/experienceRules';
 import { statedYears, type EligibilityCheck } from '../engine/eligibilityExtractor';
-import { nameOf, type ExperienceEntry } from './experience';
+import { nameOf, readsAsJob, type ExperienceEntry } from './experience';
 import type { YearsReading } from './yearsAsk';
 
 /** Ends the headline when dates are missing, so the first fix can say so. */
@@ -29,6 +29,7 @@ export interface YearsResult {
 }
 
 const round1 = (n: number) => Math.round(n * 10) / 10;
+export const sayYears = (y: number): string => say(y);
 const say = (y: number): string => {
   if (y > 0 && y < 0.95) {
     const m = Math.max(1, Math.round(y * 12));
@@ -63,7 +64,7 @@ function totalApart(resumeText: string, dated: readonly number[]): YearsResult['
   return dated.every((d) => d > 0 && Math.abs(said - d) >= TOTALS_APART) ? { said: m[0].replace(/\s+of\b.*$/i, ''), dated: dated[0] } : undefined;
 }
 
-const needsDates = (e: ExperienceEntry) => !e.span && YEARS_SHARE[e.type].otherRole > 0;
+const needsDates = (e: ExperienceEntry) => !e.span && !e.sameJob && readsAsJob(e) && YEARS_SHARE[e.type].otherRole > 0;
 
 export function measureYears(entries: readonly ExperienceEntry[], reading: YearsReading, resumeText: string): YearsResult | null {
   const { ask } = reading;

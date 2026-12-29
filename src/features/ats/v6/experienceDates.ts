@@ -68,7 +68,11 @@ export function readLength(text: string): number | null {
   return months > 0 && months <= 45 * 12 ? months : null;
 }
 
-export function readSpan(text: string, asOf: Date): Span | null {
+/** "Augest 2017", "Setember 2019": the year beside it says a month was meant. */
+const MONTH_SLIP = /\b(jan|feb|mar|apr|jun|jul|aug|sep|oct|nov|dec)[a-z]{1,8}(?=[\s.,'\u2019-]{0,3}(?:(?:19|20)\d{2}|['\u2019]\d{2})(?!\d))/gi;
+
+export function readSpan(written: string, asOf: Date): Span | null {
+  const text = written.replace(MONTH_SLIP, (_, m: string) => m);
   const today = asOf.getFullYear() * 12 + asOf.getMonth();
   const points = pointsIn(text);
   const length = readLength(text);

@@ -162,6 +162,8 @@ export interface ExperienceEntry {
   /** The line that names it, for the report. */
   title: string;
   span: Span | null;
+  /** One more part of a job whose dates are given elsewhere. */
+  sameJob?: true;
   /** Everything written under it. */
   text: string;
 }
@@ -175,6 +177,32 @@ export interface ExperienceReading {
 /** Groups the lines that were read as work into entries, and says what each one is. */
 /** "Data analyst with 3 years of experience" above the jobs is their total, not one more job. */
 const TOTAL_OF_ALL = /\b\d{1,2}(?:\.\d)?\s*\+?\s*(?:years?|yrs?|months?)\b[^.\n]{0,40}\bexperience\b/i;
+
+/** A period said anywhere under a job: "Stock Management System, December 2017 - Till Date", or "Duration: 5 months" of its projects. */
+const LASTED = /^(?:project\s+)?(?:duration|period|tenure)\s*[:\-\u2013]/i;
+function spanInside(lines: readonly string[], asOf: Date): Span | null {
+  let first: number | null = null;
+  let last: number | null = null;
+  let slack = 0;
+  let loose = 0;
+  for (const l of lines) {
+    if (l.length > 220 || DEGREE.test(l)) continue;
+    const s = readSpan(l, asOf);
+    if (!s) continue;
+    if (s.start !== null && s.end !== null) {
+      first = first === null ? s.start : Math.min(first, s.start);
+      last = last === null ? s.end : Math.max(last, s.end);
+      slack = Math.max(slack, s.slack);
+    } else if (LASTED.test(l)) loose += s.months;
+  }
+  if (first !== null && last !== null) return { start: first, end: last, months: last - first + 1, slack };
+  return loose > 0 ? { start: null, end: null, months: loose, slack: 0 } : null;
+}
+
+/** An event, a prize or a course that ended up between jobs. Its missing dates are nobody's missing years. */
+const NOT_A_JOB = /^(?:\d+[.)]\s*)?(?:participat|attend|complet|secur|won\b|win\b|organi[sz]ed\b|treasurer|volunteer|member\b|received|awarded|certif|project\s+idea|brought|strengths?|hobb|declaration|languages?\b|personal)/i;
+export const readsAsJob = (e: Pick<ExperienceEntry, 'title' | 'text'>): boolean => !NOT_A_JOB.test(e.title) && (JOB_TITLE.test(e.title) || TYPE_WORD.test(e.title) || EMPLOYER.test(e.text.split('\n').slice(0, 4).join('\n')));
+const EMPLOYER = /\b(?:pvt|private\s+limited|ltd|limited|inc|llp|technologies|solutions|systems|infotech|consulting|services|company|corporation|bank|hospital|university)\b/i;
 
 export function readExperience(lines: readonly ReadLine[], asOf: Date): ExperienceReading {
   const entries: ExperienceEntry[] = [];
@@ -193,9 +221,11 @@ export function readExperience(lines: readonly ReadLine[], asOf: Date): Experien
       // Dates sit in the header; "Worked as site engineer at X from June 2022 to Dec 2024" is a sentence of its own.
       const heads = entry.filter((raw, i) => isHeader(raw, own[i]) || isOneLiner(own[i], BULLET.test(raw))).map(strip);
       const told = own.find((l) => l.length < MAX_LINE && /\bwork(?:ed|ing)\s+(?:as|at|in|for|with)\b/i.test(l) && readSpan(l, asOf));
-      const span = readSpan(heads.join(' | '), asOf) ?? (told ? readSpan(told, asOf) : null);
-      const title = own.find((l) => JOB_TITLE.test(l) || TYPE_WORD.test(l)) ?? own[0];
-      entries.push({ type, title: clip(title, 110), span, text });
+      const span = readSpan(heads.join(' | '), asOf) ?? (told ? readSpan(told, asOf) : null) ?? spanInside(own, asOf);
+      // The short line that names the job, before a sentence that only mentions one ("Working as a developer in the field of ...").
+      const names = own.filter((l) => JOB_TITLE.test(l) || TYPE_WORD.test(l));
+      const title = names.find((l) => l.split(/\s+/).length <= 10 && !saysWhatWasDone(l)) ?? own.find((l) => EMPLOYER.test(l) && l.split(/\s+/).length <= 10) ?? names[0] ?? own[0];
+      entries.push({ type, title: clip(title.replace(/^(?:company|employer|organi[sz]ation)\s*[:\-\u2013]\s*/i, ''), 110), span, text });
       for (const l of own) if (!typeOfLine.has(l)) typeOfLine.set(l, type);
     }
     run = [];
@@ -212,7 +242,37 @@ export function readExperience(lines: readonly ReadLine[], asOf: Date): Experien
     prev = l;
   }
   close();
+  settleDates(entries, lines, asOf);
   return { entries, typeOfLine };
 }
+
+const EMPLOYER_NAME = /([A-Z][\w&.'-]*(?:\s+[A-Z][\w&.'-]*){0,4})\s+(?:pvt|private|ltd|limited|inc|llp)\b/i;
+const employerIn = (text: string) => EMPLOYER_NAME.exec(text)?.[1].toLowerCase().replace(/[^a-z0-9]+/g, '') ?? null;
+
+/**
+ * Some exports name an employer several times ("company - X", once per project) and give the period once, sometimes in
+ * another part of the page. One period per employer is all a resume owes the reader.
+ */
+function settleDates(entries: ExperienceEntry[], lines: readonly ReadLine[], asOf: Date): void {
+  const dated = new Set(entries.filter((e) => e.span).map((e) => employerIn(e.text)).filter(Boolean));
+  const jobs = entries.filter((e) => !e.span && readsAsJob(e));
+  if (jobs.length > 0 && !entries.some((e) => e.span && e.type === 'job')) {
+    // "Pune. August 2017 to till date" away from its job: still running, so it can only be the present one.
+    const open = lines.find((l) => l.section !== 'education' && l.kind !== 'project' && !DEGREE.test(l.line) && l.line.length < 160 && STILL_THERE.test(l.line) && readSpan(l.line, asOf)?.start != null);
+    if (open) {
+      jobs[0].span = readSpan(open.line, asOf);
+      const name = employerIn(jobs[0].text);
+      if (name) dated.add(name);
+    }
+  }
+  for (let i = entries.length - 1; i >= 0; i--) {
+    const e = entries[i];
+    const name = employerIn(e.text);
+    // "Role: Java Developer" with no employer of its own is a field of the job around it.
+    const field = !name && /^(?:role|position|designation|project)\b/i.test(e.title) && entries.some((o) => o.span && o.type === 'job');
+    if (!e.span && ((name && dated.has(name)) || field)) e.sameJob = true;
+  }
+}
+const STILL_THERE = /\b(?:present|till\s?(?:date|now)|to\s?date|current(?:ly)?|ongoing)\b/i;
 
 export const nameOf = (type: ExperienceType) => EXPERIENCE_NAME[type];

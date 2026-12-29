@@ -14,6 +14,7 @@ import {
   AI_EXTRACTION_PROMPT_VERSION,
   AI_EXTRACTION_RESPONSE_SCHEMA,
   AI_EXTRACTION_SCHEMA_VERSION,
+  AI_EXTRACTION_WITH_FACTS_SCHEMA,
   buildExtractionPrompt,
   parseModelJson,
   verifyExtraction,
@@ -148,9 +149,10 @@ export async function handleAtsExtract(
   // The browser already redacts; repeat it here so a direct API call cannot send contact details upstream.
   const safeResume = redactPii(resumeText).text;
   const safeJd = redactPii(jdText).text;
-  const prompt = buildExtractionPrompt(safeResume, safeJd);
+  const withFacts = payload.facts === true;
+  const prompt = buildExtractionPrompt(safeResume, safeJd, withFacts);
 
-  const key = cacheKeyFor(safeResume, safeJd);
+  const key = `${withFacts ? 'facts:' : ''}${cacheKeyFor(safeResume, safeJd)}`;
   const hit = serverCache.get(key);
   if (hit) return hit;
   if (!takeCallSlot(Date.now(), config.instanceCallsPerMinute)) {
@@ -164,7 +166,7 @@ export async function handleAtsExtract(
 
   const routed = await routeAiRequest<VerifiedExtraction>(config, {
     prompt,
-    responseSchema: AI_EXTRACTION_RESPONSE_SCHEMA,
+    responseSchema: withFacts ? AI_EXTRACTION_WITH_FACTS_SCHEMA : AI_EXTRACTION_RESPONSE_SCHEMA,
     accept: (text) => verifyExtraction(parseModelJson(text), safeResume, safeJd),
     fetchImpl,
     store: upstashSlotStore(redisConfig(env), fetchImpl),

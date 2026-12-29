@@ -12,6 +12,7 @@
 
 import { classifyJdHeader } from './jdSpecification';
 import { withoutJobBoardForm } from './jobBoardForm';
+import { cutPost } from '../facts/post';
 
 const BULLET_START = /^(?:[-*•▪●◦‣·]|\d+[.)])\s+/;
 const LINKEDIN_TAG_LINE = /^(?:#?LI-[A-Za-z0-9]+[\s,]*)+$/i;
@@ -32,7 +33,7 @@ function isHeadingLike(line: string): boolean {
 }
 
 export function preprocessJdText(jdText: string): string {
-  const raw = withoutJobBoardForm(jdText.replace(/\r\n?/g, '\n')).replace(INLINE_LABEL, '\n').split('\n');
+  const raw = withoutJobBoardForm(cutPost(jdText).work).replace(INLINE_LABEL, '\n').split('\n');
   const trimmed = raw.map((l) => l.trim());
 
   // 1. Repeated non-bullet lines (≥ 12 chars, seen 2+ times, page number ignored) are page

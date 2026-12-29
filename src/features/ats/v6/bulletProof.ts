@@ -112,6 +112,9 @@ const READ = new Map<string, BulletProof>();
 const READ_MAX = 2000;
 const MAX_CHARS = 500;
 /** Asked of the same line by the quality checks, the projects and the rewrites, so the answer is kept. */
+/** "Troubleshoot firewall incidents", "Solve problems with ...": the act is named, only not in the past tense. */
+const BASE_VERB = /^(?:troubleshoot|solve|resolve|analy[sz]e|configure|administer|implement|integrate|automate|migrate|optimi[sz]e|document|investigate|coordinate|supervise|schedule|provide|create|execute|perform|conduct|ensure|identify|verify|validate|generate|publish|escalate|evaluate|improve|reduce|deliver|define|gather|collect|interact|communicate|convert|debug|patch|upgrade|back\s?up|restore|secure|audit|assign|organi[sz]e|estimate|negotiate|present|report|translate|write|code|script)\s+(?!of\b|for\b|and\s+\w+\s+(?:skills?|abilities)\b)[a-z]/i;
+
 export function readBullet(raw: string): BulletProof {
   let known = READ.get(raw);
   if (!known) {
@@ -138,7 +141,7 @@ function judge(raw: string, namesNone = false): BulletProof {
   const resultOnly = PLAIN_RESULT.test(line) && !/\b(?:after|by|through)\s+[a-z]+ing\b/i.test(line);
   // "Worked on a team that built X": the action is there, further in.
   if (resultOnly) shown.delete('did');
-  else if (!hidden ? !KNOWS_ONLY.test(line) && (saysWhatWasDone(line) || isActionVerbToken(opener) || PAST_ACTION.test(line) || /^(?:rewrote|reset|redrew|rebuilt|undid|overhauled)\b/i.test(line) || PRESENT_WORK.test(line) || doesNow(line) || /^(?:installation|commissioning|maintenance|calibration|preparation|testing|design|development|configuration|administration)\s+of\b/i.test(line)) : SUPPORTED_BY_DOING.test(line) || /^used\s.+?\bto\s+(?!learn|know|study|understand|get)[a-z]+/i.test(line) || /\b(?:and|then|to|where\s+i|which\s+i)\s+(?:\w+\s+)?(?:built|made|wrote|drew|fixed|designed|tested|prepared|checked|found|cleaned|repaired|modelled|measured|ran|did|planned|build|make|write|draw|fix|design|test|prepare|check|repair|model|measure|run|plan)\b/i.test(line)) shown.add('did');
+  else if (!hidden ? !KNOWS_ONLY.test(line) && (saysWhatWasDone(line) || isActionVerbToken(opener) || PAST_ACTION.test(line) || /^(?:rewrote|reset|redrew|rebuilt|undid|overhauled)\b/i.test(line) || PRESENT_WORK.test(line) || BASE_VERB.test(line) || doesNow(line) || /^(?:installation|commissioning|maintenance|calibration|preparation|testing|design|development|configuration|administration)\s+of\b/i.test(line)) : SUPPORTED_BY_DOING.test(line) || /^used\s.+?\bto\s+(?!learn|know|study|understand|get)[a-z]+/i.test(line) || /\b(?:and|then|to|where\s+i|which\s+i)\s+(?:\w+\s+)?(?:built|made|wrote|drew|fixed|designed|tested|prepared|checked|found|cleaned|repaired|modelled|measured|ran|did|planned|build|make|write|draw|fix|design|test|prepare|check|repair|model|measure|run|plan)\b/i.test(line)) shown.add('did');
   if (scanSkillMentions(line, undefined, { keepBrandTails: true }).length > 0 || STANDARD.test(line) || HOW.test(line)) shown.add('how');
   const noPercent = line.replace(/\d[\d.,]*\s?(?:%|percent|per\s+cent)/gi, ' ');
   if (COUNTED.test(noPercent) || FOR_WHOM.test(line) || HOW_OFTEN.test(line) || f.units > 0 || f.realPlace > 0 || (!hidden && NAMED_OBJECT.test(line))) shown.add('scope');

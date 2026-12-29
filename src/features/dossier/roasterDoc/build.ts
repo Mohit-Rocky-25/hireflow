@@ -36,6 +36,8 @@ import {
   throughText,
 } from '@/features/ats/v6/labels';
 import { skillLine } from '@/features/ats/v6/skillLine';
+import { nameOf } from '@/features/ats/v6/experience';
+import { sayYears } from '@/features/ats/v6/yearsCheck';
 import { LEVEL_RANK } from '@/features/ats/v6/levels';
 import { roasterNotices } from '@/features/ats/components/v6/notices';
 import { FIRST_LOOK_NOTE, FIRST_LOOK_TITLE, firstLookFixes } from '@/features/ats/v6/firstLook';
@@ -432,9 +434,11 @@ function formatSection(r: RoasterDocInput['result'], resumeText: string): DocSec
   blocks.push(label('What the reader found in the file'), p(`${a.wordCount} words · ${plural(a.experienceEntriesCount, 'job')} · ${plural(a.projectsCount, 'project')} · ${plural(a.bulletsCount, 'bullet')}.${missing.length ? ` Contact details not found: ${missing.join(', ')}.` : ' All contact details found.'}${noHeader.length ? ` Section headings not found: ${noHeader.join(', ')}.` : ''}`));
   blocks.push(p('Text alone cannot show columns or text boxes. Open your PDF and check it is one column and that the text can be selected and copied.', { tone: 'muted' }));
   // Years are told once, under the Fit score; the breakdown is only here when the post states no years.
-  const sm = r.seniorityMatchResult;
-  if (sm && !v6.eligibility.some((e) => e.kind === 'years')) {
-    blocks.push(label(`Experience: ${sm.status.replace(/_/g, ' ')}`), p(`${sm.explanation} Full time ${sm.tenureBreakdown.totalProfessionalMonths} months, internships ${sm.tenureBreakdown.internshipMonths} months, contract ${sm.tenureBreakdown.contractMonths} months.`));
+  const ex = v6.experience;
+  if (ex && !v6.eligibility.some((e) => e.kind === 'years')) {
+    const parts = ex.parts.filter((x) => x.years > 0).map((x) => `${nameOf(x.type)} ${sayYears(x.years)}`);
+    const shown = parts.length ? `Your resume shows ${parts.join(', ')}.` : ex.undated.length ? `The dates of "${ex.undated[0]}" could not be read. Write the month and year it started and ended.` : 'Your resume shows no dated work yet.';
+    blocks.push(label('Experience'), p(`The post does not say how many years it wants. ${shown}`));
   }
   const claims = r.claimIntegrity?.findings ?? [];
   if (claims.length) blocks.push(label('Claims an interviewer may question'), ...list(claims.map((f) => `[${f.severity}] "${f.quote}" - ${f.message}`)));
@@ -454,7 +458,7 @@ function learningSection(r: RoasterDocInput['result'], planItems: PlanItem[], st
   const done = (id: string) => planItems.some((x) => x.kind === 'credential' && x.refId === `learn:${id}` && x.status === 'done');
   const doneCount = lp.items.filter((i) => done(i.skillId)).length;
   blocks.push(p(learningIntro(true), { tone: 'muted' }), p(EXAMPLE_LINE_NOTE, { tone: 'muted' }));
-  blocks.push(p(`Acquisition Progress: ${doneCount} of ${lp.totalSkillsToAcquire} Mastered (${lp.items.length ? Math.round((doneCount / lp.items.length) * 100) : 100}%)`, { bold: true }));
+  if (lp.totalSkillsToAcquire > 0) blocks.push(p(`Acquisition Progress: ${doneCount} of ${lp.totalSkillsToAcquire} Mastered (${lp.items.length ? Math.round((doneCount / lp.items.length) * 100) : 100}%)`, { bold: true }));
   // Text every skill shares (a generic plan, the same "done when") is said once above the skills, not in each card.
   const stages = learningStages(lp).filter((st) => st.items.length);
   const items = stages.flatMap((st) => st.items);

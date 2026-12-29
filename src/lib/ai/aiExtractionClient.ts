@@ -45,6 +45,15 @@ function restoreExtraction(extraction: AiExtraction, replacements: PiiReplacemen
     jdRequirements: extraction.jdRequirements.map((x) => ({ ...x, jdQuote: restorePii(x.jdQuote, replacements) })),
     matches: extraction.matches.map((x) => ({ ...x, resumeQuote: r(x.resumeQuote), note: r(x.note) })),
     resumeSkills: extraction.resumeSkills.map((x) => ({ ...x, resumeQuote: restorePii(x.resumeQuote, replacements) })),
+    ...(extraction.facts
+      ? {
+          facts: {
+            jobs: extraction.facts.jobs.map((x) => ({ ...x, quote: restorePii(x.quote, replacements), dateQuote: r(x.dateQuote) })),
+            degrees: extraction.facts.degrees.map((x) => ({ ...x, quote: restorePii(x.quote, replacements) })),
+            notAsked: extraction.facts.notAsked.map((x) => restorePii(x, replacements)),
+          },
+        }
+      : {}),
   };
 }
 
@@ -76,7 +85,7 @@ export async function requestAiEvidence(
     response = await fetchImpl('/api/ats/extract', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
-      body: JSON.stringify({ resumeText: resume.text, jdText: jd.text }),
+      body: JSON.stringify({ resumeText: resume.text, jdText: jd.text, ...(AI_PIPELINE.factSheet ? { facts: true } : {}) }),
       signal: controller?.signal,
     });
   } catch {
