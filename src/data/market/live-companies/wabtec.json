@@ -1,0 +1,462 @@
+{
+  "companyId": "wabtec",
+  "companyName": "Wabtec",
+  "ats": "smartrecruiters",
+  "slug": "Wabtec",
+  "tier": "MNC",
+  "sector": "Rail Technology",
+  "headquarters": "Pittsburgh, USA",
+  "website": "https://www.wabteccorp.com",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 13,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "sr-3743990017626866",
+      "title": "Controls Design Engineer",
+      "level": "Mid-Level",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Wabtec/3743990017626866",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "73aca0e5939a2a256eb169753a5c374f4b2a5044fb3d25ea49c22f9fc6dd573c",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "System Design"
+      ],
+      "named": [
+        "System design"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 5,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-3743990017500846",
+      "title": "Engineer - Product Definition",
+      "level": "Mid-Level",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Wabtec/3743990017500846",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "1bd99a3458caf1d22a2291df64db1677ecec1f6508d7dffae4cb225869045c91",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Monorepo Tooling"
+      ],
+      "named": [],
+      "facts": {
+        "yearsMin": 3,
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-3743990017474686",
+      "title": "Senior Software Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Wabtec/3743990017474686",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "2c9565508ba6450420156f6ab1b2ec2ff2835e7aa707622b4745480aabd8fade",
+      "competencies": [
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Cybersecurity",
+        "C++",
+        "Operating Systems",
+        "Jenkins",
+        "Technical Leadership & Mentorship"
+      ],
+      "preferredSkills": [
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "C++",
+        "C",
+        "Jenkins",
+        "Git",
+        "Operating systems",
+        "Test automation",
+        "Unit testing",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-3743990017474506",
+      "title": "Product Engineer",
+      "level": "Unspecified",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Wabtec/3743990017474506",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "783e3c49c53a406a4327f12a17929a7e917010fbe69eb201d7ae77aac96e50dd",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "SAP"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-3743990017212706",
+      "title": "Staff Cybersecurity Architect",
+      "level": "Staff",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Wabtec/3743990017212706",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "8d51f14962f6e91e76b9eb00cb8a2aebc47e127b8b12030a599cc1fa594be4bf",
+      "competencies": [
+        "aws",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity",
+        "Object-Oriented Design",
+        "Networking Protocols",
+        "AWS",
+        "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "AWS",
+        "IAM"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-3743990017110116",
+      "title": "Lead Engineer-Embedded Software Security",
+      "level": "Lead",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Wabtec/3743990017110116",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "c8b475e3051e928524f6e50df9855409fd0c359680e5698fe4be192276c68009",
+      "competencies": [
+        "python",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity",
+        "Vulnerability Scanning",
+        "C",
+        "Data Encryption & SSL/TLS",
+        "System Design",
+        "Linux",
+        "C++",
+        "Python",
+        "Object-Oriented Design"
+      ],
+      "named": [
+        "Python",
+        "C++",
+        "C",
+        "Git",
+        "Linux",
+        "System design"
+      ],
+      "facts": {
+        "degree": "Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-3743990015909346",
+      "title": "Advanced Lead Engineer- Verification & Validation",
+      "level": "Lead",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Wabtec/3743990015909346",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "2f543c848fc796dd15402bc3efa13fa1a058277cf9c301f5e99c6d2c3ad4d422",
+      "competencies": [
+        "python",
+        "typescript",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity",
+        "C++",
+        "Python",
+        "Linux",
+        "Integration Testing",
+        "TypeScript",
+        "Cross-Functional Collaboration"
+      ],
+      "preferredSkills": [
+        "Web Security & OWASP",
+        "Git"
+      ],
+      "named": [
+        "Python",
+        "C++",
+        "C",
+        "Embedded C / firmware",
+        "Git",
+        "Linux",
+        "Test automation",
+        "Security testing"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-3743990015638016",
+      "title": "Engineering Manager – Machine Vision Algorithms",
+      "level": "Engineering Manager",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Wabtec/3743990015638016",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "f5341642dc46c246bb1cafad31cc886914b276c83d1217852ed7872283cf7983",
+      "competencies": [
+        "python",
+        "kubernetes",
+        "ml",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Algorithms",
+        "Computer Vision",
+        "Machine Learning",
+        "MLOps",
+        "Cybersecurity",
+        "CI/CD Pipelines",
+        "Python",
+        "Technical Leadership & Mentorship"
+      ],
+      "preferredSkills": [
+        "TensorFlow",
+        "PyTorch",
+        "Docker",
+        "Kubernetes"
+      ],
+      "named": [
+        "Python",
+        "Machine learning",
+        "Computer vision",
+        "PyTorch",
+        "TensorFlow",
+        "Kubernetes",
+        "Docker",
+        "CI/CD",
+        "Data structures and algorithms",
+        "Test automation"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-3743990015296176",
+      "title": "Cloud Platform FinOps Engineer",
+      "level": "Unspecified",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Wabtec/3743990015296176",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "05f24f718ad10c63252f8b04d670dbfc89d172371427b3353511d1bd2cb28088",
+      "competencies": [
+        "python",
+        "nodejs",
+        "aws",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cloud Cost Optimization",
+        "AWS",
+        "Azure",
+        "CI/CD Pipelines",
+        "Cloud Architecture",
+        "Cross-Functional Collaboration"
+      ],
+      "preferredSkills": [
+        "High Availability & Fault Tolerance",
+        "Terraform",
+        "Ansible",
+        "Git",
+        "Python",
+        "Ruby",
+        "Shell Scripting",
+        "Node.js"
+      ],
+      "named": [
+        "Python",
+        "Ruby",
+        "Shell scripting",
+        "Node.js",
+        "AWS",
+        "Azure",
+        "Terraform",
+        "Ansible",
+        "CI/CD",
+        "Git",
+        "IAM"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-3743990015230256",
+      "title": "Lead Engineer – Controls & Software Engineering",
+      "level": "Lead",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Wabtec/3743990015230256",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "ab65756ba666d7aac55a8518e6df74edb464bb54fe4911d7ca28777ef189cf3d",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Operating Systems",
+        "Linux",
+        "Networking Protocols",
+        "REST APIs",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Linux",
+        "REST APIs",
+        "System design",
+        "Networking",
+        "Operating systems"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "yearsMax": 9,
+        "degree": "Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-3743990015070936",
+      "title": "Staff Security Engineer",
+      "level": "Staff",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Wabtec/3743990015070936",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "0fb11b60110e8bb9616bd652446e73e75c8feec9d22a5f1bd586521c2e1ff824",
+      "competencies": [
+        "aws",
+        "kubernetes",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity",
+        "AWS",
+        "Azure",
+        "Operating Systems",
+        "Kubernetes",
+        "Vulnerability Scanning",
+        "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "AWS",
+        "Azure",
+        "Kubernetes",
+        "Operating systems",
+        "Security testing"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-3743990014365376",
+      "title": "Staff Systems Engineer",
+      "level": "Staff",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Wabtec/3743990014365376",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "d59b2bc2a53466c15729b50553b58dbac20a27ac2f43ab9abbf06320b126a345",
+      "competencies": [
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Distributed Systems"
+      ],
+      "named": [
+        "Distributed systems",
+        "System design"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-3743990014262376",
+      "title": "Engineer - Product Definition",
+      "level": "Mid-Level",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Wabtec/3743990014262376",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "0856a0822e43631425534b7a0e5456f01df9aeb96635431f8a0a42d4134aa097",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Monorepo Tooling"
+      ],
+      "named": [],
+      "facts": {
+        "yearsMin": 3,
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    }
+  ]
+}

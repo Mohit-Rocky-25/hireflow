@@ -1,0 +1,68 @@
+{
+  "companyId": "averydennison",
+  "companyName": "Avery Dennison",
+  "ats": "smartrecruiters",
+  "slug": "AveryDennison",
+  "tier": "MNC",
+  "sector": "Materials & Labelling",
+  "headquarters": "Mentor, USA",
+  "website": "https://www.averydennison.com",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 2,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "sr-744000168884551",
+      "title": "Associate Manager - Projects & Automation Control",
+      "level": "Engineering Manager",
+      "location": "Pune, Maharasthra, India",
+      "workplaceType": "remote",
+      "department": "Engineering Services",
+      "sourceUrl": "https://jobs.smartrecruiters.com/AveryDennison/744000168884551",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "4bdcca30d642994ac1c459eb8f3d8a87e540f414e4771dfe12553a9567f48558",
+      "competencies": [
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [],
+      "facts": {
+        "yearsMin": 9,
+        "yearsMax": 10,
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000159053372",
+      "title": "ATS Engineer",
+      "level": "Mid-Level",
+      "location": "Pune, Maharashtra, India",
+      "workplaceType": "unspecified",
+      "department": "Technical Sales & Service",
+      "sourceUrl": "https://jobs.smartrecruiters.com/AveryDennison/744000159053372",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "4cdbc9d3a40f400e5bcfa83344c285d55de520f5a13b2e72b87a90db731dd42e",
+      "competencies": [
+        "typescript",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "TypeScript",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 4,
+        "employment": "Full-time"
+      }
+    }
+  ]
+}

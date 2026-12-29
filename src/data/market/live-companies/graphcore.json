@@ -1,0 +1,184 @@
+{
+  "companyId": "graphcore",
+  "companyName": "Graphcore",
+  "ats": "greenhouse",
+  "slug": "graphcore",
+  "tier": "MNC",
+  "sector": "AI Chips & Systems",
+  "headquarters": "Bristol, UK",
+  "website": "https://www.graphcore.ai",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 6,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-8899580002",
+      "title": "Senior Bring up and Characterization Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "PTD",
+      "sourceUrl": "https://job-boards.greenhouse.io/graphcore/jobs/8899580002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "95f87c9c88308a9c7ccbe7df1afeb898ee9014c237384e07c52ad0a7ebcbfebb",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python"
+      ],
+      "named": [
+        "Python"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-8759523002",
+      "title": "Senior Silicon Logical Design Engineer - Multiple Vacancies",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Logical Design",
+      "sourceUrl": "https://job-boards.greenhouse.io/graphcore/jobs/8759523002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "2da4b5ca1bb6d63dd1698d85c8a34e9d511a196cd8e162fb614a316de8b7be3e",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python"
+      ],
+      "named": [
+        "Python",
+        "Verilog / SystemVerilog"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8648270002",
+      "title": "Senior Silicon Physical Design Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Physical Design",
+      "sourceUrl": "https://job-boards.greenhouse.io/graphcore/jobs/8648270002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "d6fb3d4445f11937ed27085d35ce9558e84c22ce5cbd1bafe17cb3b0e90084be",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python"
+      ],
+      "named": [
+        "Python"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8759472002",
+      "title": "Senior Silicon Verification Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Verification",
+      "sourceUrl": "https://job-boards.greenhouse.io/graphcore/jobs/8759472002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "269a1f89fcade159267fcb7215b9b1e87b431a08b5af0c83635e520c699f5b60",
+      "competencies": [
+        "python",
+        "typescript",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "C++",
+        "Linux",
+        "Git",
+        "HTML5",
+        "JavaScript",
+        "SQL"
+      ],
+      "named": [
+        "Python",
+        "JavaScript",
+        "C++",
+        "SQL",
+        "Verilog / SystemVerilog",
+        "HTML / CSS",
+        "Git",
+        "Linux"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8648272002",
+      "title": "Staff Silicon Physical Design Engineer",
+      "level": "Staff",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Physical Design",
+      "sourceUrl": "https://job-boards.greenhouse.io/graphcore/jobs/8648272002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "c190e5e1085e90ccbd2100907d4390581800f5ea3280994dbb774bc6975df174",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python"
+      ],
+      "named": [
+        "Python"
+      ],
+      "facts": {
+        "yearsMin": 8
+      }
+    },
+    {
+      "id": "gh-8759454002",
+      "title": "Staff Silicon Verification Engineer",
+      "level": "Staff",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Verification",
+      "sourceUrl": "https://job-boards.greenhouse.io/graphcore/jobs/8759454002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "5d7748f75031729ca86acfcedc630ce3176c0c804fe75a14ab1e8e678cfd09f4",
+      "competencies": [
+        "python",
+        "typescript",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "C++",
+        "Linux",
+        "Git",
+        "HTML5",
+        "JavaScript",
+        "SQL"
+      ],
+      "named": [
+        "Python",
+        "JavaScript",
+        "C++",
+        "SQL",
+        "Verilog / SystemVerilog",
+        "HTML / CSS",
+        "Git",
+        "Linux"
+      ],
+      "facts": {}
+    }
+  ]
+}

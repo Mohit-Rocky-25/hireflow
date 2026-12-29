@@ -7,7 +7,7 @@
   "sector": "Identity Management & Cloud Security",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://www.okta.com",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
   "liveRoleCount": 67,
   "status": "verified",
   "confidence": "high",
@@ -28,25 +28,29 @@
         "aws",
         "ml",
         "databases",
-        "devops",
         "security",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Grafana",
         "React",
         "Node.js",
         "AWS",
         "Serverless",
         "DynamoDB",
-        "Terraform",
-        "Ansible",
         "GraphQL",
         "OAuth2 & JWT",
         "System Design"
       ],
       "preferredSkills": [
         "Machine Learning"
+      ],
+      "named": [
+        "React",
+        "Node.js",
+        "DynamoDB",
+        "Machine learning",
+        "AWS",
+        "GraphQL"
       ],
       "facts": {}
     },
@@ -70,6 +74,10 @@
         "Machine Learning",
         "Root Cause Analysis & Debugging"
       ],
+      "named": [
+        "ETL / data pipelines",
+        "Machine learning"
+      ],
       "facts": {}
     },
     {
@@ -89,11 +97,9 @@
         "kubernetes",
         "ml",
         "databases",
-        "security",
         "systemdesign"
       ],
       "requiredSkills": [
-        "OAuth2 & JWT",
         "Node.js",
         "React",
         "PostgreSQL",
@@ -104,6 +110,16 @@
       "preferredSkills": [
         "Kubernetes",
         "Machine Learning"
+      ],
+      "named": [
+        "React",
+        "Node.js",
+        "PostgreSQL",
+        "MongoDB",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Kubernetes"
       ],
       "facts": {
         "yearsMin": 8,
@@ -127,11 +143,9 @@
         "kubernetes",
         "ml",
         "databases",
-        "security",
         "systemdesign"
       ],
       "requiredSkills": [
-        "OAuth2 & JWT",
         "Node.js",
         "React",
         "PostgreSQL",
@@ -143,9 +157,59 @@
         "Kubernetes",
         "Machine Learning"
       ],
+      "named": [
+        "React",
+        "Node.js",
+        "PostgreSQL",
+        "MongoDB",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Kubernetes"
+      ],
       "facts": {
         "yearsMin": 8,
         "yearsMax": 12
+      }
+    },
+    {
+      "id": "gh-8501105",
+      "title": "Manager, Engineering",
+      "level": "Engineering Manager",
+      "location": "Bengaluru",
+      "workplaceType": "unspecified",
+      "department": "Security Engineering",
+      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8501105",
+      "firstSeen": "2026-12-21T05:44:29.103Z",
+      "contentHash": "a14a5ede590d77dc6c0313931d98912be2e1514f1b41d847fbcb72569b6a701a",
+      "competencies": [
+        "aws",
+        "ml",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS",
+        "GCP",
+        "Azure",
+        "Generative AI",
+        "Cybersecurity",
+        "High Availability & Fault Tolerance",
+        "Machine Learning",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Security testing",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 5,
+        "degree": "Bachelor’s or Master’s degree"
       }
     },
     {
@@ -177,40 +241,20 @@
         "GCP",
         "Machine Learning"
       ],
+      "named": [
+        "Java",
+        "Go",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "REST APIs",
+        "Test automation",
+        "IAM",
+        "Agile / Scrum"
+      ],
       "facts": {
         "yearsMin": 8
-      }
-    },
-    {
-      "id": "gh-8501105",
-      "title": "Manager, Engineering",
-      "level": "Engineering Manager",
-      "location": "Bengaluru",
-      "workplaceType": "unspecified",
-      "department": "Security Engineering",
-      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8501105",
-      "firstSeen": "2026-12-21T05:44:29.103Z",
-      "contentHash": "a14a5ede590d77dc6c0313931d98912be2e1514f1b41d847fbcb72569b6a701a",
-      "competencies": [
-        "aws",
-        "ml",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "AWS",
-        "GCP",
-        "Azure",
-        "Generative AI",
-        "Cybersecurity",
-        "High Availability & Fault Tolerance",
-        "Machine Learning",
-        "Technical Leadership & Mentorship"
-      ],
-      "facts": {
-        "yearsMin": 3,
-        "yearsMax": 5,
-        "degree": "Bachelor’s or Master’s degree"
       }
     },
     {
@@ -235,7 +279,6 @@
         "CI/CD Pipelines",
         "Terraform",
         "Vulnerability Scanning",
-        "Feature Engineering",
         "Site Reliability Engineering",
         "Kubernetes",
         "Java",
@@ -246,6 +289,18 @@
         "EKS",
         "Machine Learning",
         "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Java",
+        "Machine learning",
+        "AWS",
+        "Google Cloud",
+        "Kubernetes",
+        "Terraform",
+        "CI/CD",
+        "Linux",
+        "Networking",
+        "IAM"
       ],
       "facts": {
         "yearsMin": 2,
@@ -272,6 +327,11 @@
         "Distributed Systems",
         "Machine Learning",
         "Jira & Agile"
+      ],
+      "named": [
+        "Machine learning",
+        "Data structures and algorithms",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 10
@@ -312,6 +372,20 @@
         "GCP",
         "Machine Learning"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "C#",
+        "React",
+        "Node.js",
+        ".NET",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Distributed systems",
+        "IAM"
+      ],
       "facts": {
         "yearsMin": 10
       }
@@ -340,20 +414,33 @@
         "Snowflake",
         "Airflow",
         "Data Warehousing",
-        "Prometheus",
         "MLOps",
         "Terraform",
         "CI/CD Pipelines",
-        "Feature Engineering",
         "Machine Learning",
         "AWS"
       ],
       "preferredSkills": [
-        "Natural Language Processing",
         "Generative AI",
         "Kubernetes",
         "EKS",
         "Security Compliance"
+      ],
+      "named": [
+        "Airflow",
+        "Snowflake",
+        "Databricks",
+        "dbt",
+        "ETL / data pipelines",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "AWS",
+        "Kubernetes",
+        "Terraform",
+        "CI/CD",
+        "Git",
+        "System design",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 12
@@ -376,12 +463,10 @@
         "ml",
         "databases",
         "devops",
-        "security",
         "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Ansible",
         "Cloud Architecture",
         "Redis",
         "Elasticsearch",
@@ -394,60 +479,33 @@
         "MySQL",
         "Spring Boot",
         "Technical Leadership & Mentorship",
-        "Root Cause Analysis & Debugging",
-        "Computer Science Fundamentals"
+        "Root Cause Analysis & Debugging"
       ],
       "preferredSkills": [
-        "OAuth2 & JWT",
         "Distributed Systems",
         "High Availability & Fault Tolerance",
         "Kubernetes",
         "Machine Learning"
       ],
+      "named": [
+        "Java",
+        "SQL",
+        "Spring Boot",
+        "MySQL",
+        "Redis",
+        "Elasticsearch",
+        "Machine learning",
+        "AWS",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "Microservices",
+        "Distributed systems",
+        "Object-oriented programming",
+        "Agile / Scrum"
+      ],
       "facts": {
         "yearsMin": 12,
-        "degree": "Bachelor’s degree"
-      }
-    },
-    {
-      "id": "gh-7849955",
-      "title": "Principal Software Engineer",
-      "level": "Principal",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "SW Eng - Applications",
-      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=7849955",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "0ca8fef40878a21e5ac5b3328a8ef72d021e87be616dc79a4e733cbbd7383f5e",
-      "competencies": [
-        "nodejs",
-        "react",
-        "typescript",
-        "kubernetes",
-        "ml",
-        "databases",
-        "devops",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "System Design",
-        "Prometheus",
-        "CI/CD Pipelines",
-        "Distributed Systems",
-        "JavaScript",
-        "TypeScript",
-        "React",
-        "Node.js",
-        "Express.js",
-        "GraphQL",
-        "gRPC",
-        "Microservices",
-        "Unit Testing",
-        "End-to-End Testing",
-        "Data Modeling"
-      ],
-      "facts": {
         "degree": "Bachelor’s degree"
       }
     },
@@ -487,6 +545,18 @@
       "preferredSkills": [
         "Machine Learning"
       ],
+      "named": [
+        "Java",
+        "Spring Boot",
+        "Machine learning",
+        "AWS",
+        "Google Cloud",
+        "CI/CD",
+        "REST APIs",
+        "Distributed systems",
+        "Object-oriented programming",
+        "Agile / Scrum"
+      ],
       "facts": {
         "yearsMin": 12
       }
@@ -514,13 +584,11 @@
       "requiredSkills": [
         "AWS",
         "Serverless",
-        "Prometheus",
         "Java",
         "Python",
         "React",
         "Next.js",
         "TypeScript",
-        "Grafana",
         "Terraform",
         "CI/CD Pipelines",
         "GraphQL",
@@ -528,8 +596,84 @@
         "Machine Learning",
         "Technical Leadership & Mentorship"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "TypeScript",
+        "React",
+        "Next.js",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "AWS",
+        "Terraform",
+        "CI/CD",
+        "Git",
+        "GraphQL"
+      ],
       "facts": {
         "yearsMin": 12
+      }
+    },
+    {
+      "id": "gh-7849955",
+      "title": "Principal Software Engineer",
+      "level": "Principal",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "SW Eng - Applications",
+      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=7849955",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "contentHash": "0ca8fef40878a21e5ac5b3328a8ef72d021e87be616dc79a4e733cbbd7383f5e",
+      "competencies": [
+        "nodejs",
+        "react",
+        "typescript",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "CI/CD Pipelines",
+        "Distributed Systems",
+        "JavaScript",
+        "TypeScript",
+        "React",
+        "Node.js",
+        "Express.js",
+        "GraphQL",
+        "gRPC",
+        "Microservices",
+        "Unit Testing",
+        "End-to-End Testing",
+        "Data Modeling",
+        "PostgreSQL"
+      ],
+      "named": [
+        "JavaScript",
+        "TypeScript",
+        "SQL",
+        "React",
+        "Node.js",
+        "PostgreSQL",
+        "Machine learning",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "CI/CD",
+        "GraphQL",
+        "gRPC",
+        "Microservices",
+        "Distributed systems",
+        "System design",
+        "Playwright / Cypress",
+        "Test automation"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree"
       }
     },
     {
@@ -547,14 +691,11 @@
         "react",
         "aws",
         "ml",
-        "security",
         "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
         "Machine Learning",
-        "OAuth2 & JWT",
-        "Feature Engineering",
         "Java",
         "Object-Oriented Design",
         "Distributed Systems",
@@ -566,6 +707,20 @@
         "Angular",
         "Vue.js",
         "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Java",
+        "React",
+        "Angular",
+        "Vue",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Distributed systems",
+        "Object-oriented programming",
+        "Test automation",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 12
@@ -588,6 +743,10 @@
       "requiredSkills": [
         "Machine Learning"
       ],
+      "named": [
+        "Machine learning",
+        "Agile / Scrum"
+      ],
       "facts": {
         "yearsMin": 4
       }
@@ -608,7 +767,6 @@
         "aws",
         "ml",
         "databases",
-        "devops",
         "security",
         "concurrency",
         "systemdesign"
@@ -619,8 +777,6 @@
         "AWS",
         "Spring Boot",
         "React",
-        "Prometheus",
-        "Grafana",
         "Distributed Systems",
         "MySQL",
         "Redis",
@@ -629,6 +785,23 @@
         "Machine Learning",
         "Technical Leadership & Mentorship",
         "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Java",
+        "SQL",
+        "React",
+        "Spring Boot",
+        "MySQL",
+        "Redis",
+        "Kafka",
+        "Machine learning",
+        "AWS",
+        "REST APIs",
+        "Distributed systems",
+        "System design",
+        "IAM",
+        "Salesforce",
+        "ServiceNow"
       ],
       "facts": {}
     },
@@ -646,20 +819,15 @@
         "java",
         "react",
         "typescript",
-        "aws",
         "ml",
         "databases",
-        "devops",
         "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
         "Java",
         "React",
-        "Feature Engineering",
-        "Grafana",
         "State Management",
-        "Prometheus",
         "Object-Oriented Programming",
         "Spring Boot",
         "TypeScript",
@@ -668,7 +836,27 @@
         "Caching Strategies",
         "Redis",
         "REST APIs",
-        "AWS"
+        "Continuous Delivery",
+        "Kafka",
+        "Design Systems",
+        "Machine Learning"
+      ],
+      "named": [
+        "Java",
+        "TypeScript",
+        "SQL",
+        "React",
+        "Spring Boot",
+        "MySQL",
+        "Redis",
+        "Kafka",
+        "Machine learning",
+        "REST APIs",
+        "Distributed systems",
+        "System design",
+        "Object-oriented programming",
+        "Test automation",
+        "IAM"
       ],
       "facts": {}
     },
@@ -693,6 +881,12 @@
         "Python",
         "Machine Learning",
         "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "Python",
+        "Shell scripting",
+        "Machine learning",
+        "Azure"
       ],
       "facts": {}
     },
@@ -730,65 +924,36 @@
         "Prometheus",
         "Terraform",
         "Ansible",
-        "Feature Engineering",
         "Grafana",
-        "Site Reliability Engineering"
+        "Site Reliability Engineering",
+        "Distributed Systems"
+      ],
+      "named": [
+        "Python",
+        "Go",
+        "SQL",
+        "PostgreSQL",
+        "MySQL",
+        "Redis",
+        "Machine learning",
+        "AWS",
+        "Google Cloud",
+        "Kubernetes",
+        "Terraform",
+        "Ansible",
+        "CI/CD",
+        "Git",
+        "Linux",
+        "Prometheus",
+        "Grafana",
+        "Microservices",
+        "Distributed systems",
+        "Networking",
+        "IAM"
       ],
       "facts": {
         "yearsMin": 3,
         "yearsMax": 5
-      }
-    },
-    {
-      "id": "gh-8432329",
-      "title": "Senior Software Engineer",
-      "level": "Senior",
-      "location": "Bengaluru",
-      "workplaceType": "unspecified",
-      "department": "SW Eng - Infrastructure",
-      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8432329",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "7be64c277b4400e6cd2f85ecac06cdededafaed2d8e8685473f8050d6f7b83ea",
-      "competencies": [
-        "java",
-        "golang",
-        "nodejs",
-        "typescript",
-        "aws",
-        "kubernetes",
-        "ml",
-        "databases",
-        "devops",
-        "security",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Distributed Systems",
-        "OAuth2 & JWT",
-        "System Design",
-        "Go",
-        "Java",
-        "Node.js",
-        "Prometheus",
-        "Grafana",
-        "TypeScript",
-        "PostgreSQL",
-        "MongoDB",
-        "Docker",
-        "Kubernetes",
-        "AWS",
-        "Azure"
-      ],
-      "preferredSkills": [
-        "Kafka",
-        "CI/CD Pipelines",
-        "CSS3",
-        "Machine Learning"
-      ],
-      "facts": {
-        "yearsMin": 5,
-        "degree": "Bachelor’s degree"
       }
     },
     {
@@ -818,6 +983,16 @@
       "preferredSkills": [
         "Machine Learning"
       ],
+      "named": [
+        "Python",
+        "JavaScript",
+        "TypeScript",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "CI/CD",
+        "Git",
+        "Agile / Scrum"
+      ],
       "facts": {
         "yearsMin": 4,
         "degree": "Bachelor’s degree"
@@ -835,7 +1010,6 @@
       "contentHash": "59cad85e70f1d1497506453717c42a7fd1703fbeccae455f74660fa72fa0ce59",
       "competencies": [
         "java",
-        "aws",
         "ml",
         "security",
         "concurrency",
@@ -847,12 +1021,86 @@
         "Java",
         "C#",
         "Distributed Systems",
-        "AWS",
         "Cybersecurity",
         "Machine Learning"
       ],
+      "named": [
+        "Java",
+        "C#",
+        "Machine learning",
+        "Distributed systems",
+        "Object-oriented programming",
+        "IAM"
+      ],
       "facts": {
         "yearsMin": 4
+      }
+    },
+    {
+      "id": "gh-8432329",
+      "title": "Senior Software Engineer",
+      "level": "Senior",
+      "location": "Bengaluru",
+      "workplaceType": "unspecified",
+      "department": "SW Eng - Infrastructure",
+      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8432329",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "contentHash": "7be64c277b4400e6cd2f85ecac06cdededafaed2d8e8685473f8050d6f7b83ea",
+      "competencies": [
+        "java",
+        "golang",
+        "nodejs",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Distributed Systems",
+        "System Design",
+        "Go",
+        "Java",
+        "Node.js",
+        "TypeScript",
+        "PostgreSQL",
+        "MongoDB",
+        "Docker",
+        "Kubernetes",
+        "AWS",
+        "Azure",
+        "Technical Leadership & Mentorship"
+      ],
+      "preferredSkills": [
+        "Kafka",
+        "CI/CD Pipelines",
+        "CSS3",
+        "Machine Learning"
+      ],
+      "named": [
+        "Java",
+        "TypeScript",
+        "Go",
+        "SQL",
+        "HTML / CSS",
+        "Node.js",
+        "PostgreSQL",
+        "MongoDB",
+        "Kafka",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Kubernetes",
+        "Docker",
+        "CI/CD",
+        "Distributed systems"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "degree": "Bachelor’s degree"
       }
     },
     {
@@ -883,6 +1131,16 @@
         "Natural Language Processing",
         "Microservices",
         "Elastic Container Service"
+      ],
+      "named": [
+        "JavaScript",
+        "SQL",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "NLP",
+        "AWS",
+        "Microservices",
+        "IAM"
       ],
       "facts": {
         "yearsMin": 5
@@ -924,6 +1182,17 @@
       "preferredSkills": [
         "Machine Learning"
       ],
+      "named": [
+        "Java",
+        "Spring Boot",
+        "Machine learning",
+        "AWS",
+        "CI/CD",
+        "REST APIs",
+        "Distributed systems",
+        "Object-oriented programming",
+        "Agile / Scrum"
+      ],
       "facts": {
         "yearsMin": 5
       }
@@ -945,7 +1214,6 @@
         "aws",
         "ml",
         "databases",
-        "devops",
         "security",
         "concurrency",
         "systemdesign"
@@ -954,7 +1222,6 @@
         "OAuth2 & JWT",
         "Express.js",
         "Unit Testing",
-        "Prometheus",
         "Node.js",
         "TypeScript",
         "JavaScript",
@@ -965,11 +1232,28 @@
         "Redis",
         "PostgreSQL",
         "AWS",
-        "GCP"
+        "GCP",
+        "Azure"
       ],
       "preferredSkills": [
         "Web Security & OWASP",
         "Machine Learning"
+      ],
+      "named": [
+        "JavaScript",
+        "TypeScript",
+        "SQL",
+        "React",
+        "Node.js",
+        "PostgreSQL",
+        "MySQL",
+        "Redis",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Distributed systems",
+        "Security testing"
       ],
       "facts": {
         "yearsMin": 4,
@@ -1013,6 +1297,21 @@
         "Jira",
         "Technical Leadership & Mentorship"
       ],
+      "named": [
+        "Java",
+        "JavaScript",
+        "Go",
+        "React",
+        "Angular",
+        "Machine learning",
+        "AWS",
+        "Google Cloud",
+        "REST APIs",
+        "gRPC",
+        "Object-oriented programming",
+        "IAM",
+        "Jira"
+      ],
       "facts": {
         "yearsMin": 5
       }
@@ -1040,7 +1339,6 @@
       "requiredSkills": [
         "High Availability & Fault Tolerance",
         "CI/CD Pipelines",
-        "Prometheus",
         "Java",
         "End-to-End Testing",
         "Docker",
@@ -1061,6 +1359,27 @@
         "Ansible",
         "Kubernetes",
         "Machine Learning"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "SQL",
+        "Shell scripting",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "Ansible",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "Splunk",
+        "Selenium",
+        "Test automation",
+        "Unit testing"
       ],
       "facts": {
         "yearsMin": 4
@@ -1086,7 +1405,6 @@
       ],
       "requiredSkills": [
         "Java",
-        "Prometheus",
         "CI/CD Pipelines",
         "Machine Learning",
         "Data Structures",
@@ -1099,6 +1417,17 @@
         "Technical Leadership & Mentorship",
         "Computer Science Fundamentals",
         "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "Java",
+        "SQL",
+        "Spring Boot",
+        "Machine learning",
+        "CI/CD",
+        "Distributed systems",
+        "System design",
+        "Data structures and algorithms",
+        "Test automation"
       ],
       "facts": {
         "yearsMin": 4
@@ -1133,6 +1462,16 @@
         "Microservices",
         "Elastic Container Service"
       ],
+      "named": [
+        "JavaScript",
+        "SQL",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "NLP",
+        "AWS",
+        "Microservices",
+        "IAM"
+      ],
       "facts": {
         "yearsMin": 5,
         "yearsMax": 8
@@ -1159,7 +1498,6 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "OAuth2 & JWT",
         "System Design",
         "Serverless",
         "AWS",
@@ -1172,6 +1510,17 @@
         "Generative AI",
         "CI/CD Pipelines",
         "Security Compliance"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "AWS",
+        "CI/CD",
+        "Test automation",
+        "Salesforce"
       ],
       "facts": {
         "yearsMin": 5
@@ -1222,6 +1571,26 @@
         "Terraform",
         "Machine Learning"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "Go",
+        "SQL",
+        "MySQL",
+        "Redis",
+        "Elasticsearch",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "AWS",
+        "Google Cloud",
+        "Kubernetes",
+        "Terraform",
+        "Microservices",
+        "Distributed systems",
+        "Data structures and algorithms",
+        "Security testing",
+        "Agile / Scrum"
+      ],
       "facts": {
         "yearsMin": 3
       }
@@ -1264,6 +1633,25 @@
         "Kubernetes",
         "Linux"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "Go",
+        "SQL",
+        "MySQL",
+        "MongoDB",
+        "Machine learning",
+        "AWS",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "CI/CD",
+        "Linux",
+        "Microservices",
+        "Networking",
+        "Security testing"
+      ],
       "facts": {
         "yearsMin": 4
       }
@@ -1302,6 +1690,19 @@
         "PostgreSQL",
         "Cybersecurity",
         "Machine Learning"
+      ],
+      "named": [
+        "Java",
+        "SQL",
+        "Spring Boot",
+        "PostgreSQL",
+        "MySQL",
+        "Machine learning",
+        "AWS",
+        "Google Cloud",
+        "Distributed systems",
+        "Object-oriented programming",
+        "IAM"
       ],
       "facts": {
         "yearsMin": 4
@@ -1346,6 +1747,22 @@
         "JavaScript",
         "Machine Learning"
       ],
+      "named": [
+        "Java",
+        "JavaScript",
+        "SQL",
+        "Spring Boot",
+        "PostgreSQL",
+        "MySQL",
+        "Machine learning",
+        "AWS",
+        "Google Cloud",
+        "CI/CD",
+        "Distributed systems",
+        "Object-oriented programming",
+        "IAM",
+        "Agile / Scrum"
+      ],
       "facts": {
         "yearsMin": 18
       }
@@ -1369,23 +1786,34 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "Feature Engineering",
         "System Design",
         "Snowflake",
         "Airflow",
         "Data Warehousing",
-        "Prometheus",
         "MLOps",
         "Terraform",
         "CI/CD Pipelines",
         "AWS"
       ],
       "preferredSkills": [
-        "Natural Language Processing",
         "Generative AI",
         "Kubernetes",
         "EKS",
         "Machine Learning"
+      ],
+      "named": [
+        "Airflow",
+        "Snowflake",
+        "Databricks",
+        "dbt",
+        "ETL / data pipelines",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "AWS",
+        "Kubernetes",
+        "Terraform",
+        "CI/CD",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 8
@@ -1414,7 +1842,6 @@
       "requiredSkills": [
         "DevSecOps",
         "Next.js",
-        "Prometheus",
         "OAuth2 & JWT",
         "Cybersecurity",
         "CI/CD Pipelines",
@@ -1426,13 +1853,36 @@
         "GraphQL",
         "React",
         "Scalable Logging & Monitoring",
-        "Security Compliance"
+        "Security Compliance",
+        "Site Reliability Engineering"
       ],
       "preferredSkills": [
         "Azure",
         "GCP",
         "Serverless",
         "Machine Learning"
+      ],
+      "named": [
+        "Python",
+        "Go",
+        "Shell scripting",
+        "React",
+        "Next.js",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Terraform",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "Datadog",
+        "Splunk",
+        "GraphQL",
+        "Security testing",
+        "SIEM",
+        "IAM",
+        "Salesforce"
       ],
       "facts": {}
     },
@@ -1454,12 +1904,10 @@
         "kubernetes",
         "ml",
         "databases",
-        "security",
         "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
-        "OAuth2 & JWT",
         "Node.js",
         "TypeScript",
         "PostgreSQL",
@@ -1472,6 +1920,20 @@
         "AWS",
         "Azure",
         "Machine Learning"
+      ],
+      "named": [
+        "JavaScript",
+        "TypeScript",
+        "SQL",
+        "React",
+        "Node.js",
+        "PostgreSQL",
+        "MongoDB",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Docker",
+        "Distributed systems"
       ],
       "facts": {
         "yearsMin": 8
@@ -1511,6 +1973,18 @@
         "API Gateway",
         "Terraform"
       ],
+      "named": [
+        "Python",
+        "TypeScript",
+        "React",
+        "Next.js",
+        "ETL / data pipelines",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "pandas / NumPy",
+        "AWS",
+        "Terraform"
+      ],
       "facts": {}
     },
     {
@@ -1530,7 +2004,6 @@
         "kubernetes",
         "ml",
         "databases",
-        "devops",
         "concurrency",
         "systemdesign"
       ],
@@ -1541,12 +2014,23 @@
         "TypeScript",
         "PostgreSQL",
         "System Design",
-        "Prometheus",
         "Express.js",
         "Docker",
         "Kubernetes",
         "Distributed Systems",
         "Machine Learning"
+      ],
+      "named": [
+        "JavaScript",
+        "TypeScript",
+        "SQL",
+        "React",
+        "Node.js",
+        "PostgreSQL",
+        "Machine learning",
+        "Kubernetes",
+        "Docker",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 8
@@ -1582,6 +2066,18 @@
         "Machine Learning",
         "Technical Leadership & Mentorship"
       ],
+      "named": [
+        "Python",
+        "Go",
+        "Machine learning",
+        "AWS",
+        "Terraform",
+        "Ansible",
+        "Prometheus",
+        "Grafana",
+        "Distributed systems",
+        "Networking"
+      ],
       "facts": {
         "yearsMin": 8,
         "degree": "PhD"
@@ -1605,15 +2101,11 @@
         "ml",
         "databases",
         "devops",
-        "security",
         "systemdesign"
       ],
       "requiredSkills": [
-        "OAuth2 & JWT",
-        "Prometheus",
         "Site Reliability Engineering",
         "System Design",
-        "Grafana",
         "Python",
         "Terraform",
         "CI/CD Pipelines",
@@ -1623,11 +2115,36 @@
         "GCP",
         "Helm",
         "Git",
-        "Go"
+        "Go",
+        "Scalable Logging & Monitoring",
+        "PostgreSQL",
+        "Redis"
       ],
       "preferredSkills": [
         "Microservices",
         "Machine Learning"
+      ],
+      "named": [
+        "Python",
+        "Go",
+        "SQL",
+        "PostgreSQL",
+        "MySQL",
+        "Redis",
+        "Cassandra",
+        "Elasticsearch",
+        "Machine learning",
+        "AWS",
+        "Google Cloud",
+        "Kubernetes",
+        "Terraform",
+        "CI/CD",
+        "Git",
+        "Datadog",
+        "Splunk",
+        "Microservices",
+        "Networking",
+        "IAM"
       ],
       "facts": {}
     },
@@ -1659,13 +2176,11 @@
         "Terraform",
         "Python",
         "Ruby",
-        "Docker",
         "Kubernetes",
-        "OAuth2 & JWT",
         "Linux",
         "Data Encryption & SSL/TLS",
         "Scalable Logging & Monitoring",
-        "Grafana"
+        "Root Cause Analysis & Debugging"
       ],
       "preferredSkills": [
         "High Availability & Fault Tolerance",
@@ -1673,46 +2188,87 @@
         "Cybersecurity",
         "Machine Learning"
       ],
+      "named": [
+        "Python",
+        "Go",
+        "Ruby",
+        "Machine learning",
+        "AWS",
+        "Google Cloud",
+        "Kubernetes",
+        "Terraform",
+        "CI/CD",
+        "Linux",
+        "Splunk",
+        "Networking",
+        "IAM"
+      ],
       "facts": {
         "yearsMin": 8,
         "degree": "Bachelor’s degree"
       }
     },
     {
-      "id": "gh-8236496",
+      "id": "gh-8161278",
       "title": "Staff Software Engineer",
       "level": "Staff",
-      "location": "Bengaluru, India",
+      "location": "Bengaluru",
       "workplaceType": "unspecified",
-      "department": "SW Eng - Applications",
-      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8236496",
+      "department": "SW Eng - Infrastructure",
+      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8161278",
       "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "b17138db7948a6592a5ad5b576aaac164f00585506a9934a888134cddd57d5d3",
+      "contentHash": "1053d00f0f8e9dc566dae9e14362bb8a7e7901112b22f5718fd697805de4c450",
       "competencies": [
         "java",
-        "typescript",
         "aws",
+        "kubernetes",
         "ml",
-        "security",
+        "databases",
+        "devops",
+        "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
-        "OAuth2 & JWT",
-        "Scalable Logging & Monitoring",
-        "Site Reliability Engineering",
-        "Java",
-        "Spring Boot",
+        "Cloud Architecture",
+        "Redis",
+        "Elasticsearch",
+        "Docker",
+        "Terraform",
         "AWS",
-        "GCP",
-        "Real-Time Analytics",
-        "Unit Testing",
-        "JavaScript",
-        "Machine Learning",
-        "Root Cause Analysis & Debugging",
-        "Technical Leadership & Mentorship"
+        "Microservices",
+        "Object-Oriented Programming",
+        "Java",
+        "MySQL",
+        "Spring Boot",
+        "Technical Leadership & Mentorship",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Distributed Systems",
+        "High Availability & Fault Tolerance",
+        "Kubernetes",
+        "Machine Learning"
+      ],
+      "named": [
+        "Java",
+        "SQL",
+        "Spring Boot",
+        "MySQL",
+        "Redis",
+        "Elasticsearch",
+        "Machine learning",
+        "AWS",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "Microservices",
+        "Distributed systems",
+        "Object-oriented programming",
+        "Agile / Scrum"
       ],
       "facts": {
-        "yearsMin": 5
+        "yearsMin": 8,
+        "degree": "Bachelor’s degree"
       }
     },
     {
@@ -1750,6 +2306,22 @@
         "Azure",
         "Machine Learning",
         "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Java",
+        "JavaScript",
+        "SQL",
+        "Spring Boot",
+        "PostgreSQL",
+        "MySQL",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Splunk",
+        "REST APIs",
+        "Unit testing",
+        "IAM"
       ],
       "facts": {
         "yearsMin": 6
@@ -1791,96 +2363,171 @@
       "preferredSkills": [
         "Machine Learning"
       ],
+      "named": [
+        "Java",
+        "Spring Boot",
+        "Machine learning",
+        "AWS",
+        "Google Cloud",
+        "CI/CD",
+        "REST APIs",
+        "Distributed systems",
+        "Object-oriented programming",
+        "Agile / Scrum"
+      ],
       "facts": {
         "yearsMin": 7
       }
     },
     {
-      "id": "gh-8161278",
+      "id": "gh-7599312",
       "title": "Staff Software Engineer",
       "level": "Staff",
       "location": "Bengaluru",
       "workplaceType": "unspecified",
       "department": "SW Eng - Infrastructure",
-      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8161278",
+      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=7599312",
       "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "1053d00f0f8e9dc566dae9e14362bb8a7e7901112b22f5718fd697805de4c450",
+      "contentHash": "1351cde617a9cb0d4f180150de5fe22ef7765f5bb1664e216df1410cdc39cf3d",
+      "competencies": [
+        "golang",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS",
+        "Azure",
+        "Distributed Systems",
+        "Go",
+        "Terraform",
+        "Kubernetes",
+        "PostgreSQL",
+        "MongoDB",
+        "Redis",
+        "DynamoDB",
+        "Machine Learning",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Go",
+        "SQL",
+        "PostgreSQL",
+        "MongoDB",
+        "Redis",
+        "DynamoDB",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Kubernetes",
+        "Terraform",
+        "Distributed systems"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8236496",
+      "title": "Staff Software Engineer",
+      "level": "Staff",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "SW Eng - Applications",
+      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8236496",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "contentHash": "b17138db7948a6592a5ad5b576aaac164f00585506a9934a888134cddd57d5d3",
+      "competencies": [
+        "java",
+        "typescript",
+        "aws",
+        "ml",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "OAuth2 & JWT",
+        "Scalable Logging & Monitoring",
+        "Site Reliability Engineering",
+        "Java",
+        "Spring Boot",
+        "AWS",
+        "GCP",
+        "Real-Time Analytics",
+        "Unit Testing",
+        "JavaScript",
+        "Machine Learning",
+        "Root Cause Analysis & Debugging",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Java",
+        "JavaScript",
+        "Spring Boot",
+        "Machine learning",
+        "AWS",
+        "Google Cloud",
+        "Splunk",
+        "REST APIs",
+        "Unit testing",
+        "IAM"
+      ],
+      "facts": {
+        "yearsMin": 5
+      }
+    },
+    {
+      "id": "gh-8266577",
+      "title": "Staff Software Engineer",
+      "level": "Staff",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "SW Eng - Applications",
+      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8266577",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "contentHash": "175f1f80dad818806674a32c9d8fa81dfb8f485ce6805c054b6d6da25729bd64",
       "competencies": [
         "java",
         "aws",
         "kubernetes",
         "ml",
         "databases",
-        "devops",
-        "security",
         "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Ansible",
-        "Cloud Architecture",
-        "Redis",
+        "Machine Learning",
+        "Big Data Technologies",
         "Elasticsearch",
-        "Docker",
-        "Terraform",
-        "AWS",
-        "Microservices",
-        "Object-Oriented Programming",
+        "Snowflake",
         "Java",
-        "MySQL",
-        "Spring Boot",
-        "Technical Leadership & Mentorship",
-        "Root Cause Analysis & Debugging",
-        "Computer Science Fundamentals"
-      ],
-      "preferredSkills": [
-        "OAuth2 & JWT",
+        "Kafka",
+        "Apache Spark",
+        "Kubernetes",
         "Distributed Systems",
-        "High Availability & Fault Tolerance",
-        "Kubernetes",
-        "Machine Learning"
-      ],
-      "facts": {
-        "yearsMin": 8,
-        "degree": "Bachelor’s degree"
-      }
-    },
-    {
-      "id": "gh-8345801",
-      "title": "Staff Software Engineer",
-      "level": "Staff",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "CIAM Devex",
-      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8345801",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "5d4cf99611d55bc5f576bd90cc29a6e8d0f7655620157bfc8bfa78b3eda3dfe2",
-      "competencies": [
-        "nodejs",
-        "react",
-        "typescript",
-        "kubernetes",
-        "ml",
-        "devops",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "OAuth2 & JWT",
-        "React",
-        "Node.js",
-        "JavaScript",
-        "TypeScript",
-        "Kubernetes",
-        "Terraform",
-        "CI/CD Pipelines"
+        "Technical Leadership & Mentorship",
+        "Root Cause Analysis & Debugging"
       ],
       "preferredSkills": [
-        "Continuous Documentation",
-        "Machine Learning"
+        "AWS"
+      ],
+      "named": [
+        "Java",
+        "Elasticsearch",
+        "Kafka",
+        "Spark",
+        "Hadoop",
+        "Snowflake",
+        "Machine learning",
+        "AWS",
+        "Kubernetes",
+        "Distributed systems",
+        "Object-oriented programming"
       ],
       "facts": {
-        "yearsMin": 5
+        "yearsMin": 8
       }
     },
     {
@@ -1924,90 +2571,83 @@
         "Kubernetes",
         "CI/CD Pipelines"
       ],
+      "named": [
+        "Java",
+        "JavaScript",
+        "Go",
+        "SQL",
+        "React",
+        "Spring Boot",
+        "PostgreSQL",
+        "MySQL",
+        "Redis",
+        "Kafka",
+        "Machine learning",
+        "AWS",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "Datadog",
+        "Splunk",
+        "REST APIs",
+        "gRPC",
+        "Distributed systems"
+      ],
       "facts": {
         "yearsMin": 7,
         "degree": "Bachelor’s degree"
       }
     },
     {
-      "id": "gh-7599312",
-      "title": "Staff Software Engineer",
-      "level": "Staff",
-      "location": "Bengaluru",
-      "workplaceType": "unspecified",
-      "department": "SW Eng - Infrastructure",
-      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=7599312",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "1351cde617a9cb0d4f180150de5fe22ef7765f5bb1664e216df1410cdc39cf3d",
-      "competencies": [
-        "golang",
-        "aws",
-        "kubernetes",
-        "ml",
-        "databases",
-        "devops",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "AWS",
-        "Azure",
-        "Distributed Systems",
-        "Go",
-        "Terraform",
-        "Kubernetes",
-        "PostgreSQL",
-        "MongoDB",
-        "Redis",
-        "DynamoDB",
-        "Machine Learning",
-        "Technical Leadership & Mentorship"
-      ],
-      "facts": {}
-    },
-    {
-      "id": "gh-8266577",
+      "id": "gh-8345801",
       "title": "Staff Software Engineer",
       "level": "Staff",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
-      "department": "SW Eng - Applications",
-      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8266577",
+      "department": "CIAM Devex",
+      "sourceUrl": "https://www.okta.com/company/careers/job-listing/?gh_jid=8345801",
       "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "175f1f80dad818806674a32c9d8fa81dfb8f485ce6805c054b6d6da25729bd64",
+      "contentHash": "5d4cf99611d55bc5f576bd90cc29a6e8d0f7655620157bfc8bfa78b3eda3dfe2",
       "competencies": [
-        "java",
-        "aws",
+        "nodejs",
+        "react",
+        "typescript",
         "kubernetes",
         "ml",
-        "databases",
         "devops",
         "security",
-        "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
         "OAuth2 & JWT",
-        "Machine Learning",
-        "Grafana",
-        "Feature Engineering",
-        "Big Data Technologies",
-        "Elasticsearch",
-        "Snowflake",
-        "Java",
-        "Kafka",
-        "Apache Spark",
+        "React",
+        "Node.js",
+        "JavaScript",
+        "TypeScript",
         "Kubernetes",
-        "Distributed Systems",
-        "Prometheus",
-        "Technical Leadership & Mentorship",
-        "Computer Science Fundamentals"
+        "Terraform",
+        "CI/CD Pipelines"
       ],
       "preferredSkills": [
-        "AWS"
+        "Continuous Documentation",
+        "Machine Learning"
+      ],
+      "named": [
+        "JavaScript",
+        "TypeScript",
+        "React",
+        "Node.js",
+        "Machine learning",
+        "Kubernetes",
+        "Terraform",
+        "CI/CD",
+        "REST APIs"
       ],
       "facts": {
-        "yearsMin": 8
+        "yearsMin": 5
       }
     },
     {
@@ -2052,6 +2692,25 @@
         "Generative AI",
         "Machine Learning"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "Go",
+        "SQL",
+        "MySQL",
+        "MongoDB",
+        "Machine learning",
+        "AWS",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "CI/CD",
+        "Linux",
+        "Microservices",
+        "Networking",
+        "Security testing"
+      ],
       "facts": {
         "yearsMin": 7
       }
@@ -2075,7 +2734,6 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "OAuth2 & JWT",
         "Machine Learning",
         "Web Security & OWASP",
         "Distributed Systems",
@@ -2085,6 +2743,15 @@
       ],
       "preferredSkills": [
         "Site Reliability Engineering"
+      ],
+      "named": [
+        "Machine learning",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Kubernetes",
+        "Security testing",
+        "IAM"
       ],
       "facts": {
         "yearsMin": 8
@@ -2119,6 +2786,17 @@
         "Machine Learning",
         "Technical Leadership & Mentorship",
         "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "Swift",
+        "iOS",
+        "Machine learning",
+        "CI/CD",
+        "Git",
+        "Distributed systems",
+        "Test automation",
+        "IAM",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 7
@@ -2158,6 +2836,17 @@
       ],
       "preferredSkills": [
         "Machine Learning"
+      ],
+      "named": [
+        "Java",
+        "Spring Boot",
+        "Machine learning",
+        "AWS",
+        "CI/CD",
+        "REST APIs",
+        "Distributed systems",
+        "Object-oriented programming",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 8
@@ -2202,6 +2891,27 @@
         "React",
         "gRPC"
       ],
+      "named": [
+        "Java",
+        "SQL",
+        "React",
+        "Spring Boot",
+        "Android",
+        "iOS",
+        "PostgreSQL",
+        "MySQL",
+        "Machine learning",
+        "CI/CD",
+        "Git",
+        "REST APIs",
+        "gRPC",
+        "Microservices",
+        "Distributed systems",
+        "Object-oriented programming",
+        "Test automation",
+        "IAM",
+        "Agile / Scrum"
+      ],
       "facts": {
         "yearsMin": 7
       }
@@ -2221,14 +2931,11 @@
         "react",
         "aws",
         "ml",
-        "security",
         "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
         "Machine Learning",
-        "OAuth2 & JWT",
-        "Feature Engineering",
         "Java",
         "Object-Oriented Design",
         "Distributed Systems",
@@ -2240,6 +2947,20 @@
         "Angular",
         "Vue.js",
         "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Java",
+        "React",
+        "Angular",
+        "Vue",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Distributed systems",
+        "Object-oriented programming",
+        "Test automation",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 8
@@ -2261,7 +2982,6 @@
         "aws",
         "ml",
         "databases",
-        "devops",
         "security",
         "concurrency",
         "systemdesign"
@@ -2271,8 +2991,6 @@
         "AWS",
         "Distributed Systems",
         "React",
-        "Prometheus",
-        "Grafana",
         "Java",
         "Spring Boot",
         "Design Systems",
@@ -2282,6 +3000,21 @@
         "Kafka",
         "Machine Learning",
         "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Java",
+        "SQL",
+        "React",
+        "Spring Boot",
+        "MySQL",
+        "Redis",
+        "Kafka",
+        "Machine learning",
+        "AWS",
+        "Distributed systems",
+        "IAM",
+        "Salesforce",
+        "ServiceNow"
       ],
       "facts": {}
     },
@@ -2322,6 +3055,23 @@
         "REST APIs",
         "OAuth2 & JWT"
       ],
+      "named": [
+        "Java",
+        "JavaScript",
+        "TypeScript",
+        "Go",
+        "SQL",
+        "HTML / CSS",
+        "React",
+        "Spring Boot",
+        "PostgreSQL",
+        "MySQL",
+        "Machine learning",
+        "Splunk",
+        "REST APIs",
+        "Playwright / Cypress",
+        "Unit testing"
+      ],
       "facts": {
         "yearsMin": 7,
         "degree": "Bachelor’s degree"
@@ -2361,6 +3111,20 @@
         "Machine Learning",
         "Technical Leadership & Mentorship"
       ],
+      "named": [
+        "Go",
+        "SQL",
+        "PostgreSQL",
+        "MongoDB",
+        "Redis",
+        "DynamoDB",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Kubernetes",
+        "Terraform",
+        "Distributed systems"
+      ],
       "facts": {}
     },
     {
@@ -2379,19 +3143,16 @@
         "kubernetes",
         "ml",
         "databases",
-        "devops",
         "security",
         "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
         "OAuth2 & JWT",
-        "Feature Engineering",
         "Java",
         "Microservices",
         "System Design",
         "gRPC",
-        "Prometheus",
         "Spring Boot",
         "AWS",
         "GCP",
@@ -2399,7 +3160,26 @@
         "Real-Time Analytics",
         "MySQL",
         "PostgreSQL",
-        "Data Modeling"
+        "Data Modeling",
+        "Kafka",
+        "RabbitMQ"
+      ],
+      "named": [
+        "Java",
+        "SQL",
+        "Spring Boot",
+        "PostgreSQL",
+        "MySQL",
+        "Kafka",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "gRPC",
+        "Microservices",
+        "IAM"
       ],
       "facts": {
         "yearsMin": 6,
@@ -2430,7 +3210,6 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "OAuth2 & JWT",
         "Python",
         "Node.js",
         "Go",
@@ -2448,6 +3227,21 @@
         "Terraform",
         "Security Compliance",
         "Machine Learning"
+      ],
+      "named": [
+        "Python",
+        "Go",
+        "Node.js",
+        "Kafka",
+        "ETL / data pipelines",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "Microservices",
+        "System design"
       ],
       "facts": {
         "degree": "Bachelor’s degree"
@@ -2499,6 +3293,26 @@
         "Terraform",
         "Machine Learning"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "Go",
+        "SQL",
+        "MySQL",
+        "Redis",
+        "Elasticsearch",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "AWS",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "Microservices",
+        "Distributed systems",
+        "Data structures and algorithms",
+        "Security testing"
+      ],
       "facts": {
         "yearsMin": 5
       }
@@ -2534,6 +3348,18 @@
         "Technical Leadership & Mentorship",
         "Cross-Functional Collaboration"
       ],
+      "named": [
+        "C++",
+        "C#",
+        ".NET",
+        "Machine learning",
+        "CI/CD",
+        "Git",
+        "Distributed systems",
+        "Test automation",
+        "IAM",
+        "Agile / Scrum"
+      ],
       "facts": {
         "yearsMin": 7
       }
@@ -2549,7 +3375,6 @@
       "firstSeen": "2026-12-16T13:18:40.893Z",
       "contentHash": "e10882eadbb6bf5a5210fef48fbafd757f5c4a3839ff36b42b1de0292a9a3d0c",
       "competencies": [
-        "aws",
         "ml",
         "devops",
         "security",
@@ -2563,7 +3388,6 @@
         "Object-Oriented Design",
         "CI/CD Pipelines",
         "Linux",
-        "Data Encryption & SSL/TLS",
         "Technical Leadership & Mentorship",
         "Jira & Agile",
         "Root Cause Analysis & Debugging"
@@ -2571,9 +3395,18 @@
       "preferredSkills": [
         "Linux Kernel & Systems Programming",
         "gRPC",
-        "AWS",
         "Cybersecurity",
         "Machine Learning"
+      ],
+      "named": [
+        "C#",
+        ".NET",
+        "Machine learning",
+        "CI/CD",
+        "Linux",
+        "Object-oriented programming",
+        "IAM",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 8
@@ -2610,6 +3443,18 @@
         "Technical Leadership & Mentorship",
         "Cross-Functional Collaboration"
       ],
+      "named": [
+        "C++",
+        "C#",
+        ".NET",
+        "Machine learning",
+        "CI/CD",
+        "Git",
+        "Distributed systems",
+        "Test automation",
+        "IAM",
+        "Agile / Scrum"
+      ],
       "facts": {
         "yearsMin": 7
       }
@@ -2640,7 +3485,6 @@
         "Helm",
         "Zero Trust Security",
         "High Availability & Fault Tolerance",
-        "Feature Engineering",
         "EKS",
         "Elastic Container Service",
         "Prometheus",
@@ -2648,13 +3492,30 @@
         "Terraform",
         "Ansible",
         "Serverless",
-        "API Gateway"
+        "API Gateway",
+        "Microservices"
       ],
       "preferredSkills": [
         "Cloud Architecture",
-        "OAuth2 & JWT",
         "Docker",
         "Machine Learning"
+      ],
+      "named": [
+        "Python",
+        "Go",
+        "Machine learning",
+        "AWS",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "Ansible",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "Prometheus",
+        "Grafana",
+        "Microservices",
+        "IAM"
       ],
       "facts": {
         "yearsMin": 5

@@ -1,0 +1,24 @@
+name: Careers links
+
+# Opens every careers link shown on the Career pages. Runs when the list changes, and by hand.
+on:
+  pull_request:
+    paths: ['src/features/careers/directory.ts', 'scripts/careers/check-career-links.ts', '.github/workflows/career-links.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Open every careers link
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+          cache: 'npm'
+      - run: npm ci
+      - run: npx tsx scripts/careers/check-career-links.ts

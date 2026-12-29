@@ -7,7 +7,7 @@
   "sector": "Connected Operations",
   "headquarters": "San Francisco, USA",
   "website": "https://www.samsara.com",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
   "liveRoleCount": 4,
   "standalone": true,
   "status": "verified",
@@ -26,12 +26,10 @@
       "competencies": [
         "aws",
         "databases",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
         "High Availability & Fault Tolerance",
-        "Grafana",
         "Networking Protocols",
         "Elasticsearch",
         "Site Reliability Engineering",
@@ -41,6 +39,13 @@
         "Root Cause Analysis & Debugging",
         "Jira",
         "Jira & Agile"
+      ],
+      "named": [
+        "AWS",
+        "Google Cloud",
+        "Splunk",
+        "Networking",
+        "Jira"
       ],
       "facts": {
         "degree": "Bachelor’s degree"
@@ -60,24 +65,26 @@
         "python",
         "ml",
         "databases",
-        "devops",
         "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Grafana",
-        "Ansible",
         "Machine Learning",
         "Computer Vision",
         "System Design",
-        "Prometheus",
         "SQL",
         "Python",
-        "Natural Language Processing",
         "Statistical Analysis & A/B Testing",
         "Distributed Tracing",
         "Generative AI",
         "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Computer vision"
       ],
       "facts": {
         "yearsMin": 5,
@@ -101,7 +108,6 @@
         "typescript",
         "aws",
         "ml",
-        "devops",
         "kotlin",
         "concurrency",
         "systemdesign"
@@ -119,9 +125,25 @@
         "Web Performance Optimization",
         "Data Modeling",
         "Client-Side Caching",
-        "Prometheus",
         "Scalable Logging & Monitoring",
-        "Distributed Tracing"
+        "Distributed Tracing",
+        "AWS"
+      ],
+      "named": [
+        "Java",
+        "JavaScript",
+        "TypeScript",
+        "Go",
+        "Kotlin",
+        "Embedded C / firmware",
+        "React",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Datadog",
+        "GraphQL",
+        "Test automation"
       ],
       "facts": {
         "yearsMin": 7,
@@ -156,6 +178,16 @@
         "Azure",
         "Machine Learning",
         "JavaScript"
+      ],
+      "named": [
+        "JavaScript",
+        "Embedded C / firmware",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "GraphQL",
+        "Distributed systems"
       ],
       "facts": {
         "yearsMin": 12,

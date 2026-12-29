@@ -1,0 +1,43 @@
+{
+  "companyId": "appsflyer",
+  "companyName": "AppsFlyer",
+  "ats": "greenhouse",
+  "slug": "appsflyer",
+  "tier": "MNC",
+  "sector": "Marketing Technology",
+  "headquarters": "San Francisco, USA",
+  "website": "https://www.appsflyer.com",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 1,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-8699042002",
+      "title": "Associate Support Engineer",
+      "level": "Entry / Fresher",
+      "location": "Bangalore",
+      "workplaceType": "unspecified",
+      "department": "Product",
+      "sourceUrl": "https://careers.appsflyer.com/jobs/position/8699042002?gh_jid=8699042002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "7ceb94c774dd3d2c73ef9b2eca0252a0925de5d205a6b9ce1915407a9486611c",
+      "competencies": [
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "SQL",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "SQL",
+        "Generative AI / LLMs"
+      ],
+      "facts": {
+        "yearsMin": 1
+      }
+    }
+  ]
+}

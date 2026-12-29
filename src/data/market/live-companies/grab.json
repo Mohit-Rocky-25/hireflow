@@ -1,0 +1,140 @@
+{
+  "companyId": "grab",
+  "companyName": "Grab",
+  "ats": "smartrecruiters",
+  "slug": "Grab",
+  "tier": "MNC",
+  "sector": "Ride Hailing & Delivery",
+  "headquarters": "Singapore",
+  "website": "https://www.grab.com",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 3,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "sr-744000168687819",
+      "title": "Lead AI Analytics Engineer, Trust & Safety",
+      "level": "Lead",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Grab/744000168687819",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "8fab1f70db076bf37d34105252013be4bce35933cb52a4d8086c4c4f4b207c19",
+      "competencies": [
+        "python",
+        "ml",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "ETL Pipelines",
+        "Generative AI",
+        "LangChain",
+        "SQL",
+        "Machine Learning",
+        "Python",
+        "Data Structures",
+        "Computer Science Fundamentals"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "ETL / data pipelines",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Data structures and algorithms"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000163090489",
+      "title": "Lead Software Engineer, Backend (Anti Abuse)",
+      "level": "Lead",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Grab/744000163090489",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "479b319c7f9c8c024d932f7bcbd1192cfcb8609b19c06758d6ca4667f6b7b107",
+      "competencies": [
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Distributed Systems"
+      ],
+      "named": [
+        "Distributed systems"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000149229199",
+      "title": "Senior Infrastructure Engineer",
+      "level": "Senior",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Grab/744000149229199",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "e1b42e1b30404dd8ac103efbbce9400d2a935dd7532ad11611e4a522896720cc",
+      "competencies": [
+        "python",
+        "golang",
+        "aws",
+        "kubernetes",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "CI/CD Pipelines",
+        "Site Reliability Engineering",
+        "Kubernetes",
+        "EKS",
+        "AWS",
+        "Terraform",
+        "GitLab CI",
+        "Prometheus",
+        "Go",
+        "Python",
+        "Linux",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Ansible",
+        "Jenkins",
+        "Grafana",
+        "Distributed Tracing",
+        "Scalable Logging & Monitoring"
+      ],
+      "named": [
+        "Python",
+        "Go",
+        "Generative AI / LLMs",
+        "AWS",
+        "Kubernetes",
+        "Terraform",
+        "Ansible",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "Linux",
+        "Prometheus",
+        "Grafana",
+        "Datadog",
+        "IAM"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    }
+  ]
+}

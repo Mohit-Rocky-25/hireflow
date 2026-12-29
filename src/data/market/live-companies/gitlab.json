@@ -7,7 +7,7 @@
   "sector": "The DevSecOps Platform",
   "headquarters": "Remote - India",
   "website": "https://about.gitlab.com",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
   "liveRoleCount": 10,
   "status": "verified",
   "confidence": "high",
@@ -37,6 +37,13 @@
         "CI/CD Pipelines",
         "Snowflake"
       ],
+      "named": [
+        "SQL",
+        "Snowflake",
+        "CI/CD",
+        "Git",
+        "REST APIs"
+      ],
       "facts": {}
     },
     {
@@ -56,6 +63,12 @@
       "requiredSkills": [
         "DevSecOps",
         "Integration Testing"
+      ],
+      "named": [
+        "Git",
+        "Test automation",
+        "API testing",
+        "Salesforce"
       ],
       "facts": {}
     },
@@ -85,6 +98,14 @@
         "Serverless",
         "Root Cause Analysis & Debugging"
       ],
+      "named": [
+        "Ruby",
+        "Shell scripting",
+        "Kubernetes",
+        "CI/CD",
+        "Git",
+        "Linux"
+      ],
       "facts": {}
     },
     {
@@ -104,6 +125,10 @@
       "requiredSkills": [
         "DevSecOps",
         "CI/CD Pipelines"
+      ],
+      "named": [
+        "CI/CD",
+        "Git"
       ],
       "facts": {}
     },
@@ -133,6 +158,13 @@
         "Serverless",
         "Root Cause Analysis & Debugging"
       ],
+      "named": [
+        "Ruby",
+        "Kubernetes",
+        "CI/CD",
+        "Git",
+        "Linux"
+      ],
       "facts": {}
     },
     {
@@ -146,20 +178,21 @@
       "firstSeen": "2026-12-24T06:10:43.788Z",
       "contentHash": "3fa73a8701d55d6efd76eb1a38cd471ca1e8785ba8c73f4e8b74ebdc3a30489f",
       "competencies": [
-        "kubernetes",
         "devops",
         "systemdesign"
       ],
       "requiredSkills": [
         "DevSecOps",
         "Release Management",
-        "Prometheus",
-        "Grafana",
         "Ruby",
         "Continuous Delivery",
-        "CI/CD Pipelines",
-        "Docker",
-        "Terraform"
+        "CI/CD Pipelines"
+      ],
+      "named": [
+        "Go",
+        "Ruby",
+        "CI/CD",
+        "Git"
       ],
       "facts": {}
     },
@@ -177,7 +210,6 @@
         "python",
         "golang",
         "typescript",
-        "devops",
         "concurrency",
         "systemdesign"
       ],
@@ -187,13 +219,22 @@
         "Ruby",
         "gRPC",
         "GraphQL",
-        "Prometheus",
-        "Natural Language Processing",
         "Distributed Systems",
         "LangChain",
         "Go",
         "JavaScript",
         "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Python",
+        "JavaScript",
+        "Go",
+        "Ruby",
+        "Generative AI / LLMs",
+        "Git",
+        "GraphQL",
+        "gRPC",
+        "Distributed systems"
       ],
       "facts": {}
     },
@@ -216,6 +257,15 @@
         "PostgreSQL",
         "Ruby",
         "Rust"
+      ],
+      "named": [
+        "Go",
+        "Rust",
+        "Ruby",
+        "SQL",
+        "PostgreSQL",
+        "Git",
+        "Security testing"
       ],
       "facts": {}
     },
@@ -243,6 +293,11 @@
         "Continuous Delivery",
         "Go",
         "Cloud Architecture"
+      ],
+      "named": [
+        "Go",
+        "Ruby",
+        "Git"
       ],
       "facts": {}
     },
@@ -276,6 +331,17 @@
         "Terraform",
         "ETL Pipelines",
         "Vulnerability Scanning"
+      ],
+      "named": [
+        "Python",
+        "Go",
+        "ETL / data pipelines",
+        "Generative AI / LLMs",
+        "Google Cloud",
+        "Terraform",
+        "CI/CD",
+        "Git",
+        "Security testing"
       ],
       "facts": {}
     }

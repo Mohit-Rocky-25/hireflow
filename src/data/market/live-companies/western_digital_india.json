@@ -7,7 +7,7 @@
   "sector": "NAND Flash Memory, SSD Firmware & Storage Hardware",
   "headquarters": "Bengaluru, Karnataka",
   "website": "",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
   "liveRoleCount": 7,
   "status": "verified",
   "confidence": "high",
@@ -32,7 +32,6 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "Grafana",
         "Python",
         "CI/CD Pipelines",
         "System Design",
@@ -54,6 +53,21 @@
         "Azure",
         "Apache Spark",
         "Unit Testing"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Kafka",
+        "Spark",
+        "ETL / data pipelines",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "CI/CD",
+        "Git",
+        "Data structures and algorithms",
+        "Agile / Scrum"
       ],
       "facts": {
         "degree": "Bachelor’s or Master’s degree",
@@ -101,6 +115,22 @@
         "Helm",
         "Terraform"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "Go",
+        "Scala",
+        "SQL",
+        "Elasticsearch",
+        "Kafka",
+        "Spark",
+        "ETL / data pipelines",
+        "Kubernetes",
+        "Terraform",
+        "CI/CD",
+        "Prometheus",
+        "Grafana"
+      ],
       "facts": {
         "degree": "Bachelor’s or Master’s degree",
         "employment": "Full-time"
@@ -128,7 +158,6 @@
       ],
       "requiredSkills": [
         "Kafka",
-        "Prometheus",
         "Python",
         "Java",
         "Go",
@@ -140,6 +169,16 @@
       "preferredSkills": [
         "CI/CD Pipelines",
         "Continuous Delivery"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Go",
+        "Scala",
+        "ETL / data pipelines",
+        "Kubernetes",
+        "CI/CD",
+        "Distributed systems"
       ],
       "facts": {
         "degree": "Bachelor’s or Master’s degree",
@@ -172,7 +211,6 @@
         "FastAPI",
         "REST APIs",
         "Microservices",
-        "Natural Language Processing",
         "NoSQL Architecture",
         "Vector Search & Embeddings",
         "AWS",
@@ -181,7 +219,28 @@
         "CI/CD Pipelines",
         "Continuous Delivery",
         "Kafka",
-        "System Design"
+        "System Design",
+        "Data Structures"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "React",
+        "Django / Flask / FastAPI",
+        "PostgreSQL",
+        "Kafka",
+        "Spark",
+        "Snowflake",
+        "ETL / data pipelines",
+        "Generative AI / LLMs",
+        "AWS",
+        "Kubernetes",
+        "Docker",
+        "CI/CD",
+        "REST APIs",
+        "Microservices",
+        "Distributed systems",
+        "Data structures and algorithms"
       ],
       "facts": {
         "yearsMin": 10,
@@ -225,6 +284,18 @@
         "Technical Leadership & Mentorship",
         "Computer Science Fundamentals"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "Scala",
+        "SQL",
+        "ETL / data pipelines",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "CI/CD"
+      ],
       "facts": {
         "degree": "Bachelor’s or Master’s degree",
         "employment": "Full-time"
@@ -243,7 +314,6 @@
       "competencies": [
         "java",
         "python",
-        "kubernetes",
         "ml",
         "databases",
         "devops",
@@ -253,7 +323,6 @@
         "ETL Pipelines",
         "Machine Learning",
         "Generative AI",
-        "Prometheus",
         "SQL",
         "Git",
         "Java",
@@ -263,8 +332,21 @@
         "RabbitMQ",
         "REST APIs",
         "CI/CD Pipelines",
-        "Docker",
-        "Technical Leadership & Mentorship"
+        "Technical Leadership & Mentorship",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "SQL",
+        ".NET",
+        "ETL / data pipelines",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "CI/CD",
+        "Linux",
+        "REST APIs",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 3,
@@ -302,7 +384,6 @@
         "SQL",
         "Integration Testing",
         "CI/CD Pipelines",
-        "Docker",
         "Technical Leadership & Mentorship",
         "Computer Science Fundamentals"
       ],
@@ -313,9 +394,19 @@
         "RabbitMQ",
         "Database Indexing & Query Tuning",
         "Data Modeling",
+        "Git"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "C++",
+        "C#",
+        "SQL",
+        "Kafka",
+        "Kubernetes",
+        "CI/CD",
         "Git",
-        "Prometheus",
-        "Grafana"
+        "Distributed systems"
       ],
       "facts": {
         "degree": "Bachelor’s or Master’s degree",

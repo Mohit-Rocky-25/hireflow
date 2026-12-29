@@ -1,0 +1,441 @@
+{
+  "companyId": "zenoti",
+  "companyName": "Zenoti",
+  "ats": "greenhouse",
+  "slug": "zenoti",
+  "tier": "MNC",
+  "sector": "Salon & Spa Software",
+  "headquarters": "Bellevue, USA",
+  "website": "https://www.zenoti.com",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 9,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-8004584003",
+      "title": "IT Engineer",
+      "level": "Mid-Level",
+      "location": "Hyderabad, Telangana, India",
+      "workplaceType": "unspecified",
+      "department": "Information Technology",
+      "sourceUrl": "https://job-boards.greenhouse.io/zenoti/jobs/8004584003",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "8dc1ac6973dc4d7688722f348009e5761405e39446bbd91f98f6d357b2db34a4",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Shell scripting"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "yearsMax": 8
+      }
+    },
+    {
+      "id": "gh-8004525003",
+      "title": "Lead - AI Data Intelligence (ETL,Azure, SQL, Python, Spark, Data Lakehouse) 7 - 11 years exp from SaaS companies",
+      "level": "Lead",
+      "location": "Hyderabad, Telangana, India",
+      "workplaceType": "unspecified",
+      "department": "Product",
+      "sourceUrl": "https://job-boards.greenhouse.io/zenoti/jobs/8004525003",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "83c232f1d16593f571370a72820580bbd153c104ca4cdbcde4cb49e7bb7542c9",
+      "competencies": [
+        "python",
+        "react",
+        "aws",
+        "databases",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Azure",
+        "SQL",
+        "Python",
+        "Apache Spark",
+        "Next.js",
+        "AWS",
+        ".NET",
+        "C#",
+        "SQL Server",
+        "Flutter",
+        "Data Lake Architecture",
+        "FastAPI",
+        "Microservices",
+        "REST APIs",
+        "ETL Pipelines"
+      ],
+      "named": [
+        "Python",
+        "C#",
+        "SQL",
+        "React",
+        "Next.js",
+        ".NET",
+        "Django / Flask / FastAPI",
+        "Flutter",
+        "SQL Server",
+        "Spark",
+        "Databricks",
+        "ETL / data pipelines",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "REST APIs",
+        "Microservices",
+        "Object-oriented programming"
+      ],
+      "facts": {
+        "yearsMin": 8
+      }
+    },
+    {
+      "id": "gh-7825552003",
+      "title": "Lead Engineer - Full Stack (AI)",
+      "level": "Lead",
+      "location": "Hyderabad, Telangana, India",
+      "workplaceType": "unspecified",
+      "department": "Product",
+      "sourceUrl": "https://job-boards.greenhouse.io/zenoti/jobs/7825552003",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "d10aed2ec6e9dcef94d68ef2af62f68dbeb178b6d1c28638f6fd4227efe3901f",
+      "competencies": [
+        "react",
+        "aws",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        ".NET",
+        "C#",
+        "REST APIs",
+        "SQL",
+        "Flutter",
+        "React",
+        "SQL Server",
+        "AWS",
+        "Azure",
+        "System Design",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "C#",
+        "SQL",
+        "React",
+        ".NET",
+        "Flutter",
+        "SQL Server",
+        "AWS",
+        "Azure",
+        "REST APIs",
+        "System design",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 8
+      }
+    },
+    {
+      "id": "gh-7806709003",
+      "title": "Lead Product Manager(SaaS + AI)",
+      "level": "Engineering Manager",
+      "location": "Hyderabad, Telangana, India",
+      "workplaceType": "unspecified",
+      "department": "Product Management",
+      "sourceUrl": "https://job-boards.greenhouse.io/zenoti/jobs/7806709003",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "5a1f1f1b4d79da1b78a23bc01371d678c3bb92c89662df2e81b55074d568bb33",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Data Warehousing"
+      ],
+      "named": [],
+      "facts": {
+        "yearsMin": 8
+      }
+    },
+    {
+      "id": "gh-8004593003",
+      "title": "Lead Reliability Engineer - Network and Security",
+      "level": "Lead",
+      "location": "Hyderabad, Telangana, India",
+      "workplaceType": "unspecified",
+      "department": "SRE - Operations",
+      "sourceUrl": "https://job-boards.greenhouse.io/zenoti/jobs/8004593003",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "7637b956eafad82db153c5ea013dd764525c97c68771b537b630595dc7e4f111",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity",
+        "AWS",
+        "Azure",
+        "Networking Protocols",
+        "High Availability & Fault Tolerance",
+        "Rate Limiting & Throttling",
+        "Terraform",
+        "Site Reliability Engineering",
+        "Security Compliance",
+        "Load Balancing",
+        "Data Encryption & SSL/TLS",
+        "Linux",
+        "Ansible",
+        "CI/CD Pipelines",
+        "Python"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Shell scripting",
+        "SQL Server",
+        "AWS",
+        "Azure",
+        "Kubernetes",
+        "Terraform",
+        "Ansible",
+        "CI/CD",
+        "Linux",
+        "Networking",
+        "SIEM",
+        "IAM"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8004591003",
+      "title": "Lead Site Reliability Engineer  -   Platform Engineering / SRE",
+      "level": "Lead",
+      "location": "Hyderabad, Telangana, India",
+      "workplaceType": "unspecified",
+      "department": "SRE - Operations",
+      "sourceUrl": "https://job-boards.greenhouse.io/zenoti/jobs/8004591003",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "1aeb9ef0c89d37e5846e0e55ac370840190288deb2b186a0bd51646b83d7cf32",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Site Reliability Engineering",
+        "Azure",
+        "Prometheus",
+        "System Design",
+        "Microservices",
+        "Distributed Tracing",
+        "Grafana",
+        "ETL Pipelines",
+        "High Availability & Fault Tolerance",
+        "Python",
+        "Terraform",
+        "REST APIs",
+        "Load Balancing",
+        "Data Encryption & SSL/TLS",
+        "Networking Protocols"
+      ],
+      "named": [
+        "Python",
+        ".NET",
+        "ETL / data pipelines",
+        "Tableau",
+        "Azure",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "Ansible",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "Linux",
+        "Prometheus",
+        "Grafana",
+        "Datadog",
+        "REST APIs",
+        "Microservices",
+        "Object-oriented programming",
+        "Networking",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 12
+      }
+    },
+    {
+      "id": "gh-8004504003",
+      "title": "Senior Software Engineer - .NET + AI",
+      "level": "Senior",
+      "location": "Hyderabad, Telangana, India",
+      "workplaceType": "unspecified",
+      "department": "Product",
+      "sourceUrl": "https://job-boards.greenhouse.io/zenoti/jobs/8004504003",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "63e1cb89eeb0d31ea9793682876c9d2ba61c6f2c48b7a4c63fb48053fc72ddeb",
+      "competencies": [
+        "react",
+        "aws",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        ".NET",
+        "C#",
+        "REST APIs",
+        "SQL",
+        "Flutter",
+        "React",
+        "SQL Server",
+        "AWS",
+        "Azure",
+        "System Design"
+      ],
+      "named": [
+        "C#",
+        "SQL",
+        "React",
+        ".NET",
+        "Flutter",
+        "SQL Server",
+        "AWS",
+        "Azure",
+        "REST APIs",
+        "System design",
+        "Test automation",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "yearsMax": 7
+      }
+    },
+    {
+      "id": "gh-8004516003",
+      "title": "Senior Software Engineer - Python, Data Engineering, AI",
+      "level": "Senior",
+      "location": "Hyderabad, Telangana, India",
+      "workplaceType": "unspecified",
+      "department": "Product",
+      "sourceUrl": "https://job-boards.greenhouse.io/zenoti/jobs/8004516003",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "2f57d2f7187e036f096835dbbb6e0803f579a565731fab30acdb46844491dd46",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "Apache Spark",
+        "AWS",
+        "Docker",
+        "Big Data Technologies",
+        "SQL",
+        "Distributed Systems",
+        "Azure",
+        "Data Lake Architecture",
+        "Terraform",
+        "CI/CD Pipelines",
+        "Pandas",
+        "Snowflake",
+        "Serverless",
+        "Data Governance & Quality"
+      ],
+      "preferredSkills": [
+        "GitHub Actions",
+        ".NET",
+        "Kafka",
+        "SQL Server",
+        "MySQL",
+        "Vector Search & Embeddings",
+        "Data Warehousing"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        ".NET",
+        "MySQL",
+        "SQL Server",
+        "Kafka",
+        "Spark",
+        "Airflow",
+        "Snowflake",
+        "Databricks",
+        "BigQuery",
+        "dbt",
+        "ETL / data pipelines",
+        "Tableau",
+        "Power BI",
+        "Generative AI / LLMs",
+        "pandas / NumPy",
+        "Statistics",
+        "AWS",
+        "Azure",
+        "Docker",
+        "Terraform",
+        "CI/CD",
+        "Git",
+        "REST APIs",
+        "IAM",
+        "Salesforce",
+        "Jira"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8197408003",
+      "title": "Technical Project Manager (AI Enabled Initiaives)",
+      "level": "Engineering Manager",
+      "location": "Hyderabad, Telangana, India",
+      "workplaceType": "unspecified",
+      "department": "Product Management",
+      "sourceUrl": "https://job-boards.greenhouse.io/zenoti/jobs/8197408003",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "711c94c09bde7a957553b637e894278cef585e0b93f3e9626937df5a1599a234",
+      "competencies": [
+        "python",
+        "ml",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Generative AI",
+        "SQL",
+        "Python"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Excel",
+        "Generative AI / LLMs",
+        "Statistics"
+      ],
+      "facts": {
+        "yearsMin": 15
+      }
+    }
+  ]
+}

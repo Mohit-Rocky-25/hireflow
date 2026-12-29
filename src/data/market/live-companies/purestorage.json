@@ -7,7 +7,7 @@
   "sector": "Data Storage",
   "headquarters": "Santa Clara, USA",
   "website": "https://www.purestorage.com",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
   "liveRoleCount": 34,
   "standalone": true,
   "status": "verified",
@@ -27,20 +27,23 @@
         "aws",
         "kubernetes",
         "devops",
-        "security",
         "systemdesign"
       ],
       "requiredSkills": [
         "Cloud Architecture",
-        "Feature Engineering",
         "Kubernetes",
-        "Prometheus",
-        "OAuth2 & JWT",
         "High Availability & Fault Tolerance",
         "AWS",
         "Azure",
         "GCP",
         "CI/CD Pipelines"
+      ],
+      "named": [
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "CI/CD"
       ],
       "facts": {}
     },
@@ -71,6 +74,15 @@
         "Terraform",
         "Root Cause Analysis & Debugging"
       ],
+      "named": [
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "Ansible"
+      ],
       "facts": {
         "yearsMin": 10,
         "degree": "Bachelor’s or Master’s degree"
@@ -99,7 +111,6 @@
         "Terraform",
         "Machine Learning",
         "Prometheus",
-        "Feature Engineering",
         "CI/CD Pipelines",
         "Continuous Delivery",
         "Git",
@@ -109,7 +120,24 @@
         "Linux",
         "Python",
         "Ansible",
-        "Grafana"
+        "Grafana",
+        "Scalable Logging & Monitoring"
+      ],
+      "named": [
+        "Python",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "Ansible",
+        "CI/CD",
+        "Git",
+        "Linux",
+        "Prometheus",
+        "Grafana",
+        "Splunk",
+        "REST APIs"
       ],
       "facts": {}
     },
@@ -135,6 +163,14 @@
         "Go",
         "Java"
       ],
+      "named": [
+        "Java",
+        "C++",
+        "Go",
+        "C",
+        "Data structures and algorithms",
+        "Agile / Scrum"
+      ],
       "facts": {}
     },
     {
@@ -155,10 +191,7 @@
       ],
       "requiredSkills": [
         "CI/CD Pipelines",
-        "Prometheus",
-        "Grafana",
         "High Availability & Fault Tolerance",
-        "Feature Engineering",
         "Distributed Systems",
         "Unit Testing",
         "Python",
@@ -166,6 +199,15 @@
       ],
       "preferredSkills": [
         "Jenkins"
+      ],
+      "named": [
+        "Python",
+        "Embedded C / firmware",
+        "Jenkins",
+        "CI/CD",
+        "Linux",
+        "Distributed systems",
+        "Test automation"
       ],
       "facts": {
         "yearsMin": 15
@@ -192,6 +234,14 @@
         "C++",
         "Python"
       ],
+      "named": [
+        "Python",
+        "C++",
+        "C",
+        "Embedded C / firmware",
+        "Distributed systems",
+        "System design"
+      ],
       "facts": {}
     },
     {
@@ -215,7 +265,6 @@
       "requiredSkills": [
         "Kubernetes",
         "Cloud Architecture",
-        "Docker",
         "High Availability & Fault Tolerance",
         "AWS",
         "Azure",
@@ -225,6 +274,17 @@
         "MongoDB",
         "MySQL",
         "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Python",
+        "Go",
+        "SQL",
+        "MySQL",
+        "MongoDB",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes"
       ],
       "facts": {
         "yearsMin": 10
@@ -259,6 +319,18 @@
         "Distributed Systems",
         "High Availability & Fault Tolerance"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "C++",
+        "Go",
+        "C",
+        "ETL / data pipelines",
+        "Linux",
+        "Distributed systems",
+        "Data structures and algorithms",
+        "Object-oriented programming"
+      ],
       "facts": {}
     },
     {
@@ -290,6 +362,18 @@
         "Distributed Systems",
         "High Availability & Fault Tolerance"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "C++",
+        "Go",
+        "C",
+        "ETL / data pipelines",
+        "Linux",
+        "Distributed systems",
+        "Data structures and algorithms",
+        "Object-oriented programming"
+      ],
       "facts": {}
     },
     {
@@ -315,8 +399,16 @@
         "Algorithms",
         "Distributed Systems",
         "Operating Systems",
+        "Linux"
+      ],
+      "named": [
+        "C++",
+        "C",
+        "Kubernetes",
         "Linux",
-        "Docker"
+        "Distributed systems",
+        "Data structures and algorithms",
+        "Operating systems"
       ],
       "facts": {}
     },
@@ -343,6 +435,15 @@
         "Unit Testing",
         "Algorithms"
       ],
+      "named": [
+        "Python",
+        "C++",
+        "C",
+        "Embedded C / firmware",
+        "CI/CD",
+        "Data structures and algorithms",
+        "Unit testing"
+      ],
       "facts": {}
     },
     {
@@ -365,6 +466,13 @@
         "Python",
         "Cross-Functional Collaboration"
       ],
+      "named": [
+        "Python",
+        "C++",
+        "C",
+        "Embedded C / firmware",
+        "Data structures and algorithms"
+      ],
       "facts": {}
     },
     {
@@ -380,7 +488,6 @@
       "competencies": [
         "python",
         "golang",
-        "kubernetes",
         "concurrency",
         "systemdesign"
       ],
@@ -389,7 +496,6 @@
         "Algorithms",
         "Operating Systems",
         "Linux",
-        "Docker",
         "C",
         "C++",
         "Python",
@@ -397,6 +503,17 @@
         "Object-Oriented Programming",
         "Data Structures",
         "High Availability & Fault Tolerance"
+      ],
+      "named": [
+        "Python",
+        "C++",
+        "Go",
+        "C",
+        "Linux",
+        "Distributed systems",
+        "Data structures and algorithms",
+        "Object-oriented programming",
+        "Operating systems"
       ],
       "facts": {
         "yearsMin": 10,
@@ -429,8 +546,17 @@
         "Go",
         "Distributed Systems",
         "Operating Systems",
+        "Linux"
+      ],
+      "named": [
+        "Java",
+        "C++",
+        "Go",
+        "Kubernetes",
         "Linux",
-        "Docker"
+        "Distributed systems",
+        "Data structures and algorithms",
+        "Operating systems"
       ],
       "facts": {}
     },
@@ -458,6 +584,12 @@
         "Algorithms",
         "Computer Science Fundamentals"
       ],
+      "named": [
+        "Python",
+        "Embedded C / firmware",
+        "Linux",
+        "Data structures and algorithms"
+      ],
       "facts": {
         "yearsMin": 15
       }
@@ -483,7 +615,6 @@
         "Go",
         "Kubernetes",
         "Cloud Architecture",
-        "Docker",
         "High Availability & Fault Tolerance",
         "AWS",
         "GCP",
@@ -494,6 +625,16 @@
         "gRPC",
         "Technical Leadership & Mentorship",
         "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "C++",
+        "Go",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "gRPC",
+        "Distributed systems"
       ],
       "facts": {
         "yearsMin": 10
@@ -522,6 +663,14 @@
         "Operating Systems",
         "Linux"
       ],
+      "named": [
+        "Python",
+        "Kubernetes",
+        "Docker",
+        "Linux",
+        "Operating systems",
+        "Test automation"
+      ],
       "facts": {
         "yearsMin": 7
       }
@@ -539,24 +688,23 @@
       "competencies": [
         "python",
         "kubernetes",
-        "devops",
-        "security",
         "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Ansible",
-        "Prometheus",
-        "Grafana",
         "High Availability & Fault Tolerance",
         "Concurrency & Multithreading",
         "Memory Profiling & Optimization",
-        "Feature Engineering",
         "Linux",
         "Kubernetes",
         "Python",
-        "OAuth2 & JWT",
         "Continuous Documentation"
+      ],
+      "named": [
+        "Python",
+        "Kubernetes",
+        "Linux",
+        "Test automation"
       ],
       "facts": {}
     },
@@ -596,6 +744,22 @@
         "Networking Protocols",
         "Grafana"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "Go",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Terraform",
+        "Ansible",
+        "CI/CD",
+        "Prometheus",
+        "Grafana",
+        "Networking",
+        "Agile / Scrum"
+      ],
       "facts": {
         "degree": "Bachelor’s degree"
       }
@@ -612,7 +776,6 @@
       "contentHash": "07ecf9412a603334fca7a9f6ad76f35eed4df1392ef0b3c97c39740323852ebc",
       "competencies": [
         "python",
-        "aws",
         "kubernetes",
         "databases",
         "devops",
@@ -635,6 +798,22 @@
         "Networking Protocols",
         "Load Balancing"
       ],
+      "named": [
+        "Python",
+        "Shell scripting",
+        "Embedded C / firmware",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "Ansible",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "Linux",
+        "Prometheus",
+        "Grafana",
+        "Networking"
+      ],
       "facts": {}
     },
     {
@@ -653,6 +832,9 @@
       ],
       "requiredSkills": [
         "Performance & Load Testing",
+        "Linux"
+      ],
+      "named": [
         "Linux"
       ],
       "facts": {
@@ -684,7 +866,6 @@
         "Kubernetes",
         "High Availability & Fault Tolerance",
         "System Design",
-        "Docker",
         "Machine Learning",
         "Go",
         "CI/CD Pipelines",
@@ -694,7 +875,24 @@
         "Azure",
         "GCP",
         "AWS",
-        "Git"
+        "Git",
+        "Jenkins"
+      ],
+      "named": [
+        "Python",
+        "Go",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "Linux",
+        "Distributed systems",
+        "Test automation",
+        "Jira"
       ],
       "facts": {}
     },
@@ -723,7 +921,6 @@
         "Kubernetes",
         "High Availability & Fault Tolerance",
         "System Design",
-        "Docker",
         "Machine Learning",
         "Go",
         "CI/CD Pipelines",
@@ -733,7 +930,24 @@
         "Azure",
         "GCP",
         "AWS",
-        "Git"
+        "Git",
+        "Jenkins"
+      ],
+      "named": [
+        "Python",
+        "Go",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "Linux",
+        "Distributed systems",
+        "Test automation",
+        "Jira"
       ],
       "facts": {}
     },
@@ -759,7 +973,6 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "Grafana",
         "React",
         "TypeScript",
         "Node.js",
@@ -773,7 +986,26 @@
         "CI/CD Pipelines",
         "High Availability & Fault Tolerance",
         "OAuth2 & JWT",
-        "SQL"
+        "SQL",
+        "Data Warehousing"
+      ],
+      "named": [
+        "TypeScript",
+        "SQL",
+        "React",
+        "Node.js",
+        "Snowflake",
+        "dbt",
+        "Tableau",
+        "Power BI",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "CI/CD",
+        "Linux"
       ],
       "facts": {}
     },
@@ -788,16 +1020,16 @@
       "firstSeen": "2026-12-22T11:32:29.820Z",
       "contentHash": "3cd4610f043d959e84eb4ce60d757296b1eec7602cbfebc06e2706a3094b332c",
       "competencies": [
-        "devops",
         "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Prometheus",
         "Distributed Systems",
-        "Grafana",
         "System Design",
         "Distributed Tracing"
+      ],
+      "named": [
+        "Distributed systems"
       ],
       "facts": {
         "yearsMin": 15
@@ -828,6 +1060,15 @@
         "Java",
         "Jira & Agile"
       ],
+      "named": [
+        "Java",
+        "C++",
+        "C",
+        "AWS",
+        "Distributed systems",
+        "Data structures and algorithms",
+        "Agile / Scrum"
+      ],
       "facts": {}
     },
     {
@@ -847,6 +1088,9 @@
       "requiredSkills": [
         "Generative AI",
         "Statistical Analysis & A/B Testing"
+      ],
+      "named": [
+        "Generative AI / LLMs"
       ],
       "facts": {
         "yearsMin": 15
@@ -873,6 +1117,13 @@
         "Snowflake",
         "Cross-Functional Collaboration"
       ],
+      "named": [
+        "SQL",
+        "Snowflake",
+        "Generative AI / LLMs",
+        "Salesforce",
+        "Agile / Scrum"
+      ],
       "facts": {
         "yearsMin": 8
       }
@@ -898,6 +1149,14 @@
         "Jira",
         "Jira & Agile"
       ],
+      "named": [
+        "SQL",
+        "API testing",
+        "Salesforce",
+        "SAP",
+        "Jira",
+        "Agile / Scrum"
+      ],
       "facts": {}
     },
     {
@@ -920,6 +1179,14 @@
         "SQL",
         "Jira",
         "Jira & Agile"
+      ],
+      "named": [
+        "SQL",
+        "API testing",
+        "Salesforce",
+        "SAP",
+        "Jira",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 2
@@ -958,6 +1225,20 @@
         "DevSecOps",
         "Root Cause Analysis & Debugging"
       ],
+      "named": [
+        "Python",
+        "Shell scripting",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "CI/CD",
+        "Splunk",
+        "REST APIs",
+        "Networking",
+        "Operating systems",
+        "Security testing",
+        "SIEM"
+      ],
       "facts": {
         "yearsMin": 7
       }
@@ -974,15 +1255,20 @@
       "contentHash": "9129827f49e5a140f2074482c76c331298d8101a92b48639561a1b70e4731f7c",
       "competencies": [
         "typescript",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
         "Continuous Delivery",
-        "Grafana",
         "JavaScript",
         "Root Cause Analysis & Debugging",
         "Jira & Agile"
+      ],
+      "named": [
+        "JavaScript",
+        "CI/CD",
+        "SAP",
+        "ServiceNow",
+        "Agile / Scrum"
       ],
       "facts": {}
     },
@@ -998,15 +1284,20 @@
       "contentHash": "9129827f49e5a140f2074482c76c331298d8101a92b48639561a1b70e4731f7c",
       "competencies": [
         "typescript",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
         "Continuous Delivery",
-        "Grafana",
         "JavaScript",
         "Root Cause Analysis & Debugging",
         "Jira & Agile"
+      ],
+      "named": [
+        "JavaScript",
+        "CI/CD",
+        "SAP",
+        "ServiceNow",
+        "Agile / Scrum"
       ],
       "facts": {}
     },
@@ -1031,9 +1322,7 @@
       ],
       "requiredSkills": [
         "Scalable Logging & Monitoring",
-        "Grafana",
         "Python",
-        "Ansible",
         "AWS",
         "GCP",
         "Azure",
@@ -1044,6 +1333,22 @@
         "Terraform",
         "Shell Scripting",
         "Go"
+      ],
+      "named": [
+        "Python",
+        "Go",
+        "Shell scripting",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Terraform",
+        "Git",
+        "Splunk",
+        "Unit testing",
+        "Security testing",
+        "SIEM"
       ],
       "facts": {
         "degree": "Bachelor’s degree"

@@ -7,8 +7,8 @@
   "sector": "AI Safety & Foundation Model Research",
   "headquarters": "Remote - India",
   "website": "https://www.anthropic.com",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
-  "liveRoleCount": 5,
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 4,
   "status": "verified",
   "confidence": "high",
   "roles": [
@@ -29,34 +29,15 @@
       ],
       "requiredSkills": [
         "Python",
-        "Machine Learning",
-        "Feature Engineering",
-        "Computer Science Fundamentals"
+        "Machine Learning"
+      ],
+      "named": [
+        "Python",
+        "Machine learning",
+        "Generative AI / LLMs"
       ],
       "facts": {
         "yearsMin": 10,
-        "degree": "Bachelor’s degree"
-      }
-    },
-    {
-      "id": "gh-5486776008",
-      "title": "Applied AI Architect, Beneficial Deployment",
-      "level": "Staff",
-      "location": "Bangalore, India",
-      "workplaceType": "unspecified",
-      "department": "Applied AI",
-      "sourceUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5486776008",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "contentHash": "018ae3298da6ec1aa4400494f901e5585ce60448045b6dbffaa707278dd201ff",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "Feature Engineering",
-        "Computer Science Fundamentals"
-      ],
-      "facts": {
         "degree": "Bachelor’s degree"
       }
     },
@@ -79,13 +60,14 @@
       "requiredSkills": [
         "Cybersecurity",
         "Web Security & OWASP",
-        "Grafana",
-        "Ansible",
         "Python",
-        "CI/CD Pipelines",
-        "Natural Language Processing",
-        "Feature Engineering",
-        "Computer Science Fundamentals"
+        "CI/CD Pipelines"
+      ],
+      "named": [
+        "Python",
+        "Generative AI / LLMs",
+        "CI/CD",
+        "Security testing"
       ],
       "facts": {
         "yearsMin": 10,
@@ -109,9 +91,12 @@
       ],
       "requiredSkills": [
         "Python",
-        "Machine Learning",
-        "Feature Engineering",
-        "Computer Science Fundamentals"
+        "Machine Learning"
+      ],
+      "named": [
+        "Python",
+        "Machine learning",
+        "Generative AI / LLMs"
       ],
       "facts": {
         "yearsMin": 10,
@@ -135,9 +120,11 @@
       "requiredSkills": [
         "Generative AI",
         "Machine Learning",
-        "Feature Engineering",
-        "Root Cause Analysis & Debugging",
-        "Computer Science Fundamentals"
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Machine learning",
+        "Generative AI / LLMs"
       ],
       "facts": {
         "yearsMin": 10,

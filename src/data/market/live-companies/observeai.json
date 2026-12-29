@@ -7,7 +7,7 @@
   "sector": "Conversation AI",
   "headquarters": "",
   "website": "https://www.observe.ai",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
   "liveRoleCount": 1,
   "standalone": true,
   "status": "verified",
@@ -31,7 +31,6 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "Feature Engineering",
         "Site Reliability Engineering",
         "SQL",
         "System Design",
@@ -41,6 +40,14 @@
         "Machine Learning",
         "Root Cause Analysis & Debugging",
         "Cross-Functional Collaboration",
+        "Jira"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Machine learning",
+        "AWS",
+        "REST APIs",
         "Jira"
       ],
       "facts": {

@@ -66,7 +66,7 @@ HireFlow is built on four rules instead:
 | **[TalentLens](https://hireflowco.vercel.app/demo)** (coming soon) | Scores your resume against roles at specific employers with the same rules and the same report. Roles come from live job boards, campus programs and typical role profiles. |
 | **[Build Briefs](https://hireflowco.vercel.app/tools/build-briefs)** | Portfolio projects across 17 engineering tracks, with milestones, self-checks and a resume line. Each brief must pass [six publication gates](https://hireflowco.vercel.app/tools/build-briefs/method). |
 | **[Opportunities](https://hireflowco.vercel.app/tools/credential-engine)** | Certifications, competitions, open-source programs and fellowships with official links, filtered by skill, role and cost in INR. |
-| **[Career Path](https://hireflowco.vercel.app/tools/career-path)** | Company levels, role ladders, switch paths and a year-by-year roadmap from campus to a target role. |
+| **[Careers](https://hireflowco.vercel.app/tools/career-path)** | Open tech jobs in India read from the companies’ own job pages: who is hiring, what each role and level asks for, and the way in for freshers. |
 | **[Offer](https://hireflowco.vercel.app/tools/offer-calculator) and [CGPA](https://hireflowco.vercel.app/tools/cgpa-calculator) calculators** | Estimated monthly take-home from a CTC, a two-offer comparison, and the average needed to reach a cut-off. |
 | **My Space** | A signed-in workspace for scans, saved job posts, resume versions and the action plan, synced across devices. |
 
@@ -79,11 +79,11 @@ Google sign-in. A wrong result or an outdated company page can be reported by em
 <table>
   <tr>
     <td width="50%"><img src="docs/images/build-briefs.webp" alt="Build Briefs: project catalogue with tracks, filters and job demand"></td>
-    <td width="50%"><img src="docs/images/career-path.webp" alt="Career Path: role ladders, company ladders, trajectory and switch paths"></td>
+    <td width="50%"><img src="docs/images/career-path.webp" alt="Careers: open jobs, companies, roles and fresher hiring"></td>
   </tr>
   <tr>
     <td align="center"><sub>Build Briefs</sub></td>
-    <td align="center"><sub>Career Path</sub></td>
+    <td align="center"><sub>Careers</sub></td>
   </tr>
   <tr>
     <td width="50%"><img src="docs/images/scoring.webp" alt="How scoring works: groups, evidence levels and credits"></td>

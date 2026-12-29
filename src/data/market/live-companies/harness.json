@@ -7,7 +7,7 @@
   "sector": "DevOps Platform",
   "headquarters": "San Francisco, USA",
   "website": "https://www.harness.io",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
   "liveRoleCount": 3,
   "standalone": true,
   "status": "verified",
@@ -48,6 +48,22 @@
         "Ansible",
         "Jenkins"
       ],
+      "named": [
+        "Python",
+        "Go",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Terraform",
+        "Ansible",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "Prometheus",
+        "Grafana",
+        "Security testing"
+      ],
       "facts": {
         "yearsMin": 3
       }
@@ -84,6 +100,16 @@
       ],
       "preferredSkills": [
         "Distributed Systems"
+      ],
+      "named": [
+        "Python",
+        "AWS",
+        "Google Cloud",
+        "Kubernetes",
+        "Terraform",
+        "Distributed systems",
+        "Security testing",
+        "IAM"
       ],
       "facts": {
         "yearsMin": 6
@@ -126,6 +152,28 @@
         "AWS",
         "GCP",
         "Azure"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Go",
+        "Android",
+        "iOS",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "Ansible",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "Prometheus",
+        "Grafana",
+        "Datadog",
+        "Splunk",
+        "Security testing"
       ],
       "facts": {
         "yearsMin": 2,

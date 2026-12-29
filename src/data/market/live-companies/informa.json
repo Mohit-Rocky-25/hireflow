@@ -1,0 +1,362 @@
+{
+  "companyId": "informa",
+  "companyName": "Informa",
+  "ats": "smartrecruiters",
+  "slug": "InformaGroupPlc",
+  "tier": "MNC",
+  "sector": "Events & Information Services",
+  "headquarters": "London, UK",
+  "website": "https://www.informa.com",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 7,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "sr-744000163624259",
+      "title": "Full Stack Engineer",
+      "level": "Mid-Level",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://jobs.smartrecruiters.com/InformaGroupPlc/744000163624259",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "49576814b5d51e3af3193477aa8f2c1ae22afb1373cb580c41cb6dfd74370e69",
+      "competencies": [
+        "java",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "CI/CD Pipelines",
+        "Continuous Delivery",
+        "Terraform",
+        "Continuous Documentation",
+        "Unit Testing",
+        "JavaScript",
+        "Java",
+        "System Design",
+        "Object-Oriented Design",
+        "Microservices",
+        "AWS",
+        "Docker",
+        "Kubernetes",
+        "SQL",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Java",
+        "JavaScript",
+        "SQL",
+        "AWS",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "CI/CD",
+        "Microservices",
+        "Test automation"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000143137139",
+      "title": "Senior Alteryx Developer",
+      "level": "Senior",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://jobs.smartrecruiters.com/InformaGroupPlc/744000143137139",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "a19e5439c218ee5728bcedd2128363cdede1932e5bfda9cda31e46373efbd0cb",
+      "competencies": [
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "SQL",
+        "Real-Time Analytics",
+        "Technical Leadership & Mentorship"
+      ],
+      "preferredSkills": [
+        "Jira"
+      ],
+      "named": [
+        "SQL",
+        "Power BI",
+        "Excel",
+        "Jira"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000140869077",
+      "title": "Full Stack Engineer",
+      "level": "Mid-Level",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://jobs.smartrecruiters.com/InformaGroupPlc/744000140869077",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "49576814b5d51e3af3193477aa8f2c1ae22afb1373cb580c41cb6dfd74370e69",
+      "competencies": [
+        "java",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "CI/CD Pipelines",
+        "Continuous Delivery",
+        "Terraform",
+        "Continuous Documentation",
+        "Unit Testing",
+        "JavaScript",
+        "Java",
+        "System Design",
+        "Object-Oriented Design",
+        "Microservices",
+        "AWS",
+        "Docker",
+        "Kubernetes",
+        "SQL",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Java",
+        "JavaScript",
+        "SQL",
+        "AWS",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "CI/CD",
+        "Microservices",
+        "Test automation"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000133264629",
+      "title": "Full Stack Engineer",
+      "level": "Mid-Level",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://jobs.smartrecruiters.com/InformaGroupPlc/744000133264629",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "57f3cbc9b15e617143068da0fe34da2967aaf699befb32d5b5915f52d73e4907",
+      "competencies": [
+        "java",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "CI/CD Pipelines",
+        "Continuous Delivery",
+        "Terraform",
+        "Continuous Documentation",
+        "Unit Testing",
+        "JavaScript",
+        "Java",
+        "System Design",
+        "Object-Oriented Design",
+        "Microservices",
+        "AWS",
+        "Docker",
+        "Kubernetes",
+        "SQL",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Java",
+        "JavaScript",
+        "SQL",
+        "AWS",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "CI/CD",
+        "Microservices",
+        "Test automation"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000131082699",
+      "title": "Full stack Engineer",
+      "level": "Mid-Level",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://jobs.smartrecruiters.com/InformaGroupPlc/744000131082699",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "0794ba9c4792f7238526222e862a84e2f6a17664016872fdcc53686515fc4bec",
+      "competencies": [
+        "java",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "CI/CD Pipelines",
+        "Continuous Delivery",
+        "Terraform",
+        "Continuous Documentation",
+        "Unit Testing",
+        "JavaScript",
+        "Java",
+        "System Design",
+        "Object-Oriented Design",
+        "Microservices",
+        "AWS",
+        "Docker",
+        "Kubernetes",
+        "SQL",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Java",
+        "JavaScript",
+        "SQL",
+        "AWS",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "CI/CD",
+        "Microservices",
+        "Test automation"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000129150044",
+      "title": "Senior Full Stack Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://jobs.smartrecruiters.com/InformaGroupPlc/744000129150044",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "82135922a7a200ec4f2480f2a503f83297430a409cc2cb505140d614627942a0",
+      "competencies": [
+        "java",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "CI/CD Pipelines",
+        "Continuous Delivery",
+        "Terraform",
+        "Continuous Documentation",
+        "Unit Testing",
+        "JavaScript",
+        "Java",
+        "System Design",
+        "Object-Oriented Design",
+        "Microservices",
+        "AWS",
+        "Docker",
+        "Kubernetes",
+        "SQL",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Java",
+        "JavaScript",
+        "SQL",
+        "AWS",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "CI/CD",
+        "Microservices",
+        "Test automation"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000127647989",
+      "title": "Full Stack Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://jobs.smartrecruiters.com/InformaGroupPlc/744000127647989",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "66a8a1600d127a08199c090a05ebf439b18ddc31c8bd4b76d3529d98c83d6cab",
+      "competencies": [
+        "java",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "CI/CD Pipelines",
+        "Continuous Delivery",
+        "Terraform",
+        "Continuous Documentation",
+        "Unit Testing",
+        "JavaScript",
+        "Java",
+        "System Design",
+        "Object-Oriented Design",
+        "Microservices",
+        "AWS",
+        "Docker",
+        "Kubernetes",
+        "SQL",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Java",
+        "JavaScript",
+        "SQL",
+        "AWS",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "CI/CD",
+        "Microservices",
+        "Test automation"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "employment": "Full-time"
+      }
+    }
+  ]
+}

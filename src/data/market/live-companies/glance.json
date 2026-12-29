@@ -7,7 +7,7 @@
   "sector": "Smart Lock Screen & AI Content",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://glance.com",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
   "liveRoleCount": 3,
   "status": "verified",
   "confidence": "high",
@@ -36,7 +36,6 @@
         "Generative AI",
         "Machine Learning",
         "Statistical Analysis & A/B Testing",
-        "Feature Engineering",
         "ETL Pipelines",
         "System Design",
         "Big Data Technologies",
@@ -45,9 +44,28 @@
         "Data Modeling",
         "MLOps",
         "SQL",
-        "Prometheus",
-        "Grafana",
-        "CI/CD Pipelines"
+        "CI/CD Pipelines",
+        "Distributed Systems",
+        "Apache Spark",
+        "Data Warehousing"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Scala",
+        "SQL",
+        "Kafka",
+        "Spark",
+        "Airflow",
+        "Databricks",
+        "BigQuery",
+        "ETL / data pipelines",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Google Cloud",
+        "CI/CD",
+        "Distributed systems",
+        "System design"
       ],
       "facts": {
         "yearsMin": 6,
@@ -80,8 +98,7 @@
         "End-to-End Testing",
         "Integration Testing",
         "Postman",
-        "Jira",
-        "Computer Science Fundamentals"
+        "Jira"
       ],
       "preferredSkills": [
         "Java",
@@ -89,6 +106,20 @@
         "JavaScript",
         "SQL",
         "Jira & Agile"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "SQL",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Selenium",
+        "Playwright / Cypress",
+        "Test automation",
+        "API testing",
+        "Jira",
+        "Agile / Scrum"
       ],
       "facts": {
         "degree": "Bachelor’s degree"
@@ -136,6 +167,21 @@
       ],
       "preferredSkills": [
         "Security Compliance"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "HTML / CSS",
+        "Spring Boot",
+        "Android",
+        "Kafka",
+        "Spark",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Google Cloud",
+        "Kubernetes",
+        "CI/CD",
+        "Distributed systems"
       ],
       "facts": {}
     }

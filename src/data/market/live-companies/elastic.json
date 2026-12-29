@@ -7,7 +7,7 @@
   "sector": "Search AI & Enterprise Observability",
   "headquarters": "Bengaluru / Pune",
   "website": "https://www.elastic.co",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
   "liveRoleCount": 4,
   "status": "verified",
   "confidence": "high",
@@ -34,10 +34,8 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "Prometheus",
         "Elasticsearch",
         "Data Modeling",
-        "Feature Engineering",
         "System Design",
         "Distributed Tracing",
         "AWS",
@@ -54,6 +52,21 @@
         "Ansible",
         "Terraform"
       ],
+      "named": [
+        "Python",
+        "JavaScript",
+        "Go",
+        "Elasticsearch",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "Ansible",
+        "Linux"
+      ],
       "facts": {}
     },
     {
@@ -68,42 +81,24 @@
       "contentHash": "58afeb18361f6f71eda9bae7f6e046ee383539341cf396eb76bb83b71fcecb72",
       "competencies": [
         "databases",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
         "Elasticsearch",
-        "Prometheus",
         "Data Modeling",
-        "Feature Engineering",
         "Data Structures",
         "Technical Leadership & Mentorship",
         "Jira & Agile"
       ],
+      "named": [
+        "Elasticsearch",
+        "Data structures and algorithms",
+        "Salesforce",
+        "Agile / Scrum"
+      ],
       "facts": {
         "yearsMin": 10
       }
-    },
-    {
-      "id": "gh-8111756",
-      "title": "Senior Solutions Architect",
-      "level": "Staff",
-      "location": "Mumbai, India",
-      "workplaceType": "unspecified",
-      "department": "SA - APJ - Management and Support",
-      "sourceUrl": "https://jobs.elastic.co/jobs?gh_jid=8111756&gh_jid=8111756",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "contentHash": "0b179eb74149aa60f4d7f83983d95534147a3c540e31601503af7e4419c9738e",
-      "competencies": [
-        "databases",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Elasticsearch",
-        "Prometheus"
-      ],
-      "facts": {}
     },
     {
       "id": "gh-7621743",
@@ -117,12 +112,35 @@
       "contentHash": "0b179eb74149aa60f4d7f83983d95534147a3c540e31601503af7e4419c9738e",
       "competencies": [
         "databases",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Elasticsearch",
-        "Prometheus"
+        "Elasticsearch"
+      ],
+      "named": [
+        "Elasticsearch"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8111756",
+      "title": "Senior Solutions Architect",
+      "level": "Staff",
+      "location": "Mumbai, India",
+      "workplaceType": "unspecified",
+      "department": "SA - APJ - Management and Support",
+      "sourceUrl": "https://jobs.elastic.co/jobs?gh_jid=8111756&gh_jid=8111756",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
+      "contentHash": "0b179eb74149aa60f4d7f83983d95534147a3c540e31601503af7e4419c9738e",
+      "competencies": [
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Elasticsearch"
+      ],
+      "named": [
+        "Elasticsearch"
       ],
       "facts": {}
     }

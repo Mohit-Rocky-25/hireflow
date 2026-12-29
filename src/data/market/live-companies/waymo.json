@@ -1,0 +1,93 @@
+{
+  "companyId": "waymo",
+  "companyName": "Waymo",
+  "ats": "greenhouse",
+  "slug": "waymo",
+  "tier": "MNC",
+  "sector": "Self-Driving Vehicles",
+  "headquarters": "Mountain View, USA",
+  "website": "https://waymo.com",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 2,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-8221724",
+      "title": "Engineering Technical Specialist, ML Data",
+      "level": "Senior",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "Labeling (SQA)",
+      "sourceUrl": "https://careers.withwaymo.com/jobs?gh_jid=8221724",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "b31bd2e3b437f63a6e74baf80f3b52f8c3d01071a2b9499575a5223c18c71b54",
+      "competencies": [
+        "python",
+        "ml",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Python",
+        "SQL"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Machine learning"
+      ],
+      "facts": {
+        "yearsMin": 6
+      }
+    },
+    {
+      "id": "gh-8173977",
+      "title": "Senior Software Engineer, Compute Software",
+      "level": "Senior",
+      "location": "Bangalore, Karnataka, India",
+      "workplaceType": "unspecified",
+      "department": "Compute (7LR)",
+      "sourceUrl": "https://careers.withwaymo.com/jobs?gh_jid=8173977",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "bfdc4dfd88514df64fd2056e4ae74dba569ad5454babc05c6505f83a4a8d57cf",
+      "competencies": [
+        "python",
+        "ml",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "C++",
+        "Machine Learning",
+        "System Design",
+        "CI/CD Pipelines",
+        "Data Structures",
+        "Algorithms",
+        "Object-Oriented Design",
+        "Linux",
+        "Python",
+        "Shell Scripting",
+        "Git",
+        "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "Python",
+        "C++",
+        "Shell scripting",
+        "Embedded C / firmware",
+        "Machine learning",
+        "CI/CD",
+        "Linux",
+        "Data structures and algorithms",
+        "Object-oriented programming",
+        "Test automation"
+      ],
+      "facts": {
+        "yearsMin": 5
+      }
+    }
+  ]
+}

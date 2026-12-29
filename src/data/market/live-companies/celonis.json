@@ -7,7 +7,7 @@
   "sector": "Process Mining SaaS",
   "headquarters": "Munich, Germany",
   "website": "https://www.celonis.com",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
   "liveRoleCount": 17,
   "standalone": true,
   "status": "verified",
@@ -26,14 +26,17 @@
       "competencies": [
         "python",
         "databases",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
         "SQL",
         "Python",
-        "Grafana",
         "Git"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Statistics"
       ],
       "facts": {}
     },
@@ -61,11 +64,20 @@
         "LangChain",
         "Pandas",
         "Scikit-Learn",
-        "PyTorch",
-        "Computer Science Fundamentals"
+        "PyTorch"
       ],
       "preferredSkills": [
         "LlamaIndex"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Databricks",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "PyTorch",
+        "pandas / NumPy",
+        "SAP"
       ],
       "facts": {}
     },
@@ -89,7 +101,6 @@
         "kubernetes",
         "databases",
         "devops",
-        "security",
         "systemdesign"
       ],
       "requiredSkills": [
@@ -99,21 +110,42 @@
         "Node.js",
         "Java",
         "REST APIs",
-        "Natural Language Processing",
         "CI/CD Pipelines",
         "JavaScript",
         "TypeScript",
         "HTML5",
         "CSS3",
         "SQL",
-        "OAuth2 & JWT",
-        "Git"
+        "Git",
+        "Technical Leadership & Mentorship",
+        "Root Cause Analysis & Debugging"
       ],
       "preferredSkills": [
         "AWS",
         "Azure",
         "Docker",
         "Microservices"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "TypeScript",
+        "SQL",
+        "HTML / CSS",
+        "React",
+        "Angular",
+        "Node.js",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Docker",
+        "CI/CD",
+        "Git",
+        "REST APIs",
+        "Microservices",
+        "Test automation",
+        "Salesforce"
       ],
       "facts": {
         "yearsMin": 4,
@@ -133,15 +165,17 @@
       "competencies": [
         "python",
         "databases",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Grafana",
         "Python",
         "SQL",
-        "Cross-Functional Collaboration",
-        "Computer Science Fundamentals"
+        "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "SAP"
       ],
       "facts": {}
     },
@@ -161,22 +195,18 @@
         "kubernetes",
         "ml",
         "databases",
-        "devops",
         "security",
         "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Ansible",
         "SQL",
         "Kafka",
         "OAuth2 & JWT",
         "REST APIs",
         "Python",
         "ETL Pipelines",
-        "Data Encryption & SSL/TLS",
         "Generative AI",
-        "Natural Language Processing",
         "AWS",
         "Azure",
         "GCP",
@@ -185,6 +215,24 @@
       "preferredSkills": [
         "Snowflake",
         "Docker"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Oracle Database",
+        "Kafka",
+        "Snowflake",
+        "Databricks",
+        "ETL / data pipelines",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Docker",
+        "Linux",
+        "IAM",
+        "Salesforce",
+        "SAP"
       ],
       "facts": {
         "yearsMin": 8
@@ -220,6 +268,17 @@
         "Azure",
         "GCP"
       ],
+      "named": [
+        "Python",
+        "SQL",
+        "ETL / data pipelines",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Salesforce",
+        "SAP",
+        "ServiceNow"
+      ],
       "facts": {
         "yearsMin": 15,
         "yearsMax": 25
@@ -238,15 +297,17 @@
       "competencies": [
         "python",
         "databases",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Grafana",
         "Python",
         "SQL",
-        "Cross-Functional Collaboration",
-        "Computer Science Fundamentals"
+        "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "SAP"
       ],
       "facts": {}
     },
@@ -280,6 +341,17 @@
         "AWS",
         "Azure",
         "GCP"
+      ],
+      "named": [
+        "Python",
+        "Databricks",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "PyTorch",
+        "pandas / NumPy",
+        "AWS",
+        "Azure",
+        "Google Cloud"
       ],
       "facts": {
         "yearsMin": 6,
@@ -317,6 +389,17 @@
         "Azure",
         "GCP"
       ],
+      "named": [
+        "Python",
+        "Databricks",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "PyTorch",
+        "pandas / NumPy",
+        "AWS",
+        "Azure",
+        "Google Cloud"
+      ],
       "facts": {
         "yearsMin": 6,
         "degree": "Master’s degree"
@@ -353,6 +436,17 @@
         "Azure",
         "GCP"
       ],
+      "named": [
+        "Python",
+        "Databricks",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "PyTorch",
+        "pandas / NumPy",
+        "AWS",
+        "Azure",
+        "Google Cloud"
+      ],
       "facts": {
         "yearsMin": 5,
         "degree": "Master’s degree"
@@ -371,14 +465,17 @@
       "competencies": [
         "python",
         "databases",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Grafana",
         "SQL",
         "Python",
         "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "SAP"
       ],
       "facts": {}
     },
@@ -395,14 +492,17 @@
       "competencies": [
         "python",
         "databases",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Grafana",
         "SQL",
         "Python",
         "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "SAP"
       ],
       "facts": {
         "yearsMin": 9
@@ -423,11 +523,9 @@
         "kubernetes",
         "ml",
         "databases",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Grafana",
         "Generative AI",
         "Machine Learning",
         "Statistical Analysis & A/B Testing",
@@ -437,11 +535,26 @@
         "Apache Spark",
         "PyTorch",
         "TensorFlow",
-        "Natural Language Processing",
         "LangChain",
         "MLOps",
         "Docker",
         "Kubernetes"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Spark",
+        "Databricks",
+        "Tableau",
+        "Power BI",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "PyTorch",
+        "TensorFlow",
+        "pandas / NumPy",
+        "Statistics",
+        "Kubernetes",
+        "Docker"
       ],
       "facts": {}
     },
@@ -456,7 +569,6 @@
       "firstSeen": "2026-12-22T11:32:29.820Z",
       "contentHash": "a5a8eae7189ab6a25dcdc9bfbf08023e263d95db33700485e67a610312673de2",
       "competencies": [
-        "devops",
         "concurrency",
         "systemdesign"
       ],
@@ -465,8 +577,13 @@
         "C++",
         "Algorithms",
         "Distributed Systems",
+        "Linux"
+      ],
+      "named": [
+        "C++",
         "Linux",
-        "Terraform"
+        "Distributed systems",
+        "Data structures and algorithms"
       ],
       "facts": {}
     },
@@ -486,22 +603,18 @@
         "kubernetes",
         "ml",
         "databases",
-        "devops",
         "security",
         "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Ansible",
         "SQL",
         "Kafka",
         "OAuth2 & JWT",
         "REST APIs",
         "Python",
         "ETL Pipelines",
-        "Data Encryption & SSL/TLS",
         "Generative AI",
-        "Natural Language Processing",
         "AWS",
         "Azure",
         "GCP",
@@ -510,6 +623,24 @@
       "preferredSkills": [
         "Snowflake",
         "Docker"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Oracle Database",
+        "Kafka",
+        "Snowflake",
+        "Databricks",
+        "ETL / data pipelines",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Docker",
+        "Linux",
+        "IAM",
+        "Salesforce",
+        "SAP"
       ],
       "facts": {
         "yearsMin": 5,
@@ -528,17 +659,22 @@
       "contentHash": "4a00f37bcd009fc21bc093217df2039fe838e9ad87f0e7c4c3d13e284a119786",
       "competencies": [
         "aws",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Grafana",
-        "Prometheus",
         "GCP",
         "AWS",
         "Azure",
-        "Computer Science Fundamentals",
         "Jira"
+      ],
+      "named": [
+        "Databricks",
+        "Statistics",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Jira",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 10,
@@ -556,7 +692,6 @@
       "firstSeen": "2026-12-22T11:32:29.820Z",
       "contentHash": "3d15f53f0f6ef13092e2f8b5160f5df13ff9798c17e0b71ee92ac0cc2a544249",
       "competencies": [
-        "devops",
         "concurrency",
         "systemdesign"
       ],
@@ -565,8 +700,13 @@
         "C++",
         "Algorithms",
         "Distributed Systems",
+        "Linux"
+      ],
+      "named": [
+        "C++",
         "Linux",
-        "Terraform"
+        "Distributed systems",
+        "Data structures and algorithms"
       ],
       "facts": {
         "yearsMin": 10

@@ -8,6 +8,7 @@ import * as crypto from 'node:crypto';
 import { extractSkills, getDeduplicatedSkills } from '../../src/lib/ats/extractSkills';
 
 import type { RoleFacts } from '../../src/data/market/roleFactsText';
+import { isReallyNamed, namedSkills } from './namedSkills';
 export type { RoleFacts };
 export { yearsLabel, writeSummary, factLines } from '../../src/data/market/roleFactsText';
 
@@ -16,6 +17,8 @@ export interface ExtractedRole {
   preferredSkills: string[];
   competencies: string[];
   facts: RoleFacts;
+  /** Skills the posting names in so many words (namedSkills.ts). */
+  named: string[];
   contentHash: string;
 }
 
@@ -114,8 +117,9 @@ export function extractRoleFacts(title: string, plain: string, extra: { employme
     else if (line.length < 60 && REQUIRED_HEADING.test(line)) zone = 'required';
     (zone === 'preferred' ? preferred : zone === 'required' ? required : main).push(line);
   }
-  const reqSkills = skillIds([title, ...main, ...required].join('\n'));
-  const prefSkills = skillIds(preferred.join('\n')).filter((s) => !reqSkills.includes(s));
+  const said = (s: string) => isReallyNamed(s, `${title}\n${plain}`);
+  const reqSkills = skillIds([title, ...main, ...required].join('\n')).filter(said);
+  const prefSkills = skillIds(preferred.join('\n')).filter((s) => said(s) && !reqSkills.includes(s));
   const years = readYears(required.join('\n')) ;
   const facts: RoleFacts = {
     ...(years.yearsMin !== undefined ? years : readYears(plain)),
@@ -127,6 +131,7 @@ export function extractRoleFacts(title: string, plain: string, extra: { employme
     preferredSkills: prefSkills.slice(0, 10),
     competencies: mapSkillsToCompetencies([...reqSkills, ...prefSkills]),
     facts,
+    named: namedSkills(title, plain),
     contentHash: crypto.createHash('sha256').update(`${title}|${plain}`, 'utf8').digest('hex'),
   };
 }

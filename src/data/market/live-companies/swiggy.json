@@ -7,7 +7,7 @@
   "sector": "Food Tech",
   "headquarters": "Bangalore",
   "website": "https://swiggy.com/careers",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
   "liveRoleCount": 2,
   "status": "verified",
   "confidence": "high",
@@ -29,6 +29,11 @@
       "requiredSkills": [
         "Python",
         "JavaScript"
+      ],
+      "named": [
+        "Python",
+        "JavaScript",
+        "Generative AI / LLMs"
       ],
       "facts": {
         "employment": "Full-time"
@@ -52,7 +57,6 @@
       "requiredSkills": [
         "Machine Learning",
         "Generative AI",
-        "Natural Language Processing",
         "Statistical Analysis & A/B Testing",
         "MLOps",
         "Deep Learning",
@@ -61,8 +65,17 @@
         "System Design",
         "Python",
         "Apache Spark",
-        "Feature Engineering",
         "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Python",
+        "Spark",
+        "Machine learning",
+        "Deep learning",
+        "Generative AI / LLMs",
+        "PyTorch",
+        "TensorFlow",
+        "System design"
       ],
       "facts": {
         "yearsMin": 8,

@@ -63,9 +63,9 @@ test('no page is wider than a small phone, and none logs an error', async ({ pag
   await page.setViewportSize({ width: 360, height: 740 });
   for (const path of [
     '/', '/tools', '/tools/resume-checker', '/demo', '/demo?step=2', '/demo/company/flipkart', '/tools/career-path',
-    '/tools/career-path/dream-job-roadmap', '/tools/career-path/company-levels', '/tools/career-path/role-ladders',
-    '/tools/career-path/company-ladders', '/tools/career-path/switch-paths', '/tools/build-briefs', '/tools/credential-engine',
-    '/tools/offer-calculator', '/tools/offer-calculator/rules', '/tools/cgpa-calculator', '/tools/career-path/dream-job-roadmap?for=campus', '/data', '/privacy', '/history', '/jd-library',
+    '/tools/career-path/jobs', '/tools/career-path/companies', '/tools/career-path/companies/mongodb',
+    '/tools/career-path/roles', '/tools/career-path/roles/software', '/tools/career-path/freshers', '/tools/build-briefs', '/tools/credential-engine',
+    '/tools/offer-calculator', '/tools/offer-calculator/rules', '/tools/cgpa-calculator', '/data', '/privacy', '/history', '/jd-library',
     '/methodology', '/login', '/you',
   ]) {
     await page.goto(path);

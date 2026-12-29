@@ -1,0 +1,141 @@
+{
+  "companyId": "zoominfo",
+  "companyName": "ZoomInfo",
+  "ats": "greenhouse",
+  "slug": "zoominfo",
+  "tier": "MNC",
+  "sector": "Sales & Marketing Software",
+  "headquarters": "Vancouver, USA",
+  "website": "https://www.zoominfo.com",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 2,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-8883897002",
+      "title": "Senior Software Engineer",
+      "level": "Senior",
+      "location": "Chennai, Tamil Nadu, India",
+      "workplaceType": "unspecified",
+      "department": "898 Corporate Engineering - G&A - Enterprise Technologies",
+      "sourceUrl": "https://www.zoominfo.com/careers?gh_jid=8883897002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "4e4812adc560b1f0728acf21b212a553bff0169a45fb40bc86a4f7c0e1e6ed53",
+      "competencies": [
+        "java",
+        "python",
+        "nodejs",
+        "react",
+        "aws",
+        "ml",
+        "databases",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Unit Testing",
+        "Natural Language Processing",
+        "Generative AI",
+        "Python",
+        "PyTorch",
+        "TensorFlow",
+        "Algorithms",
+        "LangChain",
+        "Deep Learning",
+        "Vector Search & Embeddings",
+        "MLOps",
+        "AWS",
+        "Azure",
+        "GCP"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "SQL",
+        "React",
+        "Node.js",
+        "Spring Boot",
+        "ETL / data pipelines",
+        "Tableau",
+        "Excel",
+        "Machine learning",
+        "Deep learning",
+        "Generative AI / LLMs",
+        "NLP",
+        "PyTorch",
+        "TensorFlow",
+        "Statistics",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Microservices",
+        "Data structures and algorithms",
+        "Unit testing"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-8822475002",
+      "title": "Senior Software Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "unspecified",
+      "department": "938 Engineering - Product Foundations",
+      "sourceUrl": "https://www.zoominfo.com/careers?gh_jid=8822475002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "3e75952243179feb78a717db96a102aaae49743db0f067e8d2e0d7c054365d65",
+      "competencies": [
+        "java",
+        "nodejs",
+        "aws",
+        "kubernetes",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Java",
+        "Node.js",
+        "NestJS",
+        "Kafka",
+        "Object-Oriented Design",
+        "SQL Server",
+        "MongoDB",
+        "Unit Testing"
+      ],
+      "preferredSkills": [
+        "AWS",
+        "GCP",
+        "Docker",
+        "Kubernetes",
+        "Elastic Container Service",
+        "Microservices"
+      ],
+      "named": [
+        "Java",
+        "SQL",
+        "Node.js",
+        "SQL Server",
+        "MongoDB",
+        "Kafka",
+        "AWS",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "REST APIs",
+        "Microservices",
+        "System design",
+        "Unit testing"
+      ],
+      "facts": {
+        "yearsMin": 7
+      }
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "companyId": "project44",
+  "companyName": "project44",
+  "ats": "greenhouse",
+  "slug": "project44",
+  "tier": "MNC",
+  "sector": "Supply Chain Software",
+  "headquarters": "Chicago, USA",
+  "website": "https://www.project44.com",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 2,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-7767843",
+      "title": "Senior Software Engineer 1",
+      "level": "Senior",
+      "location": "Bangalore",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/project44/jobs/7767843",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "1b7877d58c1631a382de5068cae91c206cc49e93cbe85abe6055d58b4c42bff9",
+      "competencies": [
+        "java",
+        "aws",
+        "kubernetes",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS",
+        "GCP",
+        "Azure",
+        "Java",
+        "PostgreSQL",
+        "SQL",
+        "Kafka",
+        "C++",
+        "Docker",
+        "Kubernetes",
+        "DynamoDB",
+        "MongoDB"
+      ],
+      "named": [
+        "Java",
+        "C++",
+        "SQL",
+        "PostgreSQL",
+        "MongoDB",
+        "DynamoDB",
+        "Kafka",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Microservices",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 5
+      }
+    },
+    {
+      "id": "gh-7771208",
+      "title": "Software Engineer 2",
+      "level": "Mid-Level",
+      "location": "Bangalore",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/project44/jobs/7771208",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "ee7f28bab1fe673c7f772130b28440ed5f24c9342178c3ac6bae6d67cfe098a0",
+      "competencies": [
+        "java",
+        "aws",
+        "kubernetes",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS",
+        "GCP",
+        "Azure",
+        "Java",
+        "PostgreSQL",
+        "SQL",
+        "Kafka",
+        "C++",
+        "Docker",
+        "Kubernetes",
+        "DynamoDB",
+        "MongoDB"
+      ],
+      "named": [
+        "Java",
+        "C++",
+        "SQL",
+        "PostgreSQL",
+        "MongoDB",
+        "DynamoDB",
+        "Kafka",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Microservices",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 2
+      }
+    }
+  ]
+}

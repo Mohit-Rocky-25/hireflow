@@ -7,7 +7,7 @@
   "sector": "Restaurant Tech",
   "headquarters": "Boston, USA",
   "website": "https://pos.toasttab.com",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
   "liveRoleCount": 4,
   "standalone": true,
   "status": "verified",
@@ -25,11 +25,9 @@
       "contentHash": "ff51f191ca83fec4c8640cda7ad373a4a37a6fa8dc5a32a068fa3304b5d94bfd",
       "competencies": [
         "devops",
-        "security",
         "systemdesign"
       ],
       "requiredSkills": [
-        "OAuth2 & JWT",
         "Git",
         "CI/CD Pipelines",
         "Technical Leadership & Mentorship",
@@ -37,6 +35,14 @@
         "Root Cause Analysis & Debugging",
         "Cross-Functional Collaboration",
         "Jira"
+      ],
+      "named": [
+        "CI/CD",
+        "Git",
+        "Salesforce",
+        "ServiceNow",
+        "Jira",
+        "Agile / Scrum"
       ],
       "facts": {}
     },
@@ -72,6 +78,22 @@
         "PostgreSQL",
         "SQL Server",
         "Jira & Agile"
+      ],
+      "named": [
+        "Java",
+        "Kotlin",
+        "Scala",
+        "SQL",
+        "PostgreSQL",
+        "SQL Server",
+        "DynamoDB",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "GraphQL",
+        "Microservices",
+        "Object-oriented programming",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 12
@@ -112,6 +134,19 @@
         "RabbitMQ",
         "Technical Leadership & Mentorship"
       ],
+      "named": [
+        "Java",
+        "Kotlin",
+        "SQL",
+        "Kafka",
+        "AWS",
+        "Kubernetes",
+        "Docker",
+        "CI/CD",
+        "REST APIs",
+        "Microservices",
+        "Distributed systems"
+      ],
       "facts": {
         "yearsMin": 6
       }
@@ -146,7 +181,6 @@
         "Message Queuing Patterns",
         "React",
         "TypeScript",
-        "Prometheus",
         "Angular",
         "JavaScript",
         "Elastic Container Service",
@@ -154,7 +188,28 @@
         "DynamoDB",
         "SQL",
         "Data Modeling",
-        "Git"
+        "Git",
+        "Generative AI"
+      ],
+      "named": [
+        "Java",
+        "JavaScript",
+        "TypeScript",
+        "Kotlin",
+        "SQL",
+        "React",
+        "Angular",
+        "DynamoDB",
+        "Kafka",
+        "Generative AI / LLMs",
+        "AWS",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "CI/CD",
+        "Git",
+        "REST APIs",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 6,

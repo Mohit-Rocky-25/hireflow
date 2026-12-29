@@ -7,7 +7,7 @@
   "sector": "IT Services",
   "headquarters": "Munich, Germany",
   "website": "https://www.nagarro.com",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
   "liveRoleCount": 31,
   "standalone": true,
   "status": "verified",
@@ -47,6 +47,19 @@
         "Code Review & Quality Standards",
         "Python"
       ],
+      "named": [
+        "Python",
+        "Shell scripting",
+        "AWS",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "CI/CD",
+        "Git",
+        "Prometheus",
+        "Grafana"
+      ],
       "facts": {
         "employment": "Full-time"
       }
@@ -77,14 +90,25 @@
         "Networking Protocols",
         "Python",
         "Shell Scripting",
-        "Ansible",
         "Linux",
         "AWS",
         "High Availability & Fault Tolerance",
         "System Design",
         "Helm",
         "SQL",
-        "RabbitMQ"
+        "RabbitMQ",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Shell scripting",
+        "AWS",
+        "Google Cloud",
+        "Kubernetes",
+        "Terraform",
+        "Linux",
+        "IAM"
       ],
       "facts": {
         "employment": "Full-time"
@@ -113,6 +137,12 @@
         "Shell Scripting",
         "High Availability & Fault Tolerance",
         "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "SQL",
+        "Shell scripting",
+        "SQL Server",
+        "Linux"
       ],
       "facts": {
         "employment": "Full-time"
@@ -148,6 +178,19 @@
         "Cross-Functional Collaboration",
         "Technical Leadership & Mentorship"
       ],
+      "named": [
+        "JavaScript",
+        "C#",
+        "SQL",
+        "HTML / CSS",
+        ".NET",
+        "MySQL",
+        "SQL Server",
+        "REST APIs",
+        "Microservices",
+        "Object-oriented programming",
+        "Unit testing"
+      ],
       "facts": {
         "employment": "Full-time"
       }
@@ -164,13 +207,16 @@
       "contentHash": "011b93ff8f77d5ac7e4b9d971f4c658eadd0ca689d57878f0c2773cedce72b41",
       "competencies": [
         "databases",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
         "SQL",
-        "Grafana",
         "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "SQL",
+        "Tableau",
+        "Power BI"
       ],
       "facts": {
         "yearsMin": 5,
@@ -193,10 +239,13 @@
       ],
       "requiredSkills": [
         "Web Security & OWASP",
-        "OAuth2 & JWT",
         "Root Cause Analysis & Debugging",
         "Technical Leadership & Mentorship",
         "Jira & Agile"
+      ],
+      "named": [
+        "Security testing",
+        "Agile / Scrum"
       ],
       "facts": {
         "employment": "Full-time"
@@ -230,6 +279,17 @@
         "Jira & Agile",
         "Cross-Functional Collaboration"
       ],
+      "named": [
+        "Snowflake",
+        "ETL / data pipelines",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Git",
+        "REST APIs",
+        "Data structures and algorithms",
+        "Agile / Scrum"
+      ],
       "facts": {
         "employment": "Full-time"
       }
@@ -256,6 +316,11 @@
         "Root Cause Analysis & Debugging",
         "Cross-Functional Collaboration"
       ],
+      "named": [
+        "JavaScript",
+        "Angular",
+        "ServiceNow"
+      ],
       "facts": {
         "yearsMin": 5,
         "employment": "Full-time"
@@ -272,13 +337,18 @@
       "firstSeen": "2026-12-22T11:32:29.820Z",
       "contentHash": "2c812f85dfbf9d13cf8f0586c5837dfb58ad71757e5813dda1c3e27683d81882",
       "competencies": [
-        "devops",
-        "systemdesign"
+        "systemdesign",
+        "dsa"
       ],
       "requiredSkills": [
         "Integration Testing",
-        "Grafana",
         "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "Test automation",
+        "Security testing",
+        "ServiceNow",
+        "Agile / Scrum"
       ],
       "facts": {
         "employment": "Full-time"
@@ -303,6 +373,9 @@
         "Integration Testing",
         "Root Cause Analysis & Debugging"
       ],
+      "named": [
+        "SQL"
+      ],
       "facts": {
         "employment": "Full-time"
       }
@@ -323,6 +396,9 @@
       ],
       "requiredSkills": [
         "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "SAP"
       ],
       "facts": {
         "yearsMin": 6,
@@ -349,6 +425,10 @@
         "Cross-Functional Collaboration",
         "Technical Leadership & Mentorship"
       ],
+      "named": [
+        "Angular",
+        "ServiceNow"
+      ],
       "facts": {
         "yearsMin": 7,
         "employment": "Full-time"
@@ -372,6 +452,9 @@
         "Integration Testing",
         "Cross-Functional Collaboration",
         "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "ServiceNow"
       ],
       "facts": {
         "yearsMin": 9,
@@ -398,6 +481,11 @@
         "Root Cause Analysis & Debugging",
         "Cross-Functional Collaboration"
       ],
+      "named": [
+        "REST APIs",
+        "Test automation",
+        "ServiceNow"
+      ],
       "facts": {
         "employment": "Full-time"
       }
@@ -421,6 +509,10 @@
         "Angular",
         "Cross-Functional Collaboration",
         "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Angular",
+        "ServiceNow"
       ],
       "facts": {
         "yearsMin": 5,
@@ -447,6 +539,10 @@
         "Cross-Functional Collaboration",
         "Technical Leadership & Mentorship"
       ],
+      "named": [
+        "Angular",
+        "ServiceNow"
+      ],
       "facts": {
         "yearsMin": 9,
         "employment": "Full-time"
@@ -471,6 +567,9 @@
         "Kafka",
         "System Design",
         "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "System design"
       ],
       "facts": {
         "employment": "Full-time"
@@ -502,6 +601,17 @@
         "CI/CD Pipelines",
         "Unit Testing",
         "Integration Testing"
+      ],
+      "named": [
+        "Java",
+        "Spring Boot",
+        "Kubernetes",
+        "Docker",
+        "CI/CD",
+        "REST APIs",
+        "Microservices",
+        "System design",
+        "Unit testing"
       ],
       "facts": {
         "employment": "Full-time"
@@ -542,6 +652,27 @@
         "Jenkins",
         "Integration Testing"
       ],
+      "named": [
+        "Java",
+        "SQL",
+        "Spring Boot",
+        "PostgreSQL",
+        "MongoDB",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "Splunk",
+        "Microservices",
+        "Object-oriented programming",
+        "API testing",
+        "SAP",
+        "Agile / Scrum"
+      ],
       "facts": {
         "employment": "Full-time"
       }
@@ -565,6 +696,12 @@
         "CI/CD Pipelines",
         "Git",
         "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Tableau",
+        "CI/CD",
+        "Test automation",
+        "Salesforce"
       ],
       "facts": {
         "employment": "Full-time"
@@ -604,6 +741,21 @@
         "Unit Testing",
         "Object-Oriented Programming"
       ],
+      "named": [
+        "Java",
+        "SQL",
+        "Spring Boot",
+        "MongoDB",
+        "Redis",
+        "Kafka",
+        "Google Cloud",
+        "CI/CD",
+        "REST APIs",
+        "Microservices",
+        "Data structures and algorithms",
+        "Object-oriented programming",
+        "Unit testing"
+      ],
       "facts": {
         "employment": "Full-time"
       }
@@ -626,6 +778,7 @@
         "Data Modeling",
         "ETL Pipelines"
       ],
+      "named": [],
       "facts": {
         "degree": "Bachelor’s degree",
         "employment": "Full-time"
@@ -656,6 +809,14 @@
         "System Design",
         "Object-Oriented Design"
       ],
+      "named": [
+        "Python",
+        "SQL",
+        "Airflow",
+        "BigQuery",
+        "ETL / data pipelines",
+        "Google Cloud"
+      ],
       "facts": {
         "degree": "Bachelor’s degree",
         "employment": "Full-time"
@@ -676,6 +837,9 @@
         "dsa"
       ],
       "requiredSkills": [
+        "PHP"
+      ],
+      "named": [
         "PHP"
       ],
       "facts": {
@@ -699,6 +863,9 @@
       "requiredSkills": [
         "PHP"
       ],
+      "named": [
+        "PHP"
+      ],
       "facts": {
         "employment": "Full-time"
       }
@@ -718,6 +885,9 @@
         "dsa"
       ],
       "requiredSkills": [
+        "PHP"
+      ],
+      "named": [
         "PHP"
       ],
       "facts": {
@@ -740,6 +910,9 @@
       ],
       "requiredSkills": [
         "Machine Learning"
+      ],
+      "named": [
+        "Machine learning"
       ],
       "facts": {
         "employment": "Full-time"
@@ -766,6 +939,14 @@
         "JavaScript",
         "Jira & Agile"
       ],
+      "named": [
+        "Java",
+        "JavaScript",
+        "Spring Boot",
+        "REST APIs",
+        "SAP",
+        "Agile / Scrum"
+      ],
       "facts": {
         "yearsMin": 5,
         "employment": "Full-time"
@@ -786,6 +967,9 @@
         "dsa"
       ],
       "requiredSkills": [
+        "PHP"
+      ],
+      "named": [
         "PHP"
       ],
       "facts": {
@@ -809,6 +993,9 @@
       "requiredSkills": [
         "PHP"
       ],
+      "named": [
+        "PHP"
+      ],
       "facts": {
         "employment": "Full-time"
       }
@@ -828,6 +1015,9 @@
         "dsa"
       ],
       "requiredSkills": [
+        "PHP"
+      ],
+      "named": [
         "PHP"
       ],
       "facts": {

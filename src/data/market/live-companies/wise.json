@@ -7,32 +7,12 @@
   "sector": "Fintech",
   "headquarters": "London, UK",
   "website": "https://wise.com",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
-  "liveRoleCount": 4,
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 3,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
   "roles": [
-    {
-      "id": "sr-744000164983629",
-      "title": "Senior/Staff Backend Engineer (IC4)",
-      "level": "Staff",
-      "location": "Hyderabad, India",
-      "workplaceType": "hybrid",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Wise/744000164983629",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "4fad2863346971595c73b143db7b1b9156216fa8c1ac09848232d4d8a8d79651",
-      "competencies": [
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Prometheus"
-      ],
-      "facts": {
-        "employment": "Full-time"
-      }
-    },
     {
       "id": "sr-744000163830805",
       "title": "Senior Network Automation Engineer",
@@ -48,6 +28,10 @@
         "systemdesign"
       ],
       "requiredSkills": [
+        "Python",
+        "Go"
+      ],
+      "named": [
         "Python",
         "Go"
       ],
@@ -82,6 +66,16 @@
         "CI/CD Pipelines",
         "System Design"
       ],
+      "named": [
+        "Java",
+        "Machine learning",
+        "Computer vision",
+        "CI/CD",
+        "REST APIs",
+        "Microservices",
+        "Distributed systems",
+        "Object-oriented programming"
+      ],
       "facts": {
         "employment": "Full-time"
       }
@@ -96,13 +90,15 @@
       "firstSeen": "2026-12-22T11:32:29.820Z",
       "contentHash": "a8b5d5b113f3170da7a6439fd2ad92163c870dd21c6c208a9e8f0b33cfb65f43",
       "competencies": [
-        "devops",
-        "systemdesign"
+        "systemdesign",
+        "dsa"
       ],
       "requiredSkills": [
         "Microservices",
-        "Data Governance & Quality",
-        "Grafana"
+        "Data Governance & Quality"
+      ],
+      "named": [
+        "Microservices"
       ],
       "facts": {
         "employment": "Full-time"

@@ -1,15 +1,706 @@
 {
   "companyId": "linkedin",
   "companyName": "LinkedIn",
-  "ats": "lever",
-  "slug": "linkedin",
+  "ats": "smartrecruiters",
+  "slug": "LinkedIn3",
   "tier": "TIER_S",
   "sector": "Professional Network & Distributed Systems",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://www.linkedin.com",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
-  "liveRoleCount": 0,
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 13,
   "status": "verified",
   "confidence": "high",
-  "roles": []
+  "roles": [
+    {
+      "id": "sr-744000168164147",
+      "title": "Sr. Enterprise Engineer (Quality Engineering)",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/LinkedIn3/744000168164147",
+      "firstSeen": "2026-12-29T14:25:53.853Z",
+      "contentHash": "a8f82ec6e61dae49b4aff60fdc238cbdd8d59116a870d2f97a1ca6cba9f26a68",
+      "competencies": [
+        "java",
+        "python",
+        "databases",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "End-to-End Testing",
+        "Integration Testing",
+        "SQL",
+        "CI/CD Pipelines"
+      ],
+      "preferredSkills": [
+        "Postman",
+        "Java",
+        "Python",
+        "Security Compliance"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "SQL",
+        "CI/CD",
+        "Selenium",
+        "Playwright / Cypress",
+        "Test automation",
+        "API testing"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000167821334",
+      "title": "Staff Software Engineer - MSFT Dynamics",
+      "level": "Staff",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/LinkedIn3/744000167821334",
+      "firstSeen": "2026-12-29T14:25:53.853Z",
+      "contentHash": "17beacb4815ea4a28f0edcb200cfd4ec566ea50d22fd3b02d7be1b8e4a0ddef4",
+      "competencies": [
+        "python",
+        "react",
+        "typescript",
+        "aws",
+        "ml",
+        "databases",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Design Systems",
+        "Azure",
+        "Generative AI",
+        "LangChain",
+        "React",
+        "TypeScript",
+        "CI/CD Pipelines",
+        "C#",
+        ".NET",
+        "GraphQL",
+        "gRPC",
+        "HTML5",
+        "CSS3",
+        "SQL"
+      ],
+      "preferredSkills": [
+        "Python",
+        "OAuth2 & JWT",
+        "ETL Pipelines",
+        "Kafka",
+        "Security Compliance"
+      ],
+      "named": [
+        "Python",
+        "TypeScript",
+        "C#",
+        "SQL",
+        "HTML / CSS",
+        "React",
+        ".NET",
+        "Kafka",
+        "ETL / data pipelines",
+        "Generative AI / LLMs",
+        "Azure",
+        "Kubernetes",
+        "CI/CD",
+        "GraphQL",
+        "gRPC",
+        "Test automation"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000167822089",
+      "title": "Sr. Software Engineer - MSFT Dynamics",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/LinkedIn3/744000167822089",
+      "firstSeen": "2026-12-29T14:25:53.853Z",
+      "contentHash": "5769cb5fb7f33676d8a6bf13753f200175f1f8e7fa5f8f4ac404cee48cad4d50",
+      "competencies": [
+        "python",
+        "react",
+        "typescript",
+        "aws",
+        "ml",
+        "databases",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Design Systems",
+        "Azure",
+        "Generative AI",
+        "LangChain",
+        "React",
+        "TypeScript",
+        "C#",
+        ".NET",
+        "GraphQL",
+        "SQL"
+      ],
+      "preferredSkills": [
+        "Python",
+        "CI/CD Pipelines",
+        "OAuth2 & JWT",
+        "Security Compliance"
+      ],
+      "named": [
+        "Python",
+        "TypeScript",
+        "C#",
+        "SQL",
+        "React",
+        ".NET",
+        "Generative AI / LLMs",
+        "Azure",
+        "Kubernetes",
+        "CI/CD",
+        "GraphQL",
+        "Test automation"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000167448969",
+      "title": "Engineering Manager, Information Security",
+      "level": "Engineering Manager",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/LinkedIn3/744000167448969",
+      "firstSeen": "2026-12-29T14:25:53.853Z",
+      "contentHash": "04bcf25ef632a55bdb6e61b241701752de7292fb110461137accee817799a5a9",
+      "competencies": [
+        "java",
+        "python",
+        "aws",
+        "kubernetes",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "CI/CD Pipelines",
+        "Web Security & OWASP",
+        "Cybersecurity",
+        "Vulnerability Scanning",
+        "Technical Leadership & Mentorship"
+      ],
+      "preferredSkills": [
+        "Azure",
+        "AWS",
+        "Kubernetes",
+        "Python",
+        "Java",
+        "Security Compliance"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "AWS",
+        "Azure",
+        "Kubernetes",
+        "CI/CD",
+        "Security testing",
+        "IAM"
+      ],
+      "facts": {
+        "yearsMin": 7,
+        "degree": "PhD",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000167366988",
+      "title": "Software Engineer- Full stack (MSFT)",
+      "level": "Mid-Level",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/LinkedIn3/744000167366988",
+      "firstSeen": "2026-12-29T14:25:53.853Z",
+      "contentHash": "be271fb464a5de2b59f7e796a502dda9702eda872d30d4348f33b74c8f4d647e",
+      "competencies": [
+        "python",
+        "react",
+        "typescript",
+        "aws",
+        "ml",
+        "databases",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Design Systems",
+        "C#",
+        ".NET",
+        "REST APIs",
+        "Azure",
+        "Generative AI",
+        "LangChain",
+        "React",
+        "TypeScript",
+        "HTML5",
+        "CSS3",
+        "CI/CD Pipelines",
+        "SQL",
+        "Integration Testing"
+      ],
+      "preferredSkills": [
+        "Python",
+        "Git",
+        "Security Compliance"
+      ],
+      "named": [
+        "Python",
+        "TypeScript",
+        "C#",
+        "SQL",
+        "HTML / CSS",
+        "React",
+        ".NET",
+        "Generative AI / LLMs",
+        "Azure",
+        "CI/CD",
+        "Git",
+        "REST APIs",
+        "Distributed systems",
+        "Test automation"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000166122959",
+      "title": "Staff Software Engineer - Servicenow",
+      "level": "Staff",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/LinkedIn3/744000166122959",
+      "firstSeen": "2026-12-29T14:25:53.853Z",
+      "contentHash": "417df7b6e72393465f41964096e5111b11dfc46b023acbba6e7a33903abe561b",
+      "competencies": [
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Data Modeling",
+        "Data Structures",
+        "Algorithms",
+        "Object-Oriented Design",
+        "Technical Leadership & Mentorship",
+        "Root Cause Analysis & Debugging",
+        "Computer Science Fundamentals"
+      ],
+      "preferredSkills": [
+        "Security Compliance"
+      ],
+      "named": [
+        "Data structures and algorithms",
+        "ServiceNow"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "degree": "PhD",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000164480416",
+      "title": "Sr Software Engineer - Servicenow",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/LinkedIn3/744000164480416",
+      "firstSeen": "2026-12-29T14:25:53.853Z",
+      "contentHash": "1cbbfc51f4b7a55b62e4af4af49e7f71585fc0eaa227164dc4eec737167b44a9",
+      "competencies": [
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Data Modeling",
+        "Data Structures",
+        "Algorithms",
+        "Object-Oriented Design",
+        "Technical Leadership & Mentorship",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Security Compliance"
+      ],
+      "named": [
+        "Data structures and algorithms",
+        "ServiceNow"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000163829666",
+      "title": "Staff Software Engineer - Network Infrastructure",
+      "level": "Staff",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/LinkedIn3/744000163829666",
+      "firstSeen": "2026-12-29T14:25:53.853Z",
+      "contentHash": "c3b867dd0e3bd87b76dfe33e9d15bd0ddc5f9a8854f4270483b383e7169d563e",
+      "competencies": [
+        "python",
+        "golang",
+        "nodejs",
+        "kubernetes",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Express.js",
+        "System Design",
+        "CI/CD Pipelines",
+        "Object-Oriented Programming",
+        "Go",
+        "Python",
+        "C++",
+        "Rust",
+        "Technical Leadership & Mentorship"
+      ],
+      "preferredSkills": [
+        "Networking Protocols",
+        "Distributed Systems",
+        "Algorithms",
+        "Operating Systems",
+        "Kubernetes",
+        "Security Compliance"
+      ],
+      "named": [
+        "Python",
+        "C++",
+        "Go",
+        "Rust",
+        "Kubernetes",
+        "CI/CD",
+        "Distributed systems",
+        "System design",
+        "Data structures and algorithms",
+        "Object-oriented programming",
+        "Networking",
+        "Operating systems"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000163248459",
+      "title": "Senior Staff Engineer, Information Security",
+      "level": "Staff",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/LinkedIn3/744000163248459",
+      "firstSeen": "2026-12-29T14:25:53.853Z",
+      "contentHash": "a409018ed85279fe8f4052c0beab646ba817aadb67f884556adfafe92f78c1bd",
+      "competencies": [
+        "java",
+        "python",
+        "aws",
+        "kubernetes",
+        "ml",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity",
+        "AWS",
+        "Data Encryption & SSL/TLS",
+        "Vulnerability Scanning",
+        "CI/CD Pipelines",
+        "OAuth2 & JWT",
+        "Microservices",
+        "Machine Learning",
+        "Web Security & OWASP",
+        "GCP",
+        "Azure",
+        "Distributed Systems",
+        "Java",
+        "Python"
+      ],
+      "preferredSkills": [
+        "Kubernetes",
+        "Security Compliance"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "CI/CD",
+        "Microservices",
+        "Distributed systems",
+        "Security testing",
+        "SIEM",
+        "IAM"
+      ],
+      "facts": {
+        "yearsMin": 14,
+        "degree": "PhD",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000162652539",
+      "title": "Sr. Staff Software Engineer, Systems Infrastructure",
+      "level": "Staff",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/LinkedIn3/744000162652539",
+      "firstSeen": "2026-12-29T14:25:53.853Z",
+      "contentHash": "b2f8fef799dee1f45c036c9d407017f499e238de4e283003c855e864de91bb13",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "kubernetes",
+        "security",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Statistical Analysis & A/B Testing",
+        "Algorithms",
+        "REST APIs",
+        "Kafka",
+        "Real-Time Analytics",
+        "Kubernetes",
+        "gRPC",
+        "GraphQL",
+        "Java",
+        "C++",
+        "Python",
+        "Go",
+        "C#",
+        "Distributed Systems"
+      ],
+      "preferredSkills": [
+        "Security Compliance"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "C++",
+        "C#",
+        "Go",
+        "Scala",
+        "Kafka",
+        "Kubernetes",
+        "GraphQL",
+        "gRPC",
+        "Distributed systems",
+        "Data structures and algorithms",
+        "Object-oriented programming"
+      ],
+      "facts": {
+        "yearsMin": 14,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000157720249",
+      "title": "Sr. Staff Software Engineer, Systems Infrastructure - Observability Streaming",
+      "level": "Staff",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/LinkedIn3/744000157720249",
+      "firstSeen": "2026-12-29T14:25:53.853Z",
+      "contentHash": "361b3638923bf29fbbe9b3a3163094fc3edfc8cadd6844171f744e8f0001dbbf",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "security",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Distributed Systems",
+        "Java",
+        "C++",
+        "Python",
+        "Go",
+        "C",
+        "Microservices"
+      ],
+      "preferredSkills": [
+        "Real-Time Analytics",
+        "Kafka",
+        "Big Data Technologies",
+        "Apache Spark",
+        "Security Compliance"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "C++",
+        "Go",
+        "Kafka",
+        "Spark",
+        "Microservices",
+        "Distributed systems",
+        "Object-oriented programming"
+      ],
+      "facts": {
+        "yearsMin": 12,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000152611019",
+      "title": "Senior Enterprise Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/LinkedIn3/744000152611019",
+      "firstSeen": "2026-12-29T14:25:53.853Z",
+      "contentHash": "3a66126357b3c02914447c391b7e9ccec83fa76566c59d229a1e76cf84e90371",
+      "competencies": [
+        "java",
+        "python",
+        "aws",
+        "databases",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Design Systems",
+        "CI/CD Pipelines",
+        "Computer Science Fundamentals"
+      ],
+      "preferredSkills": [
+        "Data Structures",
+        "Algorithms",
+        "SQL",
+        "Java",
+        "Python",
+        "Linux",
+        "Azure",
+        "gRPC",
+        "Unit Testing",
+        "Security Compliance"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "SQL",
+        "Oracle Database",
+        "Azure",
+        "CI/CD",
+        "Git",
+        "Linux",
+        "gRPC",
+        "Data structures and algorithms",
+        "Unit testing",
+        "Salesforce"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000150596459",
+      "title": "Sr. Enterprise Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.smartrecruiters.com/LinkedIn3/744000150596459",
+      "firstSeen": "2026-12-29T14:25:53.853Z",
+      "contentHash": "61e5b6f7a08fa2ae6486d3fb00b1469d827e877be0d315d2ff6000ec1b84e04b",
+      "competencies": [
+        "java",
+        "python",
+        "databases",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Jira",
+        "Jira & Agile",
+        "Computer Science Fundamentals"
+      ],
+      "preferredSkills": [
+        "Python",
+        "Data Structures",
+        "Algorithms",
+        "OAuth2 & JWT",
+        "Java",
+        "SQL",
+        "Security Compliance",
+        "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Go",
+        "SQL",
+        "Data structures and algorithms",
+        "IAM",
+        "Jira"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "degree": "PhD",
+        "employment": "Full-time"
+      }
+    }
+  ]
 }

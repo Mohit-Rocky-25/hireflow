@@ -1,0 +1,202 @@
+{
+  "companyId": "zocdoc",
+  "companyName": "Zocdoc",
+  "ats": "greenhouse",
+  "slug": "zocdoc",
+  "tier": "MNC",
+  "sector": "Health Technology",
+  "headquarters": "New York, USA",
+  "website": "https://www.zocdoc.com",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 4,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-8346116",
+      "title": "Integration Health Engineer",
+      "level": "Mid-Level",
+      "location": "Pune, Maharashtra, India",
+      "workplaceType": "unspecified",
+      "department": "Integration Health and Partner",
+      "sourceUrl": "https://job-boards.greenhouse.io/zocdoc/jobs/8346116",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "a2c06019993efa739d3f062181f9bcfa5cbac58b9cbee860b358bcb479ff49a7",
+      "competencies": [
+        "python",
+        "aws",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "SQL",
+        "Python",
+        "Shell Scripting",
+        "Scalable Logging & Monitoring",
+        "Prometheus",
+        "AWS",
+        "Azure",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Shell scripting",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Prometheus",
+        "Datadog",
+        "Splunk"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "yearsMax": 4
+      }
+    },
+    {
+      "id": "gh-8435210",
+      "title": "SDET",
+      "level": "Mid-Level",
+      "location": "Pune, Maharashtra, India",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://job-boards.greenhouse.io/zocdoc/jobs/8435210",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "113e51b41f3ed49422ac9187b7ea6cfa74be93cd037f0e81eb97e5519f513388",
+      "competencies": [
+        "java",
+        "python",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "CI/CD Pipelines",
+        "SQL",
+        "TypeScript",
+        "JavaScript",
+        "Python",
+        "End-to-End Testing",
+        "Integration Testing",
+        "Git",
+        "Java",
+        "Postman",
+        "GraphQL",
+        "GitHub Actions",
+        "Jenkins",
+        "Scalable Logging & Monitoring",
+        "Jira"
+      ],
+      "preferredSkills": [
+        "Docker",
+        "AWS"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "TypeScript",
+        "SQL",
+        "AWS",
+        "Docker",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "Datadog",
+        "GraphQL",
+        "Selenium",
+        "Playwright / Cypress",
+        "Test automation",
+        "API testing",
+        "Jira",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "yearsMax": 4
+      }
+    },
+    {
+      "id": "gh-7824775",
+      "title": "Senior Site Reliability Engineer",
+      "level": "Senior",
+      "location": "Pune, Maharashtra, India",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://job-boards.greenhouse.io/zocdoc/jobs/7824775",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "2bfa3014f3683b0f648b01e3b5ff81cef26a1b58ff641771398fb5908c190df4",
+      "competencies": [
+        "aws",
+        "kubernetes",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "CI/CD Pipelines",
+        "Site Reliability Engineering",
+        "Linux",
+        "AWS",
+        "Jenkins",
+        "GitHub Actions",
+        "Docker",
+        "Terraform",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "AWS",
+        "Docker",
+        "Terraform",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "Linux"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8447452",
+      "title": "Staff Analytics Engineer",
+      "level": "Staff",
+      "location": "Pune, Maharashtra, India",
+      "workplaceType": "unspecified",
+      "department": "Data & Analytics",
+      "sourceUrl": "https://job-boards.greenhouse.io/zocdoc/jobs/8447452",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "b2330cd90618a5cfaace755525a3c676732e904197fa12e1554ff29f758e7371",
+      "competencies": [
+        "python",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Data Modeling",
+        "SQL",
+        "Data Warehousing",
+        "System Design",
+        "ETL Pipelines",
+        "Snowflake",
+        "Distributed Systems",
+        "Python",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Snowflake",
+        "dbt",
+        "ETL / data pipelines"
+      ],
+      "facts": {
+        "yearsMin": 7
+      }
+    }
+  ]
+}

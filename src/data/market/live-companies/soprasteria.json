@@ -1,0 +1,2068 @@
+{
+  "companyId": "soprasteria",
+  "companyName": "Sopra Steria",
+  "ats": "smartrecruiters",
+  "slug": "SopraSteria1",
+  "tier": "MNC",
+  "sector": "IT Services",
+  "headquarters": "Paris, France",
+  "website": "https://www.soprasteria.com",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 50,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "sr-744000169189039",
+      "title": "SAP MM Functional Consultant",
+      "level": "Unspecified",
+      "location": "Noida, Uttar Pradesh, UTTAR PRADESH, India",
+      "workplaceType": "hybrid",
+      "department": "Engineering, Development, Applications",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000169189039",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "b1988d934a0da1421d0ecc82401ccb0e34610e26d6a64be552754908dde3f60d",
+      "competencies": [
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "SQL",
+        "Jira & Agile"
+      ],
+      "named": [
+        "SQL",
+        "SAP",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000168474179",
+      "title": "Senior Software Engineer - AS400",
+      "level": "Senior",
+      "location": "Noida, Uttar Pradesh, India",
+      "workplaceType": "hybrid",
+      "department": "Engineering, Development, Applications",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000168474179",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "0ade10a4713a25cf11b75661750e82721f74599c09048a23a9d853b0e5149411",
+      "competencies": [
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "SQL",
+        "Operating Systems"
+      ],
+      "named": [
+        "SQL",
+        "Operating systems",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000168454676",
+      "title": "Qlik Sense Module Lead",
+      "level": "Lead",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering, Development, Applications",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000168454676",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "0903ea409c5c7c0999f74067eaaaf657e68217cc69745e1df0246aaac691dc4c",
+      "competencies": [
+        "python",
+        "react",
+        "aws",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "React",
+        "AWS",
+        "CI/CD Pipelines",
+        "Python",
+        "Jira & Agile",
+        "Jira"
+      ],
+      "named": [
+        "Python",
+        "React",
+        "ETL / data pipelines",
+        "AWS",
+        "CI/CD",
+        "Test automation",
+        "Jira",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000168212359",
+      "title": "Java Springboot Technical Lead",
+      "level": "Lead",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering, Development, Applications",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000168212359",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "faf54a8512ed9ed3490b194d46d1f081d20f2fa1cfc0954e0d284c90ba1fa8ac",
+      "competencies": [
+        "java",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "Spring Boot",
+        "Microservices",
+        "Object-Oriented Programming",
+        "REST APIs",
+        "Kafka",
+        "PostgreSQL",
+        "Unit Testing",
+        "Docker",
+        "Kubernetes",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Linux",
+        "Shell Scripting"
+      ],
+      "named": [
+        "Java",
+        "SQL",
+        "Shell scripting",
+        "Spring Boot",
+        "PostgreSQL",
+        "Kafka",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Ansible",
+        "CI/CD",
+        "Linux",
+        "Splunk",
+        "REST APIs",
+        "Microservices",
+        "Object-oriented programming",
+        "Unit testing",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "degree": "Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000168186340",
+      "title": "Power Apps Module Lead",
+      "level": "Lead",
+      "location": "Noida, Uttar Pradesh, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering, Development, Applications",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000168186340",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "5e682910bb40d16a2b4a1f2b8b6281a67d8b2d167a4b43483f6e4dce4e6feeaf",
+      "competencies": [
+        "python",
+        "nodejs",
+        "typescript",
+        "aws",
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "REST APIs",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Azure",
+        "Generative AI",
+        "System Design",
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "C#",
+        "Node.js",
+        "Python"
+      ],
+      "named": [
+        "Python",
+        "JavaScript",
+        "C#",
+        "HTML / CSS",
+        "Node.js",
+        "Generative AI / LLMs",
+        "Azure",
+        "REST APIs"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000167599569",
+      "title": "API Gateway Architect",
+      "level": "Staff",
+      "location": "Pune, Maharashtra, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering, Development, Applications",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000167599569",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "8ad96b987139c985e8b7e8bfbeb45db62cfb79fe9c947bbeb288cfaa1e607d95",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "API Gateway",
+        "System Design",
+        "Release Management",
+        "Zero Trust Security",
+        "CI/CD Pipelines",
+        "Jenkins",
+        "Git",
+        "Linux",
+        "Python",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Docker",
+        "Kubernetes",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Python",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "Linux",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "yearsMax": 10,
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000167367239",
+      "title": "Full Stack Developer (Python, AWS & React)",
+      "level": "Senior",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering, Development, Applications",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000167367239",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "98800b50b8cde6273367bd6eac35c7d457d63989a23732d3a2b055980c936af8",
+      "competencies": [
+        "java",
+        "python",
+        "react",
+        "typescript",
+        "aws",
+        "ml",
+        "databases",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "AWS",
+        "React",
+        "Django",
+        "Flask",
+        "DynamoDB",
+        "Apache Spark",
+        "SQL",
+        "PostgreSQL",
+        "MySQL",
+        "Angular",
+        "Web Security & OWASP",
+        "Unit Testing",
+        "CI/CD Pipelines",
+        "Jenkins"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "SQL",
+        "HTML / CSS",
+        "React",
+        "Angular",
+        "Spring Boot",
+        "Django / Flask / FastAPI",
+        "PostgreSQL",
+        "MySQL",
+        "DynamoDB",
+        "Elasticsearch",
+        "Spark",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "AWS",
+        "Ansible",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "Splunk",
+        "REST APIs",
+        "Microservices",
+        "Data structures and algorithms",
+        "Object-oriented programming",
+        "Unit testing",
+        "Security testing",
+        "IAM",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "yearsMax": 9,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000167366255",
+      "title": "Skywise Senior Software Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering, Development, Applications",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000167366255",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "574a002e7b533e429f0b3a3ab6265803f787955d82054601520c683cc625891b",
+      "competencies": [
+        "java",
+        "python",
+        "react",
+        "aws",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "Apache Spark",
+        "AWS",
+        "SQL",
+        "Airflow"
+      ],
+      "preferredSkills": [
+        "Java",
+        "Data Modeling",
+        "Data Warehousing",
+        "Unit Testing",
+        "Microservices",
+        "Git",
+        "Jenkins",
+        "React",
+        "Jira & Agile"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "SQL",
+        "React",
+        "Spark",
+        "Airflow",
+        "AWS",
+        "Jenkins",
+        "Git",
+        "REST APIs",
+        "Microservices",
+        "Unit testing",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000167366959",
+      "title": "System Engineering Technical Lead",
+      "level": "Lead",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering, Development, Applications",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000167366959",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "aa221811eae9c988a4b2d1582b50c9ab697f84d5c442c5b4d27100516a891474",
+      "competencies": [
+        "java",
+        "python",
+        "typescript",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "Java",
+        "C++",
+        "JavaScript"
+      ],
+      "preferredSkills": [
+        "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "C++"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "yearsMax": 8,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000167366839",
+      "title": "System Engineering Technical Lead",
+      "level": "Lead",
+      "location": "Noida, Uttar Pradesh, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering, Development, Applications",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000167366839",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "4ae75d734658dba533696c2f75d26c9cf97ae0366d016e0ca93bdd51fa388aae",
+      "competencies": [
+        "aws",
+        "kubernetes",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "CI/CD Pipelines",
+        "System Design",
+        "Release Management",
+        "Scalable Logging & Monitoring",
+        "AWS",
+        "GCP",
+        "Linux"
+      ],
+      "preferredSkills": [
+        "Terraform",
+        "Ansible",
+        "Docker",
+        "Kubernetes",
+        "DevSecOps"
+      ],
+      "named": [
+        "AWS",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "Ansible",
+        "CI/CD",
+        "Linux",
+        "Splunk",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000167365399",
+      "title": "3DExperience Enovia Technical Consultant",
+      "level": "Unspecified",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering, Development, Applications",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000167365399",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "8255e150e74837c5d1c9c0099092531a9d0c495adb82adacfc522892f64b2756",
+      "competencies": [
+        "java",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "REST APIs",
+        "System Design"
+      ],
+      "named": [
+        "Java",
+        "REST APIs",
+        "SAP"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000167365209",
+      "title": "Full Stack Developer (Java, SQL & AWS)",
+      "level": "Unspecified",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "unspecified",
+      "department": "Architecture",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000167365209",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "1e6086f501329a1a3a7788d6edacb09309141bd939aec7c25c02339209c8905e",
+      "competencies": [
+        "java",
+        "react",
+        "typescript",
+        "aws",
+        "databases",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "SQL",
+        "AWS",
+        "Spring Boot",
+        "Microservices",
+        "MySQL",
+        "PostgreSQL",
+        "DynamoDB",
+        "REST APIs",
+        "CI/CD Pipelines",
+        "Git",
+        "Jenkins",
+        "Code Review & Quality Standards",
+        "React",
+        "Angular"
+      ],
+      "named": [
+        "Java",
+        "JavaScript",
+        "SQL",
+        "HTML / CSS",
+        "React",
+        "Angular",
+        "Spring Boot",
+        "PostgreSQL",
+        "MySQL",
+        "DynamoDB",
+        "Elasticsearch",
+        "AWS",
+        "Ansible",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "Splunk",
+        "REST APIs",
+        "Microservices",
+        "Test automation",
+        "Security testing",
+        "IAM",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000166947559",
+      "title": "End Point Security Technical Lead",
+      "level": "Lead",
+      "location": "Noida, Uttar Pradesh, India",
+      "workplaceType": "unspecified",
+      "department": "Cyber Security",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000166947559",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "05593170a115c64a468a68e24e33be280afdbde8a1f931a81b5db2c7489cbf57",
+      "competencies": [
+        "ml",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Ansible",
+        "Cybersecurity",
+        "Site Reliability Engineering",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Generative AI"
+      ],
+      "named": [
+        "Generative AI / LLMs",
+        "Ansible",
+        "Security testing",
+        "ServiceNow",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000166584979",
+      "title": "Quality Management Technical Lead",
+      "level": "Lead",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering, Development, Applications",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000166584979",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "1876c65c0384fda0ede194e4f2cb6fc08573a78080cddb242b16056a3532eeb8",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Server-Side Rendering"
+      ],
+      "named": [
+        "Power BI"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000166373259",
+      "title": "IoT Senior Technical Lead",
+      "level": "Lead",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering, Development, Applications",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000166373259",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "2ce7e03e70c256858bce2c70fb8f8cb3fba580a035c31286dae1352c1860cb93",
+      "competencies": [
+        "python",
+        "aws",
+        "ml",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Distributed Systems",
+        "Generative AI",
+        "GCP",
+        "MLOps",
+        "CI/CD Pipelines",
+        "Deep Learning",
+        "Natural Language Processing",
+        "Python",
+        "PyTorch",
+        "TensorFlow",
+        "Scikit-Learn",
+        "LangChain",
+        "MongoDB",
+        "Vector Search & Embeddings"
+      ],
+      "named": [
+        "Python",
+        "MongoDB",
+        "Machine learning",
+        "Deep learning",
+        "Generative AI / LLMs",
+        "NLP",
+        "PyTorch",
+        "TensorFlow",
+        "Google Cloud",
+        "CI/CD",
+        "Distributed systems"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000166131770",
+      "title": "SAP FICO Lead Functional Analyst",
+      "level": "Lead",
+      "location": "Noida, Uttar Pradesh, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering, Development, Applications",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000166131770",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "1ba3d1bccfc54614462d3599f27ef22e361e938c242a50ecee29d39dc480b09e",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "SAP"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "yearsMax": 12,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000166124279",
+      "title": "Apache Spark Senior Technical Lead",
+      "level": "Lead",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering, Development, Applications",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000166124279",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "91a80f90e4ef05ab6e33323bb53735e2e795bf014d8c9ebf99660b5293edf858",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Apache Spark",
+        "Python",
+        "Azure",
+        "Big Data Technologies",
+        "SQL",
+        "ETL Pipelines",
+        "Data Lake Architecture",
+        "Data Warehousing",
+        "Data Structures & Algorithms",
+        "GitHub Actions",
+        "Jenkins",
+        "CI/CD Pipelines",
+        "Kafka",
+        "Shell Scripting",
+        "Ansible"
+      ],
+      "named": [
+        "Python",
+        "Scala",
+        "SQL",
+        "Shell scripting",
+        "Kafka",
+        "Spark",
+        "Hadoop",
+        "Airflow",
+        "Databricks",
+        "ETL / data pipelines",
+        "Azure",
+        "Kubernetes",
+        "Ansible",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "Data structures and algorithms",
+        "Jira",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000165745420",
+      "title": "Senior  Data Technical Lead",
+      "level": "Lead",
+      "location": "Noida, Uttar Pradesh, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering, Development, Applications",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000165745420",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "ebec38eb1a80c9650b996f7f6d837bf02b3e924d014d7553c4a28e5f9e72c17d",
+      "competencies": [
+        "python",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "SQL Server",
+        "SQL",
+        "Python",
+        "Linux",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Data Governance & Quality"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "SQL Server",
+        "Linux"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000165223079",
+      "title": "MS SQL DBA Technical Lead",
+      "level": "Lead",
+      "location": "Noida, Uttar Pradesh, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering, Development, Applications",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000165223079",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "7e009606ee9f5e50fa332749edfcb27df41747c3611971cef88eb0a7cb1cad75",
+      "competencies": [
+        "aws",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "SQL",
+        "SQL Server",
+        "MySQL",
+        "PostgreSQL",
+        "Concurrency & Multithreading",
+        "Database Migrations",
+        "Azure",
+        "Performance & Load Testing",
+        "High Availability & Fault Tolerance",
+        "DBMS",
+        "Data Modeling",
+        "Data Warehousing",
+        "Site Reliability Engineering",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "SQL",
+        "Shell scripting",
+        "PostgreSQL",
+        "MySQL",
+        "SQL Server",
+        "Azure"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000165197521",
+      "title": "SAP FICO Lead Functional Analyst",
+      "level": "Lead",
+      "location": "Noida, Uttar Pradesh, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering, Development, Applications",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000165197521",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "72408ce4c35cebab4e3b29f782a4de115fe53b37166b44d289cacf745d9affa0",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Unit Testing",
+        "Integration Testing",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Unit testing",
+        "SAP"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000165198934",
+      "title": "Java & React - Fullstack Lead",
+      "level": "Lead",
+      "location": "Noida, Uttar Pradesh, India",
+      "workplaceType": "hybrid",
+      "department": "Engineering, Development, Applications",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000165198934",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "ac9a41dd273182b3b029a7504927f5a376c9638b837547612dcc318b21fad225",
+      "competencies": [
+        "java",
+        "react",
+        "typescript",
+        "kubernetes",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "Spring Boot",
+        "Object-Oriented Design",
+        "React",
+        "JavaScript",
+        "SQL",
+        "PostgreSQL",
+        "Kubernetes"
+      ],
+      "preferredSkills": [
+        "Kafka",
+        "Elasticsearch",
+        "Enterprise Integration Patterns",
+        "Jenkins",
+        "Code Review & Quality Standards"
+      ],
+      "named": [
+        "Java",
+        "JavaScript",
+        "SQL",
+        "React",
+        "Spring Boot",
+        "PostgreSQL",
+        "Elasticsearch",
+        "Kafka",
+        "Kubernetes",
+        "Jenkins",
+        "Git",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 9,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000165194984",
+      "title": "Lead Engineer - Fullstack (Java & React)",
+      "level": "Lead",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "Engineering, Development, Applications",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000165194984",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "4630f9140bcff8b1fd356321d67f47508a326f6ad299d6cb2586a1a4286e86e0",
+      "competencies": [
+        "java",
+        "react",
+        "typescript",
+        "kubernetes",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "Spring Boot",
+        "Object-Oriented Design",
+        "React",
+        "JavaScript",
+        "SQL",
+        "PostgreSQL",
+        "Kubernetes"
+      ],
+      "preferredSkills": [
+        "Kafka",
+        "Elasticsearch",
+        "Enterprise Integration Patterns",
+        "Jenkins",
+        "Code Review & Quality Standards"
+      ],
+      "named": [
+        "Java",
+        "JavaScript",
+        "SQL",
+        "React",
+        "Spring Boot",
+        "PostgreSQL",
+        "Elasticsearch",
+        "Kafka",
+        "Kubernetes",
+        "Jenkins",
+        "Git",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 9,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000165168409",
+      "title": "MS Dynamics 365 Module Lead",
+      "level": "Lead",
+      "location": "Noida, UP, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering, Development, Applications",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000165168409",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "1b33fc585afecfa33e70c1f104bb183c565ad2e23fe8229e071ea48081866d9e",
+      "competencies": [
+        "aws",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        ".NET",
+        "C#",
+        "Azure",
+        "Jira & Agile"
+      ],
+      "named": [
+        "C#",
+        ".NET",
+        "Azure",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000164020614",
+      "title": "Cyber Security Analyst (Mitre Att&ck) - Command & Control",
+      "level": "Unspecified",
+      "location": "Noida, Uttar Pradesh, India",
+      "workplaceType": "hybrid",
+      "department": "Cyber Security",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000164020614",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "791be93b687d4527d8c737ef97b9b05a7505117b7a31071ebfc04e4d897903a2",
+      "competencies": [
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity",
+        "GraphQL",
+        "Site Reliability Engineering"
+      ],
+      "named": [
+        "Security testing",
+        "SIEM"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000164001503",
+      "title": "Java Springboot Module Lead",
+      "level": "Lead",
+      "location": "Chennai, Tamil Nadu, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering, Development, Applications",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000164001503",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "dfd9f2dddd032424451dbd70f8daa57fd8ed2c6eb77b704778e28f280517c00e",
+      "competencies": [
+        "java",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "Spring Boot",
+        "AWS",
+        "API Gateway",
+        "Serverless",
+        "OAuth2 & JWT",
+        "CI/CD Pipelines",
+        "System Design",
+        "Microservices",
+        "DynamoDB",
+        "Scalable Logging & Monitoring",
+        "REST APIs",
+        "PostgreSQL",
+        "MySQL",
+        "Git"
+      ],
+      "preferredSkills": [
+        "Docker",
+        "Kubernetes",
+        "Elastic Container Service",
+        "EKS",
+        "Jenkins",
+        "GitHub Actions",
+        "Terraform",
+        "Kafka",
+        "Integration Testing",
+        "Postman"
+      ],
+      "named": [
+        "Java",
+        "SQL",
+        "Spring Boot",
+        "PostgreSQL",
+        "MySQL",
+        "DynamoDB",
+        "Kafka",
+        "AWS",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "REST APIs",
+        "Microservices",
+        "API testing",
+        "IAM",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000163812779",
+      "title": "MDM Developer",
+      "level": "Unspecified",
+      "location": "Noida, Uttar Pradesh, India",
+      "workplaceType": "hybrid",
+      "department": "Engineering, Development, Applications",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000163812779",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "6236ee76aac60a956419dfdef657d3299c1eb821eb7d3f315c20c1dd1c03de27",
+      "competencies": [
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Unit Testing",
+        "SQL"
+      ],
+      "named": [
+        "SQL",
+        "Unit testing"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000163656896",
+      "title": "Enterprise Infra Architect",
+      "level": "Staff",
+      "location": "Noida, Uttar Pradesh, India",
+      "workplaceType": "hybrid",
+      "department": "Architecture",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000163656896",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "a722c620247655212e22ac6173ffde88217e59a8aea8414948e3b2ea525c8c81",
+      "competencies": [
+        "aws",
+        "kubernetes",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cloud Architecture",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Kubernetes",
+        "Terraform",
+        "High Availability & Fault Tolerance",
+        "Cloud Cost Optimization",
+        "Ansible",
+        "CI/CD Pipelines",
+        "Scalable Logging & Monitoring",
+        "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Terraform",
+        "Ansible",
+        "CI/CD",
+        "Splunk",
+        "IAM"
+      ],
+      "facts": {
+        "yearsMin": 15,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000163644489",
+      "title": "ServiceNow Developer Technical Lead",
+      "level": "Lead",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering, Development, Applications",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000163644489",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "38ad07ebb4ebc0fb132a1013dd199348d485016c26d0711a60251460085c2b22",
+      "competencies": [
+        "nodejs",
+        "typescript",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "JavaScript",
+        "Node.js"
+      ],
+      "named": [
+        "JavaScript",
+        "Test automation",
+        "ServiceNow",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000163641015",
+      "title": "ServiceNow Developer Module Lead",
+      "level": "Lead",
+      "location": "Noida, Uttar Pradesh, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering, Development, Applications",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000163641015",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "d0f5b220dc37233ea5547fd0578b638b3a6199249bea9f013c3835c3fc647731",
+      "competencies": [
+        "typescript",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "JavaScript",
+        "Root Cause Analysis & Debugging",
+        "Jira & Agile",
+        "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "JavaScript",
+        "ServiceNow",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000163164879",
+      "title": "Network Security Infrastructure Lead",
+      "level": "Lead",
+      "location": "Noida, Uttar Pradesh, India",
+      "workplaceType": "hybrid",
+      "department": "Engineering, Development, Applications",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000163164879",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "7587fb857dc0c11582a95ca4f8997366b84c46080ca0529961b5cb6025e1d341",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000162693794",
+      "title": "ServiceNow Developer Technical Lead",
+      "level": "Lead",
+      "location": "Noida, Uttar Pradesh, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering, Development, Applications",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000162693794",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "6f5bece8e2e61763eab65ae759165bc1b04964252607e133469fcc4728faa8ad",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Root Cause Analysis & Debugging",
+        "Jira & Agile",
+        "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "Test automation",
+        "ServiceNow",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000162493045",
+      "title": "Technical Lead (Python React)",
+      "level": "Lead",
+      "location": "Noida, UP, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering, Development, Applications",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000162493045",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "63e619cddddf9948d7e1b501c7ba7076274eea1083c18deadd9cc6fe55993664",
+      "competencies": [
+        "python",
+        "react",
+        "typescript",
+        "aws",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "Code Review & Quality Standards",
+        "React",
+        "Flask",
+        "SQL",
+        "Jest",
+        "JavaScript",
+        "Git",
+        "Unit Testing",
+        "Redux",
+        "PostgreSQL",
+        "MySQL",
+        "Object-Oriented Design",
+        "Technical Leadership & Mentorship"
+      ],
+      "preferredSkills": [
+        "AWS",
+        "System Design"
+      ],
+      "named": [
+        "Python",
+        "JavaScript",
+        "SQL",
+        "React",
+        "Django / Flask / FastAPI",
+        "PostgreSQL",
+        "MySQL",
+        "DynamoDB",
+        "AWS",
+        "Git",
+        "Object-oriented programming",
+        "Test automation",
+        "Unit testing",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000161439379",
+      "title": "AWS Cloud Devops Senior Infrastructure Lead",
+      "level": "Lead",
+      "location": "Noida, Uttar Pradesh, India",
+      "workplaceType": "hybrid",
+      "department": "Engineering, Development, Applications",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000161439379",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "3c44d5b04c5cda064176f7e546ec0379e8634ab36a09ffac8b862c41677c8b48",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS",
+        "Site Reliability Engineering",
+        "Microservices",
+        "Kubernetes",
+        "Prometheus",
+        "Scalable Logging & Monitoring",
+        "REST APIs",
+        "API Gateway",
+        "Kafka",
+        "Load Balancing",
+        "PostgreSQL",
+        "Terraform",
+        "GitLab CI",
+        "Shell Scripting",
+        "Python"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Shell scripting",
+        "PostgreSQL",
+        "Kafka",
+        "AWS",
+        "Azure",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "CI/CD",
+        "Git",
+        "Prometheus",
+        "Grafana",
+        "REST APIs",
+        "Microservices",
+        "IAM"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000161224879",
+      "title": "Data Architect",
+      "level": "Staff",
+      "location": "Noida, Uttar Pradesh, India",
+      "workplaceType": "hybrid",
+      "department": "Architecture",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000161224879",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "9ad488e5784a4778eb12cba0e555b39603553b1e4243493fede4f01c903e978b",
+      "competencies": [
+        "ml",
+        "security",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Snowflake",
+        "Machine Learning",
+        "Data Modeling",
+        "Data Warehousing",
+        "Security Compliance",
+        "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "Snowflake",
+        "Machine learning"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000158472745",
+      "title": "Technical Lead - GDPR",
+      "level": "Lead",
+      "location": "Chennai, Tamil Nadu, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering, Development, Applications",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000158472745",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "fb2b2c2713f32f96f37f3ebddd0f24798612c24f5a0a9cede9786f1a3906cc39",
+      "competencies": [
+        "aws",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Security Compliance",
+        "DevSecOps",
+        "Azure",
+        "Jira & Agile",
+        "Jira"
+      ],
+      "named": [
+        "Azure",
+        "IAM",
+        "Jira",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "yearsMax": 8,
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000158463354",
+      "title": "Salesforce Sr. Technical Lead",
+      "level": "Lead",
+      "location": "Chennai, Tamil Nadu, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering, Development, Applications",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000158463354",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "611955710b225f6b874b38fa539d848d9d753e6436a797c04c76915e62a9d066",
+      "competencies": [
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "CI/CD Pipelines",
+        "Git",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "CI/CD",
+        "Git",
+        "Salesforce"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "degree": "Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000156229579",
+      "title": "Data Architect Architect",
+      "level": "Staff",
+      "location": "Noida, Uttar Pradesh, India",
+      "workplaceType": "unspecified",
+      "department": "Architecture",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000156229579",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "e657f5595daaa1b4b630d36c45a23b3de99fe1bde2f7718b1c5e5a3e0ef303a4",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Data Governance & Quality",
+        "Data Modeling",
+        "Cross-Functional Collaboration"
+      ],
+      "named": [],
+      "facts": {
+        "yearsMin": 10,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000155156199",
+      "title": "Cloud PreSales Senior Architect",
+      "level": "Staff",
+      "location": "Noida, Uttar Pradesh, India",
+      "workplaceType": "hybrid",
+      "department": "Architecture",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000155156199",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "2c60eb6ee8799b8de8194c71a0315d8bc4d3d054391b117d0aa4f40efa38c0d9",
+      "competencies": [
+        "aws",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Azure",
+        "AWS",
+        "SQL",
+        "Serverless",
+        "Linux",
+        "Terraform"
+      ],
+      "named": [
+        "SQL",
+        "Shell scripting",
+        "AWS",
+        "Azure",
+        "Kubernetes",
+        "Terraform",
+        "Linux"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000154875759",
+      "title": "Lead Engineer - Fullstack (Java & React)",
+      "level": "Lead",
+      "location": "Noida, Uttar Pradesh, India",
+      "workplaceType": "hybrid",
+      "department": "Engineering, Development, Applications",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000154875759",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "33935313e24c2e97c5518fc9d13b31943485c934242d203353a790c5baf953bc",
+      "competencies": [
+        "java",
+        "react",
+        "typescript",
+        "kubernetes",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "Spring Boot",
+        "Object-Oriented Design",
+        "React",
+        "JavaScript",
+        "SQL",
+        "PostgreSQL",
+        "Kubernetes"
+      ],
+      "preferredSkills": [
+        "Kafka",
+        "Elasticsearch",
+        "Enterprise Integration Patterns",
+        "Jenkins",
+        "Code Review & Quality Standards"
+      ],
+      "named": [
+        "Java",
+        "JavaScript",
+        "SQL",
+        "React",
+        "Spring Boot",
+        "PostgreSQL",
+        "Elasticsearch",
+        "Kafka",
+        "Kubernetes",
+        "Jenkins",
+        "Git",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 9,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000150331819",
+      "title": "Specialist Process Executive",
+      "level": "Unspecified",
+      "location": "Noida, Uttar Pradesh, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering, Development, Applications",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000150331819",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "53c6e0151057c0a5947a30651e2a043d7e5292cd6e718671e8e84d0867658608",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Site Reliability Engineering"
+      ],
+      "named": [],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000149804649",
+      "title": "COBOL DB2 Module Lead",
+      "level": "Lead",
+      "location": "Noida, Uttar Pradesh, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering, Development, Applications",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000149804649",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "dd2c15f104dfc8fa95dfbe7efc13b0027d6fb5784d339d2ba04fe96413b342db",
+      "competencies": [
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "SQL",
+        "Operating Systems"
+      ],
+      "named": [
+        "SQL",
+        "Operating systems",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000148720669",
+      "title": "UiPath Advanced Developer Module Lead",
+      "level": "Lead",
+      "location": "Noida, Uttar Pradesh, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering, Development, Applications",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000148720669",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "4ea5125699e8e594dbf200d610ad49eda143ef198c247d63122823ad0e8e3fcb",
+      "competencies": [
+        "python",
+        "aws",
+        "ml",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Generative AI",
+        "Python",
+        "Azure",
+        "Feature Engineering",
+        "LangChain",
+        "LlamaIndex",
+        "SQL",
+        "Technical Leadership & Mentorship"
+      ],
+      "preferredSkills": [
+        "AWS",
+        "MLOps"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Power BI",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Salesforce",
+        "SAP",
+        "ServiceNow"
+      ],
+      "facts": {
+        "degree": "Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000143994659",
+      "title": "Oracle SAAS EPM-EDMCS Lead Functional Analyst",
+      "level": "Lead",
+      "location": "Noida, Uttar Pradesh, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering, Development, Applications",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000143994659",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "d6e9498bbdd53d0b9afa55682cdf7829571b3bd71ebd60b6bc3bab300ae436d3",
+      "competencies": [
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Unit Testing",
+        "Integration Testing",
+        "SQL",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "SQL",
+        "Unit testing"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000143072418",
+      "title": "Technical Lead",
+      "level": "Lead",
+      "location": "Chennai, Tamil Nadu, India",
+      "workplaceType": "hybrid",
+      "department": "Engineering, Development, Applications",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000143072418",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "628a389cde8f9e13996259cf2475237e0bd4b3497ed841d28215c0aba23faacc",
+      "competencies": [
+        "aws",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Security Compliance",
+        "DevSecOps",
+        "Azure",
+        "Jira & Agile",
+        "Jira"
+      ],
+      "named": [
+        "Azure",
+        "IAM",
+        "Jira",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000142630814",
+      "title": "Power Apps Module Lead",
+      "level": "Lead",
+      "location": "Noida, Uttar Pradesh, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering, Development, Applications",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000142630814",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "09fedf278be488074e1b73450e595a4c3fb50b4c4b351f4c9dd00220ce5f026a",
+      "competencies": [
+        "python",
+        "nodejs",
+        "typescript",
+        "aws",
+        "databases",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "SQL Server",
+        "REST APIs",
+        "Azure",
+        "OAuth2 & JWT",
+        "Git",
+        "System Design",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "C#",
+        "Node.js",
+        "Python"
+      ],
+      "named": [
+        "Python",
+        "JavaScript",
+        "C#",
+        "SQL",
+        "HTML / CSS",
+        "Node.js",
+        "SQL Server",
+        "Power BI",
+        "Azure",
+        "Git",
+        "REST APIs"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000142633139",
+      "title": "Power Apps Module Lead",
+      "level": "Lead",
+      "location": "Noida, Uttar Pradesh, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering, Development, Applications",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000142633139",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "09fedf278be488074e1b73450e595a4c3fb50b4c4b351f4c9dd00220ce5f026a",
+      "competencies": [
+        "python",
+        "nodejs",
+        "typescript",
+        "aws",
+        "databases",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "SQL Server",
+        "REST APIs",
+        "Azure",
+        "OAuth2 & JWT",
+        "Git",
+        "System Design",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "C#",
+        "Node.js",
+        "Python"
+      ],
+      "named": [
+        "Python",
+        "JavaScript",
+        "C#",
+        "SQL",
+        "HTML / CSS",
+        "Node.js",
+        "SQL Server",
+        "Power BI",
+        "Azure",
+        "Git",
+        "REST APIs"
+      ],
+      "facts": {
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000142561369",
+      "title": "C++/QT - Module Lead",
+      "level": "Lead",
+      "location": "Noida, Uttar Pradesh, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering, Development, Applications",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000142561369",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "407f084eccc2c12156788ddfc5230a1362230b94acf9ec943d9b9dbc0eecb3d2",
+      "competencies": [
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "C++",
+        "Object-Oriented Design",
+        "Git",
+        "Jenkins",
+        "Linux"
+      ],
+      "named": [
+        "C++",
+        "Jenkins",
+        "Git",
+        "Linux",
+        "Object-oriented programming",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "yearsMax": 6,
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000141644909",
+      "title": "Blueprism Developer Senior Software Engineer",
+      "level": "Senior",
+      "location": "Noida, Uttar Pradesh, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering, Development, Applications",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000141644909",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "e4deb5dae6bc020059cc42fbba2c8d0e95f25226a069d202bf476bf3b4796a46",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [],
+      "facts": {
+        "yearsMin": 3,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000121938397",
+      "title": "Salesforce Technical Lead",
+      "level": "Lead",
+      "location": "Chennai, Tamil Nadu, India",
+      "workplaceType": "hybrid",
+      "department": "Engineering, Development, Applications",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000121938397",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "c405a6b9b6799eda803aa02b8299dcabb2ba2fcbab8faccc6af2c5283c3fca23",
+      "competencies": [
+        "ml",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "CI/CD Pipelines",
+        "Object-Oriented Design",
+        "Data Modeling",
+        "Release Management",
+        "Generative AI",
+        "Technical Leadership & Mentorship",
+        "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "CI/CD",
+        "Git",
+        "Salesforce"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "yearsMax": 8,
+        "degree": "Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000121937740",
+      "title": "Salesforce Module Lead",
+      "level": "Lead",
+      "location": "Chennai, Tamil Nadu, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering, Development, Applications",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000121937740",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "5549275ceec035e794ceb1687c3dc8c447807974c1bfc83d4bbbe550c7a63232",
+      "competencies": [
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Unit Testing",
+        "CI/CD Pipelines",
+        "Git"
+      ],
+      "named": [
+        "CI/CD",
+        "Git",
+        "Unit testing",
+        "Salesforce"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 5,
+        "degree": "Master’s degree",
+        "employment": "Full-time"
+      }
+    }
+  ]
+}

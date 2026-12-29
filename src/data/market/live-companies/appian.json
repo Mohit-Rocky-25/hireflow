@@ -1,0 +1,107 @@
+{
+  "companyId": "appian",
+  "companyName": "Appian",
+  "ats": "greenhouse",
+  "slug": "appian",
+  "tier": "MNC",
+  "sector": "Low-Code Software",
+  "headquarters": "McLean, USA",
+  "website": "https://appian.com",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 3,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-8418759",
+      "title": "Lead Business Systems Administrator — Senior JIRA",
+      "level": "Lead",
+      "location": "Chennai, India",
+      "workplaceType": "unspecified",
+      "department": "Information Technology ",
+      "sourceUrl": "https://job-boards.greenhouse.io/appian/jobs/8418759",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "cebd5ce5bb8778796201ea7dd23b269d835fa0bf0d3ed93979bb65484d35d980",
+      "competencies": [
+        "python",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Security Compliance",
+        "Python",
+        "OAuth2 & JWT",
+        "Jira",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Python",
+        "Google Cloud",
+        "Jira"
+      ],
+      "facts": {
+        "yearsMin": 7
+      }
+    },
+    {
+      "id": "gh-8318480",
+      "title": "Regional Partner Technical Success Architect",
+      "level": "Staff",
+      "location": "Chennai, India",
+      "workplaceType": "unspecified",
+      "department": "Sales - Sales Channels",
+      "sourceUrl": "https://job-boards.greenhouse.io/appian/jobs/8318480",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "76fe4f834e78e99376db5b5d3fa3e17abd0ab24f6a504e60cbcd2d3439a053c5",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Object-Oriented Design",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [],
+      "facts": {}
+    },
+    {
+      "id": "gh-8467414",
+      "title": "Senior Software Engineer",
+      "level": "Senior",
+      "location": "Chennai, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering ",
+      "sourceUrl": "https://job-boards.greenhouse.io/appian/jobs/8467414",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "c2a97e7a61023e760c9cd85000cfd4131abe334ebd4c9d44a2acb7396e6f755e",
+      "competencies": [
+        "aws",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Git",
+        "Technical Leadership & Mentorship"
+      ],
+      "preferredSkills": [
+        "AWS",
+        "Azure",
+        "GCP"
+      ],
+      "named": [
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Git",
+        "Test automation",
+        "Salesforce",
+        "ServiceNow",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 6
+      }
+    }
+  ]
+}

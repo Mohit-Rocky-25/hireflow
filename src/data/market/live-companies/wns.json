@@ -1,0 +1,101 @@
+{
+  "companyId": "wns",
+  "companyName": "WNS",
+  "ats": "smartrecruiters",
+  "slug": "WNSGlobalServices144",
+  "tier": "MNC",
+  "sector": "IT Services",
+  "headquarters": "Mumbai, India",
+  "website": "https://www.wns.com",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 2,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "sr-744000167202299",
+      "title": "Databricks (Unity Catalog, Lakeflow, Lakehouse Monitoring Data Layer, GTM, GA4 ,test automation  SQL and Python  Group Manager-Analytics",
+      "level": "Engineering Manager",
+      "location": "Noida, UP, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/WNSGlobalServices144/744000167202299",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "24d3507c8dd0810e7ef0a29f9f5f3cac5fcb4d47d9ef85dc504dcc298c037a20",
+      "competencies": [
+        "python",
+        "aws",
+        "ml",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "SQL",
+        "Python",
+        "CI/CD Pipelines",
+        "Apache Spark",
+        "ETL Pipelines",
+        "End-to-End Testing",
+        "Git",
+        "GCP",
+        "Data Governance & Quality",
+        "Data Warehousing",
+        "Generative AI"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Spark",
+        "Databricks",
+        "BigQuery",
+        "dbt",
+        "ETL / data pipelines",
+        "Power BI",
+        "Generative AI / LLMs",
+        "Google Cloud",
+        "CI/CD",
+        "Selenium",
+        "Playwright / Cypress",
+        "Test automation"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000159626771",
+      "title": "Group Manager-Analytics",
+      "level": "Engineering Manager",
+      "location": "Gurgaon, HR, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/WNSGlobalServices144/744000159626771",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "0c324d337fa01d0437804bd30be06a7b78d76c8c11efe235a8451b4f5dd249f8",
+      "competencies": [
+        "aws",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "HTML5",
+        "SQL",
+        "AWS",
+        "CSS3",
+        "Jira"
+      ],
+      "named": [
+        "SQL",
+        "HTML / CSS",
+        "AWS",
+        "Salesforce",
+        "Jira"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    }
+  ]
+}

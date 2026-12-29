@@ -7,7 +7,7 @@
   "sector": "Cloud Data Protection & Cyber Resiliency",
   "headquarters": "Pune, Maharashtra",
   "website": "https://www.druva.com",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
   "liveRoleCount": 4,
   "status": "verified",
   "confidence": "high",
@@ -36,12 +36,18 @@
         "CI/CD Pipelines",
         "Cybersecurity",
         "Web Security & OWASP",
-        "Natural Language Processing",
         "Python",
         "Go",
         "JavaScript",
-        "Data Encryption & SSL/TLS",
-        "OAuth2 & JWT"
+        "Data Encryption & SSL/TLS"
+      ],
+      "named": [
+        "Python",
+        "JavaScript",
+        "Go",
+        "Generative AI / LLMs",
+        "CI/CD",
+        "Security testing"
       ],
       "facts": {
         "yearsMin": 6,
@@ -74,18 +80,42 @@
         "AWS",
         "OAuth2 & JWT",
         "Prometheus",
-        "Feature Engineering",
         "Microservices",
         "Python",
         "CI/CD Pipelines",
-        "Grafana",
         "Distributed Systems",
         "Go",
         "Concurrency & Multithreading",
         "Data Structures",
         "gRPC",
         "EKS",
-        "DynamoDB"
+        "DynamoDB",
+        "Docker",
+        "Kubernetes"
+      ],
+      "named": [
+        "Python",
+        "Go",
+        "SQL",
+        "PostgreSQL",
+        "MySQL",
+        "Redis",
+        "DynamoDB",
+        "Elasticsearch",
+        "Kafka",
+        "Generative AI / LLMs",
+        "AWS",
+        "Kubernetes",
+        "Docker",
+        "CI/CD",
+        "Prometheus",
+        "Datadog",
+        "gRPC",
+        "Microservices",
+        "Distributed systems",
+        "Data structures and algorithms",
+        "Test automation",
+        "IAM"
       ],
       "facts": {
         "degree": "Bachelor’s or Master’s degree"
@@ -126,6 +156,20 @@
         "Generative AI",
         "Computer Science Fundamentals"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "C++",
+        "Go",
+        "C",
+        "ETL / data pipelines",
+        "Generative AI / LLMs",
+        "AWS",
+        "Kubernetes",
+        "Docker",
+        "Linux",
+        "Data structures and algorithms"
+      ],
       "facts": {
         "yearsMin": 6,
         "degree": "Bachelor’s or Master’s degree"
@@ -163,6 +207,19 @@
         "System Design",
         "Kubernetes",
         "Computer Science Fundamentals"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "C++",
+        "Go",
+        "C",
+        "Generative AI / LLMs",
+        "AWS",
+        "Kubernetes",
+        "Linux",
+        "Distributed systems",
+        "Data structures and algorithms"
       ],
       "facts": {
         "yearsMin": 5,

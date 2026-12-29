@@ -1,0 +1,72 @@
+{
+  "companyId": "salesloft",
+  "companyName": "Salesloft",
+  "ats": "greenhouse",
+  "slug": "salesloft",
+  "tier": "MNC",
+  "sector": "Sales Software",
+  "headquarters": "Atlanta, USA",
+  "website": "https://www.salesloft.com",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 1,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-8395075",
+      "title": "Staff Application Security Engineer",
+      "level": "Staff",
+      "location": "Bangalore, India",
+      "workplaceType": "unspecified",
+      "department": "IT/Security",
+      "sourceUrl": "https://www.salesloft.com/company/careers?gh_jid=8395075",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "5055a7b75e1600fae89d2a05bff8d78e4b6b0589ab136f2e17dd7b300d82b1be",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "nodejs",
+        "typescript",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Web Security & OWASP",
+        "Microservices",
+        "OAuth2 & JWT",
+        "Data Encryption & SSL/TLS",
+        "Vulnerability Scanning",
+        "CI/CD Pipelines",
+        "Cybersecurity",
+        "GraphQL",
+        "Object-Oriented Design",
+        "Python",
+        "Go",
+        "Java",
+        "TypeScript",
+        "Node.js",
+        "Ruby"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "TypeScript",
+        "Go",
+        "Ruby",
+        "Node.js",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "GraphQL",
+        "Microservices",
+        "Security testing"
+      ],
+      "facts": {
+        "yearsMin": 7
+      }
+    }
+  ]
+}

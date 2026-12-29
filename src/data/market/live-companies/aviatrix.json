@@ -1,0 +1,129 @@
+{
+  "companyId": "aviatrix",
+  "companyName": "Aviatrix",
+  "ats": "greenhouse",
+  "slug": "aviatrix",
+  "tier": "MNC",
+  "sector": "Cloud Networking",
+  "headquarters": "Santa Clara, USA",
+  "website": "https://aviatrix.com",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 2,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-4759953005",
+      "title": "MTS-Cloud Test",
+      "level": "Entry / Fresher",
+      "location": "Bengaluru, Karnataka, India (APAC)",
+      "workplaceType": "unspecified",
+      "department": "QA Eng Prod",
+      "sourceUrl": "https://aviatrix.com/careers/?gh_jid=4759953005",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "d50a70d888aa5916913d6d45be1a5c5dfddffdd55f614bf4284210c8b7033db9",
+      "competencies": [
+        "java",
+        "python",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cloud Architecture",
+        "Kubernetes",
+        "Serverless",
+        "AWS",
+        "Azure",
+        "GCP",
+        "End-to-End Testing",
+        "CI/CD Pipelines",
+        "Terraform",
+        "Security Compliance",
+        "State Management",
+        "Integration Testing",
+        "Postman",
+        "Python",
+        "Java"
+      ],
+      "preferredSkills": [
+        "Docker"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "Linux",
+        "REST APIs",
+        "Networking",
+        "Selenium",
+        "Playwright / Cypress",
+        "Test automation",
+        "API testing",
+        "Unit testing"
+      ],
+      "facts": {
+        "yearsMin": 1
+      }
+    },
+    {
+      "id": "gh-4751789005",
+      "title": "Sr. Cloud Network Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, Karnataka, India (APAC)",
+      "workplaceType": "unspecified",
+      "department": "Customer Engineering",
+      "sourceUrl": "https://aviatrix.com/careers/?gh_jid=4751789005",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "9633cb014c7e4aaaebeea19dc82b36637cae563d5fd80a5c0f1756d4707ebbfa",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cloud Architecture",
+        "Kubernetes",
+        "Serverless",
+        "Networking Protocols",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Server-Side Rendering",
+        "Linux",
+        "Python",
+        "Shell Scripting",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Python",
+        "Shell scripting",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Linux",
+        "Distributed systems",
+        "Networking"
+      ],
+      "facts": {
+        "yearsMin": 5
+      }
+    }
+  ]
+}

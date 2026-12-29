@@ -7,7 +7,7 @@
   "sector": "Quantitative Trading",
   "headquarters": "Amsterdam, Netherlands",
   "website": "https://www.imc.com",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
   "liveRoleCount": 7,
   "standalone": true,
   "status": "verified",
@@ -45,6 +45,20 @@
         "Machine Learning",
         "Statistical Analysis & A/B Testing",
         "Computer Science Fundamentals"
+      ],
+      "named": [
+        "Python",
+        "C++",
+        "Kafka",
+        "Spark",
+        "Hadoop",
+        "Machine learning",
+        "Kubernetes",
+        "Docker",
+        "Linux",
+        "Data structures and algorithms",
+        "Test automation",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 4,
@@ -88,6 +102,17 @@
         "Root Cause Analysis & Debugging",
         "Computer Science Fundamentals"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "C++",
+        "Kotlin",
+        "Kafka",
+        "Machine learning",
+        "Kubernetes",
+        "Docker",
+        "Data structures and algorithms"
+      ],
       "facts": {
         "yearsMin": 3,
         "yearsMax": 6
@@ -114,6 +139,13 @@
         "Machine Learning",
         "Algorithms",
         "Statistical Analysis & A/B Testing"
+      ],
+      "named": [
+        "Python",
+        "Shell scripting",
+        "Machine learning",
+        "Data structures and algorithms",
+        "Networking"
       ],
       "facts": {
         "yearsMin": 5
@@ -152,6 +184,19 @@
         "Statistical Analysis & A/B Testing",
         "Root Cause Analysis & Debugging"
       ],
+      "named": [
+        "Python",
+        "Shell scripting",
+        "Machine learning",
+        "Kubernetes",
+        "Docker",
+        "Linux",
+        "Prometheus",
+        "Grafana",
+        "Data structures and algorithms",
+        "Networking",
+        "Operating systems"
+      ],
       "facts": {
         "degree": "Bachelor’s degree"
       }
@@ -169,7 +214,6 @@
       "competencies": [
         "java",
         "python",
-        "aws",
         "kubernetes",
         "ml",
         "databases",
@@ -185,14 +229,32 @@
         "Apache Spark",
         "Data Modeling",
         "ETL Pipelines",
-        "AWS",
         "SQL",
         "Kubernetes",
         "Docker",
         "Prometheus",
         "Grafana",
         "Shell Scripting",
-        "Machine Learning"
+        "Machine Learning",
+        "Algorithms"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "SQL",
+        "Shell scripting",
+        "Kafka",
+        "Spark",
+        "Hadoop",
+        "Databricks",
+        "Machine learning",
+        "Statistics",
+        "Kubernetes",
+        "Docker",
+        "Linux",
+        "Prometheus",
+        "Grafana",
+        "Data structures and algorithms"
       ],
       "facts": {
         "yearsMin": 5
@@ -211,7 +273,6 @@
       "competencies": [
         "java",
         "python",
-        "aws",
         "kubernetes",
         "ml",
         "databases",
@@ -235,6 +296,26 @@
         "MongoDB",
         "PostgreSQL",
         "Linux"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "C++",
+        "SQL",
+        "Shell scripting",
+        "PostgreSQL",
+        "MongoDB",
+        "Kafka",
+        "Airflow",
+        "Machine learning",
+        "Kubernetes",
+        "Docker",
+        "Linux",
+        "Prometheus",
+        "Grafana",
+        "gRPC",
+        "Distributed systems",
+        "Data structures and algorithms"
       ],
       "facts": {
         "yearsMin": 3
@@ -266,13 +347,22 @@
         "ETL Pipelines",
         "Distributed Systems",
         "Linux",
-        "Docker",
         "Kubernetes",
         "Data Lake Architecture",
         "Machine Learning",
         "Statistical Analysis & A/B Testing",
         "Root Cause Analysis & Debugging",
         "Computer Science Fundamentals"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "ETL / data pipelines",
+        "Machine learning",
+        "Kubernetes",
+        "Linux",
+        "Distributed systems",
+        "Data structures and algorithms"
       ],
       "facts": {
         "yearsMin": 3

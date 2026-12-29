@@ -1,0 +1,63 @@
+{
+  "companyId": "neo4j",
+  "companyName": "Neo4j",
+  "ats": "greenhouse",
+  "slug": "neo4j",
+  "tier": "MNC",
+  "sector": "Databases",
+  "headquarters": "San Mateo, USA",
+  "website": "https://neo4j.com",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 1,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-4724599006",
+      "title": "Senior Solutions Engineer - BFSI",
+      "level": "Senior",
+      "location": "Remote: India",
+      "workplaceType": "remote",
+      "department": "Sales Engineering",
+      "sourceUrl": "https://boards.greenhouse.io/neo4j/jobs/4724599006?gh_jid=4724599006",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "49139bee8087ebf9d82655ce6ac43d8203df2440dd57d8f700ded5dc7e7a3187",
+      "competencies": [
+        "java",
+        "python",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Neo4j",
+        "Java",
+        "Python",
+        "JavaScript",
+        "Docker",
+        "Kubernetes"
+      ],
+      "preferredSkills": [
+        "AWS",
+        "Azure",
+        "GCP"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker"
+      ],
+      "facts": {
+        "yearsMin": 7,
+        "degree": "Bachelor’s degree"
+      }
+    }
+  ]
+}

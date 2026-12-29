@@ -92,7 +92,7 @@ export function CompanyScreen(p: CompanyScreenProps) {
       </dl>
       <div className="hm-rail" style={{ marginTop: 12 }}>
         {site && <a className="hm-chip" href={site} target="_blank" rel="noopener noreferrer">Careers site</a>}
-        <Link className="hm-chip" to={`/tools/career-path/company-levels?company=${company.id}`}>Levels and pay</Link>
+        <Link className="hm-chip" to={`/tools/career-path/companies?q=${encodeURIComponent(company.name)}`}>Open jobs</Link>
         <Link className="hm-chip" to={`/tools/credential-engine?q=${encodeURIComponent(company.name)}`}>Programs</Link>
       </div>
       {p.error && <p role="alert" className="hm-note" style={{ marginTop: 16, color: '#ff9b9b' }}>{p.error}</p>}

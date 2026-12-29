@@ -1,0 +1,137 @@
+{
+  "companyId": "yext",
+  "companyName": "Yext",
+  "ats": "greenhouse",
+  "slug": "yext",
+  "tier": "MNC",
+  "sector": "Digital Presence Software",
+  "headquarters": "New York, USA",
+  "website": "https://www.yext.com",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 3,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-8474027",
+      "title": "Platform Consultant",
+      "level": "Mid-Level",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "(20) Services",
+      "sourceUrl": "https://job-boards.greenhouse.io/yext/jobs/8474027",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "298bdcfd9b1612c281e3f65af924a2ef15c41bd987414edd9f2c96bf9c6d356a",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Search Engine Optimization",
+        "Data Modeling"
+      ],
+      "named": [
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 6
+      }
+    },
+    {
+      "id": "gh-8476900",
+      "title": "Security Data Engineer",
+      "level": "Mid-Level",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "(273) Cyber Security Office",
+      "sourceUrl": "https://job-boards.greenhouse.io/yext/jobs/8476900",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "4f33c8f9839a965fad65f508d097318c4697a2143f71a233c0dbf0440b8cc89b",
+      "competencies": [
+        "python",
+        "aws",
+        "databases",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "ETL Pipelines",
+        "Security Compliance",
+        "Data Governance & Quality",
+        "Snowflake",
+        "Data Warehousing",
+        "Cybersecurity",
+        "Site Reliability Engineering",
+        "Git",
+        "CI/CD Pipelines",
+        "SQL",
+        "Python",
+        "AWS",
+        "GCP",
+        "Azure",
+        "REST APIs"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Snowflake",
+        "dbt",
+        "ETL / data pipelines",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "CI/CD",
+        "REST APIs",
+        "Test automation",
+        "SIEM"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-7984601",
+      "title": "Senior Salesforce Developer",
+      "level": "Senior",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "(281) GTM Business Applications",
+      "sourceUrl": "https://job-boards.greenhouse.io/yext/jobs/7984601",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "ecbcb64a2ee843d7c788198a5eb2ced01cd01b9bfb531023a28fd534818d4c27",
+      "competencies": [
+        "react",
+        "typescript",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "React",
+        "CI/CD Pipelines",
+        "GitHub Actions",
+        "JavaScript",
+        "REST APIs",
+        "Jira & Agile"
+      ],
+      "named": [
+        "JavaScript",
+        "React",
+        "Generative AI / LLMs",
+        "CI/CD",
+        "Git",
+        "REST APIs",
+        "Test automation",
+        "Salesforce"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "degree": "Bachelor’s degree"
+      }
+    }
+  ]
+}

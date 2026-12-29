@@ -1,0 +1,499 @@
+{
+  "companyId": "nasuni",
+  "companyName": "Nasuni",
+  "ats": "greenhouse",
+  "slug": "nasuni",
+  "tier": "MNC",
+  "sector": "Cloud Storage",
+  "headquarters": "Boston, USA",
+  "website": "https://www.nasuni.com",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 10,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-5451885008",
+      "title": "Principal Database Engineer (ClickHouse)",
+      "level": "Principal",
+      "location": "Hyderabad, Telangana, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://www.nasuni.com/about-us/careers/open-positions/?gh_jid=5451885008",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "01f5a748ea578e4096af8818d12a5136b5f43234d4fec5f0f5d8c3ac66334733",
+      "competencies": [
+        "kubernetes",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Real-Time Analytics",
+        "PostgreSQL",
+        "System Design",
+        "Data Modeling",
+        "Distributed Systems",
+        "SQL",
+        "ETL Pipelines"
+      ],
+      "preferredSkills": [
+        "SQL Server",
+        "C#",
+        ".NET",
+        "Linux",
+        "Kubernetes"
+      ],
+      "named": [
+        "C#",
+        "SQL",
+        ".NET",
+        "PostgreSQL",
+        "SQL Server",
+        "Kubernetes",
+        "Linux"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-5477788008",
+      "title": "Principal Forward Deployed Engineer",
+      "level": "Principal",
+      "location": "Hyderabad, Telangana, India",
+      "workplaceType": "unspecified",
+      "department": "Professional Services (Engagement)",
+      "sourceUrl": "https://www.nasuni.com/about-us/careers/open-positions/?gh_jid=5477788008",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "700e262c34729ff8dd4f3eb324230f246c4928949f195cebf438782217ad30b2",
+      "competencies": [
+        "python",
+        "kubernetes",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "C#",
+        ".NET",
+        "REST APIs",
+        "Linux",
+        "Docker",
+        "Kubernetes",
+        "System Design",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Python"
+      ],
+      "named": [
+        "Python",
+        "C#",
+        "Shell scripting",
+        ".NET",
+        "Kubernetes",
+        "Docker",
+        "Linux",
+        "REST APIs"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-5447736008",
+      "title": "Principal Software Engineer in Test",
+      "level": "Principal",
+      "location": "Hyderabad, Telangana, India",
+      "workplaceType": "unspecified",
+      "department": "QA & DevOps",
+      "sourceUrl": "https://www.nasuni.com/about-us/careers/open-positions/?gh_jid=5447736008",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "065e6fdb6e598f6a9680d8598d973faa0da36f76d2d24ae467adb70dd80590f3",
+      "competencies": [
+        "python",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Kubernetes",
+        "C#",
+        ".NET",
+        "Python",
+        "TypeScript",
+        "System Design",
+        "Microservices",
+        "CI/CD Pipelines",
+        "Asynchronous Programming",
+        "End-to-End Testing",
+        "Technical Leadership & Mentorship"
+      ],
+      "preferredSkills": [
+        "AWS",
+        "Azure",
+        "EKS",
+        "Distributed Systems"
+      ],
+      "named": [
+        "Python",
+        "TypeScript",
+        "C#",
+        ".NET",
+        "AWS",
+        "Azure",
+        "Kubernetes",
+        "CI/CD",
+        "Microservices",
+        "Distributed systems",
+        "Selenium",
+        "Playwright / Cypress",
+        "Test automation",
+        "Unit testing"
+      ],
+      "facts": {
+        "yearsMin": 9
+      }
+    },
+    {
+      "id": "gh-5460302008",
+      "title": "Senior Business Intelligence Engineer",
+      "level": "Senior",
+      "location": "Hyderabad, Telangana, India",
+      "workplaceType": "unspecified",
+      "department": "Data & Analytics",
+      "sourceUrl": "https://www.nasuni.com/about-us/careers/open-positions/?gh_jid=5460302008",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "6b2735e5d9433baec8376a21d3c5576256af0738681e7950856fb4f912c14771",
+      "competencies": [
+        "python",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "SQL",
+        "Snowflake",
+        "Data Warehousing"
+      ],
+      "preferredSkills": [
+        "Python"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Snowflake",
+        "dbt",
+        "ETL / data pipelines",
+        "Tableau",
+        "Power BI",
+        "Salesforce",
+        "Agile / Scrum"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-5447372008",
+      "title": "Senior Enterprise Business Systems Engineer",
+      "level": "Senior",
+      "location": "Hyderabad, Telangana, India",
+      "workplaceType": "unspecified",
+      "department": "Business Applications",
+      "sourceUrl": "https://www.nasuni.com/about-us/careers/open-positions/?gh_jid=5447372008",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "658cf2c1425eb45cd0ffbf995546fe0ef6d5487c8e17458d338fe87532a49d57",
+      "competencies": [
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "CI/CD Pipelines",
+        "Release Management",
+        "Git",
+        "REST APIs",
+        "Technical Leadership & Mentorship"
+      ],
+      "preferredSkills": [
+        "SQL",
+        "Operating Systems",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "SQL",
+        "ETL / data pipelines",
+        "CI/CD",
+        "Git",
+        "REST APIs",
+        "Operating systems",
+        "Test automation",
+        "Unit testing",
+        "Salesforce"
+      ],
+      "facts": {
+        "yearsMin": 7,
+        "yearsMax": 10
+      }
+    },
+    {
+      "id": "gh-5473351008",
+      "title": "Senior Forward Deployed Engineer",
+      "level": "Senior",
+      "location": "Hyderabad, Telangana, India",
+      "workplaceType": "unspecified",
+      "department": "Professional Services (Engagement)",
+      "sourceUrl": "https://www.nasuni.com/about-us/careers/open-positions/?gh_jid=5473351008",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "ef3393eeab1e174f6c3106846426bed577edc01e30520021cc9304b7a9c7ebd6",
+      "competencies": [
+        "python",
+        "kubernetes",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "C#",
+        ".NET",
+        "Kubernetes",
+        "Linux",
+        "Docker",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Python"
+      ],
+      "named": [
+        "Python",
+        "C#",
+        "Shell scripting",
+        ".NET",
+        "Kubernetes",
+        "Docker",
+        "Linux",
+        "REST APIs"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-5454957008",
+      "title": "Senior Software Engineer - C#.NET",
+      "level": "Senior",
+      "location": "Hyderabad, Telangana, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://www.nasuni.com/about-us/careers/open-positions/?gh_jid=5454957008",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "21cb0e767855f9cf7d5463e31af7e39d785e88fb32c0fb1299bf9e455ec82a64",
+      "competencies": [
+        "react",
+        "typescript",
+        "kubernetes",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "C#",
+        ".NET",
+        "Linux",
+        "Kubernetes",
+        "React",
+        "Data Modeling",
+        "SQL",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "PostgreSQL",
+        "Real-Time Analytics",
+        "JavaScript",
+        "TypeScript",
+        "Distributed Systems",
+        "CI/CD Pipelines"
+      ],
+      "named": [
+        "JavaScript",
+        "TypeScript",
+        "C#",
+        "SQL",
+        "React",
+        ".NET",
+        "PostgreSQL",
+        "Kubernetes",
+        "CI/CD",
+        "Linux",
+        "Distributed systems",
+        "Test automation"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-5508084008",
+      "title": "Software Engineer - Kubernetes Platform",
+      "level": "Mid-Level",
+      "location": "Hyderabad, Telangana, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://www.nasuni.com/about-us/careers/open-positions/?gh_jid=5508084008",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "39d81d17884ad9f15026107eb137fb98b991ca6cbbc9526775672c22086b7efe",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "typescript",
+        "kubernetes",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Kubernetes",
+        "gRPC",
+        "Go",
+        "End-to-End Testing",
+        "Helm",
+        "Distributed Systems",
+        "Python",
+        "Java",
+        "Rust",
+        "TypeScript",
+        "GitHub Actions",
+        "Jenkins",
+        "Linux",
+        "Root Cause Analysis & Debugging",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "TypeScript",
+        "Go",
+        "Rust",
+        "Kubernetes",
+        "Jenkins",
+        "Git",
+        "Linux",
+        "gRPC",
+        "Distributed systems",
+        "Networking"
+      ],
+      "facts": {
+        "yearsMin": 3
+      }
+    },
+    {
+      "id": "gh-5508257008",
+      "title": "Software Engineer — (Python · Cloud Platforms · Backend Engineering)",
+      "level": "Mid-Level",
+      "location": "Hyderabad, Telangana, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://www.nasuni.com/about-us/careers/open-positions/?gh_jid=5508257008",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "0f8387a281067156a74cd3ad10b0c6376577ec7d641230a32e552a13f755b136",
+      "competencies": [
+        "python",
+        "aws",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "Linux",
+        "System Design",
+        "Data Structures",
+        "Algorithms",
+        "AWS",
+        "Root Cause Analysis & Debugging",
+        "Technical Leadership & Mentorship"
+      ],
+      "preferredSkills": [
+        "ETL Pipelines",
+        "Flask",
+        "Django",
+        "FastAPI",
+        "Distributed Systems",
+        "CI/CD Pipelines"
+      ],
+      "named": [
+        "Python",
+        "Django / Flask / FastAPI",
+        "ETL / data pipelines",
+        "AWS",
+        "CI/CD",
+        "Linux",
+        "Distributed systems",
+        "Data structures and algorithms"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 5
+      }
+    },
+    {
+      "id": "gh-5481269008",
+      "title": "Technical Services Developer",
+      "level": "Unspecified",
+      "location": "Hyderabad, Telangana, India",
+      "workplaceType": "unspecified",
+      "department": "Professional Services (Engagement)",
+      "sourceUrl": "https://www.nasuni.com/about-us/careers/open-positions/?gh_jid=5481269008",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "9fa80e9c9c6ff98f661e648938ed9bab6f85868039011b231528d501d9dc12e1",
+      "competencies": [
+        "nodejs",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "C#",
+        ".NET",
+        "REST APIs",
+        "OAuth2 & JWT",
+        "Kubernetes",
+        "Object-Oriented Design",
+        "Git",
+        "Technical Leadership & Mentorship",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "SQL Server",
+        "PostgreSQL",
+        "JavaScript",
+        "TypeScript",
+        "Node.js",
+        "CI/CD Pipelines",
+        "AWS",
+        "Azure"
+      ],
+      "named": [
+        "JavaScript",
+        "TypeScript",
+        "C#",
+        "SQL",
+        "React",
+        "Node.js",
+        ".NET",
+        "PostgreSQL",
+        "SQL Server",
+        "AWS",
+        "Azure",
+        "Kubernetes",
+        "CI/CD",
+        "Git",
+        "REST APIs",
+        "Object-oriented programming",
+        "Test automation",
+        "Unit testing"
+      ],
+      "facts": {}
+    }
+  ]
+}

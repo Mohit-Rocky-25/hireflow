@@ -7,8 +7,8 @@
   "sector": "Fintech",
   "headquarters": "New York, USA",
   "website": "https://www.arcesium.com",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
-  "liveRoleCount": 5,
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 7,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -31,7 +31,6 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "Feature Engineering",
         "High Availability & Fault Tolerance",
         "Java",
         "Go",
@@ -39,8 +38,15 @@
         "C++",
         "C#",
         "SQL",
-        "Security Compliance",
-        "Computer Science Fundamentals"
+        "Security Compliance"
+      ],
+      "named": [
+        "Java",
+        "C++",
+        "C#",
+        "Go",
+        "Rust",
+        "SQL"
       ],
       "facts": {
         "yearsMin": 5,
@@ -69,6 +75,13 @@
         "Snowflake",
         "Python"
       ],
+      "named": [
+        "Python",
+        "Spark",
+        "Snowflake",
+        "ETL / data pipelines",
+        "Distributed systems"
+      ],
       "facts": {
         "yearsMin": 7,
         "yearsMax": 12
@@ -92,6 +105,7 @@
         "Security Compliance",
         "Cross-Functional Collaboration"
       ],
+      "named": [],
       "facts": {
         "yearsMin": 8,
         "yearsMax": 12,
@@ -116,8 +130,13 @@
       "requiredSkills": [
         "AWS",
         "Linux",
+        "Python"
+      ],
+      "named": [
         "Python",
-        "Computer Science Fundamentals"
+        "AWS",
+        "Git",
+        "Linux"
       ],
       "facts": {
         "yearsMin": 2,
@@ -147,12 +166,81 @@
         "Ansible",
         "Scalable Logging & Monitoring",
         "Networking Protocols",
-        "Prometheus",
         "Message Queuing Patterns",
         "Security Compliance",
         "Root Cause Analysis & Debugging"
       ],
+      "named": [
+        "AWS",
+        "Ansible",
+        "Linux",
+        "IAM"
+      ],
       "facts": {
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-4853118007",
+      "title": "Software Engineer - Test Engineering",
+      "level": "Unspecified",
+      "location": "Hyderabad, Gurugram",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://job-boards.greenhouse.io/arcesiumllc/jobs/4853118007",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "01c292d38a1631b1b89c9270864d0e4aa692eddc338a9f4ce486aff9fb93bb85",
+      "competencies": [
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Integration Testing",
+        "Algorithms",
+        "Data Structures",
+        "Operating Systems",
+        "End-to-End Testing",
+        "Jenkins",
+        "Jira"
+      ],
+      "named": [
+        "Jenkins",
+        "Data structures and algorithms",
+        "Operating systems",
+        "Selenium",
+        "Test automation",
+        "API testing",
+        "Jira"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-4325908007",
+      "title": "Staff Engineer",
+      "level": "Staff",
+      "location": "Bengaluru; Gurugram; Hyderabad",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://job-boards.greenhouse.io/arcesiumllc/jobs/4325908007",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "391971c661fca3dd5eb8d0e84b013f5b798d98b6983dc44133774731bccc4888",
+      "competencies": [
+        "java",
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "Python",
+        "System Design"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Object-oriented programming"
+      ],
+      "facts": {
+        "yearsMin": 9,
         "degree": "Bachelor’s degree"
       }
     }

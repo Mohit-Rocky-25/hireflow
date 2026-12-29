@@ -7,7 +7,7 @@
   "sector": "Digital Assets",
   "headquarters": "Palo Alto, USA",
   "website": "https://www.bitgo.com",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
   "liveRoleCount": 3,
   "standalone": true,
   "status": "verified",
@@ -49,6 +49,20 @@
         "Android Development",
         "React"
       ],
+      "named": [
+        "TypeScript",
+        "SQL",
+        "React",
+        "Node.js",
+        "React Native",
+        "Android",
+        "iOS",
+        "PostgreSQL",
+        "MongoDB",
+        "Git",
+        "REST APIs",
+        "Microservices"
+      ],
       "facts": {
         "degree": "Bachelor’s degree"
       }
@@ -85,9 +99,25 @@
         "Data Governance & Quality",
         "CI/CD Pipelines",
         "Site Reliability Engineering",
-        "Prometheus",
-        "Natural Language Processing",
-        "SQL"
+        "SQL",
+        "Cloud Cost Optimization",
+        "Python"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Kafka",
+        "Spark",
+        "Airflow",
+        "Snowflake",
+        "dbt",
+        "ETL / data pipelines",
+        "Tableau",
+        "Power BI",
+        "Generative AI / LLMs",
+        "AWS",
+        "CI/CD",
+        "Grafana"
       ],
       "facts": {
         "degree": "Bachelor’s or Master’s degree"
@@ -108,8 +138,6 @@
         "react",
         "typescript",
         "databases",
-        "devops",
-        "security",
         "swift",
         "kotlin",
         "systemdesign"
@@ -125,10 +153,26 @@
         "Java",
         "React",
         "State Management",
-        "OAuth2 & JWT",
         "SQL",
         "MySQL",
         "PostgreSQL",
+        "REST APIs",
+        "Git"
+      ],
+      "named": [
+        "Java",
+        "JavaScript",
+        "TypeScript",
+        "Kotlin",
+        "Swift",
+        "SQL",
+        "React",
+        "React Native",
+        "Android",
+        "iOS",
+        "PostgreSQL",
+        "MySQL",
+        "Git",
         "REST APIs"
       ],
       "facts": {

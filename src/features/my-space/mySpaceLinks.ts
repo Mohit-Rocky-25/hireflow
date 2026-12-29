@@ -87,7 +87,7 @@ function everyActionForGap(
   }
   if (gap.category === 'experience' || gap.category === 'education') {
     return [
-      { label: 'See the level ladder', to: '/tools/career-path', hint: 'What this level expects' },
+      { label: 'See what each level asks for', to: '/tools/career-path/roles', hint: 'Skills and years, from open jobs' },
       { label: 'Find a project', to: `/tools/build-briefs?q=${enc(skill)}`, hint: 'Show the work instead' },
     ];
   }

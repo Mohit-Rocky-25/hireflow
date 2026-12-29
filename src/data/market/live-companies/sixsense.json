@@ -1,0 +1,217 @@
+{
+  "companyId": "sixsense",
+  "companyName": "6sense",
+  "ats": "greenhouse",
+  "slug": "6sense",
+  "tier": "MNC",
+  "sector": "Sales & Marketing Software",
+  "headquarters": "San Francisco, USA",
+  "website": "https://6sense.com",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 4,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-8191811",
+      "title": "Manager, Engineering",
+      "level": "Engineering Manager",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://boards.greenhouse.io/6sense/jobs/8191811?gh_jid=8191811",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "f63f0b49ed1b8c1f79229d351ddb0be506bd1470bca4505aa50df6b22c02dfa5",
+      "competencies": [
+        "java",
+        "python",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Data Structures",
+        "Object-Oriented Design",
+        "Object-Oriented Programming",
+        "Python",
+        "Java",
+        "Distributed Systems",
+        "ETL Pipelines",
+        "Jira"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "ETL / data pipelines",
+        "Distributed systems",
+        "Data structures and algorithms",
+        "Object-oriented programming",
+        "Jira"
+      ],
+      "facts": {
+        "degree": "Master’s degree"
+      }
+    },
+    {
+      "id": "gh-8258411",
+      "title": "Sr. Software Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://boards.greenhouse.io/6sense/jobs/8258411?gh_jid=8258411",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "d5fedcb5860a65fbe8f5491c356d7687b76ed63506728ef17b82e02ecb7faf52",
+      "competencies": [
+        "java",
+        "python",
+        "typescript",
+        "aws",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Distributed Systems",
+        "Microservices",
+        "System Design",
+        "Python",
+        "Java",
+        "AWS",
+        "GCP",
+        "Azure"
+      ],
+      "preferredSkills": [
+        "TypeScript"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "TypeScript",
+        "Go",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Microservices",
+        "Distributed systems",
+        "System design"
+      ],
+      "facts": {
+        "yearsMin": 7
+      }
+    },
+    {
+      "id": "gh-7100430",
+      "title": "Staff Software Engineer",
+      "level": "Staff",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://boards.greenhouse.io/6sense/jobs/7100430?gh_jid=7100430",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "33ba99e51d16eb16f646ed481bb64ccd38eb88b27b098892d927de6fabda7fda",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Generative AI",
+        "Java",
+        "Go",
+        "CI/CD Pipelines",
+        "Docker",
+        "Kubernetes",
+        "SQL",
+        "Caching Strategies",
+        "Technical Leadership & Mentorship"
+      ],
+      "preferredSkills": [
+        "Python",
+        "Django"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Go",
+        "SQL",
+        "Django / Flask / FastAPI",
+        "Generative AI / LLMs",
+        "Kubernetes",
+        "Docker",
+        "CI/CD"
+      ],
+      "facts": {
+        "yearsMin": 10
+      }
+    },
+    {
+      "id": "gh-7647929",
+      "title": "Staff Software Engineer - Infrastructure/DevOps",
+      "level": "Staff",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://boards.greenhouse.io/6sense/jobs/7647929?gh_jid=7647929",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "a3e4c8d42c3abf989d040fc2ceb6f7e656ba415173c80d410a5ed92c7ea84c14",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "devops",
+        "security",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cloud Architecture",
+        "System Design",
+        "AWS",
+        "Kubernetes",
+        "Terraform",
+        "Ansible",
+        "CI/CD Pipelines",
+        "GitHub Actions",
+        "Jenkins",
+        "EKS",
+        "High Availability & Fault Tolerance",
+        "Prometheus",
+        "Grafana",
+        "Scalable Logging & Monitoring",
+        "Networking Protocols"
+      ],
+      "preferredSkills": [
+        "Big Data Technologies",
+        "Apache Spark",
+        "Zero Trust Security"
+      ],
+      "named": [
+        "Python",
+        "Go",
+        "Shell scripting",
+        "Spark",
+        "Hadoop",
+        "AWS",
+        "Kubernetes",
+        "Terraform",
+        "Ansible",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "Prometheus",
+        "Grafana",
+        "Datadog",
+        "IAM"
+      ],
+      "facts": {
+        "yearsMin": 5
+      }
+    }
+  ]
+}

@@ -1,0 +1,460 @@
+{
+  "companyId": "version1",
+  "companyName": "Version 1",
+  "ats": "smartrecruiters",
+  "slug": "Version1",
+  "tier": "MNC",
+  "sector": "IT Services",
+  "headquarters": "Dublin, Ireland",
+  "website": "https://www.version1.com",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 10,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "sr-744000168882449",
+      "title": "Technical Lead - Principal",
+      "level": "Principal",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "Digital, Data and Cloud",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Version1/744000168882449",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "fdd97855003f066136442afbb73046ba0abac1a75a24e7698a6ff1cd9074a0b8",
+      "competencies": [
+        "python",
+        "aws",
+        "ml",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Azure",
+        "Generative AI",
+        "ETL Pipelines",
+        "Python",
+        "CI/CD Pipelines",
+        "System Design",
+        "Deep Learning",
+        "C++",
+        "AWS"
+      ],
+      "named": [
+        "Python",
+        "C++",
+        "C",
+        "ETL / data pipelines",
+        "Machine learning",
+        "Deep learning",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "CI/CD",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 7,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000168228870",
+      "title": "AI CoE Engineer",
+      "level": "Unspecified",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "department": "Business Support",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Version1/744000168228870",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "de7781f5b9264f934decc5e0904c5a11aaef10886c798578ba1fe8228afdd9ed",
+      "competencies": [
+        "python",
+        "aws",
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Generative AI",
+        "Python",
+        "AWS",
+        "Azure"
+      ],
+      "named": [
+        "Python",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000167396850",
+      "title": "OutSystems Technical Lead",
+      "level": "Lead",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "department": "Public Sector & Utilities (Ireland)",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Version1/744000167396850",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "aaf3b5bc620a32f004448a664fc4367dcde76aa439ede4a3a264f7eb7f3666a9",
+      "competencies": [
+        "java",
+        "python",
+        "aws",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS",
+        "Object-Oriented Design",
+        "CI/CD Pipelines",
+        "SQL",
+        "Cloud Architecture",
+        "Git",
+        "Jenkins",
+        "Terraform",
+        "Technical Leadership & Mentorship"
+      ],
+      "preferredSkills": [
+        "Microservices",
+        "Java",
+        "Python",
+        ".NET"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "SQL",
+        ".NET",
+        "AWS",
+        "Terraform",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "REST APIs",
+        "Microservices",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000166910700",
+      "title": "Data Scientist",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "Digital, Data and Cloud",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Version1/744000166910700",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "78d9535ee490375cc3dd726e313e5c035baa228a916eadd6c79d04ffd3df47ed",
+      "competencies": [
+        "python",
+        "aws",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "Pandas",
+        "SQL",
+        "AWS"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "pandas / NumPy",
+        "Statistics",
+        "AWS"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000166903509",
+      "title": "Senior Data Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "Digital, Data and Cloud",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Version1/744000166903509",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "77a3e3f130aae173d93dddf763dbff20f28983fe833ac4cc5ac52ffa07304955",
+      "competencies": [
+        "python",
+        "aws",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Snowflake",
+        "AWS",
+        "ETL Pipelines",
+        "SQL",
+        "Python",
+        "Data Warehousing",
+        "Scalable Logging & Monitoring"
+      ],
+      "preferredSkills": [
+        "Airflow"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Airflow",
+        "Snowflake",
+        "dbt",
+        "ETL / data pipelines",
+        "AWS",
+        "IAM"
+      ],
+      "facts": {
+        "employment": "Intern"
+      }
+    },
+    {
+      "id": "sr-744000164773840",
+      "title": "Data Engineer Consultant Senior",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "department": "Digital, Data and Cloud",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Version1/744000164773840",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "2086583e50242b811d6d40da0e53292309ff67e2f04143b62dd754dcddd46b4a",
+      "competencies": [
+        "python",
+        "aws",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Azure",
+        "SQL",
+        "Python",
+        "Apache Spark",
+        "CI/CD Pipelines",
+        "Data Warehousing",
+        "Git",
+        "AWS",
+        "Root Cause Analysis & Debugging",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Spark",
+        "ETL / data pipelines",
+        "Power BI",
+        "AWS",
+        "Azure",
+        "CI/CD",
+        "Git",
+        "Test automation",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000161779469",
+      "title": "Senior Java Developer",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "Services Reliability Group",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Version1/744000161779469",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "8d45059753f2960c8656a6d2f1d3e772a0dbf8879c1a4077efd44ad323ce6738",
+      "competencies": [
+        "java",
+        "react",
+        "typescript",
+        "aws",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "Spring Boot",
+        "REST APIs",
+        "PHP",
+        "Angular",
+        "JavaScript",
+        "Git",
+        "CI/CD Pipelines",
+        "AWS",
+        "Web Security & OWASP",
+        "Microservices",
+        "Root Cause Analysis & Debugging",
+        "Technical Leadership & Mentorship",
+        "Cross-Functional Collaboration",
+        "Jira"
+      ],
+      "named": [
+        "Java",
+        "JavaScript",
+        "PHP",
+        "Angular",
+        "Spring Boot",
+        "AWS",
+        "CI/CD",
+        "Git",
+        "REST APIs",
+        "Microservices",
+        "Security testing",
+        "ServiceNow",
+        "Jira",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000161287079",
+      "title": "Golang Developer (with Java experience)",
+      "level": "Senior",
+      "location": "Mumbai, MH, India",
+      "workplaceType": "hybrid",
+      "department": "Digital, Data and Cloud",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Version1/744000161287079",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "84b594daad5f7990ca618784cf6085ce78f93456356f561191974aa9706cd0df",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Go",
+        "Java",
+        "Object-Oriented Design",
+        "Python",
+        "Kafka",
+        "RabbitMQ",
+        "SQL",
+        "HTML5",
+        "CSS3",
+        "Tailwind CSS",
+        "JavaScript",
+        "CI/CD Pipelines",
+        "Jenkins",
+        "Ansible",
+        "Docker"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "Go",
+        "SQL",
+        "HTML / CSS",
+        "Kafka",
+        "AWS",
+        "Docker",
+        "Ansible",
+        "Jenkins",
+        "CI/CD"
+      ],
+      "facts": {
+        "yearsMin": 7,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000159360849",
+      "title": "Senior Infrastructure & Network Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "department": "Business Support",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Version1/744000159360849",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "b9d6bf92154055c3f43381f51f206eaad2ea548a3bfe1089f01f7e31e793de81",
+      "competencies": [
+        "python",
+        "aws",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS",
+        "Azure",
+        "Linux",
+        "Python",
+        "Shell Scripting",
+        "Prisma",
+        "Networking Protocols",
+        "Terraform",
+        "Ansible",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Python",
+        "Shell scripting",
+        "AWS",
+        "Azure",
+        "Terraform",
+        "Ansible",
+        "Linux",
+        "Networking"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000158708119",
+      "title": "AI CoE Architect",
+      "level": "Staff",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "department": "Business Support",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Version1/744000158708119",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "6beb1a668c59fe1009f8642388eaedd1a5229f5e26c000cb5c642decdb13e362",
+      "competencies": [
+        "python",
+        "aws",
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Generative AI",
+        "AWS",
+        "Python"
+      ],
+      "named": [
+        "Python",
+        "Generative AI / LLMs",
+        "AWS"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    }
+  ]
+}

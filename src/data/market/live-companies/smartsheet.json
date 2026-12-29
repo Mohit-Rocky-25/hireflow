@@ -1,0 +1,882 @@
+{
+  "companyId": "smartsheet",
+  "companyName": "Smartsheet",
+  "ats": "greenhouse",
+  "slug": "smartsheet",
+  "tier": "MNC",
+  "sector": "Work Management Software",
+  "headquarters": "Bellevue, USA",
+  "website": "https://www.smartsheet.com",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 18,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-8441284",
+      "title": "AI ML Ops- Senior Engineer I",
+      "level": "Senior",
+      "location": "Bangalore, INDIA",
+      "workplaceType": "unspecified",
+      "department": "Platform",
+      "sourceUrl": "https://job-boards.greenhouse.io/smartsheet/jobs/8441284",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "bbebb9e9ca9e749b31e903cf947f6442570a1cafc75a02f7f070a347a2013ee1",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "CI/CD Pipelines",
+        "Docker",
+        "Kubernetes",
+        "Serverless",
+        "Generative AI",
+        "AWS",
+        "Git",
+        "MLOps",
+        "High Availability & Fault Tolerance",
+        "System Design",
+        "LangChain",
+        "Azure",
+        "GCP",
+        "Python"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Databricks",
+        "ETL / data pipelines",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "CI/CD"
+      ],
+      "facts": {
+        "yearsMin": 7,
+        "yearsMax": 12
+      }
+    },
+    {
+      "id": "gh-8232492",
+      "title": "AI ML Ops Software Engineer (Bangalore Hybrid)",
+      "level": "Unspecified",
+      "location": "Bangalore, INDIA",
+      "workplaceType": "unspecified",
+      "department": "Platform",
+      "sourceUrl": "https://job-boards.greenhouse.io/smartsheet/jobs/8232492",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "7d836bb44413a4133064c92f034558e8d4fe2216d535ea05cd63fa54a00998a0",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "CI/CD Pipelines",
+        "Docker",
+        "Kubernetes",
+        "Serverless",
+        "Generative AI",
+        "AWS",
+        "Git",
+        "MLOps",
+        "High Availability & Fault Tolerance",
+        "System Design",
+        "LangChain",
+        "Azure",
+        "GCP",
+        "Python"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Databricks",
+        "ETL / data pipelines",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "CI/CD"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8401671",
+      "title": "Engineering Manager - ROR FullStack",
+      "level": "Engineering Manager",
+      "location": "Bangalore, INDIA",
+      "workplaceType": "unspecified",
+      "department": "Platform",
+      "sourceUrl": "https://job-boards.greenhouse.io/smartsheet/jobs/8401671",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "28c9a8aab998848b49f847aaf15c2d0a6dfb1848af84f9f06cb97d59a3fcb8e0",
+      "competencies": [
+        "java",
+        "react",
+        "aws",
+        "ml",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Ruby",
+        "Java",
+        "AWS",
+        "React",
+        "CI/CD Pipelines",
+        "Distributed Systems",
+        "Cloud Cost Optimization",
+        "Machine Learning",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Java",
+        "Ruby",
+        "React",
+        "Machine learning",
+        "AWS",
+        "CI/CD",
+        "Distributed systems"
+      ],
+      "facts": {
+        "yearsMin": 8
+      }
+    },
+    {
+      "id": "gh-8445796",
+      "title": "Freshservice Engineer",
+      "level": "Unspecified",
+      "location": "Bangalore, INDIA",
+      "workplaceType": "unspecified",
+      "department": "IT",
+      "sourceUrl": "https://job-boards.greenhouse.io/smartsheet/jobs/8445796",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "a407d87c00ee2327136bfa4fd2dceaf56aeaa371d9845e0aaceba5511de1683b",
+      "competencies": [
+        "python",
+        "ml",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "REST APIs",
+        "Python",
+        "Site Reliability Engineering",
+        "OAuth2 & JWT"
+      ],
+      "preferredSkills": [
+        "Generative AI",
+        "Jira"
+      ],
+      "named": [
+        "Python",
+        "Shell scripting",
+        "Generative AI / LLMs",
+        "REST APIs",
+        "IAM",
+        "ServiceNow",
+        "Jira"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8395922",
+      "title": "Network Engineer (Hybrid)",
+      "level": "Mid-Level",
+      "location": "Bangalore, INDIA",
+      "workplaceType": "unspecified",
+      "department": "IT",
+      "sourceUrl": "https://job-boards.greenhouse.io/smartsheet/jobs/8395922",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "c0d4169766706a264e696ee77466d1ce17dae7192a80c635fd1f0021f9629e07",
+      "competencies": [
+        "python",
+        "aws",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS",
+        "Networking Protocols",
+        "Data Encryption & SSL/TLS",
+        "Linux",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Scalable Logging & Monitoring",
+        "Python",
+        "Shell Scripting",
+        "Terraform",
+        "Jira"
+      ],
+      "named": [
+        "Python",
+        "Shell scripting",
+        "AWS",
+        "Terraform",
+        "Linux",
+        "Datadog",
+        "Networking",
+        "Jira"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-8203811",
+      "title": "Principal AI Engineer - Hybrid in Bangalore",
+      "level": "Principal",
+      "location": "Bangalore, INDIA",
+      "workplaceType": "unspecified",
+      "department": "Engineering - Developers",
+      "sourceUrl": "https://job-boards.greenhouse.io/smartsheet/jobs/8203811",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "34468bc6de8b4637ca11ec1db88478006305884269710ed57f004b658c15c1b3",
+      "competencies": [
+        "aws",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS",
+        "MLOps"
+      ],
+      "named": [
+        "Databricks",
+        "Generative AI / LLMs",
+        "AWS"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8152680",
+      "title": "Principal Software Engineer (Hybrid in Bangalore)",
+      "level": "Principal",
+      "location": "Bangalore, INDIA",
+      "workplaceType": "unspecified",
+      "department": "Engineering - Developers",
+      "sourceUrl": "https://job-boards.greenhouse.io/smartsheet/jobs/8152680",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "759b92f1ff6d85a5a0ad8b75772db3d2daccba30ecffc34babfbab8f57d2022d",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "databases",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "OAuth2 & JWT",
+        "Python",
+        "Go",
+        "Java",
+        "C++",
+        "SQL",
+        "Distributed Systems",
+        "Microservices",
+        "Data Structures",
+        "Object-Oriented Design",
+        "Jira & Agile",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "C++",
+        "Go",
+        "C",
+        "SQL",
+        "Microservices",
+        "Distributed systems",
+        "Data structures and algorithms",
+        "Object-oriented programming",
+        "IAM",
+        "Agile / Scrum"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8518388",
+      "title": "Salesforce Engineer (Hybrid )",
+      "level": "Mid-Level",
+      "location": "Bangalore, INDIA",
+      "workplaceType": "unspecified",
+      "department": "IT Field Systems",
+      "sourceUrl": "https://job-boards.greenhouse.io/smartsheet/jobs/8518388",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "c2eb0512926b0bd583badbc75c422e47a8766f0c1f6b3151f1c487b226262c45",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Release Management",
+        "Git"
+      ],
+      "named": [
+        "Git",
+        "Salesforce"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 5
+      }
+    },
+    {
+      "id": "gh-7686237",
+      "title": "Senior AI/ML Ops Engineer (Hybrid in Bangalore)",
+      "level": "Senior",
+      "location": "Bangalore, INDIA",
+      "workplaceType": "unspecified",
+      "department": "Platform",
+      "sourceUrl": "https://job-boards.greenhouse.io/smartsheet/jobs/7686237",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "e67af3d34c59b3bf56add73d54d471c64eb7e37a363df2b11f27c359aef79c0b",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "CI/CD Pipelines",
+        "Docker",
+        "Kubernetes",
+        "Serverless",
+        "Generative AI",
+        "AWS",
+        "Git",
+        "MLOps",
+        "High Availability & Fault Tolerance",
+        "System Design",
+        "LangChain",
+        "Azure",
+        "GCP",
+        "Python"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Databricks",
+        "ETL / data pipelines",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "CI/CD",
+        "System design"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8242234",
+      "title": "Senior AI/ML Ops Engineer I(Hybrid Bangalore India)",
+      "level": "Senior",
+      "location": "Bangalore, INDIA",
+      "workplaceType": "unspecified",
+      "department": "Platform",
+      "sourceUrl": "https://job-boards.greenhouse.io/smartsheet/jobs/8242234",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "74c46af76b66d9726e2af84dae769ee41da2ad56cc4b28a5fbfa3e250088cb18",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "CI/CD Pipelines",
+        "Docker",
+        "Kubernetes",
+        "Serverless",
+        "Generative AI",
+        "AWS",
+        "Git",
+        "MLOps",
+        "High Availability & Fault Tolerance",
+        "System Design",
+        "LangChain",
+        "Azure",
+        "GCP",
+        "Python"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Databricks",
+        "ETL / data pipelines",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "CI/CD"
+      ],
+      "facts": {
+        "yearsMin": 7,
+        "yearsMax": 12
+      }
+    },
+    {
+      "id": "gh-7686222",
+      "title": "Senior AI/ML Ops Engineer-II (Hybrid in Bangalore)",
+      "level": "Senior",
+      "location": "Bangalore, INDIA",
+      "workplaceType": "unspecified",
+      "department": "Platform",
+      "sourceUrl": "https://job-boards.greenhouse.io/smartsheet/jobs/7686222",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "7ec79da51b4e8c9b2497935d500974e9710bab1c01fddf5816289fd3c270e634",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "CI/CD Pipelines",
+        "Docker",
+        "Kubernetes",
+        "Serverless",
+        "Generative AI",
+        "AWS",
+        "Git",
+        "MLOps",
+        "High Availability & Fault Tolerance",
+        "System Design",
+        "LangChain",
+        "Azure",
+        "GCP",
+        "Python"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Databricks",
+        "ETL / data pipelines",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "CI/CD",
+        "System design"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8025513",
+      "title": "Senior Machine Learning Operations Engineer",
+      "level": "Senior",
+      "location": "Bangalore, INDIA",
+      "workplaceType": "unspecified",
+      "department": "Business Intelligence & Ops",
+      "sourceUrl": "https://job-boards.greenhouse.io/smartsheet/jobs/8025513",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "c50da43c46804a6622518cac21a71223c0cf83ea374e2a271af3009740d260b0",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "ml",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "CI/CD Pipelines",
+        "MLOps",
+        "Deep Learning",
+        "AWS",
+        "GCP",
+        "Azure",
+        "Docker",
+        "ETL Pipelines",
+        "Python",
+        "PyTorch",
+        "TensorFlow",
+        "Scikit-Learn",
+        "Algorithms",
+        "Generative AI"
+      ],
+      "named": [
+        "Python",
+        "ETL / data pipelines",
+        "Machine learning",
+        "Deep learning",
+        "Generative AI / LLMs",
+        "PyTorch",
+        "TensorFlow",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Docker",
+        "CI/CD",
+        "REST APIs",
+        "Data structures and algorithms"
+      ],
+      "facts": {
+        "yearsMin": 5
+      }
+    },
+    {
+      "id": "gh-8418847",
+      "title": "Software Engineer - Databricks",
+      "level": "Mid-Level",
+      "location": "Bangalore, INDIA",
+      "workplaceType": "unspecified",
+      "department": "Engineering - Developers",
+      "sourceUrl": "https://job-boards.greenhouse.io/smartsheet/jobs/8418847",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "04f05d6471e85b96c5821446ad8cbea96f65f02a5b6f4458bb86bf848004edae",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "ETL Pipelines",
+        "Apache Spark",
+        "SQL",
+        "Data Lake Architecture",
+        "AWS",
+        "Python",
+        "Airflow",
+        "Git",
+        "CI/CD Pipelines",
+        "Terraform",
+        "Docker",
+        "Kubernetes",
+        "Technical Leadership & Mentorship"
+      ],
+      "preferredSkills": [
+        "Snowflake",
+        "GCP"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Spark",
+        "Airflow",
+        "Snowflake",
+        "Databricks",
+        "ETL / data pipelines",
+        "Generative AI / LLMs",
+        "AWS",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "CI/CD",
+        "Git",
+        "IAM"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 5,
+        "degree": "Bachelor’s or Master’s degree"
+      }
+    },
+    {
+      "id": "gh-8317352",
+      "title": "Software Engineer - Full Stack",
+      "level": "Mid-Level",
+      "location": "Bangalore, INDIA",
+      "workplaceType": "unspecified",
+      "department": "Platform",
+      "sourceUrl": "https://job-boards.greenhouse.io/smartsheet/jobs/8317352",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "880ad36cafa83945613dd8c07958cfa07230e3fe314f26f31757acbae222952e",
+      "competencies": [
+        "java",
+        "react",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "React",
+        "Microservices",
+        "High Availability & Fault Tolerance",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "DynamoDB",
+        "MySQL",
+        "AWS",
+        "Docker",
+        "Kubernetes",
+        "Linux"
+      ],
+      "named": [
+        "Java",
+        "JavaScript",
+        "SQL",
+        "HTML / CSS",
+        "React",
+        "MySQL",
+        "DynamoDB",
+        "AWS",
+        "Kubernetes",
+        "Docker",
+        "Linux",
+        "Microservices",
+        "Object-oriented programming"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 4,
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-8484392",
+      "title": "Sr AI Automation Engineer (Hybrid)",
+      "level": "Senior",
+      "location": "Bangalore, INDIA",
+      "workplaceType": "unspecified",
+      "department": "IT Field Systems",
+      "sourceUrl": "https://job-boards.greenhouse.io/smartsheet/jobs/8484392",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "f5e60fe73d3e0bbfc0fe06bfcc3be1e4323ba41978d082a7d4f7c934d8a114ed",
+      "competencies": [
+        "python",
+        "nodejs",
+        "typescript",
+        "aws",
+        "ml",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS",
+        "Generative AI",
+        "REST APIs",
+        "JavaScript",
+        "Node.js",
+        "TypeScript",
+        "Python",
+        "OAuth2 & JWT",
+        "Scalable Logging & Monitoring",
+        "Technical Leadership & Mentorship",
+        "Root Cause Analysis & Debugging",
+        "Jira & Agile"
+      ],
+      "named": [
+        "Python",
+        "JavaScript",
+        "TypeScript",
+        "Node.js",
+        "Generative AI / LLMs",
+        "AWS",
+        "Datadog",
+        "REST APIs",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 5
+      }
+    },
+    {
+      "id": "gh-8007345",
+      "title": "Sr Principal Data Scientist",
+      "level": "Principal",
+      "location": "Bangalore, INDIA",
+      "workplaceType": "unspecified",
+      "department": "Business Intelligence & Ops",
+      "sourceUrl": "https://job-boards.greenhouse.io/smartsheet/jobs/8007345",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "0b5ffe4c8be360762e5db3f2d59ad501f11c92f013c0815b65b3ce2d02308646",
+      "competencies": [
+        "python",
+        "ml",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Statistical Analysis & A/B Testing",
+        "Deep Learning",
+        "Feature Engineering",
+        "MLOps",
+        "SQL",
+        "Python",
+        "Apache Spark",
+        "Snowflake",
+        "PyTorch",
+        "Scikit-Learn"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Spark",
+        "Snowflake",
+        "Databricks",
+        "Tableau",
+        "Machine learning",
+        "Deep learning",
+        "Generative AI / LLMs",
+        "PyTorch",
+        "Statistics"
+      ],
+      "facts": {
+        "yearsMin": 12
+      }
+    },
+    {
+      "id": "gh-8258836",
+      "title": "Sr. Software Engineer I",
+      "level": "Senior",
+      "location": "Bangalore, INDIA",
+      "workplaceType": "unspecified",
+      "department": "Engineering - Developers",
+      "sourceUrl": "https://job-boards.greenhouse.io/smartsheet/jobs/8258836",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "549956b85d0d7f2b63702d7d29638928eb38b429f006ec625e64ce2881b0d971",
+      "competencies": [
+        "java",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "CI/CD Pipelines",
+        "Java",
+        "Algorithms",
+        "Data Structures",
+        "Distributed Systems",
+        "Kafka",
+        "SQL",
+        "MySQL",
+        "Real-Time Analytics",
+        "Big Data Technologies",
+        "Apache Spark"
+      ],
+      "named": [
+        "Java",
+        "SQL",
+        "MySQL",
+        "Kafka",
+        "Spark",
+        "CI/CD",
+        "Distributed systems",
+        "Data structures and algorithms",
+        "Test automation",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 7,
+        "yearsMax": 10
+      }
+    },
+    {
+      "id": "gh-8204366",
+      "title": "Staff Engineer - Databricks",
+      "level": "Staff",
+      "location": "Bangalore, INDIA",
+      "workplaceType": "unspecified",
+      "department": "Engineering - Developers",
+      "sourceUrl": "https://job-boards.greenhouse.io/smartsheet/jobs/8204366",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "9765b554ae9fd52c4f2597cbc3db904aacaa2c0f60834148bbde2a590415e779",
+      "competencies": [
+        "java",
+        "python",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "ETL Pipelines",
+        "High Availability & Fault Tolerance",
+        "System Design",
+        "Airflow",
+        "AWS",
+        "GCP",
+        "Snowflake",
+        "Python",
+        "SQL",
+        "Java",
+        "Kubernetes",
+        "CI/CD Pipelines",
+        "Terraform",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Scala",
+        "SQL",
+        "Airflow",
+        "Snowflake",
+        "Databricks",
+        "ETL / data pipelines",
+        "AWS",
+        "Google Cloud",
+        "Kubernetes",
+        "Terraform",
+        "CI/CD",
+        "System design"
+      ],
+      "facts": {
+        "yearsMin": 10
+      }
+    }
+  ]
+}

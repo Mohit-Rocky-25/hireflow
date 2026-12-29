@@ -7,7 +7,7 @@
   "sector": "Data Engineering, Real-Time Analytics & Generative AI",
   "headquarters": "Bengaluru, Karnataka",
   "website": "",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
   "liveRoleCount": 24,
   "status": "verified",
   "confidence": "high",
@@ -39,13 +39,24 @@
         "GCP",
         "Pandas",
         "Scikit-Learn",
-        "Natural Language Processing",
         "Statistical Analysis & A/B Testing",
-        "Algorithms",
-        "Feature Engineering"
+        "Algorithms"
       ],
       "preferredSkills": [
         "Computer Science Fundamentals"
+      ],
+      "named": [
+        "Python",
+        "R",
+        "SQL",
+        "Spark",
+        "Machine learning",
+        "pandas / NumPy",
+        "Statistics",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Data structures and algorithms"
       ],
       "facts": {
         "yearsMin": 4,
@@ -83,13 +94,32 @@
         "Redis",
         "CI/CD Pipelines",
         "Distributed Tracing",
-        "Grafana",
         "Object-Oriented Design",
         "React",
         "Next.js",
         "TypeScript",
         "WebSockets",
-        "State Management"
+        "State Management",
+        "Vector Search & Embeddings"
+      ],
+      "named": [
+        "Python",
+        "TypeScript",
+        "SQL",
+        "HTML / CSS",
+        "React",
+        "Next.js",
+        "Django / Flask / FastAPI",
+        "PostgreSQL",
+        "Redis",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Docker",
+        "CI/CD",
+        "Microservices"
       ],
       "facts": {
         "yearsMin": 3,
@@ -123,13 +153,24 @@
         "GCP",
         "Pandas",
         "Scikit-Learn",
-        "Natural Language Processing",
         "Statistical Analysis & A/B Testing",
-        "Algorithms",
-        "Feature Engineering"
+        "Algorithms"
       ],
       "preferredSkills": [
         "Computer Science Fundamentals"
+      ],
+      "named": [
+        "Python",
+        "R",
+        "SQL",
+        "Spark",
+        "Machine learning",
+        "pandas / NumPy",
+        "Statistics",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Data structures and algorithms"
       ],
       "facts": {
         "yearsMin": 4,
@@ -149,16 +190,21 @@
       "competencies": [
         "python",
         "databases",
-        "devops",
         "systemdesign"
       ],
-      "requiredSkills": [
-        "Grafana"
-      ],
+      "requiredSkills": [],
       "preferredSkills": [
         "Data Modeling",
         "SQL Server",
         "Python"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Tableau",
+        "Power BI",
+        "Excel",
+        "Statistics"
       ],
       "facts": {
         "yearsMin": 5,
@@ -182,11 +228,9 @@
         "aws",
         "kubernetes",
         "databases",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Grafana",
         "REST APIs",
         "System Design",
         "Python",
@@ -200,6 +244,22 @@
         "Docker",
         "Technical Leadership & Mentorship",
         "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Shell scripting",
+        "React",
+        "Node.js",
+        "MySQL",
+        "Snowflake",
+        "Databricks",
+        "Tableau",
+        "Power BI",
+        "Azure",
+        "Docker",
+        "Git",
+        "REST APIs"
       ],
       "facts": {}
     },
@@ -217,24 +277,31 @@
         "aws",
         "ml",
         "devops",
-        "security",
         "systemdesign"
       ],
       "requiredSkills": [
         "Azure",
         "Cloud Architecture",
         "REST APIs",
-        "OAuth2 & JWT",
         "Data Lake Architecture",
         "Machine Learning",
         "Terraform",
         "CI/CD Pipelines",
         "Networking Protocols",
-        "Prometheus",
-        "Grafana",
         "Cloud Cost Optimization",
         "AWS",
         "GCP"
+      ],
+      "named": [
+        "Databricks",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Terraform",
+        "CI/CD",
+        "Git",
+        "REST APIs"
       ],
       "facts": {}
     },
@@ -264,16 +331,29 @@
         "AWS",
         "Python",
         "Linux",
-        "Jenkins",
-        "Computer Science Fundamentals"
+        "Jenkins"
       ],
       "preferredSkills": [
         "Big Data Technologies",
         "Apache Spark",
         "Kafka",
         "Docker",
+        "Kubernetes"
+      ],
+      "named": [
+        "Python",
+        "Kafka",
+        "Spark",
+        "Hadoop",
+        "ETL / data pipelines",
+        "AWS",
+        "Google Cloud",
         "Kubernetes",
-        "Ansible"
+        "Docker",
+        "Jenkins",
+        "CI/CD",
+        "Linux",
+        "Agile / Scrum"
       ],
       "facts": {}
     },
@@ -303,16 +383,29 @@
         "AWS",
         "Python",
         "Linux",
-        "Jenkins",
-        "Computer Science Fundamentals"
+        "Jenkins"
       ],
       "preferredSkills": [
         "Big Data Technologies",
         "Apache Spark",
         "Kafka",
         "Docker",
+        "Kubernetes"
+      ],
+      "named": [
+        "Python",
+        "Kafka",
+        "Spark",
+        "Hadoop",
+        "ETL / data pipelines",
+        "AWS",
+        "Google Cloud",
         "Kubernetes",
-        "Ansible"
+        "Docker",
+        "Jenkins",
+        "CI/CD",
+        "Linux",
+        "Agile / Scrum"
       ],
       "facts": {}
     },
@@ -357,6 +450,29 @@
         "Distributed Tracing",
         "Terraform"
       ],
+      "named": [
+        "Python",
+        "Django / Flask / FastAPI",
+        "Airflow",
+        "Databricks",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "PyTorch",
+        "TensorFlow",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "CI/CD",
+        "Git",
+        "Prometheus",
+        "Grafana",
+        "Object-oriented programming",
+        "Test automation",
+        "Unit testing"
+      ],
       "facts": {
         "yearsMin": 4,
         "yearsMax": 5
@@ -389,7 +505,6 @@
         "Continuous Documentation",
         "Terraform",
         "CI/CD Pipelines",
-        "Prometheus",
         "Azure",
         "Generative AI",
         "LangChain",
@@ -397,10 +512,29 @@
         "Vector Search & Embeddings",
         "Kubernetes",
         "Continuous Delivery",
-        "EKS"
+        "EKS",
+        "GCP"
       ],
       "preferredSkills": [
         "Security Compliance"
+      ],
+      "named": [
+        "SQL",
+        "Kafka",
+        "Spark",
+        "Airflow",
+        "Databricks",
+        "dbt",
+        "ETL / data pipelines",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Terraform",
+        "CI/CD",
+        "Distributed systems"
       ],
       "facts": {}
     },
@@ -437,6 +571,18 @@
         "AWS",
         "Statistical Analysis & A/B Testing"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "R",
+        "Spark",
+        "Machine learning",
+        "pandas / NumPy",
+        "Statistics",
+        "AWS",
+        "Linux",
+        "Data structures and algorithms"
+      ],
       "facts": {
         "yearsMin": 1,
         "yearsMax": 3,
@@ -472,11 +618,24 @@
         "GCP",
         "Pandas",
         "Scikit-Learn",
-        "Natural Language Processing",
         "Deep Learning"
       ],
       "preferredSkills": [
         "Algorithms"
+      ],
+      "named": [
+        "Python",
+        "R",
+        "SQL",
+        "Spark",
+        "Machine learning",
+        "Deep learning",
+        "Generative AI / LLMs",
+        "pandas / NumPy",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Data structures and algorithms"
       ],
       "facts": {}
     },
@@ -496,11 +655,15 @@
       ],
       "requiredSkills": [
         "Machine Learning",
-        "Generative AI",
-        "Computer Science Fundamentals"
+        "Generative AI"
       ],
       "preferredSkills": [
         "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Statistics"
       ],
       "facts": {
         "yearsMin": 10,
@@ -534,10 +697,21 @@
         "GCP",
         "Pandas",
         "Scikit-Learn",
-        "Natural Language Processing",
         "Statistical Analysis & A/B Testing",
-        "Algorithms",
-        "Feature Engineering"
+        "Algorithms"
+      ],
+      "named": [
+        "Python",
+        "R",
+        "SQL",
+        "Spark",
+        "Machine learning",
+        "pandas / NumPy",
+        "Statistics",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Data structures and algorithms"
       ],
       "facts": {}
     },
@@ -552,12 +726,14 @@
       "firstSeen": "2026-12-11T02:27:35.612Z",
       "contentHash": "315b2530c4bb9b664c2e30931b16170874f6df272b4e80ddbd8b70beb98da2c6",
       "competencies": [
-        "devops",
-        "systemdesign"
+        "systemdesign",
+        "dsa"
       ],
       "requiredSkills": [
-        "Grafana",
         "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "Excel"
       ],
       "facts": {
         "yearsMin": 10,
@@ -579,11 +755,9 @@
         "aws",
         "ml",
         "databases",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Grafana",
         "ETL Pipelines",
         "System Design",
         "SQL",
@@ -594,6 +768,18 @@
         "Python",
         "Machine Learning",
         "Jira"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "ETL / data pipelines",
+        "Tableau",
+        "Power BI",
+        "Machine learning",
+        "Statistics",
+        "Azure",
+        "Jira",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 7,
@@ -623,6 +809,14 @@
       ],
       "preferredSkills": [
         "CI/CD Pipelines"
+      ],
+      "named": [
+        "Power BI",
+        "Azure",
+        "CI/CD",
+        "Git",
+        "REST APIs",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 3,
@@ -662,6 +856,18 @@
         "AWS",
         "Statistical Analysis & A/B Testing"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "R",
+        "Spark",
+        "Machine learning",
+        "pandas / NumPy",
+        "Statistics",
+        "AWS",
+        "Linux",
+        "Data structures and algorithms"
+      ],
       "facts": {
         "yearsMin": 3,
         "yearsMax": 5,
@@ -695,10 +901,21 @@
         "GCP",
         "Pandas",
         "Scikit-Learn",
-        "Natural Language Processing",
         "Statistical Analysis & A/B Testing",
-        "Algorithms",
-        "Feature Engineering"
+        "Algorithms"
+      ],
+      "named": [
+        "Python",
+        "R",
+        "SQL",
+        "Spark",
+        "Machine learning",
+        "pandas / NumPy",
+        "Statistics",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Data structures and algorithms"
       ],
       "facts": {
         "yearsMin": 8,
@@ -718,16 +935,21 @@
       "competencies": [
         "python",
         "databases",
-        "devops",
         "systemdesign"
       ],
-      "requiredSkills": [
-        "Grafana"
-      ],
+      "requiredSkills": [],
       "preferredSkills": [
         "Algorithms",
         "SQL Server",
         "Python"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Tableau",
+        "Power BI",
+        "Statistics",
+        "Data structures and algorithms"
       ],
       "facts": {
         "yearsMin": 8,
@@ -756,14 +978,25 @@
         "C++",
         "Unit Testing",
         "Big Data Technologies",
-        "Object-Oriented Programming",
-        "Computer Science Fundamentals"
+        "Object-Oriented Programming"
       ],
       "preferredSkills": [
         "Apache Spark",
         "Snowflake",
         "Real-Time Analytics",
         "Object-Oriented Design"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "C++",
+        "Scala",
+        "Spark",
+        "Hadoop",
+        "Snowflake",
+        "Object-oriented programming",
+        "Unit testing",
+        "Agile / Scrum"
       ],
       "facts": {}
     },
@@ -783,7 +1016,6 @@
         "aws",
         "ml",
         "databases",
-        "devops",
         "concurrency",
         "systemdesign"
       ],
@@ -804,8 +1036,21 @@
         "Java",
         "Spring Boot",
         "Python",
-        "Prometheus",
         "Performance & Load Testing"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "SQL",
+        "Spring Boot",
+        "Snowflake",
+        "Databricks",
+        "BigQuery",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "System design"
       ],
       "facts": {
         "yearsMin": 15
@@ -837,11 +1082,22 @@
         "AWS",
         "Apache Spark",
         "Object-Oriented Programming",
-        "Python",
-        "Computer Science Fundamentals"
+        "Python"
       ],
       "preferredSkills": [
         "Kafka"
+      ],
+      "named": [
+        "Python",
+        "Scala",
+        "Kafka",
+        "Spark",
+        "Hadoop",
+        "Generative AI / LLMs",
+        "AWS",
+        "Google Cloud",
+        "Object-oriented programming",
+        "Agile / Scrum"
       ],
       "facts": {}
     },
@@ -879,8 +1135,22 @@
         "JavaScript",
         "Flask",
         "Django",
-        "REST APIs",
-        "Computer Science Fundamentals"
+        "REST APIs"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "SQL",
+        "React",
+        "Node.js",
+        "Django / Flask / FastAPI",
+        "PostgreSQL",
+        "MongoDB",
+        "Machine learning",
+        "Microservices",
+        "System design",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 6

@@ -68,10 +68,6 @@ const DOCUMENTED_EXCEPTIONS = [
     reason: 'Legacy candidate utility components scheduled for token replacement in Phase 2',
   },
   {
-    pattern: 'src/components/career-path/',
-    reason: 'Legacy career path combobox and dropdown widgets pending Phase 2',
-  },
-  {
     pattern: 'src/features/',
     reason: 'Candidate suite feature modules with scoped legacy styling pending Phase 2',
   },

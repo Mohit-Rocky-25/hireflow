@@ -7,8 +7,8 @@
   "sector": "Developer Hiring",
   "headquarters": "Mountain View, USA",
   "website": "https://www.hackerrank.com",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
-  "liveRoleCount": 11,
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 10,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -27,7 +27,6 @@
         "java",
         "python",
         "typescript",
-        "devops",
         "security",
         "systemdesign"
       ],
@@ -36,8 +35,13 @@
         "Python",
         "JavaScript",
         "Java",
-        "REST APIs",
-        "Prometheus"
+        "REST APIs"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "REST APIs"
       ],
       "facts": {}
     },
@@ -58,11 +62,18 @@
       "requiredSkills": [
         "Deep Learning",
         "Machine Learning",
-        "Natural Language Processing",
         "Algorithms",
         "PyTorch",
         "Performance & Load Testing",
         "Statistical Analysis & A/B Testing"
+      ],
+      "named": [
+        "Machine learning",
+        "Deep learning",
+        "Generative AI / LLMs",
+        "PyTorch",
+        "Statistics",
+        "Data structures and algorithms"
       ],
       "facts": {
         "yearsMin": 2,
@@ -108,6 +119,25 @@
         "GCP",
         "Linux"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "Redis",
+        "Elasticsearch",
+        "Kafka",
+        "AWS",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "Jenkins",
+        "CI/CD",
+        "Linux",
+        "Prometheus",
+        "Grafana",
+        "Security testing",
+        "IAM"
+      ],
       "facts": {
         "yearsMin": 3
       }
@@ -129,6 +159,10 @@
       "requiredSkills": [
         "Ruby",
         "Python"
+      ],
+      "named": [
+        "Python",
+        "Ruby"
       ],
       "facts": {}
     },
@@ -167,6 +201,23 @@
         "Azure",
         "Prometheus"
       ],
+      "named": [
+        "Kafka",
+        "Spark",
+        "Airflow",
+        "Snowflake",
+        "BigQuery",
+        "ETL / data pipelines",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Prometheus",
+        "Grafana",
+        "Distributed systems",
+        "Jira",
+        "Agile / Scrum"
+      ],
       "facts": {}
     },
     {
@@ -188,6 +239,12 @@
         "Natural Language Processing",
         "ETL Pipelines"
       ],
+      "named": [
+        "ETL / data pipelines",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "NLP"
+      ],
       "facts": {}
     },
     {
@@ -207,36 +264,24 @@
       "requiredSkills": [
         "Deep Learning",
         "Machine Learning",
-        "Natural Language Processing",
         "Algorithms",
         "PyTorch",
         "Performance & Load Testing",
         "Statistical Analysis & A/B Testing"
+      ],
+      "named": [
+        "Machine learning",
+        "Deep learning",
+        "Generative AI / LLMs",
+        "PyTorch",
+        "Statistics",
+        "Data structures and algorithms"
       ],
       "facts": {
         "yearsMin": 3,
         "yearsMax": 7,
         "degree": "Master’s degree"
       }
-    },
-    {
-      "id": "gh-7907492",
-      "title": "Senior DevRel Engineer",
-      "level": "Senior",
-      "location": "Hybrid in Bangalore, India",
-      "workplaceType": "hybrid",
-      "department": "Product",
-      "sourceUrl": "https://job-boards.greenhouse.io/hackerrank/jobs/7907492",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "4bd20af4128140d7e23af6f03258f5a8dddc3069772326f43ae10e0aea115d2b",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "Feature Engineering"
-      ],
-      "facts": {}
     },
     {
       "id": "gh-8276017",
@@ -263,10 +308,19 @@
         "Node.js",
         "AWS",
         "GCP",
-        "Feature Engineering",
-        "Docker",
         "Kubernetes",
         "System Design"
+      ],
+      "named": [
+        "Python",
+        "Go",
+        "Ruby",
+        "Node.js",
+        "AWS",
+        "Google Cloud",
+        "Kubernetes",
+        "Distributed systems",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 8
@@ -287,9 +341,12 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "Natural Language Processing",
         "Generative AI",
         "Machine Learning"
+      ],
+      "named": [
+        "Machine learning",
+        "Generative AI / LLMs"
       ],
       "facts": {
         "yearsMin": 8
@@ -324,8 +381,20 @@
         "Docker",
         "Kubernetes",
         "Web Accessibility",
-        "Grafana",
         "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "JavaScript",
+        "TypeScript",
+        "Kubernetes",
+        "Docker",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "REST APIs",
+        "Playwright / Cypress",
+        "Test automation",
+        "API testing"
       ],
       "facts": {
         "yearsMin": 3

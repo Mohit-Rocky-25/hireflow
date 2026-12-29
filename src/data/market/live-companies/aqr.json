@@ -1,0 +1,155 @@
+{
+  "companyId": "aqr",
+  "companyName": "AQR Capital Management",
+  "ats": "greenhouse",
+  "slug": "aqr",
+  "tier": "MNC",
+  "sector": "Investment Management",
+  "headquarters": "Greenwich, USA",
+  "website": "https://www.aqr.com",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 4,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-8333978",
+      "title": "Engineering - Enterprise Engineering - Executive Director",
+      "level": "Director / Leadership",
+      "location": "Bengaluru",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://careers.aqr.com/jobs?gh_jid=8333978&gh_jid=8333978",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "09d1946ca6bd6bf219b33c15f4d65537a1fae2a48e6030b823e6854986677223",
+      "competencies": [
+        "java",
+        "python",
+        "react",
+        "aws",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "API Gateway",
+        "Java",
+        "C#",
+        "Python",
+        "Angular",
+        "AWS",
+        ".NET",
+        "SQL",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "C#",
+        "Go",
+        "SQL",
+        "Angular",
+        ".NET",
+        "AWS"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "degree": "Master’s degree"
+      }
+    },
+    {
+      "id": "gh-8112238",
+      "title": "Engineering - Quant Research Development - GSS - Analyst",
+      "level": "Mid-Level",
+      "location": "Bengaluru",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://careers.aqr.com/jobs?gh_jid=8112238&gh_jid=8112238",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "3534f4cf1e3979662c156133c7f3b6520464fab584fb461c9a6a8cd25d180212",
+      "competencies": [
+        "python",
+        "aws",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "Pandas",
+        "AWS"
+      ],
+      "named": [
+        "Python",
+        "pandas / NumPy",
+        "AWS"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "degree": "Master’s degree"
+      }
+    },
+    {
+      "id": "gh-7493464",
+      "title": "Engineering - Quant Research Development - GSS - Associate",
+      "level": "Senior",
+      "location": "Bengaluru",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://careers.aqr.com/jobs?gh_jid=7493464&gh_jid=7493464",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "1994c721f4626d96fdd17bc69a597b9741bb1cb29db252cd4b9d90a709deadaf",
+      "competencies": [
+        "python",
+        "kubernetes",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Linux",
+        "Docker",
+        "Python"
+      ],
+      "named": [
+        "Python",
+        "Docker",
+        "Linux"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "degree": "PhD"
+      }
+    },
+    {
+      "id": "gh-8230054",
+      "title": "Engineering - Security Engineer - Associate",
+      "level": "Entry / Fresher",
+      "location": "Bengaluru",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://careers.aqr.com/jobs?gh_jid=8230054&gh_jid=8230054",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "63ae7905748876e051fc7236b2cd2e6c967b19ee6c8204c0785dfc532411ed8a",
+      "competencies": [
+        "python",
+        "aws",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Cybersecurity",
+        "Scalable Logging & Monitoring",
+        "Python"
+      ],
+      "named": [
+        "Python",
+        "AWS",
+        "Splunk",
+        "Security testing",
+        "SIEM"
+      ],
+      "facts": {}
+    }
+  ]
+}

@@ -1,0 +1,519 @@
+{
+  "companyId": "onetrust",
+  "companyName": "OneTrust",
+  "ats": "greenhouse",
+  "slug": "onetrust",
+  "tier": "MNC",
+  "sector": "Privacy & Governance Software",
+  "headquarters": "Atlanta, USA",
+  "website": "https://www.onetrust.com",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 14,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-8171190",
+      "title": "Senior Manager- Backend",
+      "level": "Engineering Manager",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/onetrust/jobs/8171190",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "e5603604fc138fe3afd3ba6f41b8b6056d538dca0569353e7b074de14ed36304",
+      "competencies": [
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Distributed Systems",
+        "Data Structures",
+        "Algorithms",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Distributed systems",
+        "System design",
+        "Data structures and algorithms",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 12
+      }
+    },
+    {
+      "id": "gh-8405036",
+      "title": "Senior Quality Engineer - SDET",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/onetrust/jobs/8405036",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "f317bafd22cc9d735b623071c4215f8c6b48b0fde67bc6571e6f9becaf0996b0",
+      "competencies": [
+        "java",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "Object-Oriented Programming",
+        "Unit Testing",
+        "CI/CD Pipelines",
+        "Jenkins",
+        "Azure",
+        "End-to-End Testing",
+        "Postman",
+        "Scalable Logging & Monitoring",
+        "Redis",
+        "Kubernetes",
+        "Machine Learning",
+        "Docker",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Java",
+        "Redis",
+        "Machine learning",
+        "Azure",
+        "Kubernetes",
+        "Docker",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "Splunk",
+        "Object-oriented programming",
+        "Selenium",
+        "Playwright / Cypress",
+        "Test automation",
+        "API testing",
+        "Unit testing"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-8405018",
+      "title": "Senior Staff Software Engineer",
+      "level": "Staff",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/onetrust/jobs/8405018",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "86e6ab5843b888094533e56ede6b2b0d5f6e2812b370a010f760ebafed83f373",
+      "competencies": [
+        "java",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "Spring Boot"
+      ],
+      "named": [
+        "Java",
+        "Spring Boot",
+        "REST APIs"
+      ],
+      "facts": {
+        "degree": "Master’s degree"
+      }
+    },
+    {
+      "id": "gh-8405016",
+      "title": "Senior Staff Software Engineer",
+      "level": "Staff",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/onetrust/jobs/8405016",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "86e6ab5843b888094533e56ede6b2b0d5f6e2812b370a010f760ebafed83f373",
+      "competencies": [
+        "java",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "Spring Boot"
+      ],
+      "named": [
+        "Java",
+        "Spring Boot",
+        "REST APIs"
+      ],
+      "facts": {
+        "degree": "Master’s degree"
+      }
+    },
+    {
+      "id": "gh-8405034",
+      "title": "Senior Staff Software Engineer",
+      "level": "Staff",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/onetrust/jobs/8405034",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "466d19b26caf852297809f6c183597cc0bceb9b228295a064116d591033b155c",
+      "competencies": [
+        "java",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "Spring Boot"
+      ],
+      "named": [
+        "Java",
+        "Spring Boot",
+        "REST APIs"
+      ],
+      "facts": {
+        "degree": "Master’s degree"
+      }
+    },
+    {
+      "id": "gh-8405048",
+      "title": "Senior Staff Software Engineer",
+      "level": "Staff",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/onetrust/jobs/8405048",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "30feaf08a3d02e7308feb351324c4111d2c598684b8a9aed4b9313c49836c96d",
+      "competencies": [
+        "java",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Java",
+        "Spring Boot",
+        "Microservices"
+      ],
+      "named": [
+        "Java",
+        "Spring Boot",
+        "REST APIs",
+        "Microservices"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8327115",
+      "title": "Senior Staff Software Engineer",
+      "level": "Staff",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/onetrust/jobs/8327115",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "689e503ac72aec2dc9eaaa5532a43e17044b10cd412416930b1b16374851a9f9",
+      "competencies": [
+        "java",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "Spring Boot"
+      ],
+      "named": [
+        "Java",
+        "Spring Boot",
+        "REST APIs"
+      ],
+      "facts": {
+        "degree": "Master’s degree"
+      }
+    },
+    {
+      "id": "gh-8405024",
+      "title": "Senior Staff Software Engineer",
+      "level": "Staff",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/onetrust/jobs/8405024",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "cf06ba03af2673967b2e76e914d8da0f849afa8a8ff484337d9b51b356d26faf",
+      "competencies": [
+        "java",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Distributed Systems",
+        "System Design",
+        "Java",
+        "Spring Boot",
+        "REST APIs",
+        "Microservices",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Java",
+        "Spring Boot",
+        "Generative AI / LLMs",
+        "REST APIs",
+        "Microservices",
+        "Distributed systems",
+        "System design"
+      ],
+      "facts": {
+        "yearsMin": 12,
+        "degree": "Bachelor’s or Master’s degree"
+      }
+    },
+    {
+      "id": "gh-8213320",
+      "title": "Senior Staff Software Engineer- Ai Governance",
+      "level": "Staff",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/onetrust/jobs/8213320",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "8e6411cc5f877ad440549bb5ddc330b0920405239beec856adbbe74a5cad87b0",
+      "competencies": [
+        "java",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Distributed Systems",
+        "System Design",
+        "Java",
+        "Spring Boot",
+        "REST APIs",
+        "Microservices",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Java",
+        "Spring Boot",
+        "Generative AI / LLMs",
+        "REST APIs",
+        "Microservices",
+        "Distributed systems",
+        "System design"
+      ],
+      "facts": {
+        "yearsMin": 12,
+        "degree": "Bachelor’s or Master’s degree"
+      }
+    },
+    {
+      "id": "gh-8067469",
+      "title": "Senior Staff Software Engineer - IAM",
+      "level": "Staff",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/onetrust/jobs/8067469",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "dac7fce689c19484634cd5c016c3c740ee18af6c751780ec0a622030be2e4b11",
+      "competencies": [
+        "java",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "Distributed Systems"
+      ],
+      "named": [
+        "Java",
+        "Distributed systems",
+        "IAM"
+      ],
+      "facts": {
+        "yearsMin": 12,
+        "degree": "Bachelor’s or Master’s degree"
+      }
+    },
+    {
+      "id": "gh-8405052",
+      "title": "Staff SDET Engineer",
+      "level": "Staff",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/onetrust/jobs/8405052",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "eedbcbcd595a85e4de442223e5d7c33a4320dd708e5d2840a3fc0f9158b813f3",
+      "competencies": [
+        "java",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "Object-Oriented Programming",
+        "Unit Testing",
+        "CI/CD Pipelines",
+        "Jenkins",
+        "Azure",
+        "End-to-End Testing",
+        "Postman",
+        "Scalable Logging & Monitoring",
+        "Redis",
+        "Kubernetes",
+        "Machine Learning",
+        "Docker",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Java",
+        "Redis",
+        "Machine learning",
+        "Azure",
+        "Kubernetes",
+        "Docker",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "Splunk",
+        "Object-oriented programming",
+        "Selenium",
+        "Playwright / Cypress",
+        "Test automation",
+        "API testing",
+        "Unit testing"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-8405022",
+      "title": "Staff Software Engineer",
+      "level": "Staff",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/onetrust/jobs/8405022",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "2f28243edf9f6df04e2827a7a2c0f53a75398d33636cfb4dfa8f49b0c2412ec8",
+      "competencies": [
+        "java",
+        "python",
+        "react",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "TypeScript",
+        "Unit Testing",
+        "Azure",
+        "Python",
+        "Java",
+        "Spring Boot",
+        "Site Reliability Engineering",
+        "Object-Oriented Design",
+        "SQL",
+        "Elasticsearch",
+        "Kafka",
+        "Microservices"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "TypeScript",
+        "SQL",
+        "Shell scripting",
+        "HTML / CSS",
+        "Angular",
+        "Spring Boot",
+        "Elasticsearch",
+        "Kafka",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Jenkins",
+        "CI/CD",
+        "Object-oriented programming",
+        "Test automation",
+        "Unit testing",
+        "Agile / Scrum"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "gh-8067454",
+      "title": "Staff Software Engineer- BE",
+      "level": "Staff",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/onetrust/jobs/8067454",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "60c3fad3750776cdf05ef7b13a42bd389dcf353b60d165702b8784936c2d2bed",
+      "competencies": [
+        "aws",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cloud Architecture",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [],
+      "facts": {
+        "yearsMin": 8,
+        "degree": "Bachelor’s or Master’s degree"
+      }
+    },
+    {
+      "id": "gh-8258472",
+      "title": "Staff Solutions Architect",
+      "level": "Staff",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/onetrust/jobs/8258472",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "ecdf55a7e2000edcca684ce8f5f260f309c31388f6072824e343cad406b229e3",
+      "competencies": [
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Generative AI",
+        "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "Generative AI / LLMs"
+      ],
+      "facts": {
+        "yearsMin": 8
+      }
+    }
+  ]
+}

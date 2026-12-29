@@ -28,6 +28,6 @@ describe('My Space tool links carry their context', () => {
     const impact = actionsForGap({ label: 'No measured results', category: 'impact' });
     expect(impact[0].to).toBe('/tools/resume-checker');
     const exp = actionsForGap({ label: '2 years backend', category: 'experience' });
-    expect(exp[0].to).toBe('/tools/career-path');
+    expect(exp[0].to).toBe('/tools/career-path/roles');
   });
 });

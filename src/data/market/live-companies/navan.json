@@ -1,0 +1,108 @@
+{
+  "companyId": "navan",
+  "companyName": "Navan",
+  "ats": "greenhouse",
+  "slug": "tripactions",
+  "tier": "MNC",
+  "sector": "Travel & Expense Software",
+  "headquarters": "Palo Alto, USA",
+  "website": "https://navan.com",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 2,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-8499135",
+      "title": "Senior Software Engineer (Frontend Fullstack)",
+      "level": "Senior",
+      "location": "Bengaluru, IN",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://navan.com/careers/openings?gh_jid=8499135",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "5a417db06e410203ab469c16db3e268e1c70044c1c173ecdedc6ca7da989e2de",
+      "competencies": [
+        "java",
+        "react",
+        "typescript",
+        "aws",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "Spring Boot",
+        "Microservices",
+        "Data Modeling",
+        "SQL",
+        "React",
+        "Angular",
+        "Vue.js",
+        "TypeScript",
+        "State Management",
+        "Distributed Systems",
+        "AWS",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Java",
+        "TypeScript",
+        "SQL",
+        "React",
+        "Angular",
+        "Vue",
+        "Spring Boot",
+        "AWS",
+        "Git",
+        "REST APIs",
+        "Microservices",
+        "Distributed systems"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "yearsMax": 7
+      }
+    },
+    {
+      "id": "gh-8489883",
+      "title": "Staff Software Engineer",
+      "level": "Staff",
+      "location": "Bengaluru, IN",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://navan.com/careers/openings?gh_jid=8489883",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "fc9bfdedcc56fbb4c69510ed74190f83fb77661e0514525257fcf85f5098f32d",
+      "competencies": [
+        "java",
+        "aws",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Java",
+        "Spring Boot",
+        "Distributed Systems",
+        "REST APIs",
+        "AWS",
+        "Root Cause Analysis & Debugging",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Java",
+        "Spring Boot",
+        "AWS",
+        "Microservices",
+        "Distributed systems"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "yearsMax": 10
+      }
+    }
+  ]
+}

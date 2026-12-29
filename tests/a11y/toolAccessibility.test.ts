@@ -8,7 +8,7 @@ describe('R8.1: Candidate Tool Accessibility (a11y) & WCAG AA Verification', () 
   const toolFiles = [
     'src/pages/tools/ResumeChecker.tsx',
     'src/features/suite/briefs/BuildBriefsPage.tsx',
-    'src/features/career-path/CareerPathSimulator.tsx',
+    'src/features/careers/ui.tsx',
     'src/pages/demo/MatchingDemo.tsx',
     'src/components/common/PageNav.tsx',
     'src/components/common/PrivacyDisclaimer.tsx',
@@ -58,9 +58,10 @@ describe('R8.1: Candidate Tool Accessibility (a11y) & WCAG AA Verification', () 
   });
 
   it('guarantees charts provide accessible text descriptions or data tables', () => {
-    const careerPathContent = fs.readFileSync(path.join(rootDir, 'src/features/career-path/CareerPathSimulator.tsx'), 'utf8');
-    // Chart section has data list / table or accessible aria labels
-    expect(careerPathContent.toLowerCase()).toMatch(/aria-label|table|grid/);
+    // The bars on the Career pages are hidden from screen readers and each count is written beside its bar.
+    const bars = fs.readFileSync(path.join(rootDir, 'src/features/careers/ui.tsx'), 'utf8').split('export function SkillBars')[1];
+    expect(bars).toContain('of {num(read)} posts');
+    expect(bars).toContain('aria-hidden="true"');
   });
 
   it('guarantees form inputs and textareas have accessible labels or aria-labels', () => {

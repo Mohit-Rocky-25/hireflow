@@ -371,8 +371,8 @@ function siteUrl(): string {
 
 export const SITEMAP_ROUTES = [
   '/', '/tools', '/tools/resume-checker', '/demo', '/tools/build-briefs', '/tools/build-briefs/method', '/tools/credential-engine',
-  '/tools/career-path', '/tools/career-path/dream-job-roadmap', '/tools/career-path/company-levels',
-  '/tools/career-path/role-ladders', '/tools/career-path/company-ladders', '/tools/career-path/switch-paths',
+  '/tools/career-path', '/tools/career-path/jobs', '/tools/career-path/companies',
+  '/tools/career-path/roles', '/tools/career-path/freshers',
   '/tools/offer-calculator', '/tools/cgpa-calculator', '/methodology', '/privacy', '/terms',
 ];
 

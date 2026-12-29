@@ -1,0 +1,40 @@
+{
+  "companyId": "tenstorrent",
+  "companyName": "Tenstorrent",
+  "ats": "greenhouse",
+  "slug": "tenstorrent",
+  "tier": "MNC",
+  "sector": "AI Chips & Systems",
+  "headquarters": "Santa Clara, USA",
+  "website": "https://tenstorrent.com",
+  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "liveRoleCount": 1,
+  "standalone": true,
+  "status": "verified",
+  "confidence": "high",
+  "roles": [
+    {
+      "id": "gh-5140149007",
+      "title": "Staff Engineer, CPU Core Verification",
+      "level": "Staff",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "unspecified",
+      "department": "RISC V",
+      "sourceUrl": "https://job-boards.greenhouse.io/tenstorrent/jobs/5140149007",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "e9fee9342642e65271a6bb146a93750aa1e7dc777107d2238ba8e197a3ee4a2d",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "C++"
+      ],
+      "named": [
+        "C++",
+        "C"
+      ],
+      "facts": {}
+    }
+  ]
+}
