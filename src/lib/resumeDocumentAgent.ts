@@ -83,6 +83,8 @@ const RESUME_SECTION_PATTERNS = [
 /**
  * Non-resume anti-patterns:
  * Detects homework, assignments, invoices, research papers, raw code, cover letters.
+ * Each counts different signs, not repeats: a Mac administrator writes "Apple" many times and a billing clerk
+ * "invoice", and that is their work, not the kind of document. An essay's "Introduction" is a heading of its own.
  */
 const NON_RESUME_DETECTORS: Array<{
   type: DetectedDocumentType;
@@ -108,7 +110,7 @@ const NON_RESUME_DETECTORS: Array<{
   {
     type: 'research_paper_or_essay',
     label: 'Academic Research Paper / Essay',
-    regex: /\b(?:abstract\s*:|literature\s+review|methodology\s*:|in\s+this\s+paper|doi\s*:|issn\s*:|references\b|bibliography\b|table\s+of\s+contents|thesis\s+submitted|dissertation|introduction\b|conclusion\b)\b/gi,
+    regex: /\b(?:abstract\s*:|literature\s+review|methodology\s*:|in\s+this\s+paper|doi\s*:|issn\s*:|bibliography|table\s+of\s+contents|thesis\s+submitted|dissertation)|^[ \t]*(?:\d+[.)]?[ \t]*)?(?:abstract|introduction|conclusions?|references|works\s+cited)[ \t]*:?[ \t]*$/gim,
     minMatches: 2,
     penalty: 50,
   },
@@ -249,11 +251,11 @@ export function readAndClassifyDocument(text: string, fileName?: string): Docume
   // 6. Anti-Pattern Matching (Detect Non-Resume Documents)
   let detectedAntiPattern: { type: DetectedDocumentType; label: string; count: number } | null = null;
   for (const detector of NON_RESUME_DETECTORS) {
-    const matches = clean.match(detector.regex) || [];
+    const matches = [...new Set((clean.match(detector.regex) || []).map((m) => m.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().replace(/^(tax )?invoice.*/, 'invoice').replace(/^(banana|apple|tomatoe?|cucumber)s?$/, '$1')))];
     if (matches.length >= detector.minMatches) {
       confidenceScore -= detector.penalty;
       detectedAntiPattern = { type: detector.type, label: detector.label, count: matches.length };
-      diagnostics.push(`Detected non-resume pattern: ${detector.label} (${matches.length} matching tokens).`);
+      diagnostics.push(`Detected non-resume pattern: ${detector.label} (${matches.length} different signs).`);
       break;
     }
   }
@@ -296,7 +298,13 @@ export function readAndClassifyDocument(text: string, fileName?: string): Docume
   const ownSections = ['Experience', 'Education', 'Skills'].filter((x) => sectionsFound.includes(x)).length;
   const readsAsResume = ownSections >= 2 && uniqueCareerTokens.size >= 6 && (hasChronologicalDates || contactSignals.hasEmail || actionVerbCount >= 3);
 
-  if (detectedAntiPattern && confidenceScore < 50 && !readsAsResume) {
+  // The same without headings, for text that lost its line breaks: dated work told in a resume's own verbs. Only for
+  // shopping and billing words, because a letter or an essay can also tell of someone's work.
+  const tellsOfDatedWork =
+    (detectedAntiPattern?.type === 'grocery_or_shopping_list' || detectedAntiPattern?.type === 'invoice_or_receipt') &&
+    uniqueCareerTokens.size >= 8 && actionVerbCount >= 4 && hasChronologicalDates;
+
+  if (detectedAntiPattern && confidenceScore < 50 && !readsAsResume && !tellsOfDatedWork) {
     isValidResume = false;
     documentType = detectedAntiPattern.type;
     documentTypeLabel = detectedAntiPattern.label;
