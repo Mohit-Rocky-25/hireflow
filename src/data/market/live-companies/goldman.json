@@ -7,7 +7,7 @@
   "sector": "Finance",
   "headquarters": "New York, NY",
   "website": "",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
   "liveRoleCount": 3,
   "status": "verified",
   "confidence": "high",
@@ -35,7 +35,6 @@
       "requiredSkills": [
         "Site Reliability Engineering",
         "System Design",
-        "Feature Engineering",
         "Java",
         "Python",
         "Express.js",
@@ -52,6 +51,21 @@
         "Big Data Technologies",
         "AWS",
         "Azure"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "HTML / CSS",
+        "Hadoop",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Linux",
+        "Prometheus",
+        "Grafana",
+        "System design",
+        "Data structures and algorithms",
+        "Test automation"
       ],
       "facts": {
         "yearsMin": 3,
@@ -82,7 +96,6 @@
       "requiredSkills": [
         "Site Reliability Engineering",
         "System Design",
-        "Feature Engineering",
         "Java",
         "Python",
         "Express.js",
@@ -94,7 +107,8 @@
         "Grafana",
         "Elasticsearch",
         "Docker",
-        "Kubernetes"
+        "Kubernetes",
+        "Networking Protocols"
       ],
       "preferredSkills": [
         "Big Data Technologies",
@@ -103,6 +117,27 @@
         "GCP",
         "Terraform",
         "Ansible"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "HTML / CSS",
+        "Hadoop",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "Ansible",
+        "Linux",
+        "Prometheus",
+        "Grafana",
+        "Distributed systems",
+        "System design",
+        "Data structures and algorithms",
+        "Networking",
+        "Test automation"
       ],
       "facts": {}
     },
@@ -139,6 +174,16 @@
         "Redux",
         "Unit Testing",
         "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "HTML / CSS",
+        "React",
+        "Spring Boot",
+        "ETL / data pipelines",
+        "Generative AI / LLMs"
       ],
       "facts": {
         "yearsMin": 8

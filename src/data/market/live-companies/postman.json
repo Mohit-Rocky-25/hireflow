@@ -7,7 +7,7 @@
   "sector": "Developer Tools",
   "headquarters": "San Francisco (India: Bangalore)",
   "website": "",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
   "liveRoleCount": 12,
   "status": "verified",
   "confidence": "high",
@@ -57,46 +57,6 @@
       ],
       "facts": {
         "yearsMin": 10,
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-postman-JR1000017",
-      "title": "Senior Engineer, Search",
-      "level": "Senior",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://postman.wd108.myworkdayjobs.com/careers/job/Bangalore-India/Senior-Engineer--Search_JR1000017",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "451f073a648a0b91fe0211b8176e09135e536312ab5f871bc78c8e30f5c0f0fe",
-      "competencies": [
-        "java",
-        "python",
-        "typescript",
-        "ml",
-        "databases",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Postman",
-        "ETL Pipelines",
-        "Machine Learning",
-        "JavaScript",
-        "Python",
-        "Java",
-        "Elasticsearch",
-        "Kafka",
-        "Apache Spark",
-        "Big Data Technologies",
-        "Natural Language Processing",
-        "Algorithms",
-        "Operating Systems",
-        "Object-Oriented Design",
-        "Technical Leadership & Mentorship"
-      ],
-      "facts": {
-        "yearsMin": 6,
         "employment": "Full time"
       }
     },
@@ -169,47 +129,6 @@
         "Azure",
         "Docker",
         "Kubernetes"
-      ],
-      "facts": {
-        "yearsMin": 5,
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-postman-JR1000041",
-      "title": "Senior Engineer, IAM",
-      "level": "Senior",
-      "location": "Hyderabad, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://postman.wd108.myworkdayjobs.com/careers/job/Hyderabad-India/Senior-Engineer--IAM_JR1000041",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "5c4e3599a6f0c13fbd1a1b19ccd9180352d578812f410722924e757af387fd0c",
-      "competencies": [
-        "java",
-        "python",
-        "golang",
-        "nodejs",
-        "aws",
-        "devops",
-        "security",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "AWS",
-        "Postman",
-        "OAuth2 & JWT",
-        "System Design",
-        "Prometheus",
-        "Distributed Systems",
-        "Data Modeling",
-        "Node.js",
-        "Java",
-        "Python",
-        "Go",
-        "Ruby",
-        "Microservices",
-        "Technical Leadership & Mentorship"
       ],
       "facts": {
         "yearsMin": 5,
@@ -375,6 +294,107 @@
       }
     },
     {
+      "id": "wd-postman-JR1000017",
+      "title": "Senior Engineer, Search",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://postman.wd108.myworkdayjobs.com/careers/job/Bangalore-India/Senior-Engineer--Search_JR1000017",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "451f073a648a0b91fe0211b8176e09135e536312ab5f871bc78c8e30f5c0f0fe",
+      "competencies": [
+        "java",
+        "python",
+        "typescript",
+        "ml",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Postman",
+        "ETL Pipelines",
+        "Machine Learning",
+        "JavaScript",
+        "Python",
+        "Java",
+        "Elasticsearch",
+        "Kafka",
+        "Apache Spark",
+        "Big Data Technologies",
+        "Natural Language Processing",
+        "Algorithms",
+        "Operating Systems",
+        "Object-Oriented Design",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "Elasticsearch",
+        "Kafka",
+        "Spark",
+        "ETL / data pipelines",
+        "Machine learning",
+        "NLP",
+        "Data structures and algorithms",
+        "Operating systems",
+        "API testing"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-postman-JR1000041",
+      "title": "Senior Engineer, IAM",
+      "level": "Senior",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://postman.wd108.myworkdayjobs.com/careers/job/Hyderabad-India/Senior-Engineer--IAM_JR1000041",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "5c4e3599a6f0c13fbd1a1b19ccd9180352d578812f410722924e757af387fd0c",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "nodejs",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Postman",
+        "System Design",
+        "Distributed Systems",
+        "Data Modeling",
+        "Node.js",
+        "Java",
+        "Python",
+        "Go",
+        "Ruby",
+        "Microservices",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Go",
+        "Ruby",
+        "Node.js",
+        "Microservices",
+        "Distributed systems",
+        "System design",
+        "API testing",
+        "IAM"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "employment": "Full time"
+      }
+    },
+    {
       "id": "wd-postman-JR1000054",
       "title": "Senior Engineer - AI",
       "level": "Senior",
@@ -391,6 +411,10 @@
         "Postman",
         "ETL Pipelines",
         "Statistical Analysis & A/B Testing"
+      ],
+      "named": [
+        "ETL / data pipelines",
+        "API testing"
       ],
       "facts": {
         "yearsMin": 5,
@@ -433,6 +457,19 @@
       ],
       "preferredSkills": [
         "Site Reliability Engineering"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Go",
+        "Node.js",
+        "Elasticsearch",
+        "Prometheus",
+        "Grafana",
+        "Datadog",
+        "Splunk",
+        "Distributed systems",
+        "API testing"
       ],
       "facts": {
         "yearsMin": 10,

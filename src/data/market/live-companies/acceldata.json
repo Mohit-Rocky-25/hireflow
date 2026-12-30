@@ -7,7 +7,7 @@
   "sector": "Data Observability",
   "headquarters": "Campbell, USA",
   "website": "https://www.acceldata.io",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
   "liveRoleCount": 12,
   "standalone": true,
   "status": "verified",
@@ -28,14 +28,11 @@
         "java",
         "python",
         "kubernetes",
-        "devops",
         "databases",
         "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Prometheus",
-        "Natural Language Processing",
         "Distributed Systems",
         "Big Data Technologies",
         "Apache Spark",
@@ -48,10 +45,28 @@
         "High Availability & Fault Tolerance",
         "System Design",
         "Python",
-        "Memory Profiling & Optimization"
+        "Memory Profiling & Optimization",
+        "Concurrency & Multithreading",
+        "Git"
       ],
       "preferredSkills": [
         "Release Management"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Scala",
+        "Kafka",
+        "Spark",
+        "Generative AI / LLMs",
+        "Kubernetes",
+        "Docker",
+        "Git",
+        "Linux",
+        "Distributed systems",
+        "System design",
+        "Operating systems",
+        "Jira"
       ],
       "facts": {
         "yearsMin": 12,
@@ -81,11 +96,9 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "Prometheus",
         "ETL Pipelines",
         "Generative AI",
         "Vector Search & Embeddings",
-        "Natural Language Processing",
         "System Design",
         "Python",
         "Java",
@@ -95,14 +108,32 @@
         "Distributed Systems",
         "LangChain",
         "SQL",
-        "Data Structures"
+        "Data Structures",
+        "Algorithms"
       ],
       "preferredSkills": [
         "Kafka",
         "Docker",
         "Kubernetes",
-        "CI/CD Pipelines",
-        "Feature Engineering"
+        "CI/CD Pipelines"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Go",
+        "SQL",
+        "Kafka",
+        "Spark",
+        "ETL / data pipelines",
+        "Generative AI / LLMs",
+        "Kubernetes",
+        "Docker",
+        "CI/CD",
+        "REST APIs",
+        "Microservices",
+        "Distributed systems",
+        "System design",
+        "Data structures and algorithms"
       ],
       "facts": {}
     },
@@ -124,21 +155,27 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "Prometheus",
         "ETL Pipelines",
         "AWS",
         "Azure",
         "GCP",
         "CI/CD Pipelines",
         "Kubernetes",
-        "Grafana",
         "EKS",
-        "Docker",
         "Helm",
         "Ansible",
         "Continuous Delivery",
-        "Linux",
-        "Feature Engineering"
+        "Linux"
+      ],
+      "named": [
+        "ETL / data pipelines",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Ansible",
+        "CI/CD",
+        "Linux"
       ],
       "facts": {
         "yearsMin": 4
@@ -159,12 +196,10 @@
         "java",
         "react",
         "typescript",
-        "devops",
         "kotlin",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Prometheus",
         "ETL Pipelines",
         "Angular",
         "React",
@@ -178,7 +213,19 @@
         "JavaScript",
         "State Management",
         "Microservices",
-        "Feature Engineering"
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Java",
+        "JavaScript",
+        "TypeScript",
+        "Kotlin",
+        "HTML / CSS",
+        "React",
+        "Angular",
+        "ETL / data pipelines",
+        "REST APIs",
+        "Microservices"
       ],
       "facts": {
         "employment": "Full-Time"
@@ -205,7 +252,6 @@
       ],
       "requiredSkills": [
         "Kafka",
-        "Prometheus",
         "ETL Pipelines",
         "Microservices",
         "Distributed Systems",
@@ -218,7 +264,26 @@
         "Python",
         "Integration Testing",
         "Postman",
-        "Cassandra"
+        "Cassandra",
+        "Git"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "MongoDB",
+        "Cassandra",
+        "Kafka",
+        "Spark",
+        "ETL / data pipelines",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "REST APIs",
+        "Microservices",
+        "Distributed systems",
+        "Test automation",
+        "API testing",
+        "Unit testing"
       ],
       "facts": {
         "employment": "Full-Time"
@@ -238,15 +303,12 @@
       "competencies": [
         "java",
         "databases",
-        "devops",
         "kotlin",
         "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Prometheus",
         "ETL Pipelines",
-        "Feature Engineering",
         "Java",
         "Kotlin",
         "Data Structures",
@@ -260,6 +322,18 @@
       "preferredSkills": [
         "Kafka",
         "Data Governance & Quality"
+      ],
+      "named": [
+        "Java",
+        "Kotlin",
+        "Scala",
+        "SQL",
+        "Elasticsearch",
+        "Kafka",
+        "Spark",
+        "ETL / data pipelines",
+        "Distributed systems",
+        "Data structures and algorithms"
       ],
       "facts": {
         "yearsMin": 4,
@@ -282,14 +356,11 @@
         "java",
         "python",
         "kubernetes",
-        "devops",
         "databases",
         "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Prometheus",
-        "Natural Language Processing",
         "Distributed Systems",
         "Big Data Technologies",
         "Apache Spark",
@@ -302,7 +373,28 @@
         "Java",
         "Python",
         "Data Structures",
-        "Algorithms"
+        "Algorithms",
+        "Object-Oriented Programming",
+        "Object-Oriented Design"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Scala",
+        "Shell scripting",
+        "Kafka",
+        "Spark",
+        "Hadoop",
+        "Generative AI / LLMs",
+        "Kubernetes",
+        "Docker",
+        "Git",
+        "Linux",
+        "Distributed systems",
+        "Data structures and algorithms",
+        "Object-oriented programming",
+        "Operating systems",
+        "Unit testing"
       ],
       "facts": {
         "yearsMin": 5,
@@ -325,14 +417,11 @@
         "java",
         "python",
         "kubernetes",
-        "devops",
         "databases",
         "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Prometheus",
-        "Natural Language Processing",
         "Distributed Systems",
         "Big Data Technologies",
         "Apache Spark",
@@ -345,7 +434,27 @@
         "Java",
         "Python",
         "Data Structures",
-        "Algorithms"
+        "Algorithms",
+        "Object-Oriented Programming",
+        "Object-Oriented Design"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Scala",
+        "Shell scripting",
+        "Kafka",
+        "Spark",
+        "Generative AI / LLMs",
+        "Kubernetes",
+        "Docker",
+        "Git",
+        "Linux",
+        "Distributed systems",
+        "Data structures and algorithms",
+        "Object-oriented programming",
+        "Operating systems",
+        "Unit testing"
       ],
       "facts": {
         "yearsMin": 1,
@@ -372,7 +481,6 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "Prometheus",
         "ETL Pipelines",
         "Distributed Systems",
         "Java",
@@ -386,7 +494,23 @@
         "CI/CD Pipelines",
         "Clean Architecture",
         "Apache Spark",
-        "Big Data Technologies"
+        "Big Data Technologies",
+        "Cassandra"
+      ],
+      "named": [
+        "Java",
+        "MongoDB",
+        "Cassandra",
+        "DynamoDB",
+        "Spark",
+        "Snowflake",
+        "Databricks",
+        "ETL / data pipelines",
+        "CI/CD",
+        "Microservices",
+        "Distributed systems",
+        "System design",
+        "Data structures and algorithms"
       ],
       "facts": {
         "employment": "Full-Time"
@@ -407,11 +531,9 @@
         "golang",
         "aws",
         "kubernetes",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Prometheus",
         "ETL Pipelines",
         "Shell Scripting",
         "Linux",
@@ -423,8 +545,18 @@
         "Kubernetes"
       ],
       "preferredSkills": [
-        "Big Data Technologies",
-        "Feature Engineering"
+        "Big Data Technologies"
+      ],
+      "named": [
+        "Go",
+        "Hadoop",
+        "ETL / data pipelines",
+        "AWS",
+        "Kubernetes",
+        "Docker",
+        "Linux",
+        "REST APIs",
+        "Data structures and algorithms"
       ],
       "facts": {
         "yearsMin": 9,
@@ -446,7 +578,6 @@
       "competencies": [
         "aws",
         "kubernetes",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
@@ -455,8 +586,15 @@
         "GCP",
         "Kubernetes",
         "Docker",
-        "Linux",
-        "Prometheus"
+        "Linux"
+      ],
+      "named": [
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Linux"
       ],
       "facts": {
         "yearsMin": 10,
@@ -477,12 +615,10 @@
       "competencies": [
         "java",
         "databases",
-        "devops",
         "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Prometheus",
         "ETL Pipelines",
         "Distributed Systems",
         "Java",
@@ -496,7 +632,21 @@
         "Apache Spark",
         "Snowflake",
         "Big Data Technologies",
-        "Feature Engineering"
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Java",
+        "MongoDB",
+        "Cassandra",
+        "DynamoDB",
+        "Kafka",
+        "Spark",
+        "Snowflake",
+        "Databricks",
+        "ETL / data pipelines",
+        "Microservices",
+        "Distributed systems",
+        "System design"
       ],
       "facts": {
         "employment": "Full-Time"

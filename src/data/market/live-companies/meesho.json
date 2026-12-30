@@ -7,7 +7,7 @@
   "sector": "E-Commerce & Social Commerce",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://www.meesho.com",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
   "liveRoleCount": 13,
   "status": "verified",
   "confidence": "high",
@@ -29,11 +29,16 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "Feature Engineering",
         "MLOps",
         "SQL",
         "Big Data Technologies",
         "Python"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Spark",
+        "Statistics"
       ],
       "facts": {
         "yearsMin": 8,
@@ -53,13 +58,13 @@
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "contentHash": "64ef98bbf12205e29c7ca733a27e53b8d1e0b344a36fc0020efd4315fa8205ec",
       "competencies": [
-        "devops",
-        "systemdesign"
+        "systemdesign",
+        "dsa"
       ],
       "requiredSkills": [
-        "Grafana",
         "Cross-Functional Collaboration"
       ],
+      "named": [],
       "facts": {
         "yearsMin": 6,
         "yearsMax": 10,
@@ -96,6 +101,16 @@
         "Apache Spark",
         "Big Data Technologies"
       ],
+      "named": [
+        "Python",
+        "R",
+        "SQL",
+        "Spark",
+        "Hadoop",
+        "Machine learning",
+        "Statistics",
+        "Data structures and algorithms"
+      ],
       "facts": {
         "yearsMin": 4,
         "yearsMax": 7,
@@ -128,12 +143,24 @@
         "Apache Spark",
         "Object-Oriented Design",
         "Git",
-        "Deep Learning",
-        "Computer Science Fundamentals"
+        "Deep Learning"
       ],
       "preferredSkills": [
         "C++",
         "Java"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "C++",
+        "SQL",
+        "Spark",
+        "Machine learning",
+        "Deep learning",
+        "Statistics",
+        "Google Cloud",
+        "Git",
+        "Object-oriented programming"
       ],
       "facts": {
         "yearsMin": 5,
@@ -157,14 +184,12 @@
         "python",
         "ml",
         "databases",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
         "Machine Learning",
         "System Design",
         "Statistical Analysis & A/B Testing",
-        "Prometheus",
         "Algorithms",
         "Python",
         "SQL",
@@ -172,6 +197,14 @@
         "Apache Spark",
         "Computer Science Fundamentals",
         "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Spark",
+        "Machine learning",
+        "Statistics",
+        "Data structures and algorithms"
       ],
       "facts": {
         "yearsMin": 10,
@@ -211,13 +244,27 @@
         "GCP",
         "System Design",
         "AWS",
-        "Root Cause Analysis & Debugging",
-        "Computer Science Fundamentals"
+        "Root Cause Analysis & Debugging"
       ],
       "preferredSkills": [
         "ETL Pipelines",
         "Distributed Systems",
         "Python"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Go",
+        "SQL",
+        "MySQL",
+        "Redis",
+        "Kafka",
+        "Spark",
+        "ETL / data pipelines",
+        "AWS",
+        "Google Cloud",
+        "Microservices",
+        "Distributed systems"
       ],
       "facts": {
         "yearsMin": 7,
@@ -249,8 +296,6 @@
       "requiredSkills": [
         "System Design",
         "Site Reliability Engineering",
-        "Feature Engineering",
-        "Prometheus",
         "Java",
         "Python",
         "MySQL",
@@ -269,6 +314,24 @@
         "CI/CD Pipelines",
         "ETL Pipelines",
         "Kafka"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "SQL",
+        "PostgreSQL",
+        "MySQL",
+        "MongoDB",
+        "Redis",
+        "Kafka",
+        "ETL / data pipelines",
+        "AWS",
+        "Google Cloud",
+        "Kubernetes",
+        "Terraform",
+        "CI/CD",
+        "Distributed systems",
+        "System design"
       ],
       "facts": {
         "yearsMin": 8,
@@ -298,6 +361,15 @@
         "TensorFlow",
         "Python",
         "Big Data Technologies"
+      ],
+      "named": [
+        "Python",
+        "Spark",
+        "Machine learning",
+        "PyTorch",
+        "TensorFlow",
+        "Statistics",
+        "Data structures and algorithms"
       ],
       "facts": {
         "yearsMin": 6,
@@ -333,11 +405,25 @@
         "Cybersecurity",
         "OAuth2 & JWT",
         "Terraform",
-        "Grafana",
         "Site Reliability Engineering",
         "Azure",
         "Python",
         "Linux"
+      ],
+      "named": [
+        "Python",
+        "Go",
+        "Spark",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Terraform",
+        "CI/CD",
+        "Linux",
+        "SIEM",
+        "IAM"
       ],
       "facts": {
         "degree": "Bachelor’s or Master’s degree",
@@ -387,6 +473,22 @@
       "preferredSkills": [
         "OAuth2 & JWT"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "React",
+        "Node.js",
+        "Android",
+        "iOS",
+        "Spark",
+        "AWS",
+        "Google Cloud",
+        "Docker",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "Security testing"
+      ],
       "facts": {
         "yearsMin": 7,
         "degree": "Bachelor’s degree",
@@ -410,6 +512,9 @@
       ],
       "requiredSkills": [
         "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "Spark"
       ],
       "facts": {
         "employment": "Full Time Employee"
@@ -446,12 +551,12 @@
         "Big Data Technologies",
         "Kafka",
         "Machine Learning",
-        "Prometheus",
         "System Design",
         "Java",
         "Python",
         "SQL",
-        "Data Lake Architecture"
+        "Data Lake Architecture",
+        "Airflow"
       ],
       "preferredSkills": [
         "Data Modeling",
@@ -459,6 +564,28 @@
         "Elasticsearch",
         "Redis",
         "MySQL"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Scala",
+        "SQL",
+        "Spring Boot",
+        "MySQL",
+        "Redis",
+        "Elasticsearch",
+        "Kafka",
+        "Spark",
+        "Airflow",
+        "dbt",
+        "ETL / data pipelines",
+        "Tableau",
+        "Power BI",
+        "Machine learning",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "Microservices"
       ],
       "facts": {
         "yearsMin": 5,
@@ -497,6 +624,16 @@
         "Kubernetes",
         "EKS",
         "GCP"
+      ],
+      "named": [
+        "Python",
+        "Go",
+        "Spark",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "Ansible",
+        "Linux"
       ],
       "facts": {
         "degree": "Bachelor’s or Master’s degree",

@@ -7,7 +7,7 @@
   "sector": "Sales Enablement SaaS",
   "headquarters": "San Francisco, USA",
   "website": "https://www.mindtickle.com",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
   "liveRoleCount": 4,
   "standalone": true,
   "status": "verified",
@@ -28,14 +28,11 @@
         "python",
         "ml",
         "databases",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
         "Generative AI",
-        "Natural Language Processing",
         "SQL",
-        "Grafana",
         "ETL Pipelines",
         "Python",
         "FastAPI",
@@ -46,6 +43,19 @@
       ],
       "preferredSkills": [
         "Airflow",
+        "Jira"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Django / Flask / FastAPI",
+        "Airflow",
+        "Snowflake",
+        "BigQuery",
+        "ETL / data pipelines",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Salesforce",
         "Jira"
       ],
       "facts": {
@@ -79,6 +89,12 @@
         "CSS3",
         "Web Accessibility"
       ],
+      "named": [
+        "TypeScript",
+        "HTML / CSS",
+        "React",
+        "Figma"
+      ],
       "facts": {
         "employment": "Full-Time"
       }
@@ -102,16 +118,20 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "Grafana",
         "Python",
         "GCP",
-        "OAuth2 & JWT",
-        "AWS"
+        "OAuth2 & JWT"
       ],
       "preferredSkills": [
-        "Terraform",
         "Git",
         "CI/CD Pipelines"
+      ],
+      "named": [
+        "Python",
+        "Google Cloud",
+        "CI/CD",
+        "Git",
+        "IAM"
       ],
       "facts": {
         "employment": "Full-Time"
@@ -139,6 +159,11 @@
         "Azure",
         "Operating Systems",
         "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Shell scripting",
+        "Azure",
+        "Operating systems"
       ],
       "facts": {
         "employment": "Full-Time"

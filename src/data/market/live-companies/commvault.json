@@ -7,48 +7,12 @@
   "sector": "Data Protection",
   "headquarters": "Tinton Falls, USA",
   "website": "https://www.commvault.com",
-  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
-  "liveRoleCount": 3,
+  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "liveRoleCount": 2,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
   "roles": [
-    {
-      "id": "gh-5391562008",
-      "title": "Gainsight Engineer",
-      "level": "Entry / Fresher",
-      "location": "Bangalore, India; Hyderbad, India",
-      "workplaceType": "unspecified",
-      "department": "Business Technology - IT Business Apps",
-      "sourceUrl": "https://job-boards.greenhouse.io/commvault/jobs/5391562008",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "2b45055c42e6556e7353a79e8f7f21c3fd13b39feb3ef4836ad757d61579bcf5",
-      "competencies": [
-        "aws",
-        "ml",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "SQL",
-        "Azure"
-      ],
-      "preferredSkills": [
-        "Machine Learning",
-        "Git"
-      ],
-      "named": [
-        "SQL",
-        "Machine learning",
-        "Azure",
-        "Git",
-        "Salesforce"
-      ],
-      "facts": {
-        "yearsMin": 1,
-        "yearsMax": 3
-      }
-    },
     {
       "id": "gh-5444436008",
       "title": "Principal Data Analytics Engineer",

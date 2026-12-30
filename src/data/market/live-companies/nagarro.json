@@ -7,8 +7,8 @@
   "sector": "IT Services",
   "headquarters": "Munich, Germany",
   "website": "https://www.nagarro.com",
-  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
-  "liveRoleCount": 31,
+  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "liveRoleCount": 29,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -59,56 +59,6 @@
         "Git",
         "Prometheus",
         "Grafana"
-      ],
-      "facts": {
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000168856999",
-      "title": "Staff Engineer (Cloud Engineer - GCP)",
-      "level": "Staff",
-      "location": "Pune, India",
-      "workplaceType": "unspecified",
-      "department": "Engineering",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Nagarro1/744000168856999",
-      "firstSeen": "2026-12-25T06:06:43.113Z",
-      "contentHash": "963aabaeb2b7d2b589ec588aaf95638c8d80fd225c012144ac47499c55ef61f9",
-      "competencies": [
-        "python",
-        "aws",
-        "kubernetes",
-        "databases",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "GCP",
-        "Terraform",
-        "Kubernetes",
-        "Load Balancing",
-        "Networking Protocols",
-        "Python",
-        "Shell Scripting",
-        "Linux",
-        "AWS",
-        "High Availability & Fault Tolerance",
-        "System Design",
-        "Helm",
-        "SQL",
-        "RabbitMQ",
-        "Root Cause Analysis & Debugging"
-      ],
-      "named": [
-        "Python",
-        "SQL",
-        "Shell scripting",
-        "AWS",
-        "Google Cloud",
-        "Kubernetes",
-        "Terraform",
-        "Linux",
-        "IAM"
       ],
       "facts": {
         "employment": "Full-time"
@@ -192,34 +142,6 @@
         "Unit testing"
       ],
       "facts": {
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000168856239",
-      "title": "Staff Engineer (Data Analyst)",
-      "level": "Staff",
-      "location": "Pune, India",
-      "workplaceType": "unspecified",
-      "department": "Engineering",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Nagarro1/744000168856239",
-      "firstSeen": "2026-12-24T06:10:43.788Z",
-      "contentHash": "011b93ff8f77d5ac7e4b9d971f4c658eadd0ca689d57878f0c2773cedce72b41",
-      "competencies": [
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "SQL",
-        "Cross-Functional Collaboration"
-      ],
-      "named": [
-        "SQL",
-        "Tableau",
-        "Power BI"
-      ],
-      "facts": {
-        "yearsMin": 5,
         "employment": "Full-time"
       }
     },

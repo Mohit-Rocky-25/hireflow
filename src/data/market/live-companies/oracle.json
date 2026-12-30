@@ -7,7 +7,7 @@
   "sector": "Technology",
   "headquarters": "Austin, TX",
   "website": "https://oracle.com/careers",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
   "liveRoleCount": 20,
   "status": "verified",
   "confidence": "high",
@@ -42,6 +42,12 @@
         "JavaScript",
         "HTML5"
       ],
+      "named": [
+        "Java",
+        "JavaScript",
+        "SQL",
+        "HTML / CSS"
+      ],
       "facts": {}
     },
     {
@@ -57,22 +63,25 @@
       "competencies": [
         "python",
         "databases",
-        "devops",
         "security",
         "systemdesign"
       ],
       "requiredSkills": [
         "Cybersecurity",
-        "Ansible",
-        "Linux",
-        "OAuth2 & JWT",
-        "Computer Science Fundamentals"
+        "Linux"
       ],
       "preferredSkills": [
         "Python",
         "SQL",
         "Security Compliance",
         "High Availability & Fault Tolerance"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Shell scripting",
+        "Linux",
+        "SIEM"
       ],
       "facts": {
         "yearsMin": 1,
@@ -92,22 +101,25 @@
       "competencies": [
         "python",
         "databases",
-        "devops",
         "security",
         "systemdesign"
       ],
       "requiredSkills": [
         "Cybersecurity",
-        "Ansible",
-        "Linux",
-        "OAuth2 & JWT",
-        "Computer Science Fundamentals"
+        "Linux"
       ],
       "preferredSkills": [
         "Python",
         "SQL",
         "Security Compliance",
         "High Availability & Fault Tolerance"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Shell scripting",
+        "Linux",
+        "SIEM"
       ],
       "facts": {
         "yearsMin": 1,
@@ -126,7 +138,6 @@
       "contentHash": "2bd29b16f09d8954b6f1970225a34b874d9961813fce7d460a087c90809237ea",
       "competencies": [
         "python",
-        "aws",
         "ml",
         "databases",
         "devops",
@@ -142,13 +153,30 @@
         "Site Reliability Engineering",
         "System Design",
         "Object-Oriented Design",
-        "AWS",
-        "Feature Engineering",
-        "Prometheus",
         "Grafana",
         "Terraform",
         "Shell Scripting",
-        "CI/CD Pipelines"
+        "CI/CD Pipelines",
+        "Jenkins",
+        "Ansible",
+        "Git"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Shell scripting",
+        "Oracle Database",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Terraform",
+        "Ansible",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "Linux",
+        "Grafana",
+        "Distributed systems",
+        "IAM"
       ],
       "facts": {
         "yearsMin": 5,
@@ -180,6 +208,12 @@
         "Technical Leadership & Mentorship",
         "Cross-Functional Collaboration"
       ],
+      "named": [
+        "Python",
+        "HTML / CSS",
+        "Machine learning",
+        "Generative AI / LLMs"
+      ],
       "facts": {
         "degree": "Bachelor’s degree"
       }
@@ -196,25 +230,27 @@
       "contentHash": "105d01700811b62df948a1b834f77cbbdd23fa0737e6d17c0264f06eb21a1505",
       "competencies": [
         "ml",
-        "devops",
         "security",
         "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
         "Cybersecurity",
-        "Grafana",
         "Generative AI",
-        "Natural Language Processing",
         "Machine Learning",
         "Distributed Systems",
         "ETL Pipelines",
         "System Design",
-        "Feature Engineering",
         "State Management",
         "High Availability & Fault Tolerance",
-        "Terraform",
         "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "ETL / data pipelines",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Distributed systems",
+        "System design"
       ],
       "facts": {}
     },
@@ -236,7 +272,6 @@
         "ml",
         "databases",
         "devops",
-        "security",
         "systemdesign"
       ],
       "requiredSkills": [
@@ -251,15 +286,34 @@
         "C++",
         "C#",
         "Data Encryption & SSL/TLS",
-        "OAuth2 & JWT",
         "Operating Systems",
         ".NET",
-        "CI/CD Pipelines"
+        "CI/CD Pipelines",
+        "Git"
       ],
       "preferredSkills": [
         "Machine Learning",
+        "REST APIs"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "C++",
+        "C#",
+        "C",
+        "SQL",
+        "Shell scripting",
+        "Node.js",
+        ".NET",
+        "Oracle Database",
+        "Machine learning",
+        "CI/CD",
+        "Git",
+        "Linux",
         "REST APIs",
-        "Prometheus"
+        "Operating systems",
+        "Test automation"
       ],
       "facts": {}
     },
@@ -297,6 +351,21 @@
         "Root Cause Analysis & Debugging",
         "Technical Leadership & Mentorship"
       ],
+      "named": [
+        "Java",
+        "C#",
+        "SQL",
+        ".NET",
+        "PostgreSQL",
+        "Terraform",
+        "Linux",
+        "REST APIs",
+        "Distributed systems",
+        "Data structures and algorithms",
+        "Networking",
+        "Operating systems",
+        "Test automation"
+      ],
       "facts": {
         "yearsMin": 5
       }
@@ -312,7 +381,6 @@
       "firstSeen": "2026-12-22T11:32:29.820Z",
       "contentHash": "61a38f95e2c04af8ef0b48d9038397ba2283dc593edf46a996c1a06e93007ab5",
       "competencies": [
-        "devops",
         "concurrency",
         "systemdesign"
       ],
@@ -320,12 +388,14 @@
         "ETL Pipelines",
         "System Design",
         "High Availability & Fault Tolerance",
-        "Grafana",
-        "Terraform",
         "Distributed Systems",
-        "Feature Engineering",
         "State Management",
         "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "ETL / data pipelines",
+        "Distributed systems",
+        "System design"
       ],
       "facts": {}
     },
@@ -343,19 +413,25 @@
         "python",
         "ml",
         "databases",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Grafana",
         "SQL",
-        "Computer Science Fundamentals",
         "Cross-Functional Collaboration"
       ],
       "preferredSkills": [
         "Python",
         "Machine Learning",
         "Generative AI"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Tableau",
+        "Power BI",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Statistics"
       ],
       "facts": {
         "yearsMin": 4
@@ -372,7 +448,6 @@
       "firstSeen": "2026-12-22T11:32:29.820Z",
       "contentHash": "a207494d76f2975a72a776bb41bb24a620d4cb7db48dabec1319e89748970ae6",
       "competencies": [
-        "devops",
         "concurrency",
         "systemdesign"
       ],
@@ -380,11 +455,12 @@
         "Distributed Systems",
         "System Design",
         "High Availability & Fault Tolerance",
-        "Grafana",
-        "Terraform",
-        "Feature Engineering",
         "State Management",
         "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Distributed systems",
+        "System design"
       ],
       "facts": {}
     },
@@ -399,7 +475,6 @@
       "firstSeen": "2026-12-22T11:32:29.820Z",
       "contentHash": "a207494d76f2975a72a776bb41bb24a620d4cb7db48dabec1319e89748970ae6",
       "competencies": [
-        "devops",
         "concurrency",
         "systemdesign"
       ],
@@ -407,11 +482,12 @@
         "Distributed Systems",
         "System Design",
         "High Availability & Fault Tolerance",
-        "Grafana",
-        "Terraform",
-        "Feature Engineering",
         "State Management",
         "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Distributed systems",
+        "System design"
       ],
       "facts": {}
     },
@@ -426,7 +502,6 @@
       "firstSeen": "2026-12-22T11:32:29.820Z",
       "contentHash": "a207494d76f2975a72a776bb41bb24a620d4cb7db48dabec1319e89748970ae6",
       "competencies": [
-        "devops",
         "concurrency",
         "systemdesign"
       ],
@@ -434,11 +509,207 @@
         "Distributed Systems",
         "System Design",
         "High Availability & Fault Tolerance",
-        "Grafana",
-        "Terraform",
-        "Feature Engineering",
         "State Management",
         "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Distributed systems",
+        "System design"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "orc-eeho-338541",
+      "title": "Senior Core Infrastructure Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Product and Research",
+      "sourceUrl": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/338541",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "58b4fbb308771b920796adc841ba3db4391c8b0f7ad7942b85e86158f4c032cf",
+      "competencies": [
+        "java",
+        "python",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "REST APIs",
+        "Distributed Systems",
+        "System Design",
+        "Java",
+        "Python",
+        "C++",
+        "Performance & Load Testing",
+        "Site Reliability Engineering",
+        "Root Cause Analysis & Debugging",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "C++",
+        "REST APIs",
+        "Distributed systems"
+      ],
+      "facts": {}
+    },
+    {
+      "id": "orc-eeho-347751",
+      "title": "Principal Systems Software Engineer",
+      "level": "Principal",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Product and Research",
+      "sourceUrl": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/347751",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "d7b5707dd600d73e1da093b4f063ca6b801eba5d93c8ad9c927692b33c36e81d",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "C++",
+        "Linux",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "C++",
+        "C",
+        "Embedded C / firmware",
+        "Linux",
+        "Operating systems",
+        "Test automation"
+      ],
+      "facts": {
+        "yearsMin": 11,
+        "degree": "Bachelor’s or Master’s degree"
+      }
+    },
+    {
+      "id": "orc-eeho-347752",
+      "title": "Principal Systems Software Engineer",
+      "level": "Principal",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Product and Research",
+      "sourceUrl": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/347752",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "5f56afe331baf025e8a11a2ccdf5fc122e58343d6e180a013c9b90dd2294d5d2",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "C",
+        "Linux",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Embedded C / firmware",
+        "Linux",
+        "Operating systems",
+        "Test automation"
+      ],
+      "facts": {
+        "yearsMin": 11,
+        "degree": "Bachelor’s or Master’s degree"
+      }
+    },
+    {
+      "id": "orc-eeho-347749",
+      "title": "Principal Systems Software Engineer",
+      "level": "Principal",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Product and Research",
+      "sourceUrl": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/347749",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "6a29c64914682ac0c9e1ed6d42b2ad48ef529d49702c9d4bd56efd2984d44692",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "C++",
+        "Linux",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "C++",
+        "C",
+        "Embedded C / firmware",
+        "Linux",
+        "Operating systems",
+        "Test automation"
+      ],
+      "facts": {
+        "yearsMin": 11,
+        "degree": "Bachelor’s or Master’s degree"
+      }
+    },
+    {
+      "id": "orc-eeho-347750",
+      "title": "Principal Systems Software Engineer",
+      "level": "Principal",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Product and Research",
+      "sourceUrl": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/347750",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "6a29c64914682ac0c9e1ed6d42b2ad48ef529d49702c9d4bd56efd2984d44692",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "C++",
+        "Linux",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "C++",
+        "C",
+        "Embedded C / firmware",
+        "Linux",
+        "Operating systems",
+        "Test automation"
+      ],
+      "facts": {
+        "yearsMin": 11,
+        "degree": "Bachelor’s or Master’s degree"
+      }
+    },
+    {
+      "id": "orc-eeho-347417",
+      "title": "Principal Core Infrastructure Engineer",
+      "level": "Principal",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Product and Research",
+      "sourceUrl": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/347417",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "6d921b95da4b7a8b338aea44f458a5a5fc82214d118548bf40cccef1be0be36d",
+      "competencies": [
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Distributed Systems",
+        "System Design",
+        "High Availability & Fault Tolerance",
+        "State Management",
+        "Design Systems",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Distributed systems",
+        "System design"
       ],
       "facts": {}
     },
@@ -486,174 +757,8 @@
       "facts": {
         "yearsMin": 7,
         "degree": "Bachelor’s or Master’s degree"
-      }
-    },
-    {
-      "id": "orc-eeho-338541",
-      "title": "Senior Core Infrastructure Engineer",
-      "level": "Senior",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "Product and Research",
-      "sourceUrl": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/338541",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "58b4fbb308771b920796adc841ba3db4391c8b0f7ad7942b85e86158f4c032cf",
-      "competencies": [
-        "java",
-        "python",
-        "devops",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "REST APIs",
-        "Distributed Systems",
-        "System Design",
-        "Java",
-        "Python",
-        "C++",
-        "Performance & Load Testing",
-        "Grafana",
-        "Site Reliability Engineering",
-        "Prometheus",
-        "Root Cause Analysis & Debugging",
-        "Technical Leadership & Mentorship"
-      ],
-      "facts": {}
-    },
-    {
-      "id": "orc-eeho-347751",
-      "title": "Principal Systems Software Engineer",
-      "level": "Principal",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "Product and Research",
-      "sourceUrl": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/347751",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "d7b5707dd600d73e1da093b4f063ca6b801eba5d93c8ad9c927692b33c36e81d",
-      "competencies": [
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Operating Systems",
-        "Grafana",
-        "C++",
-        "Linux",
-        "Prometheus",
-        "Technical Leadership & Mentorship"
-      ],
-      "facts": {
-        "yearsMin": 11,
-        "degree": "Bachelor’s or Master’s degree"
-      }
-    },
-    {
-      "id": "orc-eeho-347752",
-      "title": "Principal Systems Software Engineer",
-      "level": "Principal",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "Product and Research",
-      "sourceUrl": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/347752",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "5f56afe331baf025e8a11a2ccdf5fc122e58343d6e180a013c9b90dd2294d5d2",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "Operating Systems",
-        "C",
-        "Linux",
-        "Technical Leadership & Mentorship"
-      ],
-      "facts": {
-        "yearsMin": 11,
-        "degree": "Bachelor’s or Master’s degree"
-      }
-    },
-    {
-      "id": "orc-eeho-347749",
-      "title": "Principal Systems Software Engineer",
-      "level": "Principal",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "Product and Research",
-      "sourceUrl": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/347749",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "6a29c64914682ac0c9e1ed6d42b2ad48ef529d49702c9d4bd56efd2984d44692",
-      "competencies": [
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Operating Systems",
-        "Grafana",
-        "C++",
-        "Linux",
-        "Prometheus",
-        "Technical Leadership & Mentorship"
-      ],
-      "facts": {
-        "yearsMin": 11,
-        "degree": "Bachelor’s or Master’s degree"
-      }
-    },
-    {
-      "id": "orc-eeho-347750",
-      "title": "Principal Systems Software Engineer",
-      "level": "Principal",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "Product and Research",
-      "sourceUrl": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/347750",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "6a29c64914682ac0c9e1ed6d42b2ad48ef529d49702c9d4bd56efd2984d44692",
-      "competencies": [
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Operating Systems",
-        "Grafana",
-        "C++",
-        "Linux",
-        "Prometheus",
-        "Technical Leadership & Mentorship"
-      ],
-      "facts": {
-        "yearsMin": 11,
-        "degree": "Bachelor’s or Master’s degree"
-      }
-    },
-    {
-      "id": "orc-eeho-347417",
-      "title": "Principal Core Infrastructure Engineer",
-      "level": "Principal",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "Product and Research",
-      "sourceUrl": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/347417",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "6d921b95da4b7a8b338aea44f458a5a5fc82214d118548bf40cccef1be0be36d",
-      "competencies": [
-        "devops",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Distributed Systems",
-        "System Design",
-        "High Availability & Fault Tolerance",
-        "Grafana",
-        "Terraform",
-        "Feature Engineering",
-        "State Management",
-        "Design Systems",
-        "Root Cause Analysis & Debugging"
-      ],
-      "facts": {}
+      },
+      "lastVerified": "2026-12-29T07:12:48.191Z"
     }
   ]
 }

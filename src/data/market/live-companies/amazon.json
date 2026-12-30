@@ -7,7 +7,7 @@
   "sector": "E-commerce / Cloud",
   "headquarters": "Seattle, WA",
   "website": "https://amazon.jobs/en/job_categories/software-development",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
   "liveRoleCount": 80,
   "boardRoleCount": 632,
   "noSkillIds": [
@@ -55,14 +55,15 @@
       "contentHash": "a08470bb569ba7dea63d5538b82b1fbb6f4d9a2e3fb90acc3d936e634b0356e3",
       "competencies": [
         "aws",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
         "AWS",
-        "Grafana",
-        "Root Cause Analysis & Debugging",
-        "Computer Science Fundamentals"
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Excel",
+        "AWS"
       ],
       "facts": {
         "employment": "full-time"
@@ -83,6 +84,9 @@
         "systemdesign"
       ],
       "requiredSkills": [
+        "AWS"
+      ],
+      "named": [
         "AWS"
       ],
       "facts": {
@@ -114,6 +118,11 @@
       "preferredSkills": [
         "Computer Networks"
       ],
+      "named": [
+        "Linux",
+        "Networking",
+        "Operating systems"
+      ],
       "facts": {
         "yearsMin": 2,
         "employment": "full-time"
@@ -137,8 +146,11 @@
         "Operating Systems",
         "Networking Protocols",
         "High Availability & Fault Tolerance",
-        "Root Cause Analysis & Debugging",
-        "Computer Science Fundamentals"
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Networking",
+        "Operating systems"
       ],
       "facts": {
         "degree": "Bachelor’s degree",
@@ -160,6 +172,9 @@
         "systemdesign"
       ],
       "requiredSkills": [
+        "SQL"
+      ],
+      "named": [
         "SQL"
       ],
       "facts": {
@@ -191,6 +206,11 @@
       "preferredSkills": [
         "Computer Networks"
       ],
+      "named": [
+        "Linux",
+        "Networking",
+        "Operating systems"
+      ],
       "facts": {
         "yearsMin": 2,
         "employment": "full-time"
@@ -212,6 +232,9 @@
       ],
       "requiredSkills": [
         "Elastic Container Service"
+      ],
+      "named": [
+        "DynamoDB"
       ],
       "facts": {
         "degree": "Bachelor’s degree",
@@ -242,6 +265,11 @@
       "preferredSkills": [
         "Computer Networks"
       ],
+      "named": [
+        "Linux",
+        "Networking",
+        "Operating systems"
+      ],
       "facts": {
         "yearsMin": 2,
         "degree": "Bachelor’s degree",
@@ -268,6 +296,10 @@
         "Computer Networks",
         "Root Cause Analysis & Debugging"
       ],
+      "named": [
+        "AWS",
+        "Linux"
+      ],
       "facts": {
         "yearsMin": 1,
         "employment": "full-time"
@@ -291,16 +323,23 @@
       ],
       "requiredSkills": [
         "AWS",
-        "Grafana",
         "Python",
         "Networking Protocols",
         "Linux",
-        "Root Cause Analysis & Debugging",
-        "Computer Science Fundamentals"
+        "Root Cause Analysis & Debugging"
       ],
       "preferredSkills": [
         "Ansible",
         "Terraform"
+      ],
+      "named": [
+        "Python",
+        "Embedded C / firmware",
+        "AWS",
+        "Terraform",
+        "Ansible",
+        "Linux",
+        "Networking"
       ],
       "facts": {
         "yearsMin": 1,
@@ -348,7 +387,67 @@
       "preferredSkills": [
         "CI/CD Pipelines"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "C++",
+        "C#",
+        "Go",
+        "Rust",
+        "Ruby",
+        "Machine learning",
+        "NLP",
+        "AWS",
+        "CI/CD",
+        "Linux",
+        "Distributed systems",
+        "Data structures and algorithms"
+      ],
       "facts": {
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10535923",
+      "title": "Network Development Engineer, Corporate Network Engineering - Core",
+      "level": "Entry / Fresher",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Software Development",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10535923/network-development-engineer-corporate-network-engineering-core",
+      "firstSeen": "2026-12-30T06:35:16.719Z",
+      "contentHash": "e7a3089c7d367ba501f7e2f4a3fc6b6a13b8535176ea710716b1d66657803967",
+      "competencies": [
+        "python",
+        "aws",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "AWS",
+        "System Design",
+        "Operating Systems",
+        "Linux",
+        "Shell Scripting"
+      ],
+      "preferredSkills": [
+        "Networking Protocols",
+        "Web Security & OWASP",
+        "Data Encryption & SSL/TLS"
+      ],
+      "named": [
+        "Python",
+        "Shell scripting",
+        "AWS",
+        "Linux",
+        "Networking",
+        "Operating systems",
+        "Security testing"
+      ],
+      "facts": {
+        "yearsMin": 1,
+        "degree": "Bachelor’s degree",
         "employment": "full-time"
       }
     },
@@ -367,13 +466,11 @@
         "python",
         "aws",
         "databases",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
         "Cloud Cost Optimization",
         "Data Warehousing",
-        "Grafana",
         "SQL",
         "Python",
         "Java",
@@ -381,6 +478,16 @@
       ],
       "preferredSkills": [
         "Data Modeling"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "SQL",
+        "ETL / data pipelines",
+        "Tableau",
+        "Power BI",
+        "Excel",
+        "Statistics"
       ],
       "facts": {
         "degree": "Master’s degree",
@@ -399,21 +506,23 @@
       "contentHash": "f354e225bfd3b00fab209a4bba1f0aea88ef4ed5c2e9d7c061b3ecc16a77ac23",
       "competencies": [
         "java",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
         "Object-Oriented Design",
         "Data Modeling",
         "Message Queuing Patterns",
-        "Prometheus",
-        "Feature Engineering",
         "C#",
         "C++",
         "Java",
         "Technical Leadership & Mentorship",
-        "Jira & Agile",
-        "Computer Science Fundamentals"
+        "Jira & Agile"
+      ],
+      "named": [
+        "Java",
+        "C++",
+        "C#",
+        "Object-oriented programming"
       ],
       "facts": {
         "yearsMin": 1,
@@ -433,21 +542,23 @@
       "contentHash": "f354e225bfd3b00fab209a4bba1f0aea88ef4ed5c2e9d7c061b3ecc16a77ac23",
       "competencies": [
         "java",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
         "Object-Oriented Design",
         "Data Modeling",
         "Message Queuing Patterns",
-        "Prometheus",
-        "Feature Engineering",
         "C#",
         "C++",
         "Java",
         "Technical Leadership & Mentorship",
-        "Jira & Agile",
-        "Computer Science Fundamentals"
+        "Jira & Agile"
+      ],
+      "named": [
+        "Java",
+        "C++",
+        "C#",
+        "Object-oriented programming"
       ],
       "facts": {
         "yearsMin": 1,
@@ -473,7 +584,6 @@
       ],
       "requiredSkills": [
         "AWS",
-        "Feature Engineering",
         "ETL Pipelines",
         "Data Structures",
         "Data Modeling",
@@ -483,6 +593,15 @@
       ],
       "preferredSkills": [
         "Big Data Technologies"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Spark",
+        "Hadoop",
+        "ETL / data pipelines",
+        "AWS",
+        "Data structures and algorithms"
       ],
       "facts": {
         "yearsMin": 1,
@@ -530,6 +649,23 @@
       "preferredSkills": [
         "CI/CD Pipelines"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "C++",
+        "C#",
+        "Go",
+        "C",
+        "Rust",
+        "Ruby",
+        "Machine learning",
+        "NLP",
+        "AWS",
+        "CI/CD",
+        "Linux",
+        "Distributed systems",
+        "Data structures and algorithms"
+      ],
       "facts": {
         "degree": "Bachelor’s degree",
         "employment": "full-time"
@@ -554,6 +690,9 @@
         "Data Structures",
         "Algorithms",
         "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Data structures and algorithms"
       ],
       "facts": {
         "degree": "Bachelor’s degree",
@@ -584,6 +723,15 @@
       "preferredSkills": [
         "Big Data Technologies",
         "Apache Spark"
+      ],
+      "named": [
+        "Python",
+        "Scala",
+        "SQL",
+        "Oracle Database",
+        "Spark",
+        "Hadoop",
+        "ETL / data pipelines"
       ],
       "facts": {
         "yearsMin": 1,
@@ -624,6 +772,19 @@
         "Apache Spark",
         "AWS"
       ],
+      "named": [
+        "Python",
+        "Scala",
+        "SQL",
+        "Oracle Database",
+        "Spark",
+        "Hadoop",
+        "ETL / data pipelines",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "AWS",
+        "IAM"
+      ],
       "facts": {
         "yearsMin": 2,
         "employment": "full-time"
@@ -651,6 +812,11 @@
       ],
       "preferredSkills": [
         "AWS"
+      ],
+      "named": [
+        "AWS",
+        "Data structures and algorithms",
+        "Operating systems"
       ],
       "facts": {
         "degree": "Bachelor’s degree",
@@ -694,6 +860,21 @@
         "Azure",
         "GCP"
       ],
+      "named": [
+        "Python",
+        "SQL",
+        "Shell scripting",
+        "Snowflake",
+        "ETL / data pipelines",
+        "Tableau",
+        "Power BI",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Linux",
+        "Networking",
+        "Operating systems"
+      ],
       "facts": {
         "yearsMin": 1,
         "degree": "Bachelor’s or Master’s degree",
@@ -717,6 +898,10 @@
       "requiredSkills": [
         "Machine Learning",
         "Computer Vision"
+      ],
+      "named": [
+        "Machine learning",
+        "Computer vision"
       ],
       "facts": {
         "yearsMin": 0,
@@ -743,6 +928,10 @@
         "Machine Learning",
         "Computer Vision"
       ],
+      "named": [
+        "Machine learning",
+        "Computer vision"
+      ],
       "facts": {
         "yearsMin": 0,
         "yearsMax": 2,
@@ -762,11 +951,9 @@
       "contentHash": "da0b7525c355410b64857a336009c15d9773a49ff25b580e8ce2c05ce8d216ca",
       "competencies": [
         "aws",
-        "security",
         "systemdesign"
       ],
       "requiredSkills": [
-        "OAuth2 & JWT",
         "Data Structures",
         "Algorithms",
         "AWS",
@@ -778,6 +965,12 @@
       "preferredSkills": [
         "Computer Networks",
         "Linux"
+      ],
+      "named": [
+        "AWS",
+        "Linux",
+        "Data structures and algorithms",
+        "Networking"
       ],
       "facts": {
         "yearsMin": 2,
@@ -817,6 +1010,15 @@
         "CI/CD Pipelines",
         "Computer Science Fundamentals"
       ],
+      "named": [
+        "Generative AI / LLMs",
+        "NLP",
+        "AWS",
+        "CI/CD",
+        "Data structures and algorithms",
+        "Object-oriented programming",
+        "Operating systems"
+      ],
       "facts": {
         "yearsMin": 1,
         "degree": "Bachelor’s or Master’s degree",
@@ -855,6 +1057,15 @@
         "CI/CD Pipelines",
         "Computer Science Fundamentals"
       ],
+      "named": [
+        "Generative AI / LLMs",
+        "NLP",
+        "AWS",
+        "CI/CD",
+        "Data structures and algorithms",
+        "Object-oriented programming",
+        "Operating systems"
+      ],
       "facts": {
         "yearsMin": 1,
         "degree": "Bachelor’s or Master’s degree",
@@ -874,20 +1085,27 @@
       "competencies": [
         "python",
         "databases",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
         "ETL Pipelines",
         "SQL",
         "Python",
-        "Grafana",
         "Data Modeling",
         "Technical Leadership & Mentorship"
       ],
       "preferredSkills": [
         "Big Data Technologies",
         "Apache Spark"
+      ],
+      "named": [
+        "Python",
+        "Scala",
+        "SQL",
+        "Oracle Database",
+        "Spark",
+        "Hadoop",
+        "ETL / data pipelines"
       ],
       "facts": {
         "employment": "full-time"
@@ -920,6 +1138,15 @@
       "preferredSkills": [
         "Airflow"
       ],
+      "named": [
+        "Airflow",
+        "ETL / data pipelines",
+        "Machine learning",
+        "Deep learning",
+        "AWS",
+        "Data structures and algorithms",
+        "IAM"
+      ],
       "facts": {
         "yearsMin": 1,
         "employment": "full-time"
@@ -938,14 +1165,12 @@
       "competencies": [
         "python",
         "databases",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
         "ETL Pipelines",
         "Data Warehousing",
         "SQL",
-        "Grafana",
         "Data Modeling",
         "Python",
         "Root Cause Analysis & Debugging"
@@ -953,6 +1178,16 @@
       "preferredSkills": [
         "Big Data Technologies",
         "Apache Spark"
+      ],
+      "named": [
+        "Python",
+        "Scala",
+        "SQL",
+        "Oracle Database",
+        "Spark",
+        "Hadoop",
+        "ETL / data pipelines",
+        "Distributed systems"
       ],
       "facts": {
         "yearsMin": 1,
@@ -996,6 +1231,21 @@
         "CI/CD Pipelines",
         "Distributed Systems"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "C++",
+        "C#",
+        "Go",
+        "C",
+        "Rust",
+        "Ruby",
+        "SQL",
+        "Shell scripting",
+        "CI/CD",
+        "Linux",
+        "Distributed systems"
+      ],
       "facts": {
         "yearsMin": 1,
         "employment": "full-time"
@@ -1024,6 +1274,13 @@
         "Generative AI",
         "End-to-End Testing",
         "Jira & Agile"
+      ],
+      "named": [
+        "Python",
+        "Ruby",
+        "Generative AI / LLMs",
+        "Selenium",
+        "Test automation"
       ],
       "facts": {
         "yearsMin": 1,
@@ -1060,6 +1317,18 @@
       ],
       "preferredSkills": [
         "Apache Spark"
+      ],
+      "named": [
+        "Python",
+        "Scala",
+        "SQL",
+        "Oracle Database",
+        "DynamoDB",
+        "Elasticsearch",
+        "Spark",
+        "Hadoop",
+        "ETL / data pipelines",
+        "AWS"
       ],
       "facts": {
         "yearsMin": 3,
@@ -1099,6 +1368,19 @@
         "CI/CD Pipelines",
         "Operating Systems"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "C++",
+        "C#",
+        "Go",
+        "Rust",
+        "Ruby",
+        "CI/CD",
+        "Linux",
+        "Operating systems",
+        "Agile / Scrum"
+      ],
       "facts": {
         "degree": "Bachelor’s degree",
         "employment": "full-time"
@@ -1133,6 +1415,15 @@
         "C#",
         "JavaScript"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "C#",
+        "Ruby",
+        "Selenium",
+        "Test automation"
+      ],
       "facts": {
         "yearsMin": 1,
         "employment": "full-time"
@@ -1157,7 +1448,6 @@
       ],
       "requiredSkills": [
         "ETL Pipelines",
-        "Grafana",
         "Object-Oriented Design",
         "Operating Systems",
         "Algorithms",
@@ -1170,10 +1460,26 @@
         "C#",
         "Rust",
         "Linux",
-        "Technical Leadership & Mentorship"
+        "Technical Leadership & Mentorship",
+        "Computer Science Fundamentals"
       ],
       "preferredSkills": [
         "CI/CD Pipelines"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "C++",
+        "C#",
+        "Go",
+        "Rust",
+        "Ruby",
+        "ETL / data pipelines",
+        "CI/CD",
+        "Linux",
+        "Data structures and algorithms",
+        "Object-oriented programming",
+        "Operating systems"
       ],
       "facts": {
         "degree": "Bachelor’s degree",
@@ -1209,6 +1515,15 @@
         "C#",
         "JavaScript"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "C#",
+        "Ruby",
+        "Selenium",
+        "Test automation"
+      ],
       "facts": {
         "yearsMin": 1,
         "employment": "full-time"
@@ -1235,6 +1550,11 @@
         "Root Cause Analysis & Debugging"
       ],
       "preferredSkills": [
+        "Jenkins"
+      ],
+      "named": [
+        "Python",
+        "Shell scripting",
         "Jenkins"
       ],
       "facts": {
@@ -1265,7 +1585,6 @@
       "requiredSkills": [
         "CI/CD Pipelines",
         "Continuous Delivery",
-        "Grafana",
         "AWS",
         "Python",
         "Ruby",
@@ -1278,6 +1597,19 @@
       ],
       "preferredSkills": [
         "Distributed Systems"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "C++",
+        "C#",
+        "Go",
+        "Rust",
+        "Ruby",
+        "AWS",
+        "CI/CD",
+        "Linux",
+        "Distributed systems"
       ],
       "facts": {
         "yearsMin": 1,
@@ -1306,7 +1638,6 @@
       "requiredSkills": [
         "CI/CD Pipelines",
         "Continuous Delivery",
-        "Grafana",
         "AWS",
         "Linux",
         "Python",
@@ -1319,6 +1650,19 @@
       ],
       "preferredSkills": [
         "Distributed Systems"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "C++",
+        "C#",
+        "Go",
+        "Rust",
+        "Ruby",
+        "AWS",
+        "CI/CD",
+        "Linux",
+        "Distributed systems"
       ],
       "facts": {
         "yearsMin": 1,
@@ -1340,13 +1684,11 @@
         "python",
         "aws",
         "databases",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
         "Cloud Cost Optimization",
         "Data Warehousing",
-        "Grafana",
         "SQL",
         "Python",
         "Java",
@@ -1355,8 +1697,65 @@
       "preferredSkills": [
         "Data Modeling"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "SQL",
+        "ETL / data pipelines",
+        "Tableau",
+        "Power BI",
+        "Excel",
+        "Statistics"
+      ],
       "facts": {
         "degree": "Master’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10638403",
+      "title": "Data Engineer I, Data Engineer RBS",
+      "level": "Entry / Fresher",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Business Intelligence",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10638403/data-engineer-i-data-engineer-rbs",
+      "firstSeen": "2026-12-30T06:35:16.719Z",
+      "contentHash": "9464b8a380e693b021fba10b99f49b8b8b8fc97ef114ddadc772b44301d7c00e",
+      "competencies": [
+        "python",
+        "aws",
+        "ml",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Deep Learning",
+        "Generative AI",
+        "ETL Pipelines",
+        "Data Modeling",
+        "AWS",
+        "Apache Spark",
+        "SQL",
+        "Python"
+      ],
+      "named": [
+        "Python",
+        "Scala",
+        "SQL",
+        "Oracle Database",
+        "Spark",
+        "ETL / data pipelines",
+        "Machine learning",
+        "Deep learning",
+        "Generative AI / LLMs",
+        "AWS",
+        "IAM"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "degree": "Bachelor’s degree",
         "employment": "full-time"
       }
     },
@@ -1379,6 +1778,10 @@
         "AWS",
         "Computer Networks",
         "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "AWS",
+        "Linux"
       ],
       "facts": {
         "yearsMin": 1,
@@ -1404,8 +1807,12 @@
         "AWS",
         "Computer Networks",
         "Operating Systems",
-        "Root Cause Analysis & Debugging",
-        "Computer Science Fundamentals"
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "AWS",
+        "Linux",
+        "Operating systems"
       ],
       "facts": {
         "yearsMin": 1,
@@ -1447,8 +1854,21 @@
       ],
       "preferredSkills": [
         "Cybersecurity",
-        "OAuth2 & JWT",
         "Data Encryption & SSL/TLS"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "C++",
+        "Go",
+        "Swift",
+        "Ruby",
+        ".NET",
+        "Machine learning",
+        "AWS",
+        "Object-oriented programming",
+        "Security testing"
       ],
       "facts": {
         "yearsMin": 1,
@@ -1467,20 +1887,21 @@
       "firstSeen": "2026-12-22T11:47:54.674Z",
       "contentHash": "2c3fa143985cba329c607e493ca4bd0cbb61fcdcb4d1bf403cc3554d7321345a",
       "competencies": [
-        "kubernetes",
         "ml",
         "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Docker",
         "Distributed Systems",
         "Generative AI",
-        "Object-Oriented Design",
-        "Feature Engineering"
+        "Object-Oriented Design"
       ],
       "preferredSkills": [
         "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Generative AI / LLMs",
+        "Distributed systems"
       ],
       "facts": {
         "yearsMin": 3,
@@ -1506,12 +1927,17 @@
         "Object-Oriented Design",
         "Distributed Systems",
         "System Design",
-        "Feature Engineering",
         "Computer Science Fundamentals",
         "Root Cause Analysis & Debugging"
       ],
       "preferredSkills": [
         "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Microservices",
+        "Distributed systems",
+        "Data structures and algorithms",
+        "Object-oriented programming"
       ],
       "facts": {
         "degree": "Bachelor’s degree",
@@ -1536,6 +1962,12 @@
         "Machine Learning",
         "Computer Vision",
         "Generative AI"
+      ],
+      "named": [
+        "Excel",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Computer vision"
       ],
       "facts": {
         "employment": "full-time"
@@ -1564,11 +1996,17 @@
         "Statistical Analysis & A/B Testing",
         "Machine Learning",
         "Object-Oriented Design",
-        "Feature Engineering",
         "Technical Leadership & Mentorship"
       ],
       "preferredSkills": [
         "Natural Language Processing"
+      ],
+      "named": [
+        "Machine learning",
+        "NLP",
+        "Statistics",
+        "AWS",
+        "CI/CD"
       ],
       "facts": {
         "employment": "full-time"
@@ -1593,6 +2031,9 @@
         "Site Reliability Engineering",
         "Root Cause Analysis & Debugging"
       ],
+      "named": [
+        "AWS"
+      ],
       "facts": {
         "yearsMin": 2,
         "degree": "Bachelor’s degree",
@@ -1614,12 +2055,10 @@
         "aws",
         "ml",
         "databases",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
         "Machine Learning",
-        "Grafana",
         "SQL",
         "AWS",
         "Python",
@@ -1630,6 +2069,19 @@
       ],
       "preferredSkills": [
         "DynamoDB"
+      ],
+      "named": [
+        "Python",
+        "R",
+        "SQL",
+        "DynamoDB",
+        "ETL / data pipelines",
+        "Tableau",
+        "Excel",
+        "Machine learning",
+        "Statistics",
+        "AWS",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 4,
@@ -1669,6 +2121,19 @@
       "preferredSkills": [
         "DynamoDB"
       ],
+      "named": [
+        "Python",
+        "R",
+        "SQL",
+        "DynamoDB",
+        "ETL / data pipelines",
+        "Tableau",
+        "Machine learning",
+        "Deep learning",
+        "Statistics",
+        "AWS",
+        "Data structures and algorithms"
+      ],
       "facts": {
         "degree": "Bachelor’s degree",
         "employment": "full-time"
@@ -1699,11 +2164,22 @@
         "ETL Pipelines",
         "Data Warehousing",
         "R",
-        "Data Modeling",
-        "Computer Science Fundamentals"
+        "Data Modeling"
       ],
       "preferredSkills": [
         "DynamoDB"
+      ],
+      "named": [
+        "Python",
+        "R",
+        "SQL",
+        "DynamoDB",
+        "ETL / data pipelines",
+        "Tableau",
+        "Machine learning",
+        "Statistics",
+        "AWS",
+        "Salesforce"
       ],
       "facts": {
         "yearsMin": 3,
@@ -1730,11 +2206,14 @@
         "Java",
         "TypeScript",
         "Microservices",
-        "Object-Oriented Design",
-        "Feature Engineering"
+        "Object-Oriented Design"
       ],
       "preferredSkills": [
         "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Java",
+        "TypeScript"
       ],
       "facts": {
         "degree": "Bachelor’s degree",
@@ -1768,6 +2247,15 @@
         "Linux",
         "Root Cause Analysis & Debugging"
       ],
+      "named": [
+        "Java",
+        "C++",
+        "Machine learning",
+        "Linux",
+        "Distributed systems",
+        "Data structures and algorithms",
+        "Object-oriented programming"
+      ],
       "facts": {
         "yearsMin": 3,
         "degree": "Bachelor’s degree",
@@ -1796,6 +2284,14 @@
         "SQL",
         "Python",
         "JavaScript"
+      ],
+      "named": [
+        "Python",
+        "JavaScript",
+        "SQL",
+        "Tableau",
+        "Power BI",
+        "AWS"
       ],
       "facts": {
         "yearsMin": 3,
@@ -1832,6 +2328,16 @@
         "AWS",
         "DynamoDB"
       ],
+      "named": [
+        "Python",
+        "R",
+        "SQL",
+        "DynamoDB",
+        "ETL / data pipelines",
+        "Tableau",
+        "Statistics",
+        "AWS"
+      ],
       "facts": {
         "employment": "full-time"
       }
@@ -1849,14 +2355,18 @@
       "competencies": [
         "ml",
         "databases",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
         "ETL Pipelines",
         "Machine Learning",
-        "Grafana",
         "SQL"
+      ],
+      "named": [
+        "SQL",
+        "ETL / data pipelines",
+        "Tableau",
+        "Machine learning"
       ],
       "facts": {
         "yearsMin": 3,
@@ -1892,11 +2402,20 @@
         "Java",
         "Apache Spark",
         "Big Data Technologies",
-        "Object-Oriented Design",
-        "Feature Engineering"
+        "Object-Oriented Design"
       ],
       "preferredSkills": [
         "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Java",
+        "Spark",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "AWS",
+        "Distributed systems",
+        "Data structures and algorithms",
+        "Agile / Scrum"
       ],
       "facts": {
         "degree": "Bachelor’s degree",
@@ -1925,11 +2444,17 @@
         "AWS",
         "Data Governance & Quality",
         "Generative AI",
-        "Natural Language Processing",
         "SQL"
       ],
       "preferredSkills": [
         "NoSQL Architecture"
+      ],
+      "named": [
+        "SQL",
+        "ETL / data pipelines",
+        "Generative AI / LLMs",
+        "AWS",
+        "IAM"
       ],
       "facts": {
         "yearsMin": 3,
@@ -1963,6 +2488,15 @@
       "preferredSkills": [
         "Generative AI"
       ],
+      "named": [
+        "Python",
+        "R",
+        "SQL",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Statistics",
+        "Data structures and algorithms"
+      ],
       "facts": {
         "yearsMin": 2,
         "degree": "Master’s degree",
@@ -1993,6 +2527,12 @@
       ],
       "preferredSkills": [
         "NoSQL Architecture"
+      ],
+      "named": [
+        "SQL",
+        "ETL / data pipelines",
+        "AWS",
+        "IAM"
       ],
       "facts": {
         "yearsMin": 3,
@@ -2026,6 +2566,14 @@
       "preferredSkills": [
         "Deep Learning"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "C++",
+        "Machine learning",
+        "Deep learning",
+        "Data structures and algorithms"
+      ],
       "facts": {
         "degree": "Master’s degree",
         "employment": "full-time"
@@ -2046,13 +2594,16 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "Feature Engineering",
         "Machine Learning",
         "Generative AI",
         "Object-Oriented Design"
       ],
       "preferredSkills": [
         "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Machine learning",
+        "Generative AI / LLMs"
       ],
       "facts": {
         "yearsMin": 2,
@@ -2079,6 +2630,11 @@
         "Distributed Systems",
         "AWS"
       ],
+      "named": [
+        "Generative AI / LLMs",
+        "AWS",
+        "Distributed systems"
+      ],
       "facts": {
         "degree": "Bachelor’s degree",
         "employment": "full-time"
@@ -2104,9 +2660,13 @@
         "Algorithms",
         "System Design",
         "Object-Oriented Design",
-        "Feature Engineering",
         "Root Cause Analysis & Debugging",
         "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "AWS",
+        "System design",
+        "Data structures and algorithms"
       ],
       "facts": {
         "degree": "Bachelor’s degree",
@@ -2130,8 +2690,11 @@
       "requiredSkills": [
         "Distributed Systems",
         "Object-Oriented Design",
-        "Feature Engineering",
         "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Distributed systems",
+        "Agile / Scrum"
       ],
       "facts": {
         "degree": "Bachelor’s degree",
@@ -2154,9 +2717,11 @@
       ],
       "requiredSkills": [
         "React",
-        "Feature Engineering",
         "Object-Oriented Design",
         "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "React"
       ],
       "facts": {
         "degree": "Bachelor’s degree",
@@ -2178,13 +2743,16 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "Feature Engineering",
         "Machine Learning",
         "Generative AI",
         "Object-Oriented Design"
       ],
       "preferredSkills": [
         "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Machine learning",
+        "Generative AI / LLMs"
       ],
       "facts": {
         "yearsMin": 2,
@@ -2209,9 +2777,11 @@
       "requiredSkills": [
         "Object-Oriented Design",
         "System Design",
-        "Feature Engineering",
         "Jira & Agile",
         "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Agile / Scrum"
       ],
       "facts": {
         "degree": "Bachelor’s degree",
@@ -2242,6 +2812,14 @@
         "R",
         "Machine Learning"
       ],
+      "named": [
+        "Python",
+        "R",
+        "SQL",
+        "Machine learning",
+        "Statistics",
+        "Data structures and algorithms"
+      ],
       "facts": {
         "yearsMin": 2,
         "employment": "full-time"
@@ -2265,8 +2843,11 @@
         "System Design",
         "Machine Learning",
         "Object-Oriented Design",
-        "Feature Engineering",
         "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Machine learning",
+        "System design"
       ],
       "facts": {
         "degree": "Bachelor’s degree",
@@ -2291,12 +2872,13 @@
         "Distributed Systems",
         "High Availability & Fault Tolerance",
         "Object-Oriented Design",
-        "Feature Engineering",
-        "Computer Science Fundamentals",
         "Cross-Functional Collaboration"
       ],
       "preferredSkills": [
         "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Distributed systems"
       ],
       "facts": {
         "degree": "Bachelor’s degree",
@@ -2337,6 +2919,18 @@
       "preferredSkills": [
         "Linux"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "C++",
+        "Scala",
+        "Machine learning",
+        "Deep learning",
+        "Generative AI / LLMs",
+        "NLP",
+        "Linux",
+        "Data structures and algorithms"
+      ],
       "facts": {
         "degree": "Master’s degree",
         "employment": "full-time"
@@ -2359,8 +2953,10 @@
       "requiredSkills": [
         "Distributed Systems",
         "High Availability & Fault Tolerance",
-        "Computer Science Fundamentals",
         "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "Distributed systems"
       ],
       "facts": {
         "degree": "Bachelor’s degree",
@@ -2389,12 +2985,20 @@
         "Object-Oriented Design",
         "Unit Testing",
         "CI/CD Pipelines",
-        "Feature Engineering",
         "Jira & Agile"
       ],
       "preferredSkills": [
         "Machine Learning",
         "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Machine learning",
+        "Generative AI / LLMs",
+        "CI/CD",
+        "Microservices",
+        "Data structures and algorithms",
+        "Object-oriented programming",
+        "Agile / Scrum"
       ],
       "facts": {
         "degree": "Bachelor’s degree",
@@ -2418,11 +3022,13 @@
       "requiredSkills": [
         "Data Structures",
         "Algorithms",
-        "Object-Oriented Design",
-        "Feature Engineering"
+        "Object-Oriented Design"
       ],
       "preferredSkills": [
         "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Data structures and algorithms"
       ],
       "facts": {
         "degree": "Bachelor’s degree",
@@ -2444,6 +3050,9 @@
         "systemdesign"
       ],
       "requiredSkills": [
+        "AWS"
+      ],
+      "named": [
         "AWS"
       ],
       "facts": {
@@ -2468,8 +3077,10 @@
       ],
       "requiredSkills": [
         "Linux",
-        "Root Cause Analysis & Debugging",
-        "Computer Science Fundamentals"
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Linux"
       ],
       "facts": {
         "yearsMin": 3,
@@ -2499,66 +3110,19 @@
         "Java",
         "C++",
         "Object-Oriented Design",
-        "Feature Engineering",
         "Data Structures",
         "Algorithms",
         "Technical Leadership & Mentorship",
         "Jira & Agile",
         "Computer Science Fundamentals"
       ],
-      "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "full-time"
-      }
-    },
-    {
-      "id": "amzn-10565718",
-      "title": "Software Development Engineer II, Amazon FinAuto - Travel & Events",
-      "level": "Mid-Level",
-      "location": "Hyderabad, India",
-      "workplaceType": "unspecified",
-      "department": "Software Development",
-      "sourceUrl": "https://www.amazon.jobs/en/jobs/10565718/software-development-engineer-ii-amazon-finauto-travel-events",
-      "firstSeen": "2026-12-23T06:05:15.337Z",
-      "contentHash": "fd9d46e9dfda7f4f0f3d93ebeae461b14f4b3c9a3fca0dc5907414d8ec9a1e5d",
-      "competencies": [
-        "ml",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Machine Learning",
-        "Natural Language Processing",
-        "Generative AI",
-        "Object-Oriented Design",
-        "Feature Engineering",
-        "Technical Leadership & Mentorship"
-      ],
-      "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "full-time"
-      }
-    },
-    {
-      "id": "amzn-10566660",
-      "title": "SDE II, Relay Central",
-      "level": "Mid-Level",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "Software Development",
-      "sourceUrl": "https://www.amazon.jobs/en/jobs/10566660/sde-ii-relay-central",
-      "firstSeen": "2026-12-24T06:10:43.788Z",
-      "contentHash": "487c3f12a38dd917dfdea87107808cb5cb6baa04f30b610db7fd32d84ec52a95",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "GraphQL",
-        "Object-Oriented Design",
-        "Feature Engineering"
-      ],
-      "preferredSkills": [
-        "Technical Leadership & Mentorship"
+      "named": [
+        "Java",
+        "C++",
+        "Android",
+        "iOS",
+        "Data structures and algorithms",
+        "Object-oriented programming"
       ],
       "facts": {
         "degree": "Bachelor’s degree",

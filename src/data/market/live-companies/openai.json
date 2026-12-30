@@ -7,7 +7,7 @@
   "sector": "AI Research & Platform",
   "headquarters": "San Francisco, USA",
   "website": "https://openai.com",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
   "liveRoleCount": 3,
   "standalone": true,
   "status": "verified",
@@ -28,17 +28,20 @@
         "python",
         "typescript",
         "ml",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Prometheus",
-        "Ansible",
         "Machine Learning",
         "Python",
         "JavaScript",
         "TypeScript",
         "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "Python",
+        "JavaScript",
+        "TypeScript",
+        "Machine learning"
       ],
       "facts": {
         "employment": "FullTime"
@@ -68,6 +71,12 @@
         "Python",
         "JavaScript"
       ],
+      "named": [
+        "Python",
+        "JavaScript",
+        "Generative AI / LLMs",
+        "Distributed systems"
+      ],
       "facts": {
         "employment": "FullTime"
       }
@@ -90,6 +99,7 @@
       "requiredSkills": [
         "Cloud Architecture"
       ],
+      "named": [],
       "facts": {
         "yearsMin": 10,
         "employment": "FullTime"

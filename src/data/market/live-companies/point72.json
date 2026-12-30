@@ -7,8 +7,8 @@
   "sector": "Quantitative Trading",
   "headquarters": "Stamford, USA",
   "website": "https://point72.com",
-  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
-  "liveRoleCount": 31,
+  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "liveRoleCount": 32,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -845,6 +845,38 @@
       "facts": {
         "yearsMin": 7,
         "yearsMax": 10
+      }
+    },
+    {
+      "id": "gh-9003412002",
+      "title": "Software Engineer, Access & Identity Management",
+      "level": "Mid-Level",
+      "location": "India",
+      "workplaceType": "unspecified",
+      "department": "Technology",
+      "sourceUrl": "https://boards.greenhouse.io/point72/jobs/9003412002?gh_jid=9003412002",
+      "firstSeen": "2026-12-30T06:35:16.719Z",
+      "contentHash": "70ad5295a4ad80250b7cd6313dfcab7d143301bdd3185b4012571788ee5355d8",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Linux",
+        "Git",
+        "Jira & Agile",
+        "Root Cause Analysis & Debugging",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Linux",
+        "Test automation",
+        "IAM",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "degree": "Bachelor’s degree"
       }
     },
     {

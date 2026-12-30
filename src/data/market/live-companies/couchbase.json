@@ -7,57 +7,12 @@
   "sector": "Databases",
   "headquarters": "Santa Clara, USA",
   "website": "https://www.couchbase.com",
-  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
-  "liveRoleCount": 7,
+  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "liveRoleCount": 6,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
   "roles": [
-    {
-      "id": "gh-4696687006",
-      "title": "Director, AI Engineering",
-      "level": "Director / Leadership",
-      "location": "Bangalore, India",
-      "workplaceType": "unspecified",
-      "department": "110 R&D Core",
-      "sourceUrl": "https://job-boards.greenhouse.io/couchbaseinc/jobs/4696687006",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "046b69801c72b5e009dc7d44a33662e2a48df30121580cdc9a98b1a0e46e4158",
-      "competencies": [
-        "java",
-        "python",
-        "aws",
-        "ml",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Distributed Systems",
-        "Site Reliability Engineering",
-        "System Design",
-        "AWS",
-        "GCP",
-        "Azure",
-        "Generative AI",
-        "Python",
-        "Java",
-        "Cross-Functional Collaboration"
-      ],
-      "named": [
-        "Python",
-        "Java",
-        "Go",
-        "Generative AI / LLMs",
-        "AWS",
-        "Azure",
-        "Google Cloud",
-        "Distributed systems",
-        "Agile / Scrum"
-      ],
-      "facts": {
-        "yearsMin": 15
-      }
-    },
     {
       "id": "gh-4738379006",
       "title": "Full Stack Web Developer",

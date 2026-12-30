@@ -7,12 +7,34 @@
   "sector": "Fintech",
   "headquarters": "London, UK",
   "website": "https://wise.com",
-  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
-  "liveRoleCount": 3,
+  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "liveRoleCount": 4,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
   "roles": [
+    {
+      "id": "sr-744000169354379",
+      "title": "Engineering Manager - APAC KYC and Onboarding",
+      "level": "Engineering Manager",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Wise/744000169354379",
+      "firstSeen": "2026-12-30T06:35:16.719Z",
+      "contentHash": "05a1f748bbc09d740c4b55f3cf962c83f13e115793b7d72319d5fc2823728353",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Cross-Functional Collaboration"
+      ],
+      "named": [],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
     {
       "id": "sr-744000163830805",
       "title": "Senior Network Automation Engineer",

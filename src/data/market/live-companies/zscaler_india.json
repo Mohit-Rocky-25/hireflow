@@ -7,8 +7,8 @@
   "sector": "Cybersecurity & Cloud Security",
   "headquarters": "Bengaluru / Chandigarh",
   "website": "https://www.zscaler.com",
-  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
-  "liveRoleCount": 44,
+  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "liveRoleCount": 46,
   "status": "verified",
   "confidence": "high",
   "roles": [
@@ -126,6 +126,124 @@
       ],
       "facts": {
         "yearsMin": 8
+      }
+    },
+    {
+      "id": "gh-5321995007",
+      "title": "Implementation Engineer, SecOps (Exposure Management)",
+      "level": "Mid-Level",
+      "location": "Bangalore, IND",
+      "workplaceType": "unspecified",
+      "department": "Professional Services",
+      "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5321995007",
+      "firstSeen": "2026-12-30T06:35:16.719Z",
+      "contentHash": "512e3808cb70c59e12a4e7e926cc8b177c5d85f4b2472a54323def78da34a226",
+      "competencies": [
+        "python",
+        "typescript",
+        "aws",
+        "ml",
+        "databases",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "ETL Pipelines",
+        "Data Modeling",
+        "System Design",
+        "AWS",
+        "Python",
+        "SQL",
+        "Machine Learning",
+        "JavaScript",
+        "REST APIs",
+        "Cybersecurity",
+        "Prisma",
+        "Azure",
+        "GCP",
+        "Jira",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Python",
+        "JavaScript",
+        "SQL",
+        "ETL / data pipelines",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "REST APIs",
+        "Security testing",
+        "SIEM",
+        "Salesforce",
+        "ServiceNow",
+        "Jira",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 5,
+        "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-5321993007",
+      "title": "Manager, Implementation Engineering - SecOps & Data Security",
+      "level": "Engineering Manager",
+      "location": "Bangalore, IND",
+      "workplaceType": "unspecified",
+      "department": "Professional Services",
+      "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5321993007",
+      "firstSeen": "2026-12-30T06:35:16.719Z",
+      "contentHash": "8ac3525cc275e505316afa802de9137ea6a77ed477d2aa83ec9c3d65433ab67e",
+      "competencies": [
+        "python",
+        "typescript",
+        "aws",
+        "ml",
+        "databases",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "SQL",
+        "ETL Pipelines",
+        "REST APIs",
+        "Machine Learning",
+        "JavaScript",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Site Reliability Engineering",
+        "Cybersecurity",
+        "Prisma",
+        "Terraform",
+        "Jira"
+      ],
+      "named": [
+        "Python",
+        "JavaScript",
+        "SQL",
+        "ETL / data pipelines",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Terraform",
+        "REST APIs",
+        "Security testing",
+        "SIEM",
+        "Salesforce",
+        "ServiceNow",
+        "Jira",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 7,
+        "degree": "Bachelor’s or Master’s degree"
       }
     },
     {
@@ -1120,6 +1238,45 @@
       }
     },
     {
+      "id": "gh-5253925007",
+      "title": "Sr. Staff Software Development Engineer",
+      "level": "Staff",
+      "location": "Bangalore, IND",
+      "workplaceType": "unspecified",
+      "department": "Zero Trust Exchange",
+      "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5253925007",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "contentHash": "017d32bc3906ce254e3e9d849ac05d3dfebe80e09ddf68d874bc984c696ab0d6",
+      "competencies": [
+        "java",
+        "kubernetes",
+        "ml",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "OAuth2 & JWT",
+        "Machine Learning",
+        "Java",
+        "Object-Oriented Programming",
+        "Spring Boot",
+        "Docker",
+        "Kubernetes"
+      ],
+      "named": [
+        "Java",
+        "Spring Boot",
+        "Machine learning",
+        "Kubernetes",
+        "Docker",
+        "REST APIs",
+        "Object-oriented programming",
+        "IAM",
+        "Agile / Scrum"
+      ],
+      "facts": {}
+    },
+    {
       "id": "gh-5287169007",
       "title": "Sr. Staff Software Development Engineer",
       "level": "Staff",
@@ -1219,45 +1376,6 @@
       "facts": {
         "yearsMin": 5
       }
-    },
-    {
-      "id": "gh-5253925007",
-      "title": "Sr. Staff Software Development Engineer",
-      "level": "Staff",
-      "location": "Bangalore, IND",
-      "workplaceType": "unspecified",
-      "department": "Zero Trust Exchange",
-      "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5253925007",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "017d32bc3906ce254e3e9d849ac05d3dfebe80e09ddf68d874bc984c696ab0d6",
-      "competencies": [
-        "java",
-        "kubernetes",
-        "ml",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "OAuth2 & JWT",
-        "Machine Learning",
-        "Java",
-        "Object-Oriented Programming",
-        "Spring Boot",
-        "Docker",
-        "Kubernetes"
-      ],
-      "named": [
-        "Java",
-        "Spring Boot",
-        "Machine learning",
-        "Kubernetes",
-        "Docker",
-        "REST APIs",
-        "Object-oriented programming",
-        "IAM",
-        "Agile / Scrum"
-      ],
-      "facts": {}
     },
     {
       "id": "gh-5287177007",

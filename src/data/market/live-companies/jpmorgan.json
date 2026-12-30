@@ -7,11 +7,53 @@
   "sector": "Banking / Tech",
   "headquarters": "New York (India: Hyderabad)",
   "website": "https://careers.jpmorgan.com/",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
   "liveRoleCount": 5,
   "status": "verified",
   "confidence": "high",
   "roles": [
+    {
+      "id": "orc-jpmc-210818688",
+      "title": "Senior Lead Site Reliability Engineer",
+      "level": "Lead",
+      "location": "Mumbai, India",
+      "workplaceType": "unspecified",
+      "department": "Software Engineering",
+      "sourceUrl": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210818688",
+      "firstSeen": "2026-12-29T07:12:48.191Z",
+      "contentHash": "263ab6c309632fe00b845ea3999c8884649056a85c312e28a49d947c548add10",
+      "competencies": [
+        "java",
+        "python",
+        "kubernetes",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Site Reliability Engineering",
+        "CI/CD Pipelines",
+        "API Gateway",
+        "System Design",
+        "Python",
+        "Java",
+        "Spring Boot",
+        ".NET",
+        "Continuous Delivery",
+        "Kubernetes",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Spring Boot",
+        ".NET",
+        "CI/CD"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "employment": "Full time"
+      }
+    },
     {
       "id": "orc-jpmc-210814709",
       "title": "Senior Lead Software Engineer- Data Engineer",
@@ -31,6 +73,11 @@
         "System Design",
         "Cloud Architecture",
         "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "System design",
+        "Test automation",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 5,
@@ -56,15 +103,23 @@
       ],
       "requiredSkills": [
         "API Gateway",
-        "Feature Engineering",
         "Cloud Architecture",
         "Snowflake",
         "AWS",
         "Apache Spark",
         "Python",
         "Java",
+        "SQL"
+      ],
+      "named": [
+        "Python",
+        "Java",
         "SQL",
-        "Computer Science Fundamentals"
+        "Spark",
+        "Snowflake",
+        "Databricks",
+        "AWS",
+        "Test automation"
       ],
       "facts": {
         "yearsMin": 10,
@@ -97,7 +152,6 @@
         "CI/CD Pipelines",
         "SQL",
         "Continuous Documentation",
-        "Feature Engineering",
         "Data Modeling",
         "Python",
         "Java",
@@ -108,6 +162,17 @@
         "Apache Spark",
         "Big Data Technologies",
         "Terraform"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Go",
+        "SQL",
+        "Kafka",
+        "Spark",
+        "Generative AI / LLMs",
+        "Terraform",
+        "CI/CD"
       ],
       "facts": {
         "yearsMin": 10,
@@ -157,44 +222,8 @@
       "facts": {
         "yearsMin": 2,
         "employment": "Full time"
-      }
-    },
-    {
-      "id": "orc-jpmc-210818688",
-      "title": "Senior Lead Site Reliability Engineer",
-      "level": "Lead",
-      "location": "Mumbai, India",
-      "workplaceType": "unspecified",
-      "department": "Software Engineering",
-      "sourceUrl": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210818688",
-      "firstSeen": "2026-12-29T07:12:48.191Z",
-      "contentHash": "263ab6c309632fe00b845ea3999c8884649056a85c312e28a49d947c548add10",
-      "competencies": [
-        "java",
-        "python",
-        "kubernetes",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Site Reliability Engineering",
-        "CI/CD Pipelines",
-        "API Gateway",
-        "System Design",
-        "Python",
-        "Java",
-        "Spring Boot",
-        ".NET",
-        "Prometheus",
-        "Grafana",
-        "Continuous Delivery",
-        "Kubernetes",
-        "Root Cause Analysis & Debugging"
-      ],
-      "facts": {
-        "yearsMin": 10,
-        "employment": "Full time"
-      }
+      },
+      "lastVerified": "2026-12-29T07:12:48.191Z"
     }
   ]
 }

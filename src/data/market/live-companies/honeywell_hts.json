@@ -7,7 +7,7 @@
   "sector": "Aerospace, Industrial Automation & Connected Software",
   "headquarters": "Bengaluru, Karnataka",
   "website": "",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
   "liveRoleCount": 2,
   "status": "verified",
   "confidence": "high",
@@ -32,8 +32,15 @@
         "Object-Oriented Design",
         "SQL Server",
         "C#",
-        "System Design",
-        "Computer Science Fundamentals"
+        "System Design"
+      ],
+      "named": [
+        "C++",
+        "C#",
+        "SQL",
+        "SQL Server",
+        "Object-oriented programming",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 3,
@@ -52,22 +59,24 @@
       "contentHash": "54d2480de17229d9c3ba04d0c46f90367273907e813c193b93be1f6d14f4a1fb",
       "competencies": [
         "ml",
-        "devops",
         "security",
         "systemdesign"
       ],
       "requiredSkills": [
         "Cybersecurity",
         "Security Compliance",
-        "Feature Engineering",
         "Generative AI",
         "Machine Learning",
-        "Ansible",
         "Enterprise Integration Patterns",
         "System Design",
         "ETL Pipelines",
         "MLOps",
         "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "ETL / data pipelines",
+        "Machine learning",
+        "Generative AI / LLMs"
       ],
       "facts": {
         "yearsMin": 10,

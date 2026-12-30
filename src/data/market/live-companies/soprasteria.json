@@ -7,12 +7,40 @@
   "sector": "IT Services",
   "headquarters": "Paris, France",
   "website": "https://www.soprasteria.com",
-  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
-  "liveRoleCount": 50,
+  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "liveRoleCount": 51,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
   "roles": [
+    {
+      "id": "sr-744000169358479",
+      "title": "Oracle Apps DBA Technical Lead",
+      "level": "Lead",
+      "location": "Noida, Uttar Pradesh, UTTAR PRADESH, India",
+      "workplaceType": "hybrid",
+      "department": "Engineering, Development, Applications",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000169358479",
+      "firstSeen": "2026-12-30T06:35:16.719Z",
+      "contentHash": "74e3bb1de5fb0a5d9b7242dd2dd1c9b00fda676d33f15e40c63d7a934cff6f45",
+      "competencies": [
+        "aws",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "High Availability & Fault Tolerance",
+        "OAuth2 & JWT",
+        "Shell Scripting",
+        "Cloud Architecture"
+      ],
+      "named": [
+        "Shell scripting"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
     {
       "id": "sr-744000169189039",
       "title": "SAP MM Functional Consultant",

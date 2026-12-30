@@ -7,7 +7,7 @@
   "sector": "AI Research & Platform",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://www.sarvam.ai",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
   "liveRoleCount": 25,
   "standalone": true,
   "status": "verified",
@@ -53,6 +53,22 @@
       "preferredSkills": [
         "Security Compliance"
       ],
+      "named": [
+        "Python",
+        "Go",
+        "Rust",
+        "SQL",
+        "Django / Flask / FastAPI",
+        "PostgreSQL",
+        "Redis",
+        "Generative AI / LLMs",
+        "Kubernetes",
+        "Docker",
+        "GraphQL",
+        "gRPC",
+        "Distributed systems",
+        "System design"
+      ],
       "facts": {
         "degree": "Bachelor’s degree",
         "employment": "FullTime"
@@ -72,18 +88,22 @@
       "competencies": [
         "python",
         "ml",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
         "MLOps",
-        "Grafana",
         "Performance & Load Testing",
         "Machine Learning",
-        "Natural Language Processing",
         "Python",
         "Pandas",
         "Generative AI"
+      ],
+      "named": [
+        "Python",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "pandas / NumPy",
+        "Statistics"
       ],
       "facts": {
         "employment": "FullTime"
@@ -115,6 +135,15 @@
         "Data Structures",
         "System Design"
       ],
+      "named": [
+        "Python",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "NLP",
+        "pandas / NumPy",
+        "System design",
+        "Data structures and algorithms"
+      ],
       "facts": {
         "degree": "Bachelor’s degree",
         "employment": "FullTime"
@@ -133,7 +162,6 @@
       "contentHash": "3032457019b0860e00d4062cea7b2a7e2c8d9409cde18f7dd6b22e014fdd06f9",
       "competencies": [
         "python",
-        "aws",
         "kubernetes",
         "ml",
         "databases",
@@ -144,8 +172,6 @@
       "requiredSkills": [
         "Message Queuing Patterns",
         "Distributed Systems",
-        "Prometheus",
-        "Feature Engineering",
         "Site Reliability Engineering",
         "PostgreSQL",
         "MongoDB",
@@ -156,11 +182,28 @@
         "Apache Spark",
         "Airflow",
         "Big Data Technologies",
-        "Data Warehousing"
+        "Data Warehousing",
+        "Python",
+        "Data Lake Architecture"
       ],
       "preferredSkills": [
         "Generative AI",
         "Vector Search & Embeddings"
+      ],
+      "named": [
+        "Python",
+        "Go",
+        "SQL",
+        "PostgreSQL",
+        "MongoDB",
+        "Elasticsearch",
+        "Kafka",
+        "Spark",
+        "Airflow",
+        "dbt",
+        "Kubernetes",
+        "Docker",
+        "Terraform"
       ],
       "facts": {
         "degree": "Bachelor’s degree",
@@ -186,7 +229,6 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "Ansible",
         "Machine Learning",
         "Python",
         "Docker",
@@ -194,6 +236,15 @@
         "REST APIs",
         "CI/CD Pipelines",
         "Generative AI"
+      ],
+      "named": [
+        "Python",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Docker",
+        "CI/CD",
+        "Linux",
+        "REST APIs"
       ],
       "facts": {
         "employment": "FullTime"
@@ -221,7 +272,6 @@
         "Machine Learning",
         "MLOps",
         "CI/CD Pipelines",
-        "Ansible",
         "ETL Pipelines",
         "Docker",
         "Kubernetes",
@@ -229,6 +279,18 @@
         "Grafana",
         "Python",
         "GitHub Actions"
+      ],
+      "named": [
+        "Python",
+        "ETL / data pipelines",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Kubernetes",
+        "Docker",
+        "CI/CD",
+        "Git",
+        "Prometheus",
+        "Grafana"
       ],
       "facts": {
         "employment": "FullTime"
@@ -248,12 +310,10 @@
       "competencies": [
         "react",
         "typescript",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
         "ETL Pipelines",
-        "Grafana",
         "State Management",
         "React",
         "TypeScript",
@@ -265,6 +325,11 @@
       ],
       "preferredSkills": [
         "Client-Side Caching"
+      ],
+      "named": [
+        "TypeScript",
+        "HTML / CSS",
+        "React"
       ],
       "facts": {
         "employment": "FullTime"
@@ -288,6 +353,9 @@
       "requiredSkills": [
         "Machine Learning"
       ],
+      "named": [
+        "Machine learning"
+      ],
       "facts": {
         "degree": "Bachelor’s degree",
         "employment": "FullTime"
@@ -310,7 +378,6 @@
         "react",
         "ml",
         "databases",
-        "devops",
         "concurrency",
         "systemdesign"
       ],
@@ -319,7 +386,6 @@
         "REST APIs",
         "Python",
         "FastAPI",
-        "Prometheus",
         "Integration Testing",
         "Next.js",
         "Continuous Documentation",
@@ -329,8 +395,19 @@
         "Redis"
       ],
       "preferredSkills": [
-        "Natural Language Processing",
         "Machine Learning"
+      ],
+      "named": [
+        "Python",
+        "Go",
+        "SQL",
+        "Next.js",
+        "Django / Flask / FastAPI",
+        "PostgreSQL",
+        "Redis",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Distributed systems"
       ],
       "facts": {
         "employment": "FullTime"
@@ -352,7 +429,6 @@
         "golang",
         "kubernetes",
         "databases",
-        "devops",
         "concurrency",
         "systemdesign"
       ],
@@ -361,7 +437,6 @@
         "FastAPI",
         "Python",
         "ETL Pipelines",
-        "Prometheus",
         "Integration Testing",
         "MLOps",
         "Continuous Documentation",
@@ -373,8 +448,16 @@
         "Data Modeling",
         "Kubernetes"
       ],
-      "preferredSkills": [
-        "Natural Language Processing"
+      "named": [
+        "Python",
+        "Go",
+        "SQL",
+        "Django / Flask / FastAPI",
+        "PostgreSQL",
+        "Redis",
+        "Generative AI / LLMs",
+        "Kubernetes",
+        "Distributed systems"
       ],
       "facts": {
         "employment": "FullTime"
@@ -396,9 +479,14 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "Natural Language Processing",
         "Site Reliability Engineering",
         "Machine Learning"
+      ],
+      "named": [
+        "Node.js",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Git"
       ],
       "facts": {
         "employment": "FullTime"
@@ -429,7 +517,6 @@
         "Networking Protocols",
         "Data Encryption & SSL/TLS",
         "Linux",
-        "Docker",
         "Shell Scripting",
         "Python",
         "Root Cause Analysis & Debugging"
@@ -437,6 +524,16 @@
       "preferredSkills": [
         "PostgreSQL",
         "Redis"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Shell scripting",
+        "PostgreSQL",
+        "Redis",
+        "Kubernetes",
+        "Ansible",
+        "Linux"
       ],
       "facts": {
         "employment": "FullTime"
@@ -459,7 +556,6 @@
         "react",
         "ml",
         "databases",
-        "devops",
         "concurrency",
         "systemdesign"
       ],
@@ -468,7 +564,6 @@
         "REST APIs",
         "Python",
         "FastAPI",
-        "Prometheus",
         "Integration Testing",
         "Next.js",
         "Continuous Documentation",
@@ -478,8 +573,19 @@
         "Redis"
       ],
       "preferredSkills": [
-        "Natural Language Processing",
         "Machine Learning"
+      ],
+      "named": [
+        "Python",
+        "Go",
+        "SQL",
+        "Next.js",
+        "Django / Flask / FastAPI",
+        "PostgreSQL",
+        "Redis",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Distributed systems"
       ],
       "facts": {
         "employment": "FullTime"
@@ -509,7 +615,6 @@
         "Continuous Documentation",
         "ETL Pipelines",
         "Message Queuing Patterns",
-        "Prometheus",
         "Integration Testing",
         "MLOps",
         "PostgreSQL",
@@ -517,12 +622,22 @@
         "Data Modeling",
         "Python",
         "Go",
-        "Docker",
         "CI/CD Pipelines"
       ],
       "preferredSkills": [
         "FastAPI",
         "Kubernetes"
+      ],
+      "named": [
+        "Python",
+        "Go",
+        "SQL",
+        "Django / Flask / FastAPI",
+        "PostgreSQL",
+        "Redis",
+        "Generative AI / LLMs",
+        "Kubernetes",
+        "CI/CD"
       ],
       "facts": {
         "employment": "FullTime"
@@ -552,16 +667,25 @@
         "Azure",
         "AWS",
         "GCP",
-        "Prometheus",
         "CI/CD Pipelines",
-        "Grafana",
-        "Ansible",
-        "Natural Language Processing",
         "Linux",
         "Terraform",
         "Continuous Delivery",
         "Data Encryption & SSL/TLS",
         "Python"
+      ],
+      "named": [
+        "Python",
+        "Go",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Terraform",
+        "CI/CD",
+        "Linux",
+        "IAM"
       ],
       "facts": {
         "employment": "FullTime"
@@ -583,14 +707,12 @@
         "golang",
         "kubernetes",
         "databases",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
         "High Availability & Fault Tolerance",
         "FastAPI",
         "Python",
-        "Prometheus",
         "MLOps",
         "Continuous Documentation",
         "Go",
@@ -601,8 +723,15 @@
         "Data Modeling",
         "Kubernetes"
       ],
-      "preferredSkills": [
-        "Natural Language Processing"
+      "named": [
+        "Python",
+        "Go",
+        "SQL",
+        "Django / Flask / FastAPI",
+        "PostgreSQL",
+        "Redis",
+        "Generative AI / LLMs",
+        "Kubernetes"
       ],
       "facts": {
         "employment": "FullTime"
@@ -635,7 +764,6 @@
         "gRPC",
         "PostgreSQL",
         "Prometheus",
-        "Feature Engineering",
         "Generative AI",
         "Distributed Systems",
         "Kubernetes",
@@ -646,13 +774,41 @@
         "Azure",
         "SQL",
         "MySQL",
-        "Cassandra"
+        "Cassandra",
+        "Data Modeling"
       ],
       "preferredSkills": [
         "React",
         "TypeScript",
         "Next.js",
         "CI/CD Pipelines"
+      ],
+      "named": [
+        "Python",
+        "TypeScript",
+        "Go",
+        "SQL",
+        "React",
+        "Next.js",
+        "PostgreSQL",
+        "MySQL",
+        "Cassandra",
+        "Kafka",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "CI/CD",
+        "Git",
+        "Prometheus",
+        "Grafana",
+        "REST APIs",
+        "gRPC",
+        "Distributed systems",
+        "Data structures and algorithms",
+        "Test automation"
       ],
       "facts": {
         "yearsMin": 5,
@@ -698,8 +854,22 @@
         "Apache Spark"
       ],
       "preferredSkills": [
-        "Distributed Tracing",
-        "Prometheus"
+        "Distributed Tracing"
+      ],
+      "named": [
+        "Python",
+        "Go",
+        "SQL",
+        "Kafka",
+        "Spark",
+        "Airflow",
+        "BigQuery",
+        "dbt",
+        "ETL / data pipelines",
+        "Generative AI / LLMs",
+        "AWS",
+        "Kubernetes",
+        "Terraform"
       ],
       "facts": {
         "yearsMin": 2,
@@ -724,7 +894,6 @@
         "golang",
         "typescript",
         "ml",
-        "devops",
         "security",
         "systemdesign"
       ],
@@ -733,11 +902,19 @@
         "Machine Learning",
         "Generative AI",
         "Vulnerability Scanning",
-        "Grafana",
         "Python",
         "Go",
         "TypeScript",
         "Java"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "TypeScript",
+        "Go",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Security testing"
       ],
       "facts": {
         "employment": "FullTime"
@@ -761,6 +938,7 @@
       "requiredSkills": [
         "Security Compliance"
       ],
+      "named": [],
       "facts": {
         "employment": "FullTime"
       }
@@ -789,6 +967,12 @@
         "Generative AI",
         "Python"
       ],
+      "named": [
+        "Python",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Security testing"
+      ],
       "facts": {
         "employment": "FullTime"
       }
@@ -811,6 +995,9 @@
       ],
       "requiredSkills": [
         "OAuth2 & JWT",
+        "Python"
+      ],
+      "named": [
         "Python"
       ],
       "facts": {
@@ -840,6 +1027,12 @@
         "Mobile App Deployment",
         "Swift"
       ],
+      "named": [
+        "Rust",
+        "Swift",
+        "Android",
+        "iOS"
+      ],
       "facts": {
         "employment": "FullTime"
       }
@@ -859,22 +1052,23 @@
         "python",
         "typescript",
         "databases",
-        "devops",
-        "security",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Grafana",
-        "Natural Language Processing",
         "Postman",
         "Python",
         "Root Cause Analysis & Debugging"
       ],
       "preferredSkills": [
         "SQL",
+        "JavaScript"
+      ],
+      "named": [
+        "Python",
         "JavaScript",
-        "OAuth2 & JWT",
-        "Computer Science Fundamentals"
+        "SQL",
+        "Generative AI / LLMs",
+        "API testing"
       ],
       "facts": {
         "employment": "Intern"
@@ -902,6 +1096,14 @@
         "Rust",
         "Go",
         "C++",
+        "PostgreSQL"
+      ],
+      "named": [
+        "C++",
+        "Go",
+        "Rust",
+        "SQL",
+        "Android",
         "PostgreSQL"
       ],
       "facts": {

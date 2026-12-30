@@ -7,7 +7,7 @@
   "sector": "Planning Software",
   "headquarters": "Miami, USA",
   "website": "https://www.anaplan.com",
-  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
   "liveRoleCount": 18,
   "standalone": true,
   "status": "verified",
@@ -619,15 +619,15 @@
       }
     },
     {
-      "id": "gh-8865692002",
+      "id": "gh-8624597002",
       "title": "Security Engineer III -SOC",
       "level": "Senior",
       "location": "Gurugram, India",
       "workplaceType": "unspecified",
       "department": "Information Security & Privacy",
-      "sourceUrl": "https://job-boards.greenhouse.io/anaplan/jobs/8865692002",
+      "sourceUrl": "https://job-boards.greenhouse.io/anaplan/jobs/8624597002",
       "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "78c3198677a9e23c954fdfc30fe4c87000f434a76bae20d6985179e61cdb84a1",
+      "contentHash": "800813bbf4320e2c4b822a82f5594038538e199a231edf06501933ce2ddab3af",
       "competencies": [
         "python",
         "golang",
@@ -665,15 +665,15 @@
       }
     },
     {
-      "id": "gh-8624597002",
+      "id": "gh-8865692002",
       "title": "Security Engineer III -SOC",
       "level": "Senior",
       "location": "Gurugram, India",
       "workplaceType": "unspecified",
       "department": "Information Security & Privacy",
-      "sourceUrl": "https://job-boards.greenhouse.io/anaplan/jobs/8624597002",
+      "sourceUrl": "https://job-boards.greenhouse.io/anaplan/jobs/8865692002",
       "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "800813bbf4320e2c4b822a82f5594038538e199a231edf06501933ce2ddab3af",
+      "contentHash": "78c3198677a9e23c954fdfc30fe4c87000f434a76bae20d6985179e61cdb84a1",
       "competencies": [
         "python",
         "golang",

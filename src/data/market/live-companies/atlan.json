@@ -7,7 +7,7 @@
   "sector": "Data Catalogue",
   "headquarters": "",
   "website": "https://atlan.com",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
   "liveRoleCount": 3,
   "standalone": true,
   "status": "verified",
@@ -25,12 +25,14 @@
       "firstSeen": "2026-12-22T11:32:29.820Z",
       "contentHash": "81725a2495dae001f2f3a81a7ca8ef1091316fafd89965abfc9c5acf7db9f0a4",
       "competencies": [
-        "devops",
-        "systemdesign"
+        "systemdesign",
+        "dsa"
       ],
       "requiredSkills": [
-        "Data Governance & Quality",
-        "Prometheus"
+        "Data Governance & Quality"
+      ],
+      "named": [
+        "Generative AI / LLMs"
       ],
       "facts": {
         "employment": "FullTime"
@@ -57,7 +59,6 @@
       "requiredSkills": [
         "Data Governance & Quality",
         "Kubernetes",
-        "Prometheus",
         "Distributed Systems",
         "CI/CD Pipelines",
         "Grafana",
@@ -66,6 +67,15 @@
         "EKS",
         "Real-Time Analytics",
         "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Go",
+        "Rust",
+        "AWS",
+        "Kubernetes",
+        "CI/CD",
+        "Grafana",
+        "Distributed systems"
       ],
       "facts": {
         "employment": "FullTime"
@@ -85,15 +95,20 @@
       "competencies": [
         "react",
         "typescript",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
         "Data Governance & Quality",
         "React",
         "Vue.js",
+        "TypeScript"
+      ],
+      "named": [
         "TypeScript",
-        "Prometheus"
+        "React",
+        "Vue",
+        "Generative AI / LLMs",
+        "Git"
       ],
       "facts": {
         "employment": "FullTime"

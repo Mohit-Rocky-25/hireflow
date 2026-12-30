@@ -7,87 +7,11 @@
   "sector": "Consumer Intelligence & Retail Measurement Analytics",
   "headquarters": "Bengaluru, Karnataka",
   "website": "",
-  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
-  "liveRoleCount": 20,
+  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "liveRoleCount": 17,
   "status": "verified",
   "confidence": "high",
   "roles": [
-    {
-      "id": "sr-744000169205697",
-      "title": "Manager, Engineering",
-      "level": "Engineering Manager",
-      "location": "Chennai, TN, India",
-      "workplaceType": "hybrid",
-      "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000169205697",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "4ea74c04a18564c0a02c2ac22428a5ec709f6291095f02bc0856add8f6b1af6e",
-      "competencies": [
-        "java",
-        "python",
-        "aws",
-        "kubernetes",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Java",
-        "Spring Boot",
-        "Python",
-        "REST APIs",
-        "Flask",
-        "Azure",
-        "CI/CD Pipelines",
-        "DevSecOps",
-        "Vulnerability Scanning",
-        "Docker",
-        "Kubernetes",
-        "DBMS",
-        "Jira & Agile"
-      ],
-      "named": [
-        "Python",
-        "Java",
-        "Spring Boot",
-        "Django / Flask / FastAPI",
-        "pandas / NumPy",
-        "Azure",
-        "Kubernetes",
-        "Docker",
-        "CI/CD",
-        "REST APIs",
-        "Agile / Scrum"
-      ],
-      "facts": {
-        "yearsMin": 8,
-        "yearsMax": 12,
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000169006388",
-      "title": "Data Scientist",
-      "level": "Unspecified",
-      "location": "Vadodara, GJ, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000169006388",
-      "firstSeen": "2026-12-27T05:50:24.234Z",
-      "contentHash": "488707d19bf1cbee120afb7fe5e76155af4fd3b865f1cff11e85f800246108b4",
-      "competencies": [
-        "python",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Python"
-      ],
-      "named": [
-        "Python",
-        "R",
-        "Statistics"
-      ],
-      "facts": {
-        "employment": "Full-time"
-      }
-    },
     {
       "id": "sr-744000168164049",
       "title": "Senior Data Scientist",
@@ -559,35 +483,6 @@
         "yearsMin": 6,
         "yearsMax": 10,
         "degree": "Master’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000164042449",
-      "title": "Senior Product Manager - Data Science & Measurement",
-      "level": "Engineering Manager",
-      "location": "Chennai, TN, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000164042449",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "f78f6b2baf343bd1b2851bc69ab5f412034a2bb448285e0385886bfe1a1573e1",
-      "competencies": [
-        "ml",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Machine Learning",
-        "Jira",
-        "Jira & Agile"
-      ],
-      "named": [
-        "Excel",
-        "Machine learning",
-        "Jira",
-        "Agile / Scrum"
-      ],
-      "facts": {
-        "yearsMin": 6,
         "employment": "Full-time"
       }
     },

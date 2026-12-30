@@ -7,7 +7,7 @@
   "sector": "AI & Developer Hiring",
   "headquarters": "Palo Alto, USA",
   "website": "https://www.turing.com",
-  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
   "liveRoleCount": 6,
   "standalone": true,
   "status": "verified",
@@ -78,15 +78,15 @@
       "facts": {}
     },
     {
-      "id": "gh-6301666004",
+      "id": "gh-6192725004",
       "title": "Forward Deployed Engineer",
       "level": "Unspecified",
-      "location": "Mumbai, Maharashtra, India",
+      "location": "Bengaluru, Karnataka, India",
       "workplaceType": "unspecified",
       "department": "Enterprise AI",
-      "sourceUrl": "https://job-boards.greenhouse.io/turing/jobs/6301666004",
+      "sourceUrl": "https://job-boards.greenhouse.io/turing/jobs/6192725004",
       "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "d071f26c24ad9028b6a3021bbbbc44494d3643ea3db962eb78969a38aef3f9a5",
+      "contentHash": "55c0206497c27a6512ebb001533f3b3795249b0826a0e7d117ad003ead1932b6",
       "competencies": [
         "python",
         "ml",
@@ -113,15 +113,15 @@
       "facts": {}
     },
     {
-      "id": "gh-6192725004",
+      "id": "gh-6301666004",
       "title": "Forward Deployed Engineer",
       "level": "Unspecified",
-      "location": "Bengaluru, Karnataka, India",
+      "location": "Mumbai, Maharashtra, India",
       "workplaceType": "unspecified",
       "department": "Enterprise AI",
-      "sourceUrl": "https://job-boards.greenhouse.io/turing/jobs/6192725004",
+      "sourceUrl": "https://job-boards.greenhouse.io/turing/jobs/6301666004",
       "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "55c0206497c27a6512ebb001533f3b3795249b0826a0e7d117ad003ead1932b6",
+      "contentHash": "d071f26c24ad9028b6a3021bbbbc44494d3643ea3db962eb78969a38aef3f9a5",
       "competencies": [
         "python",
         "ml",

@@ -7,7 +7,7 @@
   "sector": "Analog & Embedded Semiconductor Circuit Design",
   "headquarters": "Bengaluru, Karnataka",
   "website": "",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
   "liveRoleCount": 12,
   "noSkillIds": [
     "orc-edbz-25020422"
@@ -33,6 +33,10 @@
       "preferredSkills": [
         "Python"
       ],
+      "named": [
+        "Python",
+        "Verilog / SystemVerilog"
+      ],
       "facts": {}
     },
     {
@@ -56,6 +60,12 @@
         "Python",
         "Shell Scripting"
       ],
+      "named": [
+        "Python",
+        "Shell scripting",
+        "Verilog / SystemVerilog",
+        "Embedded C / firmware"
+      ],
       "facts": {
         "yearsMin": 3
       }
@@ -77,6 +87,10 @@
       "requiredSkills": [],
       "preferredSkills": [
         "Python"
+      ],
+      "named": [
+        "Python",
+        "Verilog / SystemVerilog"
       ],
       "facts": {
         "degree": "Bachelor’s or Master’s degree"
@@ -100,6 +114,9 @@
         "C",
         "Root Cause Analysis & Debugging"
       ],
+      "named": [
+        "Embedded C / firmware"
+      ],
       "facts": {
         "yearsMin": 2,
         "yearsMax": 5
@@ -120,6 +137,9 @@
         "systemdesign"
       ],
       "requiredSkills": [
+        "Python"
+      ],
+      "named": [
         "Python"
       ],
       "facts": {
@@ -160,6 +180,18 @@
         "Cybersecurity",
         "Scalable Logging & Monitoring"
       ],
+      "named": [
+        "Python",
+        "AWS",
+        "Azure",
+        "Terraform",
+        "Ansible",
+        "Git",
+        "Splunk",
+        "REST APIs",
+        "SIEM",
+        "IAM"
+      ],
       "facts": {
         "yearsMin": 8,
         "degree": "Bachelor’s or Master’s degree"
@@ -186,6 +218,11 @@
       "preferredSkills": [
         "Python"
       ],
+      "named": [
+        "Python",
+        "Verilog / SystemVerilog",
+        "Machine learning"
+      ],
       "facts": {
         "degree": "Master’s degree"
       }
@@ -208,6 +245,10 @@
       "preferredSkills": [
         "Python"
       ],
+      "named": [
+        "Python",
+        "Verilog / SystemVerilog"
+      ],
       "facts": {}
     },
     {
@@ -226,6 +267,9 @@
       ],
       "requiredSkills": [
         "System Design",
+        "Python"
+      ],
+      "named": [
         "Python"
       ],
       "facts": {
@@ -250,6 +294,7 @@
       "preferredSkills": [
         "Distributed Systems"
       ],
+      "named": [],
       "facts": {}
     },
     {
@@ -278,7 +323,6 @@
         "Machine Learning",
         "Serverless",
         "CI/CD Pipelines",
-        "Prometheus",
         "Site Reliability Engineering",
         "Spring Boot",
         "Angular",
@@ -293,8 +337,18 @@
       "preferredSkills": [
         "Search Engine Optimization",
         "Generative AI",
-        "Feature Engineering",
         "Distributed Systems"
+      ],
+      "named": [
+        "React",
+        "Angular",
+        "Node.js",
+        "Spring Boot",
+        "Machine learning",
+        "Kubernetes",
+        "CI/CD",
+        "Microservices",
+        "Agile / Scrum"
       ],
       "facts": {}
     },
@@ -315,6 +369,10 @@
       "requiredSkills": [],
       "preferredSkills": [
         "Python"
+      ],
+      "named": [
+        "Python",
+        "Verilog / SystemVerilog"
       ],
       "facts": {}
     }

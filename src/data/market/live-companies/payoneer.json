@@ -7,7 +7,7 @@
   "sector": "Fintech",
   "headquarters": "New York, USA",
   "website": "https://www.payoneer.com",
-  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
   "liveRoleCount": 14,
   "standalone": true,
   "status": "verified",
@@ -345,6 +345,49 @@
       }
     },
     {
+      "id": "gh-7431120",
+      "title": "Senior Backend Engineer",
+      "level": "Senior",
+      "location": "Gurugram, India",
+      "workplaceType": "unspecified",
+      "department": "Money Movement Platform",
+      "sourceUrl": "https://www.payoneer.com/careers/position/7431120/?gh_jid=7431120",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "2276313f80e4752c3e21704848d1c5e4d56ceb88541af32ddc8931d082acb712",
+      "competencies": [
+        "java",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "C#",
+        ".NET",
+        "Java",
+        "SQL Server",
+        "MySQL",
+        "RabbitMQ",
+        "Kafka",
+        "Microservices",
+        "MongoDB"
+      ],
+      "named": [
+        "Java",
+        "C#",
+        "SQL",
+        ".NET",
+        "MySQL",
+        "SQL Server",
+        "MongoDB",
+        "Kafka",
+        "Microservices",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 4
+      }
+    },
+    {
       "id": "gh-7431091",
       "title": "Senior Backend Engineer",
       "level": "Senior",
@@ -398,49 +441,6 @@
       "facts": {
         "yearsMin": 6,
         "yearsMax": 10
-      }
-    },
-    {
-      "id": "gh-7431120",
-      "title": "Senior Backend Engineer",
-      "level": "Senior",
-      "location": "Gurugram, India",
-      "workplaceType": "unspecified",
-      "department": "Money Movement Platform",
-      "sourceUrl": "https://www.payoneer.com/careers/position/7431120/?gh_jid=7431120",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "2276313f80e4752c3e21704848d1c5e4d56ceb88541af32ddc8931d082acb712",
-      "competencies": [
-        "java",
-        "databases",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "C#",
-        ".NET",
-        "Java",
-        "SQL Server",
-        "MySQL",
-        "RabbitMQ",
-        "Kafka",
-        "Microservices",
-        "MongoDB"
-      ],
-      "named": [
-        "Java",
-        "C#",
-        "SQL",
-        ".NET",
-        "MySQL",
-        "SQL Server",
-        "MongoDB",
-        "Kafka",
-        "Microservices",
-        "Agile / Scrum"
-      ],
-      "facts": {
-        "yearsMin": 4
       }
     },
     {

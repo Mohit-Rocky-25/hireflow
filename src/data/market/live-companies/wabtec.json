@@ -7,8 +7,8 @@
   "sector": "Rail Technology",
   "headquarters": "Pittsburgh, USA",
   "website": "https://www.wabteccorp.com",
-  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
-  "liveRoleCount": 13,
+  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "liveRoleCount": 11,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -98,29 +98,6 @@
       ],
       "facts": {
         "yearsMin": 6,
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-3743990017474506",
-      "title": "Product Engineer",
-      "level": "Unspecified",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Wabtec/3743990017474506",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "783e3c49c53a406a4327f12a17929a7e917010fbe69eb201d7ae77aac96e50dd",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "Root Cause Analysis & Debugging"
-      ],
-      "named": [
-        "SAP"
-      ],
-      "facts": {
         "employment": "Full-time"
       }
     },
@@ -336,41 +313,6 @@
       ],
       "facts": {
         "degree": "Bachelor’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-3743990015230256",
-      "title": "Lead Engineer – Controls & Software Engineering",
-      "level": "Lead",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "hybrid",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Wabtec/3743990015230256",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "ab65756ba666d7aac55a8518e6df74edb464bb54fe4911d7ca28777ef189cf3d",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "System Design",
-        "Operating Systems",
-        "Linux",
-        "Networking Protocols",
-        "REST APIs",
-        "Root Cause Analysis & Debugging"
-      ],
-      "named": [
-        "Linux",
-        "REST APIs",
-        "System design",
-        "Networking",
-        "Operating systems"
-      ],
-      "facts": {
-        "yearsMin": 6,
-        "yearsMax": 9,
-        "degree": "Master’s degree",
         "employment": "Full-time"
       }
     },

@@ -7,14 +7,37 @@
   "sector": "IT Services",
   "headquarters": "India",
   "website": "",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
-  "liveRoleCount": 10,
+  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "liveRoleCount": 11,
   "noSkillIds": [
     "orc-fa-etvl-saasfaprod1-154074"
   ],
   "status": "verified",
   "confidence": "high",
   "roles": [
+    {
+      "id": "orc-fa-etvl-saasfaprod1-154441_5",
+      "title": "Sr Java Developer ||6-9 Yrs || India",
+      "level": "Senior",
+      "location": "India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://fa-etvl-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/154441_5",
+      "firstSeen": "2026-12-30T06:35:16.719Z",
+      "contentHash": "c41eca047e4e94ef7c9f2a5c1b79fbd045f9ffa8c246f0e86cc4da06f1818cea",
+      "competencies": [
+        "java",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java"
+      ],
+      "named": [
+        "Java"
+      ],
+      "facts": {
+        "yearsMin": 6
+      }
+    },
     {
       "id": "orc-fa-etvl-saasfaprod1-154961_2",
       "title": "OIC Developer || 6+ Yrs || India",
@@ -29,9 +52,9 @@
         "dsa"
       ],
       "requiredSkills": [
-        "Data Encryption & SSL/TLS",
         "Technical Leadership & Mentorship"
       ],
+      "named": [],
       "facts": {}
     },
     {
@@ -51,6 +74,11 @@
         "Snowflake",
         "SQL"
       ],
+      "named": [
+        "SQL",
+        "Snowflake",
+        "Power BI"
+      ],
       "facts": {}
     },
     {
@@ -67,10 +95,12 @@
         "dsa"
       ],
       "requiredSkills": [
-        "Data Encryption & SSL/TLS",
         "Microservices",
         "Technical Leadership & Mentorship",
         "Jira & Agile"
+      ],
+      "named": [
+        "Agile / Scrum"
       ],
       "facts": {}
     },
@@ -96,6 +126,13 @@
         "Snowflake",
         "Azure",
         "Generative AI"
+      ],
+      "named": [
+        "Python",
+        "Snowflake",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Azure"
       ],
       "facts": {}
     },
@@ -123,6 +160,15 @@
         "C#",
         ".NET"
       ],
+      "named": [
+        "Python",
+        "C#",
+        ".NET",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Azure",
+        "Kubernetes"
+      ],
       "facts": {}
     },
     {
@@ -143,6 +189,11 @@
         "Snowflake",
         "SQL",
         "Data Warehousing"
+      ],
+      "named": [
+        "SQL",
+        "Snowflake",
+        "dbt"
       ],
       "facts": {}
     },
@@ -171,6 +222,15 @@
         "SQL Server",
         "CI/CD Pipelines"
       ],
+      "named": [
+        "Python",
+        "SQL",
+        "SQL Server",
+        "Kafka",
+        "Snowflake",
+        "dbt",
+        "CI/CD"
+      ],
       "facts": {}
     },
     {
@@ -194,6 +254,12 @@
         "Snowflake",
         "Generative AI"
       ],
+      "named": [
+        "Snowflake",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Azure"
+      ],
       "facts": {}
     },
     {
@@ -216,7 +282,6 @@
         "Azure",
         "ETL Pipelines",
         "Apache Spark",
-        "Grafana",
         "Data Warehousing",
         "CI/CD Pipelines",
         "Data Modeling",
@@ -226,6 +291,18 @@
       ],
       "preferredSkills": [
         "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Shell scripting",
+        "SQL Server",
+        "Spark",
+        "Databricks",
+        "ETL / data pipelines",
+        "Power BI",
+        "Azure",
+        "CI/CD"
       ],
       "facts": {}
     },
@@ -261,6 +338,22 @@
         "Kubernetes",
         "CI/CD Pipelines",
         "Git"
+      ],
+      "named": [
+        "Java",
+        "SQL",
+        "Spring Boot",
+        "SQL Server",
+        "Kafka",
+        "ETL / data pipelines",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "CI/CD",
+        "Git",
+        "Test automation"
       ],
       "facts": {
         "yearsMin": 4

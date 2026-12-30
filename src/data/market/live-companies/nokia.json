@@ -7,9 +7,12 @@
   "sector": "Telecom & Networking",
   "headquarters": "Espoo, Finland",
   "website": "https://www.nokia.com",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
   "liveRoleCount": 3,
   "standalone": true,
+  "noSkillIds": [
+    "orc-fa-evmr-saasfaprod1-41021"
+  ],
   "status": "verified",
   "confidence": "high",
   "roles": [
@@ -28,6 +31,9 @@
         "systemdesign"
       ],
       "requiredSkills": [
+        "Python"
+      ],
+      "named": [
         "Python"
       ],
       "facts": {
@@ -56,6 +62,13 @@
         "Algorithms",
         "Computer Science Fundamentals"
       ],
+      "named": [
+        "C++",
+        "C",
+        "Embedded C / firmware",
+        "Linux",
+        "Data structures and algorithms"
+      ],
       "facts": {
         "yearsMin": 8,
         "yearsMax": 12,
@@ -82,7 +95,8 @@
       "facts": {
         "yearsMin": 8,
         "employment": "Full time"
-      }
+      },
+      "lastVerified": "2026-12-29T07:12:48.191Z"
     }
   ]
 }

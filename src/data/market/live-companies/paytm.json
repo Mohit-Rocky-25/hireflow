@@ -7,7 +7,7 @@
   "sector": "FinTech & Digital Payments",
   "headquarters": "Noida, Uttar Pradesh",
   "website": "https://paytm.com",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
   "liveRoleCount": 10,
   "status": "verified",
   "confidence": "high",
@@ -26,11 +26,9 @@
       "competencies": [
         "python",
         "databases",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Grafana",
         "SQL",
         "Database Indexing & Query Tuning",
         "Big Data Technologies",
@@ -38,6 +36,17 @@
         "Pandas",
         "Snowflake",
         "Data Structures"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Snowflake",
+        "BigQuery",
+        "Tableau",
+        "Power BI",
+        "pandas / NumPy",
+        "Statistics",
+        "Data structures and algorithms"
       ],
       "facts": {
         "yearsMin": 8,
@@ -60,7 +69,6 @@
         "aws",
         "ml",
         "databases",
-        "devops",
         "concurrency",
         "systemdesign"
       ],
@@ -72,14 +80,26 @@
         "Site Reliability Engineering",
         "Distributed Systems",
         "High Availability & Fault Tolerance",
-        "Feature Engineering",
         "AWS",
         "DynamoDB",
-        "Grafana",
         "Concurrency & Multithreading",
         "Data Modeling",
         "Linux",
-        "Shell Scripting"
+        "Shell Scripting",
+        "Machine Learning",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "SQL",
+        "Shell scripting",
+        "PostgreSQL",
+        "MySQL",
+        "MongoDB",
+        "Cassandra",
+        "DynamoDB",
+        "Machine learning",
+        "AWS",
+        "Linux"
       ],
       "facts": {
         "yearsMin": 6,
@@ -99,14 +119,13 @@
       "firstSeen": "2026-12-10T16:36:54.549Z",
       "contentHash": "b823b5b25334f835613f93529a9a24493796cf53d888ec39573a432e104ffefc",
       "competencies": [
-        "devops",
-        "systemdesign"
+        "systemdesign",
+        "dsa"
       ],
       "requiredSkills": [
-        "Grafana",
-        "Ansible",
         "Cross-Functional Collaboration"
       ],
+      "named": [],
       "facts": {
         "yearsMin": 4,
         "yearsMax": 6,
@@ -136,6 +155,14 @@
         "Data Modeling",
         "Python",
         "Pandas"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "BigQuery",
+        "Excel",
+        "Statistics",
+        "Git"
       ],
       "facts": {
         "employment": "Full-time Employment"
@@ -169,20 +196,35 @@
         "Kubernetes",
         "EKS",
         "Cloud Cost Optimization",
-        "Feature Engineering",
         "AWS",
         "Load Balancing",
         "Terraform",
         "Jenkins",
         "GitLab CI",
         "Grafana",
-        "Scalable Logging & Monitoring"
+        "Scalable Logging & Monitoring",
+        "Kafka"
       ],
       "preferredSkills": [
         "Zero Trust Security",
         "Cloud Architecture",
         "Ansible",
         "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "Redis",
+        "Kafka",
+        "AWS",
+        "Kubernetes",
+        "Terraform",
+        "Ansible",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "Prometheus",
+        "Grafana",
+        "System design",
+        "Networking"
       ],
       "facts": {
         "yearsMin": 6,
@@ -206,9 +248,9 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "Security Compliance",
-        "Computer Science Fundamentals"
+        "Security Compliance"
       ],
+      "named": [],
       "facts": {
         "yearsMin": 5,
         "yearsMax": 8,
@@ -247,10 +289,23 @@
         "Apache Spark",
         "Terraform",
         "Ansible",
-        "Prometheus",
         "Site Reliability Engineering",
         "Data Encryption & SSL/TLS",
-        "Kubernetes"
+        "Kubernetes",
+        "Docker"
+      ],
+      "named": [
+        "SQL",
+        "Kafka",
+        "Spark",
+        "Airflow",
+        "AWS",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "Ansible",
+        "CI/CD",
+        "IAM"
       ],
       "facts": {
         "employment": "Full-time Employment"
@@ -272,8 +327,10 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "Feature Engineering",
         "Machine Learning"
+      ],
+      "named": [
+        "Machine learning"
       ],
       "facts": {
         "degree": "Bachelor’s degree"
@@ -295,9 +352,11 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "Natural Language Processing",
         "Performance & Load Testing",
         "Generative AI"
+      ],
+      "named": [
+        "Generative AI / LLMs"
       ],
       "facts": {
         "employment": "On-roll"
@@ -340,6 +399,21 @@
       ],
       "preferredSkills": [
         "CI/CD Pipelines"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Scala",
+        "SQL",
+        "Kafka",
+        "Spark",
+        "Airflow",
+        "Databricks",
+        "AWS",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "IAM"
       ],
       "facts": {
         "yearsMin": 4,

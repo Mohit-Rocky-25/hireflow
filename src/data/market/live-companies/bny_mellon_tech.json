@@ -7,7 +7,7 @@
   "sector": "Asset Servicing & Financial Infrastructure Technology",
   "headquarters": "Pune, Maharashtra",
   "website": "",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
   "liveRoleCount": 3,
   "status": "verified",
   "confidence": "high",
@@ -37,15 +37,23 @@
         "Cross-Functional Collaboration"
       ],
       "preferredSkills": [
-        "Prometheus",
-        "Natural Language Processing",
         "Azure",
         "AWS",
-        "Grafana",
         "Scalable Logging & Monitoring",
         "Distributed Tracing",
         "CI/CD Pipelines",
         "MLOps"
+      ],
+      "named": [
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Statistics",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "CI/CD",
+        "Splunk",
+        "Distributed systems"
       ],
       "facts": {
         "employment": "Full time"
@@ -68,6 +76,7 @@
       "requiredSkills": [
         "Technical Leadership & Mentorship"
       ],
+      "named": [],
       "facts": {
         "yearsMin": 5,
         "yearsMax": 9,
@@ -91,6 +100,9 @@
       "requiredSkills": [
         "System Design",
         "CI/CD Pipelines"
+      ],
+      "named": [
+        "CI/CD"
       ],
       "facts": {
         "yearsMin": 13,

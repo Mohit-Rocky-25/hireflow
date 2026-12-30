@@ -7,7 +7,7 @@
   "sector": "Network Security & SASE",
   "headquarters": "Bengaluru, India",
   "website": "",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
   "liveRoleCount": 10,
   "status": "verified",
   "confidence": "high",
@@ -30,6 +30,9 @@
         "Cybersecurity",
         "Networking Protocols",
         "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "SIEM"
       ],
       "facts": {
         "employment": "Full time"
@@ -54,6 +57,9 @@
         "Networking Protocols",
         "Cross-Functional Collaboration"
       ],
+      "named": [
+        "SIEM"
+      ],
       "facts": {
         "employment": "Full time"
       }
@@ -74,6 +80,9 @@
       ],
       "requiredSkills": [
         "Cybersecurity"
+      ],
+      "named": [
+        "SIEM"
       ],
       "facts": {
         "employment": "Full time"
@@ -96,6 +105,9 @@
       "requiredSkills": [
         "Cybersecurity"
       ],
+      "named": [
+        "SIEM"
+      ],
       "facts": {
         "employment": "Full time"
       }
@@ -117,6 +129,9 @@
       "requiredSkills": [
         "Cybersecurity"
       ],
+      "named": [
+        "SIEM"
+      ],
       "facts": {
         "employment": "Full time"
       }
@@ -137,6 +152,9 @@
       ],
       "requiredSkills": [
         "Cybersecurity"
+      ],
+      "named": [
+        "SIEM"
       ],
       "facts": {
         "employment": "Full time"
@@ -163,8 +181,7 @@
         "OAuth2 & JWT",
         "Data Encryption & SSL/TLS",
         "Networking Protocols",
-        "Root Cause Analysis & Debugging",
-        "Computer Science Fundamentals"
+        "Root Cause Analysis & Debugging"
       ],
       "preferredSkills": [
         "Python",
@@ -176,6 +193,18 @@
         "Azure",
         "GCP",
         "Cybersecurity"
+      ],
+      "named": [
+        "Python",
+        "Go",
+        "Shell scripting",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Linux",
+        "Networking",
+        "Operating systems",
+        "IAM"
       ],
       "facts": {
         "yearsMin": 12,
@@ -199,6 +228,9 @@
       ],
       "requiredSkills": [
         "Cybersecurity"
+      ],
+      "named": [
+        "SIEM"
       ],
       "facts": {
         "employment": "Full time"
@@ -230,6 +262,15 @@
         "Root Cause Analysis & Debugging",
         "Cross-Functional Collaboration"
       ],
+      "named": [
+        "Python",
+        "Ansible",
+        "REST APIs",
+        "Networking",
+        "Security testing",
+        "SIEM",
+        "IAM"
+      ],
       "facts": {
         "yearsMin": 10,
         "yearsMax": 15,
@@ -252,6 +293,9 @@
       ],
       "requiredSkills": [
         "Cybersecurity"
+      ],
+      "named": [
+        "SIEM"
       ],
       "facts": {
         "employment": "Full time"

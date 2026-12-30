@@ -7,8 +7,8 @@
   "sector": "Identity & Device Management",
   "headquarters": "Louisville, USA",
   "website": "https://jumpcloud.com",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
-  "liveRoleCount": 10,
+  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "liveRoleCount": 7,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -46,6 +46,19 @@
         "Kubernetes",
         "Docker"
       ],
+      "named": [
+        "Python",
+        "Go",
+        "Rust",
+        "ETL / data pipelines",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "IAM",
+        "Agile / Scrum"
+      ],
       "facts": {
         "degree": "Bachelor’s degree",
         "employment": "Full Time"
@@ -63,103 +76,18 @@
       "firstSeen": "2026-12-22T11:32:29.820Z",
       "contentHash": "0cc47151ce8cab1f365c93fda01116ca47afcbd295922e731b46d8174f702923",
       "competencies": [
-        "aws",
-        "security",
-        "systemdesign"
+        "systemdesign",
+        "dsa"
       ],
       "requiredSkills": [
-        "OAuth2 & JWT",
         "System Design",
-        "Feature Engineering",
-        "AWS",
         "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "IAM"
       ],
       "facts": {
         "yearsMin": 12,
-        "degree": "Bachelor’s degree",
-        "employment": "Full Time"
-      }
-    },
-    {
-      "id": "lever-135899b9-8cd1-4803-b3d8-919673540640",
-      "title": "Engineering Manager, Devices - India",
-      "level": "Engineering Manager",
-      "location": "Bangalore, India - Remote",
-      "workplaceType": "remote",
-      "team": "Software Engineering",
-      "department": "Engineering",
-      "sourceUrl": "https://jobs.lever.co/jumpcloud/135899b9-8cd1-4803-b3d8-919673540640",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "8b8ea88022bdf9a6460fc2ae9722202074951aa5f699c547d8792660bd8a2942",
-      "competencies": [
-        "java",
-        "python",
-        "golang",
-        "aws",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "AWS",
-        "GCP",
-        "Azure"
-      ],
-      "preferredSkills": [
-        "Operating Systems",
-        "Go",
-        "C++",
-        "Python",
-        "Java"
-      ],
-      "facts": {
-        "yearsMin": 4,
-        "degree": "Bachelor’s degree",
-        "employment": "Full Time"
-      }
-    },
-    {
-      "id": "lever-828ca670-fdab-4b79-91ef-8995db298a19",
-      "title": "Engineering Manager, Privileged Access Management (PAM)  - India",
-      "level": "Engineering Manager",
-      "location": "Bangalore, India - Remote",
-      "workplaceType": "remote",
-      "team": "Software Engineering",
-      "department": "Engineering",
-      "sourceUrl": "https://jobs.lever.co/jumpcloud/828ca670-fdab-4b79-91ef-8995db298a19",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "bc1d1e2b87e830b742443410cb8c11914ef39744036da4157b1dacec51a9ba87",
-      "competencies": [
-        "java",
-        "golang",
-        "nodejs",
-        "typescript",
-        "aws",
-        "databases",
-        "devops",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "System Design",
-        "Scalable Logging & Monitoring",
-        "Grafana",
-        "Site Reliability Engineering",
-        "Node.js",
-        "JavaScript",
-        "Go",
-        "C#",
-        ".NET",
-        "Terraform",
-        "Continuous Delivery",
-        "AWS",
-        "GCP",
-        "MongoDB",
-        "Ansible"
-      ],
-      "preferredSkills": [
-        "OAuth2 & JWT"
-      ],
-      "facts": {
-        "yearsMin": 10,
         "degree": "Bachelor’s degree",
         "employment": "Full Time"
       }
@@ -177,17 +105,20 @@
       "contentHash": "c8deded418d7af6456aae9624f567bdcd0724c7f229e9640ac3aae121cdcf38c",
       "competencies": [
         "devops",
-        "security",
         "systemdesign"
       ],
       "requiredSkills": [
         "System Design",
-        "OAuth2 & JWT",
         "Git",
         "Root Cause Analysis & Debugging"
       ],
       "preferredSkills": [
         "CI/CD Pipelines"
+      ],
+      "named": [
+        "CI/CD",
+        "Test automation",
+        "Salesforce"
       ],
       "facts": {
         "yearsMin": 5,
@@ -221,6 +152,14 @@
         "Postman",
         "SQL",
         "CI/CD Pipelines"
+      ],
+      "named": [
+        "JavaScript",
+        "SQL",
+        "CI/CD",
+        "Test automation",
+        "API testing",
+        "Salesforce"
       ],
       "facts": {
         "yearsMin": 5,
@@ -260,10 +199,32 @@
         "End-to-End Testing",
         "System Design",
         "Linux",
-        "Prometheus",
-        "Grafana",
         "Site Reliability Engineering",
-        "PostgreSQL"
+        "PostgreSQL",
+        "SQL Server",
+        "Docker"
+      ],
+      "named": [
+        "TypeScript",
+        "C#",
+        "Go",
+        "SQL",
+        ".NET",
+        "PostgreSQL",
+        "SQL Server",
+        "AWS",
+        "Kubernetes",
+        "Docker",
+        "CI/CD",
+        "Git",
+        "Linux",
+        "REST APIs",
+        "gRPC",
+        "Microservices",
+        "Playwright / Cypress",
+        "Test automation",
+        "IAM",
+        "Agile / Scrum"
       ],
       "facts": {
         "degree": "Bachelor’s degree",
@@ -286,7 +247,6 @@
         "golang",
         "nodejs",
         "react",
-        "aws",
         "devops",
         "security",
         "concurrency",
@@ -299,10 +259,19 @@
         "Python",
         "CI/CD Pipelines",
         "Vue.js",
-        "AWS",
         "Terraform",
         "Continuous Delivery",
         "Distributed Systems"
+      ],
+      "named": [
+        "Python",
+        "Go",
+        "Vue",
+        "Node.js",
+        "Terraform",
+        "CI/CD",
+        "Test automation",
+        "IAM"
       ],
       "facts": {
         "yearsMin": 8,
@@ -325,8 +294,6 @@
         "python",
         "ml",
         "databases",
-        "devops",
-        "security",
         "concurrency",
         "systemdesign"
       ],
@@ -339,7 +306,6 @@
         "Python",
         "Airflow",
         "Kafka",
-        "Prometheus",
         "MLOps",
         "Feature Engineering",
         "Generative AI"
@@ -347,57 +313,19 @@
       "preferredSkills": [
         "Snowflake",
         "gRPC",
-        "Data Lake Architecture",
-        "OAuth2 & JWT"
+        "Data Lake Architecture"
       ],
-      "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "Full Time"
-      }
-    },
-    {
-      "id": "lever-b8ed1bf7-4a73-4a10-9e4f-a9d95bf520f2",
-      "title": "Staff Software Engineer, Identity & AI Platform- India",
-      "level": "Staff",
-      "location": "Bangalore, India - Remote",
-      "workplaceType": "remote",
-      "team": "Software Engineering",
-      "department": "Engineering",
-      "sourceUrl": "https://jobs.lever.co/jumpcloud/b8ed1bf7-4a73-4a10-9e4f-a9d95bf520f2",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "a9e396c1a7d449be1f76e25c70c21256d5c3911e76d2b1d7f3d04e99db290069",
-      "competencies": [
-        "java",
-        "python",
-        "golang",
-        "typescript",
-        "aws",
-        "kubernetes",
-        "databases",
-        "devops",
-        "security",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Kafka",
-        "PostgreSQL",
-        "Redis",
-        "Kubernetes",
-        "Go",
-        "Object-Oriented Design",
-        "TypeScript",
-        "Java",
+      "named": [
         "Python",
-        "Distributed Systems",
-        "Data Modeling",
-        "NoSQL Architecture",
-        "OAuth2 & JWT",
-        "AWS",
-        "GCP"
-      ],
-      "preferredSkills": [
-        "gRPC"
+        "Go",
+        "SQL",
+        "Kafka",
+        "Airflow",
+        "Snowflake",
+        "ETL / data pipelines",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Statistics"
       ],
       "facts": {
         "degree": "Bachelor’s degree",

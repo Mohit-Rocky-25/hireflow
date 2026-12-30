@@ -7,12 +7,108 @@
   "sector": "Travel Tech",
   "headquarters": "Seattle, USA",
   "website": "https://www.expediagroup.com",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
   "liveRoleCount": 4,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
   "roles": [
+    {
+      "id": "wd-expedia-R-111402-1",
+      "title": "Data Scientist III - Product Analytics: Payments, Orders & Reservations",
+      "level": "Senior",
+      "location": "Gurugram, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://expedia.wd108.myworkdayjobs.com/search/job/India---Gurgaon/Data-Scientist-III---Product-Analytics--Payments--Orders---Reservations_R-111402-1",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "7a2324d9831195b43a9a3b33bf5e18dc24c03690f31a763e124e9106e9dd6e26",
+      "competencies": [
+        "python",
+        "ml",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "SQL",
+        "Python",
+        "Machine Learning",
+        "Statistical Analysis & A/B Testing"
+      ],
+      "preferredSkills": [
+        "Big Data Technologies"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Databricks",
+        "Machine learning",
+        "Statistics"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-expedia-R-110931",
+      "title": "Security Engineer II",
+      "level": "Mid-Level",
+      "location": "Gurugram, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://expedia.wd108.myworkdayjobs.com/search/job/India---Gurgaon/Security-Engineer-II_R-110931",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "33256da7307172ea2bb46e18e42c7b7e81c526712e61908408e058c4d7ca461a",
+      "competencies": [
+        "ml",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "High Availability & Fault Tolerance",
+        "Cybersecurity",
+        "Generative AI",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Generative AI / LLMs",
+        "Git",
+        "Security testing",
+        "SIEM"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-expedia-R-111464-1",
+      "title": "Oracle Cloud EPM TRCS Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, Gurugram, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://expedia.wd108.myworkdayjobs.com/search/job/India---Gurgaon/Oracle-Cloud-EPM-TRCS-Engineer_R-111464-1",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "dc595fec2f8e99a43beeffdebcb36fd21bdb5b1351284cd70fe857cd26db8ffa",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Data Governance & Quality",
+        "Release Management",
+        "REST APIs",
+        "ETL Pipelines",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 7,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      },
+      "lastVerified": "2026-12-29T07:12:48.191Z"
+    },
     {
       "id": "wd-expedia-R-112012",
       "title": "Data Engineer III",
@@ -57,96 +153,8 @@
       "facts": {
         "yearsMin": 5,
         "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-expedia-R-111402-1",
-      "title": "Data Scientist III - Product Analytics: Payments, Orders & Reservations",
-      "level": "Senior",
-      "location": "Gurugram, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://expedia.wd108.myworkdayjobs.com/search/job/India---Gurgaon/Data-Scientist-III---Product-Analytics--Payments--Orders---Reservations_R-111402-1",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "7a2324d9831195b43a9a3b33bf5e18dc24c03690f31a763e124e9106e9dd6e26",
-      "competencies": [
-        "python",
-        "ml",
-        "databases",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Grafana",
-        "System Design",
-        "SQL",
-        "Python",
-        "Machine Learning",
-        "Statistical Analysis & A/B Testing",
-        "Computer Science Fundamentals"
-      ],
-      "preferredSkills": [
-        "Big Data Technologies"
-      ],
-      "facts": {
-        "yearsMin": 5,
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-expedia-R-110931",
-      "title": "Security Engineer II",
-      "level": "Mid-Level",
-      "location": "Gurugram, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://expedia.wd108.myworkdayjobs.com/search/job/India---Gurgaon/Security-Engineer-II_R-110931",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "33256da7307172ea2bb46e18e42c7b7e81c526712e61908408e058c4d7ca461a",
-      "competencies": [
-        "ml",
-        "devops",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Grafana",
-        "High Availability & Fault Tolerance",
-        "Cybersecurity",
-        "Terraform",
-        "Generative AI",
-        "Natural Language Processing",
-        "Root Cause Analysis & Debugging"
-      ],
-      "facts": {
-        "yearsMin": 3,
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-expedia-R-111464-1",
-      "title": "Oracle Cloud EPM TRCS Engineer",
-      "level": "Senior",
-      "location": "Bengaluru, Gurugram, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://expedia.wd108.myworkdayjobs.com/search/job/India---Gurgaon/Oracle-Cloud-EPM-TRCS-Engineer_R-111464-1",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "dc595fec2f8e99a43beeffdebcb36fd21bdb5b1351284cd70fe857cd26db8ffa",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "System Design",
-        "Data Governance & Quality",
-        "Release Management",
-        "REST APIs",
-        "ETL Pipelines",
-        "Root Cause Analysis & Debugging"
-      ],
-      "facts": {
-        "yearsMin": 7,
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full time"
-      }
+      },
+      "lastVerified": "2026-12-29T07:12:48.191Z"
     }
   ]
 }

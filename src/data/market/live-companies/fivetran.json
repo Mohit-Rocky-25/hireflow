@@ -7,7 +7,7 @@
   "sector": "Data Integration",
   "headquarters": "Oakland, USA",
   "website": "https://www.fivetran.com",
-  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
   "liveRoleCount": 14,
   "standalone": true,
   "status": "verified",
@@ -205,45 +205,6 @@
       }
     },
     {
-      "id": "gh-7787913003",
-      "title": "Senior Software Engineer",
-      "level": "Senior",
-      "location": "Bengaluru, Karnataka, India, APAC",
-      "workplaceType": "unspecified",
-      "department": "Engineering Department",
-      "sourceUrl": "https://www.fivetran.com/careers/job?gh_jid=7787913003",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "ae9113e4b7efe000ec31e954bb093c56ab26a82f5adbdecc8410088ef131edc7",
-      "competencies": [
-        "python",
-        "databases",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Data Warehousing",
-        "SQL",
-        "Snowflake",
-        "Continuous Documentation",
-        "Python"
-      ],
-      "preferredSkills": [
-        "CI/CD Pipelines",
-        "GitHub Actions"
-      ],
-      "named": [
-        "Python",
-        "SQL",
-        "Snowflake",
-        "Databricks",
-        "BigQuery",
-        "dbt",
-        "CI/CD",
-        "Git"
-      ],
-      "facts": {}
-    },
-    {
       "id": "gh-8046982003",
       "title": "Senior Software Engineer",
       "level": "Senior",
@@ -299,6 +260,45 @@
       "facts": {
         "yearsMin": 5
       }
+    },
+    {
+      "id": "gh-7787913003",
+      "title": "Senior Software Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, Karnataka, India, APAC",
+      "workplaceType": "unspecified",
+      "department": "Engineering Department",
+      "sourceUrl": "https://www.fivetran.com/careers/job?gh_jid=7787913003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "ae9113e4b7efe000ec31e954bb093c56ab26a82f5adbdecc8410088ef131edc7",
+      "competencies": [
+        "python",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Data Warehousing",
+        "SQL",
+        "Snowflake",
+        "Continuous Documentation",
+        "Python"
+      ],
+      "preferredSkills": [
+        "CI/CD Pipelines",
+        "GitHub Actions"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Snowflake",
+        "Databricks",
+        "BigQuery",
+        "dbt",
+        "CI/CD",
+        "Git"
+      ],
+      "facts": {}
     },
     {
       "id": "gh-8046052003",

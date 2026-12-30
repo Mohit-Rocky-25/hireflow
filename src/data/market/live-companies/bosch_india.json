@@ -7,7 +7,7 @@
   "sector": "Automotive Software / IoT",
   "headquarters": "Bangalore",
   "website": "",
-  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
   "liveRoleCount": 32,
   "status": "verified",
   "confidence": "high",
@@ -903,43 +903,6 @@
       }
     },
     {
-      "id": "sr-744000167090534",
-      "title": "Senior C++ Software Engineer - ADAS Simulation",
-      "level": "Senior",
-      "location": "bangalore, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000167090534",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "67325baf5f6738aaf3a8c39bf1abffd9a12196d0733560088c0a5c86af15b111",
-      "competencies": [
-        "python",
-        "devops",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "C++",
-        "Python",
-        "CI/CD Pipelines",
-        "Integration Testing",
-        "Object-Oriented Design",
-        "Concurrency & Multithreading",
-        "Technical Leadership & Mentorship",
-        "Cross-Functional Collaboration",
-        "Root Cause Analysis & Debugging"
-      ],
-      "named": [
-        "Python",
-        "C++",
-        "CI/CD",
-        "Object-oriented programming"
-      ],
-      "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
       "id": "sr-744000167086098",
       "title": "Senior-DevOps-Infrastructure_Support_SME-Ban",
       "level": "Senior",
@@ -1166,6 +1129,28 @@
       ],
       "facts": {
         "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000166913364",
+      "title": "Network Engineer",
+      "level": "Mid-Level",
+      "location": "bangalore, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000166913364",
+      "firstSeen": "2026-12-30T06:35:16.719Z",
+      "contentHash": "fb3611e468727183776c56560f51837b4f9e510ef889f48d28cf6fc6d20af244",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [],
+      "facts": {
+        "yearsMin": 2,
         "employment": "Full-time"
       }
     }

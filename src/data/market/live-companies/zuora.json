@@ -7,7 +7,7 @@
   "sector": "Subscription Billing Software",
   "headquarters": "Redwood City, USA",
   "website": "https://www.zuora.com",
-  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
   "liveRoleCount": 6,
   "standalone": true,
   "status": "verified",
@@ -157,13 +157,13 @@
       }
     },
     {
-      "id": "gh-7411760",
+      "id": "gh-8138522",
       "title": "Sr. Solutions Architect - Workday",
       "level": "Staff",
       "location": "Chennai, Tamil Nadu, India",
       "workplaceType": "unspecified",
       "department": "Corporate Information Technology",
-      "sourceUrl": "https://boards.greenhouse.io/zuora/jobs/7411760?gh_jid=7411760",
+      "sourceUrl": "https://boards.greenhouse.io/zuora/jobs/8138522?gh_jid=8138522",
       "firstSeen": "2026-12-29T14:22:56.984Z",
       "contentHash": "3b2559daf3737b195b4b06c8832ccbcf38e043b28c60794eed9cc0d852bbcb0e",
       "competencies": [
@@ -200,13 +200,13 @@
       }
     },
     {
-      "id": "gh-8138522",
+      "id": "gh-7411760",
       "title": "Sr. Solutions Architect - Workday",
       "level": "Staff",
       "location": "Chennai, Tamil Nadu, India",
       "workplaceType": "unspecified",
       "department": "Corporate Information Technology",
-      "sourceUrl": "https://boards.greenhouse.io/zuora/jobs/8138522?gh_jid=8138522",
+      "sourceUrl": "https://boards.greenhouse.io/zuora/jobs/7411760?gh_jid=7411760",
       "firstSeen": "2026-12-29T14:22:56.984Z",
       "contentHash": "3b2559daf3737b195b4b06c8832ccbcf38e043b28c60794eed9cc0d852bbcb0e",
       "competencies": [

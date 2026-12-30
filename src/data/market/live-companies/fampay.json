@@ -7,7 +7,7 @@
   "sector": "Fintech",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://fampay.in",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
   "liveRoleCount": 3,
   "standalone": true,
   "status": "verified",
@@ -26,14 +26,19 @@
       "competencies": [
         "python",
         "databases",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
         "SQL",
         "Python",
-        "Real-Time Analytics",
-        "Grafana"
+        "Real-Time Analytics"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "BigQuery",
+        "Excel",
+        "Statistics"
       ],
       "facts": {
         "yearsMin": 3,
@@ -63,7 +68,6 @@
       ],
       "requiredSkills": [
         "Kubernetes",
-        "Feature Engineering",
         "Kafka",
         "Prometheus",
         "CI/CD Pipelines",
@@ -72,11 +76,11 @@
         "Site Reliability Engineering",
         "Continuous Delivery",
         "Linux",
-        "Grafana",
         "Networking Protocols",
         "EKS",
         "GCP",
-        "Azure"
+        "Azure",
+        "Python"
       ],
       "preferredSkills": [
         "Scalable Logging & Monitoring",
@@ -84,6 +88,15 @@
         "Vulnerability Scanning",
         "DevSecOps",
         "Real-Time Analytics"
+      ],
+      "named": [
+        "Python",
+        "Kubernetes",
+        "Terraform",
+        "CI/CD",
+        "Linux",
+        "Prometheus",
+        "Operating systems"
       ],
       "facts": {
         "employment": "Full Time"
@@ -109,6 +122,12 @@
         "Vulnerability Scanning",
         "AWS",
         "Azure"
+      ],
+      "named": [
+        "SQL",
+        "AWS",
+        "Azure",
+        "Security testing"
       ],
       "facts": {
         "yearsMin": 2,

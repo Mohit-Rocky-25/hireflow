@@ -7,7 +7,7 @@
   "sector": "Marketing SaaS",
   "headquarters": "Dallas, USA",
   "website": "https://www.gohighlevel.com",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
   "liveRoleCount": 40,
   "standalone": true,
   "status": "verified",
@@ -43,11 +43,22 @@
         "Cloud Cost Optimization",
         "Terraform",
         "High Availability & Fault Tolerance",
-        "Grafana",
-        "AWS",
         "Cybersecurity",
         "Kubernetes",
-        "Distributed Systems"
+        "Distributed Systems",
+        "Root Cause Analysis & Debugging",
+        "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "Google Cloud",
+        "Kubernetes",
+        "Terraform",
+        "CI/CD",
+        "Microservices",
+        "Distributed systems",
+        "Operating systems",
+        "Security testing",
+        "IAM"
       ],
       "facts": {
         "yearsMin": 14,
@@ -67,7 +78,6 @@
       "firstSeen": "2026-12-22T11:32:29.820Z",
       "contentHash": "741a02e8321d24c4432f4a9294f3272830dababe6921c0b1f2675ee839b02ca7",
       "competencies": [
-        "golang",
         "aws",
         "kubernetes",
         "databases",
@@ -80,7 +90,6 @@
         "Microservices",
         "System Design",
         "Distributed Systems",
-        "Go",
         "High Availability & Fault Tolerance",
         "Message Queuing Patterns",
         "gRPC",
@@ -90,7 +99,20 @@
         "Redis",
         "MongoDB",
         "Serverless Databases",
-        "Real-Time Analytics"
+        "Real-Time Analytics",
+        "CI/CD Pipelines"
+      ],
+      "named": [
+        "MongoDB",
+        "Redis",
+        "Google Cloud",
+        "Kubernetes",
+        "CI/CD",
+        "gRPC",
+        "Microservices",
+        "Distributed systems",
+        "Operating systems",
+        "Test automation"
       ],
       "facts": {
         "yearsMin": 8
@@ -112,7 +134,6 @@
         "typescript",
         "aws",
         "databases",
-        "devops",
         "concurrency",
         "systemdesign"
       ],
@@ -120,7 +141,6 @@
         "Operating Systems",
         "Microservices",
         "System Design",
-        "Feature Engineering",
         "Distributed Systems",
         "Node.js",
         "TypeScript",
@@ -130,8 +150,19 @@
         "Redis",
         "Elasticsearch",
         "Real-Time Analytics",
-        "Prometheus",
         "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "TypeScript",
+        "Go",
+        "Node.js",
+        "MongoDB",
+        "Redis",
+        "Elasticsearch",
+        "Google Cloud",
+        "Microservices",
+        "Distributed systems",
+        "Operating systems"
       ],
       "facts": {
         "employment": "Employee India"
@@ -168,11 +199,25 @@
         "Node.js",
         "GCP",
         "AWS",
-        "Feature Engineering",
         "High Availability & Fault Tolerance",
         "Grafana",
         "Elasticsearch",
-        "Root Cause Analysis & Debugging"
+        "Root Cause Analysis & Debugging",
+        "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "Python",
+        "Go",
+        "Node.js",
+        "Elasticsearch",
+        "AWS",
+        "Google Cloud",
+        "Prometheus",
+        "Grafana",
+        "Microservices",
+        "Distributed systems",
+        "Operating systems",
+        "IAM"
       ],
       "facts": {
         "yearsMin": 10,
@@ -195,14 +240,12 @@
         "python",
         "nodejs",
         "react",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
         "Operating Systems",
         "Microservices",
-        "System Design",
-        "Grafana"
+        "System Design"
       ],
       "preferredSkills": [
         "ETL Pipelines",
@@ -212,6 +255,20 @@
         "Python",
         "Java",
         "Statistical Analysis & A/B Testing"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "React",
+        "Angular",
+        "Vue",
+        "Node.js",
+        "ETL / data pipelines",
+        "Generative AI / LLMs",
+        "Git",
+        "Microservices",
+        "System design",
+        "Operating systems"
       ],
       "facts": {
         "employment": "Employee India"
@@ -247,18 +304,41 @@
         "Elasticsearch",
         "Real-Time Analytics",
         "Distributed Systems",
-        "Feature Engineering",
         "Serverless Databases",
         "Redis",
-        "Prometheus",
         "CI/CD Pipelines",
-        "Docker"
+        "Docker",
+        "Kubernetes",
+        "Terraform"
       ],
       "preferredSkills": [
         "Cloud Architecture",
         "Kafka",
         "Apache Spark",
         "Big Data Technologies"
+      ],
+      "named": [
+        "SQL",
+        "Node.js",
+        "PostgreSQL",
+        "MongoDB",
+        "Redis",
+        "Elasticsearch",
+        "Kafka",
+        "Spark",
+        "ETL / data pipelines",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "Ansible",
+        "CI/CD",
+        "Microservices",
+        "Distributed systems",
+        "System design",
+        "Operating systems"
       ],
       "facts": {
         "yearsMin": 7,
@@ -291,7 +371,6 @@
         "Microservices",
         "System Design",
         "React",
-        "Feature Engineering",
         "Statistical Analysis & A/B Testing",
         "Distributed Systems",
         "Go",
@@ -301,7 +380,24 @@
         "Generative AI",
         "Prometheus",
         "Grafana",
-        "Distributed Tracing"
+        "Distributed Tracing",
+        "High Availability & Fault Tolerance"
+      ],
+      "named": [
+        "Go",
+        "SQL",
+        "React",
+        "Vue",
+        "Node.js",
+        "PostgreSQL",
+        "ETL / data pipelines",
+        "Generative AI / LLMs",
+        "Prometheus",
+        "Grafana",
+        "Microservices",
+        "Distributed systems",
+        "System design",
+        "Operating systems"
       ],
       "facts": {
         "yearsMin": 6,
@@ -320,7 +416,6 @@
       "firstSeen": "2026-12-22T11:32:29.820Z",
       "contentHash": "6da11a2ef41f673dcff3e3ca478a4d98f355ef0f435f67a0a910830c175786ba",
       "competencies": [
-        "golang",
         "react",
         "aws",
         "kubernetes",
@@ -333,7 +428,6 @@
         "Operating Systems",
         "Microservices",
         "System Design",
-        "Go",
         "MongoDB",
         "Serverless Databases",
         "Real-Time Analytics",
@@ -342,9 +436,22 @@
         "Distributed Tracing",
         "Data Modeling",
         "gRPC",
-        "Ansible",
         "Message Queuing Patterns",
-        "Prometheus"
+        "Site Reliability Engineering",
+        "High Availability & Fault Tolerance",
+        "CI/CD Pipelines"
+      ],
+      "named": [
+        "Vue",
+        "MongoDB",
+        "Redis",
+        "Google Cloud",
+        "Kubernetes",
+        "CI/CD",
+        "gRPC",
+        "Microservices",
+        "Distributed systems",
+        "Operating systems"
       ],
       "facts": {
         "employment": "Employee India"
@@ -396,6 +503,24 @@
         "RabbitMQ",
         "Real-Time Analytics"
       ],
+      "named": [
+        "JavaScript",
+        "TypeScript",
+        "React",
+        "Vue",
+        "Node.js",
+        "MongoDB",
+        "Redis",
+        "Kafka",
+        "AWS",
+        "Google Cloud",
+        "CI/CD",
+        "REST APIs",
+        "Microservices",
+        "Distributed systems",
+        "System design",
+        "Operating systems"
+      ],
       "facts": {
         "yearsMin": 6,
         "employment": "Employee India"
@@ -431,6 +556,17 @@
       "preferredSkills": [
         "Machine Learning"
       ],
+      "named": [
+        "Python",
+        "SQL",
+        "Snowflake",
+        "dbt",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Statistics",
+        "Microservices",
+        "Operating systems"
+      ],
       "facts": {
         "employment": "Employee India"
       }
@@ -464,6 +600,14 @@
         "GCP",
         "Azure",
         "MLOps"
+      ],
+      "named": [
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "CI/CD",
+        "Microservices",
+        "Operating systems"
       ],
       "facts": {
         "yearsMin": 7,
@@ -509,6 +653,24 @@
         "Distributed Tracing",
         "Node.js"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "TypeScript",
+        "Node.js",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "CI/CD",
+        "Prometheus",
+        "Grafana",
+        "REST APIs",
+        "Microservices",
+        "Distributed systems",
+        "Operating systems"
+      ],
       "facts": {
         "yearsMin": 8,
         "employment": "Employee India"
@@ -545,15 +707,27 @@
         "OAuth2 & JWT",
         "CI/CD Pipelines",
         "Vulnerability Scanning",
-        "Terraform",
         "Generative AI",
         "Machine Learning",
         "ETL Pipelines",
-        "Ansible",
-        "Docker"
+        "Docker",
+        "Kubernetes",
+        "Python"
       ],
-      "preferredSkills": [
-        "Feature Engineering"
+      "named": [
+        "Python",
+        "JavaScript",
+        "Go",
+        "Shell scripting",
+        "ETL / data pipelines",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Kubernetes",
+        "Docker",
+        "CI/CD",
+        "Microservices",
+        "Operating systems",
+        "Security testing"
       ],
       "facts": {
         "yearsMin": 8,
@@ -586,7 +760,6 @@
         "Generative AI",
         "Statistical Analysis & A/B Testing",
         "Machine Learning",
-        "Natural Language Processing",
         "Vector Search & Embeddings",
         "GCP",
         "AWS",
@@ -594,7 +767,20 @@
         "MLOps",
         "LangChain",
         "Python",
-        "CI/CD Pipelines"
+        "CI/CD Pipelines",
+        "TypeScript"
+      ],
+      "named": [
+        "Python",
+        "TypeScript",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "PyTorch",
+        "AWS",
+        "Google Cloud",
+        "CI/CD",
+        "Microservices",
+        "Operating systems"
       ],
       "facts": {
         "yearsMin": 9,
@@ -614,19 +800,19 @@
       "contentHash": "b6c0894ab0e375581c6a247c8b757bf7866ef6727368f0de904e6cbf668e1654",
       "competencies": [
         "ml",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
         "Operating Systems",
         "Microservices",
         "System Design",
-        "Prometheus",
         "Generative AI"
       ],
-      "preferredSkills": [
-        "Grafana",
-        "Feature Engineering"
+      "named": [
+        "Generative AI / LLMs",
+        "Microservices",
+        "Operating systems",
+        "Salesforce"
       ],
       "facts": {
         "yearsMin": 12,
@@ -648,22 +834,28 @@
         "typescript",
         "ml",
         "databases",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
         "Operating Systems",
         "Microservices",
         "System Design",
-        "Prometheus",
         "Data Structures",
         "Generative AI"
       ],
       "preferredSkills": [
         "JavaScript",
+        "SQL"
+      ],
+      "named": [
+        "JavaScript",
         "SQL",
-        "Grafana",
-        "Feature Engineering"
+        "Generative AI / LLMs",
+        "Microservices",
+        "Data structures and algorithms",
+        "Operating systems",
+        "Salesforce",
+        "ServiceNow"
       ],
       "facts": {
         "yearsMin": 12,
@@ -683,19 +875,18 @@
       "contentHash": "066fb3cc5ab1a96424f0253ce0d4ca357f3282fd8bde675776ecd5018d470cda",
       "competencies": [
         "ml",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
         "Operating Systems",
         "Microservices",
         "System Design",
-        "Prometheus",
         "Generative AI"
       ],
-      "preferredSkills": [
-        "Grafana",
-        "Feature Engineering"
+      "named": [
+        "Generative AI / LLMs",
+        "Microservices",
+        "Operating systems"
       ],
       "facts": {
         "yearsMin": 12,
@@ -726,6 +917,13 @@
         "Postman",
         "Root Cause Analysis & Debugging"
       ],
+      "named": [
+        "SQL",
+        "REST APIs",
+        "Microservices",
+        "Operating systems",
+        "API testing"
+      ],
       "facts": {
         "yearsMin": 2,
         "yearsMax": 4,
@@ -750,14 +948,12 @@
         "typescript",
         "aws",
         "databases",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
         "Operating Systems",
         "Microservices",
         "System Design",
-        "Grafana",
         "Vue.js",
         "TypeScript",
         "Statistical Analysis & A/B Testing",
@@ -768,13 +964,30 @@
         "Elasticsearch",
         "Redis",
         "JavaScript",
-        "HTML5"
+        "HTML5",
+        "CSS3"
       ],
       "preferredSkills": [
         "Design Systems",
         "GCP",
         "Serverless",
         "End-to-End Testing"
+      ],
+      "named": [
+        "JavaScript",
+        "TypeScript",
+        "SQL",
+        "HTML / CSS",
+        "Vue",
+        "Node.js",
+        "PostgreSQL",
+        "Redis",
+        "Elasticsearch",
+        "Google Cloud",
+        "Git",
+        "Microservices",
+        "Operating systems",
+        "Playwright / Cypress"
       ],
       "facts": {
         "yearsMin": 5,
@@ -820,6 +1033,25 @@
         "Redis",
         "TypeScript",
         "Tailwind CSS"
+      ],
+      "named": [
+        "TypeScript",
+        "Go",
+        "SQL",
+        "Vue",
+        "Node.js",
+        "MongoDB",
+        "Redis",
+        "Elasticsearch",
+        "Kafka",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "CI/CD",
+        "Git",
+        "Microservices",
+        "Distributed systems",
+        "Operating systems"
       ],
       "facts": {
         "yearsMin": 2,
@@ -867,6 +1099,22 @@
         "Zero Trust Security",
         "Jira & Agile"
       ],
+      "named": [
+        "JavaScript",
+        "TypeScript",
+        "HTML / CSS",
+        "React",
+        "Vue",
+        "Node.js",
+        "MongoDB",
+        "Redis",
+        "Git",
+        "REST APIs",
+        "Microservices",
+        "Operating systems",
+        "Playwright / Cypress",
+        "Unit testing"
+      ],
       "facts": {
         "employment": "Employee India"
       }
@@ -901,7 +1149,6 @@
         "NestJS",
         "REST APIs",
         "Vue.js",
-        "Prometheus",
         "JavaScript",
         "React",
         "Angular",
@@ -918,6 +1165,26 @@
         "Docker",
         "Kubernetes",
         "GCP"
+      ],
+      "named": [
+        "JavaScript",
+        "TypeScript",
+        "React",
+        "Angular",
+        "Vue",
+        "Node.js",
+        "MongoDB",
+        "Redis",
+        "Elasticsearch",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "CI/CD",
+        "Git",
+        "REST APIs",
+        "Microservices",
+        "Operating systems",
+        "Test automation"
       ],
       "facts": {
         "yearsMin": 3,
@@ -952,7 +1219,6 @@
         "Operating Systems",
         "Microservices",
         "System Design",
-        "Prometheus",
         "TypeScript",
         "Node.js",
         "JavaScript",
@@ -963,12 +1229,36 @@
         "Distributed Systems",
         "Data Modeling",
         "Caching Strategies",
-        "Docker"
+        "Docker",
+        "AWS"
       ],
       "preferredSkills": [
         "Kafka",
         "Redis",
         "Kubernetes"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "TypeScript",
+        "C#",
+        "Go",
+        "Node.js",
+        "Redis",
+        "Elasticsearch",
+        "Kafka",
+        "AWS",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "CI/CD",
+        "Grafana",
+        "REST APIs",
+        "Microservices",
+        "Distributed systems",
+        "Operating systems",
+        "Agile / Scrum"
       ],
       "facts": {
         "employment": "Employee India"
@@ -986,7 +1276,6 @@
       "firstSeen": "2026-12-22T11:32:29.820Z",
       "contentHash": "3c6629fc31d40cd43d409c6bbdde7cb57cfda3c319c1d6cf0fb6f8bde0f4e5b4",
       "competencies": [
-        "golang",
         "nodejs",
         "react",
         "ml",
@@ -1017,8 +1306,23 @@
         "Elasticsearch",
         "Real-Time Analytics",
         "NestJS",
-        "Go",
         "Zero Trust Security"
+      ],
+      "named": [
+        "SQL",
+        "Vue",
+        "Node.js",
+        "PostgreSQL",
+        "MongoDB",
+        "Redis",
+        "Elasticsearch",
+        "Kafka",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Git",
+        "Microservices",
+        "Distributed systems",
+        "Operating systems"
       ],
       "facts": {
         "employment": "Employee India"
@@ -1059,6 +1363,20 @@
         "MongoDB",
         "PostgreSQL"
       ],
+      "named": [
+        "SQL",
+        "Vue",
+        "Node.js",
+        "PostgreSQL",
+        "MongoDB",
+        "Redis",
+        "Elasticsearch",
+        "Kafka",
+        "Git",
+        "Microservices",
+        "Distributed systems",
+        "Operating systems"
+      ],
       "facts": {
         "employment": "Employee India"
       }
@@ -1082,8 +1400,11 @@
         "Operating Systems",
         "Microservices",
         "System Design",
-        "Feature Engineering",
         "Enterprise Integration Patterns"
+      ],
+      "named": [
+        "Microservices",
+        "Operating systems"
       ],
       "facts": {
         "employment": "Employee India"
@@ -1107,7 +1428,6 @@
         "aws",
         "kubernetes",
         "databases",
-        "devops",
         "concurrency",
         "systemdesign"
       ],
@@ -1122,11 +1442,26 @@
         "MongoDB",
         "Serverless Databases",
         "Caching Strategies",
-        "Grafana",
         "Message Queuing Patterns",
         "TypeScript",
         "Real-Time Analytics",
-        "Elasticsearch"
+        "Elasticsearch",
+        "Go"
+      ],
+      "named": [
+        "TypeScript",
+        "Go",
+        "SQL",
+        "Node.js",
+        "MongoDB",
+        "Redis",
+        "Elasticsearch",
+        "Kafka",
+        "Google Cloud",
+        "Kubernetes",
+        "Microservices",
+        "Data structures and algorithms",
+        "Operating systems"
       ],
       "facts": {
         "yearsMin": 4,
@@ -1170,9 +1505,9 @@
         "Redis",
         "Site Reliability Engineering",
         "Grafana",
-        "AWS",
         "TypeScript",
-        "Kubernetes"
+        "Kubernetes",
+        "Message Queuing Patterns"
       ],
       "preferredSkills": [
         "Prometheus",
@@ -1184,6 +1519,24 @@
         "CI/CD Pipelines",
         "Jenkins",
         "WebSockets"
+      ],
+      "named": [
+        "TypeScript",
+        "Go",
+        "Vue",
+        "Node.js",
+        "MongoDB",
+        "Redis",
+        "Elasticsearch",
+        "Google Cloud",
+        "Kubernetes",
+        "Jenkins",
+        "CI/CD",
+        "Prometheus",
+        "Grafana",
+        "Microservices",
+        "Operating systems",
+        "IAM"
       ],
       "facts": {
         "yearsMin": 5,
@@ -1209,8 +1562,6 @@
         "aws",
         "kubernetes",
         "databases",
-        "devops",
-        "security",
         "concurrency",
         "systemdesign"
       ],
@@ -1221,19 +1572,40 @@
         "Vue.js",
         "Node.js",
         "NestJS",
-        "Grafana",
         "Web Performance Optimization",
         "State Management",
         "Redis",
         "Real-Time Analytics",
         "MongoDB",
         "Serverless Databases",
-        "Natural Language Processing",
-        "Unit Testing"
+        "Unit Testing",
+        "TypeScript",
+        "React"
       ],
       "preferredSkills": [
         "Go",
         "ETL Pipelines"
+      ],
+      "named": [
+        "TypeScript",
+        "Go",
+        "React",
+        "Vue",
+        "Node.js",
+        "MongoDB",
+        "Redis",
+        "Snowflake",
+        "BigQuery",
+        "ETL / data pipelines",
+        "Generative AI / LLMs",
+        "Statistics",
+        "Google Cloud",
+        "Kubernetes",
+        "Git",
+        "Microservices",
+        "Operating systems",
+        "Test automation",
+        "IAM"
       ],
       "facts": {
         "degree": "Bachelor’s degree",
@@ -1265,7 +1637,6 @@
         "Operating Systems",
         "Microservices",
         "System Design",
-        "Feature Engineering",
         "Node.js",
         "Vue.js",
         "CI/CD Pipelines",
@@ -1275,12 +1646,27 @@
         "Serverless Databases",
         "Kubernetes",
         "GCP",
-        "Grafana",
-        "End-to-End Testing"
+        "End-to-End Testing",
+        "Technical Leadership & Mentorship",
+        "Jira & Agile"
       ],
       "preferredSkills": [
         "Kafka",
         "RabbitMQ"
+      ],
+      "named": [
+        "Vue",
+        "Node.js",
+        "MongoDB",
+        "Kafka",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "CI/CD",
+        "REST APIs",
+        "Microservices",
+        "System design",
+        "Operating systems"
       ],
       "facts": {
         "yearsMin": 4,
@@ -1315,7 +1701,6 @@
         "Microservices",
         "System Design",
         "CI/CD Pipelines",
-        "Prometheus",
         "Machine Learning",
         "End-to-End Testing",
         "Java",
@@ -1325,11 +1710,33 @@
         "Jenkins",
         "GitHub Actions",
         "Docker",
-        "Kubernetes"
+        "Kubernetes",
+        "AWS"
       ],
       "preferredSkills": [
         "Continuous Delivery",
         "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "TypeScript",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "Microservices",
+        "Distributed systems",
+        "Operating systems",
+        "Selenium",
+        "Playwright / Cypress",
+        "Test automation"
       ],
       "facts": {
         "employment": "Employee India"
@@ -1362,7 +1769,6 @@
         "OAuth2 & JWT",
         "TypeScript",
         "JavaScript",
-        "AWS",
         "MongoDB",
         "Serverless Databases",
         "SQL",
@@ -1370,7 +1776,23 @@
         "Security Compliance",
         "Caching Strategies",
         "Node.js",
-        "NestJS"
+        "NestJS",
+        "Express.js"
+      ],
+      "named": [
+        "JavaScript",
+        "TypeScript",
+        "SQL",
+        "Node.js",
+        "MongoDB",
+        "Elasticsearch",
+        "Google Cloud",
+        "CI/CD",
+        "Git",
+        "REST APIs",
+        "Microservices",
+        "Operating systems",
+        "IAM"
       ],
       "facts": {
         "employment": "Employee India"
@@ -1390,7 +1812,6 @@
       "competencies": [
         "nodejs",
         "databases",
-        "devops",
         "concurrency",
         "systemdesign"
       ],
@@ -1401,8 +1822,6 @@
         "MongoDB",
         "Serverless Databases",
         "Elasticsearch",
-        "Prometheus",
-        "Grafana",
         "Continuous Documentation",
         "Design Systems",
         "Distributed Systems",
@@ -1414,9 +1833,21 @@
         "ETL Pipelines",
         "Redis",
         "Big Data Technologies",
-        "Feature Engineering",
         "Kafka",
         "Node.js"
+      ],
+      "named": [
+        "Node.js",
+        "MongoDB",
+        "Redis",
+        "Elasticsearch",
+        "Kafka",
+        "BigQuery",
+        "ETL / data pipelines",
+        "Microservices",
+        "Distributed systems",
+        "System design",
+        "Operating systems"
       ],
       "facts": {
         "yearsMin": 8,
@@ -1451,7 +1882,6 @@
         "Prometheus",
         "GCP",
         "AWS",
-        "Feature Engineering",
         "Site Reliability Engineering",
         "Go",
         "Python",
@@ -1459,7 +1889,24 @@
         "Grafana",
         "Elasticsearch",
         "Distributed Systems",
-        "High Availability & Fault Tolerance"
+        "High Availability & Fault Tolerance",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Python",
+        "Go",
+        "Node.js",
+        "Elasticsearch",
+        "Generative AI / LLMs",
+        "AWS",
+        "Google Cloud",
+        "Prometheus",
+        "Grafana",
+        "Microservices",
+        "Distributed systems",
+        "System design",
+        "Operating systems",
+        "IAM"
       ],
       "facts": {
         "yearsMin": 12,
@@ -1506,6 +1953,30 @@
         "REST APIs",
         "Caching Strategies"
       ],
+      "named": [
+        "Java",
+        "TypeScript",
+        "Go",
+        "SQL",
+        "Node.js",
+        "PostgreSQL",
+        "MySQL",
+        "MongoDB",
+        "Redis",
+        "Elasticsearch",
+        "Kafka",
+        "ETL / data pipelines",
+        "AWS",
+        "Google Cloud",
+        "Kubernetes",
+        "Prometheus",
+        "Grafana",
+        "REST APIs",
+        "Microservices",
+        "Distributed systems",
+        "System design",
+        "Operating systems"
+      ],
       "facts": {
         "yearsMin": 8,
         "employment": "EE Full-Time"
@@ -1535,7 +2006,6 @@
         "Operating Systems",
         "Microservices",
         "System Design",
-        "Feature Engineering",
         "GCP",
         "Redis",
         "Design Systems",
@@ -1546,7 +2016,22 @@
         "Serverless Databases",
         "Real-Time Analytics",
         "Elasticsearch",
-        "Distributed Systems"
+        "Distributed Systems",
+        "SQL"
+      ],
+      "named": [
+        "TypeScript",
+        "Go",
+        "SQL",
+        "Node.js",
+        "MongoDB",
+        "Redis",
+        "Elasticsearch",
+        "Google Cloud",
+        "Kubernetes",
+        "Microservices",
+        "Distributed systems",
+        "Operating systems"
       ],
       "facts": {
         "yearsMin": 10,
@@ -1568,7 +2053,6 @@
         "nodejs",
         "react",
         "typescript",
-        "devops",
         "concurrency",
         "systemdesign"
       ],
@@ -1581,13 +2065,24 @@
         "Vue.js",
         "Angular",
         "Svelte",
-        "Prometheus",
         "Contract Testing",
         "Web Performance Optimization",
         "Web Accessibility",
         "Distributed Systems",
         "JavaScript",
-        "TypeScript"
+        "TypeScript",
+        "HTML5"
+      ],
+      "named": [
+        "JavaScript",
+        "TypeScript",
+        "HTML / CSS",
+        "React",
+        "Angular",
+        "Vue",
+        "Node.js",
+        "Microservices",
+        "Operating systems"
       ],
       "facts": {
         "employment": "Employee India"
@@ -1623,6 +2118,17 @@
         "DynamoDB",
         "SQL"
       ],
+      "named": [
+        "SQL",
+        "PostgreSQL",
+        "MySQL",
+        "MongoDB",
+        "Cassandra",
+        "DynamoDB",
+        "Microservices",
+        "Distributed systems",
+        "Operating systems"
+      ],
       "facts": {
         "yearsMin": 9,
         "employment": "Employee India"
@@ -1654,6 +2160,13 @@
       "preferredSkills": [
         "Natural Language Processing"
       ],
+      "named": [
+        "Machine learning",
+        "Generative AI / LLMs",
+        "NLP",
+        "Microservices",
+        "Operating systems"
+      ],
       "facts": {
         "yearsMin": 8,
         "employment": "Employee India"
@@ -1672,16 +2185,21 @@
       "contentHash": "cfe475ce9673313ad8d65f9878d27843e1dfe2aae6ee2dc63a37e3cd5dfa5a8a",
       "competencies": [
         "ml",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
         "Operating Systems",
         "Microservices",
         "System Design",
-        "Prometheus",
         "Generative AI",
         "ETL Pipelines"
+      ],
+      "named": [
+        "ETL / data pipelines",
+        "Generative AI / LLMs",
+        "Microservices",
+        "Operating systems",
+        "Salesforce"
       ],
       "facts": {
         "yearsMin": 8,

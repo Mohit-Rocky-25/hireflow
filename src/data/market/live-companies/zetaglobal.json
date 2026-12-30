@@ -7,7 +7,7 @@
   "sector": "Marketing Technology",
   "headquarters": "New York, USA",
   "website": "https://zetaglobal.com",
-  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
+  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
   "liveRoleCount": 19,
   "standalone": true,
   "status": "verified",
@@ -487,6 +487,55 @@
       }
     },
     {
+      "id": "gh-5978700004",
+      "title": "Senior Backend Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/zetaglobal/jobs/5978700004",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "contentHash": "6447cc332f8fe28881a9c20b1aa378229a304c01d52770a88d98efb735c2c0cf",
+      "competencies": [
+        "java",
+        "python",
+        "aws",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Distributed Systems",
+        "Cloud Architecture",
+        "Java",
+        "Ruby",
+        "Python",
+        "Kafka",
+        "Elasticsearch",
+        "AWS",
+        "Object-Oriented Programming",
+        "HTML5",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Ruby",
+        "HTML / CSS",
+        "Elasticsearch",
+        "Kafka",
+        "AWS",
+        "Distributed systems",
+        "System design",
+        "Object-oriented programming",
+        "Unit testing"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "degree": "Master’s degree"
+      }
+    },
+    {
       "id": "gh-5117219004",
       "title": "Senior Backend Engineer",
       "level": "Senior",
@@ -535,55 +584,6 @@
       "facts": {
         "yearsMin": 4,
         "degree": "Bachelor’s or Master’s degree"
-      }
-    },
-    {
-      "id": "gh-5978700004",
-      "title": "Senior Backend Engineer",
-      "level": "Senior",
-      "location": "Bengaluru, Karnataka, India",
-      "workplaceType": "unspecified",
-      "department": "Engineering",
-      "sourceUrl": "https://job-boards.greenhouse.io/zetaglobal/jobs/5978700004",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "6447cc332f8fe28881a9c20b1aa378229a304c01d52770a88d98efb735c2c0cf",
-      "competencies": [
-        "java",
-        "python",
-        "aws",
-        "databases",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Distributed Systems",
-        "Cloud Architecture",
-        "Java",
-        "Ruby",
-        "Python",
-        "Kafka",
-        "Elasticsearch",
-        "AWS",
-        "Object-Oriented Programming",
-        "HTML5",
-        "Technical Leadership & Mentorship"
-      ],
-      "named": [
-        "Python",
-        "Java",
-        "Ruby",
-        "HTML / CSS",
-        "Elasticsearch",
-        "Kafka",
-        "AWS",
-        "Distributed systems",
-        "System design",
-        "Object-oriented programming",
-        "Unit testing"
-      ],
-      "facts": {
-        "yearsMin": 6,
-        "degree": "Master’s degree"
       }
     },
     {

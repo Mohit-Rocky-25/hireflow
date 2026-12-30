@@ -7,8 +7,8 @@
   "sector": "Fintech",
   "headquarters": "Bangalore",
   "website": "https://razorpay.com/jobs",
-  "lastSyncedAt": "2026-12-29T14:27:01.130Z",
-  "liveRoleCount": 3,
+  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "liveRoleCount": 4,
   "status": "verified",
   "confidence": "high",
   "roles": [
@@ -96,6 +96,51 @@
       "facts": {
         "yearsMin": 2,
         "yearsMax": 4
+      }
+    },
+    {
+      "id": "gh-4767141005",
+      "title": "Senior Software Development Engineer",
+      "level": "Senior",
+      "location": "Bengaluru",
+      "workplaceType": "unspecified",
+      "department": "Engineering",
+      "sourceUrl": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4767141005",
+      "firstSeen": "2026-12-30T06:35:16.719Z",
+      "contentHash": "dc2e0b5e60f0088008d087dc98761a9eb7db5e680d8acd723dc2f1a5eabbac50",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "REST APIs",
+        "PHP",
+        "Python",
+        "Django",
+        "Go",
+        "Java",
+        "C++",
+        "System Design"
+      ],
+      "preferredSkills": [
+        "High Availability & Fault Tolerance"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "C++",
+        "Go",
+        "PHP",
+        "Django / Flask / FastAPI",
+        "Generative AI / LLMs",
+        "Git",
+        "REST APIs",
+        "Salesforce"
+      ],
+      "facts": {
+        "yearsMin": 3
       }
     }
   ]

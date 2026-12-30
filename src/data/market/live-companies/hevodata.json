@@ -7,7 +7,7 @@
   "sector": "Data Integration",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://hevodata.com",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
   "liveRoleCount": 15,
   "standalone": true,
   "status": "verified",
@@ -44,6 +44,18 @@
         "Algorithms",
         "Computer Science Fundamentals"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "TypeScript",
+        "Snowflake",
+        "BigQuery",
+        "ETL / data pipelines",
+        "REST APIs",
+        "Data structures and algorithms",
+        "Object-oriented programming",
+        "API testing"
+      ],
       "facts": {
         "degree": "Bachelor’s degree",
         "employment": "Full time"
@@ -78,6 +90,16 @@
         "PostgreSQL",
         "MySQL",
         "SQL Server"
+      ],
+      "named": [
+        "Java",
+        "SQL",
+        "PostgreSQL",
+        "MySQL",
+        "SQL Server",
+        "ETL / data pipelines",
+        "REST APIs",
+        "Object-oriented programming"
       ],
       "facts": {
         "employment": "Full time"
@@ -114,6 +136,18 @@
         "Postman",
         "Technical Leadership & Mentorship"
       ],
+      "named": [
+        "Java",
+        "Kafka",
+        "Snowflake",
+        "Databricks",
+        "BigQuery",
+        "Generative AI / LLMs",
+        "Kubernetes",
+        "GraphQL",
+        "Distributed systems",
+        "API testing"
+      ],
       "facts": {
         "employment": "Full time"
       }
@@ -130,7 +164,6 @@
       "firstSeen": "2026-12-22T11:32:29.820Z",
       "contentHash": "b0971b65a3458736ed4d595279375f2e78525c7391608bf2ca403fb4d0e2ca2f",
       "competencies": [
-        "devops",
         "databases",
         "concurrency",
         "systemdesign"
@@ -140,10 +173,17 @@
         "Data Warehousing",
         "Snowflake",
         "Data Lake Architecture",
-        "Prometheus",
         "Distributed Systems",
         "System Design",
         "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Snowflake",
+        "Databricks",
+        "BigQuery",
+        "ETL / data pipelines",
+        "Distributed systems",
+        "System design"
       ],
       "facts": {
         "yearsMin": 10,
@@ -190,6 +230,29 @@
         "Ruby",
         "Shell Scripting",
         "Networking Protocols"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "TypeScript",
+        "Go",
+        "Ruby",
+        "SQL",
+        "Shell scripting",
+        "React",
+        "Angular",
+        "MySQL",
+        "Redis",
+        "Kafka",
+        "ETL / data pipelines",
+        "AWS",
+        "Docker",
+        "Terraform",
+        "Ansible",
+        "CI/CD",
+        "Microservices",
+        "Distributed systems",
+        "Networking"
       ],
       "facts": {
         "yearsMin": 3,
@@ -238,6 +301,28 @@
         "Networking Protocols",
         "Docker"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "TypeScript",
+        "Go",
+        "SQL",
+        "Shell scripting",
+        "React",
+        "Angular",
+        "MySQL",
+        "Redis",
+        "Kafka",
+        "ETL / data pipelines",
+        "AWS",
+        "Docker",
+        "Terraform",
+        "Ansible",
+        "CI/CD",
+        "Microservices",
+        "Distributed systems",
+        "Networking"
+      ],
       "facts": {
         "yearsMin": 6,
         "degree": "Bachelor’s degree",
@@ -272,6 +357,15 @@
         "Algorithms",
         "Computer Science Fundamentals"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "TypeScript",
+        "ETL / data pipelines",
+        "REST APIs",
+        "Data structures and algorithms",
+        "Object-oriented programming"
+      ],
       "facts": {
         "degree": "Bachelor’s degree",
         "employment": "Full time"
@@ -290,12 +384,10 @@
       "contentHash": "4972f57db743d8fb3d3ec3b80e47ebf65d6e30644957af7ce17cf5291ed7b010",
       "competencies": [
         "java",
-        "security",
         "systemdesign"
       ],
       "requiredSkills": [
         "Neo4j",
-        "OAuth2 & JWT",
         "System Design",
         "ETL Pipelines",
         "Object-Oriented Design",
@@ -306,6 +398,13 @@
         "Technical Leadership & Mentorship",
         "Root Cause Analysis & Debugging",
         "Computer Science Fundamentals"
+      ],
+      "named": [
+        "Java",
+        "ETL / data pipelines",
+        "REST APIs",
+        "Data structures and algorithms",
+        "Object-oriented programming"
       ],
       "facts": {
         "degree": "Bachelor’s degree",
@@ -340,6 +439,13 @@
         "Algorithms",
         "Distributed Systems",
         "Computer Science Fundamentals"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Distributed systems",
+        "Data structures and algorithms",
+        "Object-oriented programming"
       ],
       "facts": {
         "yearsMin": 4,
@@ -377,6 +483,13 @@
         "Distributed Systems",
         "Computer Science Fundamentals"
       ],
+      "named": [
+        "Python",
+        "Java",
+        "Distributed systems",
+        "Data structures and algorithms",
+        "Object-oriented programming"
+      ],
       "facts": {
         "yearsMin": 5,
         "yearsMax": 8,
@@ -402,6 +515,10 @@
       ],
       "requiredSkills": [
         "Security Compliance",
+        "AWS"
+      ],
+      "named": [
+        "ETL / data pipelines",
         "AWS"
       ],
       "facts": {
@@ -440,6 +557,17 @@
         "MySQL",
         "SQL Server"
       ],
+      "named": [
+        "Java",
+        "SQL",
+        "PostgreSQL",
+        "MySQL",
+        "SQL Server",
+        "ETL / data pipelines",
+        "REST APIs",
+        "Distributed systems",
+        "Object-oriented programming"
+      ],
       "facts": {
         "yearsMin": 3,
         "yearsMax": 6,
@@ -477,6 +605,22 @@
         "Airflow",
         "Jira"
       ],
+      "named": [
+        "SQL",
+        "PostgreSQL",
+        "MySQL",
+        "Kafka",
+        "Airflow",
+        "Snowflake",
+        "BigQuery",
+        "dbt",
+        "ETL / data pipelines",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Salesforce",
+        "Jira"
+      ],
       "facts": {
         "yearsMin": 2,
         "yearsMax": 4,
@@ -506,7 +650,6 @@
       ],
       "requiredSkills": [
         "System Design",
-        "Prometheus",
         "AWS",
         "Kubernetes",
         "GCP",
@@ -519,12 +662,29 @@
         "Python",
         "Go",
         "Shell Scripting",
-        "Jenkins"
+        "Jenkins",
+        "Networking Protocols"
       ],
       "preferredSkills": [
         "Cloud Architecture",
         "Cloud Cost Optimization",
         "Security Compliance"
+      ],
+      "named": [
+        "Python",
+        "Go",
+        "Shell scripting",
+        "ETL / data pipelines",
+        "AWS",
+        "Google Cloud",
+        "Kubernetes",
+        "Terraform",
+        "Ansible",
+        "Jenkins",
+        "CI/CD",
+        "Grafana",
+        "Networking",
+        "IAM"
       ],
       "facts": {
         "employment": "Full time"
@@ -545,15 +705,12 @@
         "java",
         "kubernetes",
         "ml",
-        "security",
         "databases",
         "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
-        "OAuth2 & JWT",
         "Distributed Systems",
-        "Natural Language Processing",
         "Generative AI",
         "High Availability & Fault Tolerance",
         "Java",
@@ -561,6 +718,17 @@
         "Snowflake",
         "Postman",
         "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Java",
+        "Snowflake",
+        "BigQuery",
+        "ETL / data pipelines",
+        "Generative AI / LLMs",
+        "Kubernetes",
+        "Distributed systems",
+        "API testing",
+        "Unit testing"
       ],
       "facts": {
         "yearsMin": 8,

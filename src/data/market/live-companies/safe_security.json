@@ -7,7 +7,7 @@
   "sector": "Cyber Risk Quantification",
   "headquarters": "Bengaluru, India",
   "website": "",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
   "liveRoleCount": 11,
   "status": "verified",
   "confidence": "high",
@@ -32,7 +32,6 @@
         "kubernetes",
         "ml",
         "databases",
-        "devops",
         "security",
         "concurrency",
         "systemdesign"
@@ -40,9 +39,7 @@
       "requiredSkills": [
         "Cybersecurity",
         "Operating Systems",
-        "Natural Language Processing",
         "Generative AI",
-        "Prometheus",
         "Microservices",
         "Distributed Systems",
         "Node.js",
@@ -52,7 +49,32 @@
         "Angular",
         "Vue.js",
         "SQL",
-        "AWS"
+        "AWS",
+        "Elastic Container Service",
+        "RabbitMQ"
+      ],
+      "named": [
+        "Python",
+        "TypeScript",
+        "Go",
+        "SQL",
+        "React",
+        "Angular",
+        "Vue",
+        "Node.js",
+        "PostgreSQL",
+        "MySQL",
+        "Redis",
+        "DynamoDB",
+        "Kafka",
+        "Snowflake",
+        "Generative AI / LLMs",
+        "AWS",
+        "Git",
+        "Microservices",
+        "Distributed systems",
+        "Operating systems",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 8,
@@ -103,12 +125,35 @@
       ],
       "preferredSkills": [
         "Distributed Tracing",
-        "Natural Language Processing",
         "PyTorch",
         "Generative AI",
         "TypeScript",
         "Express.js",
         "React"
+      ],
+      "named": [
+        "Python",
+        "TypeScript",
+        "Go",
+        "SQL",
+        "React",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "PyTorch",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "CI/CD",
+        "Linux",
+        "Prometheus",
+        "Grafana",
+        "Microservices",
+        "Distributed systems",
+        "Operating systems",
+        "Agile / Scrum"
       ],
       "facts": {
         "degree": "Bachelor’s or Master’s degree",
@@ -141,8 +186,6 @@
         "Cybersecurity",
         "Operating Systems",
         "Git",
-        "Prometheus",
-        "Grafana",
         "Code Review & Quality Standards",
         "Python",
         "Java",
@@ -151,8 +194,21 @@
         "Microservices",
         "System Design",
         "CI/CD Pipelines",
-        "Natural Language Processing",
-        "Generative AI"
+        "Generative AI",
+        "Kubernetes",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Go",
+        "Generative AI / LLMs",
+        "Kubernetes",
+        "CI/CD",
+        "Git",
+        "Microservices",
+        "Distributed systems",
+        "Operating systems"
       ],
       "facts": {
         "employment": "Full-time"
@@ -178,9 +234,13 @@
         "Cybersecurity",
         "Operating Systems",
         "Python",
+        "REST APIs"
+      ],
+      "named": [
+        "Python",
+        "Generative AI / LLMs",
         "REST APIs",
-        "Natural Language Processing",
-        "Computer Science Fundamentals"
+        "Operating systems"
       ],
       "facts": {
         "degree": "Bachelor’s or Master’s degree",
@@ -226,6 +286,23 @@
         "Azure",
         "Docker",
         "Kubernetes"
+      ],
+      "named": [
+        "Python",
+        "Go",
+        "SQL",
+        "Node.js",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "REST APIs",
+        "Microservices",
+        "Distributed systems",
+        "System design",
+        "Operating systems"
       ],
       "facts": {
         "yearsMin": 1,
@@ -273,6 +350,24 @@
         "Docker",
         "Kubernetes"
       ],
+      "named": [
+        "Python",
+        "Go",
+        "SQL",
+        "Node.js",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Git",
+        "REST APIs",
+        "Microservices",
+        "Distributed systems",
+        "System design",
+        "Operating systems"
+      ],
       "facts": {
         "yearsMin": 3,
         "yearsMax": 5,
@@ -312,11 +407,24 @@
         "Technical Leadership & Mentorship"
       ],
       "preferredSkills": [
-        "Prometheus",
         "OAuth2 & JWT",
         "AWS",
         "GCP",
         "Azure"
+      ],
+      "named": [
+        "Kotlin",
+        "Android",
+        "iOS",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "CI/CD",
+        "Git",
+        "REST APIs",
+        "Operating systems",
+        "Figma"
       ],
       "facts": {
         "yearsMin": 3,
@@ -338,7 +446,6 @@
       "competencies": [
         "python",
         "kubernetes",
-        "devops",
         "security",
         "systemdesign"
       ],
@@ -347,8 +454,6 @@
         "Operating Systems",
         "Linux",
         "Linux Kernel & Systems Programming",
-        "OAuth2 & JWT",
-        "Grafana",
         "C++",
         "Python",
         "Networking Protocols",
@@ -356,6 +461,17 @@
         "Asynchronous Programming",
         "Docker",
         "Kubernetes"
+      ],
+      "named": [
+        "Python",
+        "C++",
+        "Go",
+        "Kubernetes",
+        "Docker",
+        "Linux",
+        "Networking",
+        "Operating systems",
+        "Security testing"
       ],
       "facts": {
         "yearsMin": 3,
@@ -392,15 +508,29 @@
         "AWS",
         "Serverless",
         "API Gateway",
-        "Feature Engineering",
-        "Natural Language Processing",
         "CI/CD Pipelines",
         "Docker",
         "Kubernetes",
         "Python",
         "Java",
         "JavaScript",
-        "TypeScript"
+        "TypeScript",
+        "Cross-Functional Collaboration",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "TypeScript",
+        "Go",
+        "Generative AI / LLMs",
+        "AWS",
+        "Kubernetes",
+        "Docker",
+        "CI/CD",
+        "Operating systems",
+        "Test automation"
       ],
       "facts": {
         "yearsMin": 5,
@@ -428,14 +558,12 @@
         "kubernetes",
         "ml",
         "databases",
-        "devops",
         "security",
         "systemdesign"
       ],
       "requiredSkills": [
         "Cybersecurity",
         "Operating Systems",
-        "Feature Engineering",
         "Object-Oriented Design",
         "Microservices",
         "AWS",
@@ -447,7 +575,27 @@
         "Express.js",
         "React",
         "Angular",
-        "Vue.js"
+        "Vue.js",
+        "SQL"
+      ],
+      "named": [
+        "Python",
+        "TypeScript",
+        "Go",
+        "SQL",
+        "React",
+        "Angular",
+        "Vue",
+        "Node.js",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Git",
+        "Microservices",
+        "Operating systems"
       ],
       "facts": {
         "yearsMin": 8,
@@ -473,7 +621,6 @@
         "aws",
         "ml",
         "databases",
-        "devops",
         "security",
         "concurrency",
         "systemdesign"
@@ -493,7 +640,22 @@
         "Azure",
         "System Design",
         "Distributed Systems",
-        "Terraform"
+        "Generative AI"
+      ],
+      "named": [
+        "Python",
+        "TypeScript",
+        "Go",
+        "SQL",
+        "Node.js",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Git",
+        "Distributed systems",
+        "System design",
+        "Operating systems"
       ],
       "facts": {
         "yearsMin": 5,

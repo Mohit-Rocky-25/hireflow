@@ -7,7 +7,7 @@
   "sector": "Consulting",
   "headquarters": "Amstelveen, NL",
   "website": "",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
   "liveRoleCount": 2,
   "status": "verified",
   "confidence": "high",
@@ -41,6 +41,13 @@
         "GCP",
         "Python",
         "Security Compliance"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "AWS",
+        "Azure",
+        "Google Cloud"
       ],
       "facts": {
         "yearsMin": 3,
@@ -78,6 +85,13 @@
         "GCP",
         "Python",
         "Security Compliance"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "AWS",
+        "Azure",
+        "Google Cloud"
       ],
       "facts": {
         "yearsMin": 3,

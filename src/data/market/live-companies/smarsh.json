@@ -7,7 +7,7 @@
   "sector": "RegTech & Digital Communications Compliance SaaS",
   "headquarters": "Bengaluru, Karnataka",
   "website": "",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
   "liveRoleCount": 2,
   "status": "verified",
   "confidence": "high",
@@ -51,6 +51,29 @@
         "SQL Server",
         "PostgreSQL"
       ],
+      "named": [
+        "Java",
+        "JavaScript",
+        "TypeScript",
+        "SQL",
+        "HTML / CSS",
+        "React",
+        "Angular",
+        ".NET",
+        "PostgreSQL",
+        "MySQL",
+        "SQL Server",
+        "Machine learning",
+        "AWS",
+        "Kubernetes",
+        "Docker",
+        "CI/CD",
+        "Git",
+        "REST APIs",
+        "Microservices",
+        "IAM",
+        "Agile / Scrum"
+      ],
       "facts": {
         "yearsMin": 6,
         "yearsMax": 8,
@@ -73,7 +96,6 @@
         "aws",
         "kubernetes",
         "ml",
-        "devops",
         "kotlin",
         "databases",
         "concurrency",
@@ -94,7 +116,17 @@
         "Natural Language Processing",
         "Object-Oriented Design",
         "Generative AI",
-        "Prometheus"
+        "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "Python",
+        "Kotlin",
+        "Kafka",
+        "Machine learning",
+        "NLP",
+        "AWS",
+        "Kubernetes",
+        "System design"
       ],
       "facts": {
         "yearsMin": 2,

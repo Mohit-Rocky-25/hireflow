@@ -7,7 +7,7 @@
   "sector": "Data & AI Platform",
   "headquarters": "Bozeman, USA",
   "website": "https://www.snowflake.com",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
   "liveRoleCount": 6,
   "standalone": true,
   "status": "verified",
@@ -40,8 +40,20 @@
         "Machine Learning",
         "AWS",
         "Azure",
-        "Data Modeling",
-        "Feature Engineering"
+        "Data Modeling"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Hadoop",
+        "Snowflake",
+        "ETL / data pipelines",
+        "Tableau",
+        "Power BI",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Google Cloud"
       ],
       "facts": {
         "yearsMin": 10,
@@ -75,8 +87,20 @@
         "Machine Learning",
         "AWS",
         "Azure",
-        "Data Modeling",
-        "Feature Engineering"
+        "Data Modeling"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Hadoop",
+        "Snowflake",
+        "ETL / data pipelines",
+        "Tableau",
+        "Power BI",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Google Cloud"
       ],
       "facts": {
         "yearsMin": 10,
@@ -100,14 +124,12 @@
         "typescript",
         "kubernetes",
         "databases",
-        "devops",
         "security",
         "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
         "Snowflake",
-        "Prometheus",
         "OAuth2 & JWT",
         "Distributed Systems",
         "TypeScript",
@@ -115,10 +137,19 @@
         "Java",
         "MongoDB",
         "PostgreSQL",
-        "Docker",
         "Kubernetes",
-        "Feature Engineering",
         "Computer Science Fundamentals"
+      ],
+      "named": [
+        "Java",
+        "TypeScript",
+        "Go",
+        "SQL",
+        "PostgreSQL",
+        "MongoDB",
+        "Snowflake",
+        "Kubernetes",
+        "Distributed systems"
       ],
       "facts": {
         "yearsMin": 8,
@@ -151,8 +182,12 @@
       ],
       "preferredSkills": [
         "Caching Strategies",
-        "High Availability & Fault Tolerance",
-        "Feature Engineering"
+        "High Availability & Fault Tolerance"
+      ],
+      "named": [
+        "SQL",
+        "Snowflake",
+        "ETL / data pipelines"
       ],
       "facts": {
         "yearsMin": 2,
@@ -197,8 +232,20 @@
         "SQL",
         "AWS",
         "Azure",
-        "GCP",
-        "Feature Engineering"
+        "GCP"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "C++",
+        "Go",
+        "SQL",
+        "Snowflake",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud"
       ],
       "facts": {
         "yearsMin": 10,
@@ -222,15 +269,12 @@
         "aws",
         "ml",
         "databases",
-        "devops",
         "systemdesign"
       ],
       "requiredSkills": [
         "Snowflake",
         "Python",
         "SQL",
-        "Prometheus",
-        "Natural Language Processing",
         "Generative AI"
       ],
       "preferredSkills": [
@@ -239,8 +283,17 @@
         "AWS",
         "Azure",
         "GCP",
-        "Pandas",
-        "Feature Engineering"
+        "Pandas"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Snowflake",
+        "Generative AI / LLMs",
+        "pandas / NumPy",
+        "AWS",
+        "Azure",
+        "Google Cloud"
       ],
       "facts": {
         "yearsMin": 3,

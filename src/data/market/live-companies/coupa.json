@@ -7,7 +7,7 @@
   "sector": "Business Spend SaaS",
   "headquarters": "Foster City, USA",
   "website": "https://www.coupa.com",
-  "lastSyncedAt": "2026-12-29T07:12:48.191Z",
+  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
   "liveRoleCount": 5,
   "standalone": true,
   "status": "verified",
@@ -37,8 +37,6 @@
       ],
       "requiredSkills": [
         "Kafka",
-        "Feature Engineering",
-        "Natural Language Processing",
         "CI/CD Pipelines",
         ".NET",
         "Python",
@@ -50,7 +48,27 @@
         "Cloud Architecture",
         "AWS",
         "GCP",
-        "Jenkins"
+        "Jenkins",
+        "Docker",
+        "Kubernetes"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "C#",
+        ".NET",
+        "Kafka",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "AWS",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Jenkins",
+        "CI/CD",
+        "Microservices",
+        "Data structures and algorithms",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 8,
@@ -93,6 +111,25 @@
         "Pandas",
         "Big Data Technologies"
       ],
+      "named": [
+        "Python",
+        "SQL",
+        "Spark",
+        "Hadoop",
+        "Databricks",
+        "ETL / data pipelines",
+        "Machine learning",
+        "Deep learning",
+        "Generative AI / LLMs",
+        "NLP",
+        "PyTorch",
+        "TensorFlow",
+        "Statistics",
+        "AWS",
+        "Kubernetes",
+        "Docker",
+        "Data structures and algorithms"
+      ],
       "facts": {
         "yearsMin": 8,
         "degree": "PhD",
@@ -121,6 +158,13 @@
         "React",
         "Distributed Systems",
         "GraphQL"
+      ],
+      "named": [
+        "React",
+        ".NET",
+        "GraphQL",
+        "Microservices",
+        "Distributed systems"
       ],
       "facts": {
         "yearsMin": 5,
@@ -164,6 +208,27 @@
         "Pandas",
         "Feature Engineering"
       ],
+      "named": [
+        "Python",
+        "SQL",
+        "Spark",
+        "Databricks",
+        "Machine learning",
+        "Deep learning",
+        "Generative AI / LLMs",
+        "NLP",
+        "PyTorch",
+        "TensorFlow",
+        "Statistics",
+        "AWS",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "CI/CD",
+        "Microservices",
+        "System design",
+        "Object-oriented programming"
+      ],
       "facts": {
         "yearsMin": 8,
         "degree": "PhD",
@@ -194,7 +259,6 @@
         "AWS",
         "Terraform",
         "CI/CD Pipelines",
-        "Grafana",
         "Cybersecurity",
         "GCP",
         "Azure",
@@ -203,6 +267,20 @@
         "Go",
         "Git",
         "Vulnerability Scanning"
+      ],
+      "named": [
+        "Python",
+        "Go",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Terraform",
+        "CI/CD",
+        "Git",
+        "Security testing",
+        "SIEM",
+        "IAM"
       ],
       "facts": {
         "yearsMin": 10,
