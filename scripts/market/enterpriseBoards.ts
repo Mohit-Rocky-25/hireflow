@@ -24,6 +24,8 @@ export interface EnterprisePosting {
   plain: string;
   workplaceHint?: string;
   employment?: string;
+  /** The board's own posting date, as it writes it. */
+  posted?: unknown;
 }
 
 export interface ReadOptions {
@@ -222,9 +224,11 @@ async function readWorkdayBoard(slug: string, o: ReadOptions): Promise<Enterpris
         plain: htmlToText(d.jobDescription ?? ''),
         workplaceHint: d.remoteType,
         employment: d.timeType,
+        posted: d.startDate ?? p.postedOn,
       };
     },
     o,
+    (p) => p.postedOn,
   );
 }
 
@@ -263,14 +267,17 @@ async function readOracle(slug: string, o: ReadOptions): Promise<EnterprisePosti
         department: r.JobFamily || d?.Category || undefined,
         workplaceHint: r.WorkplaceType || undefined,
         employment: d?.JobSchedule || undefined,
+        posted: r.PostedDate ?? d?.ExternalPostedStartDate,
       };
     },
     o,
+    (r) => r.PostedDate,
   );
 }
 
 // ── Eightfold ──
 
+const seconds = (t: unknown) => (typeof t === 'number' ? t * 1000 : undefined);
 async function readEightfold(slug: string, o: ReadOptions): Promise<EnterprisePosting[]> {
   const [host, domain] = slug.split('/');
   const base = `https://${host}/api/apply/v2/jobs`;
@@ -301,9 +308,11 @@ async function readEightfold(slug: string, o: ReadOptions): Promise<EnterprisePo
         url: p.canonicalPositionUrl || `https://${host}/careers/job/${p.id}?domain=${domain}`,
         plain: htmlToText(d?.job_description ?? ''),
         workplaceHint: p.work_location_option || undefined,
+        posted: seconds(p.t_create),
       };
     },
     o,
+    (p) => seconds(p.t_create),
   );
 }
 
@@ -330,6 +339,7 @@ async function readAmazon(country: string, o: ReadOptions): Promise<EnterprisePo
         url: `https://www.amazon.jobs${j.job_path}`,
         plain: htmlToText(`${j.description ?? ''}<br/>Basic qualifications<br/>${j.basic_qualifications ?? ''}<br/>Preferred qualifications<br/>${j.preferred_qualifications ?? ''}`),
         employment: j.job_schedule_type || undefined,
+        posted: j.posted_date,
       });
     }
     if (jobs.length < 100) break;
@@ -368,12 +378,14 @@ async function withDetails<T extends { title?: string; name?: string; Title?: st
   idOf: (p: T) => string,
   read: (p: T, id: string) => Promise<EnterprisePosting | null>,
   o: ReadOptions,
+  /** The posting date the list itself gives, so a known posting gets it without being opened. */
+  postedOf?: (p: T) => unknown,
 ): Promise<EnterprisePosting[]> {
   const out: EnterprisePosting[] = [];
   const fresh: T[] = [];
   for (const p of picks) {
     const id = idOf(p);
-    if (o.known?.has(id)) out.push({ id, title: '', location: '', url: '', plain: '' });
+    if (o.known?.has(id)) out.push({ id, title: '', location: '', url: '', plain: '', posted: postedOf?.(p) });
     else fresh.push(p);
   }
   const titleOf = (p: T) => p.title ?? p.name ?? p.Title ?? '';

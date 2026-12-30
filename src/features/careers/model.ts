@@ -89,6 +89,8 @@ export interface Opening {
   url: string;
   /** Day HireFlow first saw it, and the last day it was still open. */
   added: string;
+  /** Day the employer posted it; null when its board does not say. */
+  posted: string | null;
   seen: string;
 }
 
@@ -174,6 +176,9 @@ function withoutIntro(company: string, openings: Opening[]): Opening[] {
 const count = <T,>(xs: Iterable<T>): Map<T, number> => { const m = new Map<T, number>(); for (const x of xs) m.set(x, (m.get(x) ?? 0) + 1); return m; };
 export const topOf = <T,>(xs: Iterable<T>): Array<[T, number]> => [...count(xs)].sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0])));
 
+/** By the day the employer posted it. Jobs with no posting day follow, by the day we found them. */
+const newestFirst = (a: Opening, b: Opening) => (b.posted ?? '').localeCompare(a.posted ?? '') || b.added.localeCompare(a.added);
+
 export function buildCareers(files: Record<string, StoredCompanyData>): Careers {
   const companies: CareerCompany[] = [];
   for (const [id, c] of Object.entries(files)) {
@@ -181,19 +186,19 @@ export function buildCareers(files: Record<string, StoredCompanyData>): Careers 
     const raw = (c.roles as StoredRole[]).map((r): Opening => ({
       id: r.id, title: r.title.replace(/\s+/g, ' ').replace(/\s+,/g, ',').trim(), companyId: id, company: name, kind: kindOf(r.title), step: stepOf(r.level, r.title, r.facts?.yearsMin), intern: r.level === 'Intern',
       places: placesOf(r), yearsMin: r.facts?.yearsMin ?? null, yearsMax: r.facts?.yearsMax ?? null, degree: r.facts?.degree ?? null, skills: r.named ?? [],
-      url: r.sourceUrl, added: (r.firstSeen ?? c.lastSyncedAt).slice(0, 10), seen: (r.lastVerified ?? c.lastSyncedAt).slice(0, 10),
+      url: r.sourceUrl, added: (r.firstSeen ?? c.lastSyncedAt).slice(0, 10), posted: r.posted ?? null, seen: (r.lastVerified ?? c.lastSyncedAt).slice(0, 10),
     }));
     // The same job posted twice under two numbers is one job to a reader.
     const once = new Set<string>();
     const single = raw.filter((o) => { const k = `${o.title}|${o.places.join()}|${o.yearsMin}`; return !once.has(k) && !!once.add(k); });
-    const openings = withoutIntro(name, single).sort((a, b) => b.added.localeCompare(a.added) || a.title.localeCompare(b.title));
+    const openings = withoutIntro(name, single).sort((a, b) => newestFirst(a, b) || a.title.localeCompare(b.title));
     companies.push({
       id, name, sector: c.sector, field: fieldOf(c.sector, id), site: getVerifiedCompanyUrl(id) ?? (c.website || null), jobsUrl: BOARD[c.ats]?.(c.slug) ?? c.website,
       onBoard: c.boardRoleCount ?? openings.length, openings, places: topOf(openings.flatMap((o) => o.places)).map(([p]) => p), freshers: openings.filter((o) => o.step === 'fresher').length, readOn: c.lastSyncedAt.startsWith('1970') ? null : c.lastSyncedAt.slice(0, 10),
     });
   }
   companies.sort((a, b) => b.onBoard - a.onBoard || a.name.localeCompare(b.name));
-  const openings = companies.flatMap((c) => c.openings).sort((a, b) => b.added.localeCompare(a.added) || a.id.localeCompare(b.id));
+  const openings = companies.flatMap((c) => c.openings).sort((a, b) => newestFirst(a, b) || a.id.localeCompare(b.id));
   return { companies, openings, readOn: companies.reduce((d, c) => (c.readOn && c.readOn > d ? c.readOn : d), ''), byId: new Map(companies.map((c) => [c.id, c])) };
 }
 

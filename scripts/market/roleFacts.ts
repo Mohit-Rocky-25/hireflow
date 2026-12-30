@@ -4,6 +4,7 @@
 // (title, level, location, team, skills, years, degree) plus a link to the original,
 // and writes its own one-paragraph summary from those facts. No posting text is stored.
 // ============================================================
+import { readYearsAsk } from '../../src/features/ats/v6/yearsAsk';
 import * as crypto from 'node:crypto';
 import { extractSkills, getDeduplicatedSkills } from '../../src/lib/ats/extractSkills';
 
@@ -65,6 +66,23 @@ export function readYears(text: string): Pick<RoleFacts, 'yearsMin' | 'yearsMax'
   return { yearsMin: a, yearsMax: b };
 }
 
+/** No tech post asks for more than this; "building on more than 30 years of experience" is the company about itself. */
+const MOST_YEARS_ASKED = 20;
+
+/**
+ * The years a post asks for overall. The pattern above misses "8+ years of hands-on experience" and the resume checker's
+ * reader leaves out asks of 15 years and more, so both read the post and the larger ask counts: "3+ years with Go"
+ * inside a post that asks for 8 is not the ask.
+ */
+export function yearsAskedIn(required: string, plain: string): Pick<RoleFacts, 'yearsMin' | 'yearsMax'> {
+  const possible = (y: Pick<RoleFacts, 'yearsMin' | 'yearsMax'>) => (y.yearsMin !== undefined && y.yearsMin <= MOST_YEARS_ASKED ? y : null);
+  const first = possible(readYears(required)) ?? possible(readYears(plain));
+  const ask = readYearsAsk(plain).ask;
+  const second = ask && ask.min >= 1 ? { yearsMin: Math.floor(ask.min), yearsMax: ask.max === null ? undefined : Math.floor(ask.max) } : null;
+  if (!first) return second ?? {};
+  return second && second.yearsMin > first.yearsMin! ? second : first;
+}
+
 export function readDegree(text: string): RoleFacts['degree'] {
   const t = text.toLowerCase();
   const phd = /\bph\.?\s?d\b|doctorate/.test(t);
@@ -120,9 +138,8 @@ export function extractRoleFacts(title: string, plain: string, extra: { employme
   const said = (s: string) => isReallyNamed(s, `${title}\n${plain}`);
   const reqSkills = skillIds([title, ...main, ...required].join('\n')).filter(said);
   const prefSkills = skillIds(preferred.join('\n')).filter((s) => said(s) && !reqSkills.includes(s));
-  const years = readYears(required.join('\n')) ;
   const facts: RoleFacts = {
-    ...(years.yearsMin !== undefined ? years : readYears(plain)),
+    ...yearsAskedIn(required.join('\n'), plain),
     degree: readDegree(plain),
     employment: extra.employment || undefined,
   };

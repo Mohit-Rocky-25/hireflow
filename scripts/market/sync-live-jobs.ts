@@ -10,6 +10,7 @@
 
 import * as fs from 'node:fs';
 import * as path from 'node:path';
+import { postedDay, postedTooLongAgo } from './postedDate';
 import { extractRoleFacts, htmlToText, writeSummary, type RoleFacts } from './roleFacts';
 import { ENTERPRISE_ATS, readEnterpriseBoard, type EnterpriseAts } from './enterpriseBoards';
 import { compactRole, hydrateCompany, type StoredCompanyData } from '../../src/data/market/liveRoleStore';
@@ -46,6 +47,8 @@ export interface LiveVerifiedRole {
   lastVerified: string;
   /** First sync that saw it. */
   firstSeen?: string;
+  /** Day the employer posted it, as its own board says. */
+  posted?: string;
   confidence: 'high';
   status: 'verified';
   /** Hash of the posting at last read, to spot edits without storing the text. */
@@ -78,7 +81,7 @@ export interface LiveCompanyData {
   /** India tech roles open on the board, when that is more than we store. */
   boardRoleCount?: number;
   standalone?: boolean;
-  /** Open postings that named no skill we can read; kept so they are not opened again every day. */
+  /** Open postings that named no skill we can read, or were posted too long ago; kept so they are not opened again every day. */
   noSkillIds?: string[];
   status: 'verified';
   confidence: 'high';
@@ -217,6 +220,8 @@ interface RawPosting {
   plain: string;
   workplaceHint?: string;
   employment?: string;
+  /** The board's own posting date, as it writes it. */
+  posted?: unknown;
 }
 
 async function rawGreenhouse(slug: string): Promise<RawPosting[]> {
@@ -230,6 +235,7 @@ async function rawGreenhouse(slug: string): Promise<RawPosting[]> {
     url: j.absolute_url,
     plain: htmlToText(j.content || ''),
     workplaceHint: j.location?.name,
+    posted: j.first_published,
   }));
 }
 
@@ -248,6 +254,7 @@ async function rawLever(slug: string): Promise<RawPosting[]> {
       plain: [p.descriptionPlain || '', lists, p.additionalPlain || ''].join('\n'),
       workplaceHint: `${p.workplaceType || ''} ${p.categories?.commitment || ''}`,
       employment: p.categories?.commitment || undefined,
+      posted: p.createdAt,
     };
   });
 }
@@ -268,15 +275,24 @@ async function rawAshby(slug: string): Promise<RawPosting[]> {
       plain: j.descriptionPlain || htmlToText(j.descriptionHtml || ''),
       workplaceHint: `${j.workplaceType || ''} ${j.isRemote ? 'remote' : ''}`,
       employment: j.employmentType || undefined,
+      posted: j.publishedAt,
     };
   });
 }
 
+const SMARTRECRUITERS_MOST = 1000;
 async function rawSmartRecruiters(slug: string): Promise<RawPosting[]> {
-  const list = await getJson(`https://api.smartrecruiters.com/v1/companies/${slug}/postings?country=in&limit=100`, 30000);
-  if (!list) throw new Error('board not found');
   const out: RawPosting[] = [];
-  const items: any[] = list.content || [];
+  const listed: any[] = [];
+  for (let offset = 0; offset < SMARTRECRUITERS_MOST; offset += 100) {
+    const page = await getJson(`https://api.smartrecruiters.com/v1/companies/${slug}/postings?country=in&limit=100&offset=${offset}`, 30000);
+    if (!page) throw new Error('board not found');
+    listed.push(...(page.content || []));
+    if (listed.length >= (page.totalFound ?? 0) || !page.content?.length) break;
+  }
+  // Only postings that can be kept are opened: a tech title, and not years old.
+  const nowIso = new Date().toISOString();
+  const items = listed.filter((p) => isTechRole(p.name || '', p.department?.label || '') && !postedTooLongAgo(postedDay(p.releasedDate, nowIso), nowIso));
   for (let i = 0; i < items.length; i += 5) {
     const chunk = await Promise.all(
       items.slice(i, i + 5).map(async (p) => {
@@ -293,6 +309,7 @@ async function rawSmartRecruiters(slug: string): Promise<RawPosting[]> {
           plain,
           workplaceHint: p.location?.remote ? 'remote' : p.location?.hybrid ? 'hybrid' : '',
           employment: p.typeOfEmployment?.label || undefined,
+          posted: p.releasedDate,
         } as RawPosting;
       }),
     );
@@ -316,6 +333,7 @@ async function rawWorkable(slug: string): Promise<RawPosting[]> {
       plain: htmlToText(j.description || ''),
       workplaceHint: j.telecommuting ? 'remote' : '',
       employment: j.employment_type || undefined,
+      posted: j.published_on,
     };
   });
 }
@@ -332,6 +350,7 @@ async function rawRecruitee(slug: string): Promise<RawPosting[]> {
     plain: htmlToText(`${o.description || ''}\n${o.requirements || ''}`),
     workplaceHint: o.remote ? 'remote' : o.hybrid ? 'hybrid' : '',
     employment: o.employment_type_code || undefined,
+    posted: o.published_at,
   }));
 }
 
@@ -389,9 +408,9 @@ export function chooseRoles(roles: LiveVerifiedRole[], max = MAX_ROLES_PER_EMPLO
 }
 
 const KEEP_UNOPENED_DAYS = 3;
-/** Roles read before the postings' own skill words were kept: a few are opened again each day, a different few every time. */
+/** Roles read before the postings' own skill words and dates were kept: a few are opened again each day, a different few every time. */
 function toOpenAgain(previous: readonly LiveVerifiedRole[], nowIso: string, max: number): string[] {
-  const old = previous.filter((r) => !r.named).map((r) => r.id).sort();
+  const old = previous.filter((r) => !r.named || !r.posted).map((r) => r.id).sort();
   const from = old.length > max ? (Math.floor(Date.parse(nowIso) / 86_400_000) * max) % old.length : 0;
   return [...old, ...old].slice(from, from + Math.min(max, old.length));
 }
@@ -408,8 +427,15 @@ export async function fetchCompanyRoles(company: FlagshipRegistryEntry, nowIso: 
   for (const p of raw) {
     // Still listed and already read on an earlier day: keep the facts, refresh the date.
     const seen = before.get(p.id);
+    // A known job keeps the day it was read with: "Posted 3 Days Ago" shifts by a day with the hour of reading.
+    const posted = (p.title ? undefined : seen?.posted) ?? postedDay(p.posted, nowIso) ?? seen?.posted;
+    if (postedTooLongAgo(posted, nowIso)) {
+      // Remembered, so its page is not opened again every day.
+      if (isEnterprise(company.ats)) noSkillIds.push(p.id);
+      continue;
+    }
     if (!p.title) {
-      if (seen) roles.push({ ...seen, lastVerified: nowIso });
+      if (seen) roles.push({ ...seen, posted, lastVerified: nowIso });
       else if (skipped.has(p.id)) noSkillIds.push(p.id);
       continue;
     }
@@ -438,6 +464,7 @@ export async function fetchCompanyRoles(company: FlagshipRegistryEntry, nowIso: 
       sourceUrl: p.url,
       lastVerified: nowIso,
       firstSeen: nowIso,
+      posted,
       confidence: 'high',
       status: 'verified',
       contentHash: ex.contentHash,
@@ -487,7 +514,26 @@ export function writeManifest(ids: string[]): void {
 export const STALE_AFTER_DAYS = 14;
 export const isStale = (lastSyncedAt: string, nowIso: string) => Date.parse(nowIso) - Date.parse(lastSyncedAt) > STALE_AFTER_DAYS * 86_400_000;
 
-export async function runLiveMarketSync(): Promise<LiveMarketIndex> {
+const UNREAD_AFTER_HOURS = 12;
+/** How far the front moves each half day. A prime above the number of Workday boards, so every one gets there. */
+const TURN = 97;
+class NotDue extends Error {}
+export const isUnread = (readAt: string, nowIso: string) => !readAt || Date.parse(nowIso) - Date.parse(readAt) > UNREAD_AFTER_HOURS * 3_600_000;
+
+/**
+ * Longest-unread boards first. Workday often refuses the first few requests of a run and the rest of that server is
+ * then left alone, so the boards still waiting take turns at the front: otherwise the same ones are refused every day.
+ */
+export function readingOrder<T extends { company: { id: string; ats: string }; readAt: string }>(boards: readonly T[], nowIso: string): T[] {
+  const sorted = [...boards].sort((a, b) => a.readAt.localeCompare(b.readAt) || a.company.id.localeCompare(b.company.id));
+  const waits = (b: T) => b.company.ats === 'workday' && Date.parse(nowIso) - (Date.parse(b.readAt) || 0) > 36 * 3_600_000;
+  const waiting = sorted.filter(waits);
+  const from = waiting.length ? (Math.floor(Date.parse(nowIso) / (12 * 3_600_000)) * TURN) % waiting.length : 0;
+  const turns = [...waiting.slice(from), ...waiting.slice(0, from)];
+  return sorted.map((b) => (waits(b) ? turns.shift()! : b));
+}
+
+export async function runLiveMarketSync(onlyUnread = process.env.MARKET_ONLY_UNREAD === '1'): Promise<LiveMarketIndex> {
   if (!fs.existsSync(OUTPUT_DIR)) fs.mkdirSync(OUTPUT_DIR, { recursive: true });
   const registry: FlagshipRegistryEntry[] = JSON.parse(fs.readFileSync(REGISTRY_PATH, 'utf8'));
   const nowIso = new Date().toISOString();
@@ -508,6 +554,7 @@ export async function runLiveMarketSync(): Promise<LiveMarketIndex> {
     let onBoard = 0;
     const noSkillIds = [...(cached?.noSkillIds ?? [])];
     try {
+      if (onlyUnread && !unread.has(company.id)) throw new NotDue();
       const all = await fetchCompanyRoles(company, nowIso, cached?.roles, noSkillIds);
       onBoard = all.length;
       roles = chooseRoles(all);
@@ -516,7 +563,7 @@ export async function runLiveMarketSync(): Promise<LiveMarketIndex> {
       roles = roles.map((r) => ({ ...r, firstSeen: prev.get(r.id)?.firstSeen || prev.get(r.id)?.lastVerified || r.firstSeen }));
       console.log(`  [OK] ${company.name} (${company.ats}/${company.slug}): ${roles.length} open India tech roles${onBoard > roles.length ? ` stored of ${onBoard}` : ''}`);
     } catch (err) {
-      console.error(`  [FAIL] ${company.name}: ${(err as Error).message}; keeping last good copy`);
+      if (!(err instanceof NotDue)) console.error(`  [FAIL] ${company.name}: ${(err as Error).message}; keeping last good copy`);
       if (!cached) {
         // Never read yet: record the employer with no roles, dated far back so it goes first next time.
         syncedAt = '1970-01-01T00:00:00.000Z';
@@ -524,6 +571,7 @@ export async function runLiveMarketSync(): Promise<LiveMarketIndex> {
       if (cached) syncedAt = cached.lastSyncedAt;
       // Too long without a reading: we can no longer say these roles are open.
       roles = !cached || isStale(cached.lastSyncedAt, nowIso) ? [] : cached.roles;
+      onBoard = roles.length ? cached?.boardRoleCount ?? 0 : 0;
     }
 
     const data: LiveCompanyData = {
@@ -559,12 +607,12 @@ export async function runLiveMarketSync(): Promise<LiveMarketIndex> {
     });
     totalLiveRoles += roles.length;
   };
-  // Longest-unread boards first: Workday limits how much it serves per day, so every employer gets its turn.
+  // A later run on the same day only retries the boards that could not be read earlier.
   const readAt = (c: FlagshipRegistryEntry) => { try { return JSON.parse(fs.readFileSync(path.join(OUTPUT_DIR, `${c.id}.json`), 'utf8')).lastSyncedAt as string; } catch { return ''; } };
-  const order = new Map(registry.map((c) => [c.id, readAt(c)]));
-  registry.sort((a, b) => order.get(a.id)!.localeCompare(order.get(b.id)!) || a.id.localeCompare(b.id));
+  const queue = readingOrder(registry.map((c) => ({ company: c, readAt: readAt(c) })), nowIso);
+  const unread = new Set(queue.filter((q) => isUnread(q.readAt, nowIso)).map((q) => q.company.id));
   let next = 0;
-  await Promise.all(Array.from({ length: 6 }, async () => { while (next < registry.length) await readOne(registry[next++]); }));
+  await Promise.all(Array.from({ length: 6 }, async () => { while (next < queue.length) await readOne(queue[next++].company); }));
   indexCompanies.sort((a, b) => a.companyId.localeCompare(b.companyId));
 
   const index: LiveMarketIndex = { lastSyncTimestamp: nowIso, totalLiveRoles, companyCount: indexCompanies.length, cadence: 'daily', companies: indexCompanies };

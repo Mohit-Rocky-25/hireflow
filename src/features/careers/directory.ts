@@ -48,7 +48,7 @@ export const LINK_ONLY: readonly LinkOnlyCompany[] = [
   row('mphasis', 'Mphasis', 'services', 'https://careers.mphasis.com/home.html'),
   row('hexaware', 'Hexaware', 'services', 'https://hexaware.com/careers/'),
   row('birlasoft', 'Birlasoft', 'services', 'https://www.birlasoft.com/careers'),
-  row('happiestminds', 'Happiest Minds', 'services', 'https://careers.smartrecruiters.com/HappiestMindsTechnologies1'),
+  row('happiestminds', 'Happiest Minds', 'services', 'https://careers.happiestminds.com/'),
   row('sonata', 'Sonata Software', 'services', 'https://www.sonata-software.com/careers'),
   row('mastek', 'Mastek', 'services', 'https://www.mastek.com/careers'),
   row('incedo', 'Incedo', 'services', 'https://www.incedoinc.com/careers'),
