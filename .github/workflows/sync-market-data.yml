@@ -4,11 +4,16 @@ on:
   schedule:
     # Runs every day at 00:17 UTC (05:47 IST), before the daily data check
     - cron: '17 0 * * *'
+    # Again in the evening, only for the boards that asked us to come back later
+    - cron: '47 12 * * *'
+  push: # A change to how job boards are read reaches the data straight after it is merged
+    branches: [main]
+    paths: ['scripts/market/**']
   workflow_dispatch: # Allows manual trigger from GitHub Actions UI
 
 concurrency:
   group: sync-market-data-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -35,6 +40,8 @@ jobs:
         run: npm ci
 
       - name: Read Public Job Boards
+        env:
+          MARKET_ONLY_UNREAD: ${{ github.event.schedule == '47 12 * * *' && '1' || '' }}
         run: npm run market:sync
 
       - name: Regenerate Catalogue And Counts
