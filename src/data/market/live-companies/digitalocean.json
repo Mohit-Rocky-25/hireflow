@@ -7,22 +7,23 @@
   "sector": "Cloud Infrastructure",
   "headquarters": "Broomfield, USA",
   "website": "https://www.digitalocean.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 12,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
   "roles": [
     {
-      "id": "gh-8096333",
+      "id": "gh-8325573",
       "title": "Cloud Support Engineer",
       "level": "Unspecified",
       "location": "Hyderabad",
       "workplaceType": "unspecified",
       "department": "Customer Support",
-      "sourceUrl": "https://www.digitalocean.com/careers/position/apply/?gh_jid=8096333",
+      "sourceUrl": "https://www.digitalocean.com/careers/position/apply/?gh_jid=8325573",
       "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "a058057529aa3332f820fc29e9730ae17bc28a8eac797e2f9ee230ef4b19fefa",
+      "posted": "2026-12-14",
+      "contentHash": "a934604f28f27025c332417a34ce281736ecdcc852d392d2e9a7abe65e33b71f",
       "competencies": [
         "systemdesign",
         "dsa"
@@ -44,15 +45,16 @@
       "facts": {}
     },
     {
-      "id": "gh-8325573",
+      "id": "gh-8096333",
       "title": "Cloud Support Engineer",
       "level": "Unspecified",
       "location": "Hyderabad",
       "workplaceType": "unspecified",
       "department": "Customer Support",
-      "sourceUrl": "https://www.digitalocean.com/careers/position/apply/?gh_jid=8325573",
+      "sourceUrl": "https://www.digitalocean.com/careers/position/apply/?gh_jid=8096333",
       "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "a934604f28f27025c332417a34ce281736ecdcc852d392d2e9a7abe65e33b71f",
+      "posted": "2026-12-14",
+      "contentHash": "a058057529aa3332f820fc29e9730ae17bc28a8eac797e2f9ee230ef4b19fefa",
       "competencies": [
         "systemdesign",
         "dsa"
@@ -82,6 +84,7 @@
       "department": "Security",
       "sourceUrl": "https://www.digitalocean.com/careers/position/apply/?gh_jid=7975057",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-09-02",
       "contentHash": "774825a06bbfa990e32a9aa5204765f12636ddbf643b9c7cb8da6b40019dc2ba",
       "competencies": [
         "python",
@@ -118,6 +121,7 @@
       "department": "Security",
       "sourceUrl": "https://www.digitalocean.com/careers/position/apply/?gh_jid=7917780",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-06-22",
       "contentHash": "5e3fb71eeed841a4814baf08b0bba1a7ccbd42ee81f1bb2097265e9379354143",
       "competencies": [
         "python",
@@ -168,6 +172,7 @@
       "department": "Core Cloud",
       "sourceUrl": "https://www.digitalocean.com/careers/position/apply/?gh_jid=8374170",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-04",
       "contentHash": "7b988fa8ec29c7c83cb3b88eaee23d9a12d6c0665be05a2cd89b4e24b91e0d36",
       "competencies": [
         "golang",
@@ -218,6 +223,7 @@
       "department": "Security",
       "sourceUrl": "https://www.digitalocean.com/careers/position/apply/?gh_jid=7986946",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-07-29",
       "contentHash": "44a67634032360e8a875a2aa838821f64a0a6abf0d2d447cf2b1a844785c2486",
       "competencies": [
         "python",
@@ -267,6 +273,7 @@
       "department": "Core Cloud",
       "sourceUrl": "https://www.digitalocean.com/careers/position/apply/?gh_jid=8374157",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-04",
       "contentHash": "ff4c3486cee2f1b3c2a2517c59601d78a74664644f0f97eff23738cf56723d6f",
       "competencies": [
         "golang",
@@ -309,6 +316,7 @@
       "department": "Security",
       "sourceUrl": "https://www.digitalocean.com/careers/position/apply/?gh_jid=7938687",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-01",
       "contentHash": "c7a6b2b06147fd678dfd05d76eb1d30742909cae580404b00f58ef28e746ed2f",
       "competencies": [
         "python",
@@ -373,6 +381,7 @@
       "department": "Customer Support",
       "sourceUrl": "https://www.digitalocean.com/careers/position/apply/?gh_jid=7776000",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-04-07",
       "contentHash": "5695b81d8d3e7920b80adf6f4be73c25e8be3338b9f41320c289f78a903cd7ce",
       "competencies": [
         "python",
@@ -434,33 +443,6 @@
       }
     },
     {
-      "id": "gh-7986418",
-      "title": "Staff Software Engineer, Applied ML",
-      "level": "Staff",
-      "location": "Bengaluru",
-      "workplaceType": "unspecified",
-      "department": "Agentic AI",
-      "sourceUrl": "https://www.digitalocean.com/careers/position/apply/?gh_jid=7986418",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "569063d9f71cf8df723da1c33d6bf4d42f8e0e15cca80e3c45137a999b48e2ea",
-      "competencies": [
-        "ml",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Machine Learning",
-        "Algorithms",
-        "Statistical Analysis & A/B Testing",
-        "Performance & Load Testing"
-      ],
-      "named": [
-        "Machine learning",
-        "Generative AI / LLMs",
-        "Data structures and algorithms"
-      ],
-      "facts": {}
-    },
-    {
       "id": "gh-7986414",
       "title": "Staff Software Engineer, Applied ML",
       "level": "Staff",
@@ -469,6 +451,7 @@
       "department": "Agentic AI",
       "sourceUrl": "https://www.digitalocean.com/careers/position/apply/?gh_jid=7986414",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-06-12",
       "contentHash": "7318666ddbef2689d55d872bb7ab10484a4baca7d483741f59925f8625a7dd29",
       "competencies": [
         "ml",
@@ -485,7 +468,39 @@
         "Generative AI / LLMs",
         "Data structures and algorithms"
       ],
-      "facts": {}
+      "facts": {
+        "yearsMin": 10
+      }
+    },
+    {
+      "id": "gh-7986418",
+      "title": "Staff Software Engineer, Applied ML",
+      "level": "Staff",
+      "location": "Bengaluru",
+      "workplaceType": "unspecified",
+      "department": "Agentic AI",
+      "sourceUrl": "https://www.digitalocean.com/careers/position/apply/?gh_jid=7986418",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-25",
+      "contentHash": "569063d9f71cf8df723da1c33d6bf4d42f8e0e15cca80e3c45137a999b48e2ea",
+      "competencies": [
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Algorithms",
+        "Statistical Analysis & A/B Testing",
+        "Performance & Load Testing"
+      ],
+      "named": [
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Data structures and algorithms"
+      ],
+      "facts": {
+        "yearsMin": 10
+      }
     },
     {
       "id": "gh-8193084",
@@ -496,6 +511,7 @@
       "department": "Core Cloud",
       "sourceUrl": "https://www.digitalocean.com/careers/position/apply/?gh_jid=8193084",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-09-15",
       "contentHash": "23643dab18ff44cbd78129303af3531ba7a1185ce7b552799b206ac6e645c624",
       "competencies": [
         "golang",

@@ -7,7 +7,7 @@
   "sector": "Video Games",
   "headquarters": "New York, USA",
   "website": "https://www.rockstargames.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 1,
   "standalone": true,
   "status": "verified",
@@ -22,6 +22,7 @@
       "department": "Security IT",
       "sourceUrl": "https://job-boards.greenhouse.io/rockstargames/jobs/7827676003",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-08-05",
       "contentHash": "c7689a659918efce5dabfb96ba1799ada67edd76dcc9020c4b5aeceabfa62e26",
       "competencies": [
         "python",

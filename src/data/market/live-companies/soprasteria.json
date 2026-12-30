@@ -7,12 +7,96 @@
   "sector": "IT Services",
   "headquarters": "Paris, France",
   "website": "https://www.soprasteria.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
-  "liveRoleCount": 51,
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
+  "liveRoleCount": 53,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
   "roles": [
+    {
+      "id": "sr-744000169392859",
+      "title": "Snowflake & Data Build Tool (DBT) Technical Lead",
+      "level": "Lead",
+      "location": "Noida, Uttar Pradesh, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering, Development, Applications",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000169392859",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-12-30",
+      "contentHash": "00c88947377d1f7b2325e4c53be0d3b52a910533067155c01f7acd3295cbe737",
+      "competencies": [
+        "python",
+        "aws",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Snowflake",
+        "Data Warehousing",
+        "ETL Pipelines",
+        "CI/CD Pipelines",
+        "Git",
+        "SQL",
+        "Data Modeling",
+        "Azure",
+        "GitHub Actions",
+        "GitLab CI",
+        "Python",
+        "Airflow",
+        "Terraform"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Airflow",
+        "Snowflake",
+        "dbt",
+        "ETL / data pipelines",
+        "Azure",
+        "Terraform",
+        "CI/CD",
+        "Git",
+        "Test automation"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "yearsMax": 8,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000169392322",
+      "title": "SAP SD Technical Lead",
+      "level": "Lead",
+      "location": "Noida, Uttar Pradesh, India",
+      "workplaceType": "unspecified",
+      "department": "Engineering, Development, Applications",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000169392322",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-12-30",
+      "contentHash": "3febe82da9bc8228602a9f2a4517d323677908f9b5d3bef489a355853c94c5c4",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Site Reliability Engineering"
+      ],
+      "preferredSkills": [
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "SAP",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "yearsMax": 8,
+        "employment": "Full-time"
+      }
+    },
     {
       "id": "sr-744000169358479",
       "title": "Oracle Apps DBA Technical Lead",
@@ -22,6 +106,7 @@
       "department": "Engineering, Development, Applications",
       "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000169358479",
       "firstSeen": "2026-12-30T06:35:16.719Z",
+      "posted": "2026-12-30",
       "contentHash": "74e3bb1de5fb0a5d9b7242dd2dd1c9b00fda676d33f15e40c63d7a934cff6f45",
       "competencies": [
         "aws",
@@ -38,18 +123,21 @@
         "Shell scripting"
       ],
       "facts": {
+        "yearsMin": 6,
+        "yearsMax": 8,
         "employment": "Full-time"
       }
     },
     {
       "id": "sr-744000169189039",
       "title": "SAP MM Functional Consultant",
-      "level": "Unspecified",
+      "level": "Mid-Level",
       "location": "Noida, Uttar Pradesh, UTTAR PRADESH, India",
       "workplaceType": "hybrid",
       "department": "Engineering, Development, Applications",
       "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000169189039",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-29",
       "contentHash": "b1988d934a0da1421d0ecc82401ccb0e34610e26d6a64be552754908dde3f60d",
       "competencies": [
         "databases",
@@ -65,6 +153,8 @@
         "Agile / Scrum"
       ],
       "facts": {
+        "yearsMin": 4,
+        "yearsMax": 6,
         "degree": "Bachelor’s or Master’s degree",
         "employment": "Full-time"
       }
@@ -78,6 +168,7 @@
       "department": "Engineering, Development, Applications",
       "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000168474179",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-22",
       "contentHash": "0ade10a4713a25cf11b75661750e82721f74599c09048a23a9d853b0e5149411",
       "competencies": [
         "databases",
@@ -93,6 +184,8 @@
         "Agile / Scrum"
       ],
       "facts": {
+        "yearsMin": 3,
+        "yearsMax": 6,
         "employment": "Full-time"
       }
     },
@@ -105,6 +198,7 @@
       "department": "Engineering, Development, Applications",
       "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000168454676",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-22",
       "contentHash": "0903ea409c5c7c0999f74067eaaaf657e68217cc69745e1df0246aaac691dc4c",
       "competencies": [
         "python",
@@ -132,6 +226,8 @@
         "Agile / Scrum"
       ],
       "facts": {
+        "yearsMin": 4,
+        "yearsMax": 6,
         "employment": "Full-time"
       }
     },
@@ -144,6 +240,7 @@
       "department": "Engineering, Development, Applications",
       "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000168212359",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-21",
       "contentHash": "faf54a8512ed9ed3490b194d46d1f081d20f2fa1cfc0954e0d284c90ba1fa8ac",
       "competencies": [
         "java",
@@ -194,6 +291,8 @@
         "Agile / Scrum"
       ],
       "facts": {
+        "yearsMin": 8,
+        "yearsMax": 10,
         "degree": "Master’s degree",
         "employment": "Full-time"
       }
@@ -207,6 +306,7 @@
       "department": "Engineering, Development, Applications",
       "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000168186340",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-21",
       "contentHash": "5e682910bb40d16a2b4a1f2b8b6281a67d8b2d167a4b43483f6e4dce4e6feeaf",
       "competencies": [
         "python",
@@ -242,6 +342,8 @@
         "REST APIs"
       ],
       "facts": {
+        "yearsMin": 4,
+        "yearsMax": 6,
         "degree": "Bachelor’s degree",
         "employment": "Full-time"
       }
@@ -255,6 +357,7 @@
       "department": "Engineering, Development, Applications",
       "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000167599569",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-17",
       "contentHash": "8ad96b987139c985e8b7e8bfbeb45db62cfb79fe9c947bbeb288cfaa1e607d95",
       "competencies": [
         "python",
@@ -310,6 +413,7 @@
       "department": "Engineering, Development, Applications",
       "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000167367239",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-16",
       "contentHash": "98800b50b8cde6273367bd6eac35c7d457d63989a23732d3a2b055980c936af8",
       "competencies": [
         "java",
@@ -387,6 +491,7 @@
       "department": "Engineering, Development, Applications",
       "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000167366255",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-16",
       "contentHash": "574a002e7b533e429f0b3a3ab6265803f787955d82054601520c683cc625891b",
       "competencies": [
         "java",
@@ -444,6 +549,7 @@
       "department": "Engineering, Development, Applications",
       "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000167366959",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-16",
       "contentHash": "aa221811eae9c988a4b2d1582b50c9ab697f84d5c442c5b4d27100516a891474",
       "competencies": [
         "java",
@@ -481,6 +587,7 @@
       "department": "Engineering, Development, Applications",
       "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000167366839",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-16",
       "contentHash": "4ae75d734658dba533696c2f75d26c9cf97ae0366d016e0ca93bdd51fa388aae",
       "competencies": [
         "aws",
@@ -517,7 +624,8 @@
         "Agile / Scrum"
       ],
       "facts": {
-        "yearsMin": 5,
+        "yearsMin": 6,
+        "yearsMax": 8,
         "degree": "Bachelor’s or Master’s degree",
         "employment": "Full-time"
       }
@@ -525,12 +633,13 @@
     {
       "id": "sr-744000167365399",
       "title": "3DExperience Enovia Technical Consultant",
-      "level": "Unspecified",
+      "level": "Senior",
       "location": "Bengaluru, Karnataka, India",
       "workplaceType": "unspecified",
       "department": "Engineering, Development, Applications",
       "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000167365399",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-16",
       "contentHash": "8255e150e74837c5d1c9c0099092531a9d0c495adb82adacfc522892f64b2756",
       "competencies": [
         "java",
@@ -547,6 +656,7 @@
         "SAP"
       ],
       "facts": {
+        "yearsMin": 10,
         "degree": "Bachelor’s degree",
         "employment": "Full-time"
       }
@@ -554,12 +664,13 @@
     {
       "id": "sr-744000167365209",
       "title": "Full Stack Developer (Java, SQL & AWS)",
-      "level": "Unspecified",
+      "level": "Senior",
       "location": "Bengaluru, Karnataka, India",
       "workplaceType": "unspecified",
       "department": "Architecture",
       "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000167365209",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-16",
       "contentHash": "1e6086f501329a1a3a7788d6edacb09309141bd939aec7c25c02339209c8905e",
       "competencies": [
         "java",
@@ -614,6 +725,8 @@
         "Agile / Scrum"
       ],
       "facts": {
+        "yearsMin": 6,
+        "yearsMax": 8,
         "degree": "Bachelor’s or Master’s degree",
         "employment": "Full-time"
       }
@@ -627,6 +740,7 @@
       "department": "Cyber Security",
       "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000166947559",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-14",
       "contentHash": "05593170a115c64a468a68e24e33be280afdbde8a1f931a81b5db2c7489cbf57",
       "competencies": [
         "ml",
@@ -651,6 +765,8 @@
         "Agile / Scrum"
       ],
       "facts": {
+        "yearsMin": 6,
+        "yearsMax": 8,
         "degree": "Bachelor’s or Master’s degree",
         "employment": "Full-time"
       }
@@ -664,6 +780,7 @@
       "department": "Engineering, Development, Applications",
       "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000166584979",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-11",
       "contentHash": "1876c65c0384fda0ede194e4f2cb6fc08573a78080cddb242b16056a3532eeb8",
       "competencies": [
         "systemdesign",
@@ -676,6 +793,8 @@
         "Power BI"
       ],
       "facts": {
+        "yearsMin": 6,
+        "yearsMax": 8,
         "degree": "Bachelor’s degree",
         "employment": "Full-time"
       }
@@ -689,6 +808,7 @@
       "department": "Engineering, Development, Applications",
       "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000166373259",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-10",
       "contentHash": "2ce7e03e70c256858bce2c70fb8f8cb3fba580a035c31286dae1352c1860cb93",
       "competencies": [
         "python",
@@ -730,6 +850,8 @@
         "Distributed systems"
       ],
       "facts": {
+        "yearsMin": 8,
+        "yearsMax": 10,
         "degree": "Bachelor’s degree",
         "employment": "Full-time"
       }
@@ -743,6 +865,7 @@
       "department": "Engineering, Development, Applications",
       "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000166131770",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-09",
       "contentHash": "1ba3d1bccfc54614462d3599f27ef22e361e938c242a50ecee29d39dc480b09e",
       "competencies": [
         "systemdesign",
@@ -769,6 +892,7 @@
       "department": "Engineering, Development, Applications",
       "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000166124279",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-09",
       "contentHash": "91a80f90e4ef05ab6e33323bb53735e2e795bf014d8c9ebf99660b5293edf858",
       "competencies": [
         "python",
@@ -818,6 +942,8 @@
         "Agile / Scrum"
       ],
       "facts": {
+        "yearsMin": 8,
+        "yearsMax": 10,
         "employment": "Full-time"
       }
     },
@@ -830,6 +956,7 @@
       "department": "Engineering, Development, Applications",
       "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000165745420",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-07",
       "contentHash": "ebec38eb1a80c9650b996f7f6d837bf02b3e924d014d7553c4a28e5f9e72c17d",
       "competencies": [
         "python",
@@ -853,6 +980,8 @@
         "Linux"
       ],
       "facts": {
+        "yearsMin": 8,
+        "yearsMax": 10,
         "employment": "Full-time"
       }
     },
@@ -865,6 +994,7 @@
       "department": "Engineering, Development, Applications",
       "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000165223079",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-04",
       "contentHash": "7e009606ee9f5e50fa332749edfcb27df41747c3611971cef88eb0a7cb1cad75",
       "competencies": [
         "aws",
@@ -897,6 +1027,8 @@
         "Azure"
       ],
       "facts": {
+        "yearsMin": 7,
+        "yearsMax": 10,
         "employment": "Full-time"
       }
     },
@@ -909,6 +1041,7 @@
       "department": "Engineering, Development, Applications",
       "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000165197521",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-04",
       "contentHash": "72408ce4c35cebab4e3b29f782a4de115fe53b37166b44d289cacf745d9affa0",
       "competencies": [
         "systemdesign",
@@ -924,6 +1057,8 @@
         "SAP"
       ],
       "facts": {
+        "yearsMin": 8,
+        "yearsMax": 10,
         "degree": "Bachelor’s degree",
         "employment": "Full-time"
       }
@@ -937,6 +1072,7 @@
       "department": "Engineering, Development, Applications",
       "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000165198934",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-04",
       "contentHash": "ac9a41dd273182b3b029a7504927f5a376c9638b837547612dcc318b21fad225",
       "competencies": [
         "java",
@@ -994,6 +1130,7 @@
       "department": "Engineering, Development, Applications",
       "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000165194984",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-04",
       "contentHash": "4630f9140bcff8b1fd356321d67f47508a326f6ad299d6cb2586a1a4286e86e0",
       "competencies": [
         "java",
@@ -1051,6 +1188,7 @@
       "department": "Engineering, Development, Applications",
       "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000165168409",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-04",
       "contentHash": "1b33fc585afecfa33e70c1f104bb183c565ad2e23fe8229e071ea48081866d9e",
       "competencies": [
         "aws",
@@ -1069,18 +1207,21 @@
         "Agile / Scrum"
       ],
       "facts": {
+        "yearsMin": 4,
+        "yearsMax": 6,
         "employment": "Full-time"
       }
     },
     {
       "id": "sr-744000164020614",
       "title": "Cyber Security Analyst (Mitre Att&ck) - Command & Control",
-      "level": "Unspecified",
+      "level": "Mid-Level",
       "location": "Noida, Uttar Pradesh, India",
       "workplaceType": "hybrid",
       "department": "Cyber Security",
       "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000164020614",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-27",
       "contentHash": "791be93b687d4527d8c737ef97b9b05a7505117b7a31071ebfc04e4d897903a2",
       "competencies": [
         "security",
@@ -1096,6 +1237,8 @@
         "SIEM"
       ],
       "facts": {
+        "yearsMin": 4,
+        "yearsMax": 6,
         "degree": "Bachelor’s degree",
         "employment": "Full-time"
       }
@@ -1109,6 +1252,7 @@
       "department": "Engineering, Development, Applications",
       "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000164001503",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-27",
       "contentHash": "dfd9f2dddd032424451dbd70f8daa57fd8ed2c6eb77b704778e28f280517c00e",
       "competencies": [
         "java",
@@ -1171,18 +1315,21 @@
         "Agile / Scrum"
       ],
       "facts": {
+        "yearsMin": 4,
+        "yearsMax": 8,
         "employment": "Full-time"
       }
     },
     {
       "id": "sr-744000163812779",
       "title": "MDM Developer",
-      "level": "Unspecified",
+      "level": "Mid-Level",
       "location": "Noida, Uttar Pradesh, India",
       "workplaceType": "hybrid",
       "department": "Engineering, Development, Applications",
       "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000163812779",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-26",
       "contentHash": "6236ee76aac60a956419dfdef657d3299c1eb821eb7d3f315c20c1dd1c03de27",
       "competencies": [
         "databases",
@@ -1197,6 +1344,8 @@
         "Unit testing"
       ],
       "facts": {
+        "yearsMin": 3,
+        "yearsMax": 8,
         "employment": "Full-time"
       }
     },
@@ -1209,6 +1358,7 @@
       "department": "Architecture",
       "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000163656896",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-25",
       "contentHash": "a722c620247655212e22ac6173ffde88217e59a8aea8414948e3b2ea525c8c81",
       "competencies": [
         "aws",
@@ -1255,6 +1405,7 @@
       "department": "Engineering, Development, Applications",
       "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000163644489",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-25",
       "contentHash": "38ad07ebb4ebc0fb132a1013dd199348d485016c26d0711a60251460085c2b22",
       "competencies": [
         "nodejs",
@@ -1272,6 +1423,8 @@
         "Agile / Scrum"
       ],
       "facts": {
+        "yearsMin": 6,
+        "yearsMax": 8,
         "degree": "Bachelor’s or Master’s degree",
         "employment": "Full-time"
       }
@@ -1285,6 +1438,7 @@
       "department": "Engineering, Development, Applications",
       "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000163641015",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-25",
       "contentHash": "d0f5b220dc37233ea5547fd0578b638b3a6199249bea9f013c3835c3fc647731",
       "competencies": [
         "typescript",
@@ -1302,6 +1456,8 @@
         "Agile / Scrum"
       ],
       "facts": {
+        "yearsMin": 4,
+        "yearsMax": 6,
         "degree": "Bachelor’s degree",
         "employment": "Full-time"
       }
@@ -1315,6 +1471,7 @@
       "department": "Engineering, Development, Applications",
       "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000163164879",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-23",
       "contentHash": "7587fb857dc0c11582a95ca4f8997366b84c46080ca0529961b5cb6025e1d341",
       "competencies": [
         "systemdesign",
@@ -1325,6 +1482,8 @@
       ],
       "named": [],
       "facts": {
+        "yearsMin": 5,
+        "yearsMax": 10,
         "degree": "Bachelor’s degree",
         "employment": "Full-time"
       }
@@ -1338,6 +1497,7 @@
       "department": "Engineering, Development, Applications",
       "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000162693794",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-20",
       "contentHash": "6f5bece8e2e61763eab65ae759165bc1b04964252607e133469fcc4728faa8ad",
       "competencies": [
         "systemdesign",
@@ -1354,6 +1514,8 @@
         "Agile / Scrum"
       ],
       "facts": {
+        "yearsMin": 6,
+        "yearsMax": 8,
         "degree": "Bachelor’s degree",
         "employment": "Full-time"
       }
@@ -1367,6 +1529,7 @@
       "department": "Engineering, Development, Applications",
       "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000162493045",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-19",
       "contentHash": "63e619cddddf9948d7e1b501c7ba7076274eea1083c18deadd9cc6fe55993664",
       "competencies": [
         "python",
@@ -1413,6 +1576,8 @@
         "Agile / Scrum"
       ],
       "facts": {
+        "yearsMin": 6,
+        "yearsMax": 8,
         "employment": "Full-time"
       }
     },
@@ -1425,6 +1590,7 @@
       "department": "Engineering, Development, Applications",
       "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000161439379",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-13",
       "contentHash": "3c44d5b04c5cda064176f7e546ec0379e8634ab36a09ffac8b862c41677c8b48",
       "competencies": [
         "python",
@@ -1472,6 +1638,8 @@
         "IAM"
       ],
       "facts": {
+        "yearsMin": 8,
+        "yearsMax": 10,
         "degree": "Bachelor’s degree",
         "employment": "Full-time"
       }
@@ -1485,6 +1653,7 @@
       "department": "Architecture",
       "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000161224879",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-12",
       "contentHash": "9ad488e5784a4778eb12cba0e555b39603553b1e4243493fede4f01c903e978b",
       "competencies": [
         "ml",
@@ -1520,6 +1689,7 @@
       "department": "Engineering, Development, Applications",
       "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000158472745",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-10-29",
       "contentHash": "fb2b2c2713f32f96f37f3ebddd0f24798612c24f5a0a9cede9786f1a3906cc39",
       "competencies": [
         "aws",
@@ -1540,7 +1710,7 @@
         "Agile / Scrum"
       ],
       "facts": {
-        "yearsMin": 5,
+        "yearsMin": 6,
         "yearsMax": 8,
         "degree": "Bachelor’s degree",
         "employment": "Full-time"
@@ -1555,6 +1725,7 @@
       "department": "Engineering, Development, Applications",
       "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000158463354",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-10-29",
       "contentHash": "611955710b225f6b874b38fa539d848d9d753e6436a797c04c76915e62a9d066",
       "competencies": [
         "devops",
@@ -1585,6 +1756,7 @@
       "department": "Architecture",
       "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000156229579",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-10-19",
       "contentHash": "e657f5595daaa1b4b630d36c45a23b3de99fe1bde2f7718b1c5e5a3e0ef303a4",
       "competencies": [
         "systemdesign",
@@ -1610,6 +1782,7 @@
       "department": "Architecture",
       "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000155156199",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-10-13",
       "contentHash": "2c60eb6ee8799b8de8194c71a0315d8bc4d3d054391b117d0aa4f40efa38c0d9",
       "competencies": [
         "aws",
@@ -1635,6 +1808,8 @@
         "Linux"
       ],
       "facts": {
+        "yearsMin": 12,
+        "yearsMax": 18,
         "employment": "Full-time"
       }
     },
@@ -1647,6 +1822,7 @@
       "department": "Engineering, Development, Applications",
       "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000154875759",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-10-11",
       "contentHash": "33935313e24c2e97c5518fc9d13b31943485c934242d203353a790c5baf953bc",
       "competencies": [
         "java",
@@ -1698,12 +1874,13 @@
     {
       "id": "sr-744000150331819",
       "title": "Specialist Process Executive",
-      "level": "Unspecified",
+      "level": "Entry / Fresher",
       "location": "Noida, Uttar Pradesh, India",
       "workplaceType": "unspecified",
       "department": "Engineering, Development, Applications",
       "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000150331819",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-09-18",
       "contentHash": "53c6e0151057c0a5947a30651e2a043d7e5292cd6e718671e8e84d0867658608",
       "competencies": [
         "systemdesign",
@@ -1714,6 +1891,8 @@
       ],
       "named": [],
       "facts": {
+        "yearsMin": 1,
+        "yearsMax": 4,
         "employment": "Full-time"
       }
     },
@@ -1726,6 +1905,7 @@
       "department": "Engineering, Development, Applications",
       "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000149804649",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-09-16",
       "contentHash": "dd2c15f104dfc8fa95dfbe7efc13b0027d6fb5784d339d2ba04fe96413b342db",
       "competencies": [
         "databases",
@@ -1741,6 +1921,8 @@
         "Agile / Scrum"
       ],
       "facts": {
+        "yearsMin": 4,
+        "yearsMax": 6,
         "degree": "Bachelor’s or Master’s degree",
         "employment": "Full-time"
       }
@@ -1754,6 +1936,7 @@
       "department": "Engineering, Development, Applications",
       "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000148720669",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-09-10",
       "contentHash": "4ea5125699e8e594dbf200d610ad49eda143ef198c247d63122823ad0e8e3fcb",
       "competencies": [
         "python",
@@ -1790,6 +1973,8 @@
         "ServiceNow"
       ],
       "facts": {
+        "yearsMin": 4,
+        "yearsMax": 6,
         "degree": "Master’s degree",
         "employment": "Full-time"
       }
@@ -1803,6 +1988,7 @@
       "department": "Engineering, Development, Applications",
       "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000143994659",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-08-18",
       "contentHash": "d6e9498bbdd53d0b9afa55682cdf7829571b3bd71ebd60b6bc3bab300ae436d3",
       "competencies": [
         "databases",
@@ -1819,7 +2005,8 @@
         "Unit testing"
       ],
       "facts": {
-        "yearsMin": 5,
+        "yearsMin": 8,
+        "yearsMax": 10,
         "employment": "Full-time"
       }
     },
@@ -1832,6 +2019,7 @@
       "department": "Engineering, Development, Applications",
       "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000143072418",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-08-12",
       "contentHash": "628a389cde8f9e13996259cf2475237e0bd4b3497ed841d28215c0aba23faacc",
       "competencies": [
         "aws",
@@ -1866,6 +2054,7 @@
       "department": "Engineering, Development, Applications",
       "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000142630814",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-08-10",
       "contentHash": "09fedf278be488074e1b73450e595a4c3fb50b4c4b351f4c9dd00220ce5f026a",
       "competencies": [
         "python",
@@ -1907,6 +2096,8 @@
         "REST APIs"
       ],
       "facts": {
+        "yearsMin": 4,
+        "yearsMax": 6,
         "degree": "Bachelor’s degree",
         "employment": "Full-time"
       }
@@ -1920,6 +2111,7 @@
       "department": "Engineering, Development, Applications",
       "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000142633139",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-08-10",
       "contentHash": "09fedf278be488074e1b73450e595a4c3fb50b4c4b351f4c9dd00220ce5f026a",
       "competencies": [
         "python",
@@ -1961,6 +2153,8 @@
         "REST APIs"
       ],
       "facts": {
+        "yearsMin": 4,
+        "yearsMax": 6,
         "degree": "Bachelor’s degree",
         "employment": "Full-time"
       }
@@ -1974,6 +2168,7 @@
       "department": "Engineering, Development, Applications",
       "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000142561369",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-08-10",
       "contentHash": "407f084eccc2c12156788ddfc5230a1362230b94acf9ec943d9b9dbc0eecb3d2",
       "competencies": [
         "devops",
@@ -2010,6 +2205,7 @@
       "department": "Engineering, Development, Applications",
       "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000141644909",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-08-05",
       "contentHash": "e4deb5dae6bc020059cc42fbba2c8d0e95f25226a069d202bf476bf3b4796a46",
       "competencies": [
         "systemdesign",
@@ -2033,6 +2229,7 @@
       "department": "Engineering, Development, Applications",
       "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000121938397",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-04-21",
       "contentHash": "c405a6b9b6799eda803aa02b8299dcabb2ba2fcbab8faccc6af2c5283c3fca23",
       "competencies": [
         "ml",
@@ -2054,8 +2251,7 @@
         "Salesforce"
       ],
       "facts": {
-        "yearsMin": 6,
-        "yearsMax": 8,
+        "yearsMin": 7,
         "degree": "Master’s degree",
         "employment": "Full-time"
       }
@@ -2069,6 +2265,7 @@
       "department": "Engineering, Development, Applications",
       "sourceUrl": "https://jobs.smartrecruiters.com/SopraSteria1/744000121937740",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-04-21",
       "contentHash": "5549275ceec035e794ceb1687c3dc8c447807974c1bfc83d4bbbe550c7a63232",
       "competencies": [
         "devops",
@@ -2086,8 +2283,7 @@
         "Salesforce"
       ],
       "facts": {
-        "yearsMin": 3,
-        "yearsMax": 5,
+        "yearsMin": 5,
         "degree": "Master’s degree",
         "employment": "Full-time"
       }

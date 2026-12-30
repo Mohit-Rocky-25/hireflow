@@ -7,7 +7,7 @@
   "sector": "Work Management Software",
   "headquarters": "Bellevue, USA",
   "website": "https://www.smartsheet.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 18,
   "standalone": true,
   "status": "verified",
@@ -22,6 +22,7 @@
       "department": "Platform",
       "sourceUrl": "https://job-boards.greenhouse.io/smartsheet/jobs/8441284",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-03",
       "contentHash": "bbebb9e9ca9e749b31e903cf947f6442570a1cafc75a02f7f070a347a2013ee1",
       "competencies": [
         "python",
@@ -71,12 +72,13 @@
     {
       "id": "gh-8232492",
       "title": "AI ML Ops Software Engineer (Bangalore Hybrid)",
-      "level": "Unspecified",
+      "level": "Mid-Level",
       "location": "Bangalore, INDIA",
       "workplaceType": "unspecified",
       "department": "Platform",
       "sourceUrl": "https://job-boards.greenhouse.io/smartsheet/jobs/8232492",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-09-25",
       "contentHash": "7d836bb44413a4133064c92f034558e8d4fe2216d535ea05cd63fa54a00998a0",
       "competencies": [
         "python",
@@ -118,7 +120,10 @@
         "Terraform",
         "CI/CD"
       ],
-      "facts": {}
+      "facts": {
+        "yearsMin": 4,
+        "yearsMax": 6
+      }
     },
     {
       "id": "gh-8401671",
@@ -129,6 +134,7 @@
       "department": "Platform",
       "sourceUrl": "https://job-boards.greenhouse.io/smartsheet/jobs/8401671",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-20",
       "contentHash": "28c9a8aab998848b49f847aaf15c2d0a6dfb1848af84f9f06cb97d59a3fcb8e0",
       "competencies": [
         "java",
@@ -166,12 +172,13 @@
     {
       "id": "gh-8445796",
       "title": "Freshservice Engineer",
-      "level": "Unspecified",
+      "level": "Mid-Level",
       "location": "Bangalore, INDIA",
       "workplaceType": "unspecified",
       "department": "IT",
       "sourceUrl": "https://job-boards.greenhouse.io/smartsheet/jobs/8445796",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-04",
       "contentHash": "a407d87c00ee2327136bfa4fd2dceaf56aeaa371d9845e0aaceba5511de1683b",
       "competencies": [
         "python",
@@ -198,7 +205,9 @@
         "ServiceNow",
         "Jira"
       ],
-      "facts": {}
+      "facts": {
+        "yearsMin": 4
+      }
     },
     {
       "id": "gh-8395922",
@@ -209,6 +218,7 @@
       "department": "IT",
       "sourceUrl": "https://job-boards.greenhouse.io/smartsheet/jobs/8395922",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-17",
       "contentHash": "c0d4169766706a264e696ee77466d1ce17dae7192a80c635fd1f0021f9629e07",
       "competencies": [
         "python",
@@ -254,6 +264,7 @@
       "department": "Engineering - Developers",
       "sourceUrl": "https://job-boards.greenhouse.io/smartsheet/jobs/8203811",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-09-18",
       "contentHash": "34468bc6de8b4637ca11ec1db88478006305884269710ed57f004b658c15c1b3",
       "competencies": [
         "aws",
@@ -279,6 +290,7 @@
       "department": "Engineering - Developers",
       "sourceUrl": "https://job-boards.greenhouse.io/smartsheet/jobs/8152680",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-08-24",
       "contentHash": "759b92f1ff6d85a5a0ad8b75772db3d2daccba30ecffc34babfbab8f57d2022d",
       "competencies": [
         "java",
@@ -329,6 +341,7 @@
       "department": "IT Field Systems",
       "sourceUrl": "https://job-boards.greenhouse.io/smartsheet/jobs/8518388",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-29",
       "contentHash": "c2eb0512926b0bd583badbc75c422e47a8766f0c1f6b3151f1c487b226262c45",
       "competencies": [
         "systemdesign",
@@ -356,6 +369,7 @@
       "department": "Platform",
       "sourceUrl": "https://job-boards.greenhouse.io/smartsheet/jobs/7686237",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-03-07",
       "contentHash": "e67af3d34c59b3bf56add73d54d471c64eb7e37a363df2b11f27c359aef79c0b",
       "competencies": [
         "python",
@@ -409,6 +423,7 @@
       "department": "Platform",
       "sourceUrl": "https://job-boards.greenhouse.io/smartsheet/jobs/8242234",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-09-30",
       "contentHash": "74c46af76b66d9726e2af84dae769ee41da2ad56cc4b28a5fbfa3e250088cb18",
       "competencies": [
         "python",
@@ -464,6 +479,7 @@
       "department": "Platform",
       "sourceUrl": "https://job-boards.greenhouse.io/smartsheet/jobs/7686222",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-03-06",
       "contentHash": "7ec79da51b4e8c9b2497935d500974e9710bab1c01fddf5816289fd3c270e634",
       "competencies": [
         "python",
@@ -517,6 +533,7 @@
       "department": "Business Intelligence & Ops",
       "sourceUrl": "https://job-boards.greenhouse.io/smartsheet/jobs/8025513",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-06-24",
       "contentHash": "c50da43c46804a6622518cac21a71223c0cf83ea374e2a271af3009740d260b0",
       "competencies": [
         "python",
@@ -560,7 +577,7 @@
         "Data structures and algorithms"
       ],
       "facts": {
-        "yearsMin": 5
+        "yearsMin": 7
       }
     },
     {
@@ -572,6 +589,7 @@
       "department": "Engineering - Developers",
       "sourceUrl": "https://job-boards.greenhouse.io/smartsheet/jobs/8418847",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-26",
       "contentHash": "04f05d6471e85b96c5821446ad8cbea96f65f02a5b6f4458bb86bf848004edae",
       "competencies": [
         "python",
@@ -633,6 +651,7 @@
       "department": "Platform",
       "sourceUrl": "https://job-boards.greenhouse.io/smartsheet/jobs/8317352",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-10-27",
       "contentHash": "880ad36cafa83945613dd8c07958cfa07230e3fe314f26f31757acbae222952e",
       "competencies": [
         "java",
@@ -691,6 +710,7 @@
       "department": "IT Field Systems",
       "sourceUrl": "https://job-boards.greenhouse.io/smartsheet/jobs/8484392",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-15",
       "contentHash": "f5e60fe73d3e0bbfc0fe06bfcc3be1e4323ba41978d082a7d4f7c934d8a114ed",
       "competencies": [
         "python",
@@ -739,6 +759,7 @@
       "department": "Business Intelligence & Ops",
       "sourceUrl": "https://job-boards.greenhouse.io/smartsheet/jobs/8007345",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-06-15",
       "contentHash": "0b5ffe4c8be360762e5db3f2d59ad501f11c92f013c0815b65b3ce2d02308646",
       "competencies": [
         "python",
@@ -773,7 +794,7 @@
         "Statistics"
       ],
       "facts": {
-        "yearsMin": 12
+        "yearsMin": 14
       }
     },
     {
@@ -785,6 +806,7 @@
       "department": "Engineering - Developers",
       "sourceUrl": "https://job-boards.greenhouse.io/smartsheet/jobs/8258836",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-10-08",
       "contentHash": "549956b85d0d7f2b63702d7d29638928eb38b429f006ec625e64ce2881b0d971",
       "competencies": [
         "java",
@@ -832,6 +854,7 @@
       "department": "Engineering - Developers",
       "sourceUrl": "https://job-boards.greenhouse.io/smartsheet/jobs/8204366",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-09-15",
       "contentHash": "9765b554ae9fd52c4f2597cbc3db904aacaa2c0f60834148bbde2a590415e779",
       "competencies": [
         "java",

@@ -7,7 +7,7 @@
   "sector": "Data Storage",
   "headquarters": "Santa Clara, USA",
   "website": "https://www.purestorage.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 32,
   "standalone": true,
   "status": "verified",
@@ -22,6 +22,7 @@
       "department": "Sales",
       "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8439952",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-11",
       "contentHash": "06bf9a6162fb6bb75c3f126ce781606aa921b22c392dd2d57586ab06fd6fb4fe",
       "competencies": [
         "aws",
@@ -56,6 +57,7 @@
       "department": "Services & Support",
       "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8239156",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-10-08",
       "contentHash": "c1894d8d2b690c651520e59657fd1cf160be4671ce8d4d0f65b344685d49b70f",
       "competencies": [
         "aws",
@@ -97,6 +99,7 @@
       "department": "IT",
       "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8476128",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-16",
       "contentHash": "7fba306f5d03b76cec4896405cecee68858134fc844737872d15eeb1206688ba",
       "competencies": [
         "python",
@@ -150,6 +153,7 @@
       "department": "Engineering",
       "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8475907",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-17",
       "contentHash": "60a7be35f867f172854c4e3cba9307952ec64e500d4f1df6e18f88163c9717ba",
       "competencies": [
         "python",
@@ -190,6 +194,7 @@
       "department": "Engineering",
       "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8395021",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-18",
       "contentHash": "4b3ba72d8b5d4e8feea455ba41e74b7ad5505fb78e5a47e7bacae150a185de7b",
       "competencies": [
         "python",
@@ -221,6 +226,7 @@
       "department": "Engineering",
       "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8023892",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-07-09",
       "contentHash": "d43a5b98a745922612f812b5a27595f536a7ed04de02d5cf3bb66a09b6360246",
       "competencies": [
         "python",
@@ -267,6 +273,7 @@
       "department": "Engineering",
       "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8382538",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-20",
       "contentHash": "bcc2b17947b6db7b59c74971729b5830c8147467ca861962e03ff3b10331c8c9",
       "competencies": [
         "java",
@@ -310,6 +317,7 @@
       "department": "Engineering",
       "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8273641",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-20",
       "contentHash": "832fd68f6b90471fdfec2aa1af8ad41521f9ef83771808fa353c6699f2986667",
       "competencies": [
         "java",
@@ -353,6 +361,7 @@
       "department": "Engineering",
       "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8345505",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-02",
       "contentHash": "392785545e5fa115f7dab49aa81293670c6527ed048ab9c825c04e8cf547fb98",
       "competencies": [
         "kubernetes",
@@ -389,6 +398,7 @@
       "department": "Engineering",
       "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8394986",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-19",
       "contentHash": "c8b140d56de0b892f6de59bcd70b78d25d1d7b9a07fa0eb9465440dd45865024",
       "competencies": [
         "python",
@@ -423,6 +433,7 @@
       "department": "Engineering",
       "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8312377",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-10-27",
       "contentHash": "cba354da6e5d8daf76fe5fc64da3a7d71056767ce376e93db996b187508762b4",
       "competencies": [
         "python",
@@ -452,6 +463,7 @@
       "department": "Engineering",
       "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8418667",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-30",
       "contentHash": "62a2f80daafda124d1c9b9fa124751708dcba7ac7ba665a009938dc5a468607f",
       "competencies": [
         "python",
@@ -497,6 +509,7 @@
       "department": "Engineering",
       "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8280658",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-12",
       "contentHash": "7ab5fbe64c0ceb3f8fc0945d4566d07b56daee80f1159ab7b10f9e9a5b688497",
       "competencies": [
         "python",
@@ -531,6 +544,7 @@
       "department": "Engineering",
       "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8143681",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-10-28",
       "contentHash": "536b29dc7212768ba4992febbe339216c85c710175d1e87710b90db042d5c2b1",
       "competencies": [
         "golang",
@@ -577,6 +591,7 @@
       "department": "Engineering",
       "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8190456",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-22",
       "contentHash": "29288508bc7f7969241ed85decba692d7e2264d8cd21108b2a675b95cea29f76",
       "competencies": [
         "python",
@@ -612,6 +627,7 @@
       "department": "Engineering",
       "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8190560",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-09-10",
       "contentHash": "ac5b7f02e46cb63365b7ee525240e0f81f4d0441ec364f78a91569f31f7331eb",
       "competencies": [
         "python",
@@ -634,7 +650,9 @@
         "Linux",
         "Test automation"
       ],
-      "facts": {}
+      "facts": {
+        "yearsMin": 8
+      }
     },
     {
       "id": "gh-8401469",
@@ -645,6 +663,7 @@
       "department": "Engineering",
       "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8401469",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-19",
       "contentHash": "08006a9343813a629aa1e2541bb2b8ab316d182880e4c2232555a51fd40e265d",
       "competencies": [
         "java",
@@ -689,6 +708,7 @@
         "Agile / Scrum"
       ],
       "facts": {
+        "yearsMin": 8,
         "degree": "Bachelor’s degree"
       }
     },
@@ -701,6 +721,7 @@
       "department": "Engineering",
       "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8324417",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-04",
       "contentHash": "07ecf9412a603334fca7a9f6ad76f35eed4df1392ef0b3c97c39740323852ebc",
       "competencies": [
         "python",
@@ -753,6 +774,7 @@
       "department": "Engineering",
       "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8169046",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-09-17",
       "contentHash": "1892d5dbdee527b039500de1224a9258c93a3b4f47f319353db82ef88589ccef",
       "competencies": [
         "systemdesign",
@@ -772,12 +794,13 @@
     {
       "id": "gh-8354808",
       "title": "SDET, Portworx",
-      "level": "Unspecified",
+      "level": "Senior",
       "location": "Bangalore, India",
       "workplaceType": "unspecified",
       "department": "Engineering",
       "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8354808",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-18",
       "contentHash": "57baa540d6313559f08b202a63b9b3f949fd13365b28b4750a1c695adcca0dac",
       "competencies": [
         "python",
@@ -822,17 +845,20 @@
         "Test automation",
         "Jira"
       ],
-      "facts": {}
+      "facts": {
+        "yearsMin": 8
+      }
     },
     {
       "id": "gh-8130111",
       "title": "SDET, Portworx",
-      "level": "Unspecified",
+      "level": "Senior",
       "location": "Bangalore, India",
       "workplaceType": "unspecified",
       "department": "Engineering",
       "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8130111",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-18",
       "contentHash": "67a161825289989676a97cb7ac39f7946170ee50e187cf2ff4691eadbc7dab17",
       "competencies": [
         "python",
@@ -877,7 +903,9 @@
         "Test automation",
         "Jira"
       ],
-      "facts": {}
+      "facts": {
+        "yearsMin": 8
+      }
     },
     {
       "id": "gh-8440467",
@@ -888,6 +916,7 @@
       "department": "Sales",
       "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8440467",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-18",
       "contentHash": "76b5304dc7cc5558905b4f240c4b61a97cbbef68df436b886e75018218afe7e1",
       "competencies": [
         "nodejs",
@@ -935,7 +964,9 @@
         "CI/CD",
         "Linux"
       ],
-      "facts": {}
+      "facts": {
+        "yearsMin": 10
+      }
     },
     {
       "id": "gh-8392873",
@@ -946,6 +977,7 @@
       "department": "Engineering",
       "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8392873",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-25",
       "contentHash": "3cd4610f043d959e84eb4ce60d757296b1eec7602cbfebc06e2706a3094b332c",
       "competencies": [
         "concurrency",
@@ -972,6 +1004,7 @@
       "department": "Engineering",
       "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8398398",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-07",
       "contentHash": "6a9775b9b805cc53d200e1fc178a839884bff2601e9008d3f30d28d89f25aceb",
       "competencies": [
         "java",
@@ -1008,6 +1041,7 @@
       "department": "Finance",
       "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8170823",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-09-18",
       "contentHash": "65e656e6f6f7c5b04af9904c109db9b13f1a0a9ee3235935a88d7a90f315e2d1",
       "competencies": [
         "ml",
@@ -1033,6 +1067,7 @@
       "department": "Finance",
       "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8212868",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-09-25",
       "contentHash": "bccd8ce44ddc9bde8bb30c45f7d230c9e0166f511d59b1cddc734da173707c73",
       "competencies": [
         "ml",
@@ -1065,6 +1100,7 @@
       "department": "IT",
       "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8398553",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-30",
       "contentHash": "c9efbc40e6cdb8b3fefdf0e599ea16e3131a52d3f86faad7c4af72e30875d5ea",
       "competencies": [
         "databases",
@@ -1096,6 +1132,7 @@
       "department": "IT",
       "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8398543",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-30",
       "contentHash": "4dd80fb99b858c7471ee2eb6e7aa8950d343ad74440a57e7bad3b5eb3e5458cd",
       "competencies": [
         "databases",
@@ -1129,6 +1166,7 @@
       "department": "IT",
       "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8179437",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-10-13",
       "contentHash": "7a0e1a29d4ddd0ba8491332d1718f10b77cf95cc0f1a046b6f2c702035bb8ed0",
       "competencies": [
         "python",
@@ -1180,6 +1218,7 @@
       "department": "IT",
       "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8330275",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-03",
       "contentHash": "9129827f49e5a140f2074482c76c331298d8101a92b48639561a1b70e4731f7c",
       "competencies": [
         "typescript",
@@ -1209,6 +1248,7 @@
       "department": "IT",
       "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8330285",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-03",
       "contentHash": "9129827f49e5a140f2074482c76c331298d8101a92b48639561a1b70e4731f7c",
       "competencies": [
         "typescript",
@@ -1238,6 +1278,7 @@
       "department": "IT",
       "sourceUrl": "https://job-boards.greenhouse.io/purestorage/jobs/8186109",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-09-16",
       "contentHash": "33a646bcf9c463130c1e0381648d83273c1236c9649e63d232173f9cee87c52d",
       "competencies": [
         "python",
@@ -1279,6 +1320,7 @@
         "SIEM"
       ],
       "facts": {
+        "yearsMin": 10,
         "degree": "Bachelor’s degree"
       }
     }

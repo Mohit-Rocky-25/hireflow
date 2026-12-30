@@ -7,7 +7,7 @@
   "sector": "Finance",
   "headquarters": "New York, NY",
   "website": "",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 3,
   "status": "verified",
   "confidence": "high",
@@ -21,6 +21,7 @@
       "department": "Associate",
       "sourceUrl": "https://hdpc.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/LateralHiring/job/191281",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-22",
       "contentHash": "1d2e64e9ba1a04497c5b1dc7c82daffa4bb39039c2f268a49093c8dfbbd9fd2d",
       "competencies": [
         "java",
@@ -81,6 +82,7 @@
       "department": "Vice President",
       "sourceUrl": "https://hdpc.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/LateralHiring/job/191280",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-22",
       "contentHash": "f13411986a6b5cd14defd849de59b40911fe03be538b8b6b59a168a5e028669d",
       "competencies": [
         "java",
@@ -150,6 +152,7 @@
       "department": "Associate",
       "sourceUrl": "https://hdpc.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/LateralHiring/job/143298",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-10-14",
       "contentHash": "e7124f1d5b0a1b0cfec4de3ac6dcfc152620f7086d8c38c5388f01d49654ac3b",
       "competencies": [
         "java",

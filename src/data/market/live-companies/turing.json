@@ -7,7 +7,7 @@
   "sector": "AI & Developer Hiring",
   "headquarters": "Palo Alto, USA",
   "website": "https://www.turing.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 6,
   "standalone": true,
   "status": "verified",
@@ -22,6 +22,7 @@
       "department": "Enterprise AI",
       "sourceUrl": "https://job-boards.greenhouse.io/turing/jobs/6301865004",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-22",
       "contentHash": "08e97634fe75ee08fcefb56336b97dae760062b965179c35f2215c5d483eb191",
       "competencies": [
         "python",
@@ -40,17 +41,20 @@
         "SQL",
         "Agile / Scrum"
       ],
-      "facts": {}
+      "facts": {
+        "yearsMin": 10
+      }
     },
     {
       "id": "gh-6301629004",
       "title": "Forward Deployed Engineer",
-      "level": "Unspecified",
+      "level": "Senior",
       "location": "Gurugram, Haryana, India",
       "workplaceType": "unspecified",
       "department": "Enterprise AI",
       "sourceUrl": "https://job-boards.greenhouse.io/turing/jobs/6301629004",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-18",
       "contentHash": "de9d9e73603d643eaedc1119eb7d9bb0352288e700cf07a2624957f99152b644",
       "competencies": [
         "python",
@@ -75,52 +79,20 @@
         "System design",
         "Agile / Scrum"
       ],
-      "facts": {}
-    },
-    {
-      "id": "gh-6192725004",
-      "title": "Forward Deployed Engineer",
-      "level": "Unspecified",
-      "location": "Bengaluru, Karnataka, India",
-      "workplaceType": "unspecified",
-      "department": "Enterprise AI",
-      "sourceUrl": "https://job-boards.greenhouse.io/turing/jobs/6192725004",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "55c0206497c27a6512ebb001533f3b3795249b0826a0e7d117ad003ead1932b6",
-      "competencies": [
-        "python",
-        "ml",
-        "security",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Generative AI",
-        "ETL Pipelines",
-        "Distributed Systems",
-        "System Design",
-        "Python",
-        "Security Compliance"
-      ],
-      "named": [
-        "Python",
-        "ETL / data pipelines",
-        "Generative AI / LLMs",
-        "Distributed systems",
-        "System design",
-        "Agile / Scrum"
-      ],
-      "facts": {}
+      "facts": {
+        "yearsMin": 8
+      }
     },
     {
       "id": "gh-6301666004",
       "title": "Forward Deployed Engineer",
-      "level": "Unspecified",
+      "level": "Senior",
       "location": "Mumbai, Maharashtra, India",
       "workplaceType": "unspecified",
       "department": "Enterprise AI",
       "sourceUrl": "https://job-boards.greenhouse.io/turing/jobs/6301666004",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-18",
       "contentHash": "d071f26c24ad9028b6a3021bbbbc44494d3643ea3db962eb78969a38aef3f9a5",
       "competencies": [
         "python",
@@ -145,7 +117,47 @@
         "System design",
         "Agile / Scrum"
       ],
-      "facts": {}
+      "facts": {
+        "yearsMin": 8
+      }
+    },
+    {
+      "id": "gh-6192725004",
+      "title": "Forward Deployed Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "unspecified",
+      "department": "Enterprise AI",
+      "sourceUrl": "https://job-boards.greenhouse.io/turing/jobs/6192725004",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-09-24",
+      "contentHash": "55c0206497c27a6512ebb001533f3b3795249b0826a0e7d117ad003ead1932b6",
+      "competencies": [
+        "python",
+        "ml",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Generative AI",
+        "ETL Pipelines",
+        "Distributed Systems",
+        "System Design",
+        "Python",
+        "Security Compliance"
+      ],
+      "named": [
+        "Python",
+        "ETL / data pipelines",
+        "Generative AI / LLMs",
+        "Distributed systems",
+        "System design",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 8
+      }
     },
     {
       "id": "gh-6266941004",
@@ -156,6 +168,7 @@
       "department": "Frontier AI",
       "sourceUrl": "https://job-boards.greenhouse.io/turing/jobs/6266941004",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-20",
       "contentHash": "3f32240bfb0b5935a7894395ac33f6d07569751aa75a4a55ac2fed961610f490",
       "competencies": [
         "python",
@@ -190,6 +203,7 @@
       "department": "Enterprise AI",
       "sourceUrl": "https://job-boards.greenhouse.io/turing/jobs/6301875004",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-21",
       "contentHash": "406dcd1e5959308f6435ea9b6328f2d40b333c5be252f2d0bd837fd6fdf1c4f6",
       "competencies": [
         "python",
@@ -217,7 +231,9 @@
         "Generative AI / LLMs",
         "Agile / Scrum"
       ],
-      "facts": {}
+      "facts": {
+        "yearsMin": 5
+      }
     }
   ]
 }

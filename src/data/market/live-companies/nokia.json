@@ -7,7 +7,7 @@
   "sector": "Telecom & Networking",
   "headquarters": "Espoo, Finland",
   "website": "https://www.nokia.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 3,
   "standalone": true,
   "noSkillIds": [
@@ -25,6 +25,7 @@
       "department": "Applied R&D",
       "sourceUrl": "https://fa-evmr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/42398",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-18",
       "contentHash": "ddc233521abfde025da009335d21e984ea4383b504998a03ce543ab7efe07b82",
       "competencies": [
         "python",
@@ -51,6 +52,7 @@
       "department": "Applied R&D",
       "sourceUrl": "https://fa-evmr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/42600",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-09",
       "contentHash": "2d43b6edfaf4dc324748d7b7ed927c2e8787a0f2cd4cb344e22237de9f2cbd3d",
       "competencies": [
         "systemdesign",

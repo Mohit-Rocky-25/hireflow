@@ -7,8 +7,8 @@
   "sector": "Autonomous Mobility, ADAS & Vehicle Safety Electronics",
   "headquarters": "Bengaluru, Karnataka",
   "website": "",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
-  "liveRoleCount": 5,
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
+  "liveRoleCount": 3,
   "status": "verified",
   "confidence": "high",
   "roles": [
@@ -20,6 +20,7 @@
       "workplaceType": "hybrid",
       "sourceUrl": "https://jobs.smartrecruiters.com/continental/744000154002299",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-10-07",
       "contentHash": "f1de502e17f7abda25cafe8464b540b634e7240988808f4f37696c9fd5e0710e",
       "competencies": [
         "java",
@@ -50,6 +51,7 @@
       "workplaceType": "hybrid",
       "sourceUrl": "https://jobs.smartrecruiters.com/continental/744000152599925",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-09-30",
       "contentHash": "9ea00180f63637ab48867faeb1ce94aa2264b4a45c22f407037d52767c17e4eb",
       "competencies": [
         "python",
@@ -88,6 +90,7 @@
       "workplaceType": "hybrid",
       "sourceUrl": "https://jobs.smartrecruiters.com/continental/744000148716589",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-09-10",
       "contentHash": "5a7a2433fe345768768190fac5128adc14a616e4a7e7d5a5c7fe5bae50f84fce",
       "competencies": [
         "python",
@@ -113,62 +116,6 @@
       ],
       "facts": {
         "yearsMin": 5,
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000048934665",
-      "title": "L3 Network Engineer (Access Services) (m/f/d)",
-      "level": "Mid-Level",
-      "location": "Bengaluru, Karnataka, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/continental/744000048934665",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "b16bc1815fff213acf0e3731c91a1238d2e376295eaa6c52331a1444213c3820",
-      "competencies": [
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Ansible",
-        "Terraform",
-        "Cross-Functional Collaboration"
-      ],
-      "named": [
-        "Terraform",
-        "Ansible",
-        "Agile / Scrum"
-      ],
-      "facts": {
-        "yearsMin": 2,
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000047118282",
-      "title": "L3 Network Engineer (m/f/d)",
-      "level": "Mid-Level",
-      "location": "Bengaluru, Karnataka , India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/continental/744000047118282",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "5d0e5b97a47514bbe12d802b21cd2c4debec3ac4fe375edc2504db54f65fcc70",
-      "competencies": [
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Ansible",
-        "Terraform",
-        "Cross-Functional Collaboration"
-      ],
-      "named": [
-        "Terraform",
-        "Ansible",
-        "Agile / Scrum"
-      ],
-      "facts": {
-        "yearsMin": 2,
         "employment": "Full-time"
       }
     }

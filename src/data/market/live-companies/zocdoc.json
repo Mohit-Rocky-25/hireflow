@@ -7,7 +7,7 @@
   "sector": "Health Technology",
   "headquarters": "New York, USA",
   "website": "https://www.zocdoc.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 4,
   "standalone": true,
   "status": "verified",
@@ -22,6 +22,7 @@
       "department": "Integration Health and Partner",
       "sourceUrl": "https://job-boards.greenhouse.io/zocdoc/jobs/8346116",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-04",
       "contentHash": "a2c06019993efa739d3f062181f9bcfa5cbac58b9cbee860b358bcb479ff49a7",
       "competencies": [
         "python",
@@ -65,6 +66,7 @@
       "department": "Technology",
       "sourceUrl": "https://job-boards.greenhouse.io/zocdoc/jobs/8435210",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-07",
       "contentHash": "113e51b41f3ed49422ac9187b7ea6cfa74be93cd037f0e81eb97e5519f513388",
       "competencies": [
         "java",
@@ -131,6 +133,7 @@
       "department": "Technology",
       "sourceUrl": "https://job-boards.greenhouse.io/zocdoc/jobs/7824775",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-04-23",
       "contentHash": "2bfa3014f3683b0f648b01e3b5ff81cef26a1b58ff641771398fb5908c190df4",
       "competencies": [
         "aws",
@@ -158,7 +161,9 @@
         "Git",
         "Linux"
       ],
-      "facts": {}
+      "facts": {
+        "yearsMin": 6
+      }
     },
     {
       "id": "gh-8447452",
@@ -169,6 +174,7 @@
       "department": "Data & Analytics",
       "sourceUrl": "https://job-boards.greenhouse.io/zocdoc/jobs/8447452",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-07",
       "contentHash": "b2330cd90618a5cfaace755525a3c676732e904197fa12e1554ff29f758e7371",
       "competencies": [
         "python",

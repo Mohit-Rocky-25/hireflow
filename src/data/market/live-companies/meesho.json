@@ -7,8 +7,8 @@
   "sector": "E-Commerce & Social Commerce",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://www.meesho.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
-  "liveRoleCount": 13,
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
+  "liveRoleCount": 6,
   "status": "verified",
   "confidence": "high",
   "roles": [
@@ -22,6 +22,7 @@
       "department": "Financial Services",
       "sourceUrl": "https://jobs.lever.co/meesho/1969c4c1-fbcc-455a-850b-092d1d83eb2b",
       "firstSeen": "2026-12-11T02:56:47.319Z",
+      "posted": "2026-09-25",
       "contentHash": "c5bd6a7bcf497514c789bb9a651f4b6df0ecd98e48f67f86b620bf4a30542c88",
       "competencies": [
         "python",
@@ -56,6 +57,7 @@
       "department": "Tech",
       "sourceUrl": "https://jobs.lever.co/meesho/e76198e4-cf6f-44c4-94bc-5cddca50ecf2",
       "firstSeen": "2026-12-10T16:36:54.549Z",
+      "posted": "2026-10-15",
       "contentHash": "64ef98bbf12205e29c7ca733a27e53b8d1e0b344a36fc0020efd4315fa8205ec",
       "competencies": [
         "systemdesign",
@@ -72,104 +74,6 @@
       }
     },
     {
-      "id": "lever-489fe662-5d28-4305-953e-91ee21e8538c",
-      "title": "Data Scientist III",
-      "level": "Senior",
-      "location": "Bangalore, Karnataka",
-      "workplaceType": "on-site",
-      "team": "Data Science",
-      "department": "Tech",
-      "sourceUrl": "https://jobs.lever.co/meesho/489fe662-5d28-4305-953e-91ee21e8538c",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "contentHash": "5f79c8ca6577b5a0cde23df33e8216b31c510269b43b034c86765d2626a93998",
-      "competencies": [
-        "python",
-        "ml",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Site Reliability Engineering",
-        "Deep Learning",
-        "Machine Learning",
-        "SQL",
-        "R",
-        "Python",
-        "Algorithms"
-      ],
-      "preferredSkills": [
-        "Apache Spark",
-        "Big Data Technologies"
-      ],
-      "named": [
-        "Python",
-        "R",
-        "SQL",
-        "Spark",
-        "Hadoop",
-        "Machine learning",
-        "Statistics",
-        "Data structures and algorithms"
-      ],
-      "facts": {
-        "yearsMin": 4,
-        "yearsMax": 7,
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full Time Employee"
-      }
-    },
-    {
-      "id": "lever-9c642a77-5b07-40a2-a7f0-0c396b2b97c5",
-      "title": "Data Scientist III (Team- Valmo)",
-      "level": "Senior",
-      "location": "Bangalore, Karnataka",
-      "workplaceType": "on-site",
-      "team": "Data Science",
-      "department": "Tech",
-      "sourceUrl": "https://jobs.lever.co/meesho/9c642a77-5b07-40a2-a7f0-0c396b2b97c5",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "contentHash": "54dad53074effbf0f8850eb9380e55e5ca8af8d981c969704265d5dd97438e57",
-      "competencies": [
-        "java",
-        "python",
-        "ml",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Machine Learning",
-        "Python",
-        "SQL",
-        "Apache Spark",
-        "Object-Oriented Design",
-        "Git",
-        "Deep Learning"
-      ],
-      "preferredSkills": [
-        "C++",
-        "Java"
-      ],
-      "named": [
-        "Python",
-        "Java",
-        "C++",
-        "SQL",
-        "Spark",
-        "Machine learning",
-        "Deep learning",
-        "Statistics",
-        "Google Cloud",
-        "Git",
-        "Object-oriented programming"
-      ],
-      "facts": {
-        "yearsMin": 5,
-        "yearsMax": 8,
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full Time Employee"
-      }
-    },
-    {
       "id": "lever-64821526-2485-4a76-9198-610ee3938bb1",
       "title": "Director Data Science",
       "level": "Director / Leadership",
@@ -179,6 +83,7 @@
       "department": "Tech",
       "sourceUrl": "https://jobs.lever.co/meesho/64821526-2485-4a76-9198-610ee3938bb1",
       "firstSeen": "2026-12-10T16:36:54.549Z",
+      "posted": "2026-08-04",
       "contentHash": "cab8a15f4e312aadd9b5620a2b997af47c37c772681f03b5b10d2049a1b67ab5",
       "competencies": [
         "python",
@@ -213,66 +118,6 @@
       }
     },
     {
-      "id": "lever-cb16706c-296f-4567-a41f-86206a54ee29",
-      "title": "Engineering Manager -Backend",
-      "level": "Engineering Manager",
-      "location": "Bangalore, Karnataka",
-      "workplaceType": "on-site",
-      "team": "Supply & Fulfilment",
-      "department": "Tech",
-      "sourceUrl": "https://jobs.lever.co/meesho/cb16706c-296f-4567-a41f-86206a54ee29",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "contentHash": "c6bb44d23f6eefb3bc607c4a7e5519035fca4dfc62c69e0438ea9c1c512edd18",
-      "competencies": [
-        "java",
-        "python",
-        "golang",
-        "aws",
-        "databases",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Microservices",
-        "Java",
-        "Go",
-        "Kafka",
-        "Redis",
-        "Cassandra",
-        "MySQL",
-        "MongoDB",
-        "GCP",
-        "System Design",
-        "AWS",
-        "Root Cause Analysis & Debugging"
-      ],
-      "preferredSkills": [
-        "ETL Pipelines",
-        "Distributed Systems",
-        "Python"
-      ],
-      "named": [
-        "Python",
-        "Java",
-        "Go",
-        "SQL",
-        "MySQL",
-        "Redis",
-        "Kafka",
-        "Spark",
-        "ETL / data pipelines",
-        "AWS",
-        "Google Cloud",
-        "Microservices",
-        "Distributed systems"
-      ],
-      "facts": {
-        "yearsMin": 7,
-        "degree": "Bachelor’s degree",
-        "employment": "Full Time Employee"
-      }
-    },
-    {
       "id": "lever-c428c9f1-d06c-47a3-aa61-7bd445401816",
       "title": "Engineering Manager- Platform",
       "level": "Engineering Manager",
@@ -282,6 +127,7 @@
       "department": "Tech",
       "sourceUrl": "https://jobs.lever.co/meesho/c428c9f1-d06c-47a3-aa61-7bd445401816",
       "firstSeen": "2026-12-10T16:36:54.549Z",
+      "posted": "2026-02-12",
       "contentHash": "33b86bbf8171aef5776267e3085bc9f806c9e541a338693a66eac5e8609aefa6",
       "competencies": [
         "java",
@@ -339,45 +185,6 @@
       }
     },
     {
-      "id": "lever-3d5bf582-493f-4298-b7de-e42a7d58a358",
-      "title": "Principal Data Scientist",
-      "level": "Principal",
-      "location": "Bangalore, Karnataka",
-      "workplaceType": "on-site",
-      "team": "Data Science",
-      "department": "Tech",
-      "sourceUrl": "https://jobs.lever.co/meesho/3d5bf582-493f-4298-b7de-e42a7d58a358",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "contentHash": "4b1f15bc04cb7d09d2dde6cbbcf57682909424ba220aa917e96d3b8a5c730832",
-      "competencies": [
-        "python",
-        "ml",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Machine Learning",
-        "Algorithms",
-        "PyTorch",
-        "TensorFlow",
-        "Python",
-        "Big Data Technologies"
-      ],
-      "named": [
-        "Python",
-        "Spark",
-        "Machine learning",
-        "PyTorch",
-        "TensorFlow",
-        "Statistics",
-        "Data structures and algorithms"
-      ],
-      "facts": {
-        "yearsMin": 6,
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full Time Employee"
-      }
-    },
-    {
       "id": "lever-9b5a5436-cdc3-4bcd-8e5e-b7294af185d5",
       "title": "Security Engineer III - Infra Security",
       "level": "Senior",
@@ -387,6 +194,7 @@
       "department": "Tech",
       "sourceUrl": "https://jobs.lever.co/meesho/9b5a5436-cdc3-4bcd-8e5e-b7294af185d5",
       "firstSeen": "2026-12-10T16:36:54.549Z",
+      "posted": "2026-11-02",
       "contentHash": "cbdd057539ddfc98104fcf8951ec2a494cdc5679027e748d1b2376bab3261692",
       "competencies": [
         "python",
@@ -426,170 +234,9 @@
         "IAM"
       ],
       "facts": {
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full Time Employee"
-      }
-    },
-    {
-      "id": "lever-f4e2e8e1-6863-4fe0-85fb-7840189cad3f",
-      "title": "Security Engineer IV",
-      "level": "Senior",
-      "location": "Bangalore, Karnataka",
-      "workplaceType": "on-site",
-      "team": "Infrastructure",
-      "department": "Tech",
-      "sourceUrl": "https://jobs.lever.co/meesho/f4e2e8e1-6863-4fe0-85fb-7840189cad3f",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "contentHash": "55f019d10d82172c72160661f9aa0e07c39c2ec94ed1a9cbb0e9d81d7b6b94ab",
-      "competencies": [
-        "java",
-        "python",
-        "nodejs",
-        "aws",
-        "kubernetes",
-        "devops",
-        "security",
-        "swift",
-        "kotlin",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Cybersecurity",
-        "Vulnerability Scanning",
-        "CI/CD Pipelines",
-        "Web Security & OWASP",
-        "DevSecOps",
-        "iOS Development",
-        "Android Development",
-        "Java",
-        "Node.js",
-        "Python",
-        "Git",
-        "Jenkins",
-        "AWS",
-        "GCP",
-        "Docker"
-      ],
-      "preferredSkills": [
-        "OAuth2 & JWT"
-      ],
-      "named": [
-        "Python",
-        "Java",
-        "React",
-        "Node.js",
-        "Android",
-        "iOS",
-        "Spark",
-        "AWS",
-        "Google Cloud",
-        "Docker",
-        "Jenkins",
-        "CI/CD",
-        "Git",
-        "Security testing"
-      ],
-      "facts": {
-        "yearsMin": 7,
-        "degree": "Bachelor’s degree",
-        "employment": "Full Time Employee"
-      }
-    },
-    {
-      "id": "lever-3a980a2a-6ae4-4738-b06d-9c6483526992",
-      "title": "Senior Manager - Commerce Platform",
-      "level": "Engineering Manager",
-      "location": "Bangalore, Karnataka",
-      "workplaceType": "on-site",
-      "team": "All Teams",
-      "department": "Commerce Platform",
-      "sourceUrl": "https://jobs.lever.co/meesho/3a980a2a-6ae4-4738-b06d-9c6483526992",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "contentHash": "b7dfb17d3b3a7fe7be5080747d867c360aeaeeeaf86912f32b8a8b36c2583c4f",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "Cross-Functional Collaboration"
-      ],
-      "named": [
-        "Spark"
-      ],
-      "facts": {
-        "employment": "Full Time Employee"
-      }
-    },
-    {
-      "id": "lever-7bb1de7e-8756-412b-8c71-0ba40863edc8",
-      "title": "Software Development Engineer III Data",
-      "level": "Senior",
-      "location": "Bangalore, Karnataka",
-      "workplaceType": "on-site",
-      "team": "Data Engineering",
-      "department": "Tech",
-      "sourceUrl": "https://jobs.lever.co/meesho/7bb1de7e-8756-412b-8c71-0ba40863edc8",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "contentHash": "978a15800cdbe5011500052cc203bccb958da89a9f1ed7b9020ee63ecf45ff40",
-      "competencies": [
-        "java",
-        "python",
-        "kubernetes",
-        "ml",
-        "databases",
-        "devops",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "API Gateway",
-        "Spring Boot",
-        "Microservices",
-        "DBMS",
-        "ETL Pipelines",
-        "Apache Spark",
-        "Big Data Technologies",
-        "Kafka",
-        "Machine Learning",
-        "System Design",
-        "Java",
-        "Python",
-        "SQL",
-        "Data Lake Architecture",
-        "Airflow"
-      ],
-      "preferredSkills": [
-        "Data Modeling",
-        "Scalable Logging & Monitoring",
-        "Elasticsearch",
-        "Redis",
-        "MySQL"
-      ],
-      "named": [
-        "Python",
-        "Java",
-        "Scala",
-        "SQL",
-        "Spring Boot",
-        "MySQL",
-        "Redis",
-        "Elasticsearch",
-        "Kafka",
-        "Spark",
-        "Airflow",
-        "dbt",
-        "ETL / data pipelines",
-        "Tableau",
-        "Power BI",
-        "Machine learning",
-        "Kubernetes",
-        "Docker",
-        "Terraform",
-        "Microservices"
-      ],
-      "facts": {
         "yearsMin": 5,
-        "yearsMax": 8,
+        "yearsMax": 7,
+        "degree": "Bachelor’s or Master’s degree",
         "employment": "Full Time Employee"
       }
     },
@@ -603,6 +250,7 @@
       "department": "Tech",
       "sourceUrl": "https://jobs.lever.co/meesho/60e0d986-abe8-42ee-b172-0d9aecb307b7",
       "firstSeen": "2026-12-10T16:36:54.549Z",
+      "posted": "2026-06-08",
       "contentHash": "4e82d2e913e8f65a840b0513f8f214ca30608a724ccc647d8daaefc72fbac7fd",
       "competencies": [
         "python",
@@ -636,6 +284,8 @@
         "Linux"
       ],
       "facts": {
+        "yearsMin": 4,
+        "yearsMax": 7,
         "degree": "Bachelor’s or Master’s degree",
         "employment": "Full Time Employee"
       }

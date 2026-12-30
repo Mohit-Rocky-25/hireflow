@@ -7,7 +7,7 @@
   "sector": "Power Technology",
   "headquarters": "Columbus, USA",
   "website": "https://www.cummins.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 1,
   "standalone": true,
   "status": "verified",
@@ -22,6 +22,7 @@
       "department": "Systems/Information Technology",
       "sourceUrl": "https://fa-espx-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/2441928",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-23",
       "contentHash": "b602129557d051391a68329bd000756b1e37707a59335e3b839b0ed135c14f47",
       "competencies": [
         "aws",

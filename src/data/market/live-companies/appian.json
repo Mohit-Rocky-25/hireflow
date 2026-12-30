@@ -7,7 +7,7 @@
   "sector": "Low-Code Software",
   "headquarters": "McLean, USA",
   "website": "https://appian.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 3,
   "standalone": true,
   "status": "verified",
@@ -22,6 +22,7 @@
       "department": "Information Technology ",
       "sourceUrl": "https://job-boards.greenhouse.io/appian/jobs/8418759",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-26",
       "contentHash": "cebd5ce5bb8778796201ea7dd23b269d835fa0bf0d3ed93979bb65484d35d980",
       "competencies": [
         "python",
@@ -53,6 +54,7 @@
       "department": "Sales - Sales Channels",
       "sourceUrl": "https://job-boards.greenhouse.io/appian/jobs/8318480",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-03",
       "contentHash": "76fe4f834e78e99376db5b5d3fa3e17abd0ab24f6a504e60cbcd2d3439a053c5",
       "competencies": [
         "systemdesign",
@@ -64,7 +66,9 @@
         "Technical Leadership & Mentorship"
       ],
       "named": [],
-      "facts": {}
+      "facts": {
+        "yearsMin": 7
+      }
     },
     {
       "id": "gh-8467414",
@@ -75,6 +79,7 @@
       "department": "Engineering ",
       "sourceUrl": "https://job-boards.greenhouse.io/appian/jobs/8467414",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-09",
       "contentHash": "c2a97e7a61023e760c9cd85000cfd4131abe334ebd4c9d44a2acb7396e6f755e",
       "competencies": [
         "aws",

@@ -7,7 +7,7 @@
   "sector": "Sales Software",
   "headquarters": "Atlanta, USA",
   "website": "https://www.salesloft.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 1,
   "standalone": true,
   "status": "verified",
@@ -22,6 +22,7 @@
       "department": "IT/Security",
       "sourceUrl": "https://www.salesloft.com/company/careers?gh_jid=8395075",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-17",
       "contentHash": "5055a7b75e1600fae89d2a05bff8d78e4b6b0589ab136f2e17dd7b300d82b1be",
       "competencies": [
         "java",

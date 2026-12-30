@@ -7,7 +7,7 @@
   "sector": "Identity & Device Management",
   "headquarters": "Louisville, USA",
   "website": "https://jumpcloud.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 7,
   "standalone": true,
   "status": "verified",
@@ -23,6 +23,7 @@
       "department": "Engineering",
       "sourceUrl": "https://jobs.lever.co/jumpcloud/5021c758-9273-43f3-ac21-8d1b4fdb57fa",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-10-27",
       "contentHash": "be452cc44c08adc093d91e6d7fff5c93d40db95036a6c26d96c5753501a9bed3",
       "competencies": [
         "python",
@@ -60,6 +61,7 @@
         "Agile / Scrum"
       ],
       "facts": {
+        "yearsMin": 4,
         "degree": "Bachelor’s degree",
         "employment": "Full Time"
       }
@@ -74,6 +76,7 @@
       "department": "Engineering",
       "sourceUrl": "https://jobs.lever.co/jumpcloud/5e232fd2-36cf-4826-9a8f-73203e7554dd",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-09-11",
       "contentHash": "0cc47151ce8cab1f365c93fda01116ca47afcbd295922e731b46d8174f702923",
       "competencies": [
         "systemdesign",
@@ -102,6 +105,7 @@
       "department": "Sales",
       "sourceUrl": "https://jobs.lever.co/jumpcloud/37d0a298-3983-4afa-9091-8de433022349",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-04",
       "contentHash": "c8deded418d7af6456aae9624f567bdcd0724c7f229e9640ac3aae121cdcf38c",
       "competencies": [
         "devops",
@@ -136,6 +140,7 @@
       "department": "Sales",
       "sourceUrl": "https://jobs.lever.co/jumpcloud/549138e6-6a6d-49f2-960c-2de7a9e0f4f6",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-07",
       "contentHash": "fd8a65cc7a4174617acf9d9e4d9e9d798a3252dce1f001a22cf634b22b6eac19",
       "competencies": [
         "typescript",
@@ -177,6 +182,7 @@
       "department": "Engineering",
       "sourceUrl": "https://jobs.lever.co/jumpcloud/0dce2d6a-7e11-40a3-bd2c-a96055f4ee12",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-09-22",
       "contentHash": "e7c514942b71679d61263b756f5d2ac5785a2ae0142ca098cb9d1f9a4cb732d2",
       "competencies": [
         "golang",
@@ -227,6 +233,7 @@
         "Agile / Scrum"
       ],
       "facts": {
+        "yearsMin": 8,
         "degree": "Bachelor’s degree",
         "employment": "Full Time"
       }
@@ -241,6 +248,7 @@
       "department": "Engineering",
       "sourceUrl": "https://jobs.lever.co/jumpcloud/0c72f8ee-8074-4d46-ba36-5217fba8cfa6",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-09-22",
       "contentHash": "e0097cedb1d3c02884cd06bf9e797b5bdc558bf3c17e651ca29948f50b9e7ab6",
       "competencies": [
         "python",
@@ -289,6 +297,7 @@
       "department": "Engineering",
       "sourceUrl": "https://jobs.lever.co/jumpcloud/60f9796e-9f63-416e-8c7b-8e16cd2ee3dc",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-09-02",
       "contentHash": "cb7a7fb063aca59e6427f3826566214cd777ee7b8f540325fc0502b41ef0df77",
       "competencies": [
         "python",
@@ -328,6 +337,8 @@
         "Statistics"
       ],
       "facts": {
+        "yearsMin": 10,
+        "yearsMax": 12,
         "degree": "Bachelor’s degree",
         "employment": "Full Time"
       }

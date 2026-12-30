@@ -7,7 +7,7 @@
   "sector": "Application Security",
   "headquarters": "Palo Alto, USA",
   "website": "https://www.armorcode.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 3,
   "standalone": true,
   "status": "verified",
@@ -22,6 +22,7 @@
       "department": "Business & Technology Automation",
       "sourceUrl": "https://job-boards.greenhouse.io/armorcode/jobs/5300506007",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-18",
       "contentHash": "4db15ea34becbb0f2848bfebedda998c527f4f0cc5d5e814ac276851e836a96c",
       "competencies": [
         "python",
@@ -60,6 +61,7 @@
       "department": "Engineering",
       "sourceUrl": "https://job-boards.greenhouse.io/armorcode/jobs/5294442007",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-15",
       "contentHash": "0e4477433b0e35869242ce01ec430dd9cb390235020ffe95a30f56c56add81dd",
       "competencies": [
         "aws",
@@ -80,7 +82,9 @@
         "AWS",
         "System design"
       ],
-      "facts": {}
+      "facts": {
+        "yearsMin": 12
+      }
     },
     {
       "id": "gh-5299215007",
@@ -91,6 +95,7 @@
       "department": "Engineering",
       "sourceUrl": "https://job-boards.greenhouse.io/armorcode/jobs/5299215007",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-18",
       "contentHash": "7d840aae4808d87e44c46faeaa5828a431bef6e2fa2d9738b7df3e6c7653243e",
       "competencies": [
         "python",
@@ -137,7 +142,9 @@
         "Microservices",
         "Agile / Scrum"
       ],
-      "facts": {}
+      "facts": {
+        "yearsMin": 4
+      }
     }
   ]
 }

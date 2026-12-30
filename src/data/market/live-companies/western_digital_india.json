@@ -7,7 +7,7 @@
   "sector": "NAND Flash Memory, SSD Firmware & Storage Hardware",
   "headquarters": "Bengaluru, Karnataka",
   "website": "",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 7,
   "status": "verified",
   "confidence": "high",
@@ -21,6 +21,7 @@
       "department": "Information Technology",
       "sourceUrl": "https://jobs.smartrecruiters.com/WesternDigital/744000168678599",
       "firstSeen": "2026-12-23T06:05:15.337Z",
+      "posted": "2026-12-23",
       "contentHash": "3cab2389ddf0bf866a90c3f823e28ce156a7e2c9acaa1fd6f898784a8636e60f",
       "competencies": [
         "python",
@@ -70,6 +71,7 @@
         "Agile / Scrum"
       ],
       "facts": {
+        "yearsMin": 8,
         "degree": "Bachelor’s or Master’s degree",
         "employment": "Full-time"
       }
@@ -77,12 +79,13 @@
     {
       "id": "sr-744000165930383",
       "title": "Data Platform Technical Leader /Technologist, Data Analytics Engineering",
-      "level": "Unspecified",
+      "level": "Senior",
       "location": "Bengaluru, KA, India",
       "workplaceType": "unspecified",
       "department": "Information Technology",
       "sourceUrl": "https://jobs.smartrecruiters.com/WesternDigital/744000165930383",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-08",
       "contentHash": "5804ab2688c4c8f6cc85042ce19ea7c50e5387e7d83d09bed4e6fbc9acc57619",
       "competencies": [
         "java",
@@ -132,6 +135,7 @@
         "Grafana"
       ],
       "facts": {
+        "yearsMin": 10,
         "degree": "Bachelor’s or Master’s degree",
         "employment": "Full-time"
       }
@@ -145,6 +149,7 @@
       "department": "Information Technology",
       "sourceUrl": "https://jobs.smartrecruiters.com/WesternDigital/744000165291130",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-04",
       "contentHash": "98fb3031d8979a17e45248e35ca582a69ef0d43e87380b553336f7900dd74e02",
       "competencies": [
         "java",
@@ -181,6 +186,7 @@
         "Distributed systems"
       ],
       "facts": {
+        "yearsMin": 12,
         "degree": "Bachelor’s or Master’s degree",
         "employment": "Full-time"
       }
@@ -194,6 +200,7 @@
       "department": "Information Technology",
       "sourceUrl": "https://jobs.smartrecruiters.com/WesternDigital/744000165003179",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-03",
       "contentHash": "d670015c9004e730ff0b3b7fa27745605cb23c92775307bd5a6567f6384274b6",
       "competencies": [
         "python",
@@ -257,6 +264,7 @@
       "department": "Information Technology",
       "sourceUrl": "https://jobs.smartrecruiters.com/WesternDigital/744000164467100",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-01",
       "contentHash": "8a74dc92b7ce9dc791f22b66683197552a8526f05b75f92994df05928eb42632",
       "competencies": [
         "java",
@@ -297,6 +305,7 @@
         "CI/CD"
       ],
       "facts": {
+        "yearsMin": 12,
         "degree": "Bachelor’s or Master’s degree",
         "employment": "Full-time"
       }
@@ -310,6 +319,7 @@
       "department": "Information Technology",
       "sourceUrl": "https://jobs.smartrecruiters.com/WesternDigital/744000163989839",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-27",
       "contentHash": "91ba0058ad8e7a59c44d026f3426698cb84f5dc15ff3f3e83d70317a4cfd3b18",
       "competencies": [
         "java",
@@ -363,6 +373,7 @@
       "department": "Information Technology",
       "sourceUrl": "https://jobs.smartrecruiters.com/WesternDigital/744000163970139",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-27",
       "contentHash": "a3879e49ad4226e7265970548969184ac2aac8d49607a228bf17ed8639695208",
       "competencies": [
         "java",
@@ -409,6 +420,7 @@
         "Distributed systems"
       ],
       "facts": {
+        "yearsMin": 8,
         "degree": "Bachelor’s or Master’s degree",
         "employment": "Full-time"
       }

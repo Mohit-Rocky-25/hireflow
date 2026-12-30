@@ -7,7 +7,7 @@
   "sector": "Sales Enablement SaaS",
   "headquarters": "San Francisco, USA",
   "website": "https://www.mindtickle.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 4,
   "standalone": true,
   "status": "verified",
@@ -23,6 +23,7 @@
       "department": "Product",
       "sourceUrl": "https://jobs.lever.co/mindtickle/864ac315-d7c5-4cd5-ab44-0e33d08f48f1",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-09-09",
       "contentHash": "ff2934fab9467b311a8c78637cdd71651799182d335d18e4cf4c252bd2ee833e",
       "competencies": [
         "python",
@@ -73,6 +74,7 @@
       "department": "Product",
       "sourceUrl": "https://jobs.lever.co/mindtickle/a2bc1371-eade-465a-a017-46c746742baa",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-04-17",
       "contentHash": "956e070621e12465a1bd752c581ca2d6e989ea1ba72932fa13ad1b790603648d",
       "competencies": [
         "nodejs",
@@ -96,19 +98,22 @@
         "Figma"
       ],
       "facts": {
+        "yearsMin": 8,
+        "yearsMax": 10,
         "employment": "Full-Time"
       }
     },
     {
       "id": "lever-d62b36db-b088-48c7-a606-4ed458e30208",
       "title": "Security and Automation Engineer",
-      "level": "Unspecified",
+      "level": "Entry / Fresher",
       "location": "Pune, Maharashtra",
       "workplaceType": "hybrid",
       "team": "Information Security & Privacy",
       "department": "G&A",
       "sourceUrl": "https://jobs.lever.co/mindtickle/d62b36db-b088-48c7-a606-4ed458e30208",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-08-21",
       "contentHash": "abfe5caa1c90b1ad6dc7622025cf657aad3609f9de66cd271dc146a6fe69a432",
       "competencies": [
         "python",
@@ -134,19 +139,22 @@
         "IAM"
       ],
       "facts": {
+        "yearsMin": 1,
+        "yearsMax": 3,
         "employment": "Full-Time"
       }
     },
     {
       "id": "lever-3ce036e8-d4f9-4086-bec4-186676ea109e",
       "title": "SME Engineer IT",
-      "level": "Unspecified",
+      "level": "Mid-Level",
       "location": "Pune, Maharashtra",
       "workplaceType": "on-site",
       "team": "Business Technology",
       "department": "G&A",
       "sourceUrl": "https://jobs.lever.co/mindtickle/3ce036e8-d4f9-4086-bec4-186676ea109e",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-07-17",
       "contentHash": "1e622b2cb14d09d25b5ff184e9cc2861124ddc8c78cb8c89b03d892999d21ac3",
       "competencies": [
         "aws",
@@ -166,6 +174,8 @@
         "Operating systems"
       ],
       "facts": {
+        "yearsMin": 4,
+        "yearsMax": 8,
         "employment": "Full-Time"
       }
     }

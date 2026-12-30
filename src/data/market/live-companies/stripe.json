@@ -7,7 +7,7 @@
   "sector": "Global Financial Infrastructure",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://stripe.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 8,
   "status": "verified",
   "confidence": "high",
@@ -21,6 +21,7 @@
       "department": "7112 Data Science",
       "sourceUrl": "https://stripe.com/jobs/search?gh_jid=7923653",
       "firstSeen": "2026-12-10T16:36:54.549Z",
+      "posted": "2026-05-14",
       "contentHash": "8e28d969683e754bdc01cb94e9cc135b436d9ccd60be7c4ff2fde9e530b8366a",
       "competencies": [
         "python",
@@ -58,6 +59,7 @@
       "department": "8129 Global Networking",
       "sourceUrl": "https://stripe.com/jobs/search?gh_jid=8386610",
       "firstSeen": "2026-12-10T16:36:54.549Z",
+      "posted": "2026-11-16",
       "contentHash": "e88089288074afc7c61f5d24cbdc17527e2b5af5728959cba29c3833fcd19cb7",
       "competencies": [
         "java",
@@ -100,6 +102,7 @@
       "department": "7420 Finance Systems",
       "sourceUrl": "https://stripe.com/jobs/search?gh_jid=8352150",
       "firstSeen": "2026-12-10T16:36:54.549Z",
+      "posted": "2026-11-10",
       "contentHash": "8d02bd061ee3d9d42afb1a97b841175f521dbff88f1c52e8513c1280e05b14f9",
       "competencies": [
         "ml",
@@ -115,7 +118,7 @@
         "Generative AI / LLMs"
       ],
       "facts": {
-        "yearsMin": 5
+        "yearsMin": 10
       }
     },
     {
@@ -127,6 +130,7 @@
       "department": "7420 Finance Systems",
       "sourceUrl": "https://stripe.com/jobs/search?gh_jid=7543868",
       "firstSeen": "2026-12-10T16:36:54.549Z",
+      "posted": "2026-01-27",
       "contentHash": "5a54b5f167075e7979d71d2a09130103ca3c5e0b78a660500165103987857dc9",
       "competencies": [
         "aws",
@@ -181,6 +185,7 @@
       "department": "8516 Payments Global",
       "sourceUrl": "https://stripe.com/jobs/search?gh_jid=8185012",
       "firstSeen": "2026-12-10T16:36:54.549Z",
+      "posted": "2026-10-20",
       "contentHash": "1d93c779ef14902636e34300d7d202982cb1b2b193eb91db611b43777d34b57c",
       "competencies": [
         "java",
@@ -224,6 +229,7 @@
       "department": "8129 Global Networking",
       "sourceUrl": "https://stripe.com/jobs/search?gh_jid=8070949",
       "firstSeen": "2026-12-10T16:36:54.549Z",
+      "posted": "2026-07-30",
       "contentHash": "6322c967306780cb9c6f50e43959e1c8b5b6f892a31d9c11bb4163643d8552f7",
       "competencies": [
         "aws",
@@ -275,6 +281,7 @@
       "department": "8121 Commerce Systems",
       "sourceUrl": "https://stripe.com/jobs/search?gh_jid=8222459",
       "firstSeen": "2026-12-10T16:36:54.549Z",
+      "posted": "2026-09-30",
       "contentHash": "889cbffdeb33cc34c83e6e80d6e52eeb478f6dab44c383454995aee3641deaa0",
       "competencies": [
         "concurrency",
@@ -289,6 +296,7 @@
         "Distributed systems"
       ],
       "facts": {
+        "yearsMin": 10,
         "degree": "Bachelor’s degree"
       }
     },
@@ -301,6 +309,7 @@
       "department": "4145 Support Products - Eng",
       "sourceUrl": "https://stripe.com/jobs/search?gh_jid=8162185",
       "firstSeen": "2026-12-10T16:36:54.549Z",
+      "posted": "2026-09-09",
       "contentHash": "3911707e24826af0eedce55c7ff0572d9fcec8d57c6787c40a9fad04c5998e29",
       "competencies": [
         "java",
@@ -328,7 +337,9 @@
         "Generative AI / LLMs",
         "Distributed systems"
       ],
-      "facts": {}
+      "facts": {
+        "yearsMin": 10
+      }
     }
   ]
 }

@@ -7,7 +7,7 @@
   "sector": "Quantitative Investment Management & Alpha Research",
   "headquarters": "Mumbai, Maharashtra",
   "website": "",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 1,
   "status": "verified",
   "confidence": "high",
@@ -21,6 +21,7 @@
       "department": "Investment Operations",
       "sourceUrl": "https://job-boards.greenhouse.io/worldquant/jobs/4704097006",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-08-11",
       "contentHash": "f971ac5e9d8116401cd578025b8a7b417909895eeac9bed8771ba556ba76da00",
       "competencies": [
         "python",

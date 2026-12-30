@@ -7,7 +7,7 @@
   "sector": "Global Travel & Marketplace Infrastructure",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://www.airbnb.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 1,
   "status": "verified",
   "confidence": "high",
@@ -21,6 +21,7 @@
       "department": "Engineering",
       "sourceUrl": "https://careers.airbnb.com/positions/7525479?gh_jid=7525479",
       "firstSeen": "2026-12-10T16:36:54.549Z",
+      "posted": "2026-01-09",
       "contentHash": "14c1f21d33b838380ddfafb8f3c2d217add58a6db862b360ffa7926b157ff3f6",
       "competencies": [
         "systemdesign",

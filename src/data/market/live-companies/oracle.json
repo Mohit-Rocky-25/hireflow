@@ -7,7 +7,7 @@
   "sector": "Technology",
   "headquarters": "Austin, TX",
   "website": "https://oracle.com/careers",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 20,
   "status": "verified",
   "confidence": "high",
@@ -21,6 +21,7 @@
       "department": "Consulting",
       "sourceUrl": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/351866",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-18",
       "contentHash": "db939993cf398af723ba7e2ff2b00311ea5981a290c2168b58e705becceb7d39",
       "competencies": [
         "java",
@@ -59,6 +60,7 @@
       "department": "Product and Research",
       "sourceUrl": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/345470",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-18",
       "contentHash": "7b47753c9a4ed15779ce476a9006305d257eb6e1a40020d8c172ccfb4d47fcec",
       "competencies": [
         "python",
@@ -97,6 +99,7 @@
       "department": "Product and Research",
       "sourceUrl": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/345473",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-18",
       "contentHash": "7b47753c9a4ed15779ce476a9006305d257eb6e1a40020d8c172ccfb4d47fcec",
       "competencies": [
         "python",
@@ -135,6 +138,7 @@
       "department": "Product and Research",
       "sourceUrl": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/354197",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-17",
       "contentHash": "2bd29b16f09d8954b6f1970225a34b874d9961813fce7d460a087c90809237ea",
       "competencies": [
         "python",
@@ -192,6 +196,7 @@
       "department": "Consulting",
       "sourceUrl": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/351797",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-06",
       "contentHash": "9083a600223a4d31f983b09b568a4be0481ac4c3174a008612becce0ddf4e6ca",
       "competencies": [
         "python",
@@ -215,6 +220,7 @@
         "Generative AI / LLMs"
       ],
       "facts": {
+        "yearsMin": 5,
         "degree": "Bachelor’s degree"
       }
     },
@@ -227,6 +233,7 @@
       "department": "Product and Research",
       "sourceUrl": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/350036",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-25",
       "contentHash": "105d01700811b62df948a1b834f77cbbdd23fa0737e6d17c0264f06eb21a1505",
       "competencies": [
         "ml",
@@ -263,6 +270,7 @@
       "department": "Product and Research",
       "sourceUrl": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/350293",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-20",
       "contentHash": "dc41b46e7a235b5bc6bca30362fa89bc7d87e89c02e266f559e973887dc208ba",
       "competencies": [
         "java",
@@ -315,7 +323,10 @@
         "Operating systems",
         "Test automation"
       ],
-      "facts": {}
+      "facts": {
+        "yearsMin": 4,
+        "yearsMax": 12
+      }
     },
     {
       "id": "orc-eeho-349606",
@@ -326,6 +337,7 @@
       "department": "Product and Research",
       "sourceUrl": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/349606",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-18",
       "contentHash": "f2bcee817b7e43f99497018a8965d3ec6444299f0529bdd1497e51fd8cb7c534",
       "competencies": [
         "java",
@@ -379,6 +391,7 @@
       "department": "Product and Research",
       "sourceUrl": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/349832",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-17",
       "contentHash": "61a38f95e2c04af8ef0b48d9038397ba2283dc593edf46a996c1a06e93007ab5",
       "competencies": [
         "concurrency",
@@ -408,6 +421,7 @@
       "department": "Business practice and Operations",
       "sourceUrl": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/350313",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-12",
       "contentHash": "f7f6d1f006d1c559728e0f4889660f2cff3e82668c879036640fc5a4ab3618a8",
       "competencies": [
         "python",
@@ -446,6 +460,7 @@
       "department": "Product and Research",
       "sourceUrl": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/350195",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-10",
       "contentHash": "a207494d76f2975a72a776bb41bb24a620d4cb7db48dabec1319e89748970ae6",
       "competencies": [
         "concurrency",
@@ -473,6 +488,7 @@
       "department": "Product and Research",
       "sourceUrl": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/350151",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-10",
       "contentHash": "a207494d76f2975a72a776bb41bb24a620d4cb7db48dabec1319e89748970ae6",
       "competencies": [
         "concurrency",
@@ -500,6 +516,7 @@
       "department": "Product and Research",
       "sourceUrl": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/349411",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-02",
       "contentHash": "a207494d76f2975a72a776bb41bb24a620d4cb7db48dabec1319e89748970ae6",
       "competencies": [
         "concurrency",
@@ -527,6 +544,7 @@
       "department": "Product and Research",
       "sourceUrl": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/338541",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-10-26",
       "contentHash": "58b4fbb308771b920796adc841ba3db4391c8b0f7ad7942b85e86158f4c032cf",
       "competencies": [
         "java",
@@ -564,6 +582,7 @@
       "department": "Product and Research",
       "sourceUrl": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/347751",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-10-15",
       "contentHash": "d7b5707dd600d73e1da093b4f063ca6b801eba5d93c8ad9c927692b33c36e81d",
       "competencies": [
         "systemdesign",
@@ -597,6 +616,7 @@
       "department": "Product and Research",
       "sourceUrl": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/347752",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-10-15",
       "contentHash": "5f56afe331baf025e8a11a2ccdf5fc122e58343d6e180a013c9b90dd2294d5d2",
       "competencies": [
         "systemdesign",
@@ -628,6 +648,7 @@
       "department": "Product and Research",
       "sourceUrl": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/347749",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-10-15",
       "contentHash": "6a29c64914682ac0c9e1ed6d42b2ad48ef529d49702c9d4bd56efd2984d44692",
       "competencies": [
         "systemdesign",
@@ -661,6 +682,7 @@
       "department": "Product and Research",
       "sourceUrl": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/347750",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-10-15",
       "contentHash": "6a29c64914682ac0c9e1ed6d42b2ad48ef529d49702c9d4bd56efd2984d44692",
       "competencies": [
         "systemdesign",
@@ -694,6 +716,7 @@
       "department": "Product and Research",
       "sourceUrl": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/347417",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-10-13",
       "contentHash": "6d921b95da4b7a8b338aea44f458a5a5fc82214d118548bf40cccef1be0be36d",
       "competencies": [
         "concurrency",

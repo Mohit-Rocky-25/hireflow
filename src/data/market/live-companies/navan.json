@@ -7,7 +7,7 @@
   "sector": "Travel & Expense Software",
   "headquarters": "Palo Alto, USA",
   "website": "https://navan.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 2,
   "standalone": true,
   "status": "verified",
@@ -22,6 +22,7 @@
       "department": "Engineering",
       "sourceUrl": "https://navan.com/careers/openings?gh_jid=8499135",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-18",
       "contentHash": "5a417db06e410203ab469c16db3e268e1c70044c1c173ecdedc6ca7da989e2de",
       "competencies": [
         "java",
@@ -75,6 +76,7 @@
       "department": "Engineering",
       "sourceUrl": "https://navan.com/careers/openings?gh_jid=8489883",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-18",
       "contentHash": "fc9bfdedcc56fbb4c69510ed74190f83fb77661e0514525257fcf85f5098f32d",
       "competencies": [
         "java",

@@ -7,8 +7,8 @@
   "sector": "Restaurant Tech",
   "headquarters": "Boston, USA",
   "website": "https://pos.toasttab.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
-  "liveRoleCount": 4,
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
+  "liveRoleCount": 3,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -22,6 +22,7 @@
       "department": "R & D : BTT : Finance, Orders & Subscriptions Engineering",
       "sourceUrl": "https://careers.toasttab.com/jobs?gh_jid=7795649",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-04-09",
       "contentHash": "ff51f191ca83fec4c8640cda7ad373a4a37a6fa8dc5a32a068fa3304b5d94bfd",
       "competencies": [
         "devops",
@@ -55,6 +56,7 @@
       "department": "R & D : Engineering : Supplier & Accounting",
       "sourceUrl": "https://careers.toasttab.com/jobs?gh_jid=8022867",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-07-01",
       "contentHash": "0ec870989db150b76016029a0f3ebad6710af16264c66590dfe2a951eaf1dbf0",
       "competencies": [
         "java",
@@ -100,58 +102,6 @@
       }
     },
     {
-      "id": "gh-7455101",
-      "title": "Senior Software Engineer - BE",
-      "level": "Senior",
-      "location": "Chennai",
-      "workplaceType": "unspecified",
-      "department": "R & D : Engineering : Supplier & Accounting",
-      "sourceUrl": "https://careers.toasttab.com/jobs?gh_jid=7455101",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "3334f17a7de00f7c643fc1ac7e8bf302d295334d67e417aa2bcb8d55558d2fc4",
-      "competencies": [
-        "java",
-        "aws",
-        "kubernetes",
-        "databases",
-        "devops",
-        "kotlin",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "High Availability & Fault Tolerance",
-        "CI/CD Pipelines",
-        "Distributed Systems",
-        "Java",
-        "Kotlin",
-        "Microservices",
-        "SQL",
-        "AWS",
-        "Docker",
-        "Kubernetes",
-        "Kafka",
-        "RabbitMQ",
-        "Technical Leadership & Mentorship"
-      ],
-      "named": [
-        "Java",
-        "Kotlin",
-        "SQL",
-        "Kafka",
-        "AWS",
-        "Kubernetes",
-        "Docker",
-        "CI/CD",
-        "REST APIs",
-        "Microservices",
-        "Distributed systems"
-      ],
-      "facts": {
-        "yearsMin": 6
-      }
-    },
-    {
       "id": "gh-8317320",
       "title": "Senior Software Engineer, Full Stack",
       "level": "Senior",
@@ -160,6 +110,7 @@
       "department": "R & D : Engineering : Supplier & Accounting",
       "sourceUrl": "https://careers.toasttab.com/jobs?gh_jid=8317320",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-10-26",
       "contentHash": "7994aef84400aa55f1d7cb312862118cbd41c6376eb75c46119f99df69a57957",
       "competencies": [
         "java",

@@ -7,7 +7,7 @@
   "sector": "Cloud Data Protection & Cyber Resiliency",
   "headquarters": "Pune, Maharashtra",
   "website": "https://www.druva.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 4,
   "status": "verified",
   "confidence": "high",
@@ -21,6 +21,7 @@
       "department": "Engineering Product Security",
       "sourceUrl": "https://www.druva.com/why-druva/explore/careers/jobs/8814777002/?gh_jid=8814777002",
       "firstSeen": "2026-12-10T16:36:54.549Z",
+      "posted": "2026-10-01",
       "contentHash": "bd23935b9c59d360370196cbb17ae34433a666c857f8708c8eadb01f4e9f55cb",
       "competencies": [
         "python",
@@ -63,6 +64,7 @@
       "department": "Druva Cloud Platform",
       "sourceUrl": "https://www.druva.com/why-druva/explore/careers/jobs/8564138002/?gh_jid=8564138002",
       "firstSeen": "2026-12-22T06:46:47.578Z",
+      "posted": "2026-08-04",
       "contentHash": "b487a9b5955e982a13d30395533a690aed36430037a06de4a0713a7a1cf567a6",
       "competencies": [
         "python",
@@ -118,6 +120,8 @@
         "IAM"
       ],
       "facts": {
+        "yearsMin": 5,
+        "yearsMax": 8,
         "degree": "Bachelor’s or Master’s degree"
       }
     },
@@ -130,6 +134,7 @@
       "department": "Foundation Technology",
       "sourceUrl": "https://www.druva.com/why-druva/explore/careers/jobs/7775798002/?gh_jid=7775798002",
       "firstSeen": "2026-12-10T16:36:54.549Z",
+      "posted": "2026-12-10",
       "contentHash": "8bd55bdde6eb2621d74100f9be23536e322aa8e9e878bc3a0038c6a47c2625b3",
       "competencies": [
         "java",
@@ -184,6 +189,7 @@
       "department": "Foundation Technology",
       "sourceUrl": "https://www.druva.com/why-druva/explore/careers/jobs/8207141002/?gh_jid=8207141002",
       "firstSeen": "2026-12-18T05:28:33.632Z",
+      "posted": "2026-03-13",
       "contentHash": "c642ed9ad3e693afa6336f8802a9504732a68f0518866a36e65bd156d1e0c1bc",
       "competencies": [
         "java",

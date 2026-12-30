@@ -7,7 +7,7 @@
   "sector": "Materials & Labelling",
   "headquarters": "Mentor, USA",
   "website": "https://www.averydennison.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 2,
   "standalone": true,
   "status": "verified",
@@ -22,6 +22,7 @@
       "department": "Engineering Services",
       "sourceUrl": "https://jobs.smartrecruiters.com/AveryDennison/744000168884551",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-24",
       "contentHash": "4bdcca30d642994ac1c459eb8f3d8a87e540f414e4771dfe12553a9567f48558",
       "competencies": [
         "security",
@@ -48,6 +49,7 @@
       "department": "Technical Sales & Service",
       "sourceUrl": "https://jobs.smartrecruiters.com/AveryDennison/744000159053372",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-02",
       "contentHash": "4cdbc9d3a40f400e5bcfa83344c285d55de520f5a13b2e72b87a90db731dd42e",
       "competencies": [
         "typescript",

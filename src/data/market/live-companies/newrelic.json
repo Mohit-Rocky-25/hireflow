@@ -7,7 +7,7 @@
   "sector": "Observability",
   "headquarters": "San Francisco, USA",
   "website": "https://newrelic.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 2,
   "standalone": true,
   "status": "verified",
@@ -22,6 +22,7 @@
       "department": "Data OS",
       "sourceUrl": "https://job-boards.greenhouse.io/newrelic/jobs/5506207008",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-17",
       "contentHash": "133b7b89cd946996155cec287efd617b62a26b607bd57c63a5b41437244d2feb",
       "competencies": [
         "java",
@@ -52,7 +53,9 @@
         "AWS",
         "Distributed systems"
       ],
-      "facts": {}
+      "facts": {
+        "yearsMin": 10
+      }
     },
     {
       "id": "gh-5414835008",
@@ -63,6 +66,7 @@
       "department": "Telemetry Data Platform",
       "sourceUrl": "https://job-boards.greenhouse.io/newrelic/jobs/5414835008",
       "firstSeen": "2026-12-28T06:43:07.523Z",
+      "posted": "2026-12-28",
       "contentHash": "ccdea7638524ab69ecb05c05314841160b68270c47c2821ed4e824a483b95e2a",
       "competencies": [
         "python",

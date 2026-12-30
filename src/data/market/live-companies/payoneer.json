@@ -7,8 +7,8 @@
   "sector": "Fintech",
   "headquarters": "New York, USA",
   "website": "https://www.payoneer.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
-  "liveRoleCount": 14,
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
+  "liveRoleCount": 12,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -22,6 +22,7 @@
       "department": "IT & Security",
       "sourceUrl": "https://www.payoneer.com/careers/position/8509063/?gh_jid=8509063",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-24",
       "contentHash": "aeba1eb941063c53f3450491641bb77b4565cc470507d08df143d0d1f0b135fd",
       "competencies": [
         "python",
@@ -75,6 +76,7 @@
       "department": "Legal & Regulatory",
       "sourceUrl": "https://www.payoneer.com/careers/position/8273615/?gh_jid=8273615",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-10-28",
       "contentHash": "d3599dddc591b2e51f5e168ba5360c620c3a672e470bdc4b828b47cfab5bf3d4",
       "competencies": [
         "python",
@@ -106,6 +108,7 @@
       "department": "Business Applications",
       "sourceUrl": "https://www.payoneer.com/careers/position/8211155/?gh_jid=8211155",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-09-30",
       "contentHash": "bd7a2d459b302eed15851d60313ceccceb836790298488d581c8db1859e73a74",
       "competencies": [
         "databases",
@@ -138,6 +141,7 @@
       "department": "Business Applications",
       "sourceUrl": "https://www.payoneer.com/careers/position/8352345/?gh_jid=8352345",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-18",
       "contentHash": "9cf791f0d93a3c8f66cb4d9318566d8eb08e95fc4a7b5c29342046bc218c025c",
       "competencies": [
         "databases",
@@ -167,7 +171,9 @@
         "API testing",
         "Agile / Scrum"
       ],
-      "facts": {}
+      "facts": {
+        "yearsMin": 5
+      }
     },
     {
       "id": "gh-8493110",
@@ -178,6 +184,7 @@
       "department": "CLM",
       "sourceUrl": "https://www.payoneer.com/careers/position/8493110/?gh_jid=8493110",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-21",
       "contentHash": "d47daae1102bc0de884af7739aeaf39f17b587886f90c299014caa6e7002a5c9",
       "competencies": [
         "java",
@@ -234,7 +241,7 @@
         "Agile / Scrum"
       ],
       "facts": {
-        "yearsMin": 5,
+        "yearsMin": 10,
         "degree": "Bachelor’s degree"
       }
     },
@@ -247,6 +254,7 @@
       "department": "Business Applications",
       "sourceUrl": "https://www.payoneer.com/careers/position/8019863/?gh_jid=8019863",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-08-03",
       "contentHash": "80894432d4d1adcdc9d1d4386dc60d7fef19671a1108c93907c859c56a70c23b",
       "competencies": [
         "nodejs",
@@ -294,6 +302,7 @@
       "department": "Product Compliance",
       "sourceUrl": "https://www.payoneer.com/careers/position/8414116/?gh_jid=8414116",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-26",
       "contentHash": "3ff0729266156cb4640c6e2145511879cb207654f55f1a5b51e564f59d932e6b",
       "competencies": [
         "aws",
@@ -326,6 +335,7 @@
       "department": "Business Applications",
       "sourceUrl": "https://www.payoneer.com/careers/position/7431102/?gh_jid=7431102",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-01-06",
       "contentHash": "6f8ea87e544c9081e94037699ffb0fbe9ade707321775c55cebe052ac8983adf",
       "competencies": [
         "ml",
@@ -345,49 +355,6 @@
       }
     },
     {
-      "id": "gh-7431120",
-      "title": "Senior Backend Engineer",
-      "level": "Senior",
-      "location": "Gurugram, India",
-      "workplaceType": "unspecified",
-      "department": "Money Movement Platform",
-      "sourceUrl": "https://www.payoneer.com/careers/position/7431120/?gh_jid=7431120",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "2276313f80e4752c3e21704848d1c5e4d56ceb88541af32ddc8931d082acb712",
-      "competencies": [
-        "java",
-        "databases",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "C#",
-        ".NET",
-        "Java",
-        "SQL Server",
-        "MySQL",
-        "RabbitMQ",
-        "Kafka",
-        "Microservices",
-        "MongoDB"
-      ],
-      "named": [
-        "Java",
-        "C#",
-        "SQL",
-        ".NET",
-        "MySQL",
-        "SQL Server",
-        "MongoDB",
-        "Kafka",
-        "Microservices",
-        "Agile / Scrum"
-      ],
-      "facts": {
-        "yearsMin": 4
-      }
-    },
-    {
       "id": "gh-7431091",
       "title": "Senior Backend Engineer",
       "level": "Senior",
@@ -396,6 +363,7 @@
       "department": "Business Applications",
       "sourceUrl": "https://www.payoneer.com/careers/position/7431091/?gh_jid=7431091",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-03-20",
       "contentHash": "08bc0d92dce41bf0968725e52fe80e415a7e46f83169610b96211311f5b2f4ea",
       "competencies": [
         "nodejs",
@@ -444,63 +412,6 @@
       }
     },
     {
-      "id": "gh-7256653",
-      "title": "Senior Platform Engineer, Observability",
-      "level": "Senior",
-      "location": "Gurugram, India",
-      "workplaceType": "unspecified",
-      "department": "Platform Engineering",
-      "sourceUrl": "https://www.payoneer.com/careers/position/7256653/?gh_jid=7256653",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "28f9db20e436df154909fc7729244aebdf415f4789db553dac686589925f5339",
-      "competencies": [
-        "java",
-        "python",
-        "golang",
-        "typescript",
-        "aws",
-        "kubernetes",
-        "devops",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Prometheus",
-        "Grafana",
-        "Distributed Tracing",
-        "Site Reliability Engineering",
-        "Web Performance Optimization",
-        "JavaScript",
-        "Kubernetes",
-        "Cloud Cost Optimization",
-        "Scalable Logging & Monitoring",
-        "Go",
-        "Python",
-        "TypeScript",
-        "Java"
-      ],
-      "preferredSkills": [
-        "ETL Pipelines"
-      ],
-      "named": [
-        "Python",
-        "Java",
-        "JavaScript",
-        "TypeScript",
-        "Go",
-        "ETL / data pipelines",
-        "Generative AI / LLMs",
-        "Kubernetes",
-        "Prometheus",
-        "Grafana",
-        "Datadog"
-      ],
-      "facts": {
-        "yearsMin": 5,
-        "yearsMax": 9
-      }
-    },
-    {
       "id": "gh-8472806",
       "title": "Senior Software Engineer (C#/.Net)",
       "level": "Senior",
@@ -509,6 +420,7 @@
       "department": "Core Platforms & Data",
       "sourceUrl": "https://www.payoneer.com/careers/position/8472806/?gh_jid=8472806",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-14",
       "contentHash": "5e299692a8584b466831e33f8b22716ca1fe13f85ab5eec433feae529425dccd",
       "competencies": [
         "databases",
@@ -553,6 +465,7 @@
       "department": "Business Applications",
       "sourceUrl": "https://www.payoneer.com/careers/position/7431085/?gh_jid=7431085",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-01-16",
       "contentHash": "84c8300ef09b4b213589d9cbe45cf6693d2bffbf2a33653f3455f8f5369d87af",
       "competencies": [
         "nodejs",
@@ -614,6 +527,7 @@
       "department": "Core Platforms & Data",
       "sourceUrl": "https://www.payoneer.com/careers/position/8043205/?gh_jid=8043205",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-16",
       "contentHash": "9bc525b2186deed7962c7462174e1bfe64569f46d5f944b4eaa0492b4023ed7f",
       "competencies": [
         "react",

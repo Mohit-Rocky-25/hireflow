@@ -7,7 +7,7 @@
   "sector": "Web3 & Global Crypto Infrastructure",
   "headquarters": "Hyderabad / Remote India",
   "website": "https://www.coinbase.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 4,
   "status": "verified",
   "confidence": "high",
@@ -21,6 +21,7 @@
       "department": "Engineering - Managers",
       "sourceUrl": "https://www.coinbase.com/careers/positions/8265918?gh_jid=8265918",
       "firstSeen": "2026-12-10T16:36:54.549Z",
+      "posted": "2026-10-08",
       "contentHash": "1e395ba107878ad1ff11cab86d0d1ea1cfcc865aaacb94824abcd3e202e7975b",
       "competencies": [
         "ml",
@@ -53,6 +54,7 @@
       "department": "IT",
       "sourceUrl": "https://www.coinbase.com/careers/positions/8054055?gh_jid=8054055",
       "firstSeen": "2026-12-10T16:36:54.549Z",
+      "posted": "2026-07-09",
       "contentHash": "93d75ee1b5aa71e22c9ae981e475a19fb180afef570ebb8b3a83c79153365432",
       "competencies": [
         "ml",
@@ -90,6 +92,7 @@
       "department": "Security & Privacy",
       "sourceUrl": "https://www.coinbase.com/careers/positions/8165441?gh_jid=8165441",
       "firstSeen": "2026-12-10T16:36:54.549Z",
+      "posted": "2026-08-28",
       "contentHash": "329ef72be389080da20e49b94debe60babebdeab2535f1823a895236784c6ee0",
       "competencies": [
         "java",
@@ -124,6 +127,7 @@
       "department": "Security & Privacy",
       "sourceUrl": "https://www.coinbase.com/careers/positions/8167571?gh_jid=8167571",
       "firstSeen": "2026-12-10T16:36:54.549Z",
+      "posted": "2026-08-31",
       "contentHash": "2b02a5ffb4037fac2c0e4abd8e1def86104c449b5996d008bd29b672a7b87391",
       "competencies": [
         "java",

@@ -7,7 +7,7 @@
   "sector": "Salon & Spa Software",
   "headquarters": "Bellevue, USA",
   "website": "https://www.zenoti.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 9,
   "standalone": true,
   "status": "verified",
@@ -22,6 +22,7 @@
       "department": "Information Technology",
       "sourceUrl": "https://job-boards.greenhouse.io/zenoti/jobs/8004584003",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-09-29",
       "contentHash": "8dc1ac6973dc4d7688722f348009e5761405e39446bbd91f98f6d357b2db34a4",
       "competencies": [
         "systemdesign",
@@ -47,6 +48,7 @@
       "department": "Product",
       "sourceUrl": "https://job-boards.greenhouse.io/zenoti/jobs/8004525003",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-10-01",
       "contentHash": "83c232f1d16593f571370a72820580bbd153c104ca4cdbcde4cb49e7bb7542c9",
       "competencies": [
         "python",
@@ -106,6 +108,7 @@
       "department": "Product",
       "sourceUrl": "https://job-boards.greenhouse.io/zenoti/jobs/7825552003",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-08-07",
       "contentHash": "d10aed2ec6e9dcef94d68ef2af62f68dbeb178b6d1c28638f6fd4227efe3901f",
       "competencies": [
         "react",
@@ -152,6 +155,7 @@
       "department": "Product Management",
       "sourceUrl": "https://job-boards.greenhouse.io/zenoti/jobs/7806709003",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-10-09",
       "contentHash": "5a1f1f1b4d79da1b78a23bc01371d678c3bb92c89662df2e81b55074d568bb33",
       "competencies": [
         "systemdesign",
@@ -174,6 +178,7 @@
       "department": "SRE - Operations",
       "sourceUrl": "https://job-boards.greenhouse.io/zenoti/jobs/8004593003",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-10-09",
       "contentHash": "7637b956eafad82db153c5ea013dd764525c97c68771b537b630595dc7e4f111",
       "competencies": [
         "python",
@@ -217,7 +222,9 @@
         "SIEM",
         "IAM"
       ],
-      "facts": {}
+      "facts": {
+        "yearsMin": 8
+      }
     },
     {
       "id": "gh-8004591003",
@@ -228,6 +235,7 @@
       "department": "SRE - Operations",
       "sourceUrl": "https://job-boards.greenhouse.io/zenoti/jobs/8004591003",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-10-09",
       "contentHash": "1aeb9ef0c89d37e5846e0e55ac370840190288deb2b186a0bd51646b83d7cf32",
       "competencies": [
         "python",
@@ -290,6 +298,7 @@
       "department": "Product",
       "sourceUrl": "https://job-boards.greenhouse.io/zenoti/jobs/8004504003",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-09-29",
       "contentHash": "63e1cb89eeb0d31ea9793682876c9d2ba61c6f2c48b7a4c63fb48053fc72ddeb",
       "competencies": [
         "react",
@@ -337,6 +346,7 @@
       "department": "Product",
       "sourceUrl": "https://job-boards.greenhouse.io/zenoti/jobs/8004516003",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-09-29",
       "contentHash": "2f57d2f7187e036f096835dbbb6e0803f579a565731fab30acdb46844491dd46",
       "competencies": [
         "python",
@@ -414,6 +424,7 @@
       "department": "Product Management",
       "sourceUrl": "https://job-boards.greenhouse.io/zenoti/jobs/8197408003",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-19",
       "contentHash": "711c94c09bde7a957553b637e894278cef585e0b93f3e9626937df5a1599a234",
       "competencies": [
         "python",

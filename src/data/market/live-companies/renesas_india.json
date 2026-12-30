@@ -7,8 +7,8 @@
   "sector": "Microcontrollers, Analog, Power & SoC Semiconductor Design",
   "headquarters": "Bengaluru, Karnataka",
   "website": "",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
-  "liveRoleCount": 56,
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
+  "liveRoleCount": 55,
   "status": "verified",
   "confidence": "high",
   "roles": [
@@ -20,6 +20,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000166266140",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-12-09",
       "contentHash": "fc73285e897a1e7cb7e2300069a54ec9c6297a47c280e09ba15e19cf1048c77e",
       "competencies": [
         "python",
@@ -49,6 +50,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000166243856",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-12-09",
       "contentHash": "fa0dca4163bdd5d6d857ed08db497c17cf71f9dde844b27dae474bd758870e23",
       "competencies": [
         "systemdesign",
@@ -75,6 +77,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000164807130",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-12-02",
       "contentHash": "9bf079681ed6f8cbe1b9e330f6d7973ccd2a057dc4cb8f948039cafdc457f9aa",
       "competencies": [
         "systemdesign",
@@ -101,6 +104,7 @@
       "workplaceType": "hybrid",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000164026754",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-11-27",
       "contentHash": "fd62741eb11439455e97ed31ce48d5d1143cdec9e5d1cdd89ac0266696d325b8",
       "competencies": [
         "python",
@@ -127,6 +131,7 @@
       "workplaceType": "hybrid",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000164026939",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-11-27",
       "contentHash": "4a7cbd2a323df65d670a564e4548eb5c02b4a0741a18c73b82dcfa1a1ee9efc7",
       "competencies": [
         "python",
@@ -156,6 +161,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000163146439",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-11-23",
       "contentHash": "37acdeef27171d60f41a42c073ca4e0baaaee4f86622c16aa2115f4e40f3d0ea",
       "competencies": [
         "systemdesign",
@@ -187,6 +193,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000163135439",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-11-23",
       "contentHash": "6cbbc35933d7217b3fc355e3cfcc05a47124dc28cad68d63e2468b89f0eb69f5",
       "competencies": [
         "python",
@@ -217,6 +224,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000163134724",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-11-23",
       "contentHash": "52d31e4d0114a0ee2613fe8a78dd8449cec0aa655e018eca5bebf8498a2c8845",
       "competencies": [
         "concurrency",
@@ -242,6 +250,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000162487589",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-11-19",
       "contentHash": "d0b5237ed9795dbd7a9dfacac3ba62567ade2008b07879c84a8a7d638e46d832",
       "competencies": [
         "systemdesign",
@@ -268,6 +277,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000162447569",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-11-19",
       "contentHash": "fd2baf7ea33a9fe7caa6fdb6083d88ca9f5eec49b70063544c9bdb5e8fe1646b",
       "competencies": [
         "python",
@@ -298,6 +308,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000162369219",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-11-18",
       "contentHash": "1b5707d6e518bca8ed42a6989308d029680c60d72cf2e58945e65db2a479bbd4",
       "competencies": [
         "python",
@@ -363,6 +374,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000161739489",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-11-16",
       "contentHash": "47558d3a7b532e4586b3d332aaec791ebd6f9d8c651f445a95a4fe0d7d6fce0e",
       "competencies": [
         "python",
@@ -394,6 +406,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000161284909",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-11-12",
       "contentHash": "a27837ac9584e2c1c525106f2eb7023e8696e988eb8942ada7eb164f7fefcdb2",
       "competencies": [
         "python",
@@ -426,6 +439,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000160126599",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-11-06",
       "contentHash": "e105b6ce421b189643f496e66e8539d504ef572769b6ed1b6bd0bc61f4651d0c",
       "competencies": [
         "python",
@@ -454,6 +468,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000159856829",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-11-05",
       "contentHash": "84cda6d150f7bda8a4e9c31c96917a2b8b08c23ea457ba47d397419a32af58cd",
       "competencies": [
         "python",
@@ -482,6 +497,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000159548049",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-11-04",
       "contentHash": "5c2272fbb73783065ada8b7c76ac11cc20cfbd4e15e8e53fc9b00485a4cab012",
       "competencies": [
         "python",
@@ -496,6 +512,7 @@
         "Agile / Scrum"
       ],
       "facts": {
+        "yearsMin": 7,
         "employment": "Full-time"
       }
     },
@@ -507,6 +524,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000158459699",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-10-29",
       "contentHash": "e5200cdaac281e71e3383e085416ce1e52822e7cae0f9ce94a4bb9d0d9067ef3",
       "competencies": [
         "python",
@@ -538,6 +556,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000158450239",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-10-29",
       "contentHash": "47558d3a7b532e4586b3d332aaec791ebd6f9d8c651f445a95a4fe0d7d6fce0e",
       "competencies": [
         "python",
@@ -569,6 +588,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000158237480",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-10-28",
       "contentHash": "2b6fad466e1ac0daadb5a4d19807ba3ece4aa3b47a4ef4aa0361ced40ce24735",
       "competencies": [
         "ml",
@@ -596,6 +616,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000158212489",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-10-28",
       "contentHash": "a18fedf147f5bedb1bf2b7d6f3e9cdd0f8e5f7b049295146d9fe02a64420d8f2",
       "competencies": [
         "python",
@@ -626,6 +647,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000157040169",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-10-22",
       "contentHash": "7aa562828710e68324fbef68e82ce293aacecac82b7dc9d8c8fa11ea4cba6d95",
       "competencies": [
         "python",
@@ -651,6 +673,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000157039359",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-10-22",
       "contentHash": "ffc3fe8f57a4695bac78eb10d499131d26b3f60e66c54e4b5740b582c69e514f",
       "competencies": [
         "python",
@@ -680,6 +703,7 @@
       "workplaceType": "hybrid",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000155962299",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-10-16",
       "contentHash": "8103f8a2ae639cb4f1a4234c943d23b69d4216e4b67025ab652eb23417358e74",
       "competencies": [
         "python",
@@ -710,6 +734,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000155919499",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-10-16",
       "contentHash": "139a97ea76f62ef9fcf69bb9cf5c5d24ae2d8fb9316829991bfc63e76b531a30",
       "competencies": [
         "python",
@@ -752,6 +777,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000155911659",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-10-16",
       "contentHash": "17666ac7114c0501a17e793f2a6a41068970a9c9d7baa6669210a3cfd5541fa4",
       "competencies": [
         "python",
@@ -783,6 +809,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000155420575",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-10-14",
       "contentHash": "15345d64cc57369027fd04f87da28507dc408008b9c38ba9162bd407d710a705",
       "competencies": [
         "python",
@@ -820,6 +847,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000154942389",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-10-12",
       "contentHash": "767ef65da644fa31b95149b3997b889d1ea6d97e382c78432ff00099c118b317",
       "competencies": [
         "java",
@@ -867,6 +895,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000154940809",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-10-12",
       "contentHash": "110cca4144402e74527f29850a651700b62a655745bffa281041e56ddc96bf7e",
       "competencies": [
         "java",
@@ -908,6 +937,7 @@
       "workplaceType": "hybrid",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000154042759",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-10-07",
       "contentHash": "ec1d08ead8ec7c8733e8b4da5c265e989f5ac35526678e096ee77b295f1992cc",
       "competencies": [
         "systemdesign",
@@ -931,6 +961,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000153699479",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-10-06",
       "contentHash": "65757e5a492ea90f142576ccdfad7b974e574dc8e4b32398af2fc6d79c33b382",
       "competencies": [
         "python",
@@ -947,6 +978,7 @@
         "Agile / Scrum"
       ],
       "facts": {
+        "yearsMin": 10,
         "degree": "Bachelor’s or Master’s degree",
         "employment": "Full-time"
       }
@@ -959,6 +991,7 @@
       "workplaceType": "hybrid",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000153694619",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-10-06",
       "contentHash": "3daa55dc5965ddc6b9fbe181b3826a3c1d58cd472a1dff2fc670f8ec6dd818a9",
       "competencies": [
         "python",
@@ -986,6 +1019,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000153658256",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-10-06",
       "contentHash": "851e319d65cc0a067719dedbb1815f90f235fa94c91d900d34040da9db6be004",
       "competencies": [
         "python",
@@ -1045,6 +1079,7 @@
       "workplaceType": "hybrid",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000152831319",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-10-01",
       "contentHash": "0239418ab6c9e6f570716d5261d708dcd284395fb0f96412be83151bc75e8872",
       "competencies": [
         "systemdesign",
@@ -1062,6 +1097,7 @@
         "Agile / Scrum"
       ],
       "facts": {
+        "yearsMin": 10,
         "employment": "Full-time"
       }
     },
@@ -1073,6 +1109,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000152587831",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-09-30",
       "contentHash": "01a60486df5e2587b5d516166c3356e8141b8b73db4f184b4e463e1026c7b0a3",
       "competencies": [
         "systemdesign",
@@ -1107,6 +1144,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000152334742",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-09-29",
       "contentHash": "f369df8739171544b71ad9c817f952067e787a7d90b3cc756e1e934bc24c26c1",
       "competencies": [
         "python",
@@ -1140,6 +1178,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000151425519",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-09-23",
       "contentHash": "344d2d8a1b14c83622a70f5627d2da67707b5d64523368f1acb5ea3324a24579",
       "competencies": [
         "python",
@@ -1167,6 +1206,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000151424354",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-09-23",
       "contentHash": "9d5ba67304d21caa8e54b5b074775f9da2e93e7cfb7aac92019f483fbdc80f81",
       "competencies": [
         "systemdesign",
@@ -1192,6 +1232,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000149772959",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-09-16",
       "contentHash": "f885bfc24639625efda9a9d212ce2ed64e4f8ce344e7b60b41a947112d916910",
       "competencies": [
         "python",
@@ -1219,6 +1260,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000149524299",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-09-15",
       "contentHash": "0279255ab247540691f036f1f387a4313852a7103e812800ec68f775b3e0b179",
       "competencies": [
         "python",
@@ -1241,11 +1283,12 @@
     {
       "id": "sr-744000148982019",
       "title": "AWS Network Engineer",
-      "level": "Unspecified",
+      "level": "Senior",
       "location": "Bengaluru, KA, India",
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000148982019",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-09-11",
       "contentHash": "4d5047395d763e6b1ef8bfe81705935a443a7afe502eb92c65d963729dd84041",
       "competencies": [
         "aws",
@@ -1271,6 +1314,7 @@
         "Agile / Scrum"
       ],
       "facts": {
+        "yearsMin": 5,
         "degree": "Bachelor’s degree",
         "employment": "Full-time"
       }
@@ -1283,6 +1327,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000148673159",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-09-10",
       "contentHash": "4b1c6de78b43c1b8814a8b152301339963617d96dabfa7679b8cb22b62939a47",
       "competencies": [
         "python",
@@ -1312,6 +1357,7 @@
       "workplaceType": "hybrid",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000147220889",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-09-03",
       "contentHash": "09ea79f5d3d612c2de3f2a93eb706f1d637cb5af6e8628516ce4a704ab383370",
       "competencies": [
         "python",
@@ -1336,6 +1382,7 @@
       "workplaceType": "hybrid",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000145302199",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-08-24",
       "contentHash": "f60c9d99002e2c675012307fa2afb2008a64a33780d572e4d95a44e8bca9bfc0",
       "competencies": [
         "concurrency",
@@ -1362,6 +1409,7 @@
       "workplaceType": "hybrid",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000145188149",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-08-24",
       "contentHash": "d1f57fd0c87ae450bab5b2751abcfb62b754b1de8176e3011600d18f6bfba4dc",
       "competencies": [
         "python",
@@ -1391,6 +1439,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000144024885",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-08-18",
       "contentHash": "50abce76b92ede62b3f104f04b5ee9ba9170c79bd891855b3f9219ee8acddd08",
       "competencies": [
         "systemdesign",
@@ -1416,6 +1465,7 @@
       "workplaceType": "hybrid",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000143124658",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-08-12",
       "contentHash": "f60c9d99002e2c675012307fa2afb2008a64a33780d572e4d95a44e8bca9bfc0",
       "competencies": [
         "concurrency",
@@ -1442,6 +1492,7 @@
       "workplaceType": "hybrid",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000138146634",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-07-16",
       "contentHash": "36031fcf7dacabf7c27b9972ae033d1fa3cc63fb39982c9d3e44ca1ca7811692",
       "competencies": [
         "python",
@@ -1469,6 +1520,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000138036019",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-07-16",
       "contentHash": "7fcefcbf34120876cc70c501bd76434e9882625502eba865373b7a7ca895392a",
       "competencies": [
         "python",
@@ -1494,6 +1546,7 @@
       "workplaceType": "hybrid",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000138026972",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-07-16",
       "contentHash": "c52a804b74c3d677cbb99ddc80f03759f51117cb064f7e37bcdc874e72aea944",
       "competencies": [
         "python",
@@ -1523,6 +1576,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000134709571",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-06-29",
       "contentHash": "0b3bd9f2961915e2e7625a0bc39f11312f5e0d903967aa1b2b28374d34ce7484",
       "competencies": [
         "aws",
@@ -1553,6 +1607,7 @@
       "workplaceType": "hybrid",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000133342109",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-06-22",
       "contentHash": "d568ffb57683156ea48aad529556133109e5cad7de2bcd4b95bed452aebfc4a4",
       "competencies": [
         "kotlin",
@@ -1582,6 +1637,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000124556494",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-05-05",
       "contentHash": "4cafb96a95f8914125cfcd767b267fbf028b2953f109c8b5588c84fe9bdedf4c",
       "competencies": [
         "python",
@@ -1608,6 +1664,7 @@
       "workplaceType": "hybrid",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000118844822",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-04-06",
       "contentHash": "49d487b94caec726a738b809553a361ec60288a6a437dd269d4b293112fdd0f7",
       "competencies": [
         "python",
@@ -1620,6 +1677,7 @@
         "Python"
       ],
       "facts": {
+        "yearsMin": 3,
         "degree": "PhD",
         "employment": "Full-time"
       }
@@ -1632,6 +1690,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000113699980",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-03-10",
       "contentHash": "5ec3b76a50f2a6f3c79968c3d6407f007c4d937fdb5d64a1b484916e734da534",
       "competencies": [
         "python",
@@ -1644,6 +1703,8 @@
         "Python"
       ],
       "facts": {
+        "yearsMin": 3,
+        "yearsMax": 6,
         "degree": "PhD",
         "employment": "Full-time"
       }
@@ -1656,6 +1717,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000113319407",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-03-07",
       "contentHash": "cc81848ffa11f7f6b1caf1d9a26ce926f7fe26c0a9ef288f3fe50204a6615118",
       "competencies": [
         "python",
@@ -1668,37 +1730,6 @@
         "Python"
       ],
       "facts": {
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000046050815",
-      "title": "Principal Engineer",
-      "level": "Principal",
-      "location": "Noida, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/renesaselectronics/744000046050815",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "9320e9029d41ffa633d905ec9a55c44f2c3c7edea205678296c86b521c3c6a60",
-      "competencies": [
-        "python",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "C++",
-        "Shell Scripting",
-        "Python"
-      ],
-      "named": [
-        "Python",
-        "C++",
-        "C",
-        "Shell scripting",
-        "Verilog / SystemVerilog"
-      ],
-      "facts": {
-        "yearsMin": 4,
-        "degree": "Bachelor’s or Master’s degree",
         "employment": "Full-time"
       }
     }

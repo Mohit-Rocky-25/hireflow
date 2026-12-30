@@ -7,7 +7,7 @@
   "sector": "IT Services",
   "headquarters": "India",
   "website": "",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 11,
   "noSkillIds": [
     "orc-fa-etvl-saasfaprod1-154074"
@@ -23,6 +23,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://fa-etvl-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/154441_5",
       "firstSeen": "2026-12-30T06:35:16.719Z",
+      "posted": "2026-12-30",
       "contentHash": "c41eca047e4e94ef7c9f2a5c1b79fbd045f9ffa8c246f0e86cc4da06f1818cea",
       "competencies": [
         "java",
@@ -46,6 +47,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://fa-etvl-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/154961_2",
       "firstSeen": "2026-12-24T06:10:43.788Z",
+      "posted": "2026-12-23",
       "contentHash": "196f58150f2300fbdecabe7ccbb24cace4923566cb81a0779b54d39c40a40d6a",
       "competencies": [
         "systemdesign",
@@ -60,11 +62,12 @@
     {
       "id": "orc-fa-etvl-saasfaprod1-154985",
       "title": "DE&A - Core - Advanced Visualization & Cloud Reporting - Power BI",
-      "level": "Unspecified",
+      "level": "Senior",
       "location": "Pune, India",
       "workplaceType": "unspecified",
       "sourceUrl": "https://fa-etvl-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/154985",
       "firstSeen": "2026-12-24T06:10:43.788Z",
+      "posted": "2026-12-23",
       "contentHash": "dc274b94561df026426dfbd02e8afe49cdb5f1ccc6535eae0d5a5ea9fd2fb2e1",
       "competencies": [
         "databases",
@@ -79,7 +82,10 @@
         "Snowflake",
         "Power BI"
       ],
-      "facts": {}
+      "facts": {
+        "yearsMin": 5,
+        "yearsMax": 8
+      }
     },
     {
       "id": "orc-fa-etvl-saasfaprod1-154961",
@@ -89,6 +95,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://fa-etvl-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/154961",
       "firstSeen": "2026-12-23T06:05:15.337Z",
+      "posted": "2026-12-22",
       "contentHash": "826a8f41d8bf140cc189e5ff3f879a20e2f0ca7f9102393acb6668671f3c43a6",
       "competencies": [
         "systemdesign",
@@ -107,11 +114,12 @@
     {
       "id": "orc-fa-etvl-saasfaprod1-154987",
       "title": "DE&A - AIML - Machine Learning - Python",
-      "level": "Unspecified",
+      "level": "Senior",
       "location": "Pune, India",
       "workplaceType": "unspecified",
       "sourceUrl": "https://fa-etvl-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/154987",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-17",
       "contentHash": "9c8292d447aca706e8b829a7fb6c8c687123da9a8e0296528e1b9ae196d287ab",
       "competencies": [
         "python",
@@ -134,16 +142,20 @@
         "Generative AI / LLMs",
         "Azure"
       ],
-      "facts": {}
+      "facts": {
+        "yearsMin": 5,
+        "yearsMax": 8
+      }
     },
     {
       "id": "orc-fa-etvl-saasfaprod1-154984",
       "title": "DE&A - AIML - Machine Learning - Python",
-      "level": "Unspecified",
+      "level": "Senior",
       "location": "Pune, India",
       "workplaceType": "unspecified",
       "sourceUrl": "https://fa-etvl-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/154984",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-17",
       "contentHash": "ecf7fcf91bd01a52eb6fd3a0ce18caf38d9c96866b4d75472a9badaebba92605",
       "competencies": [
         "python",
@@ -169,16 +181,20 @@
         "Azure",
         "Kubernetes"
       ],
-      "facts": {}
+      "facts": {
+        "yearsMin": 6,
+        "yearsMax": 10
+      }
     },
     {
       "id": "orc-fa-etvl-saasfaprod1-154974",
       "title": "DE&A - Core - Advanced Data Engineering - Data Modeling",
-      "level": "Unspecified",
+      "level": "Senior",
       "location": "Pune, India",
       "workplaceType": "unspecified",
       "sourceUrl": "https://fa-etvl-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/154974",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-16",
       "contentHash": "1101113d5a2bd61e7fd9163be75ad6a1b2d8d6a3ff6641b2af01fd7c0ce53041",
       "competencies": [
         "databases",
@@ -195,16 +211,20 @@
         "Snowflake",
         "dbt"
       ],
-      "facts": {}
+      "facts": {
+        "yearsMin": 8,
+        "yearsMax": 12
+      }
     },
     {
       "id": "orc-fa-etvl-saasfaprod1-154975",
       "title": "DE&A - Core - Cloud Data Engineering - Snowflake Data Engineering",
-      "level": "Unspecified",
+      "level": "Senior",
       "location": "Pune, India",
       "workplaceType": "unspecified",
       "sourceUrl": "https://fa-etvl-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/154975",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-16",
       "contentHash": "4687e85f59c932fdb73484f36ee1e1a0e85fa27564448b9da805dad6db5879c0",
       "competencies": [
         "python",
@@ -231,16 +251,19 @@
         "dbt",
         "CI/CD"
       ],
-      "facts": {}
+      "facts": {
+        "yearsMin": 10
+      }
     },
     {
       "id": "orc-fa-etvl-saasfaprod1-154972",
       "title": "DE&A - AIML - ML Ops (Azure)",
-      "level": "Unspecified",
+      "level": "Senior",
       "location": "Pune, India",
       "workplaceType": "unspecified",
       "sourceUrl": "https://fa-etvl-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/154972",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-15",
       "contentHash": "d3d73363994dab74a55b328e55afae4750258d2dfa82560551bccf55519dec89",
       "competencies": [
         "aws",
@@ -260,16 +283,19 @@
         "Generative AI / LLMs",
         "Azure"
       ],
-      "facts": {}
+      "facts": {
+        "yearsMin": 12
+      }
     },
     {
       "id": "orc-fa-etvl-saasfaprod1-153559_3",
       "title": "DE&A - Core - Advanced Visualization & Cloud Reporting - Azure Analysis Services",
-      "level": "Unspecified",
+      "level": "Senior",
       "location": "Pune, India",
       "workplaceType": "unspecified",
       "sourceUrl": "https://fa-etvl-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/153559_3",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-17",
       "contentHash": "441f8be145a5e1490b3cef541ab815145343fe653a853535a2de217b9f948bc9",
       "competencies": [
         "python",
@@ -304,7 +330,9 @@
         "Azure",
         "CI/CD"
       ],
-      "facts": {}
+      "facts": {
+        "yearsMin": 12
+      }
     },
     {
       "id": "orc-fa-etvl-saasfaprod1-150865",
@@ -314,6 +342,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://fa-etvl-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/150865",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-10-22",
       "contentHash": "a2a8fc73e3d3ea801eee128baae2e646ae6f369eac912a6086765766d8f301eb",
       "competencies": [
         "java",

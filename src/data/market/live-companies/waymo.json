@@ -7,7 +7,7 @@
   "sector": "Self-Driving Vehicles",
   "headquarters": "Mountain View, USA",
   "website": "https://waymo.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 2,
   "standalone": true,
   "status": "verified",
@@ -22,6 +22,7 @@
       "department": "Labeling (SQA)",
       "sourceUrl": "https://careers.withwaymo.com/jobs?gh_jid=8221724",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-09-22",
       "contentHash": "b31bd2e3b437f63a6e74baf80f3b52f8c3d01071a2b9499575a5223c18c71b54",
       "competencies": [
         "python",
@@ -52,6 +53,7 @@
       "department": "Compute (7LR)",
       "sourceUrl": "https://careers.withwaymo.com/jobs?gh_jid=8173977",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-09-03",
       "contentHash": "bfdc4dfd88514df64fd2056e4ae74dba569ad5454babc05c6505f83a4a8d57cf",
       "competencies": [
         "python",

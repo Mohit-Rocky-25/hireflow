@@ -7,7 +7,7 @@
   "sector": "AI Chips & Systems",
   "headquarters": "Palo Alto, USA",
   "website": "https://sambanova.ai",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 8,
   "standalone": true,
   "status": "verified",
@@ -22,6 +22,7 @@
       "department": "Software",
       "sourceUrl": "https://sambanova.ai/sambanova-available-positions/?gh_jid=6149146004",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-08-21",
       "contentHash": "da31d3c4d93b797bfdc8ac320da131dc14e00e0a0ca3821e47e53ca3f482bc01",
       "competencies": [
         "python",
@@ -83,6 +84,7 @@
       "department": "Software",
       "sourceUrl": "https://sambanova.ai/sambanova-available-positions/?gh_jid=6271382004",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-04",
       "contentHash": "15f1f27ed14712394c6205b0b7cfe30d9f3c19eb16c532e5cefbb4acefd9bc70",
       "competencies": [
         "python",
@@ -134,12 +136,13 @@
     {
       "id": "gh-6115612004",
       "title": "Forward Deployment Engineer",
-      "level": "Unspecified",
+      "level": "Senior",
       "location": "Bengaluru, Karnataka, India",
       "workplaceType": "unspecified",
       "department": "Customer Success",
       "sourceUrl": "https://sambanova.ai/sambanova-available-positions/?gh_jid=6115612004",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-07-14",
       "contentHash": "773a004568c33e349a73fd810288c9ba82fdabcba27d2ef1594a8493d4760f08",
       "competencies": [
         "python",
@@ -175,6 +178,7 @@
         "Docker"
       ],
       "facts": {
+        "yearsMin": 5,
         "degree": "Bachelor’s degree"
       }
     },
@@ -187,6 +191,7 @@
       "department": "Software",
       "sourceUrl": "https://sambanova.ai/sambanova-available-positions/?gh_jid=6145212004",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-08-20",
       "contentHash": "ccfb73cc8dd1c34d65368a3461248e5e842c5121a6636332ba2a72c06c9cf079",
       "competencies": [
         "python",
@@ -237,6 +242,7 @@
       "department": "Software",
       "sourceUrl": "https://sambanova.ai/sambanova-available-positions/?gh_jid=6105132004",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-06-30",
       "contentHash": "f4aa406c4d514f8cbf0084cd554400bcc30a0f8d188f5fc754f28ca1cb8213ee",
       "competencies": [
         "java",
@@ -307,6 +313,7 @@
       "department": "Software",
       "sourceUrl": "https://sambanova.ai/sambanova-available-positions/?gh_jid=6145209004",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-08-20",
       "contentHash": "4caff78e1cb8db06e9d3b51ea68da56d5bee4a9555bcde516b95dca786b2329a",
       "competencies": [
         "python",
@@ -357,6 +364,7 @@
       "department": "Software",
       "sourceUrl": "https://sambanova.ai/sambanova-available-positions/?gh_jid=6145186004",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-08-20",
       "contentHash": "0c9a73b572b9fdb52974818cc68aaedf81d1b2ef23c35e154ac74c888440d8bc",
       "competencies": [
         "python",
@@ -404,6 +412,7 @@
       "department": "Software",
       "sourceUrl": "https://sambanova.ai/sambanova-available-positions/?gh_jid=6145198004",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-08-20",
       "contentHash": "982ca76a125baa5c8ec77cb7e73bf6ed84a9ecd910cc28bfec0c5536a7c92165",
       "competencies": [
         "python",

@@ -7,128 +7,24 @@
   "sector": "Testing & Life Sciences",
   "headquarters": "Luxembourg",
   "website": "https://www.eurofins.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
-  "liveRoleCount": 79,
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
+  "liveRoleCount": 80,
+  "boardRoleCount": 158,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
   "roles": [
     {
-      "id": "sr-744000169270939",
-      "title": "Dot Net Fullstack Developer (Angular)",
-      "level": "Senior",
+      "id": "sr-744000146895064",
+      "title": "Software Engineer",
+      "level": "Entry / Fresher",
       "location": "Bengaluru, KA, India",
       "workplaceType": "hybrid",
       "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000169270939",
-      "firstSeen": "2026-12-30T06:35:16.719Z",
-      "contentHash": "e6d7edf301b7d956645fdbcfd6fd0b1ecfc5fdb19fee5f35ec7c04cb25e21469",
-      "competencies": [
-        "react",
-        "typescript",
-        "databases",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Angular",
-        ".NET",
-        "C#",
-        "JavaScript",
-        "TypeScript",
-        "HTML5",
-        "CSS3",
-        "SQL Server",
-        "SQL",
-        "Unit Testing",
-        "Object-Oriented Programming",
-        "Object-Oriented Design",
-        "OAuth2 & JWT",
-        "Microservices",
-        "Technical Leadership & Mentorship"
-      ],
-      "named": [
-        "JavaScript",
-        "TypeScript",
-        "C#",
-        "SQL",
-        "HTML / CSS",
-        "Angular",
-        ".NET",
-        "SQL Server",
-        "Object-oriented programming",
-        "Unit testing",
-        "Agile / Scrum"
-      ],
-      "facts": {
-        "yearsMin": 7,
-        "yearsMax": 10,
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000169270889",
-      "title": ".Net Angular Developer",
-      "level": "Senior",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "hybrid",
-      "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000169270889",
-      "firstSeen": "2026-12-30T06:35:16.719Z",
-      "contentHash": "bf3cef85f46482e25c23aa186d0f80518fa4d33b110f053917ba42962414803b",
-      "competencies": [
-        "react",
-        "typescript",
-        "databases",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        ".NET",
-        "Angular",
-        "C#",
-        "JavaScript",
-        "TypeScript",
-        "HTML5",
-        "CSS3",
-        "SQL Server",
-        "SQL",
-        "Unit Testing",
-        "Object-Oriented Programming",
-        "Object-Oriented Design",
-        "OAuth2 & JWT",
-        "Microservices",
-        "Technical Leadership & Mentorship"
-      ],
-      "named": [
-        "JavaScript",
-        "TypeScript",
-        "C#",
-        "SQL",
-        "HTML / CSS",
-        "Angular",
-        ".NET",
-        "SQL Server",
-        "Object-oriented programming",
-        "Unit testing",
-        "Agile / Scrum"
-      ],
-      "facts": {
-        "yearsMin": 7,
-        "yearsMax": 10,
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000169270839",
-      "title": ".Net Fullstack Engineer",
-      "level": "Senior",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "hybrid",
-      "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000169270839",
-      "firstSeen": "2026-12-30T06:35:16.719Z",
-      "contentHash": "09f62b1bc44f8e25e650d70f1304737a7d218434f96c01f0b5b8348654e5053b",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000146895064",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-09-02",
+      "contentHash": "def317e3ee33fdb70ca18daf9c1bce13c3f44f611927d1614e1ac105cd951230",
       "competencies": [
         "react",
         "typescript",
@@ -167,712 +63,133 @@
         "Agile / Scrum"
       ],
       "facts": {
-        "yearsMin": 7,
-        "yearsMax": 10,
+        "yearsMin": 1,
+        "yearsMax": 4,
         "employment": "Full-time"
       }
     },
     {
-      "id": "sr-744000169268327",
-      "title": "Principal Software Engineer",
-      "level": "Principal",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "hybrid",
-      "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000169268327",
-      "firstSeen": "2026-12-30T06:35:16.719Z",
-      "contentHash": "5012695e96a372cfd095a91061fabea7e502fd7228052da3202fe06f8289b551",
-      "competencies": [
-        "react",
-        "typescript",
-        "databases",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        ".NET",
-        "C#",
-        "Angular",
-        "JavaScript",
-        "TypeScript",
-        "HTML5",
-        "CSS3",
-        "SQL Server",
-        "SQL",
-        "Unit Testing",
-        "Object-Oriented Programming",
-        "Object-Oriented Design",
-        "OAuth2 & JWT",
-        "Microservices",
-        "Technical Leadership & Mentorship"
-      ],
-      "named": [
-        "JavaScript",
-        "TypeScript",
-        "C#",
-        "SQL",
-        "HTML / CSS",
-        "Angular",
-        ".NET",
-        "SQL Server",
-        "Object-oriented programming",
-        "Unit testing",
-        "Agile / Scrum"
-      ],
-      "facts": {
-        "yearsMin": 7,
-        "yearsMax": 10,
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000169227491",
-      "title": "Sr. QA Test Engineer",
-      "level": "Senior",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "hybrid",
-      "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000169227491",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "bc5e955697efcaa58fdcadc101bafdc59a2f72da51baea04b02d5d6413131138",
-      "competencies": [
-        "java",
-        "python",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Java",
-        "C#",
-        "Git",
-        "End-to-End Testing",
-        "Python",
-        "SQL",
-        "Postman",
-        "Jira & Agile",
-        "Jira"
-      ],
-      "named": [
-        "Python",
-        "Java",
-        "C#",
-        "SQL",
-        "Git",
-        "Selenium",
-        "Test automation",
-        "API testing",
-        "Jira",
-        "Agile / Scrum"
-      ],
-      "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000169228150",
-      "title": "Automation Tester (Selenium/Playwright)",
-      "level": "Unspecified",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "hybrid",
-      "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000169228150",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "08a68fe49abd2b0cfe47f2a82aa113da39cd713225b53b517899e095066f0268",
-      "competencies": [
-        "java",
-        "python",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "End-to-End Testing",
-        "Java",
-        "C#",
-        "Git",
-        "Python",
-        "SQL",
-        "Postman",
-        "Jira & Agile",
-        "Jira"
-      ],
-      "named": [
-        "Python",
-        "Java",
-        "C#",
-        "SQL",
-        "Git",
-        "Selenium",
-        "Playwright / Cypress",
-        "Test automation",
-        "API testing",
-        "Jira",
-        "Agile / Scrum"
-      ],
-      "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000169227784",
-      "title": "Automation Test Engineer",
-      "level": "Unspecified",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "hybrid",
-      "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000169227784",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "9886f1afb652a0aac0f48ed4956144f4c76ac2cbcb24f1fadb4077e33b656f86",
-      "competencies": [
-        "java",
-        "python",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Java",
-        "C#",
-        "Git",
-        "End-to-End Testing",
-        "Python",
-        "SQL",
-        "Postman",
-        "Jira & Agile",
-        "Jira"
-      ],
-      "named": [
-        "Python",
-        "Java",
-        "C#",
-        "SQL",
-        "Git",
-        "Selenium",
-        "Test automation",
-        "API testing",
-        "Jira",
-        "Agile / Scrum"
-      ],
-      "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000169228079",
-      "title": "Senior QA Test Engineer",
-      "level": "Senior",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "hybrid",
-      "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000169228079",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "4b66245e19cc1062ad6db944b114a4ebcfd3698882052092164573978080fd08",
-      "competencies": [
-        "java",
-        "python",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Java",
-        "C#",
-        "Git",
-        "End-to-End Testing",
-        "Python",
-        "SQL",
-        "Postman",
-        "Jira & Agile",
-        "Jira"
-      ],
-      "named": [
-        "Python",
-        "Java",
-        "C#",
-        "SQL",
-        "Git",
-        "Selenium",
-        "Test automation",
-        "API testing",
-        "Jira",
-        "Agile / Scrum"
-      ],
-      "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000169131709",
-      "title": "Lead Engineer (.Net + Angular)",
-      "level": "Lead",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "hybrid",
-      "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000169131709",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "5f87682dc051367e5ed6f71ed7ca63d00ad976a7c984b66d002eb7db1b417235",
-      "competencies": [
-        "react",
-        "typescript",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        ".NET",
-        "Angular",
-        "Object-Oriented Design",
-        "Object-Oriented Programming",
-        "Microservices",
-        "Unit Testing",
-        "C#",
-        "JavaScript",
-        "TypeScript",
-        "HTML5",
-        "CSS3",
-        "SQL Server",
-        "RabbitMQ",
-        "Jira & Agile"
-      ],
-      "named": [
-        "JavaScript",
-        "TypeScript",
-        "C#",
-        "SQL",
-        "Shell scripting",
-        "HTML / CSS",
-        "Angular",
-        ".NET",
-        "Object-oriented programming",
-        "Unit testing",
-        "Agile / Scrum"
-      ],
-      "facts": {
-        "yearsMin": 10,
-        "degree": "Master’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000169131520",
-      "title": "Lead Developer (.Net + Angular)",
-      "level": "Lead",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "hybrid",
-      "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000169131520",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "bf34e746def7aabd20006379bd83954af66fd77947ff24ffa26ce477b5b50682",
-      "competencies": [
-        "react",
-        "typescript",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        ".NET",
-        "Angular",
-        "Object-Oriented Design",
-        "Object-Oriented Programming",
-        "Microservices",
-        "Unit Testing",
-        "C#",
-        "JavaScript",
-        "TypeScript",
-        "HTML5",
-        "CSS3",
-        "SQL Server",
-        "RabbitMQ",
-        "Jira & Agile"
-      ],
-      "named": [
-        "JavaScript",
-        "TypeScript",
-        "C#",
-        "SQL",
-        "Shell scripting",
-        "HTML / CSS",
-        "Angular",
-        ".NET",
-        "Object-oriented programming",
-        "Unit testing",
-        "Agile / Scrum"
-      ],
-      "facts": {
-        "yearsMin": 10,
-        "degree": "Master’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000169131559",
-      "title": "Fullstack Lead (.Net + Angular)",
-      "level": "Lead",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "hybrid",
-      "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000169131559",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "5373c4b5f43721740c3836afa9f7ca12f05d2952818b9d4e91a4ea29ff5179da",
-      "competencies": [
-        "react",
-        "typescript",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        ".NET",
-        "Angular",
-        "Object-Oriented Design",
-        "Object-Oriented Programming",
-        "Microservices",
-        "Unit Testing",
-        "C#",
-        "JavaScript",
-        "TypeScript",
-        "HTML5",
-        "CSS3",
-        "SQL Server",
-        "RabbitMQ",
-        "Jira & Agile"
-      ],
-      "named": [
-        "JavaScript",
-        "TypeScript",
-        "C#",
-        "SQL",
-        "Shell scripting",
-        "HTML / CSS",
-        "Angular",
-        ".NET",
-        "Object-oriented programming",
-        "Unit testing",
-        "Agile / Scrum"
-      ],
-      "facts": {
-        "yearsMin": 10,
-        "degree": "Master’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000169131280",
-      "title": "Lead Fullstack Developer (.Net + Angular)",
-      "level": "Lead",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "hybrid",
-      "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000169131280",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "1b1bdc4466a01b6ce2a3596288c91c3f421df83e7b7a56e70b8e2ed9076719cc",
-      "competencies": [
-        "react",
-        "typescript",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        ".NET",
-        "Angular",
-        "Object-Oriented Design",
-        "Object-Oriented Programming",
-        "Microservices",
-        "Unit Testing",
-        "C#",
-        "JavaScript",
-        "TypeScript",
-        "HTML5",
-        "CSS3",
-        "SQL Server",
-        "RabbitMQ",
-        "Jira & Agile"
-      ],
-      "named": [
-        "JavaScript",
-        "TypeScript",
-        "C#",
-        "SQL",
-        "Shell scripting",
-        "HTML / CSS",
-        "Angular",
-        ".NET",
-        "Object-oriented programming",
-        "Unit testing",
-        "Agile / Scrum"
-      ],
-      "facts": {
-        "yearsMin": 10,
-        "degree": "Master’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000169130002",
-      "title": "Lead .Net Developer",
-      "level": "Lead",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "hybrid",
-      "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000169130002",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "78fd6e04cfce08060488a2531bad120fb56825057f39ef58556c4effc23469eb",
-      "competencies": [
-        "react",
-        "typescript",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        ".NET",
-        "Object-Oriented Design",
-        "Object-Oriented Programming",
-        "Microservices",
-        "Unit Testing",
-        "C#",
-        "JavaScript",
-        "TypeScript",
-        "Angular",
-        "HTML5",
-        "CSS3",
-        "SQL Server",
-        "RabbitMQ",
-        "Jira & Agile"
-      ],
-      "named": [
-        "JavaScript",
-        "TypeScript",
-        "C#",
-        "SQL",
-        "Shell scripting",
-        "HTML / CSS",
-        "Angular",
-        ".NET",
-        "Object-oriented programming",
-        "Unit testing",
-        "Agile / Scrum"
-      ],
-      "facts": {
-        "yearsMin": 10,
-        "degree": "Master’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000169106839",
-      "title": "Senior Architect",
-      "level": "Staff",
+      "id": "sr-744000147980469",
+      "title": "Software Engineer",
+      "level": "Entry / Fresher",
       "location": "Bengaluru, KA, India",
       "workplaceType": "unspecified",
       "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000169106839",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "ba5e57440fee0460d9970d9405975ce28860b44a7f17613b37a780df1be73a76",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000147980469",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-09-07",
+      "contentHash": "def317e3ee33fdb70ca18daf9c1bce13c3f44f611927d1614e1ac105cd951230",
       "competencies": [
-        "aws",
-        "devops",
+        "react",
+        "typescript",
+        "databases",
+        "security",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Azure",
-        "CI/CD Pipelines",
+        ".NET",
+        "C#",
+        "Angular",
+        "JavaScript",
+        "TypeScript",
+        "HTML5",
+        "CSS3",
+        "SQL Server",
+        "SQL",
         "Unit Testing",
-        "Git",
-        "Cross-Functional Collaboration",
-        "Jira & Agile"
+        "Object-Oriented Programming",
+        "Object-Oriented Design",
+        "OAuth2 & JWT",
+        "Microservices",
+        "Technical Leadership & Mentorship"
       ],
       "named": [
-        "Power BI",
-        "Azure",
-        "CI/CD",
-        "REST APIs",
-        "Test automation",
-        "Unit testing"
-      ],
-      "facts": {
-        "yearsMin": 10,
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000169104399",
-      "title": "Senior Product Sustenance Engineer (.Net Support, Azure, SQL)",
-      "level": "Senior",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "hybrid",
-      "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000169104399",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "8ebb9baddf930fa8c730cb698e0458c2a683410ac19988c8c7ec7a6a18194829",
-      "competencies": [
-        "aws",
-        "databases",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        ".NET",
-        "Azure",
+        "JavaScript",
+        "TypeScript",
+        "C#",
         "SQL",
-        "SQL Server",
-        "Terraform",
-        "Root Cause Analysis & Debugging"
-      ],
-      "named": [
-        "SQL",
+        "HTML / CSS",
+        "Angular",
         ".NET",
         "SQL Server",
-        "Azure",
-        "Terraform",
-        "REST APIs"
+        "Object-oriented programming",
+        "Unit testing",
+        "Agile / Scrum"
       ],
       "facts": {
-        "yearsMin": 5,
-        "degree": "Master’s degree",
+        "yearsMin": 1,
+        "yearsMax": 4,
         "employment": "Full-time"
       }
     },
     {
-      "id": "sr-744000168864130",
-      "title": "Infrastructure Windows IT System Engineer",
-      "level": "Senior",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "remote",
-      "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000168864130",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "eda1cfc4cb23b3d1ffd3a9335883e8a6e0c6aa192b8c198c866ffa7762c982f7",
-      "competencies": [
-        "aws",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Networking Protocols",
-        "Azure",
-        "High Availability & Fault Tolerance",
-        "Cybersecurity",
-        "Root Cause Analysis & Debugging"
-      ],
-      "named": [
-        "Shell scripting",
-        "Azure",
-        "Security testing"
-      ],
-      "facts": {
-        "yearsMin": 5,
-        "degree": "Bachelor’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000168864230",
-      "title": "Infrastructure IT Database Engineer",
-      "level": "Unspecified",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "remote",
-      "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000168864230",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "426abc028ddbcaddfc0a01b79e2d8b0c53b24efbcb2c65fb963a6ec463d80a1b",
-      "competencies": [
-        "databases",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "SQL Server",
-        "High Availability & Fault Tolerance",
-        "SQL",
-        "Cybersecurity",
-        "Root Cause Analysis & Debugging"
-      ],
-      "named": [
-        "SQL",
-        "Node.js",
-        "Oracle Database",
-        "SQL Server"
-      ],
-      "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000168863769",
-      "title": "Infrastructure IT Network Engineer",
-      "level": "Unspecified",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "remote",
-      "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000168863769",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "daf0cdd1ca4aa4d80681f034adf539f601f16225972bb8ff269eabc291d32b0e",
-      "competencies": [
-        "aws",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Azure",
-        "Networking Protocols",
-        "Load Balancing",
-        "Operating Systems",
-        "Linux",
-        "Root Cause Analysis & Debugging"
-      ],
-      "named": [
-        "Azure",
-        "Linux",
-        "Networking",
-        "Operating systems"
-      ],
-      "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000168497077",
-      "title": "Infrastructure Windows IT System Engineer",
-      "level": "Senior",
+      "id": "sr-744000147980519",
+      "title": "Fullstack Engineer (.Net)",
+      "level": "Entry / Fresher",
       "location": "Bengaluru, KA, India",
       "workplaceType": "unspecified",
       "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000168497077",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "5aad0422e30f41c0a2ee9d120d097823a853fbd2b1a938b816025d68636e3d22",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000147980519",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-09-07",
+      "contentHash": "c8ae2822258d34d3623bb227e9b242e36a1a75e76bb494ef1498c46777b7fd50",
       "competencies": [
-        "aws",
+        "react",
+        "typescript",
+        "databases",
+        "security",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Azure",
-        "Root Cause Analysis & Debugging"
+        ".NET",
+        "C#",
+        "Angular",
+        "JavaScript",
+        "TypeScript",
+        "HTML5",
+        "CSS3",
+        "SQL Server",
+        "SQL",
+        "Unit Testing",
+        "Object-Oriented Programming",
+        "Object-Oriented Design",
+        "OAuth2 & JWT",
+        "Microservices",
+        "Technical Leadership & Mentorship"
       ],
       "named": [
-        "Shell scripting",
-        "Azure",
-        "IAM"
+        "JavaScript",
+        "TypeScript",
+        "C#",
+        "SQL",
+        "HTML / CSS",
+        "Angular",
+        ".NET",
+        "SQL Server",
+        "Object-oriented programming",
+        "Unit testing",
+        "Agile / Scrum"
       ],
       "facts": {
-        "yearsMin": 5,
+        "yearsMin": 1,
+        "yearsMax": 4,
         "employment": "Full-time"
       }
     },
     {
-      "id": "sr-744000168478240",
-      "title": "Senior Software Engineer",
-      "level": "Senior",
+      "id": "sr-744000147980559",
+      "title": "Fullstack Developer (.Net+Angular)",
+      "level": "Entry / Fresher",
       "location": "Bengaluru, KA, India",
-      "workplaceType": "hybrid",
+      "workplaceType": "unspecified",
       "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000168478240",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "75a46f8fd4b31276ce6a34132e6d0fc2cc84856185c3f31ba714f1f209c5143e",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000147980559",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-09-07",
+      "contentHash": "2604740fa943d05db45acf1d2f02b5076008e3918e8aa98f0fcd8b5c545c0ea0",
       "competencies": [
         "react",
         "typescript",
-        "aws",
         "databases",
         "security",
         "systemdesign"
@@ -880,723 +197,252 @@
       "requiredSkills": [
         ".NET",
         "Angular",
-        "Microservices",
-        "Azure",
-        "SQL Server",
         "C#",
         "JavaScript",
-        "HTML5",
-        "CSS3",
-        "Web Security & OWASP",
-        "Object-Oriented Design",
-        "Root Cause Analysis & Debugging"
-      ],
-      "named": [
-        "JavaScript",
-        "C#",
-        "SQL",
-        "HTML / CSS",
-        "Angular",
-        ".NET",
-        "SQL Server",
-        "Azure",
-        "Security testing"
-      ],
-      "facts": {
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000168168909",
-      "title": "Senior Software Engineer",
-      "level": "Senior",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "hybrid",
-      "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000168168909",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "9ca3babb5c6452c6280b4cf28d8314426e6cbac2f616772d80f5c13c3b4092f5",
-      "competencies": [
-        "react",
-        "typescript",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "C#",
-        ".NET",
-        "SQL",
-        "Object-Oriented Design",
-        "Object-Oriented Programming",
-        "Microservices",
-        "Unit Testing",
-        "Angular",
         "TypeScript",
         "HTML5",
         "CSS3",
         "SQL Server",
-        "RabbitMQ",
-        "Jira & Agile"
+        "SQL",
+        "Unit Testing",
+        "Object-Oriented Programming",
+        "Object-Oriented Design",
+        "OAuth2 & JWT",
+        "Microservices",
+        "Technical Leadership & Mentorship"
       ],
       "named": [
+        "JavaScript",
         "TypeScript",
         "C#",
         "SQL",
         "HTML / CSS",
         "Angular",
         ".NET",
+        "SQL Server",
         "Object-oriented programming",
         "Unit testing",
         "Agile / Scrum"
       ],
       "facts": {
-        "yearsMin": 4,
-        "yearsMax": 6,
+        "yearsMin": 1,
+        "yearsMax": 4,
         "employment": "Full-time"
       }
     },
     {
-      "id": "sr-744000167736749",
-      "title": "Azure Cloud IaC Lead",
-      "level": "Lead",
+      "id": "sr-744000147980659",
+      "title": "Dot Net Developer (With Angular)",
+      "level": "Entry / Fresher",
       "location": "Bengaluru, KA, India",
-      "workplaceType": "hybrid",
+      "workplaceType": "unspecified",
       "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000167736749",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "8a0b84d263420956a01d9fcfd2ec13285aec24547e99f61c94d5ab67a978034b",
-      "competencies": [
-        "java",
-        "python",
-        "react",
-        "aws",
-        "kubernetes",
-        "databases",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "CI/CD Pipelines",
-        "Site Reliability Engineering",
-        "Azure",
-        "Terraform",
-        "Release Management",
-        ".NET",
-        "Docker",
-        "Kubernetes",
-        "Python",
-        "Cloud Architecture",
-        "Angular",
-        "React",
-        "Java",
-        "Spring Boot",
-        "SQL Server"
-      ],
-      "named": [
-        "Python",
-        "Java",
-        "SQL",
-        "Shell scripting",
-        "React",
-        "Angular",
-        "Spring Boot",
-        ".NET",
-        "SQL Server",
-        "MongoDB",
-        "Azure",
-        "Kubernetes",
-        "Docker",
-        "Terraform",
-        "CI/CD"
-      ],
-      "facts": {
-        "yearsMin": 10,
-        "yearsMax": 14,
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000167736639",
-      "title": "Azure SRE Lead",
-      "level": "Lead",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "hybrid",
-      "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000167736639",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "e075049fcf1cc76128b3a04ab2f6ec8677f0fd51161449113841e992145d26f2",
-      "competencies": [
-        "java",
-        "python",
-        "react",
-        "aws",
-        "kubernetes",
-        "databases",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Site Reliability Engineering",
-        "CI/CD Pipelines",
-        "Azure",
-        "Terraform",
-        "Release Management",
-        ".NET",
-        "Docker",
-        "Kubernetes",
-        "Python",
-        "Cloud Architecture",
-        "Angular",
-        "React",
-        "Java",
-        "Spring Boot",
-        "SQL Server"
-      ],
-      "named": [
-        "Python",
-        "Java",
-        "SQL",
-        "Shell scripting",
-        "React",
-        "Angular",
-        "Spring Boot",
-        ".NET",
-        "SQL Server",
-        "MongoDB",
-        "Azure",
-        "Kubernetes",
-        "Docker",
-        "Terraform",
-        "CI/CD"
-      ],
-      "facts": {
-        "yearsMin": 10,
-        "yearsMax": 14,
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000167736134",
-      "title": "Azure CloudOps Architect",
-      "level": "Staff",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "hybrid",
-      "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000167736134",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "17504900f4de142c7c6580b5759f3db82db99242ed1ff651eb3547ee2db12836",
-      "competencies": [
-        "java",
-        "python",
-        "react",
-        "aws",
-        "kubernetes",
-        "databases",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "CI/CD Pipelines",
-        "Site Reliability Engineering",
-        "Azure",
-        "Terraform",
-        "Release Management",
-        ".NET",
-        "Docker",
-        "Kubernetes",
-        "Python",
-        "Cloud Architecture",
-        "Angular",
-        "React",
-        "Java",
-        "Spring Boot",
-        "SQL Server"
-      ],
-      "named": [
-        "Python",
-        "Java",
-        "SQL",
-        "Shell scripting",
-        "React",
-        "Angular",
-        "Spring Boot",
-        ".NET",
-        "SQL Server",
-        "MongoDB",
-        "Azure",
-        "Kubernetes",
-        "Docker",
-        "Terraform",
-        "CI/CD"
-      ],
-      "facts": {
-        "yearsMin": 10,
-        "yearsMax": 14,
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000167736220",
-      "title": "Azure DevOps Architect",
-      "level": "Staff",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "hybrid",
-      "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000167736220",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "61bf42c76c214fc90181c817603410ecb982dcc5c66702b39fcdfd9c2d059e30",
-      "competencies": [
-        "java",
-        "python",
-        "react",
-        "aws",
-        "kubernetes",
-        "databases",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Azure",
-        "CI/CD Pipelines",
-        "Site Reliability Engineering",
-        "Terraform",
-        "Release Management",
-        ".NET",
-        "Docker",
-        "Kubernetes",
-        "Python",
-        "Cloud Architecture",
-        "Angular",
-        "React",
-        "Java",
-        "Spring Boot",
-        "SQL Server"
-      ],
-      "named": [
-        "Python",
-        "Java",
-        "SQL",
-        "Shell scripting",
-        "React",
-        "Angular",
-        "Spring Boot",
-        ".NET",
-        "SQL Server",
-        "MongoDB",
-        "Azure",
-        "Kubernetes",
-        "Docker",
-        "Terraform",
-        "CI/CD"
-      ],
-      "facts": {
-        "yearsMin": 10,
-        "yearsMax": 14,
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000167601640",
-      "title": "Principal Software engineer",
-      "level": "Principal",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "hybrid",
-      "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000167601640",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "80edd258a64d123234e94265bd5d2685d8c5efdc95a340c63195a3b3ebe66de9",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000147980659",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-09-07",
+      "contentHash": "d8b60bc88b68430194eb706f8113ef340a13174ca016f94f1bef9010bedc1041",
       "competencies": [
         "react",
         "typescript",
-        "aws",
         "databases",
+        "security",
         "systemdesign"
       ],
       "requiredSkills": [
-        ".NET",
-        "SQL Server",
-        "Unit Testing",
         "Angular",
+        ".NET",
+        "C#",
+        "JavaScript",
+        "TypeScript",
         "HTML5",
         "CSS3",
-        "Microservices",
+        "SQL Server",
+        "SQL",
+        "Unit Testing",
         "Object-Oriented Programming",
         "Object-Oriented Design",
-        "JavaScript",
-        "Azure",
-        "AWS",
-        "Linux",
-        "MySQL",
-        "RabbitMQ"
+        "OAuth2 & JWT",
+        "Microservices",
+        "Technical Leadership & Mentorship"
       ],
       "named": [
         "JavaScript",
+        "TypeScript",
+        "C#",
         "SQL",
-        "Shell scripting",
         "HTML / CSS",
         "Angular",
         ".NET",
-        "MySQL",
         "SQL Server",
-        "AWS",
-        "Azure",
-        "Linux",
         "Object-oriented programming",
         "Unit testing",
         "Agile / Scrum"
       ],
       "facts": {
-        "yearsMin": 7,
-        "yearsMax": 10,
-        "degree": "Master’s degree",
+        "yearsMin": 1,
+        "yearsMax": 4,
         "employment": "Full-time"
       }
     },
     {
-      "id": "sr-744000167500329",
-      "title": "Lead DevOps Engineer (Azure+Terraform)",
-      "level": "Lead",
+      "id": "sr-744000158095531",
+      "title": "Dot Net Developer (With Angular)",
+      "level": "Entry / Fresher",
       "location": "Bengaluru, KA, India",
       "workplaceType": "hybrid",
       "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000167500329",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "3370596cb395c326c446def7ddc50fcd68d426b117a1d1bf9459b99dc41928f8",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000158095531",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-10-27",
+      "contentHash": "8ad7327e4d9901ef248c2f5295126533dbbb5ef0cf159db45429a94f62750f33",
       "competencies": [
-        "java",
-        "python",
         "react",
-        "aws",
-        "kubernetes",
+        "typescript",
         "databases",
-        "devops",
+        "security",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Terraform",
-        "CI/CD Pipelines",
-        "Site Reliability Engineering",
-        "Azure",
-        "Release Management",
-        ".NET",
-        "Docker",
-        "Kubernetes",
-        "Python",
-        "Cloud Architecture",
         "Angular",
-        "React",
-        "Java",
-        "Spring Boot",
-        "SQL Server"
+        ".NET",
+        "C#",
+        "JavaScript",
+        "TypeScript",
+        "HTML5",
+        "CSS3",
+        "SQL Server",
+        "SQL",
+        "Unit Testing",
+        "Object-Oriented Programming",
+        "Object-Oriented Design",
+        "OAuth2 & JWT",
+        "Microservices",
+        "Technical Leadership & Mentorship"
       ],
       "named": [
-        "Python",
-        "Java",
+        "JavaScript",
+        "TypeScript",
+        "C#",
         "SQL",
-        "Shell scripting",
-        "React",
+        "HTML / CSS",
         "Angular",
-        "Spring Boot",
         ".NET",
         "SQL Server",
-        "MongoDB",
-        "Azure",
-        "Kubernetes",
-        "Docker",
-        "Terraform",
-        "CI/CD"
+        "Object-oriented programming",
+        "Unit testing",
+        "Agile / Scrum"
       ],
       "facts": {
-        "yearsMin": 10,
-        "yearsMax": 14,
+        "yearsMin": 1,
+        "yearsMax": 4,
         "employment": "Full-time"
       }
     },
     {
-      "id": "sr-744000167498851",
-      "title": "DevOps Lead (Azure+Terraform)",
-      "level": "Lead",
+      "id": "sr-744000158095951",
+      "title": "Fullstack Engineer (.Net)",
+      "level": "Entry / Fresher",
       "location": "Bengaluru, KA, India",
       "workplaceType": "hybrid",
       "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000167498851",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "251a81169f7000d51defedccca4c95b1cfffd70140c932521d6135d90b1c7f98",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000158095951",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-10-27",
+      "contentHash": "000593cc9ff3e6f5233c7b6f38c8bf1f0d2852bbbb844892a50800efdb6cc685",
       "competencies": [
-        "java",
-        "python",
         "react",
-        "aws",
-        "kubernetes",
+        "typescript",
         "databases",
-        "devops",
+        "security",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Terraform",
-        "CI/CD Pipelines",
-        "Site Reliability Engineering",
-        "Azure",
-        "Release Management",
         ".NET",
-        "Docker",
-        "Kubernetes",
-        "Python",
-        "Cloud Architecture",
+        "C#",
         "Angular",
-        "React",
-        "Java",
-        "Spring Boot",
-        "SQL Server"
+        "JavaScript",
+        "TypeScript",
+        "HTML5",
+        "CSS3",
+        "SQL Server",
+        "SQL",
+        "Unit Testing",
+        "Object-Oriented Programming",
+        "Object-Oriented Design",
+        "OAuth2 & JWT",
+        "Microservices",
+        "Technical Leadership & Mentorship"
       ],
       "named": [
-        "Python",
-        "Java",
+        "JavaScript",
+        "TypeScript",
+        "C#",
         "SQL",
-        "Shell scripting",
-        "React",
+        "HTML / CSS",
         "Angular",
-        "Spring Boot",
         ".NET",
         "SQL Server",
-        "MongoDB",
-        "Azure",
-        "Kubernetes",
-        "Docker",
-        "Terraform",
-        "CI/CD"
+        "Object-oriented programming",
+        "Unit testing",
+        "Agile / Scrum"
       ],
       "facts": {
-        "yearsMin": 10,
-        "yearsMax": 14,
+        "yearsMin": 1,
+        "yearsMax": 4,
         "employment": "Full-time"
       }
     },
     {
-      "id": "sr-744000167500069",
-      "title": "Azure DevOps Lead",
-      "level": "Lead",
+      "id": "sr-744000158097939",
+      "title": "Fullstack Developer (.Net+Angular)",
+      "level": "Entry / Fresher",
       "location": "Bengaluru, KA, India",
       "workplaceType": "hybrid",
       "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000167500069",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "342cf4cc52e093e5c563150e4043649e60bd941129e3ca58b44d5d307cdd4cf4",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000158097939",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-10-27",
+      "contentHash": "117c0475c21f92d51d39df2e6b3ffab7e948076e570e1975bcd612ac26d4f65e",
       "competencies": [
-        "java",
-        "python",
         "react",
-        "aws",
-        "kubernetes",
+        "typescript",
         "databases",
-        "devops",
+        "security",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Azure",
-        "CI/CD Pipelines",
-        "Site Reliability Engineering",
-        "Terraform",
-        "Release Management",
         ".NET",
-        "Docker",
-        "Kubernetes",
-        "Python",
-        "Cloud Architecture",
         "Angular",
-        "React",
-        "Java",
-        "Spring Boot",
-        "SQL Server"
+        "C#",
+        "JavaScript",
+        "TypeScript",
+        "HTML5",
+        "CSS3",
+        "SQL Server",
+        "SQL",
+        "Unit Testing",
+        "Object-Oriented Programming",
+        "Object-Oriented Design",
+        "OAuth2 & JWT",
+        "Microservices",
+        "Technical Leadership & Mentorship"
       ],
       "named": [
-        "Python",
-        "Java",
+        "JavaScript",
+        "TypeScript",
+        "C#",
         "SQL",
-        "Shell scripting",
-        "React",
+        "HTML / CSS",
         "Angular",
-        "Spring Boot",
         ".NET",
         "SQL Server",
-        "MongoDB",
-        "Azure",
-        "Kubernetes",
-        "Docker",
-        "Terraform",
-        "CI/CD"
+        "Object-oriented programming",
+        "Unit testing",
+        "Agile / Scrum"
       ],
       "facts": {
-        "yearsMin": 10,
-        "yearsMax": 14,
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000167499859",
-      "title": "DevOps Lead",
-      "level": "Lead",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "hybrid",
-      "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000167499859",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "e0a50e8d4d7f26f4cebdd206b9bad18994734eddc4370ae6bc127308facc4e52",
-      "competencies": [
-        "java",
-        "python",
-        "react",
-        "aws",
-        "kubernetes",
-        "databases",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "CI/CD Pipelines",
-        "Site Reliability Engineering",
-        "Azure",
-        "Terraform",
-        "Release Management",
-        ".NET",
-        "Docker",
-        "Kubernetes",
-        "Python",
-        "Cloud Architecture",
-        "Angular",
-        "React",
-        "Java",
-        "Spring Boot",
-        "SQL Server"
-      ],
-      "named": [
-        "Python",
-        "Java",
-        "SQL",
-        "Shell scripting",
-        "React",
-        "Angular",
-        "Spring Boot",
-        ".NET",
-        "SQL Server",
-        "MongoDB",
-        "Azure",
-        "Kubernetes",
-        "Docker",
-        "Terraform",
-        "CI/CD"
-      ],
-      "facts": {
-        "yearsMin": 10,
-        "yearsMax": 14,
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000167407744",
-      "title": "BI/Data Analyst - Power Platform",
-      "level": "Senior",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "hybrid",
-      "department": "HR",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000167407744",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "a12e3c0a5b34e7255dc1453bb35c38a0dbfc8b450cab6ad212827a162d36387b",
-      "competencies": [
-        "ml",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Generative AI",
-        "SQL",
-        "Cross-Functional Collaboration"
-      ],
-      "preferredSkills": [
-        "Machine Learning"
-      ],
-      "named": [
-        "SQL",
-        "Power BI",
-        "Excel",
-        "Machine learning",
-        "Generative AI / LLMs"
-      ],
-      "facts": {
-        "yearsMin": 7,
-        "yearsMax": 10,
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000167407464",
-      "title": "Senior Digital Solutions Engineer",
-      "level": "Senior",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "hybrid",
-      "department": "HR",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000167407464",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "ef9668e53e4e977c13fc84e83c082a8a73eb722c0f5a984fcad6c82144336cdf",
-      "competencies": [
-        "ml",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Generative AI",
-        "SQL",
-        "Cross-Functional Collaboration"
-      ],
-      "preferredSkills": [
-        "Machine Learning"
-      ],
-      "named": [
-        "SQL",
-        "Power BI",
-        "Excel",
-        "Machine learning",
-        "Generative AI / LLMs"
-      ],
-      "facts": {
-        "yearsMin": 7,
-        "yearsMax": 10,
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000167407400",
-      "title": "Senior Data Analyst",
-      "level": "Senior",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "hybrid",
-      "department": "HR",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000167407400",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "37ec51d52b6e0fa6454cc7ab4e47428c743bd7503018af9548b643bea8cd6fbc",
-      "competencies": [
-        "ml",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Generative AI",
-        "SQL",
-        "Cross-Functional Collaboration"
-      ],
-      "preferredSkills": [
-        "Machine Learning"
-      ],
-      "named": [
-        "SQL",
-        "Power BI",
-        "Excel",
-        "Machine learning",
-        "Generative AI / LLMs"
-      ],
-      "facts": {
-        "yearsMin": 7,
-        "yearsMax": 10,
+        "yearsMin": 1,
+        "yearsMax": 4,
         "employment": "Full-time"
       }
     },
@@ -1609,6 +455,7 @@
       "department": "IT",
       "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000167155999",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-15",
       "contentHash": "a0a243164f7d0d632f264ccc66fe5a555123ff6b4d91f00810e5c34d18ec7608",
       "competencies": [
         "security",
@@ -1629,41 +476,39 @@
       }
     },
     {
-      "id": "sr-744000166937972",
-      "title": "Principal Software Engineer",
-      "level": "Principal",
+      "id": "sr-744000119623472",
+      "title": "Software Engineer (.Net core, C#, SQL, Entity Framework, Web API, Azure)",
+      "level": "Mid-Level",
       "location": "Bengaluru, KA, India",
       "workplaceType": "hybrid",
       "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000166937972",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "7cd8f6868fee21d7cc6b5fb89eef42cd30e27a4786897e1ab0c7f0695bbd5efe",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000119623472",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-04-09",
+      "contentHash": "a5777473e23dfe8691a242184633d728ae7bf57dab4d70d10a2765c0c4575233",
       "competencies": [
         "react",
         "typescript",
         "aws",
-        "kubernetes",
         "databases",
-        "devops",
-        "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
         ".NET",
+        "C#",
+        "SQL",
+        "Azure",
         "Angular",
         "SQL Server",
+        "Cloud Architecture",
         "AWS",
-        "C#",
-        "Object-Oriented Design",
-        "CI/CD Pipelines",
+        "Unit Testing",
         "TypeScript",
         "HTML5",
         "CSS3",
         "Microservices",
-        "Distributed Systems",
-        "REST APIs",
-        "Elastic Container Service",
-        "EKS"
+        "Object-Oriented Programming",
+        "Root Cause Analysis & Debugging"
       ],
       "named": [
         "TypeScript",
@@ -1675,233 +520,670 @@
         "SQL Server",
         "AWS",
         "Azure",
-        "Kubernetes",
-        "CI/CD",
-        "REST APIs",
         "Microservices",
-        "Distributed systems",
         "Object-oriented programming",
-        "IAM",
+        "Unit testing",
         "Agile / Scrum"
       ],
       "facts": {
+        "yearsMin": 2,
+        "yearsMax": 4,
+        "degree": "Master’s degree",
         "employment": "Full-time"
       }
     },
     {
-      "id": "sr-744000166420749",
-      "title": "Principal Software Engineer (MSMQ and .Net)",
-      "level": "Principal",
+      "id": "sr-744000130824654",
+      "title": "Software Engineer (SSRS)",
+      "level": "Mid-Level",
       "location": "Bengaluru, KA, India",
       "workplaceType": "hybrid",
       "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000166420749",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "8baf08fcdf1200f463c2202d0c7173a710fb28c2fbbdf57ee24e2833fa97bc27",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000130824654",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-06-08",
+      "contentHash": "f4031f497005932f0f42ca033e1b7504357517973b946f41b9f119905e958426",
       "competencies": [
+        "python",
         "aws",
         "databases",
-        "devops",
-        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "SQL",
+        "Azure",
+        "Git",
+        "SQL Server",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "SQL Server",
+        "Power BI",
+        "Azure"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000136190299",
+      "title": "IT Software Engineer",
+      "level": "Mid-Level",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "department": "IT",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000136190299",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-07-07",
+      "contentHash": "41b3577a7f079ca94a660daaadaee316043747e82df9fed0acc888ec2c91677f",
+      "competencies": [
+        "react",
+        "aws",
+        "databases",
         "systemdesign"
       ],
       "requiredSkills": [
         ".NET",
-        "Azure",
-        "Microservices",
-        "Message Queuing Patterns",
-        "Distributed Systems",
-        "Data Modeling",
         "C#",
-        "REST APIs"
+        "Angular",
+        "SQL Server",
+        "Unit Testing",
+        "Code Review & Quality Standards",
+        "Root Cause Analysis & Debugging"
       ],
       "preferredSkills": [
-        "CI/CD Pipelines",
-        "SQL Server",
-        "RabbitMQ",
-        "Kafka"
+        "Azure",
+        "Microservices",
+        "Jira & Agile"
       ],
       "named": [
         "C#",
         "SQL",
+        "Angular",
         ".NET",
         "SQL Server",
-        "Kafka",
         "Azure",
-        "CI/CD",
-        "REST APIs",
-        "Distributed systems"
+        "Unit testing",
+        "Agile / Scrum"
       ],
       "facts": {
+        "yearsMin": 3,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000140159676",
+      "title": "Information Security Analyst",
+      "level": "Mid-Level",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "department": "IT",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000140159676",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-07-28",
+      "contentHash": "a0a74f616abef9db60c618d14684c93effaccbd56eb9c158682bae748843a439",
+      "competencies": [
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "SIEM"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 5,
         "degree": "Bachelor’s degree",
         "employment": "Full-time"
       }
     },
     {
-      "id": "sr-744000165973357",
-      "title": "Senior Product Sustenance Engineer",
-      "level": "Senior",
+      "id": "sr-744000140464729",
+      "title": "Software Engineer (.Net core full stack along with Angular)",
+      "level": "Mid-Level",
       "location": "Bengaluru, KA, India",
       "workplaceType": "hybrid",
       "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000165973357",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "b7b447a3b39c1de6552d13de91830082bae5a5f049782b51c6338063984389fd",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000140464729",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-07-29",
+      "contentHash": "a24e4041b97057ec0833e253345d3789f828435dea09f11195a4115f8612b387",
       "competencies": [
+        "react",
+        "typescript",
+        "aws",
         "databases",
+        "security",
         "systemdesign"
       ],
       "requiredSkills": [
+        ".NET",
+        "Angular",
         "SQL",
+        "Microservices",
         "SQL Server",
-        "Unit Testing",
+        "C#",
+        "TypeScript",
+        "HTML5",
+        "CSS3",
+        "Web Security & OWASP",
+        "Object-Oriented Design",
+        "Azure",
         "Root Cause Analysis & Debugging"
       ],
       "named": [
+        "TypeScript",
+        "C#",
         "SQL",
+        "HTML / CSS",
+        "Angular",
+        ".NET",
         "SQL Server",
-        "Networking",
-        "Unit testing"
+        "Azure",
+        "Security testing"
       ],
       "facts": {
+        "yearsMin": 2,
         "employment": "Full-time"
       }
     },
     {
-      "id": "sr-744000165957980",
-      "title": "Principal Software Engineer - Java",
-      "level": "Principal",
+      "id": "sr-744000145342567",
+      "title": ".Net Fullstack Developer (Angular)",
+      "level": "Mid-Level",
       "location": "Bengaluru, KA, India",
       "workplaceType": "hybrid",
       "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000165957980",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "f9f0ea0f288e459dd1dc47cb30f4933a5f0ec7271197c22a3f809f476f65e3d2",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000145342567",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-08-24",
+      "contentHash": "5368e6b8bc353fd443998a84d3f79bec90ff3624b6982c316f55abb018ce97f0",
       "competencies": [
-        "java",
-        "aws",
+        "react",
+        "typescript",
         "databases",
-        "devops",
+        "security",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Java",
+        ".NET",
+        "Angular",
+        "C#",
+        "JavaScript",
+        "TypeScript",
+        "HTML5",
+        "CSS3",
+        "SQL Server",
+        "SQL",
+        "Unit Testing",
         "Object-Oriented Programming",
         "Object-Oriented Design",
-        "PostgreSQL",
-        "SQL Server",
-        "CI/CD Pipelines",
-        "Git",
-        "Azure",
-        "Jenkins",
-        "SQL",
-        "Root Cause Analysis & Debugging",
-        "Technical Leadership & Mentorship",
-        "Jira & Agile"
-      ],
-      "preferredSkills": [
-        "AWS"
+        "OAuth2 & JWT",
+        "Microservices",
+        "Technical Leadership & Mentorship"
       ],
       "named": [
-        "Java",
+        "JavaScript",
+        "TypeScript",
+        "C#",
         "SQL",
-        "PostgreSQL",
+        "HTML / CSS",
+        "Angular",
+        ".NET",
         "SQL Server",
-        "AWS",
-        "Azure",
-        "Jenkins",
-        "CI/CD",
-        "Git",
         "Object-oriented programming",
-        "Test automation",
         "Unit testing",
         "Agile / Scrum"
       ],
       "facts": {
-        "yearsMin": 6,
-        "yearsMax": 8,
+        "yearsMin": 4,
+        "yearsMax": 7,
         "degree": "Bachelor’s or Master’s degree",
         "employment": "Full-time"
       }
     },
     {
-      "id": "sr-744000165900229",
-      "title": "Infrastructure Workspace IT System Engineer",
-      "level": "Senior",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "unspecified",
-      "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000165900229",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "14ad3be9abb430aea820f85bb63a55ab2843316f45b488e10109ba87072728a3",
-      "competencies": [
-        "aws",
-        "swift",
-        "kotlin",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Azure",
-        "iOS Development",
-        "Android Development",
-        "Root Cause Analysis & Debugging"
-      ],
-      "named": [
-        "Android",
-        "iOS",
-        "Azure"
-      ],
-      "facts": {
-        "yearsMin": 8,
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000165775259",
-      "title": "IT Infrastructure Cloud Engineer",
-      "level": "Unspecified",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "unspecified",
-      "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000165775259",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "5bad50164dabde0eec585f87d6c8b06a90b73e449680614f21b161eb470450a9",
-      "competencies": [
-        "aws",
-        "security",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "High Availability & Fault Tolerance",
-        "Cybersecurity",
-        "OAuth2 & JWT",
-        "Airflow",
-        "GraphQL",
-        "Azure",
-        "Networking Protocols",
-        "System Design",
-        "Root Cause Analysis & Debugging"
-      ],
-      "named": [
-        "Shell scripting",
-        "Azure"
-      ],
-      "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000165711189",
-      "title": "Azure Site Reliability Engineer",
+      "id": "sr-744000145343099",
+      "title": ".Net Fullstack Developer",
       "level": "Mid-Level",
       "location": "Bengaluru, KA, India",
       "workplaceType": "hybrid",
       "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000165711189",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000145343099",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-08-24",
+      "contentHash": "feb7e1559fff4f15044be00f4a2f5665c244187fff46bd5d236a1f45e4d4ec1c",
+      "competencies": [
+        "react",
+        "typescript",
+        "databases",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        ".NET",
+        "C#",
+        "Angular",
+        "JavaScript",
+        "TypeScript",
+        "HTML5",
+        "CSS3",
+        "SQL Server",
+        "SQL",
+        "Unit Testing",
+        "Object-Oriented Programming",
+        "Object-Oriented Design",
+        "OAuth2 & JWT",
+        "Microservices",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "JavaScript",
+        "TypeScript",
+        "C#",
+        "SQL",
+        "HTML / CSS",
+        "Angular",
+        ".NET",
+        "SQL Server",
+        "Object-oriented programming",
+        "Unit testing",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "yearsMax": 7,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000145547569",
+      "title": "QA Test Engineer",
+      "level": "Mid-Level",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "IT",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000145547569",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-08-25",
+      "contentHash": "2b80614f4210bf6fcbd51368cc882ebbacf129b63d8e89ec009365fe69dfea5c",
+      "competencies": [
+        "java",
+        "python",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "C#",
+        "End-to-End Testing",
+        "Performance & Load Testing",
+        "CI/CD Pipelines",
+        "Integration Testing",
+        "Postman",
+        "SQL",
+        "Java",
+        "Python",
+        "Jira & Agile"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "C#",
+        "SQL",
+        "CI/CD",
+        "Selenium",
+        "Test automation",
+        "API testing",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "degree": "Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000146296019",
+      "title": "Product Support Engineer",
+      "level": "Mid-Level",
+      "location": "Chennai, TN, India",
+      "workplaceType": "unspecified",
+      "department": "IT",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000146296019",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-08-29",
+      "contentHash": "3990b729818935d1fb499a594c262fa1f30fea553f13c002676b4ef06a4c4a59",
+      "competencies": [
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "SQL",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "SQL",
+        "REST APIs"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000149566549",
+      "title": "Associate - Formulation Analytical",
+      "level": "Mid-Level",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "department": "R&D",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000149566549",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-09-15",
+      "contentHash": "87f906eb21853d3374ab2f687298b1bf7be3a436c0adf4fd44bcc0fdd4fb368f",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Memory Profiling & Optimization"
+      ],
+      "named": [],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 4,
+        "degree": "Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000164477719",
+      "title": "Cloud Engineer (Azure+ Terraform)",
+      "level": "Mid-Level",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "department": "IT",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000164477719",
       "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "163db03b3740e8d27c504e5a49add1a9f2034cabaa8f3102629c4796e334fed2",
+      "posted": "2026-12-01",
+      "contentHash": "00b88b3070d0fd8c9c3bdff1da3f15733bbeff4c71cfd10ead518d6265218468",
+      "competencies": [
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Azure",
+        "Terraform",
+        "System Design",
+        "Kubernetes",
+        "SQL",
+        "Security Compliance",
+        "CI/CD Pipelines",
+        "Shell Scripting",
+        "High Availability & Fault Tolerance",
+        "SQL Server",
+        "REST APIs",
+        "Root Cause Analysis & Debugging",
+        "Jira & Agile"
+      ],
+      "named": [
+        "SQL",
+        "Shell scripting",
+        "SQL Server",
+        "Azure",
+        "Kubernetes",
+        "Terraform",
+        "CI/CD",
+        "REST APIs",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "yearsMax": 5,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000164958569",
+      "title": ".NET Developer with Business Analyst Exp",
+      "level": "Mid-Level",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "IT",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000164958569",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-03",
+      "contentHash": "64e2193c78fda7cc34927b79917f3e6a595aa45bc917926fa1bbb128516ca843",
+      "competencies": [
+        "typescript",
+        "aws",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        ".NET",
+        "C#",
+        "SQL Server",
+        "SQL",
+        "Unit Testing",
+        "REST APIs",
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Git",
+        "Technical Leadership & Mentorship",
+        "Jira & Agile"
+      ],
+      "preferredSkills": [
+        "Azure",
+        "Jira"
+      ],
+      "named": [
+        "JavaScript",
+        "C#",
+        "SQL",
+        "HTML / CSS",
+        ".NET",
+        "SQL Server",
+        "Azure",
+        "Git",
+        "REST APIs",
+        "Unit testing",
+        "Jira",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 4,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000164958629",
+      "title": ".NET Developer (Need Business Analyst Exp)",
+      "level": "Mid-Level",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "IT",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000164958629",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-03",
+      "contentHash": "013594f83d17a427b3783764fb8f88577cb6041cd5c33e4f6431349c60d6f1ae",
+      "competencies": [
+        "typescript",
+        "aws",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        ".NET",
+        "C#",
+        "SQL Server",
+        "SQL",
+        "Unit Testing",
+        "REST APIs",
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Git",
+        "Technical Leadership & Mentorship",
+        "Jira & Agile"
+      ],
+      "preferredSkills": [
+        "Azure",
+        "Jira"
+      ],
+      "named": [
+        "JavaScript",
+        "C#",
+        "SQL",
+        "HTML / CSS",
+        ".NET",
+        "SQL Server",
+        "Azure",
+        "Git",
+        "REST APIs",
+        "Unit testing",
+        "Jira",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 4,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000165173939",
+      "title": "DevOps Engineer",
+      "level": "Mid-Level",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "department": "IT",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000165173939",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-04",
+      "contentHash": "e8f2db83a3f6029c3af0fdff191c67ded4097785320386062b36e153a3042ca0",
+      "competencies": [
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Azure",
+        "Kubernetes",
+        "Terraform",
+        "Continuous Delivery",
+        "CI/CD Pipelines",
+        "OAuth2 & JWT",
+        "Git",
+        "Docker",
+        "SQL Server",
+        "Root Cause Analysis & Debugging",
+        "Jira & Agile"
+      ],
+      "named": [
+        "SQL",
+        "SQL Server",
+        "Azure",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "CI/CD",
+        "Git",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 8,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000165695060",
+      "title": "Cloud Engineer (SRE- Azure)",
+      "level": "Mid-Level",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "IT",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000165695060",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-07",
+      "contentHash": "6bef9aa6f7f73b42a8f0ee570a167216c01575d344425b709bc833e4ca94f479",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Site Reliability Engineering",
+        "Azure",
+        "High Availability & Fault Tolerance",
+        "Kubernetes",
+        "Grafana",
+        "Prometheus",
+        "Helm",
+        "Docker",
+        "Python",
+        "REST APIs",
+        "CI/CD Pipelines",
+        "Networking Protocols",
+        "Root Cause Analysis & Debugging",
+        "Technical Leadership & Mentorship"
+      ],
+      "preferredSkills": [
+        "Git",
+        "Continuous Delivery",
+        "Zero Trust Security"
+      ],
+      "named": [
+        "Python",
+        "Shell scripting",
+        "Azure",
+        "Kubernetes",
+        "Docker",
+        "CI/CD",
+        "Git",
+        "Prometheus",
+        "Grafana",
+        "REST APIs"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "yearsMax": 8,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000165709734",
+      "title": "Site Reliability Engineer - Azure",
+      "level": "Mid-Level",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "IT",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000165709734",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-07",
+      "contentHash": "6ed8a6465806015a413eb82982158892517d370990f11388534b6c2e02508976",
       "competencies": [
         "python",
         "aws",
@@ -1958,6 +1240,7 @@
       "department": "IT",
       "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000165710704",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-07",
       "contentHash": "afd6d8abd7547f5d04cb51b835a431507d7955b88f0973449e79714d0aae1f03",
       "competencies": [
         "python",
@@ -2007,15 +1290,16 @@
       }
     },
     {
-      "id": "sr-744000165709734",
-      "title": "Site Reliability Engineer - Azure",
+      "id": "sr-744000165711189",
+      "title": "Azure Site Reliability Engineer",
       "level": "Mid-Level",
       "location": "Bengaluru, KA, India",
       "workplaceType": "hybrid",
       "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000165709734",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000165711189",
       "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "6ed8a6465806015a413eb82982158892517d370990f11388534b6c2e02508976",
+      "posted": "2026-12-07",
+      "contentHash": "163db03b3740e8d27c504e5a49add1a9f2034cabaa8f3102629c4796e334fed2",
       "competencies": [
         "python",
         "aws",
@@ -2064,340 +1348,76 @@
       }
     },
     {
-      "id": "sr-744000165695060",
-      "title": "Cloud Engineer (SRE- Azure)",
-      "level": "Mid-Level",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "hybrid",
-      "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000165695060",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "6bef9aa6f7f73b42a8f0ee570a167216c01575d344425b709bc833e4ca94f479",
-      "competencies": [
-        "python",
-        "aws",
-        "kubernetes",
-        "devops",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Site Reliability Engineering",
-        "Azure",
-        "High Availability & Fault Tolerance",
-        "Kubernetes",
-        "Grafana",
-        "Prometheus",
-        "Helm",
-        "Docker",
-        "Python",
-        "REST APIs",
-        "CI/CD Pipelines",
-        "Networking Protocols",
-        "Root Cause Analysis & Debugging",
-        "Technical Leadership & Mentorship"
-      ],
-      "preferredSkills": [
-        "Git",
-        "Continuous Delivery",
-        "Zero Trust Security"
-      ],
-      "named": [
-        "Python",
-        "Shell scripting",
-        "Azure",
-        "Kubernetes",
-        "Docker",
-        "CI/CD",
-        "Git",
-        "Prometheus",
-        "Grafana",
-        "REST APIs"
-      ],
-      "facts": {
-        "yearsMin": 4,
-        "yearsMax": 8,
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000165193666",
-      "title": "Senior DevOps Engineer",
-      "level": "Senior",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "hybrid",
-      "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000165193666",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "5eb56135e527915746fed79a36783b5478cfb699f6e42da61ac50c8c7397376e",
-      "competencies": [
-        "aws",
-        "kubernetes",
-        "databases",
-        "devops",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Azure",
-        "Kubernetes",
-        "Terraform",
-        "Continuous Delivery",
-        "CI/CD Pipelines",
-        "OAuth2 & JWT",
-        "Git",
-        "Docker",
-        "SQL Server",
-        "Root Cause Analysis & Debugging",
-        "Jira & Agile"
-      ],
-      "named": [
-        "SQL",
-        "SQL Server",
-        "Azure",
-        "Kubernetes",
-        "Docker",
-        "Terraform",
-        "CI/CD",
-        "Git",
-        "Agile / Scrum"
-      ],
-      "facts": {
-        "yearsMin": 5,
-        "yearsMax": 10,
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000165173939",
-      "title": "DevOps Engineer",
-      "level": "Mid-Level",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "unspecified",
-      "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000165173939",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "e8f2db83a3f6029c3af0fdff191c67ded4097785320386062b36e153a3042ca0",
-      "competencies": [
-        "aws",
-        "kubernetes",
-        "databases",
-        "devops",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Azure",
-        "Kubernetes",
-        "Terraform",
-        "Continuous Delivery",
-        "CI/CD Pipelines",
-        "OAuth2 & JWT",
-        "Git",
-        "Docker",
-        "SQL Server",
-        "Root Cause Analysis & Debugging",
-        "Jira & Agile"
-      ],
-      "named": [
-        "SQL",
-        "SQL Server",
-        "Azure",
-        "Kubernetes",
-        "Docker",
-        "Terraform",
-        "CI/CD",
-        "Git",
-        "Agile / Scrum"
-      ],
-      "facts": {
-        "yearsMin": 3,
-        "yearsMax": 8,
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000165005149",
-      "title": "Analyst - Residue Mobile Lab",
+      "id": "sr-744000126629292",
+      "title": "Product Sustenance Engineer",
       "level": "Unspecified",
-      "location": "Mandideep, India",
-      "workplaceType": "remote",
-      "department": "Testing & Laboratory",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000165005149",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "a9438db752410530660381a05060f598433dbc1ca7e10397de07194aa27f6745",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "Memory Profiling & Optimization"
-      ],
-      "named": [],
-      "facts": {
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000164958629",
-      "title": ".NET Developer (Need Business Analyst Exp)",
-      "level": "Mid-Level",
       "location": "Bengaluru, KA, India",
       "workplaceType": "hybrid",
       "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000164958629",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "013594f83d17a427b3783764fb8f88577cb6041cd5c33e4f6431349c60d6f1ae",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000126629292",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-05-15",
+      "contentHash": "edf020b92f2505b7c22191efc183171483fe0615424ab750cb434c96d9527877",
       "competencies": [
-        "typescript",
         "aws",
         "databases",
         "systemdesign"
       ],
       "requiredSkills": [
-        ".NET",
-        "C#",
         "SQL Server",
-        "SQL",
-        "Unit Testing",
-        "REST APIs",
-        "HTML5",
-        "CSS3",
-        "JavaScript",
-        "Git",
-        "Technical Leadership & Mentorship",
-        "Jira & Agile"
-      ],
-      "preferredSkills": [
         "Azure",
-        "Jira"
+        "REST APIs",
+        "Microservices",
+        "SQL",
+        "Root Cause Analysis & Debugging"
       ],
       "named": [
-        "JavaScript",
-        "C#",
         "SQL",
-        "HTML / CSS",
-        ".NET",
         "SQL Server",
         "Azure",
-        "Git",
-        "REST APIs",
-        "Unit testing",
-        "Jira",
-        "Agile / Scrum"
+        "REST APIs"
       ],
       "facts": {
-        "yearsMin": 3,
-        "yearsMax": 4,
         "employment": "Full-time"
       }
     },
     {
-      "id": "sr-744000164958569",
-      "title": ".NET Developer with Business Analyst Exp",
-      "level": "Mid-Level",
+      "id": "sr-744000128191169",
+      "title": "IT Test Engineer",
+      "level": "Unspecified",
       "location": "Bengaluru, KA, India",
       "workplaceType": "hybrid",
       "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000164958569",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "64e2193c78fda7cc34927b79917f3e6a595aa45bc917926fa1bbb128516ca843",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000128191169",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-05-25",
+      "contentHash": "9dec690c45cde1ee302e3d0ef21d3d747b1e21e54185d729dc9482f9381238dc",
       "competencies": [
-        "typescript",
-        "aws",
+        "react",
         "databases",
         "systemdesign"
       ],
       "requiredSkills": [
-        ".NET",
-        "C#",
-        "SQL Server",
-        "SQL",
+        "Object-Oriented Design",
+        "Object-Oriented Programming",
+        "Microservices",
         "Unit Testing",
-        "REST APIs",
-        "HTML5",
-        "CSS3",
-        "JavaScript",
-        "Git",
-        "Technical Leadership & Mentorship",
+        "C#",
+        "Angular",
+        "SQL Server",
         "Jira & Agile"
       ],
-      "preferredSkills": [
-        "Azure",
-        "Jira"
-      ],
       "named": [
-        "JavaScript",
         "C#",
         "SQL",
-        "HTML / CSS",
-        ".NET",
+        "Angular",
         "SQL Server",
-        "Azure",
-        "Git",
-        "REST APIs",
-        "Unit testing",
-        "Jira",
+        "Object-oriented programming",
+        "Test automation",
         "Agile / Scrum"
       ],
       "facts": {
-        "yearsMin": 3,
-        "yearsMax": 4,
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000164958390",
-      "title": "Senior Software Engineer",
-      "level": "Senior",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "hybrid",
-      "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000164958390",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "a50cfc8fe713764a54f2be1be4ab3bd58fdc98b079e563abc2532165a4e5a76b",
-      "competencies": [
-        "typescript",
-        "aws",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        ".NET",
-        "C#",
-        "SQL Server",
-        "SQL",
-        "Unit Testing",
-        "REST APIs",
-        "HTML5",
-        "CSS3",
-        "JavaScript",
-        "Git",
-        "Technical Leadership & Mentorship",
-        "Jira & Agile"
-      ],
-      "preferredSkills": [
-        "Azure",
-        "Jira"
-      ],
-      "named": [
-        "JavaScript",
-        "C#",
-        "SQL",
-        "HTML / CSS",
-        ".NET",
-        "SQL Server",
-        "Azure",
-        "Git",
-        "REST APIs",
-        "Unit testing",
-        "Jira",
-        "Agile / Scrum"
-      ],
-      "facts": {
-        "yearsMin": 3,
-        "yearsMax": 4,
+        "degree": "Master’s degree",
         "employment": "Full-time"
       }
     },
@@ -2410,6 +1430,7 @@
       "department": "IT",
       "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000164740236",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-02",
       "contentHash": "8372510cbbce73ac7f1615dbc7abaa622b354073df1932f375dbfba53b9da17a",
       "competencies": [
         "react",
@@ -2435,36 +1456,6 @@
       }
     },
     {
-      "id": "sr-744000164737894",
-      "title": ".Net Fullstack Developer",
-      "level": "Unspecified",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "hybrid",
-      "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000164737894",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "df782229ff8f953750e669937b6ec97d16d32a9693c74fe9d8d39c8201a2eb0e",
-      "competencies": [
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        ".NET",
-        "C#",
-        "SQL Server"
-      ],
-      "named": [
-        "C#",
-        "SQL",
-        ".NET",
-        "SQL Server"
-      ],
-      "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
       "id": "sr-744000164741389",
       "title": ".Net Engineer",
       "level": "Unspecified",
@@ -2473,6 +1464,7 @@
       "department": "IT",
       "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000164741389",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-02",
       "contentHash": "d24ed2fac78c8a793ffadaf9656b4bfe5697d6c3d077048e9a917ede425e6d7b",
       "competencies": [
         "databases",
@@ -2495,132 +1487,245 @@
       }
     },
     {
-      "id": "sr-744000164739880",
-      "title": "Software Engineer",
+      "id": "sr-744000165005149",
+      "title": "Analyst - Residue Mobile Lab",
       "level": "Unspecified",
+      "location": "Mandideep, India",
+      "workplaceType": "remote",
+      "department": "Testing & Laboratory",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000165005149",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-03",
+      "contentHash": "a9438db752410530660381a05060f598433dbc1ca7e10397de07194aa27f6745",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Memory Profiling & Optimization"
+      ],
+      "named": [],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000106010466",
+      "title": "Senior Software Engineer",
+      "level": "Senior",
       "location": "Bengaluru, KA, India",
       "workplaceType": "hybrid",
       "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000164739880",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "0385b7298ba4bd04bb0637bc7b016326ba9a6b862c24fbe8c4bff951f4820a54",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000106010466",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-01-28",
+      "contentHash": "9d42a45f494c62913c2833dcaea92648f4ba5e25c7b0078bfbb413f28603121e",
       "competencies": [
+        "aws",
         "databases",
         "systemdesign"
       ],
       "requiredSkills": [
         "C#",
-        "SQL Server"
+        ".NET",
+        "SQL",
+        "Microservices",
+        "Object-Oriented Programming"
+      ],
+      "preferredSkills": [
+        "Unit Testing",
+        "Postman",
+        "Azure",
+        "Jira & Agile"
       ],
       "named": [
         "C#",
         "SQL",
         ".NET",
-        "SQL Server"
+        "Azure",
+        "Microservices",
+        "Object-oriented programming",
+        "API testing",
+        "Agile / Scrum"
       ],
       "facts": {
-        "degree": "Bachelor’s degree",
+        "yearsMin": 2,
+        "degree": "Bachelor’s or Master’s degree",
         "employment": "Full-time"
       }
     },
     {
-      "id": "sr-744000164500399",
-      "title": "IT Infrastructure System Engineer - Workspace (Service Desk Engineer – Technical SME)",
-      "level": "Unspecified",
-      "location": "Coimbatore, TN, India",
-      "workplaceType": "unspecified",
-      "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000164500399",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "383df8333770ea99375d705d197ff583a1e05a5c6f23cfb0aafaa65040482f48",
-      "competencies": [
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Security Compliance",
-        "Site Reliability Engineering",
-        "Root Cause Analysis & Debugging"
-      ],
-      "named": [
-        "Shell scripting"
-      ],
-      "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000164499929",
-      "title": "IT Infrastructure System Engineer - Workspace (Service Desk Engineer – Technical SME)",
-      "level": "Unspecified",
+      "id": "sr-744000110679595",
+      "title": "D365 FO/.NET Developer, Software Engineer, D365 CoE",
+      "level": "Senior",
       "location": "Bengaluru, KA, India",
       "workplaceType": "unspecified",
       "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000164499929",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "b065753a3643171a7226414bb12752883372389ef73eb34c8511eed8e521ff74",
-      "competencies": [
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Security Compliance",
-        "Site Reliability Engineering",
-        "Root Cause Analysis & Debugging"
-      ],
-      "named": [
-        "Shell scripting"
-      ],
-      "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000164477719",
-      "title": "Cloud Engineer (Azure+ Terraform)",
-      "level": "Mid-Level",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "unspecified",
-      "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000164477719",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "00b88b3070d0fd8c9c3bdff1da3f15733bbeff4c71cfd10ead518d6265218468",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000110679595",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-02-23",
+      "contentHash": "9c11417c76991810788e93c690fef3a62edd3724d6fafddfdc0adbd26b34d48e",
       "competencies": [
         "aws",
         "kubernetes",
         "databases",
         "devops",
-        "security",
         "systemdesign"
       ],
       "requiredSkills": [
+        ".NET",
         "Azure",
-        "Terraform",
-        "System Design",
-        "Kubernetes",
-        "SQL",
-        "Security Compliance",
         "CI/CD Pipelines",
-        "Shell Scripting",
-        "High Availability & Fault Tolerance",
         "SQL Server",
+        "System Design",
+        "SQL",
+        "Unit Testing",
+        "Integration Testing",
+        "Performance & Load Testing",
+        "C#",
         "REST APIs",
-        "Root Cause Analysis & Debugging",
-        "Jira & Agile"
+        "ETL Pipelines",
+        "Enterprise Integration Patterns",
+        "Git",
+        "Kubernetes"
+      ],
+      "preferredSkills": [
+        "Object-Oriented Design"
       ],
       "named": [
+        "C#",
         "SQL",
-        "Shell scripting",
+        ".NET",
         "SQL Server",
+        "Power BI",
         "Azure",
         "Kubernetes",
-        "Terraform",
         "CI/CD",
+        "Git",
         "REST APIs",
+        "Unit testing",
         "Agile / Scrum"
       ],
+      "facts": {
+        "yearsMin": 5,
+        "employment": "Contract"
+      }
+    },
+    {
+      "id": "sr-744000125833774",
+      "title": "Senior Software Engineer(.Net+Angular)",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "IT",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000125833774",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-05-11",
+      "contentHash": "81cad475a2093e65a68342d57dbb7383e84c00b7da4ad6b98181d7353719c96f",
+      "competencies": [
+        "react",
+        "typescript",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        ".NET",
+        "Angular",
+        "C#",
+        "JavaScript",
+        "HTML5",
+        "CSS3",
+        "SQL Server",
+        "RabbitMQ",
+        "Microservices",
+        "Unit Testing"
+      ],
+      "named": [
+        "JavaScript",
+        "C#",
+        "SQL",
+        "HTML / CSS",
+        "Angular",
+        ".NET",
+        "Microservices",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "degree": "Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000126913219",
+      "title": "Senior Network Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "department": "IT",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000126913219",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-05-18",
+      "contentHash": "4a587db5c73165b1207d435a23c9035489bfaa5847b9c97806b58dfe564107a4",
+      "competencies": [
+        "aws",
+        "devops",
+        "swift",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Prisma",
+        "AWS",
+        "Azure",
+        "Networking Protocols",
+        "Rate Limiting & Throttling",
+        "Data Encryption & SSL/TLS",
+        "iOS Development",
+        "Monorepo Tooling",
+        "Load Balancing",
+        "GCP",
+        "Terraform",
+        "Ansible",
+        "Scalable Logging & Monitoring",
+        "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "iOS",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Terraform",
+        "Ansible",
+        "Splunk",
+        "Networking"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "yearsMax": 8,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000129408951",
+      "title": "Senior Associate - Project Management",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "department": "R&D",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000129408951",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-06-01",
+      "contentHash": "1066237824feeb33f4c676b689122788a9dbc62aa14ee30fdcab0025a89d31d9",
+      "competencies": [
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Computer Vision",
+        "Cross-Functional Collaboration"
+      ],
+      "named": [],
       "facts": {
         "yearsMin": 2,
         "yearsMax": 5,
@@ -2628,35 +1733,168 @@
       }
     },
     {
-      "id": "sr-744000164327349",
-      "title": "IT Infrastructure System Engineer - Storage and Backup",
+      "id": "sr-744000136207724",
+      "title": "Senior Information Security Analyst",
       "level": "Senior",
       "location": "Bengaluru, KA, India",
       "workplaceType": "unspecified",
       "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000164327349",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "73d2d5783b0e73c17f8433a1d656039e76d297749ca185f854a5644de575d1d2",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000136207724",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-07-07",
+      "contentHash": "ca3815480aab730e6636af184fd6fa1669000ef38824c4b135ea68202e379294",
       "competencies": [
         "aws",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Linux",
+        "Networking Protocols",
+        "Azure",
+        "AWS",
+        "GCP",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Linux",
+        "Networking",
+        "SIEM",
+        "IAM"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000139978369",
+      "title": "Software Engineer / Senior Software Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "IT",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000139978369",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-07-27",
+      "contentHash": "eb1330e966a637f4059634ee5509d9888ab01cafbfb7381b32f22e266724f653",
+      "competencies": [
+        "react",
+        "aws",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        ".NET",
+        "Angular",
+        "C#",
+        "SQL",
+        "Microservices",
+        "Object-Oriented Programming"
+      ],
+      "preferredSkills": [
+        "Unit Testing",
+        "Postman",
+        "Azure",
+        "Jira & Agile"
+      ],
+      "named": [
+        "C#",
+        "SQL",
+        "Angular",
+        ".NET",
+        "Azure",
+        "Microservices",
+        "Object-oriented programming",
+        "API testing",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 8,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000140397259",
+      "title": "Senior QA Test Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "IT",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000140397259",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-07-29",
+      "contentHash": "d8f2c771f69e2a6dfef31b1adda2b295a2cf6b11506ce65135ea824324937d09",
+      "competencies": [
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "C#",
+        ".NET",
+        "SQL",
+        "Integration Testing",
+        "Jira & Agile"
+      ],
+      "named": [
+        "C#",
+        "SQL",
+        ".NET",
+        "REST APIs",
+        "Test automation",
+        "API testing",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "degree": "Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000140678191",
+      "title": "Senior Software Engineer (.Net core fullstack with Angular)",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "IT",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000140678191",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-07-30",
+      "contentHash": "75de5c2d1674e952c168e07d0189dd7d0749747b872f0848b5e8ce4de40cf832",
+      "competencies": [
+        "react",
+        "typescript",
+        "aws",
+        "databases",
         "security",
         "systemdesign"
       ],
       "requiredSkills": [
+        ".NET",
+        "Angular",
+        "Microservices",
         "Azure",
-        "Cloud Architecture",
-        "High Availability & Fault Tolerance",
-        "Networking Protocols",
-        "System Design",
-        "Linux",
-        "Cybersecurity",
+        "SQL Server",
+        "C#",
+        "JavaScript",
+        "HTML5",
+        "CSS3",
+        "Web Security & OWASP",
+        "Object-Oriented Design",
         "Root Cause Analysis & Debugging"
       ],
       "named": [
-        "Shell scripting",
+        "JavaScript",
+        "C#",
+        "SQL",
+        "HTML / CSS",
+        "Angular",
+        ".NET",
+        "SQL Server",
         "Azure",
-        "Linux",
-        "Networking",
         "Security testing"
       ],
       "facts": {
@@ -2665,15 +1903,300 @@
       }
     },
     {
-      "id": "sr-744000164305629",
+      "id": "sr-744000142866299",
+      "title": "BMC Helix Developer",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "department": "IT",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000142866299",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-08-11",
+      "contentHash": "e329e0ea315b0b243b2749cbd0073a67ea62be2ece8966aa16124b21d4621bf2",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "HTML5",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "HTML / CSS"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "yearsMax": 8,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000144769019",
+      "title": "Software engineer - SOA Backend",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "IT",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000144769019",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-08-21",
+      "contentHash": "8232c412f910111ac0e862eea7f059c79f1ddd36f1dd6b07ac14e751c2bf19dc",
+      "competencies": [
+        "aws",
+        "kubernetes",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Microservices",
+        "C#",
+        "SQL Server",
+        ".NET",
+        "REST APIs"
+      ],
+      "preferredSkills": [
+        "Azure",
+        "Docker"
+      ],
+      "named": [
+        "C#",
+        "SQL",
+        ".NET",
+        "SQL Server",
+        "Azure",
+        "Docker",
+        "REST APIs"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "degree": "Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000145342840",
+      "title": "Senior .Net Fullstack Developer",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "IT",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000145342840",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-08-24",
+      "contentHash": "b8ae5a8bc7210f0411be3f6490924568ceb7266115ea08baa7ae33a87759b23e",
+      "competencies": [
+        "react",
+        "typescript",
+        "databases",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        ".NET",
+        "C#",
+        "Angular",
+        "JavaScript",
+        "TypeScript",
+        "HTML5",
+        "CSS3",
+        "SQL Server",
+        "SQL",
+        "Unit Testing",
+        "Object-Oriented Programming",
+        "Object-Oriented Design",
+        "OAuth2 & JWT",
+        "Microservices",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "JavaScript",
+        "TypeScript",
+        "C#",
+        "SQL",
+        "HTML / CSS",
+        "Angular",
+        ".NET",
+        "SQL Server",
+        "Object-oriented programming",
+        "Unit testing",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "yearsMax": 7,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000145343059",
+      "title": "Senior .Net Fullstack Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "IT",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000145343059",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-08-24",
+      "contentHash": "3528cd2e0e4836d0c6c0f77e16d972b5e3e479c1edec52727e849a7e31fb4366",
+      "competencies": [
+        "react",
+        "typescript",
+        "databases",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        ".NET",
+        "C#",
+        "Angular",
+        "JavaScript",
+        "TypeScript",
+        "HTML5",
+        "CSS3",
+        "SQL Server",
+        "SQL",
+        "Unit Testing",
+        "Object-Oriented Programming",
+        "Object-Oriented Design",
+        "OAuth2 & JWT",
+        "Microservices",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "JavaScript",
+        "TypeScript",
+        "C#",
+        "SQL",
+        "HTML / CSS",
+        "Angular",
+        ".NET",
+        "SQL Server",
+        "Object-oriented programming",
+        "Unit testing",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "yearsMax": 7,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000157958339",
+      "title": "IT Infrastructure Cloud Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "department": "IT",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000157958339",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-10-27",
+      "contentHash": "d656b5b1ca93bbd3eb524684966fff0c281548a71c653a500393f02c9bba2803",
+      "competencies": [
+        "aws",
+        "kubernetes",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Azure",
+        "High Availability & Fault Tolerance",
+        "Terraform",
+        "Ansible",
+        "System Design",
+        "GCP",
+        "AWS",
+        "Networking Protocols",
+        "Linux",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Docker",
+        "Kubernetes",
+        "CI/CD Pipelines",
+        "Jenkins",
+        "Security Compliance"
+      ],
+      "named": [
+        "Shell scripting",
+        "Embedded C / firmware",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "Ansible",
+        "Jenkins",
+        "CI/CD",
+        "Linux"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000159134379",
+      "title": "Senior Information Security Analyst (Threat Hunting)",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "department": "IT",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000159134379",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-11-02",
+      "contentHash": "5724578937f789d586195c4c00ca9489fc3e84a486aee61b8bac6267749d38a3",
+      "competencies": [
+        "python",
+        "aws",
+        "databases",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity",
+        "Linux",
+        "Scalable Logging & Monitoring",
+        "SQL",
+        "Networking Protocols",
+        "Azure",
+        "AWS",
+        "GCP",
+        "Python",
+        "Shell Scripting"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Shell scripting",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Linux",
+        "Splunk",
+        "SIEM"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000160121670",
       "title": "Senior Database Engineer (SSIS)",
       "level": "Senior",
       "location": "Bengaluru, KA, India",
       "workplaceType": "hybrid",
       "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000164305629",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "9a88a9353ae822a8ff9818db5f235bd7bd7716c58d4c7eacd77097abc30c9a77",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000160121670",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-11-06",
+      "contentHash": "b3a6e3da5e72de5ac341fad419ece22ec83334aeb7ddc92a0357dcd3ad65b1a6",
       "competencies": [
         "aws",
         "databases",
@@ -2716,854 +2239,48 @@
       }
     },
     {
-      "id": "sr-744000164276889",
-      "title": "Senior Software Engineer",
+      "id": "sr-744000161226649",
+      "title": "Infrastructure Support Engineer",
       "level": "Senior",
       "location": "Bengaluru, KA, India",
       "workplaceType": "hybrid",
       "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000164276889",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "c91a4644994cb5526a6b8a9debb763d240cec4380be4225f66751c4497bff3b7",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000161226649",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-11-12",
+      "contentHash": "0bbb71eb210bfa3bdb966920ce0a5a8fe39b36701d5e4c833175b01d2a45fee7",
       "competencies": [
-        "react",
-        "typescript",
-        "aws",
-        "databases",
-        "security",
+        "python",
         "systemdesign"
       ],
       "requiredSkills": [
-        ".NET",
-        "Angular",
-        "SQL Server",
-        "SQL",
-        "System Design",
-        "Microservices",
-        "C#",
-        "TypeScript",
-        "HTML5",
-        "CSS3",
-        "Web Security & OWASP",
-        "Object-Oriented Design",
-        "Azure",
+        "High Availability & Fault Tolerance",
+        "Linux",
+        "Shell Scripting",
+        "Python",
         "Root Cause Analysis & Debugging"
       ],
       "named": [
-        "TypeScript",
-        "C#",
-        "SQL",
-        "HTML / CSS",
-        "Angular",
-        ".NET",
-        "SQL Server",
-        "Azure",
-        "Security testing"
-      ],
-      "facts": {
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000163623519",
-      "title": "L3 Operations Senior Cloud / Compute Engineer",
-      "level": "Senior",
-      "location": "Coimbatore, TN, India",
-      "workplaceType": "unspecified",
-      "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000163623519",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "dc7a0e83910a4e8fa1e6cafe14a047cde71a60c3750e757dc755fe98417dc6b1",
-      "competencies": [
-        "aws",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Azure",
-        "AWS",
-        "Terraform",
-        "Ansible",
-        "High Availability & Fault Tolerance",
-        "CI/CD Pipelines"
-      ],
-      "preferredSkills": [
-        "GCP"
-      ],
-      "named": [
+        "Python",
         "Shell scripting",
-        "AWS",
-        "Azure",
-        "Google Cloud",
-        "Terraform",
-        "Ansible",
-        "CI/CD",
-        "IAM"
-      ],
-      "facts": {
-        "yearsMin": 7,
-        "yearsMax": 10,
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000163493902",
-      "title": "Principal .Net Angular Developer",
-      "level": "Principal",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "hybrid",
-      "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000163493902",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "3caa337fdf2a7218302e11dada391dddb7780ffde0c723a2d0880ca88e7751ce",
-      "competencies": [
-        "react",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        ".NET",
-        "Angular"
-      ],
-      "preferredSkills": [
-        "SQL Server"
-      ],
-      "named": [
-        "SQL",
-        "Angular",
-        ".NET",
-        "SQL Server",
-        "Salesforce"
-      ],
-      "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000163393719",
-      "title": "Principal Java Developer",
-      "level": "Principal",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "unspecified",
-      "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000163393719",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "9afecf296af2d18c1585dfdb04248ea7a2c19992eb16c819af708f59c60611df",
-      "competencies": [
-        "java",
-        "aws",
-        "databases",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Java",
-        "Object-Oriented Programming",
-        "Object-Oriented Design",
-        "PostgreSQL",
-        "SQL Server",
-        "CI/CD Pipelines",
-        "Git",
-        "Azure",
-        "Jenkins",
-        "SQL",
-        "Root Cause Analysis & Debugging",
-        "Technical Leadership & Mentorship",
-        "Jira & Agile"
-      ],
-      "preferredSkills": [
-        "AWS"
-      ],
-      "named": [
-        "Java",
-        "SQL",
-        "PostgreSQL",
-        "SQL Server",
-        "AWS",
-        "Azure",
-        "Jenkins",
-        "CI/CD",
-        "Git",
-        "Object-oriented programming",
-        "Test automation",
-        "Unit testing",
-        "Agile / Scrum"
-      ],
-      "facts": {
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000163389369",
-      "title": "Principal .Net Fullstack Developer",
-      "level": "Principal",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "hybrid",
-      "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000163389369",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "f75458d154ab7ddc00993ec4d332b04f6bdf66be961afc1373c7f20b75aa4d99",
-      "competencies": [
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        ".NET"
-      ],
-      "preferredSkills": [
-        "SQL Server"
-      ],
-      "named": [
-        "SQL",
-        ".NET",
-        "SQL Server",
-        "Salesforce"
-      ],
-      "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000163389289",
-      "title": "Principal .Net Engineer",
-      "level": "Principal",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "hybrid",
-      "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000163389289",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "45b06a884559d802db3e4446ca04966a662d1da989a7ad4417dec0d1a96b6bce",
-      "competencies": [
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        ".NET"
-      ],
-      "preferredSkills": [
-        "SQL Server"
-      ],
-      "named": [
-        "SQL",
-        ".NET",
-        "SQL Server",
-        "Salesforce"
-      ],
-      "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000163388824",
-      "title": "Principal Software Engineer",
-      "level": "Principal",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "hybrid",
-      "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000163388824",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "f8913c383b245eaa133db1e98cb508340cac8da68f90703e8fc291178539da89",
-      "competencies": [
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        ".NET"
-      ],
-      "preferredSkills": [
-        "SQL Server"
-      ],
-      "named": [
-        "SQL",
-        ".NET",
-        "SQL Server",
-        "Salesforce"
-      ],
-      "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000163385049",
-      "title": "Principal software engineer",
-      "level": "Principal",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "unspecified",
-      "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000163385049",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "429bd3463990020a7f210fb4b554c218de012267e0f4932cc42aac1d6895f18d",
-      "competencies": [
-        "java",
-        "aws",
-        "databases",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Java",
-        "Object-Oriented Programming",
-        "Object-Oriented Design",
-        "PostgreSQL",
-        "SQL Server",
-        "CI/CD Pipelines",
-        "Git",
-        "Azure",
-        "Jenkins",
-        "SQL",
-        "Root Cause Analysis & Debugging",
-        "Technical Leadership & Mentorship",
-        "Jira & Agile"
-      ],
-      "preferredSkills": [
-        "AWS"
-      ],
-      "named": [
-        "Java",
-        "SQL",
-        "PostgreSQL",
-        "SQL Server",
-        "AWS",
-        "Azure",
-        "Jenkins",
-        "CI/CD",
-        "Git",
-        "Object-oriented programming",
-        "Test automation",
-        "Unit testing",
-        "Agile / Scrum"
-      ],
-      "facts": {
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000163286129",
-      "title": "Senior .Net Fullstack Developer (Angular)",
-      "level": "Senior",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "hybrid",
-      "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000163286129",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "b7b8abba466759bef7096af6ef6f8bab3c28f020d332925c6ce2c1f318bb7b13",
-      "competencies": [
-        "react",
-        "typescript",
-        "databases",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        ".NET",
-        "Angular",
-        "C#",
-        "JavaScript",
-        "TypeScript",
-        "HTML5",
-        "CSS3",
-        "SQL Server",
-        "SQL",
-        "Unit Testing",
-        "Object-Oriented Programming",
-        "Object-Oriented Design",
-        "OAuth2 & JWT",
-        "Microservices",
-        "Technical Leadership & Mentorship"
-      ],
-      "named": [
-        "JavaScript",
-        "TypeScript",
-        "C#",
-        "SQL",
-        "HTML / CSS",
-        "Angular",
-        ".NET",
-        "SQL Server",
-        "Object-oriented programming",
-        "Unit testing",
-        "Agile / Scrum"
-      ],
-      "facts": {
-        "yearsMin": 4,
-        "yearsMax": 7,
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000163285909",
-      "title": ".Net Fullstack Developer",
-      "level": "Mid-Level",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "hybrid",
-      "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000163285909",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "84c9f54631fe43f98e8e3b2f10b2ee0593f1a00965b0ec1c8de4e9e8c60498bb",
-      "competencies": [
-        "react",
-        "typescript",
-        "databases",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        ".NET",
-        "C#",
-        "Angular",
-        "JavaScript",
-        "TypeScript",
-        "HTML5",
-        "CSS3",
-        "SQL Server",
-        "SQL",
-        "Unit Testing",
-        "Object-Oriented Programming",
-        "Object-Oriented Design",
-        "OAuth2 & JWT",
-        "Microservices",
-        "Technical Leadership & Mentorship"
-      ],
-      "named": [
-        "JavaScript",
-        "TypeScript",
-        "C#",
-        "SQL",
-        "HTML / CSS",
-        "Angular",
-        ".NET",
-        "SQL Server",
-        "Object-oriented programming",
-        "Unit testing",
-        "Agile / Scrum"
-      ],
-      "facts": {
-        "yearsMin": 4,
-        "yearsMax": 7,
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000163284564",
-      "title": "Senior .Net Engineer",
-      "level": "Senior",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "hybrid",
-      "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000163284564",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "3c6866dc392ea21d7f4e72946a21cdaa012eea7f202edca70697f59219cf7667",
-      "competencies": [
-        "react",
-        "typescript",
-        "databases",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        ".NET",
-        "C#",
-        "Angular",
-        "JavaScript",
-        "TypeScript",
-        "HTML5",
-        "CSS3",
-        "SQL Server",
-        "SQL",
-        "Unit Testing",
-        "Object-Oriented Programming",
-        "Object-Oriented Design",
-        "OAuth2 & JWT",
-        "Microservices",
-        "Technical Leadership & Mentorship"
-      ],
-      "named": [
-        "JavaScript",
-        "TypeScript",
-        "C#",
-        "SQL",
-        "HTML / CSS",
-        "Angular",
-        ".NET",
-        "SQL Server",
-        "Object-oriented programming",
-        "Unit testing",
-        "Agile / Scrum"
-      ],
-      "facts": {
-        "yearsMin": 4,
-        "yearsMax": 7,
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000163283186",
-      "title": "Senior Software Engineer",
-      "level": "Senior",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "hybrid",
-      "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000163283186",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "962b083b24d01ec64482ff16898e572939eb200e8efcdfabcefd790e06421fe0",
-      "competencies": [
-        "react",
-        "typescript",
-        "databases",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        ".NET",
-        "C#",
-        "Angular",
-        "JavaScript",
-        "TypeScript",
-        "HTML5",
-        "CSS3",
-        "SQL Server",
-        "SQL",
-        "Unit Testing",
-        "Object-Oriented Programming",
-        "Object-Oriented Design",
-        "OAuth2 & JWT",
-        "Microservices",
-        "Technical Leadership & Mentorship"
-      ],
-      "named": [
-        "JavaScript",
-        "TypeScript",
-        "C#",
-        "SQL",
-        "HTML / CSS",
-        "Angular",
-        ".NET",
-        "SQL Server",
-        "Object-oriented programming",
-        "Unit testing",
-        "Agile / Scrum"
-      ],
-      "facts": {
-        "yearsMin": 4,
-        "yearsMax": 7,
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000162729145",
-      "title": "QA Automation Tester (Selenium/Playwright)",
-      "level": "Unspecified",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "hybrid",
-      "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000162729145",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "95cb516c3f4698dc2d817b08c429d9b3a4e50caad5021282bcd0915987ca2e74",
-      "competencies": [
-        "java",
-        "python",
-        "typescript",
-        "databases",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "End-to-End Testing",
-        "Java",
-        "C#",
-        "Git",
-        "CI/CD Pipelines",
-        "Python",
-        "JavaScript",
-        "SQL",
-        "Postman",
-        "Jira & Agile",
-        "Jira"
-      ],
-      "named": [
-        "Python",
-        "Java",
-        "JavaScript",
-        "C#",
-        "SQL",
-        "CI/CD",
-        "Git",
-        "Selenium",
-        "Playwright / Cypress",
-        "Test automation",
-        "API testing",
-        "Jira",
-        "Agile / Scrum"
-      ],
-      "facts": {
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000162728999",
-      "title": "SDET",
-      "level": "Unspecified",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "hybrid",
-      "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000162728999",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "48df0e21161b1be540a0802a9ac0de00a6a14d1a4537c68832c055503291c116",
-      "competencies": [
-        "java",
-        "python",
-        "typescript",
-        "databases",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Java",
-        "C#",
-        "Git",
-        "CI/CD Pipelines",
-        "End-to-End Testing",
-        "Python",
-        "JavaScript",
-        "SQL",
-        "Postman",
-        "Jira & Agile",
-        "Jira"
-      ],
-      "named": [
-        "Python",
-        "Java",
-        "JavaScript",
-        "C#",
-        "SQL",
-        "CI/CD",
-        "Git",
-        "Selenium",
-        "Test automation",
-        "API testing",
-        "Jira",
-        "Agile / Scrum"
-      ],
-      "facts": {
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000162728849",
-      "title": "Senior Automation Tester",
-      "level": "Senior",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "hybrid",
-      "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000162728849",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "61af8356afddc09544bc6f305804e8ed6a785a2cd4a8ae7083f7f3c64bdcfd1d",
-      "competencies": [
-        "java",
-        "python",
-        "typescript",
-        "databases",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Java",
-        "C#",
-        "Git",
-        "CI/CD Pipelines",
-        "End-to-End Testing",
-        "Python",
-        "JavaScript",
-        "SQL",
-        "Postman",
-        "Jira & Agile",
-        "Jira"
-      ],
-      "named": [
-        "Python",
-        "Java",
-        "JavaScript",
-        "C#",
-        "SQL",
-        "CI/CD",
-        "Git",
-        "Selenium",
-        "Test automation",
-        "API testing",
-        "Jira",
-        "Agile / Scrum"
-      ],
-      "facts": {
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000162728749",
-      "title": "Senior QA Test Engineer",
-      "level": "Senior",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "hybrid",
-      "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000162728749",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "abcb17a7ec6792681cde00811aaddcf063e7957c0034939cae9613871042adcd",
-      "competencies": [
-        "java",
-        "python",
-        "typescript",
-        "databases",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Java",
-        "C#",
-        "Git",
-        "CI/CD Pipelines",
-        "End-to-End Testing",
-        "Python",
-        "JavaScript",
-        "SQL",
-        "Postman",
-        "Jira & Agile",
-        "Jira"
-      ],
-      "named": [
-        "Python",
-        "Java",
-        "JavaScript",
-        "C#",
-        "SQL",
-        "CI/CD",
-        "Git",
-        "Selenium",
-        "Test automation",
-        "API testing",
-        "Jira",
-        "Agile / Scrum"
-      ],
-      "facts": {
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000162662629",
-      "title": "Senior Software Engineer",
-      "level": "Senior",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "hybrid",
-      "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000162662629",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "bd3b40d1a7e10c9bd900483bd307bb93d8609adfc1f74112b70717fb4d520516",
-      "competencies": [
-        "java",
-        "aws",
-        "databases",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Java",
-        "Object-Oriented Programming",
-        "Object-Oriented Design",
-        "PostgreSQL",
-        "SQL Server",
-        "CI/CD Pipelines",
-        "Git",
-        "Azure",
-        "Jenkins",
-        "SQL",
-        "Root Cause Analysis & Debugging",
-        "Technical Leadership & Mentorship",
-        "Jira & Agile"
-      ],
-      "preferredSkills": [
-        "AWS"
-      ],
-      "named": [
-        "Java",
-        "SQL",
-        "PostgreSQL",
-        "SQL Server",
-        "AWS",
-        "Azure",
-        "Jenkins",
-        "CI/CD",
-        "Git",
-        "Object-oriented programming",
-        "Test automation",
-        "Unit testing",
-        "Agile / Scrum"
-      ],
-      "facts": {
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000162448029",
-      "title": "IT Validation & Automation Engineer",
-      "level": "Senior",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "hybrid",
-      "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000162448029",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "505ad551979efead18891623fc30d20cd0cd8e0314fe8bafadedc496915159f8",
-      "competencies": [
-        "python",
-        "typescript",
-        "aws",
-        "databases",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Continuous Documentation",
-        "Git",
-        "Azure",
-        "Python",
-        "C#",
-        "JavaScript",
-        "CI/CD Pipelines",
-        "SQL",
-        "Jira & Agile"
-      ],
-      "named": [
-        "Python",
-        "JavaScript",
-        "C#",
-        "SQL",
-        "Shell scripting",
-        "Azure",
-        "CI/CD",
-        "Git",
-        "Test automation",
-        "Agile / Scrum"
+        "Linux"
       ],
       "facts": {
         "yearsMin": 5,
-        "yearsMax": 8,
         "employment": "Full-time"
       }
     },
     {
-      "id": "sr-744000162447609",
-      "title": "Validation Process Automation Engineer",
+      "id": "sr-744000162445549",
+      "title": "Validation Automation Engineer",
       "level": "Senior",
       "location": "Bengaluru, KA, India",
       "workplaceType": "hybrid",
       "department": "IT",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000162447609",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "ca85f3c7f0dce3f10c84d72382b174b1cc514341a4d442e71dd6a63dbd1fdbea",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000162445549",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-11-19",
+      "contentHash": "db2765a202a34a29c0fa1d2c1e46d529660cce705f276726094c447efe3ede32",
       "competencies": [
         "python",
         "typescript",
@@ -3610,6 +2327,7 @@
       "department": "IT",
       "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000162445899",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-19",
       "contentHash": "357dbdcef95644ba88ceec59c7e76b6e0153421cbd49ce4fbbc99f146f43869c",
       "competencies": [
         "python",
@@ -3645,6 +2363,1297 @@
       "facts": {
         "yearsMin": 5,
         "yearsMax": 8,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000162447609",
+      "title": "Validation Process Automation Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "IT",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000162447609",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-19",
+      "contentHash": "ca85f3c7f0dce3f10c84d72382b174b1cc514341a4d442e71dd6a63dbd1fdbea",
+      "competencies": [
+        "python",
+        "typescript",
+        "aws",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Continuous Documentation",
+        "Git",
+        "Azure",
+        "Python",
+        "C#",
+        "JavaScript",
+        "CI/CD Pipelines",
+        "SQL",
+        "Jira & Agile"
+      ],
+      "named": [
+        "Python",
+        "JavaScript",
+        "C#",
+        "SQL",
+        "Shell scripting",
+        "Azure",
+        "CI/CD",
+        "Git",
+        "Test automation",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "yearsMax": 8,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000162448029",
+      "title": "IT Validation & Automation Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "IT",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000162448029",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-19",
+      "contentHash": "505ad551979efead18891623fc30d20cd0cd8e0314fe8bafadedc496915159f8",
+      "competencies": [
+        "python",
+        "typescript",
+        "aws",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Continuous Documentation",
+        "Git",
+        "Azure",
+        "Python",
+        "C#",
+        "JavaScript",
+        "CI/CD Pipelines",
+        "SQL",
+        "Jira & Agile"
+      ],
+      "named": [
+        "Python",
+        "JavaScript",
+        "C#",
+        "SQL",
+        "Shell scripting",
+        "Azure",
+        "CI/CD",
+        "Git",
+        "Test automation",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "yearsMax": 8,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000162728849",
+      "title": "Senior Automation Tester",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "IT",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000162728849",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-20",
+      "contentHash": "61af8356afddc09544bc6f305804e8ed6a785a2cd4a8ae7083f7f3c64bdcfd1d",
+      "competencies": [
+        "java",
+        "python",
+        "typescript",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "C#",
+        "Git",
+        "CI/CD Pipelines",
+        "End-to-End Testing",
+        "Python",
+        "JavaScript",
+        "SQL",
+        "Postman",
+        "Jira & Agile",
+        "Jira"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "C#",
+        "SQL",
+        "CI/CD",
+        "Git",
+        "Selenium",
+        "Test automation",
+        "API testing",
+        "Jira",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "yearsMax": 8,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000162728999",
+      "title": "SDET",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "IT",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000162728999",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-20",
+      "contentHash": "48df0e21161b1be540a0802a9ac0de00a6a14d1a4537c68832c055503291c116",
+      "competencies": [
+        "java",
+        "python",
+        "typescript",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "C#",
+        "Git",
+        "CI/CD Pipelines",
+        "End-to-End Testing",
+        "Python",
+        "JavaScript",
+        "SQL",
+        "Postman",
+        "Jira & Agile",
+        "Jira"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "C#",
+        "SQL",
+        "CI/CD",
+        "Git",
+        "Selenium",
+        "Test automation",
+        "API testing",
+        "Jira",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "yearsMax": 8,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000162729145",
+      "title": "QA Automation Tester (Selenium/Playwright)",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "IT",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000162729145",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-20",
+      "contentHash": "95cb516c3f4698dc2d817b08c429d9b3a4e50caad5021282bcd0915987ca2e74",
+      "competencies": [
+        "java",
+        "python",
+        "typescript",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "End-to-End Testing",
+        "Java",
+        "C#",
+        "Git",
+        "CI/CD Pipelines",
+        "Python",
+        "JavaScript",
+        "SQL",
+        "Postman",
+        "Jira & Agile",
+        "Jira"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "JavaScript",
+        "C#",
+        "SQL",
+        "CI/CD",
+        "Git",
+        "Selenium",
+        "Playwright / Cypress",
+        "Test automation",
+        "API testing",
+        "Jira",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "yearsMax": 8,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000163284564",
+      "title": "Senior .Net Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "IT",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000163284564",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-23",
+      "contentHash": "3c6866dc392ea21d7f4e72946a21cdaa012eea7f202edca70697f59219cf7667",
+      "competencies": [
+        "react",
+        "typescript",
+        "databases",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        ".NET",
+        "C#",
+        "Angular",
+        "JavaScript",
+        "TypeScript",
+        "HTML5",
+        "CSS3",
+        "SQL Server",
+        "SQL",
+        "Unit Testing",
+        "Object-Oriented Programming",
+        "Object-Oriented Design",
+        "OAuth2 & JWT",
+        "Microservices",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "JavaScript",
+        "TypeScript",
+        "C#",
+        "SQL",
+        "HTML / CSS",
+        "Angular",
+        ".NET",
+        "SQL Server",
+        "Object-oriented programming",
+        "Unit testing",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "yearsMax": 7,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000163286129",
+      "title": "Senior .Net Fullstack Developer (Angular)",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "IT",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000163286129",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-23",
+      "contentHash": "b7b8abba466759bef7096af6ef6f8bab3c28f020d332925c6ce2c1f318bb7b13",
+      "competencies": [
+        "react",
+        "typescript",
+        "databases",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        ".NET",
+        "Angular",
+        "C#",
+        "JavaScript",
+        "TypeScript",
+        "HTML5",
+        "CSS3",
+        "SQL Server",
+        "SQL",
+        "Unit Testing",
+        "Object-Oriented Programming",
+        "Object-Oriented Design",
+        "OAuth2 & JWT",
+        "Microservices",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "JavaScript",
+        "TypeScript",
+        "C#",
+        "SQL",
+        "HTML / CSS",
+        "Angular",
+        ".NET",
+        "SQL Server",
+        "Object-oriented programming",
+        "Unit testing",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "yearsMax": 7,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000163623519",
+      "title": "L3 Operations Senior Cloud / Compute Engineer",
+      "level": "Senior",
+      "location": "Coimbatore, TN, India",
+      "workplaceType": "unspecified",
+      "department": "IT",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000163623519",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-25",
+      "contentHash": "dc7a0e83910a4e8fa1e6cafe14a047cde71a60c3750e757dc755fe98417dc6b1",
+      "competencies": [
+        "aws",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Azure",
+        "AWS",
+        "Terraform",
+        "Ansible",
+        "High Availability & Fault Tolerance",
+        "CI/CD Pipelines"
+      ],
+      "preferredSkills": [
+        "GCP"
+      ],
+      "named": [
+        "Shell scripting",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Terraform",
+        "Ansible",
+        "CI/CD",
+        "IAM"
+      ],
+      "facts": {
+        "yearsMin": 7,
+        "yearsMax": 10,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000164327349",
+      "title": "IT Infrastructure System Engineer - Storage and Backup",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "department": "IT",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000164327349",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-30",
+      "contentHash": "73d2d5783b0e73c17f8433a1d656039e76d297749ca185f854a5644de575d1d2",
+      "competencies": [
+        "aws",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Azure",
+        "Cloud Architecture",
+        "High Availability & Fault Tolerance",
+        "Networking Protocols",
+        "System Design",
+        "Linux",
+        "Cybersecurity",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Shell scripting",
+        "Azure",
+        "Linux",
+        "Networking",
+        "Security testing"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000164499929",
+      "title": "IT Infrastructure System Engineer - Workspace (Service Desk Engineer – Technical SME)",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "department": "IT",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000164499929",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-01",
+      "contentHash": "b065753a3643171a7226414bb12752883372389ef73eb34c8511eed8e521ff74",
+      "competencies": [
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Security Compliance",
+        "Site Reliability Engineering",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Shell scripting"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000165193666",
+      "title": "Senior DevOps Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "IT",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000165193666",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-04",
+      "contentHash": "5eb56135e527915746fed79a36783b5478cfb699f6e42da61ac50c8c7397376e",
+      "competencies": [
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Azure",
+        "Kubernetes",
+        "Terraform",
+        "Continuous Delivery",
+        "CI/CD Pipelines",
+        "OAuth2 & JWT",
+        "Git",
+        "Docker",
+        "SQL Server",
+        "Root Cause Analysis & Debugging",
+        "Jira & Agile"
+      ],
+      "named": [
+        "SQL",
+        "SQL Server",
+        "Azure",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "CI/CD",
+        "Git",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "yearsMax": 10,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000165900229",
+      "title": "Infrastructure Workspace IT System Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "department": "IT",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000165900229",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-08",
+      "contentHash": "14ad3be9abb430aea820f85bb63a55ab2843316f45b488e10109ba87072728a3",
+      "competencies": [
+        "aws",
+        "swift",
+        "kotlin",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Azure",
+        "iOS Development",
+        "Android Development",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Android",
+        "iOS",
+        "Azure"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000165973357",
+      "title": "Senior Product Sustenance Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "IT",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000165973357",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-08",
+      "contentHash": "b7b447a3b39c1de6552d13de91830082bae5a5f049782b51c6338063984389fd",
+      "competencies": [
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "SQL",
+        "SQL Server",
+        "Unit Testing",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "SQL",
+        "SQL Server",
+        "Networking",
+        "Unit testing"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000167407400",
+      "title": "Senior Data Analyst",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "HR",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000167407400",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-16",
+      "contentHash": "37ec51d52b6e0fa6454cc7ab4e47428c743bd7503018af9548b643bea8cd6fbc",
+      "competencies": [
+        "ml",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Generative AI",
+        "SQL",
+        "Cross-Functional Collaboration"
+      ],
+      "preferredSkills": [
+        "Machine Learning"
+      ],
+      "named": [
+        "SQL",
+        "Power BI",
+        "Excel",
+        "Machine learning",
+        "Generative AI / LLMs"
+      ],
+      "facts": {
+        "yearsMin": 7,
+        "yearsMax": 10,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000167407464",
+      "title": "Senior Digital Solutions Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "HR",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000167407464",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-16",
+      "contentHash": "ef9668e53e4e977c13fc84e83c082a8a73eb722c0f5a984fcad6c82144336cdf",
+      "competencies": [
+        "ml",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Generative AI",
+        "SQL",
+        "Cross-Functional Collaboration"
+      ],
+      "preferredSkills": [
+        "Machine Learning"
+      ],
+      "named": [
+        "SQL",
+        "Power BI",
+        "Excel",
+        "Machine learning",
+        "Generative AI / LLMs"
+      ],
+      "facts": {
+        "yearsMin": 7,
+        "yearsMax": 10,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000167407744",
+      "title": "BI/Data Analyst - Power Platform",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "HR",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000167407744",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-16",
+      "contentHash": "a12e3c0a5b34e7255dc1453bb35c38a0dbfc8b450cab6ad212827a162d36387b",
+      "competencies": [
+        "ml",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Generative AI",
+        "SQL",
+        "Cross-Functional Collaboration"
+      ],
+      "preferredSkills": [
+        "Machine Learning"
+      ],
+      "named": [
+        "SQL",
+        "Power BI",
+        "Excel",
+        "Machine learning",
+        "Generative AI / LLMs"
+      ],
+      "facts": {
+        "yearsMin": 7,
+        "yearsMax": 10,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000168497077",
+      "title": "Infrastructure Windows IT System Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "department": "IT",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000168497077",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-22",
+      "contentHash": "5aad0422e30f41c0a2ee9d120d097823a853fbd2b1a938b816025d68636e3d22",
+      "competencies": [
+        "aws",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Azure",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Shell scripting",
+        "Azure",
+        "IAM"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000168863769",
+      "title": "Infrastructure IT Network Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "remote",
+      "department": "IT",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000168863769",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-24",
+      "contentHash": "daf0cdd1ca4aa4d80681f034adf539f601f16225972bb8ff269eabc291d32b0e",
+      "competencies": [
+        "aws",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Azure",
+        "Networking Protocols",
+        "Load Balancing",
+        "Operating Systems",
+        "Linux",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Azure",
+        "Linux",
+        "Networking",
+        "Operating systems"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000168864230",
+      "title": "Infrastructure IT Database Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "remote",
+      "department": "IT",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000168864230",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-24",
+      "contentHash": "426abc028ddbcaddfc0a01b79e2d8b0c53b24efbcb2c65fb963a6ec463d80a1b",
+      "competencies": [
+        "databases",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "SQL Server",
+        "High Availability & Fault Tolerance",
+        "SQL",
+        "Cybersecurity",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "SQL",
+        "Node.js",
+        "Oracle Database",
+        "SQL Server"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000169104399",
+      "title": "Senior Product Sustenance Engineer (.Net Support, Azure, SQL)",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "IT",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000169104399",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-28",
+      "contentHash": "8ebb9baddf930fa8c730cb698e0458c2a683410ac19988c8c7ec7a6a18194829",
+      "competencies": [
+        "aws",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        ".NET",
+        "Azure",
+        "SQL",
+        "SQL Server",
+        "Terraform",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "SQL",
+        ".NET",
+        "SQL Server",
+        "Azure",
+        "Terraform",
+        "REST APIs"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "degree": "Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000169227491",
+      "title": "Sr. QA Test Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "IT",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000169227491",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-29",
+      "contentHash": "bc5e955697efcaa58fdcadc101bafdc59a2f72da51baea04b02d5d6413131138",
+      "competencies": [
+        "java",
+        "python",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "C#",
+        "Git",
+        "End-to-End Testing",
+        "Python",
+        "SQL",
+        "Postman",
+        "Jira & Agile",
+        "Jira"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "C#",
+        "SQL",
+        "Git",
+        "Selenium",
+        "Test automation",
+        "API testing",
+        "Jira",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "yearsMax": 9,
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000169227784",
+      "title": "Automation Test Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "IT",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000169227784",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-29",
+      "contentHash": "9886f1afb652a0aac0f48ed4956144f4c76ac2cbcb24f1fadb4077e33b656f86",
+      "competencies": [
+        "java",
+        "python",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "C#",
+        "Git",
+        "End-to-End Testing",
+        "Python",
+        "SQL",
+        "Postman",
+        "Jira & Agile",
+        "Jira"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "C#",
+        "SQL",
+        "Git",
+        "Selenium",
+        "Test automation",
+        "API testing",
+        "Jira",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "yearsMax": 9,
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000169228150",
+      "title": "Automation Tester (Selenium/Playwright)",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "IT",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000169228150",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-29",
+      "contentHash": "08a68fe49abd2b0cfe47f2a82aa113da39cd713225b53b517899e095066f0268",
+      "competencies": [
+        "java",
+        "python",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "End-to-End Testing",
+        "Java",
+        "C#",
+        "Git",
+        "Python",
+        "SQL",
+        "Postman",
+        "Jira & Agile",
+        "Jira"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "C#",
+        "SQL",
+        "Git",
+        "Selenium",
+        "Playwright / Cypress",
+        "Test automation",
+        "API testing",
+        "Jira",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "yearsMax": 9,
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000169270839",
+      "title": ".Net Fullstack Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "IT",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000169270839",
+      "firstSeen": "2026-12-30T06:35:16.719Z",
+      "posted": "2026-12-29",
+      "contentHash": "09f62b1bc44f8e25e650d70f1304737a7d218434f96c01f0b5b8348654e5053b",
+      "competencies": [
+        "react",
+        "typescript",
+        "databases",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        ".NET",
+        "C#",
+        "Angular",
+        "JavaScript",
+        "TypeScript",
+        "HTML5",
+        "CSS3",
+        "SQL Server",
+        "SQL",
+        "Unit Testing",
+        "Object-Oriented Programming",
+        "Object-Oriented Design",
+        "OAuth2 & JWT",
+        "Microservices",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "JavaScript",
+        "TypeScript",
+        "C#",
+        "SQL",
+        "HTML / CSS",
+        "Angular",
+        ".NET",
+        "SQL Server",
+        "Object-oriented programming",
+        "Unit testing",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 7,
+        "yearsMax": 10,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000169270939",
+      "title": "Dot Net Fullstack Developer (Angular)",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "IT",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000169270939",
+      "firstSeen": "2026-12-30T06:35:16.719Z",
+      "posted": "2026-12-29",
+      "contentHash": "e6d7edf301b7d956645fdbcfd6fd0b1ecfc5fdb19fee5f35ec7c04cb25e21469",
+      "competencies": [
+        "react",
+        "typescript",
+        "databases",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Angular",
+        ".NET",
+        "C#",
+        "JavaScript",
+        "TypeScript",
+        "HTML5",
+        "CSS3",
+        "SQL Server",
+        "SQL",
+        "Unit Testing",
+        "Object-Oriented Programming",
+        "Object-Oriented Design",
+        "OAuth2 & JWT",
+        "Microservices",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "JavaScript",
+        "TypeScript",
+        "C#",
+        "SQL",
+        "HTML / CSS",
+        "Angular",
+        ".NET",
+        "SQL Server",
+        "Object-oriented programming",
+        "Unit testing",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 7,
+        "yearsMax": 10,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000151075519",
+      "title": "Technical Lead",
+      "level": "Lead",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "department": "IT",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000151075519",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-09-22",
+      "contentHash": "d64eaae94601beaba71c6293d323419e8d0a0b755bbc2b52ae0e28e7bd07dd17",
+      "competencies": [
+        "java",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "System Design",
+        "Object-Oriented Design",
+        "PostgreSQL",
+        "CI/CD Pipelines",
+        "Git",
+        "Azure",
+        "Docker",
+        "Technical Leadership & Mentorship",
+        "Jira & Agile"
+      ],
+      "named": [
+        "Java",
+        "SQL",
+        "PostgreSQL",
+        "Azure",
+        "Docker",
+        "CI/CD",
+        "Git",
+        "System design",
+        "Object-oriented programming",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000151075589",
+      "title": "Technical Lead (Java)",
+      "level": "Lead",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "IT",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000151075589",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-09-22",
+      "contentHash": "ed75bb1502bc98a2c7300b75e69cb988eaaece73cd8a348052919cfaad66f847",
+      "competencies": [
+        "java",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "System Design",
+        "Object-Oriented Design",
+        "PostgreSQL",
+        "CI/CD Pipelines",
+        "Git",
+        "Azure",
+        "Docker",
+        "Technical Leadership & Mentorship",
+        "Jira & Agile"
+      ],
+      "named": [
+        "Java",
+        "SQL",
+        "PostgreSQL",
+        "Azure",
+        "Docker",
+        "CI/CD",
+        "Git",
+        "System design",
+        "Object-oriented programming",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000151075869",
+      "title": "Java Tech Lead",
+      "level": "Lead",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "IT",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000151075869",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-09-22",
+      "contentHash": "82a36a67cdf41a3a8aa1adf071dfa2a366e074d070a8451ce282cbea9abb665b",
+      "competencies": [
+        "java",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "System Design",
+        "Object-Oriented Design",
+        "PostgreSQL",
+        "CI/CD Pipelines",
+        "Git",
+        "Azure",
+        "Docker",
+        "Technical Leadership & Mentorship",
+        "Jira & Agile"
+      ],
+      "named": [
+        "Java",
+        "SQL",
+        "PostgreSQL",
+        "Azure",
+        "Docker",
+        "CI/CD",
+        "Git",
+        "System design",
+        "Object-oriented programming",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000167498851",
+      "title": "DevOps Lead (Azure+Terraform)",
+      "level": "Lead",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "department": "IT",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000167498851",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-16",
+      "contentHash": "251a81169f7000d51defedccca4c95b1cfffd70140c932521d6135d90b1c7f98",
+      "competencies": [
+        "java",
+        "python",
+        "react",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Terraform",
+        "CI/CD Pipelines",
+        "Site Reliability Engineering",
+        "Azure",
+        "Release Management",
+        ".NET",
+        "Docker",
+        "Kubernetes",
+        "Python",
+        "Cloud Architecture",
+        "Angular",
+        "React",
+        "Java",
+        "Spring Boot",
+        "SQL Server"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "SQL",
+        "Shell scripting",
+        "React",
+        "Angular",
+        "Spring Boot",
+        ".NET",
+        "SQL Server",
+        "MongoDB",
+        "Azure",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "CI/CD"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "yearsMax": 14,
         "employment": "Full-time"
       }
     }

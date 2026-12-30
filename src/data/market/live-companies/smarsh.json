@@ -7,7 +7,7 @@
   "sector": "RegTech & Digital Communications Compliance SaaS",
   "headquarters": "Bengaluru, Karnataka",
   "website": "",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 2,
   "status": "verified",
   "confidence": "high",
@@ -22,6 +22,7 @@
       "department": "Divisions",
       "sourceUrl": "https://jobs.lever.co/smarsh/ba32022b-8ea6-4d9d-8a32-7415ce7a4adb",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-10-27",
       "contentHash": "6e5272ceffe68e1f6f98b7028af89b3401211921bad15b5cdf3e8e2aef07f43d",
       "competencies": [
         "java",
@@ -90,6 +91,7 @@
       "department": "Divisions",
       "sourceUrl": "https://jobs.lever.co/smarsh/7853b35d-4c12-4359-a572-acc9f74baea1",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-05-19",
       "contentHash": "30bbd73abf9b96496848837587982f63ef8096273db3ae4cc88f3b250c4ac09a",
       "competencies": [
         "python",

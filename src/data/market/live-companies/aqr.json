@@ -7,7 +7,7 @@
   "sector": "Investment Management",
   "headquarters": "Greenwich, USA",
   "website": "https://www.aqr.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 4,
   "standalone": true,
   "status": "verified",
@@ -22,6 +22,7 @@
       "department": "Engineering",
       "sourceUrl": "https://careers.aqr.com/jobs?gh_jid=8333978&gh_jid=8333978",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-10-29",
       "contentHash": "09d1946ca6bd6bf219b33c15f4d65537a1fae2a48e6030b823e6854986677223",
       "competencies": [
         "java",
@@ -66,6 +67,7 @@
       "department": "Engineering",
       "sourceUrl": "https://careers.aqr.com/jobs?gh_jid=8112238&gh_jid=8112238",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-08-26",
       "contentHash": "3534f4cf1e3979662c156133c7f3b6520464fab584fb461c9a6a8cd25d180212",
       "competencies": [
         "python",
@@ -96,6 +98,7 @@
       "department": "Engineering",
       "sourceUrl": "https://careers.aqr.com/jobs?gh_jid=7493464&gh_jid=7493464",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-04-16",
       "contentHash": "1994c721f4626d96fdd17bc69a597b9741bb1cb29db252cd4b9d90a709deadaf",
       "competencies": [
         "python",
@@ -120,12 +123,13 @@
     {
       "id": "gh-8230054",
       "title": "Engineering - Security Engineer - Associate",
-      "level": "Entry / Fresher",
+      "level": "Senior",
       "location": "Bengaluru",
       "workplaceType": "unspecified",
       "department": "Engineering",
       "sourceUrl": "https://careers.aqr.com/jobs?gh_jid=8230054&gh_jid=8230054",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-10-05",
       "contentHash": "63ae7905748876e051fc7236b2cd2e6c967b19ee6c8204c0785dfc532411ed8a",
       "competencies": [
         "python",
@@ -149,7 +153,9 @@
         "Security testing",
         "SIEM"
       ],
-      "facts": {}
+      "facts": {
+        "yearsMin": 7
+      }
     }
   ]
 }

@@ -7,44 +7,12 @@
   "sector": "Developer Hiring",
   "headquarters": "Mountain View, USA",
   "website": "https://www.hackerrank.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
-  "liveRoleCount": 10,
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
+  "liveRoleCount": 8,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
   "roles": [
-    {
-      "id": "gh-6993983",
-      "title": "Customer Experience Engineering",
-      "level": "Unspecified",
-      "location": "Hybrid in Bangalore, India",
-      "workplaceType": "hybrid",
-      "department": "Go To Market",
-      "sourceUrl": "https://job-boards.greenhouse.io/hackerrank/jobs/6993983",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "e1486cbeab3f7aad73a9d9484b4d97fc2188896b024214db32b4b0999748c7c4",
-      "competencies": [
-        "java",
-        "python",
-        "typescript",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "OAuth2 & JWT",
-        "Python",
-        "JavaScript",
-        "Java",
-        "REST APIs"
-      ],
-      "named": [
-        "Python",
-        "Java",
-        "JavaScript",
-        "REST APIs"
-      ],
-      "facts": {}
-    },
     {
       "id": "gh-8273522",
       "title": "Deep Learning Research Engineer",
@@ -54,6 +22,7 @@
       "department": "Engineering",
       "sourceUrl": "https://job-boards.greenhouse.io/hackerrank/jobs/8273522",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-10-14",
       "contentHash": "b54ad712446ab6b199558dbfeda73e66b844b8578a182aef4e3fa21853abc114",
       "competencies": [
         "ml",
@@ -90,6 +59,7 @@
       "department": "Engineering",
       "sourceUrl": "https://job-boards.greenhouse.io/hackerrank/jobs/7824249",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-04-18",
       "contentHash": "9983669e7a6b2aa7d21296de24850f85f01d52d1b8609ebc8b74a45bfbcfcf26",
       "competencies": [
         "java",
@@ -143,30 +113,6 @@
       }
     },
     {
-      "id": "gh-7461142",
-      "title": "Forward Deployed Engineer",
-      "level": "Unspecified",
-      "location": "Hybrid in Bengaluru, India",
-      "workplaceType": "hybrid",
-      "department": "Go To Market",
-      "sourceUrl": "https://job-boards.greenhouse.io/hackerrank/jobs/7461142",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "3681be0c1f3318ad387c45b9129c94de3d6444849ae7c5248d0634359e765d03",
-      "competencies": [
-        "python",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Ruby",
-        "Python"
-      ],
-      "named": [
-        "Python",
-        "Ruby"
-      ],
-      "facts": {}
-    },
-    {
       "id": "gh-7959595",
       "title": "Lead Data Engineer",
       "level": "Lead",
@@ -175,6 +121,7 @@
       "department": "Engineering",
       "sourceUrl": "https://job-boards.greenhouse.io/hackerrank/jobs/7959595",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-06-08",
       "contentHash": "92674373d538ad5f691eeb44d2e647fd71b17eb64e4e38cc5de05a5859a2515a",
       "competencies": [
         "aws",
@@ -218,7 +165,9 @@
         "Jira",
         "Agile / Scrum"
       ],
-      "facts": {}
+      "facts": {
+        "yearsMin": 8
+      }
     },
     {
       "id": "gh-7959598",
@@ -229,6 +178,7 @@
       "department": "Product",
       "sourceUrl": "https://job-boards.greenhouse.io/hackerrank/jobs/7959598",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-06-03",
       "contentHash": "784e59dfd7da979582b0607556a0e2b6851279f3552953517cc30a14a993a995",
       "competencies": [
         "ml",
@@ -256,6 +206,7 @@
       "department": "Engineering",
       "sourceUrl": "https://job-boards.greenhouse.io/hackerrank/jobs/8358510",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-12",
       "contentHash": "d51fb535cde9f672cad0abf2d515db6b6560fb03dd904435b28b4e10bafdfcc2",
       "competencies": [
         "ml",
@@ -292,6 +243,7 @@
       "department": "Engineering",
       "sourceUrl": "https://job-boards.greenhouse.io/hackerrank/jobs/8276017",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-10-14",
       "contentHash": "b849e37455bfc621ccca9d4b1930df5650375cd5f352da04db3a5f589cf39626",
       "competencies": [
         "python",
@@ -335,6 +287,7 @@
       "department": "Engineering",
       "sourceUrl": "https://job-boards.greenhouse.io/hackerrank/jobs/8245384",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-24",
       "contentHash": "1a8d41769eb9d20ec1bec922bd6f7f71b0b5b7a77b53eee0bda9da2e23a47a01",
       "competencies": [
         "ml",
@@ -361,6 +314,7 @@
       "department": "Engineering",
       "sourceUrl": "https://job-boards.greenhouse.io/hackerrank/jobs/8155938",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-09-01",
       "contentHash": "b42ce054745bb3d134edd35b01aacd450b80a702b9b0813d912124dd37b1bc99",
       "competencies": [
         "typescript",

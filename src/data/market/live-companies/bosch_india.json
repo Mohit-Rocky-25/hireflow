@@ -7,42 +7,934 @@
   "sector": "Automotive Software / IoT",
   "headquarters": "Bangalore",
   "website": "",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
-  "liveRoleCount": 32,
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
+  "liveRoleCount": 80,
+  "boardRoleCount": 207,
   "status": "verified",
   "confidence": "high",
   "roles": [
     {
-      "id": "sr-744000168704849",
-      "title": "IN_RBIC_Senior Engineer_VM/QMC2-ChkP",
-      "level": "Unspecified",
-      "location": "Pune, MH, India",
+      "id": "sr-744000145443839",
+      "title": "Model-Based Design (MBD) Engineer_ECT",
+      "level": "Entry / Fresher",
+      "location": "hosur road bangalore, India",
       "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000168704849",
-      "firstSeen": "2026-12-24T06:10:43.788Z",
-      "contentHash": "0cf67f814b5331e6e1e5f2a4049ad805d807af67cae399edcf5353867421d22b",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000145443839",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-08-25",
+      "contentHash": "e1e7a2bb10cb5fd058cb3c316a50f26c546c908e2496faefb385f3326ff6a320",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Object-Oriented Programming",
+        "C",
+        "Python",
+        "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "Python",
+        "Embedded C / firmware",
+        "Object-oriented programming"
+      ],
+      "facts": {
+        "yearsMin": 1,
+        "yearsMax": 5,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000147162938",
+      "title": "Product Stability Test Engineer",
+      "level": "Entry / Fresher",
+      "location": "telangana, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000147162938",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-09-03",
+      "contentHash": "5d977bc5ef92b8c42ae1e6bd4e9ef63b516e359f81e883c99db997270a618bf0",
+      "competencies": [
+        "python",
+        "kotlin",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Android Development",
+        "Jira"
+      ],
+      "named": [
+        "Python",
+        "Android",
+        "Test automation",
+        "Jira"
+      ],
+      "facts": {
+        "yearsMin": 1,
+        "yearsMax": 3,
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000161763598",
+      "title": "STIBO STEP Jr Developer",
+      "level": "Entry / Fresher",
+      "location": "bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000161763598",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-11-16",
+      "contentHash": "49a9676f4c532bd76a41f39c38dc72e0b6569a011584090ac721e01c5d257549",
+      "competencies": [
+        "java",
+        "typescript",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "JavaScript",
+        "System Design",
+        "Integration Testing",
+        "Java",
+        "REST APIs",
+        "Linux",
+        "Git",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Java",
+        "JavaScript",
+        "ETL / data pipelines",
+        "Git",
+        "Linux",
+        "REST APIs",
+        "Test automation",
+        "Unit testing",
+        "SAP",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 5,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000166875770",
+      "title": "IN_RBIC_Senior Engineer_FLM_ChkP/MFO2.1",
+      "level": "Entry / Fresher",
+      "location": "Kurli, MH, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000166875770",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-12-14",
+      "contentHash": "524372c297709d45418395854d1e50279b44c12f2646486ec7a101954ccc4170",
       "competencies": [
         "systemdesign",
         "dsa"
       ],
       "requiredSkills": [
-        "Root Cause Analysis & Debugging"
+        "Cross-Functional Collaboration"
       ],
       "named": [
-        "Excel"
+        "SAP"
       ],
       "facts": {
+        "yearsMin": 1,
+        "degree": "Bachelor’s degree",
         "employment": "Full-time"
       }
     },
     {
-      "id": "sr-744000168678530",
-      "title": "Software Engineer_Full_Stack",
+      "id": "sr-744000138994758",
+      "title": "Full stack (Angular & C#)",
+      "level": "Mid-Level",
+      "location": "hosur road bangalore, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000138994758",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-07-22",
+      "contentHash": "3a9984515da40ae180f0453b18dd31e320a7d276e01b1fd8014ea10d23af2442",
+      "competencies": [
+        "java",
+        "react",
+        "typescript",
+        "aws",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Angular",
+        "C#",
+        "System Design",
+        ".NET",
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Asynchronous Programming",
+        "DBMS",
+        "SQL Server",
+        "Git",
+        "Technical Leadership & Mentorship"
+      ],
+      "preferredSkills": [
+        "Java",
+        "CI/CD Pipelines",
+        "Jenkins",
+        "Azure",
+        "Jira & Agile"
+      ],
+      "named": [
+        "Java",
+        "JavaScript",
+        "C#",
+        "SQL",
+        "HTML / CSS",
+        "Angular",
+        ".NET",
+        "SQL Server",
+        "Azure",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "REST APIs",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 9,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000139912519",
+      "title": "Research Engineer – Neuro-Symbolic AI (Knowledge Graphs) & Multimodal Assistant Systems",
+      "level": "Mid-Level",
+      "location": "bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000139912519",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-07-27",
+      "contentHash": "6262b0bc535ae0c09f9a63531da9fe3d02a9c6a8be571cc9b19b80a81e3a9b4f",
+      "competencies": [
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Deep Learning",
+        "ETL Pipelines",
+        "Natural Language Processing",
+        "PyTorch",
+        "Algorithms",
+        "Neo4j",
+        "Generative AI",
+        "MLOps"
+      ],
+      "named": [
+        "ETL / data pipelines",
+        "Machine learning",
+        "Deep learning",
+        "Generative AI / LLMs",
+        "NLP",
+        "PyTorch",
+        "Data structures and algorithms"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "degree": "Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000141407568",
+      "title": "Data Scientist",
+      "level": "Mid-Level",
+      "location": "bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000141407568",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-08-04",
+      "contentHash": "94dee2852d907a87370d8561adcfbcf6930cbc8babb7b40282a92fc5796bb566",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "ml",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Algorithms",
+        "Feature Engineering",
+        "Python",
+        "Deep Learning",
+        "Flask",
+        "Django",
+        "Azure",
+        "AWS",
+        "Docker",
+        "CI/CD Pipelines"
+      ],
+      "named": [
+        "Python",
+        "Django / Flask / FastAPI",
+        "Power BI",
+        "Machine learning",
+        "Statistics",
+        "AWS",
+        "Azure",
+        "Docker",
+        "CI/CD",
+        "Data structures and algorithms"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 6,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000146789028",
+      "title": "Apriso MES Engineer",
+      "level": "Mid-Level",
+      "location": "bangalore, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000146789028",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-09-01",
+      "contentHash": "c51aad68f3ec662f30925fe5db21b4d697136293caca8b0aaaa5dd6227673f5b",
+      "competencies": [
+        "typescript",
+        "aws",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "SQL",
+        "Unit Testing",
+        "Integration Testing",
+        "Git",
+        "SQL Server",
+        "C#",
+        ".NET",
+        "JavaScript",
+        "HTML5",
+        "CSS3",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Azure",
+        "Jenkins",
+        "Jira & Agile"
+      ],
+      "named": [
+        "JavaScript",
+        "C#",
+        "SQL",
+        "HTML / CSS",
+        ".NET",
+        "SQL Server",
+        "Azure",
+        "Jenkins",
+        "Git",
+        "Unit testing",
+        "SAP",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 8,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000155664350",
+      "title": "Embedded_C_Linux_ECT2",
       "level": "Mid-Level",
       "location": "coimbatore, India",
       "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000168678530",
-      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000155664350",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-10-15",
+      "contentHash": "a00134e008dad6df6d14886bb8f50120b35ae2427cb1b3d66615f1bd0d30f10e",
+      "competencies": [
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "C",
+        "Linux",
+        "Data Encryption & SSL/TLS",
+        "Networking Protocols",
+        "Algorithms",
+        "Shell Scripting",
+        "Cybersecurity",
+        "CI/CD Pipelines",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "C",
+        "Shell scripting",
+        "Embedded C / firmware",
+        "CI/CD",
+        "Linux",
+        "Data structures and algorithms",
+        "Networking"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 6,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000155700095",
+      "title": "Research Engineer – Generative AI and Computer Vision",
+      "level": "Mid-Level",
+      "location": "bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000155700095",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-10-15",
+      "contentHash": "c0de7581d2588312c08f8053fe6a31d7a60f602faa4165cc9b9b81886e5e97ce",
+      "competencies": [
+        "python",
+        "kubernetes",
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Generative AI",
+        "Computer Vision",
+        "Deep Learning",
+        "Statistical Analysis & A/B Testing",
+        "MLOps",
+        "Machine Learning",
+        "ETL Pipelines",
+        "Python",
+        "PyTorch",
+        "Pandas",
+        "Scikit-Learn",
+        "Git",
+        "Cross-Functional Collaboration",
+        "Technical Leadership & Mentorship"
+      ],
+      "preferredSkills": [
+        "Docker",
+        "Kubernetes"
+      ],
+      "named": [
+        "Python",
+        "ETL / data pipelines",
+        "Machine learning",
+        "Deep learning",
+        "Generative AI / LLMs",
+        "Computer vision",
+        "PyTorch",
+        "pandas / NumPy",
+        "Kubernetes",
+        "Docker"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "degree": "Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000159074300",
+      "title": "Calibration Engineer - Vehicle calibration",
+      "level": "Mid-Level",
+      "location": "pune, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000159074300",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-11-02",
+      "contentHash": "630cafd5f180498a1bbf05b3b477bb7db8ef2cee0eb72bbb62f04b87d00c3c3c",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Algorithms",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Data structures and algorithms"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "yearsMax": 6,
+        "degree": "Master’s degree",
+        "employment": "Part-time"
+      }
+    },
+    {
+      "id": "sr-744000159545819",
+      "title": "Embedded_Devops_ECT",
+      "level": "Mid-Level",
+      "location": "hosur road bangalore, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000159545819",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-11-04",
+      "contentHash": "508a6f970064c66542ce92ce178ea14a044fd054d22accce1addc496662e595f",
+      "competencies": [
+        "python",
+        "kubernetes",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "CI/CD Pipelines",
+        "Jenkins",
+        "Code Review & Quality Standards",
+        "Python",
+        "GitHub Actions",
+        "Git",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Docker",
+        "Release Management",
+        "Jira & Agile"
+      ],
+      "named": [
+        "Python",
+        "Docker",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 6,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000160126673",
+      "title": "Embedded_C++ Developer_EBH",
+      "level": "Mid-Level",
+      "location": "hosur road bangalore, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000160126673",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-11-06",
+      "contentHash": "592ff0729823e14e824d99a302bdcd73a87954566a584a71cc31968705465afa",
+      "competencies": [
+        "python",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "C++",
+        "Linux",
+        "Object-Oriented Programming",
+        "Object-Oriented Design",
+        "Unit Testing",
+        "Code Review & Quality Standards",
+        "Webpack & Vite",
+        "Git",
+        "CI/CD Pipelines",
+        "Jenkins",
+        "Python"
+      ],
+      "named": [
+        "Python",
+        "C++",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "Linux",
+        "Object-oriented programming",
+        "Unit testing",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "yearsMax": 8,
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000160600719",
+      "title": "Full Stack Developer",
+      "level": "Mid-Level",
+      "location": "bangalore, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000160600719",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-11-09",
+      "contentHash": "c852c0037a98ebbcac2936d5b630140e8b4ae518a2bc2d3ed656838f7a359029",
+      "competencies": [
+        "java",
+        "react",
+        "typescript",
+        "aws",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "CI/CD Pipelines",
+        "Java",
+        "Spring Boot",
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "TypeScript",
+        "Angular",
+        "Azure",
+        "SQL",
+        "MongoDB",
+        "Unit Testing",
+        "Jenkins",
+        "Git"
+      ],
+      "named": [
+        "Java",
+        "JavaScript",
+        "TypeScript",
+        "SQL",
+        "HTML / CSS",
+        "Angular",
+        "Spring Boot",
+        "MongoDB",
+        "Azure",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "Test automation",
+        "Unit testing",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 6,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000160677639",
+      "title": "Embedded_Linux_ECT",
+      "level": "Mid-Level",
+      "location": "coimbatore, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000160677639",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-11-09",
+      "contentHash": "010d5536f2d26253cd25450fe00d9b5f8a6ed8d8324d731e9864bcccaff3d823",
+      "competencies": [
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Linux",
+        "C",
+        "Linux Kernel & Systems Programming",
+        "Git",
+        "CI/CD Pipelines",
+        "Jira",
+        "Jira & Agile"
+      ],
+      "named": [
+        "C++",
+        "C",
+        "CI/CD",
+        "Git",
+        "Linux",
+        "Jira"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "yearsMax": 8,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000162238119",
+      "title": "QA Engineer / Tester – ServiceNow Platform",
+      "level": "Mid-Level",
+      "location": "bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000162238119",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-11-18",
+      "contentHash": "2796cfb555891a9c0070b66e1e60c50448545139579e85932d6a943c504d3fcf",
+      "competencies": [
+        "typescript",
+        "aws",
+        "ml",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Web Accessibility",
+        "CI/CD Pipelines",
+        "End-to-End Testing",
+        "Postman",
+        "Integration Testing",
+        "JavaScript",
+        "Azure",
+        "Jira"
+      ],
+      "preferredSkills": [
+        "Generative AI",
+        "Performance & Load Testing"
+      ],
+      "named": [
+        "JavaScript",
+        "Generative AI / LLMs",
+        "Azure",
+        "CI/CD",
+        "Git",
+        "Selenium",
+        "Playwright / Cypress",
+        "Test automation",
+        "API testing",
+        "ServiceNow",
+        "Jira",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 5,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000163805069",
+      "title": "Microsoft Fabric Platform Administrator",
+      "level": "Mid-Level",
+      "location": "bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000163805069",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-11-26",
+      "contentHash": "128c7afb5295860a6890eb56583add4698978b9caf6b29d775ec15af6fe45f45",
+      "competencies": [
+        "aws",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Azure",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Power BI",
+        "Azure"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 8,
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000163823439",
+      "title": "AI and Automation Specialist in Logistics",
+      "level": "Mid-Level",
+      "location": "bangalore, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000163823439",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-11-26",
+      "contentHash": "484c26c61b7f2ea4b0a190f606b47b805ffb44a0c548c29d77d51841da8e77cc",
+      "competencies": [
+        "python",
+        "ml",
+        "databases",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Generative AI",
+        "Computer Vision",
+        "Algorithms",
+        "Python",
+        "ETL Pipelines",
+        "Cybersecurity",
+        "SQL"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "ETL / data pipelines",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Computer vision",
+        "Data structures and algorithms",
+        "SAP"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "yearsMax": 5,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000164960269",
+      "title": "AI Data Engineer - BPM products (Celonis, Signavio, Soroco)",
+      "level": "Mid-Level",
+      "location": "bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000164960269",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-12-03",
+      "contentHash": "9eea139111c8a42049718afdbfce2adb29174a49469a87946fff791c47361c70",
+      "competencies": [
+        "java",
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "Python",
+        "Jira & Agile"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000164985698",
+      "title": "Developer : C++/ADAS",
+      "level": "Mid-Level",
+      "location": "bangalore, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000164985698",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-12-03",
+      "contentHash": "a711a325d612e2d07c93c9a1835ca558bbaa307394e0e381b19d3cdebfad6e3f",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "C++",
+        "Python",
+        "Data Structures",
+        "Unit Testing",
+        "Object-Oriented Design",
+        "Computer Science Fundamentals",
+        "Jira"
+      ],
+      "named": [
+        "Python",
+        "C++",
+        "Git",
+        "Data structures and algorithms",
+        "Unit testing",
+        "Jira"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 7,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000164987158",
+      "title": "ADAS Function Developer",
+      "level": "Mid-Level",
+      "location": "bangalore, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000164987158",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-12-03",
+      "contentHash": "686af63645124ad1d8b9cc2e18571a2788faddfb6921c78eb1df6a80e6c63832",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Python",
+        "C++",
+        "Data Structures",
+        "Unit Testing",
+        "Object-Oriented Design",
+        "Computer Science Fundamentals",
+        "Jira"
+      ],
+      "named": [
+        "Python",
+        "C++",
+        "Git",
+        "Data structures and algorithms",
+        "Unit testing",
+        "Jira",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 5,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000165377483",
+      "title": "Hardware Design Engineer",
+      "level": "Mid-Level",
+      "location": "bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000165377483",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-12-05",
+      "contentHash": "aa4e68835f012ed471bc1e019bfca4a2d28ba3db53e0de355f811c88aeea381a",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "System Design"
+      ],
+      "named": [
+        "System design"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "yearsMax": 6,
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000166910799",
+      "title": "Software Engineer_Full_Stack",
+      "level": "Mid-Level",
+      "location": "bangalore, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000166910799",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-12-14",
       "contentHash": "9e2e8c1daf50e0c0a2a70e465b6bf60b45b0c129ee4876bdac67649d0f2c7c76",
       "competencies": [
         "java",
@@ -87,39 +979,38 @@
       }
     },
     {
-      "id": "sr-744000168498503",
-      "title": "Senior EMC Design Engineer - COB",
-      "level": "Senior",
-      "location": "coimbatore, India",
+      "id": "sr-744000166913364",
+      "title": "Network Engineer",
+      "level": "Mid-Level",
+      "location": "bangalore, India",
       "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000168498503",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "88cbfc9cfdbf512176a9c1ed8a609ec07bcab3e105cd83e3338c703ebce83cd7",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000166913364",
+      "firstSeen": "2026-12-30T06:35:16.719Z",
+      "posted": "2026-12-14",
+      "contentHash": "fb3611e468727183776c56560f51837b4f9e510ef889f48d28cf6fc6d20af244",
       "competencies": [
-        "concurrency",
-        "systemdesign"
+        "systemdesign",
+        "dsa"
       ],
       "requiredSkills": [
-        "Distributed Systems",
-        "System Design"
+        "Root Cause Analysis & Debugging"
       ],
-      "named": [
-        "System design"
-      ],
+      "named": [],
       "facts": {
-        "degree": "Bachelor’s degree",
+        "yearsMin": 2,
         "employment": "Full-time"
       }
     },
     {
-      "id": "sr-744000168461099",
+      "id": "sr-744000166936350",
       "title": "MES Application Engineer-ECF2",
-      "level": "Unspecified",
+      "level": "Mid-Level",
       "location": "bengaluru, India",
       "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000168461099",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000166936350",
       "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "086ecf8f03d802eb94d49d6f0842d6ea0364b622d77b76dc155bdf492770fa30",
+      "posted": "2026-12-14",
+      "contentHash": "2c2045a1b5dbac7205731535e8078ab1e2f31495ad80aa2e564f8b67c80bf3d8",
       "competencies": [
         "databases",
         "systemdesign"
@@ -137,471 +1028,286 @@
         "SQL Server"
       ],
       "facts": {
+        "yearsMin": 2,
+        "yearsMax": 6,
         "degree": "Bachelor’s degree",
         "employment": "Full-time"
       }
     },
     {
-      "id": "sr-744000168448311",
-      "title": "eAxle System engineer_Performance",
-      "level": "Senior",
+      "id": "sr-744000168704849",
+      "title": "IN_RBIC_Senior Engineer_VM/QMC2-ChkP",
+      "level": "Mid-Level",
+      "location": "Pune, MH, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000168704849",
+      "firstSeen": "2026-12-24T06:10:43.788Z",
+      "posted": "2026-12-23",
+      "contentHash": "0cf67f814b5331e6e1e5f2a4049ad805d807af67cae399edcf5353867421d22b",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Excel"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "yearsMax": 5,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000145185264",
+      "title": "MES Application Engineer",
+      "level": "Unspecified",
       "location": "Bengaluru, Karnataka, India",
       "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000168448311",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "100c461a16377b10967e5afa48fd7e0373c5ac9166fa778b754fca5a287f7ed1",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000145185264",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-08-24",
+      "contentHash": "98a5922af594deefd2cdc321f51b44126cf587b6fc6709706cd3589557ae3648",
       "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "System Design",
-        "Performance & Load Testing"
-      ],
-      "named": [
-        "System design"
-      ],
-      "facts": {
-        "yearsMin": 10,
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000168222449",
-      "title": "AWS DevOps Support for BHC APAC - HC",
-      "level": "Unspecified",
-      "location": "coimbatore, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000168222449",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "8341b1a7a252739752e769d2d0d9ffc6c2270afa6e503ed2fa85df85adcfd598",
-      "competencies": [
-        "python",
-        "aws",
-        "kubernetes",
-        "databases",
-        "devops",
+        "security",
         "systemdesign"
       ],
       "requiredSkills": [
-        "AWS",
-        "CI/CD Pipelines",
-        "Docker",
-        "Kubernetes",
-        "Git",
-        "Jenkins",
-        "GitHub Actions",
-        "Terraform",
-        "Continuous Delivery",
-        "Helm",
-        "Elasticsearch",
-        "Scalable Logging & Monitoring",
-        "Prometheus",
-        "Grafana",
-        "Shell Scripting"
+        "C#",
+        "Cybersecurity",
+        "Cross-Functional Collaboration"
       ],
       "named": [
-        "Python",
-        "Shell scripting",
-        "Elasticsearch",
-        "AWS",
-        "Kubernetes",
-        "Docker",
-        "Terraform",
-        "Jenkins",
-        "CI/CD",
-        "Git",
-        "Linux",
-        "Prometheus",
-        "Grafana",
-        "Datadog",
-        "Networking",
-        "IAM"
+        "C#",
+        "Oracle Database"
       ],
       "facts": {
-        "degree": "Bachelor’s degree",
         "employment": "Full-time"
       }
     },
     {
-      "id": "sr-744000168044698",
-      "title": "Senior Thermal Simulation Engineer",
-      "level": "Senior",
-      "location": "bangalore, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000168044698",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "81360d2c0e492308340d6da7d88bfa1508988e5215f97962e37769c4328de875",
-      "competencies": [
-        "python",
-        "systemdesign"
-      ],
-      "requiredSkills": [],
-      "preferredSkills": [
-        "Python"
-      ],
-      "named": [
-        "Python"
-      ],
-      "facts": {
-        "yearsMin": 5,
-        "degree": "Bachelor’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000167864638",
-      "title": "Senior Technical lead for microcontroller/SoC hardware application development",
-      "level": "Lead",
-      "location": "bengaluru, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000167864638",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "b01a837a26146cbb64bef13643b383ce30bfe1c9ae53423e71f5e45606ff1f7f",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "C"
-      ],
-      "named": [
-        "C"
-      ],
-      "facts": {
-        "degree": "Master’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000167807859",
-      "title": "ServiceNow Developer – IT Operations Management (ITOM)",
+      "id": "sr-744000146144792",
+      "title": "IN_RBIC_PLC & Industry automation engineer",
       "level": "Unspecified",
-      "location": "bengaluru, India",
+      "location": "Kurli, MH, India",
       "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000167807859",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "e742bcf7959b9aaffdc726bea78de74965c14890fe0bf52310a049d92a7ba0c8",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000146144792",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-08-28",
+      "contentHash": "c159337099286ad62bb9a7c5f8bd0979318c2c4b82a8371ef99c1269db93f8a2",
       "competencies": [
-        "python",
-        "typescript",
         "ml",
+        "security",
         "systemdesign"
       ],
       "requiredSkills": [
-        "JavaScript",
-        "Enterprise Integration Patterns",
-        "Root Cause Analysis & Debugging"
-      ],
-      "preferredSkills": [
-        "Generative AI",
-        "REST APIs",
         "Git",
-        "Python"
+        "Machine Learning",
+        "Cybersecurity"
       ],
       "named": [
-        "Python",
-        "JavaScript",
-        "Shell scripting",
-        "Generative AI / LLMs",
-        "Git",
-        "REST APIs",
-        "ServiceNow"
+        "Machine learning"
       ],
       "facts": {
-        "degree": "Master’s degree",
+        "degree": "Bachelor’s degree",
         "employment": "Full-time"
       }
     },
     {
-      "id": "sr-744000167807799",
-      "title": "ServiceNow Developer – Hardware Asset Management (HAM)",
+      "id": "sr-744000154399049",
+      "title": "Research Engineer:  AI/ML enhanced control engineering",
       "level": "Unspecified",
       "location": "bengaluru, India",
       "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000167807799",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "3a6a1354daa7d712d824a79a73c9c07aa32c8fa05098088e83e8871f66007919",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000154399049",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-10-08",
+      "contentHash": "507667619d25549c7a56658126ec003906950d93dabc543a1fa749eb4567e51c",
       "competencies": [
         "python",
-        "typescript",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "REST APIs",
-        "JavaScript",
-        "Enterprise Integration Patterns",
-        "Git",
-        "Root Cause Analysis & Debugging"
-      ],
-      "preferredSkills": [
-        "Python",
-        "CI/CD Pipelines"
-      ],
-      "named": [
-        "Python",
-        "JavaScript",
-        "Shell scripting",
-        "CI/CD",
-        "Git",
-        "REST APIs",
-        "Test automation",
-        "ServiceNow"
-      ],
-      "facts": {
-        "degree": "Master’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000167626210",
-      "title": "SAP System Landscape & RISE Transformation Architect",
-      "level": "Staff",
-      "location": "hosur road bangalore, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000167626210",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "201a6534959c2190416d03df4f9c28de1ccb1c8768674c0f3713a0b12f4a209b",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "System Design",
-        "Release Management",
-        "Cross-Functional Collaboration"
-      ],
-      "named": [
-        "SAP"
-      ],
-      "facts": {
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000167611390",
-      "title": "Senior Data Analyst / Business Analyst (Power BI & Power Platform) for LEADS Activities",
-      "level": "Senior",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000167611390",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "126c3b3b6b32d41d1d6e78bd28bf7fdd1a89703c483428abf28dbc541e4df963",
-      "competencies": [
-        "python",
-        "aws",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "SQL",
-        "Data Warehousing",
-        "ETL Pipelines",
-        "Cross-Functional Collaboration"
-      ],
-      "preferredSkills": [
-        "Azure",
-        "Python"
-      ],
-      "named": [
-        "Python",
-        "R",
-        "SQL",
-        "ETL / data pipelines",
-        "Power BI",
-        "Azure",
-        "Agile / Scrum"
-      ],
-      "facts": {
-        "yearsMin": 8,
-        "yearsMax": 10,
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000167604590",
-      "title": "Senior EMC Design Engineer",
-      "level": "Senior",
-      "location": "bangalore, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000167604590",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "463b2bc62b4a609023ee45b1c16bc00b8a4cf0f754954ceb609bd98c48e4627b",
-      "competencies": [
+        "ml",
         "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
+        "Machine Learning",
         "Distributed Systems",
-        "System Design"
+        "Deep Learning",
+        "Python"
+      ],
+      "preferredSkills": [
+        "C++"
       ],
       "named": [
-        "System design"
+        "Python",
+        "C++",
+        "C",
+        "Machine learning",
+        "Deep learning",
+        "Distributed systems"
       ],
       "facts": {
-        "degree": "Bachelor’s degree",
+        "degree": "Master’s degree",
         "employment": "Full-time"
       }
     },
     {
-      "id": "sr-744000167360549",
-      "title": "iOS Developer_EPT",
-      "level": "Senior",
-      "location": "bangalore, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000167360549",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "426e0601c84998d969e9a653b1f9c06005212c7cff360dbc73d3b26dbd2c541a",
-      "competencies": [
-        "aws",
-        "devops",
-        "security",
-        "swift",
-        "kotlin",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "iOS Development",
-        "Android Development",
-        "Swift",
-        "Object-Oriented Design",
-        "Web Accessibility",
-        "CI/CD Pipelines",
-        "Azure",
-        "Jenkins",
-        "Web Security & OWASP",
-        "Clean Architecture"
-      ],
-      "named": [
-        "Swift",
-        "Android",
-        "iOS",
-        "Azure",
-        "Jenkins",
-        "CI/CD",
-        "Git",
-        "REST APIs",
-        "Security testing"
-      ],
-      "facts": {
-        "yearsMin": 6,
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000167360509",
-      "title": "Android Mobile App Developer_EPT",
+      "id": "sr-744000154604338",
+      "title": "Security Function developer",
       "level": "Unspecified",
-      "location": "bangalore, India",
+      "location": "bengaluru, India",
       "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000167360509",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "9f775dee02029ecb8ee280f25b2f14f25fd393eb87d2c33d86bbefde3f1a3a36",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000154604338",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-10-09",
+      "contentHash": "54d05673bad39c8b6ec5a3c7820d2d0865eb44659231ab1bf302d6f18fee38fe",
       "competencies": [
-        "java",
-        "devops",
-        "security",
-        "kotlin",
+        "python",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Android Development",
-        "Java",
-        "Kotlin",
-        "Web Accessibility",
-        "Unit Testing",
-        "Performance & Load Testing",
-        "Object-Oriented Design",
+        "C",
         "Git",
-        "CI/CD Pipelines",
-        "Web Security & OWASP",
-        "Clean Architecture"
+        "Python"
       ],
       "named": [
-        "Java",
-        "Kotlin",
-        "Android",
-        "CI/CD",
-        "Git",
-        "REST APIs",
-        "Security testing",
-        "Agile / Scrum"
+        "Python",
+        "C",
+        "Embedded C / firmware",
+        "Git"
       ],
       "facts": {
-        "degree": "Bachelor’s or Master’s degree",
         "employment": "Full-time"
       }
     },
     {
-      "id": "sr-744000167360469",
-      "title": "Senior Mobile APP (IOS/AOS) Developer_ECT2",
-      "level": "Senior",
+      "id": "sr-744000154935968",
+      "title": "Embedded_Project_System_Architect",
+      "level": "Unspecified",
       "location": "coimbatore, India",
       "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000167360469",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "5b0085e6a714c43fb2dfb32e077e039500da566b0ffc5d43cc47b98a4908ea0e",
-      "competencies": [
-        "java",
-        "devops",
-        "swift",
-        "kotlin",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "iOS Development",
-        "Swift",
-        "Java",
-        "Kotlin",
-        "Object-Oriented Programming",
-        "Object-Oriented Design",
-        "CI/CD Pipelines",
-        "Figma",
-        "Technical Leadership & Mentorship"
-      ],
-      "named": [
-        "Java",
-        "Kotlin",
-        "Swift",
-        "iOS",
-        "CI/CD",
-        "REST APIs",
-        "Object-oriented programming",
-        "Figma"
-      ],
-      "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000167201704",
-      "title": "Senior Expert/ Senior Developer",
-      "level": "Senior",
-      "location": "bangalore, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000167201704",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "1da12ce4f3a80c34e80206e6c6446483e4fda5e239de778a226bc96a30fd5d5e",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000154935968",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-10-12",
+      "contentHash": "9ed6fde6c4413ce124a4d3ee036f462a232882003b04b297e0551a2f081b1ed9",
       "competencies": [
         "systemdesign",
         "dsa"
       ],
       "requiredSkills": [
-        "Object-Oriented Programming"
+        "System Design"
       ],
       "named": [
-        "Object-oriented programming",
-        "SAP",
+        "Embedded C / firmware",
+        "System design",
         "Agile / Scrum"
       ],
       "facts": {
-        "yearsMin": 8,
-        "yearsMax": 10,
-        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000161028378",
+      "title": "2026/02: HW Developer for Electronic Control Unit",
+      "level": "Unspecified",
+      "location": "bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000161028378",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-11-11",
+      "contentHash": "1e46050a6bcf9db18905a017bc3e04cc8e9ef1c4d1071c93381114d63956939a",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000162443126",
+      "title": "VM Brakes -  Algorithm Software Developer [ Indian OEM]",
+      "level": "Unspecified",
+      "location": "coimbatore, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000162443126",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-11-19",
+      "contentHash": "3af33bbd3b1fea237acd2e12c08069b41d8e27b53f7e87358e23cd17960d593f",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Algorithms",
+        "C++",
+        "Computer Science Fundamentals"
+      ],
+      "named": [
+        "C++",
+        "C",
+        "Data structures and algorithms"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000162676810",
+      "title": "IN_RBIC_Sr.Engineer_ for measurement of NPD Parts.",
+      "level": "Unspecified",
+      "location": "Pune, Maharashtra, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000162676810",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-11-20",
+      "contentHash": "1c0afdcd4ae25a3f06043a5af566e3dc8b4fcbb572d55e003a68f6054fd3f7bc",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Linux Kernel & Systems Programming"
+      ],
+      "named": [
+        "Excel",
+        "SAP"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000163407029",
+      "title": "Expert - Embedded Programming",
+      "level": "Unspecified",
+      "location": "coimbatore, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000163407029",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-11-24",
+      "contentHash": "2118397f7378e9bb4ff1bed6f1d42446c7afbec30d0e5975dd7e088c45b3c5b6",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "C",
+        "C++"
+      ],
+      "named": [
+        "C++",
+        "C",
+        "Operating systems"
+      ],
+      "facts": {
         "employment": "Full-time"
       }
     },
@@ -613,6 +1319,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000167187116",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-15",
       "contentHash": "bff7f9b88f2fb4c087ccf5eaccc98b0ab03765925b1738e09b7da6d474005722",
       "competencies": [
         "systemdesign",
@@ -637,66 +1344,55 @@
       }
     },
     {
-      "id": "sr-744000167185446",
-      "title": "EAD2-JD004 Senior Drive Software Engineer",
+      "id": "sr-744000115362206",
+      "title": "Senior Power Systems Engineer",
       "level": "Senior",
-      "location": "bangalore, India",
+      "location": "bengaluru, India",
       "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000167185446",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "c5b10f9622f0238ff8f558370b43d637e09564b8edebf01417a4f3ec440809ee",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000115362206",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-03-18",
+      "contentHash": "b077f532d7bbf84ee2c7ad366aed2fe440990d30d0f39d4a1bc1568d3e5996cd",
       "competencies": [
-        "devops",
-        "security",
-        "systemdesign"
+        "systemdesign",
+        "dsa"
       ],
       "requiredSkills": [
-        "C",
-        "Cybersecurity",
-        "CI/CD Pipelines"
+        "System Design",
+        "Jira"
       ],
       "named": [
-        "C",
-        "Embedded C / firmware",
-        "CI/CD",
-        "Test automation"
+        "System design",
+        "Jira"
       ],
       "facts": {
-        "yearsMin": 11,
+        "yearsMin": 5,
+        "yearsMax": 9,
         "employment": "Full-time"
       }
     },
     {
-      "id": "sr-744000167124319",
-      "title": "Full Stack Developer _DC_.NET + Angular_7 to 8 yrs",
-      "level": "Unspecified",
-      "location": "hosur road bangalore, India",
+      "id": "sr-744000129713448",
+      "title": "Senior Engineer - BESS-BMS",
+      "level": "Senior",
+      "location": "bengaluru, India",
       "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000167124319",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "96075b61e9cb40850baa583404caf60caf6aaf68c6d87938d4d86b9c96ba1436",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000129713448",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-06-02",
+      "contentHash": "0c61ac55ce58e87746540f0fa964f7c31bd824b01b512a631dc722fdf9e54cdb",
       "competencies": [
-        "react",
-        "typescript",
+        "python",
         "devops",
         "systemdesign"
       ],
       "requiredSkills": [
-        ".NET",
-        "Angular",
-        "TypeScript",
         "CI/CD Pipelines",
-        "End-to-End Testing",
-        "Technical Leadership & Mentorship"
+        "Python"
       ],
       "named": [
-        "Angular",
-        ".NET",
-        "Generative AI / LLMs",
-        "CI/CD",
-        "Git",
-        "REST APIs",
-        "Playwright / Cypress"
+        "Python",
+        "CI/CD"
       ],
       "facts": {
         "degree": "Bachelor’s degree",
@@ -704,30 +1400,1796 @@
       }
     },
     {
-      "id": "sr-744000167117062",
-      "title": "Full-Stack Automation Developer:",
+      "id": "sr-744000138990420",
+      "title": "Product Owner for Cloud Platform Development",
+      "level": "Senior",
+      "location": "bangalore, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000138990420",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-07-22",
+      "contentHash": "3ba13660cd28c4d75e4babcce9996bc4b02bcf6d62d914ac8020d593f4357e8c",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Azure",
+        "Python",
+        "Flask",
+        "Django",
+        "CI/CD Pipelines",
+        "GitHub Actions",
+        "SQL",
+        "Microservices",
+        "Docker",
+        "Kubernetes",
+        "Git",
+        "Release Management"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Django / Flask / FastAPI",
+        "Azure",
+        "Kubernetes",
+        "Docker",
+        "CI/CD",
+        "Git",
+        "Microservices"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000139487969",
+      "title": "“Teamcenter solution and implementation engineer\"",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000139487969",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-07-24",
+      "contentHash": "c459e3a936241e3939aa65de783b66d5950af4ae9d6770a443dd3381132b1929",
+      "competencies": [
+        "java",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Microservices",
+        ".NET",
+        "Java",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Java",
+        "C#",
+        ".NET"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "yearsMax": 10,
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000139911419",
+      "title": "IN_Bosch Rexroth India_Field Service Engineer / Executive_Bangalore",
+      "level": "Senior",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000139911419",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-07-27",
+      "contentHash": "51f3bad070b2a7ef75d0abe8f2cdbf1067e21eb82951ab606f27ac647829951f",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [],
+      "facts": {
+        "yearsMin": 5,
+        "yearsMax": 6,
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000143436818",
+      "title": "Microsoft Application Developer (C#)",
+      "level": "Senior",
+      "location": "hosur road bangalore, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000143436818",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-08-14",
+      "contentHash": "c0c22b5b74ce3f00f44676dab6c9f124484d77cbadfbf127d45f39713f3603ce",
+      "competencies": [
+        "java",
+        "typescript",
+        "aws",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "C#",
+        "System Design",
+        "Java",
+        ".NET",
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Asynchronous Programming",
+        "DBMS",
+        "SQL Server",
+        "Git",
+        "CI/CD Pipelines",
+        "Jenkins",
+        "Azure",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Java",
+        "JavaScript",
+        "C#",
+        "SQL",
+        "HTML / CSS",
+        ".NET",
+        "SQL Server",
+        "Azure",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "REST APIs",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "yearsMax": 9,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000143513618",
+      "title": "Embedded_Linux_Developer_JCIH_ECT",
+      "level": "Senior",
+      "location": "coimbatore, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000143513618",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-08-14",
+      "contentHash": "017a94ea4a5a98a424ced2b746d96f641845fafe7fd73cfe927a16c83953cdbf",
+      "competencies": [
+        "ml",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Linux",
+        "C++",
+        "Machine Learning",
+        "Generative AI",
+        "CI/CD Pipelines",
+        "DevSecOps",
+        "Distributed Systems",
+        "Networking Protocols",
+        "Cybersecurity"
+      ],
+      "named": [
+        "C++",
+        "C",
+        "Embedded C / firmware",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "CI/CD",
+        "Linux",
+        "Distributed systems",
+        "Networking",
+        "Test automation"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "yearsMax": 10,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000143513848",
+      "title": "Embedded_Software_Architect(Gateway)_ECT",
+      "level": "Senior",
+      "location": "coimbatore, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000143513848",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-08-14",
+      "contentHash": "e8685dffc6dc5ac80ea31f7a317cb5ef31157a8a2cb3ee36867a6cda84cd8937",
+      "competencies": [
+        "ml",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "C++",
+        "Machine Learning",
+        "Generative AI",
+        "CI/CD Pipelines",
+        "Linux",
+        "Cybersecurity",
+        "Linux Kernel & Systems Programming",
+        "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "C++",
+        "C",
+        "Embedded C / firmware",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "CI/CD",
+        "Linux",
+        "System design"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "yearsMax": 15,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000143523328",
+      "title": "Embedded_Software_Architect(Cntrl)_ECT",
+      "level": "Senior",
+      "location": "hosur road bangalore, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000143523328",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-08-14",
+      "contentHash": "78b1bb1b0ad00b8dc4c42301830492153104269d707e6acd06e7dfac9a8f9392",
+      "competencies": [
+        "ml",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "C++",
+        "Machine Learning",
+        "Generative AI",
+        "CI/CD Pipelines",
+        "Cybersecurity",
+        "Cross-Functional Collaboration"
+      ],
+      "preferredSkills": [
+        "Linux"
+      ],
+      "named": [
+        "C++",
+        "C",
+        "Embedded C / firmware",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "CI/CD",
+        "Linux",
+        "System design"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "yearsMax": 15,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000146525468",
+      "title": "Software System Designer for ESC control unit of Pneumatic Braking",
+      "level": "Senior",
+      "location": "coimbatore, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000146525468",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-08-31",
+      "contentHash": "db8c97f3f48f9b9edd51d813603c4fea690cdd9562842fe2182035d5c53f0580",
+      "competencies": [
+        "ml",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Algorithms",
+        "Machine Learning",
+        "C",
+        "Cybersecurity"
+      ],
+      "named": [
+        "Machine learning",
+        "Data structures and algorithms"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "yearsMax": 8,
+        "degree": "Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000149509658",
+      "title": "Control Software Test Engineer - Python",
+      "level": "Senior",
+      "location": "bangalore, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000149509658",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-09-15",
+      "contentHash": "927a6f6235974445b935745dde6b2e5a18b7763b6284192e427d760a6581a8e2",
+      "competencies": [
+        "python",
+        "kubernetes",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "Algorithms",
+        "C++",
+        "CI/CD Pipelines",
+        "Linux",
+        "Docker",
+        "Jira & Agile",
+        "Jira"
+      ],
+      "preferredSkills": [
+        "End-to-End Testing",
+        "System Design",
+        "Ansible"
+      ],
+      "named": [
+        "Python",
+        "C++",
+        "Docker",
+        "Ansible",
+        "CI/CD",
+        "Git",
+        "Linux",
+        "Data structures and algorithms",
+        "Playwright / Cypress",
+        "Test automation",
+        "Unit testing",
+        "Jira",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "yearsMax": 10,
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000152327948",
+      "title": "C# & C++ developer",
+      "level": "Senior",
+      "location": "hosur road bangalore, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000152327948",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-09-29",
+      "contentHash": "64a20d7c22cd4d8d1097ab61318d7eedae6e4e12df9bd3f6ec3b76e11015af6c",
+      "competencies": [
+        "python",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "C#",
+        "C++",
+        "CI/CD Pipelines",
+        "Python",
+        "Shell Scripting",
+        "Object-Oriented Design"
+      ],
+      "named": [
+        "Python",
+        "C++",
+        "C#",
+        "Shell scripting",
+        "CI/CD"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "yearsMax": 12,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000153835798",
+      "title": "Sr. Controls Software Engineer - MBD",
+      "level": "Senior",
+      "location": "bangalore, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000153835798",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-10-06",
+      "contentHash": "5c64b7f32699e2d50ac13e2d73240d0fe2e9bf9548fd822690324934a99ea229",
+      "competencies": [
+        "python",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Algorithms",
+        "Code Review & Quality Standards",
+        "Python",
+        "C++"
+      ],
+      "preferredSkills": [
+        "CI/CD Pipelines",
+        "Git"
+      ],
+      "named": [
+        "Python",
+        "C++",
+        "C",
+        "CI/CD",
+        "Git",
+        "Data structures and algorithms",
+        "Test automation"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "yearsMax": 10,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000154170834",
+      "title": "Java Full Stack with Java & Angular",
+      "level": "Senior",
+      "location": "hosur road bangalore, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000154170834",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-10-07",
+      "contentHash": "3afeac670f79274276ab68ab7c226acbbf6756cfc3269054f144c2bd5484877f",
+      "competencies": [
+        "java",
+        "react",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "Angular",
+        "Docker",
+        "Kubernetes",
+        "Jenkins",
+        "Spring Boot",
+        "DBMS",
+        "SQL Server",
+        "Unit Testing",
+        "Jest",
+        "Cloud Architecture",
+        "Azure",
+        "AWS"
+      ],
+      "named": [
+        "Java",
+        "SQL",
+        "Angular",
+        "Spring Boot",
+        "SQL Server",
+        "AWS",
+        "Azure",
+        "Kubernetes",
+        "Docker",
+        "Jenkins",
+        "Object-oriented programming",
+        "Test automation",
+        "Unit testing"
+      ],
+      "facts": {
+        "yearsMin": 7,
+        "yearsMax": 10,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000154173617",
+      "title": "Full Stack with C# & Angular",
+      "level": "Senior",
+      "location": "hosur road bangalore, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000154173617",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-10-07",
+      "contentHash": "d0a1f808bf9d299a5ad5631dc344157e8cc01452713b6d383bd330794a7a77a2",
+      "competencies": [
+        "react",
+        "typescript",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "C#",
+        "Angular",
+        "System Design",
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Asynchronous Programming",
+        "DBMS",
+        "SQL Server",
+        "MySQL",
+        "Git",
+        "State Management",
+        "Technical Leadership & Mentorship",
+        "Jira & Agile"
+      ],
+      "named": [
+        "JavaScript",
+        "C#",
+        "SQL",
+        "HTML / CSS",
+        "Angular",
+        ".NET",
+        "MySQL",
+        "SQL Server",
+        "Git",
+        "REST APIs",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 7,
+        "yearsMax": 10,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000154820678",
+      "title": "Sr. Embedded SW developer ORC2-EDC3",
+      "level": "Senior",
+      "location": "bangalore, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000154820678",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-10-10",
+      "contentHash": "4173500cbcb9c339af96308c37cf8fd3d8eca96705fe75c2e0bfa36f1b430574",
+      "competencies": [
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Linux Kernel & Systems Programming",
+        "C",
+        "Operating Systems"
+      ],
+      "preferredSkills": [
+        "C++",
+        "Git",
+        "CI/CD Pipelines"
+      ],
+      "named": [
+        "C++",
+        "C",
+        "Embedded C / firmware",
+        "CI/CD",
+        "Git",
+        "Operating systems",
+        "Test automation"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "yearsMax": 12,
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000154885728",
+      "title": "Senior Hardware Design Engineer – Braking Systems",
+      "level": "Senior",
+      "location": "coimbatore, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000154885728",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-10-11",
+      "contentHash": "64fa13d9592c22a5d2c9f69dee36c8ec772ae866aff1827e199baf7a148585a7",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [],
+      "facts": {
+        "yearsMin": 7,
+        "yearsMax": 10,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000154886288",
+      "title": "Senior Software Developer – .NET / Full-Stack Applications - Braking Systems applications",
+      "level": "Senior",
+      "location": "coimbatore, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000154886288",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-10-11",
+      "contentHash": "9a24edb58481ce6d374753a57ac3dfca73526ac20c0742732fe48e462a9a2141",
+      "competencies": [
+        "typescript",
+        "ml",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        ".NET",
+        "SQL",
+        "C#",
+        "REST APIs",
+        "SQL Server",
+        "HTML5",
+        "JavaScript",
+        "CI/CD Pipelines",
+        "End-to-End Testing",
+        "Git",
+        "Generative AI"
+      ],
+      "named": [
+        "JavaScript",
+        "C#",
+        "SQL",
+        "HTML / CSS",
+        ".NET",
+        "SQL Server",
+        "Generative AI / LLMs",
+        "CI/CD",
+        "Git",
+        "REST APIs",
+        "Selenium",
+        "Test automation"
+      ],
+      "facts": {
+        "yearsMin": 7,
+        "yearsMax": 10,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000155664645",
+      "title": "Sr. Engineer AUTOSAR BSW developer RC5x - EDC3",
+      "level": "Senior",
+      "location": "bangalore, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000155664645",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-10-15",
+      "contentHash": "7f875ff5f5dcdd918971afb799c62ecb1f71cd069926d962c3b1c8b87fba4e83",
+      "competencies": [
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Linux Kernel & Systems Programming",
+        "Networking Protocols",
+        "Cybersecurity",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Networking"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "yearsMax": 10,
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000155706184",
+      "title": "Senior Python Developer_EDC3",
+      "level": "Senior",
+      "location": "bangalore, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000155706184",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-10-15",
+      "contentHash": "fa4416a24e0026ac5051fc0d109bc290933e15b0a7ff314acc8adaeeb6c67a3e",
+      "competencies": [
+        "python",
+        "react",
+        "typescript",
+        "ml",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "Object-Oriented Design",
+        "Integration Testing",
+        "CI/CD Pipelines",
+        "Git",
+        "Jenkins",
+        "Object-Oriented Programming",
+        "Angular",
+        "Generative AI",
+        "TypeScript",
+        "Technical Leadership & Mentorship",
+        "Jira & Agile"
+      ],
+      "named": [
+        "Python",
+        "TypeScript",
+        "Angular",
+        "Generative AI / LLMs",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "Object-oriented programming",
+        "Test automation",
+        "Unit testing",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000155761408",
+      "title": "Full Stack with C# & Angular, Pune",
+      "level": "Senior",
+      "location": "hosur road bangalore, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000155761408",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-10-15",
+      "contentHash": "699e3c7fa0495b9a59c19be17973f8b47b55f506220258e6b720dc29084f29e0",
+      "competencies": [
+        "react",
+        "typescript",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "C#",
+        "Angular",
+        "System Design",
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Asynchronous Programming",
+        "DBMS",
+        "SQL Server",
+        "MySQL",
+        "Git",
+        "State Management",
+        "Technical Leadership & Mentorship",
+        "Jira & Agile"
+      ],
+      "named": [
+        "JavaScript",
+        "C#",
+        "SQL",
+        "HTML / CSS",
+        "Angular",
+        ".NET",
+        "MySQL",
+        "SQL Server",
+        "Git",
+        "REST APIs",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 7,
+        "yearsMax": 10,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000155761606",
+      "title": "Java Full Stack with Java & Angular, Pune",
+      "level": "Senior",
+      "location": "hosur road bangalore, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000155761606",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-10-15",
+      "contentHash": "d04ad3c7a833926503c9db2e98424745f2d2e8a2fe733f5aa897a6bc639be00a",
+      "competencies": [
+        "java",
+        "react",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "Angular",
+        "Docker",
+        "Kubernetes",
+        "Jenkins",
+        "Spring Boot",
+        "DBMS",
+        "SQL Server",
+        "Unit Testing",
+        "Jest",
+        "Cloud Architecture",
+        "Azure",
+        "AWS"
+      ],
+      "named": [
+        "Java",
+        "SQL",
+        "Angular",
+        "Spring Boot",
+        "SQL Server",
+        "AWS",
+        "Azure",
+        "Kubernetes",
+        "Docker",
+        "Jenkins",
+        "Object-oriented programming",
+        "Test automation",
+        "Unit testing"
+      ],
+      "facts": {
+        "yearsMin": 7,
+        "yearsMax": 10,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000155824479",
+      "title": "Senior Data Scientist – AI, Data Engineering & Intelligent Automation",
+      "level": "Senior",
+      "location": "bangalore, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000155824479",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-10-15",
+      "contentHash": "93caf46469678245ca96c550353afccdb7686f4437a781c4c2ce0023bc4842c4",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Apache Spark",
+        "Azure",
+        "SQL",
+        "Data Lake Architecture",
+        "Airflow",
+        "Data Governance & Quality",
+        "ETL Pipelines",
+        "Generative AI",
+        "AWS",
+        "GCP",
+        "Docker",
+        "Machine Learning",
+        "Feature Engineering",
+        "Python",
+        "REST APIs"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Spark",
+        "Airflow",
+        "Databricks",
+        "ETL / data pipelines",
+        "Tableau",
+        "Power BI",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Statistics",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "CI/CD",
+        "Git",
+        "REST APIs"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000155946889",
+      "title": "Software for HW Evaluation_Embedded_Engg_BSH",
+      "level": "Senior",
+      "location": "hosur road bangalore, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000155946889",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-10-16",
+      "contentHash": "87b3525f22dd5afb220c1a38f0da26d7227fcea6b1d94d7f1cc50a726856ca1e",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Linux",
+        "Performance & Load Testing",
+        "C"
+      ],
+      "named": [
+        "Embedded C / firmware",
+        "Linux"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "yearsMax": 10,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000157961739",
+      "title": "AI Strategy and Adoption Consultant",
+      "level": "Senior",
+      "location": "bangalore, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000157961739",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-10-27",
+      "contentHash": "7f256571df6ced2130efafa0d07d82faf4ac8af506db572d98292c0753f047a5",
+      "competencies": [
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Statistical Analysis & A/B Testing",
+        "Generative AI",
+        "System Design",
+        "Machine Learning",
+        "MLOps"
+      ],
+      "named": [
+        "Machine learning",
+        "Generative AI / LLMs"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "yearsMax": 12,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000158270298",
+      "title": "Senior Controls Software Engineer - MBD",
+      "level": "Senior",
+      "location": "bangalore, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000158270298",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-10-28",
+      "contentHash": "3041f6d64dc40edc9adc49edf918c4c814e57692185868e9051ab6c3f86ea55f",
+      "competencies": [
+        "python",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Algorithms",
+        "Python",
+        "C++"
+      ],
+      "preferredSkills": [
+        "CI/CD Pipelines",
+        "Git"
+      ],
+      "named": [
+        "Python",
+        "C++",
+        "C",
+        "CI/CD",
+        "Git",
+        "Data structures and algorithms",
+        "Test automation"
+      ],
+      "facts": {
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000158478268",
+      "title": "Security Test Engineer",
+      "level": "Senior",
+      "location": "bangalore, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000158478268",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-10-29",
+      "contentHash": "1125629329dfcb065e6e46ce45d80fa3da3280971947d382d729e48617108785",
+      "competencies": [
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity"
+      ],
+      "named": [],
+      "facts": {
+        "yearsMin": 6,
+        "yearsMax": 8,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000158499259",
+      "title": "Software Development Engineer",
+      "level": "Senior",
+      "location": "bangalore, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000158499259",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-10-29",
+      "contentHash": "a22ecc625afcf1edb70bd35ad5ca50fc45dd0f51d8a333994a1c7f7832bded36",
+      "competencies": [
+        "aws",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Azure",
+        "C#",
+        ".NET",
+        "REST APIs",
+        "SQL",
+        "CI/CD Pipelines",
+        "Jira & Agile"
+      ],
+      "named": [
+        "C#",
+        "SQL",
+        "Shell scripting",
+        ".NET",
+        "Azure",
+        "CI/CD",
+        "REST APIs",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000158593709",
+      "title": "2026_MS_EMT1_VM_Senior VS Code Extension Developer (TypeScript | DevOps | CI/CD | Kubernetes)",
+      "level": "Senior",
+      "location": "bangalore, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000158593709",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-10-29",
+      "contentHash": "2015e13f3c9e92001e87c4ca15332687009ab6225edaf68bac03878d92c3525f",
+      "competencies": [
+        "nodejs",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "TypeScript",
+        "CI/CD Pipelines",
+        "Kubernetes",
+        "Docker",
+        ".NET",
+        "JavaScript",
+        "Node.js",
+        "REST APIs",
+        "System Design",
+        "Unit Testing",
+        "Integration Testing",
+        "Git",
+        "GitHub Actions",
+        "Azure",
+        "Jenkins"
+      ],
+      "preferredSkills": [
+        "C#",
+        "AWS",
+        "Root Cause Analysis & Debugging",
+        "Jira & Agile"
+      ],
+      "named": [
+        "JavaScript",
+        "TypeScript",
+        "C#",
+        "Shell scripting",
+        "Node.js",
+        ".NET",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Kubernetes",
+        "Docker",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "Linux",
+        "REST APIs",
+        "Microservices",
+        "Unit testing",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "yearsMax": 8,
+        "degree": "Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000159114818",
+      "title": "Senior Hardware Module Developer – Braking Systems",
+      "level": "Senior",
+      "location": "coimbatore, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000159114818",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-11-02",
+      "contentHash": "60c0ca0063ba1851dac3c03c4a6b74b09f59c930ce293c1dea104a0d5f7969e8",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [],
+      "facts": {
+        "yearsMin": 7,
+        "yearsMax": 10,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000159550250",
+      "title": "Linux kernel developer_BSH",
+      "level": "Senior",
+      "location": "hosur road bangalore, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000159550250",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-11-04",
+      "contentHash": "21c1e29f1a5e39839eaeab1f05080d3fbd6798865e30c1f4055e25acc4288774",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Linux",
+        "C",
+        "Shell Scripting",
+        "Git",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "C",
+        "Shell scripting",
+        "Git",
+        "Linux"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "yearsMax": 8,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000159551134",
+      "title": "Embedded Linux BSP Development_EPS1",
+      "level": "Senior",
+      "location": "hosur road bangalore, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000159551134",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-11-04",
+      "contentHash": "c7462e0e0d42fccad15a2d10833f752d8ffbca5878337a440aa31f986ec42545",
+      "competencies": [
+        "kubernetes",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Linux",
+        "C++",
+        "Docker",
+        "Kubernetes",
+        "Cybersecurity"
+      ],
+      "named": [
+        "C++",
+        "C",
+        "Embedded C / firmware",
+        "Kubernetes",
+        "Docker",
+        "Linux"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "yearsMax": 15,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000160532589",
+      "title": "Operations Specialist - SAP Integration, Event Mesh & AI",
+      "level": "Senior",
+      "location": "bangalore, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000160532589",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-11-09",
+      "contentHash": "bc5256da6a5cfc491a84475a1ffdfae1933fd0d8c2c7e79ec77c2d4c02f4bdcb",
+      "competencies": [
+        "java",
+        "ml",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "High Availability & Fault Tolerance",
+        "REST APIs",
+        "API Gateway",
+        "Git",
+        "Machine Learning",
+        "Generative AI",
+        "OAuth2 & JWT",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "Java",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Git",
+        "SAP"
+      ],
+      "facts": {
+        "yearsMin": 7,
+        "yearsMax": 10,
+        "degree": "Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000160532669",
+      "title": "Public Cloud Migration/Build Specialist",
+      "level": "Senior",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000160532669",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-11-09",
+      "contentHash": "552e976059e14f1ea0c6c0bb7f5cd8868aad635eb7890e3c9a8085c753206dae",
+      "competencies": [
+        "python",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Azure",
+        "AWS",
+        "System Design",
+        "ETL Pipelines",
+        "Microservices",
+        "Kubernetes",
+        "EKS",
+        "Continuous Delivery",
+        "CI/CD Pipelines",
+        "Release Management",
+        "Terraform",
+        "Helm",
+        "Python",
+        "TypeScript",
+        "Cloud Architecture"
+      ],
+      "named": [
+        "Python",
+        "TypeScript",
+        "ETL / data pipelines",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "CI/CD",
+        "Linux",
+        "Microservices",
+        "Distributed systems",
+        "System design",
+        "Operating systems"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "yearsMax": 10,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000160603558",
+      "title": "Typhoon HIL Testing Engineer",
+      "level": "Senior",
+      "location": "bangalore, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000160603558",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-11-09",
+      "contentHash": "5848715194f19cca946849d076061976a6a96b38322aa7e6b15fe8e2740800a9",
+      "competencies": [
+        "python",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Integration Testing",
+        "Algorithms",
+        "Python",
+        "Networking Protocols"
+      ],
+      "preferredSkills": [
+        "CI/CD Pipelines"
+      ],
+      "named": [
+        "Python",
+        "Embedded C / firmware",
+        "CI/CD",
+        "Data structures and algorithms",
+        "Networking",
+        "Test automation"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "yearsMax": 8,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000160793069",
+      "title": "DevOps/MLOps Specialist",
       "level": "Senior",
       "location": "bengaluru, India",
       "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000167117062",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "ae094f75a86d52df3f3d63d325c993b01eea3dab5b602bcfc6d1a6c1cef72220",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000160793069",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-11-10",
+      "contentHash": "cd44b45e50b21be04cbbc3eff1a88aaf1075e9f39446c4ff1a05432d6dccdb93",
+      "competencies": [
+        "aws",
+        "kubernetes",
+        "ml",
+        "devops",
+        "security",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Generative AI",
+        "System Design",
+        "CI/CD Pipelines",
+        "ETL Pipelines",
+        "MLOps",
+        "Airflow",
+        "Git",
+        "AWS",
+        "GCP",
+        "Azure",
+        "Docker",
+        "Kubernetes",
+        "Jenkins",
+        "GitLab CI"
+      ],
+      "named": [
+        "Kafka",
+        "Airflow",
+        "ETL / data pipelines",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "PyTorch",
+        "TensorFlow",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "Ansible",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "Prometheus",
+        "Grafana",
+        "Distributed systems"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000160793478",
+      "title": "Sr.Data Engineer",
+      "level": "Senior",
+      "location": "bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000160793478",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-11-10",
+      "contentHash": "bd80fb1434ecac0bf39ff7a1e31278d1a9da993b2b21002e12d626a2f1d14a08",
+      "competencies": [
+        "python",
+        "aws",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Azure",
+        "Data Lake Architecture",
+        "Data Warehousing",
+        "SQL",
+        "Python"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Databricks",
+        "ETL / data pipelines",
+        "Power BI",
+        "Azure"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "yearsMax": 6,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000160852888",
+      "title": "Embedded_IoT_Architect_ECT",
+      "level": "Senior",
+      "location": "coimbatore, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000160852888",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-11-10",
+      "contentHash": "ff1d81283abd4a77392cf1da2a6857efb51beba465a6b3c2d43d1ca3bdedd983",
+      "competencies": [
+        "aws",
+        "ml",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "ETL Pipelines",
+        "AWS",
+        "Azure",
+        "Machine Learning",
+        "Generative AI",
+        "CI/CD Pipelines",
+        "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "Embedded C / firmware",
+        "ETL / data pipelines",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "CI/CD"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "yearsMax": 15,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000161066448",
+      "title": "Gen AI Specialist",
+      "level": "Senior",
+      "location": "bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000161066448",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-11-11",
+      "contentHash": "a271b7bcfe1f71d93d4f251a4d94eafee2e4910b0cf31be1374367a884b56833",
+      "competencies": [
+        "python",
+        "aws",
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Generative AI",
+        "Algorithms",
+        "Natural Language Processing",
+        "LlamaIndex",
+        "LangChain",
+        "MLOps",
+        "Python",
+        "TensorFlow",
+        "PyTorch",
+        "Azure",
+        "Vector Search & Embeddings",
+        "GCP",
+        "AWS"
+      ],
+      "preferredSkills": [
+        "Flask",
+        "FastAPI",
+        "Postman",
+        "Computer Science Fundamentals"
+      ],
+      "named": [
+        "Python",
+        "Django / Flask / FastAPI",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "NLP",
+        "PyTorch",
+        "TensorFlow",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Data structures and algorithms",
+        "API testing"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "yearsMax": 8,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000161220364",
+      "title": "HMI Developer - EPS1",
+      "level": "Senior",
+      "location": "bangalore, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000161220364",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-11-12",
+      "contentHash": "2bea213a5e159f8bb2ad1bc596a78a34d33afd988a2927290d6eccd492f76ad9",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "C++",
+        "System Design",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "C++"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "yearsMax": 12,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000161679689",
+      "title": "GenAI/Agentic AI specialists",
+      "level": "Senior",
+      "location": "bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000161679689",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-11-15",
+      "contentHash": "a80dedd4a910abfb68072b0588cc890c9a6ee12fffff6615e76cafe414cc4188",
+      "competencies": [
+        "python",
+        "aws",
+        "ml",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Generative AI",
+        "LangChain",
+        "Natural Language Processing",
+        "Azure",
+        "Distributed Systems",
+        "Vector Search & Embeddings",
+        "Deep Learning",
+        "Python",
+        "TensorFlow",
+        "PyTorch",
+        "Machine Learning",
+        "Algorithms",
+        "LlamaIndex",
+        "GCP",
+        "AWS"
+      ],
+      "named": [
+        "Python",
+        "R",
+        "Machine learning",
+        "Deep learning",
+        "Generative AI / LLMs",
+        "NLP",
+        "PyTorch",
+        "TensorFlow",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Data structures and algorithms"
+      ],
+      "facts": {
+        "yearsMin": 7,
+        "yearsMax": 11,
+        "degree": "Master’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000161763178",
+      "title": "STIBO STEP Senior Developer",
+      "level": "Senior",
+      "location": "bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000161763178",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-11-16",
+      "contentHash": "df4d1cc9a79130cd3253fb23d1318913c52f7f85f3e1b1cf53fde81164818333",
+      "competencies": [
+        "java",
+        "typescript",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "JavaScript",
+        "System Design",
+        "Integration Testing",
+        "Java",
+        "REST APIs",
+        "Linux",
+        "Git",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Java",
+        "JavaScript",
+        "ETL / data pipelines",
+        "Git",
+        "Linux",
+        "REST APIs",
+        "Test automation",
+        "Unit testing",
+        "SAP",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "yearsMax": 8,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000161786424",
+      "title": "Senior Embedded C++ AUTOSAR Adaptive Engineer",
+      "level": "Senior",
+      "location": "bangalore, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000161786424",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-11-16",
+      "contentHash": "030c23e10713fdbbf4be177c63feaa9596b87b33a1d2af6337c9dd0d722ad463",
+      "competencies": [
+        "kubernetes",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "C++",
+        "Microservices",
+        "Object-Oriented Design",
+        "Object-Oriented Programming",
+        "Linux",
+        "Networking Protocols",
+        "Docker",
+        "gRPC"
+      ],
+      "named": [
+        "C++",
+        "Linux",
+        "gRPC",
+        "Object-oriented programming",
+        "Networking"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "yearsMax": 10,
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000162034820",
+      "title": "ServiceNow Automation Developer",
+      "level": "Senior",
+      "location": "bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000162034820",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-11-17",
+      "contentHash": "4e969a86ad69a06e52dca33f83a59796002108d3f6e41b833a4c7ad1aa82ac8f",
       "competencies": [
         "java",
         "python",
         "nodejs",
         "react",
         "typescript",
-        "aws",
         "kubernetes",
         "ml",
         "devops",
         "systemdesign"
       ],
       "requiredSkills": [
-        "HTML5",
-        "CSS3",
+        "REST APIs",
         "JavaScript",
+        "TypeScript",
         "Angular",
         "React",
         "Java",
@@ -739,15 +3201,11 @@
         "CI/CD Pipelines",
         "Git",
         "Ansible",
-        "TypeScript"
+        "HTML5"
       ],
       "preferredSkills": [
         "Docker",
-        "Kubernetes",
-        "Spring Boot",
-        "AWS",
-        "Azure",
-        "Jenkins"
+        "Kubernetes"
       ],
       "named": [
         "Python",
@@ -759,16 +3217,13 @@
         "React",
         "Angular",
         "Node.js",
-        "Spring Boot",
         "Generative AI / LLMs",
-        "AWS",
-        "Azure",
         "Kubernetes",
         "Docker",
         "Ansible",
-        "Jenkins",
         "CI/CD",
         "Git",
+        "REST APIs",
         "Test automation",
         "ServiceNow",
         "Agile / Scrum"
@@ -777,380 +3232,6 @@
         "yearsMin": 7,
         "yearsMax": 12,
         "degree": "Master’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000167114330",
-      "title": "Emb_C++_Linux_ Developer_EBH",
-      "level": "Unspecified",
-      "location": "hosur road bangalore, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000167114330",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "c5f036668b3c050fcbc6993b03174ab60d31ccf3574d63b23a5240206c377a51",
-      "competencies": [
-        "python",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "C++",
-        "Linux",
-        "Object-Oriented Design",
-        "Linux Kernel & Systems Programming",
-        "Shell Scripting",
-        "Code Review & Quality Standards",
-        "CI/CD Pipelines",
-        "Unit Testing",
-        "Webpack & Vite",
-        "Git",
-        "Jenkins",
-        "Python"
-      ],
-      "named": [
-        "Python",
-        "C++",
-        "Shell scripting",
-        "Jenkins",
-        "CI/CD",
-        "Git",
-        "Linux",
-        "Object-oriented programming",
-        "Unit testing",
-        "Agile / Scrum"
-      ],
-      "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000167095551",
-      "title": "Senior C++ Software Integrator for Virtualization",
-      "level": "Senior",
-      "location": "bangalore, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000167095551",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "d18d669ffdcc6b857a3d4ef31a6553bc815a84525402544e59e16f798e231bce",
-      "competencies": [
-        "python",
-        "kubernetes",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "C++",
-        "C",
-        "Python",
-        "Linux",
-        "Git",
-        "Docker",
-        "Concurrency & Multithreading",
-        "Technical Leadership & Mentorship"
-      ],
-      "named": [
-        "Python",
-        "C++",
-        "C",
-        "Docker",
-        "Git",
-        "Linux"
-      ],
-      "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000167091548",
-      "title": "ADAS C++ Android Developer - Surround View Systems",
-      "level": "Senior",
-      "location": "bangalore, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000167091548",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "8822f4fb1e1619a88251b7ecb874313562cc913519c596be2e830e45d7a756e0",
-      "competencies": [
-        "ml",
-        "kotlin",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "C++",
-        "Android Development",
-        "Algorithms",
-        "Object-Oriented Programming",
-        "Object-Oriented Design",
-        "Operating Systems",
-        "Deep Learning",
-        "Computer Science Fundamentals"
-      ],
-      "named": [
-        "C++",
-        "C",
-        "Android",
-        "Deep learning",
-        "Data structures and algorithms",
-        "Object-oriented programming",
-        "Operating systems"
-      ],
-      "facts": {
-        "yearsMin": 5,
-        "degree": "Bachelor’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000167086098",
-      "title": "Senior-DevOps-Infrastructure_Support_SME-Ban",
-      "level": "Senior",
-      "location": "bangalore, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000167086098",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "b6cb0b9dc6914272cd3dc76bcff77adde90625a6796b5c271ae0d7d76c3dea7f",
-      "competencies": [
-        "kubernetes",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Kubernetes",
-        "Docker",
-        "High Availability & Fault Tolerance",
-        "MongoDB",
-        "Git",
-        "Root Cause Analysis & Debugging"
-      ],
-      "named": [
-        "MongoDB",
-        "Kubernetes",
-        "Docker",
-        "Git"
-      ],
-      "facts": {
-        "yearsMin": 7,
-        "yearsMax": 8,
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000167084744",
-      "title": "Cloud Data Architect",
-      "level": "Staff",
-      "location": "bengaluru, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000167084744",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "51e960c29cbe02af0ab98a4d709ebc065923f6a9cb9b1a1afe344ac8e4368f8a",
-      "competencies": [
-        "aws",
-        "ml",
-        "databases",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Azure",
-        "AWS",
-        "GCP",
-        "High Availability & Fault Tolerance",
-        "System Design",
-        "Data Modeling",
-        "Data Warehousing",
-        "SQL",
-        "Apache Spark",
-        "Data Governance & Quality",
-        "Security Compliance",
-        "Generative AI",
-        "PostgreSQL",
-        "MySQL",
-        "MongoDB"
-      ],
-      "named": [
-        "Scala",
-        "SQL",
-        "PostgreSQL",
-        "MySQL",
-        "MongoDB",
-        "Cassandra",
-        "Spark",
-        "Snowflake",
-        "Databricks",
-        "ETL / data pipelines",
-        "Tableau",
-        "Power BI",
-        "Generative AI / LLMs",
-        "AWS",
-        "Azure",
-        "Google Cloud"
-      ],
-      "facts": {
-        "yearsMin": 2,
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000167084089",
-      "title": "Senior Software Engineer(SAP-DM)-ECF2",
-      "level": "Senior",
-      "location": "bengaluru, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000167084089",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "7bfe4913bfdbb0f897863aa0e48cc12e118bcd021a764c5d23d70389d10b70a1",
-      "competencies": [
-        "ml",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Generative AI",
-        "Root Cause Analysis & Debugging",
-        "Cross-Functional Collaboration"
-      ],
-      "named": [
-        "Generative AI / LLMs",
-        "SAP"
-      ],
-      "facts": {
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000167083899",
-      "title": "Platform_Solution_Architect_Ban",
-      "level": "Senior",
-      "location": "bangalore, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000167083899",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "aaa6d472894f2ebcc4e22348dbfa54c9410e8b9c5680a67a5aae5c855c98a2de",
-      "competencies": [
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "System Design",
-        "Cybersecurity",
-        "Cross-Functional Collaboration"
-      ],
-      "named": [],
-      "facts": {
-        "yearsMin": 10,
-        "yearsMax": 15,
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000167012129",
-      "title": "IN_RBIN_Senior Manager_Operations and engineering MOEx_BidP1/MOE12",
-      "level": "Senior",
-      "location": "Bengaluru, Karnataka, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000167012129",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "480a58ca7ca2d2b3450b6d31b3ed9d8103f9a553d110db4ddeb889e9bdf37fe4",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "Jira & Agile"
-      ],
-      "named": [
-        "SAP",
-        "Agile / Scrum"
-      ],
-      "facts": {
-        "yearsMin": 10,
-        "yearsMax": 12,
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000166936350",
-      "title": "MES Application Engineer-ECF2",
-      "level": "Unspecified",
-      "location": "bengaluru, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000166936350",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "2c2045a1b5dbac7205731535e8078ab1e2f31495ad80aa2e564f8b67c80bf3d8",
-      "competencies": [
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "C#",
-        ".NET",
-        "SQL Server",
-        "Root Cause Analysis & Debugging"
-      ],
-      "named": [
-        "C#",
-        "SQL",
-        ".NET",
-        "SQL Server"
-      ],
-      "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000166922798",
-      "title": "Advanced C++ Senior Developer",
-      "level": "Senior",
-      "location": "hosur road bangalore, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000166922798",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "501a860bbb5d757bd54e8fb4362cd1a1a1923dc74bb9c6cd72c11f8e8b93d88b",
-      "competencies": [
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "C++",
-        "Linux",
-        "Git",
-        "CI/CD Pipelines"
-      ],
-      "named": [
-        "C++",
-        "CI/CD",
-        "Git",
-        "Linux"
-      ],
-      "facts": {
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000166913364",
-      "title": "Network Engineer",
-      "level": "Mid-Level",
-      "location": "bangalore, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000166913364",
-      "firstSeen": "2026-12-30T06:35:16.719Z",
-      "contentHash": "fb3611e468727183776c56560f51837b4f9e510ef889f48d28cf6fc6d20af244",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "Root Cause Analysis & Debugging"
-      ],
-      "named": [],
-      "facts": {
-        "yearsMin": 2,
         "employment": "Full-time"
       }
     }

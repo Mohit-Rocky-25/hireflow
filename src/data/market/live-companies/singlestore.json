@@ -7,7 +7,7 @@
   "sector": "Databases",
   "headquarters": "San Francisco, USA",
   "website": "https://www.singlestore.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 5,
   "standalone": true,
   "status": "verified",
@@ -22,6 +22,7 @@
       "department": "EMEA SE",
       "sourceUrl": "https://job-boards.greenhouse.io/singlestore/jobs/8237241",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-10-06",
       "contentHash": "b6ae75d526b437eae74a4d5affe095edd22cc49b355dc877d90c30666e2c67bc",
       "competencies": [
         "java",
@@ -71,6 +72,7 @@
       "department": "Internal Services",
       "sourceUrl": "https://job-boards.greenhouse.io/singlestore/jobs/7573638",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-01-29",
       "contentHash": "a728483d0ac0e77685ef5c97cf15cf990ee05ca892ae489eb20424c8c857022f",
       "competencies": [
         "python",
@@ -129,6 +131,7 @@
       "department": "Internal Services",
       "sourceUrl": "https://job-boards.greenhouse.io/singlestore/jobs/7863285",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-04-30",
       "contentHash": "b179e922b101c6a59acfa1ffbae5570628a5b1c2f832bbd78d5273d4cfde2710",
       "competencies": [
         "python",
@@ -171,6 +174,7 @@
       "department": "Engineering",
       "sourceUrl": "https://job-boards.greenhouse.io/singlestore/jobs/7866479",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-04-29",
       "contentHash": "9d05f4a4d756c177c9a81608ae6713677af964de934823f6d9d8050084293b38",
       "competencies": [
         "golang",
@@ -211,6 +215,7 @@
       "department": "Engineering",
       "sourceUrl": "https://job-boards.greenhouse.io/singlestore/jobs/7867768",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-04-29",
       "contentHash": "9d05f4a4d756c177c9a81608ae6713677af964de934823f6d9d8050084293b38",
       "competencies": [
         "golang",

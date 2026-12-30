@@ -7,7 +7,7 @@
   "sector": "Data Protection",
   "headquarters": "Tinton Falls, USA",
   "website": "https://www.commvault.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 2,
   "standalone": true,
   "status": "verified",
@@ -22,6 +22,7 @@
       "department": "Business Technology - IT Data Ops",
       "sourceUrl": "https://job-boards.greenhouse.io/commvault/jobs/5444436008",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-10-15",
       "contentHash": "5e454069c547b0262065acddf5e4751bb59c43ee3d25d84d540cf5dd22a5ac03",
       "competencies": [
         "aws",
@@ -69,6 +70,7 @@
       "department": "Business Technology - IT Data Ops",
       "sourceUrl": "https://job-boards.greenhouse.io/commvault/jobs/5444882008",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-10-26",
       "contentHash": "423d8ac6298b25874342235ec71e31f95af7be1687fa48984e1ab2aa91592aab",
       "competencies": [
         "python",

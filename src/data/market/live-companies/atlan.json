@@ -7,7 +7,7 @@
   "sector": "Data Catalogue",
   "headquarters": "",
   "website": "https://atlan.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 3,
   "standalone": true,
   "status": "verified",
@@ -23,6 +23,7 @@
       "department": "Engineering",
       "sourceUrl": "https://jobs.ashbyhq.com/atlan/c6bb032c-6ac8-4b59-915c-d59b6f3a86f8",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-10-26",
       "contentHash": "81725a2495dae001f2f3a81a7ca8ef1091316fafd89965abfc9c5acf7db9f0a4",
       "competencies": [
         "systemdesign",
@@ -48,6 +49,7 @@
       "department": "Engineering",
       "sourceUrl": "https://jobs.ashbyhq.com/atlan/20fe5046-b287-40f6-990f-842ad75526e5",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-10-23",
       "contentHash": "667ef61876e135088fdea07959b16c55a2245df6fc3e5c2439859a66e8ed0cd1",
       "competencies": [
         "aws",
@@ -91,6 +93,7 @@
       "department": "Engineering",
       "sourceUrl": "https://jobs.ashbyhq.com/atlan/dbb8cec5-f9b8-46af-bbbe-9638c5646638",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-26",
       "contentHash": "d60c938540601b98bbf8fd7a9bfccef9c9b62d073dbf509f775e2e71870c1bc7",
       "competencies": [
         "react",

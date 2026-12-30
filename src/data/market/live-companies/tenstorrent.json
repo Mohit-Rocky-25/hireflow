@@ -7,7 +7,7 @@
   "sector": "AI Chips & Systems",
   "headquarters": "Santa Clara, USA",
   "website": "https://tenstorrent.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 1,
   "standalone": true,
   "status": "verified",
@@ -22,6 +22,7 @@
       "department": "RISC V",
       "sourceUrl": "https://job-boards.greenhouse.io/tenstorrent/jobs/5140149007",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-05-20",
       "contentHash": "e9fee9342642e65271a6bb146a93750aa1e7dc777107d2238ba8e197a3ee4a2d",
       "competencies": [
         "systemdesign",
@@ -34,7 +35,9 @@
         "C++",
         "C"
       ],
-      "facts": {}
+      "facts": {
+        "yearsMin": 8
+      }
     }
   ]
 }

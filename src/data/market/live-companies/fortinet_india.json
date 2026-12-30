@@ -7,7 +7,7 @@
   "sector": "Network Security & SASE",
   "headquarters": "Bengaluru, India",
   "website": "",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 10,
   "status": "verified",
   "confidence": "high",
@@ -21,6 +21,7 @@
       "department": "Systems Engineering",
       "sourceUrl": "https://edel.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/24546",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-10-08",
       "contentHash": "d899bab2654292b9172759fefbc7f6811d423396698130ef39224f42ad28d7e9",
       "competencies": [
         "security",
@@ -35,6 +36,8 @@
         "SIEM"
       ],
       "facts": {
+        "yearsMin": 6,
+        "yearsMax": 12,
         "employment": "Full time"
       }
     },
@@ -47,6 +50,7 @@
       "department": "Systems Engineering",
       "sourceUrl": "https://edel.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/24545",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-10-08",
       "contentHash": "d899bab2654292b9172759fefbc7f6811d423396698130ef39224f42ad28d7e9",
       "competencies": [
         "security",
@@ -61,6 +65,8 @@
         "SIEM"
       ],
       "facts": {
+        "yearsMin": 6,
+        "yearsMax": 12,
         "employment": "Full time"
       }
     },
@@ -73,6 +79,7 @@
       "department": "Systems Engineering",
       "sourceUrl": "https://edel.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/24562",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-10-08",
       "contentHash": "f2c93c4f8a36b652883622e198d3c846d4e7e13aa5ea40a683e111531eac9d62",
       "competencies": [
         "security",
@@ -97,6 +104,7 @@
       "department": "Systems Engineering",
       "sourceUrl": "https://edel.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/24563",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-10-08",
       "contentHash": "f2c93c4f8a36b652883622e198d3c846d4e7e13aa5ea40a683e111531eac9d62",
       "competencies": [
         "security",
@@ -121,6 +129,7 @@
       "department": "Systems Engineering",
       "sourceUrl": "https://edel.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/24564",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-10-08",
       "contentHash": "f2c93c4f8a36b652883622e198d3c846d4e7e13aa5ea40a683e111531eac9d62",
       "competencies": [
         "security",
@@ -145,6 +154,7 @@
       "department": "Systems Engineering",
       "sourceUrl": "https://edel.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/24565",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-10-08",
       "contentHash": "f2c93c4f8a36b652883622e198d3c846d4e7e13aa5ea40a683e111531eac9d62",
       "competencies": [
         "security",
@@ -169,6 +179,7 @@
       "department": "Systems Engineering",
       "sourceUrl": "https://edel.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/23691",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-09-17",
       "contentHash": "d406870c6d5ba432fef425f52e1df17677fa744a1b05d85326baac55607a1fa1",
       "competencies": [
         "python",
@@ -221,6 +232,7 @@
       "department": "Systems Engineering",
       "sourceUrl": "https://edel.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/23684",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-07-31",
       "contentHash": "428619ef75a89ca8bd9492b2360075fad8daa14d467ad864d3a9b535e07a9a2e",
       "competencies": [
         "security",
@@ -245,6 +257,7 @@
       "department": "Systems Engineering",
       "sourceUrl": "https://edel.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/23164",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-06-11",
       "contentHash": "511fd34e0e6cd71fdf3c8879479e6c7ba913b428a8d19d0b9ece199d2fba84bc",
       "competencies": [
         "python",
@@ -286,6 +299,7 @@
       "department": "Systems Engineering",
       "sourceUrl": "https://edel.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/21221",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-04-16",
       "contentHash": "9715c693676550ce3f071ff50d15153e5411c52915632a55fa9a80e5e64012d7",
       "competencies": [
         "security",

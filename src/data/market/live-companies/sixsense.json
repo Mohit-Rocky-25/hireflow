@@ -7,7 +7,7 @@
   "sector": "Sales & Marketing Software",
   "headquarters": "San Francisco, USA",
   "website": "https://6sense.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 4,
   "standalone": true,
   "status": "verified",
@@ -22,6 +22,7 @@
       "department": "Engineering",
       "sourceUrl": "https://boards.greenhouse.io/6sense/jobs/8191811?gh_jid=8191811",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-09-11",
       "contentHash": "f63f0b49ed1b8c1f79229d351ddb0be506bd1470bca4505aa50df6b22c02dfa5",
       "competencies": [
         "java",
@@ -50,6 +51,7 @@
         "Jira"
       ],
       "facts": {
+        "yearsMin": 10,
         "degree": "Master’s degree"
       }
     },
@@ -62,6 +64,7 @@
       "department": "Engineering",
       "sourceUrl": "https://boards.greenhouse.io/6sense/jobs/8258411?gh_jid=8258411",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-23",
       "contentHash": "d5fedcb5860a65fbe8f5491c356d7687b76ed63506728ef17b82e02ecb7faf52",
       "competencies": [
         "java",
@@ -109,6 +112,7 @@
       "department": "Engineering",
       "sourceUrl": "https://boards.greenhouse.io/6sense/jobs/7100430?gh_jid=7100430",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-02-05",
       "contentHash": "33ba99e51d16eb16f646ed481bb64ccd38eb88b27b098892d927de6fabda7fda",
       "competencies": [
         "java",
@@ -159,6 +163,7 @@
       "department": "Engineering",
       "sourceUrl": "https://boards.greenhouse.io/6sense/jobs/7647929?gh_jid=7647929",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-02-25",
       "contentHash": "a3e4c8d42c3abf989d040fc2ceb6f7e656ba415173c80d410a5ed92c7ea84c14",
       "competencies": [
         "python",
@@ -210,7 +215,7 @@
         "IAM"
       ],
       "facts": {
-        "yearsMin": 5
+        "yearsMin": 10
       }
     }
   ]

@@ -7,7 +7,7 @@
   "sector": "AdTech & AI Consumer Platforms",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://www.inmobi.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 9,
   "status": "verified",
   "confidence": "high",
@@ -21,6 +21,7 @@
       "department": "Abhay Singhal ( DSP Product Team )",
       "sourceUrl": "https://job-boards.greenhouse.io/inmobi/jobs/8410783",
       "firstSeen": "2026-12-10T16:36:54.549Z",
+      "posted": "2026-12-09",
       "contentHash": "cdb08c6fc64b84af061b2256780bf431c363ac54c5561e20a32594f542876cd4",
       "competencies": [
         "ml",
@@ -49,6 +50,7 @@
       "department": "Abhay Singhal (Exchange Product,Product Marketing and Solution Engineering Team)",
       "sourceUrl": "https://job-boards.greenhouse.io/inmobi/jobs/8095849",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-08-04",
       "contentHash": "0f767030a8c2f0839de00b19003d6b8aaf75c9790f0d3bd9326bd9a65df3d35a",
       "competencies": [
         "ml",
@@ -78,6 +80,7 @@
       "department": "Abhay Singhal ( DSP Product Team )",
       "sourceUrl": "https://job-boards.greenhouse.io/inmobi/jobs/8410796",
       "firstSeen": "2026-12-10T16:36:54.549Z",
+      "posted": "2026-12-09",
       "contentHash": "8e2dcd1b02f2b18930001f3e4d12158ad29204cb7bdfb47200c4fe76b53b25cd",
       "competencies": [
         "ml",
@@ -109,6 +112,7 @@
       "department": "Abhay Singhal ( DSP Product Team )",
       "sourceUrl": "https://job-boards.greenhouse.io/inmobi/jobs/8410724",
       "firstSeen": "2026-12-10T16:36:54.549Z",
+      "posted": "2026-12-09",
       "contentHash": "739edfba418239a258d5e4b1208d1b89c094a9c19135fbf136d9d203a1e04b17",
       "competencies": [
         "ml",
@@ -136,6 +140,7 @@
       "department": "Platform Engineering- Tech & DS",
       "sourceUrl": "https://job-boards.greenhouse.io/inmobi/jobs/8420110",
       "firstSeen": "2026-12-10T16:36:54.549Z",
+      "posted": "2026-11-30",
       "contentHash": "29a8896cfe3b9c5a763b8798161b3ee6d5f751568a0537d2d73cf4f165116496",
       "competencies": [
         "kubernetes",
@@ -174,6 +179,7 @@
       "department": "Abhay Singhal ( DSP Product Team )",
       "sourceUrl": "https://job-boards.greenhouse.io/inmobi/jobs/8410755",
       "firstSeen": "2026-12-10T16:36:54.549Z",
+      "posted": "2026-12-09",
       "contentHash": "0588a40e7ef328806b9e4c8952054075ea7f650bd5a7c211949e8378fadc721c",
       "competencies": [
         "ml",
@@ -190,7 +196,9 @@
         "Generative AI / LLMs",
         "Figma"
       ],
-      "facts": {}
+      "facts": {
+        "yearsMin": 6
+      }
     },
     {
       "id": "gh-8019835",
@@ -201,6 +209,7 @@
       "department": "Raman Srinivasan (Technology Horizontal Platform)",
       "sourceUrl": "https://job-boards.greenhouse.io/inmobi/jobs/8019835",
       "firstSeen": "2026-12-10T16:36:54.549Z",
+      "posted": "2026-08-17",
       "contentHash": "b00641fc6782466252c1fff3f4473440f0287ae63bc68a843ab25ecd73570a1f",
       "competencies": [
         "java",
@@ -255,6 +264,7 @@
       "department": "Raman Srinivasan (Technology Horizontal Platform)",
       "sourceUrl": "https://job-boards.greenhouse.io/inmobi/jobs/7493120",
       "firstSeen": "2026-12-10T16:36:54.549Z",
+      "posted": "2026-02-12",
       "contentHash": "5b08cb94bf97f046dd225ced1f2cb79e9569fbf97f7d399a9e13809404f26df4",
       "competencies": [
         "python",
@@ -315,6 +325,7 @@
       "department": "Rohit Dosi (Bing and Etisalat)",
       "sourceUrl": "https://job-boards.greenhouse.io/inmobi/jobs/7795140",
       "firstSeen": "2026-12-10T16:36:54.549Z",
+      "posted": "2026-05-12",
       "contentHash": "6d84ded8635e4a76c5a533a2f7d59ba1fb9a7c6c4247a43e88b12c8ae02c4808",
       "competencies": [
         "ml",
@@ -331,7 +342,9 @@
         "Generative AI / LLMs",
         "Data structures and algorithms"
       ],
-      "facts": {}
+      "facts": {
+        "yearsMin": 8
+      }
     }
   ]
 }

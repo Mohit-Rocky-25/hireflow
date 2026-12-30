@@ -7,7 +7,7 @@
   "sector": "Sales Software",
   "headquarters": "Ghent, Belgium",
   "website": "https://www.showpad.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 5,
   "standalone": true,
   "status": "verified",
@@ -16,12 +16,13 @@
     {
       "id": "gh-8319730",
       "title": "AI Engineer - GTM",
-      "level": "Unspecified",
+      "level": "Mid-Level",
       "location": "Pune",
       "workplaceType": "unspecified",
       "department": "Marketing",
       "sourceUrl": "https://job-boards.greenhouse.io/showpad/jobs/8319730",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-10-23",
       "contentHash": "13c5ed391caa60117ad62c2ea222822541b67d73e6a80d5f1d07b39b90248bb6",
       "competencies": [
         "python",
@@ -53,7 +54,10 @@
         "IAM",
         "Salesforce"
       ],
-      "facts": {}
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 5
+      }
     },
     {
       "id": "gh-8245399",
@@ -64,6 +68,7 @@
       "department": "Marketing",
       "sourceUrl": "https://job-boards.greenhouse.io/showpad/jobs/8245399",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-10-02",
       "contentHash": "3119f8763a62012cf0ebf6a60af86cec84826394c5cf10e1be71064fb83ceacd",
       "competencies": [
         "react",
@@ -107,6 +112,7 @@
       "department": "Marketing",
       "sourceUrl": "https://job-boards.greenhouse.io/showpad/jobs/8245394",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-10-02",
       "contentHash": "3e729123a2b25a8f453124b3be19486278281edae36863ced3a10290f423f4fb",
       "competencies": [
         "react",
@@ -129,7 +135,9 @@
         "Next.js",
         "Git"
       ],
-      "facts": {}
+      "facts": {
+        "yearsMin": 10
+      }
     },
     {
       "id": "gh-8387598",
@@ -140,6 +148,7 @@
       "department": "Engineering",
       "sourceUrl": "https://job-boards.greenhouse.io/showpad/jobs/8387598",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-14",
       "contentHash": "adb30cfe3e2e22dfcb9a3c584cd7c30c5f161eeebb5e1932ed67372d33eb0284",
       "competencies": [
         "java",
@@ -221,6 +230,7 @@
       "department": "Engineering",
       "sourceUrl": "https://job-boards.greenhouse.io/showpad/jobs/8273477",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-10-29",
       "contentHash": "b85ad1bc624ed051b5049def80f2d9ec6071fc9b463f348dcc3afe6a9590e2cd",
       "competencies": [
         "python",

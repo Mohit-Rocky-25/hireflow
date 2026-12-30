@@ -7,7 +7,7 @@
   "sector": "IT Services",
   "headquarters": "Mumbai, India",
   "website": "https://www.wns.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 2,
   "standalone": true,
   "status": "verified",
@@ -21,6 +21,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/WNSGlobalServices144/744000167202299",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-15",
       "contentHash": "24d3507c8dd0810e7ef0a29f9f5f3cac5fcb4d47d9ef85dc504dcc298c037a20",
       "competencies": [
         "python",
@@ -72,6 +73,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/WNSGlobalServices144/744000159626771",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-04",
       "contentHash": "0c324d337fa01d0437804bd30be06a7b78d76c8c11efe235a8451b4f5dd249f8",
       "competencies": [
         "aws",

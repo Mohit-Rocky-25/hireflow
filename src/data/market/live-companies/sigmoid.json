@@ -7,62 +7,11 @@
   "sector": "Data Engineering, Real-Time Analytics & Generative AI",
   "headquarters": "Bengaluru, Karnataka",
   "website": "",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
-  "liveRoleCount": 24,
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
+  "liveRoleCount": 13,
   "status": "verified",
   "confidence": "high",
   "roles": [
-    {
-      "id": "gh-5083674002",
-      "title": "Associate Lead Data Scientist",
-      "level": "Lead",
-      "location": "Bengaluru, Karnataka, India",
-      "workplaceType": "unspecified",
-      "department": "Data Science",
-      "sourceUrl": "https://job-boards.greenhouse.io/sigmoid/jobs/5083674002",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "efa5c2ba49dc4e5d12a07f5c61883569a7a9f3d9ff538ca06bef7d4271487aab",
-      "competencies": [
-        "python",
-        "aws",
-        "ml",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Machine Learning",
-        "Python",
-        "SQL",
-        "Apache Spark",
-        "AWS",
-        "Azure",
-        "GCP",
-        "Pandas",
-        "Scikit-Learn",
-        "Statistical Analysis & A/B Testing",
-        "Algorithms"
-      ],
-      "preferredSkills": [
-        "Computer Science Fundamentals"
-      ],
-      "named": [
-        "Python",
-        "R",
-        "SQL",
-        "Spark",
-        "Machine learning",
-        "pandas / NumPy",
-        "Statistics",
-        "AWS",
-        "Azure",
-        "Google Cloud",
-        "Data structures and algorithms"
-      ],
-      "facts": {
-        "yearsMin": 4,
-        "yearsMax": 8
-      }
-    },
     {
       "id": "gh-8970313002",
       "title": "Associate Lead Data Scientist - AI Engineer",
@@ -72,6 +21,7 @@
       "department": "Data Science",
       "sourceUrl": "https://job-boards.greenhouse.io/sigmoid/jobs/8970313002",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-12-03",
       "contentHash": "e5be92329555719c9ce2213dd4c136ef7833b0fcd0602bd55f6e8059bcadf717",
       "competencies": [
         "python",
@@ -135,6 +85,7 @@
       "department": "Business Consulting and Solutions",
       "sourceUrl": "https://job-boards.greenhouse.io/sigmoid/jobs/8011986002",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-11-19",
       "contentHash": "08e8d2ad5aa75238d5744b2d71bd2f463cf7187ffd7bc81f8d46babc2f7e019c",
       "competencies": [
         "python",
@@ -178,40 +129,6 @@
       }
     },
     {
-      "id": "gh-6874292002",
-      "title": "Associate Manager Analytics",
-      "level": "Engineering Manager",
-      "location": "Bengaluru, Karnataka, India",
-      "workplaceType": "unspecified",
-      "department": "Data Analytics",
-      "sourceUrl": "https://job-boards.greenhouse.io/sigmoid/jobs/6874292002",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "8b9fe8263d15e06c1fc6562f71b312b3bed9dadce370a6bee637db3ab33c5927",
-      "competencies": [
-        "python",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [],
-      "preferredSkills": [
-        "Data Modeling",
-        "SQL Server",
-        "Python"
-      ],
-      "named": [
-        "Python",
-        "SQL",
-        "Tableau",
-        "Power BI",
-        "Excel",
-        "Statistics"
-      ],
-      "facts": {
-        "yearsMin": 5,
-        "yearsMax": 7
-      }
-    },
-    {
       "id": "gh-8675459002",
       "title": "BI Solution Architect",
       "level": "Staff",
@@ -220,6 +137,7 @@
       "department": "Data Analytics",
       "sourceUrl": "https://job-boards.greenhouse.io/sigmoid/jobs/8675459002",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-08-04",
       "contentHash": "1c93179bb328c996862e49d95dae49588aa828d41d2a0edf01757cfa0d3f0083",
       "competencies": [
         "python",
@@ -272,6 +190,7 @@
       "department": "DataOps",
       "sourceUrl": "https://job-boards.greenhouse.io/sigmoid/jobs/8816197002",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-09-17",
       "contentHash": "f87f0647c1950eb98d8f751803f70cb0e8e3c01ad65cacebb2e81548f799ec5b",
       "competencies": [
         "aws",
@@ -303,7 +222,9 @@
         "Git",
         "REST APIs"
       ],
-      "facts": {}
+      "facts": {
+        "yearsMin": 3
+      }
     },
     {
       "id": "gh-8936067002",
@@ -314,6 +235,7 @@
       "department": "DataOps",
       "sourceUrl": "https://job-boards.greenhouse.io/sigmoid/jobs/8936067002",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-12-08",
       "contentHash": "48dcb36f6d98d49e5e91b9a8bdda5710bbc3e79b9c0f8bfe06991d20a4e508f6",
       "competencies": [
         "python",
@@ -366,6 +288,7 @@
       "department": "DataOps",
       "sourceUrl": "https://job-boards.greenhouse.io/sigmoid/jobs/8936113002",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-12-08",
       "contentHash": "142f69b7bfc9caa9eeb0ce7785e1157c3d46c63f90b5f9f213a833591766356d",
       "competencies": [
         "python",
@@ -418,6 +341,7 @@
       "department": "DataOps",
       "sourceUrl": "https://job-boards.greenhouse.io/sigmoid/jobs/8936127002",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-12-08",
       "contentHash": "5c011d12bf8a999872fd0fa065d9d2d58a18e97c19bcfbc1056158e5f849deee",
       "competencies": [
         "python",
@@ -487,6 +411,7 @@
       "department": "DataOps",
       "sourceUrl": "https://job-boards.greenhouse.io/sigmoid/jobs/8977826002",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-12-09",
       "contentHash": "d38ce4ea6a496d926d5c931ba812f7a359b58e8d96b5d834b510e3096d9ce7c4",
       "competencies": [
         "aws",
@@ -536,7 +461,9 @@
         "CI/CD",
         "Distributed systems"
       ],
-      "facts": {}
+      "facts": {
+        "yearsMin": 10
+      }
     },
     {
       "id": "gh-8951153002",
@@ -547,6 +474,7 @@
       "department": "Data Science",
       "sourceUrl": "https://job-boards.greenhouse.io/sigmoid/jobs/8951153002",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-11-19",
       "contentHash": "c6622de2c979f2a44106dd7eccb9572265c0619059ccf9d3d9e399ef641215ed",
       "competencies": [
         "java",
@@ -590,56 +518,6 @@
       }
     },
     {
-      "id": "gh-7854703002",
-      "title": "Director Data Science",
-      "level": "Director / Leadership",
-      "location": "Bengaluru, Karnataka, India",
-      "workplaceType": "unspecified",
-      "department": "Data Science",
-      "sourceUrl": "https://job-boards.greenhouse.io/sigmoid/jobs/7854703002",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "1b2f5ab6748f5291a4bb1e76766c852b2fb3a8a6eac0479605a6ce29cb36bd43",
-      "competencies": [
-        "python",
-        "aws",
-        "ml",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Generative AI",
-        "Machine Learning",
-        "Python",
-        "R",
-        "SQL",
-        "Apache Spark",
-        "AWS",
-        "Azure",
-        "GCP",
-        "Pandas",
-        "Scikit-Learn",
-        "Deep Learning"
-      ],
-      "preferredSkills": [
-        "Algorithms"
-      ],
-      "named": [
-        "Python",
-        "R",
-        "SQL",
-        "Spark",
-        "Machine learning",
-        "Deep learning",
-        "Generative AI / LLMs",
-        "pandas / NumPy",
-        "AWS",
-        "Azure",
-        "Google Cloud",
-        "Data structures and algorithms"
-      ],
-      "facts": {}
-    },
-    {
       "id": "gh-8583355002",
       "title": "Insurance Analytics Leader",
       "level": "Senior",
@@ -648,6 +526,7 @@
       "department": "Business Consulting and Solutions",
       "sourceUrl": "https://job-boards.greenhouse.io/sigmoid/jobs/8583355002",
       "firstSeen": "2026-12-11T02:56:47.319Z",
+      "posted": "2026-06-09",
       "contentHash": "ed6f50d35e000982519317279f4144ad09b7b8d084ecb5e84cc8e55536c2760f",
       "competencies": [
         "ml",
@@ -671,51 +550,6 @@
       }
     },
     {
-      "id": "gh-5090277002",
-      "title": "Lead Data Scientist",
-      "level": "Lead",
-      "location": "Bengaluru, Karnataka, India",
-      "workplaceType": "unspecified",
-      "department": "Data Science",
-      "sourceUrl": "https://job-boards.greenhouse.io/sigmoid/jobs/5090277002",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "0ddde72f012894f7a44964df6ef0013391424c2c7b023fe9b52ffc84742690d6",
-      "competencies": [
-        "python",
-        "aws",
-        "ml",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Python",
-        "SQL",
-        "Apache Spark",
-        "Machine Learning",
-        "AWS",
-        "Azure",
-        "GCP",
-        "Pandas",
-        "Scikit-Learn",
-        "Statistical Analysis & A/B Testing",
-        "Algorithms"
-      ],
-      "named": [
-        "Python",
-        "R",
-        "SQL",
-        "Spark",
-        "Machine learning",
-        "pandas / NumPy",
-        "Statistics",
-        "AWS",
-        "Azure",
-        "Google Cloud",
-        "Data structures and algorithms"
-      ],
-      "facts": {}
-    },
-    {
       "id": "gh-8675405002",
       "title": "Learning & Development Partner – Data Engineering Business",
       "level": "Senior",
@@ -724,6 +558,7 @@
       "department": "Learning & Development",
       "sourceUrl": "https://job-boards.greenhouse.io/sigmoid/jobs/8675405002",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-08-12",
       "contentHash": "315b2530c4bb9b664c2e30931b16170874f6df272b4e80ddbd8b70beb98da2c6",
       "competencies": [
         "systemdesign",
@@ -741,52 +576,6 @@
       }
     },
     {
-      "id": "gh-5327070002",
-      "title": "Manager Analytics",
-      "level": "Engineering Manager",
-      "location": "Bengaluru, Karnataka, India",
-      "workplaceType": "unspecified",
-      "department": "Data Analytics",
-      "sourceUrl": "https://job-boards.greenhouse.io/sigmoid/jobs/5327070002",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "c3304e2c8dddfd53e1ca6e110086b0dc7857a7ff2eba830f187f5b6c88dfef69",
-      "competencies": [
-        "python",
-        "aws",
-        "ml",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "ETL Pipelines",
-        "System Design",
-        "SQL",
-        "Cross-Functional Collaboration"
-      ],
-      "preferredSkills": [
-        "Azure",
-        "Python",
-        "Machine Learning",
-        "Jira"
-      ],
-      "named": [
-        "Python",
-        "SQL",
-        "ETL / data pipelines",
-        "Tableau",
-        "Power BI",
-        "Machine learning",
-        "Statistics",
-        "Azure",
-        "Jira",
-        "Agile / Scrum"
-      ],
-      "facts": {
-        "yearsMin": 7,
-        "yearsMax": 10
-      }
-    },
-    {
       "id": "gh-8956084002",
       "title": "Power Automate and Power Apps Developer",
       "level": "Mid-Level",
@@ -795,6 +584,7 @@
       "department": "Data Analytics",
       "sourceUrl": "https://job-boards.greenhouse.io/sigmoid/jobs/8956084002",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-11-20",
       "contentHash": "1310958f9d50c35ed50ce942f6e62663d91826e611e2d8104e77b5cbb776448c",
       "competencies": [
         "aws",
@@ -824,183 +614,6 @@
       }
     },
     {
-      "id": "gh-4985961002",
-      "title": "Senior Data Scientist",
-      "level": "Senior",
-      "location": "Bengaluru, Karnataka, India",
-      "workplaceType": "unspecified",
-      "department": "Data Science",
-      "sourceUrl": "https://job-boards.greenhouse.io/sigmoid/jobs/4985961002",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "09b1964bc964e06bf5f60ba42b63671f5dcf36a187e920657935fa4ddfebc83b",
-      "competencies": [
-        "java",
-        "python",
-        "aws",
-        "ml",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Machine Learning"
-      ],
-      "preferredSkills": [
-        "Algorithms",
-        "Python",
-        "R",
-        "Java",
-        "Pandas",
-        "Scikit-Learn",
-        "Apache Spark",
-        "Linux",
-        "AWS",
-        "Statistical Analysis & A/B Testing"
-      ],
-      "named": [
-        "Python",
-        "Java",
-        "R",
-        "Spark",
-        "Machine learning",
-        "pandas / NumPy",
-        "Statistics",
-        "AWS",
-        "Linux",
-        "Data structures and algorithms"
-      ],
-      "facts": {
-        "yearsMin": 3,
-        "yearsMax": 5,
-        "degree": "Bachelor’s or Master’s degree"
-      }
-    },
-    {
-      "id": "gh-4685999002",
-      "title": "Senior Lead Data Scientist",
-      "level": "Lead",
-      "location": "Bengaluru, Karnataka, India",
-      "workplaceType": "unspecified",
-      "department": "Data Science",
-      "sourceUrl": "https://job-boards.greenhouse.io/sigmoid/jobs/4685999002",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "615d42f4c32b5ce7821ad52700c8b5feb89697b7c56949423fc00b9d81024c8a",
-      "competencies": [
-        "python",
-        "aws",
-        "ml",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Python",
-        "SQL",
-        "Apache Spark",
-        "Machine Learning",
-        "AWS",
-        "Azure",
-        "GCP",
-        "Pandas",
-        "Scikit-Learn",
-        "Statistical Analysis & A/B Testing",
-        "Algorithms"
-      ],
-      "named": [
-        "Python",
-        "R",
-        "SQL",
-        "Spark",
-        "Machine learning",
-        "pandas / NumPy",
-        "Statistics",
-        "AWS",
-        "Azure",
-        "Google Cloud",
-        "Data structures and algorithms"
-      ],
-      "facts": {
-        "yearsMin": 8,
-        "yearsMax": 12
-      }
-    },
-    {
-      "id": "gh-6874251002",
-      "title": "Senior Manager Analytics",
-      "level": "Engineering Manager",
-      "location": "Bengaluru",
-      "workplaceType": "unspecified",
-      "department": "Data Analytics",
-      "sourceUrl": "https://job-boards.greenhouse.io/sigmoid/jobs/6874251002",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "51daec08d274b04bceb6bfeaa81deec928ee21d4e274397e322cb01be48a62e2",
-      "competencies": [
-        "python",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [],
-      "preferredSkills": [
-        "Algorithms",
-        "SQL Server",
-        "Python"
-      ],
-      "named": [
-        "Python",
-        "SQL",
-        "Tableau",
-        "Power BI",
-        "Statistics",
-        "Data structures and algorithms"
-      ],
-      "facts": {
-        "yearsMin": 8,
-        "yearsMax": 12
-      }
-    },
-    {
-      "id": "gh-4808098002",
-      "title": "Software Development Engineer II",
-      "level": "Mid-Level",
-      "location": "Bengaluru, Karnataka, India",
-      "workplaceType": "unspecified",
-      "department": "Data Engineering",
-      "sourceUrl": "https://job-boards.greenhouse.io/sigmoid/jobs/4808098002",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "23f99f48c6fbdea1cf6d95478f963c9a1449bcd6a9b2fe458bb1374c92cb81b9",
-      "competencies": [
-        "java",
-        "python",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Java",
-        "Python",
-        "C++",
-        "Unit Testing",
-        "Big Data Technologies",
-        "Object-Oriented Programming"
-      ],
-      "preferredSkills": [
-        "Apache Spark",
-        "Snowflake",
-        "Real-Time Analytics",
-        "Object-Oriented Design"
-      ],
-      "named": [
-        "Python",
-        "Java",
-        "C++",
-        "Scala",
-        "Spark",
-        "Hadoop",
-        "Snowflake",
-        "Object-oriented programming",
-        "Unit testing",
-        "Agile / Scrum"
-      ],
-      "facts": {}
-    },
-    {
       "id": "gh-8785124002",
       "title": "Solution Architect",
       "level": "Staff",
@@ -1009,6 +622,7 @@
       "department": "Data Engineering",
       "sourceUrl": "https://job-boards.greenhouse.io/sigmoid/jobs/8785124002",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-11-26",
       "contentHash": "d855a59e6e96bf2fe7fb85cd8bc3818ca1d045e41e2513087432db88a8d0fbc7",
       "competencies": [
         "java",
@@ -1054,106 +668,6 @@
       ],
       "facts": {
         "yearsMin": 15
-      }
-    },
-    {
-      "id": "gh-5020791002",
-      "title": "Technical Lead",
-      "level": "Lead",
-      "location": "Bengaluru, Karnataka, India",
-      "workplaceType": "unspecified",
-      "department": "Data Engineering",
-      "sourceUrl": "https://job-boards.greenhouse.io/sigmoid/jobs/5020791002",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "80481dca1184be0dcb70fa821eee09dd52f1ad4a0a2ffbb245eab19edcc37d98",
-      "competencies": [
-        "python",
-        "aws",
-        "ml",
-        "databases",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Generative AI",
-        "Big Data Technologies",
-        "Object-Oriented Design",
-        "GCP",
-        "AWS",
-        "Apache Spark",
-        "Object-Oriented Programming",
-        "Python"
-      ],
-      "preferredSkills": [
-        "Kafka"
-      ],
-      "named": [
-        "Python",
-        "Scala",
-        "Kafka",
-        "Spark",
-        "Hadoop",
-        "Generative AI / LLMs",
-        "AWS",
-        "Google Cloud",
-        "Object-oriented programming",
-        "Agile / Scrum"
-      ],
-      "facts": {}
-    },
-    {
-      "id": "gh-8047928002",
-      "title": "Technical Lead (Full Stack)",
-      "level": "Lead",
-      "location": "Bengaluru, Karnataka, India",
-      "workplaceType": "unspecified",
-      "department": "Product Engineering",
-      "sourceUrl": "https://job-boards.greenhouse.io/sigmoid/jobs/8047928002",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "800fbf7d30168c9f7ba3f58f34418ec53288edf2445cd59724e735856eeff828",
-      "competencies": [
-        "java",
-        "python",
-        "nodejs",
-        "react",
-        "typescript",
-        "ml",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Machine Learning",
-        "React",
-        "Node.js",
-        "MongoDB",
-        "PostgreSQL",
-        "Serverless Databases",
-        "Microservices",
-        "Data Encryption & SSL/TLS",
-        "Java",
-        "Python",
-        "JavaScript",
-        "Flask",
-        "Django",
-        "REST APIs"
-      ],
-      "named": [
-        "Python",
-        "Java",
-        "JavaScript",
-        "SQL",
-        "React",
-        "Node.js",
-        "Django / Flask / FastAPI",
-        "PostgreSQL",
-        "MongoDB",
-        "Machine learning",
-        "Microservices",
-        "System design",
-        "Agile / Scrum"
-      ],
-      "facts": {
-        "yearsMin": 6
       }
     }
   ]

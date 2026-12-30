@@ -7,7 +7,7 @@
   "sector": "Analog & Embedded Semiconductor Circuit Design",
   "headquarters": "Bengaluru, Karnataka",
   "website": "",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 12,
   "noSkillIds": [
     "orc-edbz-25020422"
@@ -24,6 +24,7 @@
       "department": "Engineering - Product Dev",
       "sourceUrl": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25020752",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-10",
       "contentHash": "6ed0fa70cb87e138d2bcd767f31d1996e877356adead6cbc1e91769bb9773b82",
       "competencies": [
         "python",
@@ -37,7 +38,10 @@
         "Python",
         "Verilog / SystemVerilog"
       ],
-      "facts": {}
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 10
+      }
     },
     {
       "id": "orc-edbz-25020753",
@@ -48,6 +52,7 @@
       "department": "Engineering - Product Dev",
       "sourceUrl": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25020753",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-10",
       "contentHash": "e2695b79da872121fd6797efa6b3bd1e904635e32b16fbf25db453bc4e81fa28",
       "competencies": [
         "python",
@@ -79,6 +84,7 @@
       "department": "Engineering - Product Dev",
       "sourceUrl": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25020670",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-08",
       "contentHash": "a35bd77275e3a8b23e564d14f9f4621770f573acd8f5bdf6888fb3fde6bdb856",
       "competencies": [
         "python",
@@ -105,6 +111,7 @@
       "department": "Engineering - Product Dev",
       "sourceUrl": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25020198",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-24",
       "contentHash": "c04750dbfd7d54b9bd9bed3e49f65b24c871003f4693938badaad6a00781a5ef",
       "competencies": [
         "systemdesign",
@@ -131,6 +138,7 @@
       "department": "Engineering - Product Dev",
       "sourceUrl": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25020352",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-20",
       "contentHash": "547ff398a86ed40fa2e030be70ba6f226ce7d937f79ff58db410e7c61179a256",
       "competencies": [
         "python",
@@ -156,6 +164,7 @@
       "department": "Information Technology",
       "sourceUrl": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25019205",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-17",
       "contentHash": "500de0458945d2ec96c183a593d5907c5b04157e377f54a4b149b830f713cdfc",
       "competencies": [
         "python",
@@ -200,12 +209,13 @@
     {
       "id": "orc-edbz-25017823",
       "title": "RF Device Modeling Engineer",
-      "level": "Unspecified",
+      "level": "Senior",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "Engineering - Product Dev",
       "sourceUrl": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25017823",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-09-23",
       "contentHash": "1ef53b18d89ea74fd8cffda8db0d53292cb19abebef1c4b224ef3ad1517b5893",
       "competencies": [
         "python",
@@ -224,6 +234,7 @@
         "Machine learning"
       ],
       "facts": {
+        "yearsMin": 5,
         "degree": "Master’s degree"
       }
     },
@@ -236,6 +247,7 @@
       "department": "Engineering - Product Dev",
       "sourceUrl": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25018078",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-09-22",
       "contentHash": "ef36c9cc1461a935b97c1e52c96006dbd65f89b3ab1394a2a78d3d8c76e9c2d7",
       "competencies": [
         "python",
@@ -249,7 +261,10 @@
         "Python",
         "Verilog / SystemVerilog"
       ],
-      "facts": {}
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 10
+      }
     },
     {
       "id": "orc-edbz-25018077",
@@ -260,6 +275,7 @@
       "department": "Engineering - Product Dev",
       "sourceUrl": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25018077",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-09-22",
       "contentHash": "265e2b0e62c4173350fc24eba0f25f06c7cfb407223b2124d216937431190e30",
       "competencies": [
         "python",
@@ -285,6 +301,7 @@
       "department": "Engineering - Product Dev",
       "sourceUrl": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25018079",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-09-22",
       "contentHash": "c9d0889f95d5c1a558f7d58cb159e2243f3ead8fc9457673ed77d56d0e4e5c63",
       "competencies": [
         "concurrency",
@@ -295,7 +312,9 @@
         "Distributed Systems"
       ],
       "named": [],
-      "facts": {}
+      "facts": {
+        "yearsMin": 5
+      }
     },
     {
       "id": "orc-edbz-25010837",
@@ -306,6 +325,7 @@
       "department": "Information Technology",
       "sourceUrl": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25010837",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-05-20",
       "contentHash": "0c7b3f8e4dba944a05b1688ad2784f8b5790385775cf03a5107675dc5992c931",
       "competencies": [
         "java",
@@ -350,17 +370,20 @@
         "Microservices",
         "Agile / Scrum"
       ],
-      "facts": {}
+      "facts": {
+        "yearsMin": 4
+      }
     },
     {
       "id": "orc-edbz-25009962",
       "title": "AMS Verification Engineer",
-      "level": "Unspecified",
+      "level": "Mid-Level",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "Engineering - Product Dev",
       "sourceUrl": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25009962",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-04-02",
       "contentHash": "6a7e52c0ec5aaf6386476beba89c325605294fd3a5ee374d8d60e5bdb7520a2f",
       "competencies": [
         "python",
@@ -374,7 +397,10 @@
         "Python",
         "Verilog / SystemVerilog"
       ],
-      "facts": {}
+      "facts": {
+        "yearsMin": 3,
+        "yearsMax": 10
+      }
     }
   ]
 }

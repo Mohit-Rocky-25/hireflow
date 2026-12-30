@@ -7,7 +7,7 @@
   "sector": "Privacy & Governance Software",
   "headquarters": "Atlanta, USA",
   "website": "https://www.onetrust.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 14,
   "standalone": true,
   "status": "verified",
@@ -22,6 +22,7 @@
       "department": "Engineering",
       "sourceUrl": "https://job-boards.greenhouse.io/onetrust/jobs/8171190",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-09-08",
       "contentHash": "e5603604fc138fe3afd3ba6f41b8b6056d538dca0569353e7b074de14ed36304",
       "competencies": [
         "concurrency",
@@ -53,6 +54,7 @@
       "department": "Engineering",
       "sourceUrl": "https://job-boards.greenhouse.io/onetrust/jobs/8405036",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-23",
       "contentHash": "f317bafd22cc9d735b623071c4215f8c6b48b0fde67bc6571e6f9becaf0996b0",
       "competencies": [
         "java",
@@ -111,6 +113,7 @@
       "department": "Engineering",
       "sourceUrl": "https://job-boards.greenhouse.io/onetrust/jobs/8405018",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-25",
       "contentHash": "86e6ab5843b888094533e56ede6b2b0d5f6e2812b370a010f760ebafed83f373",
       "competencies": [
         "java",
@@ -126,6 +129,7 @@
         "REST APIs"
       ],
       "facts": {
+        "yearsMin": 10,
         "degree": "Master’s degree"
       }
     },
@@ -138,6 +142,7 @@
       "department": "Engineering",
       "sourceUrl": "https://job-boards.greenhouse.io/onetrust/jobs/8405016",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-25",
       "contentHash": "86e6ab5843b888094533e56ede6b2b0d5f6e2812b370a010f760ebafed83f373",
       "competencies": [
         "java",
@@ -153,6 +158,7 @@
         "REST APIs"
       ],
       "facts": {
+        "yearsMin": 10,
         "degree": "Master’s degree"
       }
     },
@@ -165,6 +171,7 @@
       "department": "Engineering",
       "sourceUrl": "https://job-boards.greenhouse.io/onetrust/jobs/8405034",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-23",
       "contentHash": "466d19b26caf852297809f6c183597cc0bceb9b228295a064116d591033b155c",
       "competencies": [
         "java",
@@ -180,6 +187,7 @@
         "REST APIs"
       ],
       "facts": {
+        "yearsMin": 10,
         "degree": "Master’s degree"
       }
     },
@@ -192,6 +200,7 @@
       "department": "Engineering",
       "sourceUrl": "https://job-boards.greenhouse.io/onetrust/jobs/8405048",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-26",
       "contentHash": "30feaf08a3d02e7308feb351324c4111d2c598684b8a9aed4b9313c49836c96d",
       "competencies": [
         "java",
@@ -209,7 +218,9 @@
         "REST APIs",
         "Microservices"
       ],
-      "facts": {}
+      "facts": {
+        "yearsMin": 13
+      }
     },
     {
       "id": "gh-8327115",
@@ -220,6 +231,7 @@
       "department": "Engineering",
       "sourceUrl": "https://job-boards.greenhouse.io/onetrust/jobs/8327115",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-02",
       "contentHash": "689e503ac72aec2dc9eaaa5532a43e17044b10cd412416930b1b16374851a9f9",
       "competencies": [
         "java",
@@ -235,6 +247,7 @@
         "REST APIs"
       ],
       "facts": {
+        "yearsMin": 10,
         "degree": "Master’s degree"
       }
     },
@@ -247,6 +260,7 @@
       "department": "Engineering",
       "sourceUrl": "https://job-boards.greenhouse.io/onetrust/jobs/8405024",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-16",
       "contentHash": "cf06ba03af2673967b2e76e914d8da0f849afa8a8ff484337d9b51b356d26faf",
       "competencies": [
         "java",
@@ -285,6 +299,7 @@
       "department": "Engineering",
       "sourceUrl": "https://job-boards.greenhouse.io/onetrust/jobs/8213320",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-09-25",
       "contentHash": "8e6411cc5f877ad440549bb5ddc330b0920405239beec856adbbe74a5cad87b0",
       "competencies": [
         "java",
@@ -323,6 +338,7 @@
       "department": "Engineering",
       "sourceUrl": "https://job-boards.greenhouse.io/onetrust/jobs/8067469",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-07-30",
       "contentHash": "dac7fce689c19484634cd5c016c3c740ee18af6c751780ec0a622030be2e4b11",
       "competencies": [
         "java",
@@ -352,6 +368,7 @@
       "department": "Engineering",
       "sourceUrl": "https://job-boards.greenhouse.io/onetrust/jobs/8405052",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-02",
       "contentHash": "eedbcbcd595a85e4de442223e5d7c33a4320dd708e5d2840a3fc0f9158b813f3",
       "competencies": [
         "java",
@@ -410,6 +427,7 @@
       "department": "Engineering",
       "sourceUrl": "https://job-boards.greenhouse.io/onetrust/jobs/8405022",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-25",
       "contentHash": "2f28243edf9f6df04e2827a7a2c0f53a75398d33636cfb4dfa8f49b0c2412ec8",
       "competencies": [
         "java",
@@ -463,7 +481,9 @@
         "Unit testing",
         "Agile / Scrum"
       ],
-      "facts": {}
+      "facts": {
+        "yearsMin": 8
+      }
     },
     {
       "id": "gh-8067454",
@@ -474,6 +494,7 @@
       "department": "Engineering",
       "sourceUrl": "https://job-boards.greenhouse.io/onetrust/jobs/8067454",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-07-23",
       "contentHash": "60c3fad3750776cdf05ef7b13a42bd389dcf353b60d165702b8784936c2d2bed",
       "competencies": [
         "aws",
@@ -498,6 +519,7 @@
       "department": "Engineering",
       "sourceUrl": "https://job-boards.greenhouse.io/onetrust/jobs/8258472",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-10-15",
       "contentHash": "ecdf55a7e2000edcca684ce8f5f260f309c31388f6072824e343cad406b229e3",
       "competencies": [
         "ml",

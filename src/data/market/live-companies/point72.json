@@ -7,8 +7,8 @@
   "sector": "Quantitative Trading",
   "headquarters": "Stamford, USA",
   "website": "https://point72.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
-  "liveRoleCount": 32,
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
+  "liveRoleCount": 29,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -16,12 +16,13 @@
     {
       "id": "gh-8996505002",
       "title": "Application Support Engineer, Risk Technology",
-      "level": "Senior",
+      "level": "Unspecified",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "Technology",
       "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8996505002?gh_jid=8996505002",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-24",
       "contentHash": "687c4e227ae3711ff35e973da083cea15712b243fb56d0a21dfb9371594dff7b",
       "competencies": [
         "python",
@@ -51,9 +52,7 @@
         "AWS",
         "Agile / Scrum"
       ],
-      "facts": {
-        "yearsMin": 30
-      }
+      "facts": {}
     },
     {
       "id": "gh-8729687002",
@@ -64,6 +63,7 @@
       "department": "Technology",
       "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8729687002?gh_jid=8729687002",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-08-28",
       "contentHash": "2b77c45ed16b6115805c292291cc051fcd7cd3d5d0ca5c2b7ec885d4b5a5c5ba",
       "competencies": [
         "python",
@@ -100,7 +100,8 @@
         "Agile / Scrum"
       ],
       "facts": {
-        "yearsMin": 30,
+        "yearsMin": 5,
+        "yearsMax": 10,
         "degree": "Bachelor’s degree"
       }
     },
@@ -113,6 +114,7 @@
       "department": "Technology",
       "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8729686002?gh_jid=8729686002",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-08-25",
       "contentHash": "a2b6cfc17bae5ae083429cacf23a2725f25f55eae66cc3f4455f74187e96d016",
       "competencies": [
         "python",
@@ -152,12 +154,13 @@
     {
       "id": "gh-8749944002",
       "title": "Cloud Security Specialist",
-      "level": "Senior",
+      "level": "Unspecified",
       "location": "India",
       "workplaceType": "unspecified",
       "department": "Technology",
       "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8749944002?gh_jid=8749944002",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-08-27",
       "contentHash": "aae99cc54e1d7bc74ba2ca9fe240e9e1614cc673b0e59fac95342511e5907d1f",
       "competencies": [
         "aws",
@@ -178,9 +181,7 @@
         "IAM",
         "Agile / Scrum"
       ],
-      "facts": {
-        "yearsMin": 30
-      }
+      "facts": {}
     },
     {
       "id": "gh-8932203002",
@@ -191,6 +192,7 @@
       "department": "Technology",
       "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8932203002?gh_jid=8932203002",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-11",
       "contentHash": "ae34fba55d9c9cc19c4c1b2df1cbec3cf59c5f6f72458f365490170476cf1b16",
       "competencies": [
         "nodejs",
@@ -232,6 +234,7 @@
       "department": "Technology",
       "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8985349002?gh_jid=8985349002",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-15",
       "contentHash": "5130b3b601d33e93d46f9d3d801b669298ccfa493506fc5fb04cc3020742d7dd",
       "competencies": [
         "python",
@@ -262,12 +265,13 @@
     {
       "id": "gh-8864086002",
       "title": "DevOps Cloud Engineer, Market Intelligence",
-      "level": "Senior",
+      "level": "Mid-Level",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "MI - Proprietary Research",
       "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8864086002?gh_jid=8864086002",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-10-05",
       "contentHash": "e7e73773cb7e71b84266b62736399584fc23a4652955c83b0f8dfb2f7c6ab017",
       "competencies": [
         "python",
@@ -315,7 +319,7 @@
         "Agile / Scrum"
       ],
       "facts": {
-        "yearsMin": 30,
+        "yearsMin": 4,
         "degree": "Bachelor’s degree"
       }
     },
@@ -328,6 +332,7 @@
       "department": "Technology",
       "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8985352002?gh_jid=8985352002",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-17",
       "contentHash": "e20207c6198553482c9a4548781cd06ff3bd52cdf197afd40712c2f61aedfaab",
       "competencies": [
         "aws",
@@ -348,19 +353,18 @@
         "Operating systems",
         "Agile / Scrum"
       ],
-      "facts": {
-        "yearsMin": 30
-      }
+      "facts": {}
     },
     {
       "id": "gh-8932970002",
       "title": "Identity Security Engineer",
-      "level": "Senior",
+      "level": "Unspecified",
       "location": "India",
       "workplaceType": "unspecified",
       "department": "Technology",
       "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8932970002?gh_jid=8932970002",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-18",
       "contentHash": "d64b5cfee3cf1986c8502cda82dbff528d5f680018e71f5cfa5cf9efdc9e5000",
       "competencies": [
         "security",
@@ -377,9 +381,7 @@
         "IAM",
         "Agile / Scrum"
       ],
-      "facts": {
-        "yearsMin": 30
-      }
+      "facts": {}
     },
     {
       "id": "gh-8236937002",
@@ -390,6 +392,7 @@
       "department": "Technology",
       "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8236937002?gh_jid=8236937002",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-02-25",
       "contentHash": "a46ab2a6dbc4c286cc113c9c170556f617a27085af34cb643ffc706b12979b2b",
       "competencies": [
         "systemdesign",
@@ -409,12 +412,13 @@
     {
       "id": "gh-8244769002",
       "title": "IT Operations Engineer, Application Support",
-      "level": "Senior",
+      "level": "Unspecified",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "Technology",
       "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8244769002?gh_jid=8244769002",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-06-02",
       "contentHash": "5b92ce5f71a80fa8cde6939bbb48260bcec52e81de8f08bb625f6b1ebe34171b",
       "competencies": [
         "java",
@@ -439,7 +443,6 @@
         "Agile / Scrum"
       ],
       "facts": {
-        "yearsMin": 30,
         "degree": "Bachelor’s degree"
       }
     },
@@ -452,6 +455,7 @@
       "department": "Technology",
       "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8881651002?gh_jid=8881651002",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-10-14",
       "contentHash": "50e16035c39813df7745087688dd6d90f956c0453dd6d681593d1006383a1847",
       "competencies": [
         "python",
@@ -495,6 +499,7 @@
       "department": "Technology",
       "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8487494002?gh_jid=8487494002",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-05-05",
       "contentHash": "42a94307ba668bb3196c4a4316bfc7894023ff4f2851f00300f52b9cf14414b7",
       "competencies": [
         "java",
@@ -544,41 +549,6 @@
       }
     },
     {
-      "id": "gh-8100112002",
-      "title": "Network Security Engineer",
-      "level": "Senior",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "Technology",
-      "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8100112002?gh_jid=8100112002",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "a34cc6e1b5777a9029ee02b43a1fdbbc42e29b72fe17b1b13beae081ad5543df",
-      "competencies": [
-        "aws",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Prisma",
-        "AWS",
-        "Azure",
-        "GCP",
-        "Web Security & OWASP",
-        "Security Compliance"
-      ],
-      "named": [
-        "AWS",
-        "Azure",
-        "Google Cloud",
-        "Security testing",
-        "Agile / Scrum"
-      ],
-      "facts": {
-        "yearsMin": 5,
-        "yearsMax": 7
-      }
-    },
-    {
       "id": "gh-8541455002",
       "title": "Observability Engineer",
       "level": "Senior",
@@ -587,6 +557,7 @@
       "department": "Technology",
       "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8541455002?gh_jid=8541455002",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-08-06",
       "contentHash": "86d3bcccf95cb2f725ea4c31ddcb194c7d7f0342ebf11ba9043f7eb4032205c4",
       "competencies": [
         "python",
@@ -623,6 +594,7 @@
       "department": "Technology",
       "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8551296002?gh_jid=8551296002",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-05-18",
       "contentHash": "83a5c9c2c1bdbd5e2810e3e273cc3023d244d933d69a8e7c1d654f7d1a1dfce7",
       "competencies": [
         "java",
@@ -665,6 +637,7 @@
       "department": "Technology",
       "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8929684002?gh_jid=8929684002",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-04",
       "contentHash": "f2d22218568e734742152b61fefc9a1fd995fedcd34d637203d6ecce250abcf5",
       "competencies": [
         "python",
@@ -693,37 +666,6 @@
       }
     },
     {
-      "id": "gh-8239406002",
-      "title": "Reference Data Engineer",
-      "level": "Mid-Level",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "Cubist/P72 Data Services",
-      "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8239406002?gh_jid=8239406002",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "87b3163633f7e0d4ab2987bed3f6c38563bbe3c527cb386c6fb50cc59a012497",
-      "competencies": [
-        "python",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        ".NET",
-        "Python",
-        "CI/CD Pipelines",
-        "Technical Leadership & Mentorship"
-      ],
-      "named": [
-        "Python",
-        ".NET",
-        "Statistics",
-        "CI/CD"
-      ],
-      "facts": {
-        "yearsMin": 3
-      }
-    },
-    {
       "id": "gh-8555513002",
       "title": "SDLC Engineer",
       "level": "Senior",
@@ -732,6 +674,7 @@
       "department": "Technology",
       "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8555513002?gh_jid=8555513002",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-07-16",
       "contentHash": "7b71b0edd558ae7514a9db1396635e67984793cde41849afad337832b6c19d01",
       "competencies": [
         "python",
@@ -780,6 +723,7 @@
       "department": "Technology",
       "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8746699002?gh_jid=8746699002",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-02",
       "contentHash": "0856dbac6d307113758a5150db0f7b74528327f537d34f67b1421f8110f29e28",
       "competencies": [
         "systemdesign",
@@ -807,6 +751,7 @@
       "department": "Technology",
       "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8525045002?gh_jid=8525045002",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-09-18",
       "contentHash": "6aab31dbc3562f50f4d52afddc369c31eb853a2cb0ce1ea3bcfb901fc37b99b3",
       "competencies": [
         "python",
@@ -856,6 +801,7 @@
       "department": "Technology",
       "sourceUrl": "https://boards.greenhouse.io/point72/jobs/9003412002?gh_jid=9003412002",
       "firstSeen": "2026-12-30T06:35:16.719Z",
+      "posted": "2026-12-30",
       "contentHash": "70ad5295a4ad80250b7cd6313dfcab7d143301bdd3185b4012571788ee5355d8",
       "competencies": [
         "systemdesign",
@@ -888,6 +834,7 @@
       "department": "Technology",
       "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8985348002?gh_jid=8985348002",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-24",
       "contentHash": "7ea457f76f3b4a57a624d5d57e789095a35ae9f00bf3c7e1f3ce32a73f1f9cf4",
       "competencies": [
         "python",
@@ -934,6 +881,7 @@
       "department": "Technology",
       "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8389781002?gh_jid=8389781002",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-02-03",
       "contentHash": "fe656415537bf4fd1fa5b7f71a5b1b89e760f204bef642e0e708a1f04f3f0d1b",
       "competencies": [
         "systemdesign",
@@ -958,6 +906,7 @@
       "department": "Technology",
       "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8783744002?gh_jid=8783744002",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-09-17",
       "contentHash": "48c0af311ce7dcd8fd5271e02938f248c81341e9db78cdc8d351e24ec2baa8e4",
       "competencies": [
         "java",
@@ -1003,6 +952,7 @@
       "department": "MI - Proprietary Research",
       "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8864085002?gh_jid=8864085002",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-10-05",
       "contentHash": "b486551df2f4821574ebfc758faa091c6566cf247e1fb70ad226e7c0c8a1c35b",
       "competencies": [
         "python",
@@ -1052,6 +1002,7 @@
       "department": "Technology",
       "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8568266002?gh_jid=8568266002",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-05-28",
       "contentHash": "a5983dac578bce8582d60705aa1c10075f84ff04e097be2f868a6160b9e3525d",
       "competencies": [
         "python",
@@ -1082,6 +1033,7 @@
       "department": "Technology",
       "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8576953002?gh_jid=8576953002",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-06-04",
       "contentHash": "e4dfa790a006b364149291dbe930aca4f6626768ef05a21e04f83d6f84e45d30",
       "competencies": [
         "kubernetes",
@@ -1118,7 +1070,7 @@
         "Agile / Scrum"
       ],
       "facts": {
-        "yearsMin": 30
+        "yearsMin": 8
       }
     },
     {
@@ -1130,6 +1082,7 @@
       "department": "Technology",
       "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8932971002?gh_jid=8932971002",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-03",
       "contentHash": "2b5f391e3f4756a478b4c8f2f4c7b96cd2b4a4fc00617dc1402f506e552c3816",
       "competencies": [
         "python",
@@ -1149,42 +1102,6 @@
         "Agile / Scrum"
       ],
       "facts": {
-        "yearsMin": 30
-      }
-    },
-    {
-      "id": "gh-8099477002",
-      "title": "System Engineer, Linux Technology",
-      "level": "Senior",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "Technology",
-      "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8099477002?gh_jid=8099477002",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "9f46bff82ff357bae8b57b02bafcaea275a452bfcdc52c3c7ff2909113940e50",
-      "competencies": [
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Linux",
-        "Shell Scripting",
-        "Networking Protocols",
-        "Grafana",
-        "Prometheus",
-        "Scalable Logging & Monitoring",
-        "Jira & Agile"
-      ],
-      "named": [
-        "Shell scripting",
-        "Linux",
-        "Prometheus",
-        "Grafana",
-        "Datadog",
-        "Networking",
-        "Agile / Scrum"
-      ],
-      "facts": {
         "yearsMin": 5
       }
     },
@@ -1197,6 +1114,7 @@
       "department": "Technology",
       "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8488736002?gh_jid=8488736002",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-04-13",
       "contentHash": "c375ecb4156ffea35f18133f0d3f2b7662dd00f1db580588c437c37e93654041",
       "competencies": [
         "aws",
@@ -1218,18 +1136,19 @@
         "Agile / Scrum"
       ],
       "facts": {
-        "yearsMin": 30
+        "yearsMin": 7
       }
     },
     {
       "id": "gh-8749943002",
       "title": "Vulnerability Management Engineer, Technology",
-      "level": "Senior",
+      "level": "Unspecified",
       "location": "India",
       "workplaceType": "unspecified",
       "department": "Technology",
       "sourceUrl": "https://boards.greenhouse.io/point72/jobs/8749943002?gh_jid=8749943002",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-09-02",
       "contentHash": "96d071f497d15b2edd0a844a0a12ba60c21c160b09589ed6b6496739ae2fa33d",
       "competencies": [
         "security",
@@ -1243,9 +1162,7 @@
         "Security testing",
         "Agile / Scrum"
       ],
-      "facts": {
-        "yearsMin": 30
-      }
+      "facts": {}
     }
   ]
 }

@@ -7,40 +7,9 @@
   "sector": "Semiconductor Metrology, Defect Inspection & Optical Systems",
   "headquarters": "Chennai, Tamil Nadu",
   "website": "",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
-  "liveRoleCount": 1,
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
+  "liveRoleCount": 0,
   "status": "verified",
   "confidence": "high",
-  "roles": [
-    {
-      "id": "sr-743999666738362",
-      "title": "Software Engineer",
-      "level": "Unspecified",
-      "location": "Chennai, Tamilnadu, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/kla-tencor/743999666738362",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "8358818b343f741622cee26a4c77c1df247803299c7cd9dc5299bb942f24d31c",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "Unit Testing",
-        "C++",
-        ".NET",
-        "C#"
-      ],
-      "named": [
-        "C++",
-        "C#",
-        ".NET",
-        "Unit testing"
-      ],
-      "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "Full-time"
-      }
-    }
-  ]
+  "roles": []
 }

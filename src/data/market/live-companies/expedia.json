@@ -7,7 +7,7 @@
   "sector": "Travel Tech",
   "headquarters": "Seattle, USA",
   "website": "https://www.expediagroup.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 4,
   "standalone": true,
   "status": "verified",
@@ -21,6 +21,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://expedia.wd108.myworkdayjobs.com/search/job/India---Gurgaon/Data-Scientist-III---Product-Analytics--Payments--Orders---Reservations_R-111402-1",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-05",
       "contentHash": "7a2324d9831195b43a9a3b33bf5e18dc24c03690f31a763e124e9106e9dd6e26",
       "competencies": [
         "python",
@@ -58,6 +59,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://expedia.wd108.myworkdayjobs.com/search/job/India---Gurgaon/Security-Engineer-II_R-110931",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-02",
       "contentHash": "33256da7307172ea2bb46e18e42c7b7e81c526712e61908408e058c4d7ca461a",
       "competencies": [
         "ml",

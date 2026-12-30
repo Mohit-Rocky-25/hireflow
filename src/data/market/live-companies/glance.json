@@ -7,7 +7,7 @@
   "sector": "Smart Lock Screen & AI Content",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://glance.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 3,
   "status": "verified",
   "confidence": "high",
@@ -21,6 +21,7 @@
       "department": "Glance AI - Tech",
       "sourceUrl": "https://job-boards.greenhouse.io/glance/jobs/8054888",
       "firstSeen": "2026-12-10T16:36:54.549Z",
+      "posted": "2026-07-27",
       "contentHash": "7f41667c0907c7192c36445955fe04d86643910f608129af1512ee7eebc87bd3",
       "competencies": [
         "java",
@@ -81,6 +82,7 @@
       "department": "Highlights - Tech & DS",
       "sourceUrl": "https://job-boards.greenhouse.io/glance/jobs/8476121",
       "firstSeen": "2026-12-13T15:45:35.834Z",
+      "posted": "2026-12-11",
       "contentHash": "2249f4a1a367d12101b5837b4268ab0c58f26a670e93e6328ff84cce2323c09a",
       "competencies": [
         "java",
@@ -122,6 +124,8 @@
         "Agile / Scrum"
       ],
       "facts": {
+        "yearsMin": 4,
+        "yearsMax": 8,
         "degree": "Bachelor’s degree"
       }
     },
@@ -134,6 +138,7 @@
       "department": "Highlights - Tech & DS",
       "sourceUrl": "https://job-boards.greenhouse.io/glance/jobs/8300089",
       "firstSeen": "2026-12-10T16:36:54.549Z",
+      "posted": "2026-10-19",
       "contentHash": "154d4884ecd6b3dd4897573c83be7ecbf55638149a77124c10a5b8966b2b19ee",
       "competencies": [
         "java",

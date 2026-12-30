@@ -7,7 +7,7 @@
   "sector": "Streaming & Media",
   "headquarters": "San Jose, USA",
   "website": "https://www.roku.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 3,
   "standalone": true,
   "status": "verified",
@@ -22,6 +22,7 @@
       "department": "225 - Advertising Engineering",
       "sourceUrl": "https://www.weareroku.com/jobs/7974536?gh_jid=7974536",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-06-18",
       "contentHash": "6fc01e8f05d20bb90ef331ca61146520b51f8a48d4db7e9937903a1af04f0dec",
       "competencies": [
         "java",
@@ -69,6 +70,7 @@
       "department": "224 - Search & Recommendations",
       "sourceUrl": "https://www.weareroku.com/jobs/7648993?gh_jid=7648993",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-02-24",
       "contentHash": "0c799c0455670b72905db5e370d8faaf833443941cf7a315dbc1582dacc9dd02",
       "competencies": [
         "java",
@@ -109,6 +111,7 @@
       "department": "220 - Cloud Tech",
       "sourceUrl": "https://www.weareroku.com/jobs/8048097?gh_jid=8048097",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-08-13",
       "contentHash": "7e3d099d1f3d9d51b770e4a9381fa35ec877af7c879e06e3ae8692ecff8744b8",
       "competencies": [
         "python",

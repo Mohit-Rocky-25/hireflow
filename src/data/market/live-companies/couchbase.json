@@ -7,7 +7,7 @@
   "sector": "Databases",
   "headquarters": "Santa Clara, USA",
   "website": "https://www.couchbase.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 6,
   "standalone": true,
   "status": "verified",
@@ -22,6 +22,7 @@
       "department": "340 Demand Generation",
       "sourceUrl": "https://job-boards.greenhouse.io/couchbaseinc/jobs/4738379006",
       "firstSeen": "2026-12-24T06:10:43.788Z",
+      "posted": "2026-12-24",
       "contentHash": "6cedb90fcdd267d02b852dca9a1e12eb31627aeec6619acb966f1d4b6d7e7c9a",
       "competencies": [
         "react",
@@ -80,6 +81,7 @@
       "department": "520 Tech Support",
       "sourceUrl": "https://job-boards.greenhouse.io/couchbaseinc/jobs/4733702006",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-08",
       "contentHash": "d951f1ed3fb7147067d813b9f921e28173223e84f6850f21732aa152a5d19c2c",
       "competencies": [
         "golang",
@@ -118,6 +120,7 @@
       "department": "110 R&D Core",
       "sourceUrl": "https://job-boards.greenhouse.io/couchbaseinc/jobs/4729241006",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-25",
       "contentHash": "ffd2f729a402566f61bd6fab9f2b969900e1d5a1d0a6430a24785b15b9bf18d2",
       "competencies": [
         "java",
@@ -165,6 +168,7 @@
       "department": "110 R&D Core",
       "sourceUrl": "https://job-boards.greenhouse.io/couchbaseinc/jobs/4733833006",
       "firstSeen": "2026-12-29T07:12:48.191Z",
+      "posted": "2026-12-28",
       "contentHash": "4f0770b1e7dcd483f5d83ed46ffafe09ca442723793d79ccfb8c02a7074bcff5",
       "competencies": [
         "java",
@@ -210,6 +214,7 @@
       "department": "245 Solution Architects",
       "sourceUrl": "https://job-boards.greenhouse.io/couchbaseinc/jobs/4692093006",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-07-09",
       "contentHash": "20e2b858fe730822a956b3c3f46a75f4dfeaa97e11c636dc7a23d2b05ecc8ece",
       "competencies": [
         "aws",
@@ -246,6 +251,7 @@
       "department": "520 Tech Support",
       "sourceUrl": "https://job-boards.greenhouse.io/couchbaseinc/jobs/4733688006",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-17",
       "contentHash": "b2c9f5c15e40c1e8a46d7447dd99c8b36764ac35bbbe9ea34c23dd3903057489",
       "competencies": [
         "golang",

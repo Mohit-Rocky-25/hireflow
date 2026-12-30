@@ -7,7 +7,7 @@
   "sector": "Cloud Storage",
   "headquarters": "Boston, USA",
   "website": "https://www.nasuni.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 10,
   "standalone": true,
   "status": "verified",
@@ -22,6 +22,7 @@
       "department": "Engineering",
       "sourceUrl": "https://www.nasuni.com/about-us/careers/open-positions/?gh_jid=5451885008",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-11",
       "contentHash": "01f5a748ea578e4096af8818d12a5136b5f43234d4fec5f0f5d8c3ac66334733",
       "competencies": [
         "kubernetes",
@@ -54,7 +55,9 @@
         "Kubernetes",
         "Linux"
       ],
-      "facts": {}
+      "facts": {
+        "yearsMin": 9
+      }
     },
     {
       "id": "gh-5477788008",
@@ -65,6 +68,7 @@
       "department": "Professional Services (Engagement)",
       "sourceUrl": "https://www.nasuni.com/about-us/careers/open-positions/?gh_jid=5477788008",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-11",
       "contentHash": "700e262c34729ff8dd4f3eb324230f246c4928949f195cebf438782217ad30b2",
       "competencies": [
         "python",
@@ -105,6 +109,7 @@
       "department": "QA & DevOps",
       "sourceUrl": "https://www.nasuni.com/about-us/careers/open-positions/?gh_jid=5447736008",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-10-13",
       "contentHash": "065e6fdb6e598f6a9680d8598d973faa0da36f76d2d24ae467adb70dd80590f3",
       "competencies": [
         "python",
@@ -163,6 +168,7 @@
       "department": "Data & Analytics",
       "sourceUrl": "https://www.nasuni.com/about-us/careers/open-positions/?gh_jid=5460302008",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-14",
       "contentHash": "6b2735e5d9433baec8376a21d3c5576256af0738681e7950856fb4f912c14771",
       "competencies": [
         "python",
@@ -188,7 +194,9 @@
         "Salesforce",
         "Agile / Scrum"
       ],
-      "facts": {}
+      "facts": {
+        "yearsMin": 5
+      }
     },
     {
       "id": "gh-5447372008",
@@ -199,6 +207,7 @@
       "department": "Business Applications",
       "sourceUrl": "https://www.nasuni.com/about-us/careers/open-positions/?gh_jid=5447372008",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-10-13",
       "contentHash": "658cf2c1425eb45cd0ffbf995546fe0ef6d5487c8e17458d338fe87532a49d57",
       "competencies": [
         "databases",
@@ -242,6 +251,7 @@
       "department": "Professional Services (Engagement)",
       "sourceUrl": "https://www.nasuni.com/about-us/careers/open-positions/?gh_jid=5473351008",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-09",
       "contentHash": "ef3393eeab1e174f6c3106846426bed577edc01e30520021cc9304b7a9c7ebd6",
       "competencies": [
         "python",
@@ -280,6 +290,7 @@
       "department": "Engineering",
       "sourceUrl": "https://www.nasuni.com/about-us/careers/open-positions/?gh_jid=5454957008",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-02",
       "contentHash": "21cb0e767855f9cf7d5463e31af7e39d785e88fb32c0fb1299bf9e455ec82a64",
       "competencies": [
         "react",
@@ -336,6 +347,7 @@
       "department": "Engineering",
       "sourceUrl": "https://www.nasuni.com/about-us/careers/open-positions/?gh_jid=5508084008",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-18",
       "contentHash": "39d81d17884ad9f15026107eb137fb98b991ca6cbbc9526775672c22086b7efe",
       "competencies": [
         "java",
@@ -391,6 +403,7 @@
       "department": "Engineering",
       "sourceUrl": "https://www.nasuni.com/about-us/careers/open-positions/?gh_jid=5508257008",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-18",
       "contentHash": "0f8387a281067156a74cd3ad10b0c6376577ec7d641230a32e552a13f755b136",
       "competencies": [
         "python",
@@ -441,6 +454,7 @@
       "department": "Professional Services (Engagement)",
       "sourceUrl": "https://www.nasuni.com/about-us/careers/open-positions/?gh_jid=5481269008",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-20",
       "contentHash": "9fa80e9c9c6ff98f661e648938ed9bab6f85868039011b231528d501d9dc12e1",
       "competencies": [
         "nodejs",

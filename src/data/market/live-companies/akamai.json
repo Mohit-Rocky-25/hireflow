@@ -7,7 +7,7 @@
   "sector": "Cloud & Security",
   "headquarters": "Cambridge, USA",
   "website": "https://www.akamai.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 1,
   "standalone": true,
   "status": "verified",
@@ -22,6 +22,7 @@
       "department": "Solutions Engineering",
       "sourceUrl": "https://fa-extu-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/4098",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-09-29",
       "contentHash": "f5858891d01bd6fc0e85438e2fd8c33f5ac88ab0c1b0a841a0dc03cfaaec5827",
       "competencies": [
         "systemdesign",

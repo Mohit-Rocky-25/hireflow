@@ -7,67 +7,11 @@
   "sector": "Quantitative Trading & Algorithmic Market Making",
   "headquarters": "Mumbai / Bengaluru",
   "website": "",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
-  "liveRoleCount": 3,
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
+  "liveRoleCount": 1,
   "status": "verified",
   "confidence": "high",
   "roles": [
-    {
-      "id": "gh-6902979002",
-      "title": "Devops Engineer",
-      "level": "Unspecified",
-      "location": "Bangalore",
-      "workplaceType": "unspecified",
-      "department": "Core Engineering",
-      "sourceUrl": "https://job-boards.greenhouse.io/alphagrepsecurities/jobs/6902979002",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "e204d2fe162d86177389b108f25579928e817fc907fecf2a95689fd801214c55",
-      "competencies": [
-        "python",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Linux",
-        "Python",
-        "Root Cause Analysis & Debugging"
-      ],
-      "named": [
-        "Python",
-        "Linux"
-      ],
-      "facts": {}
-    },
-    {
-      "id": "gh-7266949002",
-      "title": "Devops Engineer",
-      "level": "Unspecified",
-      "location": "Bangalore",
-      "workplaceType": "unspecified",
-      "department": "Core Engineering",
-      "sourceUrl": "https://job-boards.greenhouse.io/alphagrepsecurities/jobs/7266949002",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "contentHash": "6401a7019d817ee3c63c1a18e30053c938c8e74bb409ed9a8dcfcb15e8e621b7",
-      "competencies": [
-        "python",
-        "ml",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Linux",
-        "Shell Scripting",
-        "Python",
-        "Machine Learning",
-        "Generative AI"
-      ],
-      "named": [
-        "Python",
-        "Shell scripting",
-        "Machine learning",
-        "Generative AI / LLMs",
-        "Linux"
-      ],
-      "facts": {}
-    },
     {
       "id": "gh-8964839002",
       "title": "Senior Systems Performance Engineer",
@@ -77,6 +21,7 @@
       "department": "Systems & Network",
       "sourceUrl": "https://job-boards.greenhouse.io/alphagrepsecurities/jobs/8964839002",
       "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-11-30",
       "contentHash": "449bfe03fa55a757f577a191d17a618360d8828de74935f574a8c8bded5fe051",
       "competencies": [
         "python",

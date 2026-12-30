@@ -7,7 +7,7 @@
   "sector": "Developer Tools",
   "headquarters": "San Francisco (India: Bangalore)",
   "website": "",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 12,
   "status": "verified",
   "confidence": "high",
@@ -58,7 +58,8 @@
       "facts": {
         "yearsMin": 10,
         "employment": "Full time"
-      }
+      },
+      "posted": "2026-12-17"
     },
     {
       "id": "wd-postman-JR1000159",
@@ -92,7 +93,8 @@
       ],
       "facts": {
         "employment": "Full time"
-      }
+      },
+      "posted": "2026-11-30"
     },
     {
       "id": "wd-postman-JR1000160-1",
@@ -301,6 +303,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://postman.wd108.myworkdayjobs.com/careers/job/Bangalore-India/Senior-Engineer--Search_JR1000017",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-07",
       "contentHash": "451f073a648a0b91fe0211b8176e09135e536312ab5f871bc78c8e30f5c0f0fe",
       "competencies": [
         "java",
@@ -355,6 +358,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://postman.wd108.myworkdayjobs.com/careers/job/Hyderabad-India/Senior-Engineer--IAM_JR1000041",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-20",
       "contentHash": "5c4e3599a6f0c13fbd1a1b19ccd9180352d578812f410722924e757af387fd0c",
       "competencies": [
         "java",
@@ -402,6 +406,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://postman.wd108.myworkdayjobs.com/careers/job/Bangalore-India/Senior-Engineer---AI_JR1000054",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-09-25",
       "contentHash": "d7630205227de30b165b7eb99e1ace0daa68f02f1c14575c1d5e1c77067d9c6d",
       "competencies": [
         "systemdesign",
@@ -429,6 +434,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://postman.wd108.myworkdayjobs.com/careers/job/Bangalore-India/Staff-Engineer---Observability-Platform_JR1000032",
       "firstSeen": "2026-12-22T11:47:54.674Z",
+      "posted": "2026-09-18",
       "contentHash": "1c3ce62526dbfd494911b4546f7d6c3dee6c108c7ea51809de78a0b9ac4ec458",
       "competencies": [
         "java",

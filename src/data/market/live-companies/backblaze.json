@@ -7,7 +7,7 @@
   "sector": "Cloud Storage",
   "headquarters": "San Mateo, USA",
   "website": "https://www.backblaze.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 1,
   "standalone": true,
   "status": "verified",
@@ -22,6 +22,7 @@
       "department": "Production Systems",
       "sourceUrl": "https://job-boards.greenhouse.io/backblaze/jobs/5372264008",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-08-10",
       "contentHash": "ba1c78fa9b3c1ab02b583b4e3c9abdc7b137b54e81b71063f45b5dc44ab24e7a",
       "competencies": [
         "python",

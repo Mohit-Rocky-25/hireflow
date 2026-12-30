@@ -7,7 +7,7 @@
   "sector": "Data & AI Platform",
   "headquarters": "Bozeman, USA",
   "website": "https://www.snowflake.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 6,
   "standalone": true,
   "status": "verified",
@@ -23,6 +23,7 @@
       "department": "Solution Engineering",
       "sourceUrl": "https://jobs.ashbyhq.com/snowflake/7297bab6-d578-437d-b8de-b3fd85a2f5a1",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-21",
       "contentHash": "d15947ec8908c33dbe7e1756f93df89a44e2bcc308d4729808e73a667238f6c3",
       "competencies": [
         "python",
@@ -70,6 +71,7 @@
       "department": "Solution Engineering",
       "sourceUrl": "https://jobs.ashbyhq.com/snowflake/dd74b9e7-ebed-4d23-94d0-1fbb4d90b180",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-10-29",
       "contentHash": "79532a40b8712bfa8d69474854f34ef958e47745ec8415b0044316bc046e9d87",
       "competencies": [
         "python",
@@ -117,6 +119,7 @@
       "department": "Engineering",
       "sourceUrl": "https://jobs.ashbyhq.com/snowflake/96d20061-a887-44a4-87e7-1a033e68f2ff",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-10",
       "contentHash": "f6ff03ded7a3c3990b0794d3843ee6123939f6426122a83df30a8ef0c1b894b3",
       "competencies": [
         "java",
@@ -166,6 +169,7 @@
       "department": "Global Support",
       "sourceUrl": "https://jobs.ashbyhq.com/snowflake/86da04ed-74b3-4cde-aa86-98cb580f63a6",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-23",
       "contentHash": "efc578ac6d834153df5ddba1dc56e1444ad964c63ec3b6eabd9defc8e05a3b88",
       "competencies": [
         "aws",
@@ -205,6 +209,7 @@
       "department": "Professional Services",
       "sourceUrl": "https://jobs.ashbyhq.com/snowflake/ed2af114-3dd7-4f9d-8c26-24dd4b26a754",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-16",
       "contentHash": "001190bf57a0ab57d9698b9f5dfa6f73285932728cdf74e5b08b003f43968b94",
       "competencies": [
         "java",
@@ -263,6 +268,7 @@
       "department": "Engineering",
       "sourceUrl": "https://jobs.ashbyhq.com/snowflake/a276eb40-644b-4384-9d9a-bae1c263baa6",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-03",
       "contentHash": "f755e0691717f102b623ac5fc783fbe32d58ce6768d7dba990092704b214a38e",
       "competencies": [
         "python",

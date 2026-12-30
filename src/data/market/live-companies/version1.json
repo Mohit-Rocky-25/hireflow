@@ -7,7 +7,7 @@
   "sector": "IT Services",
   "headquarters": "Dublin, Ireland",
   "website": "https://www.version1.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 10,
   "standalone": true,
   "status": "verified",
@@ -22,6 +22,7 @@
       "department": "Digital, Data and Cloud",
       "sourceUrl": "https://jobs.smartrecruiters.com/Version1/744000168882449",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-24",
       "contentHash": "fdd97855003f066136442afbb73046ba0abac1a75a24e7698a6ff1cd9074a0b8",
       "competencies": [
         "python",
@@ -63,12 +64,13 @@
     {
       "id": "sr-744000168228870",
       "title": "AI CoE Engineer",
-      "level": "Unspecified",
+      "level": "Senior",
       "location": "Bengaluru, KA, India",
       "workplaceType": "unspecified",
       "department": "Business Support",
       "sourceUrl": "https://jobs.smartrecruiters.com/Version1/744000168228870",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-21",
       "contentHash": "de7781f5b9264f934decc5e0904c5a11aaef10886c798578ba1fe8228afdd9ed",
       "competencies": [
         "python",
@@ -89,6 +91,8 @@
         "Azure"
       ],
       "facts": {
+        "yearsMin": 5,
+        "yearsMax": 8,
         "employment": "Full-time"
       }
     },
@@ -101,6 +105,7 @@
       "department": "Public Sector & Utilities (Ireland)",
       "sourceUrl": "https://jobs.smartrecruiters.com/Version1/744000167396850",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-16",
       "contentHash": "aaf3b5bc620a32f004448a664fc4367dcde76aa439ede4a3a264f7eb7f3666a9",
       "competencies": [
         "java",
@@ -156,6 +161,7 @@
       "department": "Digital, Data and Cloud",
       "sourceUrl": "https://jobs.smartrecruiters.com/Version1/744000166910700",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-14",
       "contentHash": "78d9535ee490375cc3dd726e313e5c035baa228a916eadd6c79d04ffd3df47ed",
       "competencies": [
         "python",
@@ -190,6 +196,7 @@
       "department": "Digital, Data and Cloud",
       "sourceUrl": "https://jobs.smartrecruiters.com/Version1/744000166903509",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-14",
       "contentHash": "77a3e3f130aae173d93dddf763dbff20f28983fe833ac4cc5ac52ffa07304955",
       "competencies": [
         "python",
@@ -220,6 +227,7 @@
         "IAM"
       ],
       "facts": {
+        "yearsMin": 6,
         "employment": "Intern"
       }
     },
@@ -232,6 +240,7 @@
       "department": "Digital, Data and Cloud",
       "sourceUrl": "https://jobs.smartrecruiters.com/Version1/744000164773840",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-02",
       "contentHash": "2086583e50242b811d6d40da0e53292309ff67e2f04143b62dd754dcddd46b4a",
       "competencies": [
         "python",
@@ -266,6 +275,7 @@
         "Agile / Scrum"
       ],
       "facts": {
+        "yearsMin": 5,
         "employment": "Full-time"
       }
     },
@@ -278,6 +288,7 @@
       "department": "Services Reliability Group",
       "sourceUrl": "https://jobs.smartrecruiters.com/Version1/744000161779469",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-16",
       "contentHash": "8d45059753f2960c8656a6d2f1d3e772a0dbf8879c1a4077efd44ad323ce6738",
       "competencies": [
         "java",
@@ -335,6 +346,7 @@
       "department": "Digital, Data and Cloud",
       "sourceUrl": "https://jobs.smartrecruiters.com/Version1/744000161287079",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-12",
       "contentHash": "84b594daad5f7990ca618784cf6085ce78f93456356f561191974aa9706cd0df",
       "competencies": [
         "java",
@@ -393,6 +405,7 @@
       "department": "Business Support",
       "sourceUrl": "https://jobs.smartrecruiters.com/Version1/744000159360849",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-03",
       "contentHash": "b9d6bf92154055c3f43381f51f206eaad2ea548a3bfe1089f01f7e31e793de81",
       "competencies": [
         "python",
@@ -423,6 +436,7 @@
         "Networking"
       ],
       "facts": {
+        "yearsMin": 8,
         "employment": "Full-time"
       }
     },
@@ -435,6 +449,7 @@
       "department": "Business Support",
       "sourceUrl": "https://jobs.smartrecruiters.com/Version1/744000158708119",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-10-30",
       "contentHash": "6beb1a668c59fe1009f8642388eaedd1a5229f5e26c000cb5c642decdb13e362",
       "competencies": [
         "python",
@@ -453,6 +468,8 @@
         "AWS"
       ],
       "facts": {
+        "yearsMin": 5,
+        "yearsMax": 8,
         "employment": "Full-time"
       }
     }

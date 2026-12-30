@@ -7,7 +7,7 @@
   "sector": "CRM & Support SaaS",
   "headquarters": "Palo Alto, USA",
   "website": "https://devrev.ai",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 1,
   "standalone": true,
   "status": "verified",
@@ -22,6 +22,7 @@
       "department": "Sales Engineering",
       "sourceUrl": "https://job-boards.greenhouse.io/devrev/jobs/6270802004",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-02",
       "contentHash": "f13bc7ef8adc6e33218a97988bdb773970ae3e8213a4e0f3cc0fd2de63294c2b",
       "competencies": [
         "ml",

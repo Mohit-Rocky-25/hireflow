@@ -7,7 +7,7 @@
   "sector": "Aerospace, Industrial Automation & Connected Software",
   "headquarters": "Bengaluru, Karnataka",
   "website": "",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 2,
   "status": "verified",
   "confidence": "high",
@@ -21,6 +21,7 @@
       "department": "Engineering",
       "sourceUrl": "https://ibqbjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/162991",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-13",
       "contentHash": "83c42395639f4dc508e0cffe27955b4efb7b258beeea8ef1808e97dc4ec1a32c",
       "competencies": [
         "databases",
@@ -56,6 +57,7 @@
       "department": "Engineering",
       "sourceUrl": "https://ibqbjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/162195",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-11",
       "contentHash": "54d2480de17229d9c3ba04d0c46f90367273907e813c193b93be1f6d14f4a1fb",
       "competencies": [
         "ml",

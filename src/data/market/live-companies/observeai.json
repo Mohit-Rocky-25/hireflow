@@ -7,7 +7,7 @@
   "sector": "Conversation AI",
   "headquarters": "",
   "website": "https://www.observe.ai",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 1,
   "standalone": true,
   "status": "verified",
@@ -22,6 +22,7 @@
       "department": "Customer Support",
       "sourceUrl": "https://www.observe.ai/position?gh_jid=5457986008",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-02",
       "contentHash": "f5bd114b6da8f248a20b6f776b2237a766c6bd998ea315b14b45fec0d3f69d4d",
       "competencies": [
         "python",

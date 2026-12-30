@@ -7,9 +7,9 @@
   "sector": "E-commerce / Cloud",
   "headquarters": "Seattle, WA",
   "website": "https://amazon.jobs/en/job_categories/software-development",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 80,
-  "boardRoleCount": 632,
+  "boardRoleCount": 630,
   "noSkillIds": [
     "amzn-10637640",
     "amzn-10636423",
@@ -38,7 +38,10 @@
     "amzn-10493817",
     "amzn-10479660",
     "amzn-10436667",
-    "amzn-3178607"
+    "amzn-3178607",
+    "amzn-3146219",
+    "amzn-3132982",
+    "amzn-3122817"
   ],
   "status": "verified",
   "confidence": "high",
@@ -52,6 +55,7 @@
       "department": "Administrative Support",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10563243/technical-infrastructure-program-manager-intern",
       "firstSeen": "2026-12-29T07:12:48.191Z",
+      "posted": "2026-12-28",
       "contentHash": "a08470bb569ba7dea63d5538b82b1fbb6f4d9a2e3fb90acc3d936e634b0356e3",
       "competencies": [
         "aws",
@@ -78,6 +82,7 @@
       "department": "Operations, IT, & Support Engineering",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10627610/data-center-security-intern-data-center-security",
       "firstSeen": "2026-12-23T06:05:15.337Z",
+      "posted": "2026-12-14",
       "contentHash": "2ebcf3a232508c69fadda8b4d6fafa10e6c2556ce5e7320cde1ff8b78685a733",
       "competencies": [
         "aws",
@@ -103,6 +108,7 @@
       "department": "Operations, IT, & Support Engineering",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10429234/it-support-engineer-i-ops-tech-solutions-delivery",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-05-25",
       "contentHash": "0b62893a90871fa18ed0fe2cb02c490dbe1b8376ed742aab9ac173ecbd20604b",
       "competencies": [
         "systemdesign",
@@ -137,6 +143,7 @@
       "department": "Operations, IT, & Support Engineering",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10447609/it-support-engineer-i",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-06-12",
       "contentHash": "0171f7ff7ce7c8812d666490c6fe5bf11b22d0c6b3ec7421900e80848a7174c7",
       "competencies": [
         "systemdesign",
@@ -153,6 +160,7 @@
         "Operating systems"
       ],
       "facts": {
+        "yearsMin": 2,
         "degree": "Bachelor’s degree",
         "employment": "full-time"
       }
@@ -166,6 +174,7 @@
       "department": "Operations, IT, & Support Engineering",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10452665/it-application-engineer-cash-application-ofa-cash-application",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-06-18",
       "contentHash": "c7a9e7962be511df6bbf09d7b2716bd2e54a844fa6f48f519b87af6d66e70ce9",
       "competencies": [
         "databases",
@@ -191,6 +200,7 @@
       "department": "Operations, IT, & Support Engineering",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10454930/it-support-engineer-i",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-06-22",
       "contentHash": "282ffbcdee31d9ec6dc0cf8501979d48be33ba9871b26cc96c90044af1b8380c",
       "competencies": [
         "systemdesign",
@@ -225,6 +235,7 @@
       "department": "Software Development",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10470829/software-dev-engineer-i-ftc",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-07-10",
       "contentHash": "9161ebb0451ecf22e4ea90d01b2062579828f86a313416376f1a4621aa7d8138",
       "competencies": [
         "kubernetes",
@@ -237,6 +248,7 @@
         "DynamoDB"
       ],
       "facts": {
+        "yearsMin": 1,
         "degree": "Bachelor’s degree",
         "employment": "full-time"
       }
@@ -250,6 +262,7 @@
       "department": "Operations, IT, & Support Engineering",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10472531/it-support-engineer-i-ops-tech-solutions-delivery",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-07-13",
       "contentHash": "8e3cae4e2570707e5f6222db0b5023ea93b7fa984c1961b1d28b9eb2623310de",
       "competencies": [
         "systemdesign",
@@ -277,35 +290,6 @@
       }
     },
     {
-      "id": "amzn-10498164",
-      "title": "Data Centre Linux & HW Engineer, India, Data Center Operations",
-      "level": "Entry / Fresher",
-      "location": "Hyderabad, India",
-      "workplaceType": "unspecified",
-      "department": "Facilities, Maintenance, & Real Estate",
-      "sourceUrl": "https://www.amazon.jobs/en/jobs/10498164/data-centre-linux-hw-engineer-india-data-center-operations",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "78fd486c517d1425216cc65dff7606b6072e7446d5eee2326f55588731412311",
-      "competencies": [
-        "aws",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Linux",
-        "AWS",
-        "Computer Networks",
-        "Root Cause Analysis & Debugging"
-      ],
-      "named": [
-        "AWS",
-        "Linux"
-      ],
-      "facts": {
-        "yearsMin": 1,
-        "employment": "full-time"
-      }
-    },
-    {
       "id": "amzn-10503821",
       "title": "Optical Network Development Engineer , Capacity Restoration Team",
       "level": "Entry / Fresher",
@@ -314,6 +298,7 @@
       "department": "Operations, IT, & Support Engineering",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10503821/optical-network-development-engineer-capacity-restoration-team",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-08-17",
       "contentHash": "4c93844bb5b619ab20f5c2b7d71521fa954d2b6046e90ef51453b26686c531aa",
       "competencies": [
         "python",
@@ -356,6 +341,7 @@
       "department": "Systems, Quality, & Security Engineering",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10522139/system-development-engineer-i-amazon",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-08-31",
       "contentHash": "9dd44ec18d7c8eb9d98cc5803b738026a905d32460e45598d7a10128b87ba441",
       "competencies": [
         "java",
@@ -416,6 +402,7 @@
       "department": "Software Development",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10535923/network-development-engineer-corporate-network-engineering-core",
       "firstSeen": "2026-12-30T06:35:16.719Z",
+      "posted": "2026-09-10",
       "contentHash": "e7a3089c7d367ba501f7e2f4a3fc6b6a13b8535176ea710716b1d66657803967",
       "competencies": [
         "python",
@@ -460,6 +447,7 @@
       "department": "Business Intelligence",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10557558/business-intel-engineer-i-finops",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-09-23",
       "contentHash": "332c90a87554c8e39601e0bca0a2840f3217baa9cf05635b4c1c1b07dc980d02",
       "competencies": [
         "java",
@@ -495,78 +483,6 @@
       }
     },
     {
-      "id": "amzn-10561005",
-      "title": "Software Development Engineer, Time & Pay Innovation",
-      "level": "Entry / Fresher",
-      "location": "Hyderabad, India",
-      "workplaceType": "unspecified",
-      "department": "Software Development",
-      "sourceUrl": "https://www.amazon.jobs/en/jobs/10561005/software-development-engineer-time-pay-innovation",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "f354e225bfd3b00fab209a4bba1f0aea88ef4ed5c2e9d7c061b3ecc16a77ac23",
-      "competencies": [
-        "java",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Object-Oriented Design",
-        "Data Modeling",
-        "Message Queuing Patterns",
-        "C#",
-        "C++",
-        "Java",
-        "Technical Leadership & Mentorship",
-        "Jira & Agile"
-      ],
-      "named": [
-        "Java",
-        "C++",
-        "C#",
-        "Object-oriented programming"
-      ],
-      "facts": {
-        "yearsMin": 1,
-        "degree": "Bachelor’s degree",
-        "employment": "full-time"
-      }
-    },
-    {
-      "id": "amzn-10561007",
-      "title": "Software Development Engineer, Time & Pay Innovation",
-      "level": "Entry / Fresher",
-      "location": "Hyderabad, India",
-      "workplaceType": "unspecified",
-      "department": "Software Development",
-      "sourceUrl": "https://www.amazon.jobs/en/jobs/10561007/software-development-engineer-time-pay-innovation",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "f354e225bfd3b00fab209a4bba1f0aea88ef4ed5c2e9d7c061b3ecc16a77ac23",
-      "competencies": [
-        "java",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Object-Oriented Design",
-        "Data Modeling",
-        "Message Queuing Patterns",
-        "C#",
-        "C++",
-        "Java",
-        "Technical Leadership & Mentorship",
-        "Jira & Agile"
-      ],
-      "named": [
-        "Java",
-        "C++",
-        "C#",
-        "Object-oriented programming"
-      ],
-      "facts": {
-        "yearsMin": 1,
-        "degree": "Bachelor’s degree",
-        "employment": "full-time"
-      }
-    },
-    {
       "id": "amzn-10565538",
       "title": "Data Engineer I, Business Data Technologies",
       "level": "Entry / Fresher",
@@ -575,6 +491,7 @@
       "department": "Business Intelligence",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10565538/data-engineer-i-business-data-technologies",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-09-30",
       "contentHash": "d0c8fc6f41dfd14e5e850a3f30109a79d696e450e1d03f28b1780e3836acf160",
       "competencies": [
         "python",
@@ -618,6 +535,7 @@
       "department": "Systems, Quality, & Security Engineering",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10576573/system-development-engineer-i-amazon",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-10-13",
       "contentHash": "742b2c41dd40e4deb20ce51a98b6e7cb4e0f392891918f427523a1c5aab66ac5",
       "competencies": [
         "java",
@@ -680,6 +598,7 @@
       "department": "Software Development",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10580008/software-development-engineer-i",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-10-15",
       "contentHash": "8160783371f0b7fb19b296bcf9c8fde2ea54dab6ec50b1895dc843cb93185601",
       "competencies": [
         "systemdesign",
@@ -695,6 +614,7 @@
         "Data structures and algorithms"
       ],
       "facts": {
+        "yearsMin": 1,
         "degree": "Bachelor’s degree",
         "employment": "full-time"
       }
@@ -708,6 +628,7 @@
       "department": "Data Science",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10597397/data-engineer-i-spiv-data-engineering",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-05",
       "contentHash": "cb5a1830f367af0ea0afd09a21ba50d0ba49ea0557594cfbdd9d6b6889c73c07",
       "competencies": [
         "python",
@@ -747,6 +668,7 @@
       "department": "Business Intelligence",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10601582/data-engineer-i-dsp-analytics",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-10",
       "contentHash": "e7b66d95ff910487dc038d84345bd15ece810919d4ea02dd830caa4b50cc2ac5",
       "competencies": [
         "python",
@@ -799,6 +721,7 @@
       "department": "Software Development",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10605737/software-dev-engineer-i-l4",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-17",
       "contentHash": "4bdb12828a1b173217ca02a2182cc24d64b0c11e883b4c76e38a44abbdc0f355",
       "competencies": [
         "aws",
@@ -819,6 +742,8 @@
         "Operating systems"
       ],
       "facts": {
+        "yearsMin": 1,
+        "yearsMax": 3,
         "degree": "Bachelor’s degree",
         "employment": "full-time"
       }
@@ -832,6 +757,7 @@
       "department": "Fulfillment & Operations Management",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10607845/support-engineer-global-solutions-risk-compliance-gsrc",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-18",
       "contentHash": "5d572b6929d507c794c565ca1ce2def61d8b950e66a4f51c5d8a9ee7d8698c43",
       "competencies": [
         "python",
@@ -890,6 +816,7 @@
       "department": "Administrative Support",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10611254/associate-ml-data-operations-go-ai-operations",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-23",
       "contentHash": "72aeadf495839dea92157180fdf15d0c67c22ee89274eb30aa67baae77ebaed1",
       "competencies": [
         "ml",
@@ -919,6 +846,7 @@
       "department": "Administrative Support",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10611291/associate-ml-data-operations-go-ai-operations",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-23",
       "contentHash": "72aeadf495839dea92157180fdf15d0c67c22ee89274eb30aa67baae77ebaed1",
       "competencies": [
         "ml",
@@ -948,6 +876,7 @@
       "department": "Operations, IT, & Support Engineering",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10614378/it-support-engineer-i-rad",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-25",
       "contentHash": "da0b7525c355410b64857a336009c15d9773a49ff25b580e8ce2c05ce8d216ca",
       "competencies": [
         "aws",
@@ -987,6 +916,7 @@
       "department": "Operations, IT, & Support Engineering",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10615635/support-engineer-intelligent-document-processing-cors-rapid-solutions",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-27",
       "contentHash": "299537263b7911929b01334d079c117dc827a0cae86ab2d44b9b9beefb3f07be",
       "competencies": [
         "aws",
@@ -1034,6 +964,7 @@
       "department": "Operations, IT, & Support Engineering",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10615636/support-engineer-intelligent-document-processing-cors-rapid-solutions",
       "firstSeen": "2026-12-29T07:12:48.191Z",
+      "posted": "2026-11-27",
       "contentHash": "299537263b7911929b01334d079c117dc827a0cae86ab2d44b9b9beefb3f07be",
       "competencies": [
         "aws",
@@ -1073,6 +1004,33 @@
       }
     },
     {
+      "id": "amzn-10616535",
+      "title": "Software Development Engineer - Contractor, RoW SC Tech",
+      "level": "Entry / Fresher",
+      "location": "Gurugram, India",
+      "workplaceType": "unspecified",
+      "department": "Software Development",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10616535/software-development-engineer-contractor-row-sc-tech",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-11-30",
+      "contentHash": "2a087e0a8fd22513a1dce1bc87921720c2d24d129f611d0eaf16a7396a94a9d8",
+      "competencies": [
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning"
+      ],
+      "named": [
+        "Machine learning"
+      ],
+      "facts": {
+        "yearsMin": 1,
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
       "id": "amzn-10616803",
       "title": "Data Engineer I",
       "level": "Entry / Fresher",
@@ -1081,6 +1039,7 @@
       "department": "Data Science",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10616803/data-engineer-i",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-08",
       "contentHash": "970c760e0480a9c8fc0dbfd797c474fc966c542724d9264bb62f3ebf1abddbae",
       "competencies": [
         "python",
@@ -1120,6 +1079,7 @@
       "department": "Software Development",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10620761/data-engineer-i-iss-central-science-and-analytics",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-04",
       "contentHash": "6961401f045c87210c13db26c8ebd0eb83b2d4afd49cef54cafc75a3965450b4",
       "competencies": [
         "aws",
@@ -1161,6 +1121,7 @@
       "department": "Business Intelligence",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10624190/data-engineer-i-translation-services-data-and-analytics",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-09",
       "contentHash": "517d7ab81c43b722b1be9ef64b94f884b612348722ce9f0a992d4bca77683c2c",
       "competencies": [
         "python",
@@ -1203,6 +1164,7 @@
       "department": "Systems, Quality, & Security Engineering",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10624548/system-development-engineer-aft-support",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-09",
       "contentHash": "f428333098c29eb2719735cbe5b8c6e749803ea3caf95c4db69fdb3e663c82ee",
       "competencies": [
         "java",
@@ -1260,6 +1222,7 @@
       "department": "Systems, Quality, & Security Engineering",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10624591/quality-assurance-engineer-i-alexa-subscriptions-and-monetization",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-10",
       "contentHash": "d8c05f973070d428efa745f415cc56903068a6138e7c3833bc3bfada1bf40282",
       "competencies": [
         "python",
@@ -1296,6 +1259,7 @@
       "department": "Operations, IT, & Support Engineering",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10625261/data-engineer-i-data-engineer-i",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-10",
       "contentHash": "49ddd5e42498685ed7f93613c73f9f63d85b5b000870f14ebb931731f6802301",
       "competencies": [
         "python",
@@ -1344,6 +1308,7 @@
       "department": "Systems, Quality, & Security Engineering",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10627762/systems-development-engineer-i-fo-support-fo-support",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-14",
       "contentHash": "227c1d31c38665f6c849f17a9da8ff72d5f84946ce66fdcfc23a90a7074a65ac",
       "competencies": [
         "java",
@@ -1395,6 +1360,7 @@
       "department": "Systems, Quality, & Security Engineering",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10628059/quality-assurance-engineer-i-alexa-connectivity-devices",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-14",
       "contentHash": "db5d67c04d6cce4733f634221f865f4b882138f7c5108cb94258d5b2e1d055e7",
       "competencies": [
         "java",
@@ -1438,6 +1404,7 @@
       "department": "Systems, Quality, & Security Engineering",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10628226/system-development-engineer-i-transportation-financial-system",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-14",
       "contentHash": "4dc4b358d1cbbfaf5bfaa75eac413b06c355fcc5269ef15ae630ed12bdb01cb7",
       "competencies": [
         "java",
@@ -1495,6 +1462,7 @@
       "department": "Systems, Quality, & Security Engineering",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10628384/quality-assurance-engineer-i-alexa-connectivity-devices",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-14",
       "contentHash": "eb1deb6cdb32fbf98f41390c3ccdb01ac4ab5637fd9d53c68351b71e9d686b3a",
       "competencies": [
         "java",
@@ -1538,6 +1506,7 @@
       "department": "Hardware Development",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10631008/lab-engineer-i-device-os",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-16",
       "contentHash": "898a47cfef7624754551c849cc9aee248ea2980ce3dc4410c176d573a961d60f",
       "competencies": [
         "python",
@@ -1572,6 +1541,7 @@
       "department": "Systems, Quality, & Security Engineering",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10634023/system-development-engineer-amazon-global-logistics",
       "firstSeen": "2026-12-22T11:47:54.674Z",
+      "posted": "2026-12-21",
       "contentHash": "34a30fb3999638ccf3a4b83d531685e0155db2b2cc92ccae59fd9947001ff217",
       "competencies": [
         "java",
@@ -1625,6 +1595,7 @@
       "department": "Systems, Quality, & Security Engineering",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10634024/system-development-engineer-amazon-global-logistics",
       "firstSeen": "2026-12-22T11:47:54.674Z",
+      "posted": "2026-12-21",
       "contentHash": "25181f1fb548b38d8adafb6e1b5c2b848d7da257f280c1a70b840ee0674e4c32",
       "competencies": [
         "java",
@@ -1678,6 +1649,7 @@
       "department": "Business Intelligence",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10635021/business-intel-engineer-i-finops",
       "firstSeen": "2026-12-29T07:12:48.191Z",
+      "posted": "2026-12-28",
       "contentHash": "64ec785927cf31c499ed013e510a9a2f6b421de2ec183bba26060edfa16832b4",
       "competencies": [
         "java",
@@ -1721,6 +1693,7 @@
       "department": "Business Intelligence",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10638403/data-engineer-i-data-engineer-rbs",
       "firstSeen": "2026-12-30T06:35:16.719Z",
+      "posted": "2026-12-29",
       "contentHash": "9464b8a380e693b021fba10b99f49b8b8b8fc97ef114ddadc772b44301d7c00e",
       "competencies": [
         "python",
@@ -1760,35 +1733,6 @@
       }
     },
     {
-      "id": "amzn-3153804",
-      "title": "Data Centre Linux & HW Engineer, India, Data Center Operations",
-      "level": "Entry / Fresher",
-      "location": "Hyderabad, India",
-      "workplaceType": "unspecified",
-      "department": "Facilities, Maintenance, & Real Estate",
-      "sourceUrl": "https://www.amazon.jobs/en/jobs/3153804/data-centre-linux-hw-engineer-india-data-center-operations",
-      "firstSeen": "2026-12-22T11:47:54.674Z",
-      "contentHash": "78fd486c517d1425216cc65dff7606b6072e7446d5eee2326f55588731412311",
-      "competencies": [
-        "aws",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Linux",
-        "AWS",
-        "Computer Networks",
-        "Root Cause Analysis & Debugging"
-      ],
-      "named": [
-        "AWS",
-        "Linux"
-      ],
-      "facts": {
-        "yearsMin": 1,
-        "employment": "full-time"
-      }
-    },
-    {
       "id": "amzn-3153859",
       "title": "Data Centre Linux & HW Engineer, Data Center Operations",
       "level": "Entry / Fresher",
@@ -1797,6 +1741,7 @@
       "department": "Facilities, Maintenance, & Real Estate",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/3153859/data-centre-linux-hw-engineer-data-center-operations",
       "firstSeen": "2026-12-22T11:47:54.674Z",
+      "posted": "2026-01-06",
       "contentHash": "2d65c57f0e27d43fe9be9a7cdfeb8b232add0cf6f7bcc6bd1fa0981137f0c2ae",
       "competencies": [
         "aws",
@@ -1829,6 +1774,7 @@
       "department": "Systems, Quality, & Security Engineering",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/3205651/security-engineer-stores-application-security",
       "firstSeen": "2026-12-22T11:47:54.674Z",
+      "posted": "2026-03-16",
       "contentHash": "9cadb752e084683618680f4a12dd097da4e924efa0ca7dc8938c4eeb29a6b4be",
       "competencies": [
         "java",
@@ -1877,6 +1823,104 @@
       }
     },
     {
+      "id": "amzn-10372181",
+      "title": "SDET - Audio, SSG",
+      "level": "Mid-Level",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Software Development",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10372181/sdet-audio-ssg",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-03-20",
+      "contentHash": "00e6e6477e86ee58ed983014da530370a380ef682adf7f9283240a19a6d33143",
+      "competencies": [
+        "java",
+        "python",
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Server-Side Rendering",
+        "Site Reliability Engineering",
+        "Java",
+        "C++",
+        "C#",
+        "Object-Oriented Design",
+        "Python",
+        "Data Structures"
+      ],
+      "preferredSkills": [
+        "Linux",
+        "Machine Learning"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "C++",
+        "C#",
+        "Machine learning",
+        "Linux",
+        "Data structures and algorithms",
+        "Object-oriented programming",
+        "Test automation"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10375342",
+      "title": "Software Development Engineer, Sidewalk Cloud, Sidewalk Cloud",
+      "level": "Mid-Level",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Software Development",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10375342/software-development-engineer-sidewalk-cloud-sidewalk-cloud",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-03-25",
+      "contentHash": "2766e9ff8bfc7f6f5301c98c16a46ab0440b7032240e1a1feee7a7247b6ff399",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "aws",
+        "ml",
+        "kotlin",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS",
+        "Java",
+        "Kotlin",
+        "Go",
+        "Rust",
+        "Python",
+        "Machine Learning",
+        "Generative AI",
+        "Distributed Systems",
+        "Object-Oriented Design",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Go",
+        "Rust",
+        "Kotlin",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "AWS",
+        "Test automation"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
       "id": "amzn-10375504",
       "title": "Software Development Engineer, Buyer Safety Experience",
       "level": "Mid-Level",
@@ -1885,6 +1929,7 @@
       "department": "Operations, IT, & Support Engineering",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10375504/software-development-engineer-buyer-safety-experience",
       "firstSeen": "2026-12-22T11:47:54.674Z",
+      "posted": "2026-03-25",
       "contentHash": "2c3fa143985cba329c607e493ca4bd0cbb61fcdcb4d1bf403cc3554d7321345a",
       "competencies": [
         "ml",
@@ -1917,6 +1962,7 @@
       "department": "Software Development",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10379315/software-dev-engineer-ii",
       "firstSeen": "2026-12-22T11:47:54.674Z",
+      "posted": "2026-03-30",
       "contentHash": "733aaae168b5ea70f8b26344488fca729d2c597b1bae84ed77e8ea68006a110f",
       "competencies": [
         "concurrency",
@@ -1940,6 +1986,7 @@
         "Object-oriented programming"
       ],
       "facts": {
+        "yearsMin": 3,
         "degree": "Bachelor’s degree",
         "employment": "full-time"
       }
@@ -1953,6 +2000,7 @@
       "department": "Applied Science",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10388366/associate-ii-ml-data-operations-go-ai-operations",
       "firstSeen": "2026-12-22T11:47:54.674Z",
+      "posted": "2026-04-10",
       "contentHash": "40fbb676b1128ac8ef321d300c735239f733e47dd10c5a19eee0a220fbd8f332",
       "competencies": [
         "ml",
@@ -1982,6 +2030,7 @@
       "department": "Software Development",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10403403/software-development-engineer-ii-amazon",
       "firstSeen": "2026-12-22T11:47:54.674Z",
+      "posted": "2026-04-25",
       "contentHash": "f0d379396f4a5a352c1c60005675011389d6367e19509e1a52cd7dda913e8c11",
       "competencies": [
         "aws",
@@ -2009,6 +2058,102 @@
         "CI/CD"
       ],
       "facts": {
+        "yearsMin": 3,
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10423408",
+      "title": "Software Development Engineer, Inbound & Inventory Management Tech",
+      "level": "Mid-Level",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Software Development",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10423408/software-development-engineer-inbound-inventory-management-tech",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-05-19",
+      "contentHash": "7c149e4b739f50554048efb30074ccb32f05687fc8cf055a8b4827673883fea7",
+      "competencies": [
+        "aws",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS",
+        "Object-Oriented Design",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "AWS"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10427781",
+      "title": "Software Development Engineer, Amazon Time & Pay Innovation",
+      "level": "Mid-Level",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "Software Development",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10427781/software-development-engineer-amazon-time-pay-innovation",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-05-22",
+      "contentHash": "7a79eeb3c7edc86459c8cfa63571dd11241b1c15f3d8008c64e3253d35e92a22",
+      "competencies": [
+        "aws",
+        "kubernetes",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS",
+        "DynamoDB",
+        "Elastic Container Service",
+        "Object-Oriented Design"
+      ],
+      "preferredSkills": [
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "DynamoDB",
+        "AWS",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10428881",
+      "title": "Data Center Engineering Operations , DCEO",
+      "level": "Mid-Level",
+      "location": "Mumbai, India",
+      "workplaceType": "unspecified",
+      "department": "Operations, IT, & Support Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10428881/data-center-engineering-operations-dceo",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-05-23",
+      "contentHash": "4d559b4cd09ff1642373ea710c440fc1c8ba90289e9f45aa83566c4474b5432e",
+      "competencies": [
+        "aws",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS",
+        "Site Reliability Engineering",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "AWS"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "degree": "Bachelor’s degree",
         "employment": "full-time"
       }
     },
@@ -2021,6 +2166,7 @@
       "department": "Operations, IT, & Support Engineering",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10429586/dceo-engineer-dceo",
       "firstSeen": "2026-12-22T11:47:54.674Z",
+      "posted": "2026-05-26",
       "contentHash": "d88a5f7246ecd8ec23a7abfbd667dcba59d120a5230e3c332b6c7e86a7a8d330",
       "competencies": [
         "aws",
@@ -2041,6 +2187,102 @@
       }
     },
     {
+      "id": "amzn-10432009",
+      "title": "Applied Scientist, Alexa Edge AI",
+      "level": "Mid-Level",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Applied Science",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10432009/applied-scientist-alexa-edge-ai",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-05-27",
+      "contentHash": "dbd8854d851b4a245dde1db612c40586cf6e783f4ab593c19e6efe9186f3dc46",
+      "competencies": [
+        "java",
+        "python",
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Computer Vision",
+        "Deep Learning",
+        "Statistical Analysis & A/B Testing",
+        "Algorithms",
+        "Java",
+        "C++",
+        "Python"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "C++",
+        "Machine learning",
+        "Deep learning",
+        "Computer vision",
+        "Data structures and algorithms"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "degree": "Master’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10435882",
+      "title": "Software Development Engineer, FTV Frameworks and Performance",
+      "level": "Mid-Level",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Software Development",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10435882/software-development-engineer-ftv-frameworks-and-performance",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-06-01",
+      "contentHash": "ddc6deab3f173d6cf51105477ec66aab9e068f4da4533d09cc683960fc2c5cd1",
+      "competencies": [
+        "java",
+        "python",
+        "react",
+        "swift",
+        "kotlin",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Operating Systems",
+        "Android Development",
+        "Linux",
+        "iOS Development",
+        "System Design",
+        "C++",
+        "Java",
+        "Rust",
+        "C",
+        "React Native",
+        "Python",
+        "Object-Oriented Design"
+      ],
+      "preferredSkills": [
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "C++",
+        "Rust",
+        "React",
+        "React Native",
+        "Android",
+        "iOS",
+        "Linux",
+        "Operating systems"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
       "id": "amzn-10438456",
       "title": "Business Intel Engineer II,  IES CFX & Prime",
       "level": "Mid-Level",
@@ -2049,6 +2291,7 @@
       "department": "Business Intelligence",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10438456/business-intel-engineer-ii-ies-cfx-prime",
       "firstSeen": "2026-12-22T11:47:54.674Z",
+      "posted": "2026-06-03",
       "contentHash": "b92c1a6fded92b30ab485181cba26b6f47840b4e16967d86fe9a6e5c97179ab3",
       "competencies": [
         "python",
@@ -2097,6 +2340,7 @@
       "department": "Fulfillment & Operations Management",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10464501/business-intelligence-engineer-ii-aop",
       "firstSeen": "2026-12-22T11:47:54.674Z",
+      "posted": "2026-07-02",
       "contentHash": "ba7ba9245f5478517ff057ff85e531f79c252b44e7e00b0fcbe2eb156a8607c1",
       "competencies": [
         "python",
@@ -2148,6 +2392,7 @@
       "department": "Business Intelligence",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10464524/business-intelligence-engineer-aop-row-apex",
       "firstSeen": "2026-12-22T11:47:54.674Z",
+      "posted": "2026-07-02",
       "contentHash": "b30143eb79e0cc1912e38c55207400c6d9360b5546491b094dc6d20347034a0d",
       "competencies": [
         "python",
@@ -2196,6 +2441,7 @@
       "department": "Software Development",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10466660/ftvx-voice-experience-sde-ii-ftvx-team-voice-experience",
       "firstSeen": "2026-12-22T11:47:54.674Z",
+      "posted": "2026-07-06",
       "contentHash": "6c575bd53e2c234ada43650ab452742e9d0f13d5d773d1054f7e895dc6dd1f98",
       "competencies": [
         "java",
@@ -2216,6 +2462,7 @@
         "TypeScript"
       ],
       "facts": {
+        "yearsMin": 3,
         "degree": "Bachelor’s degree",
         "employment": "full-time"
       }
@@ -2229,6 +2476,7 @@
       "department": "Software Development",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10466786/programmer-analyst-ii-ship-with-amazon",
       "firstSeen": "2026-12-22T11:47:54.674Z",
+      "posted": "2026-07-06",
       "contentHash": "baf2ba5abd0a25632f331c8163fd25b7fd0de712b57f572de51e296a2fda738e",
       "competencies": [
         "java",
@@ -2263,6 +2511,66 @@
       }
     },
     {
+      "id": "amzn-10479653",
+      "title": "Software Development Engineer, Fulfillment by Amazon, FBA",
+      "level": "Mid-Level",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Software Development",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10479653/software-development-engineer-fulfillment-by-amazon-fba",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-07-21",
+      "contentHash": "24589c9618457d8372d34bd59844882bc9f619bc78c1d32b81c6c9911fee270d",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Object-Oriented Design",
+        "Statistical Analysis & A/B Testing"
+      ],
+      "preferredSkills": [
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [],
+      "facts": {
+        "yearsMin": 3,
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10486982",
+      "title": "Software Development Engineer, FBA",
+      "level": "Mid-Level",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Software Development",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10486982/software-development-engineer-fba",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-07-29",
+      "contentHash": "6be77b2a0b70d208ce39ae9f396c61f2e97a1ccc81fe2244e7468d9bdf89c40c",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Object-Oriented Design",
+        "Statistical Analysis & A/B Testing"
+      ],
+      "preferredSkills": [
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [],
+      "facts": {
+        "yearsMin": 3,
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
       "id": "amzn-10493121",
       "title": "Business Analyst II, Verification Risk Management Ops- Analytics",
       "level": "Mid-Level",
@@ -2271,6 +2579,7 @@
       "department": "Business Intelligence",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10493121/business-analyst-ii-verification-risk-management-ops-analytics",
       "firstSeen": "2026-12-22T11:47:54.674Z",
+      "posted": "2026-08-05",
       "contentHash": "e6a46e6c103fa94a3f7dec71c430ce578f42fd8a7de8a9d59c3bc6cb6fd2f5be",
       "competencies": [
         "python",
@@ -2308,6 +2617,7 @@
       "department": "Project/Program/Product Management--Technical",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10493904/business-intelligence-engineer-ii-mena-product",
       "firstSeen": "2026-12-22T11:47:54.674Z",
+      "posted": "2026-08-06",
       "contentHash": "0c7306b578482626030fe1947c9aaa2bd1683e0dc8580121f96ff897e0a63a05",
       "competencies": [
         "python",
@@ -2351,6 +2661,7 @@
       "department": "Business Intelligence",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10496631/business-analyst-ii-ww-fba-fba-analytics",
       "firstSeen": "2026-12-22T11:47:54.674Z",
+      "posted": "2026-08-10",
       "contentHash": "21c0b6c99bf5aa2be1248e6d617311718b65bdae04ff2047fe257c93d2772a17",
       "competencies": [
         "ml",
@@ -2375,6 +2686,117 @@
       }
     },
     {
+      "id": "amzn-10497207",
+      "title": "Software Development Engineer, Amazon OpenSearch Service - Plugins and Security",
+      "level": "Mid-Level",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Software Development",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10497207/software-development-engineer-amazon-opensearch-service-plugins-and-security",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-08-10",
+      "contentHash": "54b48c7e49dba9c6633564354030df8db529dd7b354d6eca0e07b54744f35737",
+      "competencies": [
+        "aws",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Elasticsearch",
+        "AWS",
+        "Algorithms",
+        "System Design",
+        "Distributed Systems",
+        "Object-Oriented Design",
+        "Big Data Technologies",
+        "Apache Spark"
+      ],
+      "preferredSkills": [
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Elasticsearch",
+        "Spark",
+        "Hadoop",
+        "AWS",
+        "Distributed systems",
+        "Data structures and algorithms",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10498164",
+      "title": "Data Centre Linux & HW Engineer, India, Data Center Operations",
+      "level": "Mid-Level",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "Facilities, Maintenance, & Real Estate",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10498164/data-centre-linux-hw-engineer-india-data-center-operations",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-08-11",
+      "contentHash": "78fd486c517d1425216cc65dff7606b6072e7446d5eee2326f55588731412311",
+      "competencies": [
+        "aws",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Linux",
+        "AWS",
+        "Computer Networks",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "AWS",
+        "Linux"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10502034",
+      "title": "Software dev engineer, WWGST Workforce management",
+      "level": "Mid-Level",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Software Development",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10502034/software-dev-engineer-wwgst-workforce-management",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-08-14",
+      "contentHash": "9d237d8a470160de5544010ec6ff28392ad06522336d8dfe756ec22e182112d5",
+      "competencies": [
+        "java",
+        "aws",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "Linux",
+        "AWS",
+        "Object-Oriented Design"
+      ],
+      "preferredSkills": [
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Java",
+        "AWS",
+        "Linux"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
       "id": "amzn-10509892",
       "title": "Software Dev Engineer II, Profit Intelligence",
       "level": "Mid-Level",
@@ -2383,6 +2805,7 @@
       "department": "Software Development",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10509892/software-dev-engineer-ii-profit-intelligence",
       "firstSeen": "2026-12-22T11:47:54.674Z",
+      "posted": "2026-08-21",
       "contentHash": "d9e2e22ca6d2c7ab774f8a0a5897a3aefa5612f1eabda00220caecc3c18de025",
       "competencies": [
         "java",
@@ -2418,6 +2841,7 @@
         "Agile / Scrum"
       ],
       "facts": {
+        "yearsMin": 3,
         "degree": "Bachelor’s degree",
         "employment": "full-time"
       }
@@ -2431,6 +2855,7 @@
       "department": "Business Intelligence",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10512619/data-engineer-ii-midas-digital-acceleration",
       "firstSeen": "2026-12-22T11:47:54.674Z",
+      "posted": "2026-08-24",
       "contentHash": "b99baf6e49aeaba927345b16977fbb15e9ca11e92bfcaa4f7f6030ee4c502494",
       "competencies": [
         "aws",
@@ -2457,7 +2882,7 @@
         "IAM"
       ],
       "facts": {
-        "yearsMin": 3,
+        "yearsMin": 4,
         "employment": "full-time"
       }
     },
@@ -2470,6 +2895,7 @@
       "department": "Applied Science",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10514035/data-scientist-ii-seller-fee-science",
       "firstSeen": "2026-12-22T11:47:54.674Z",
+      "posted": "2026-08-25",
       "contentHash": "4cf7dbf3bf8959d39dce5618b9b48ab45ed67e9d0a43b0eac7c07861b47b96a0",
       "competencies": [
         "python",
@@ -2512,6 +2938,7 @@
       "department": "Data Science",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10515087/data-engineer-leasetech",
       "firstSeen": "2026-12-22T11:47:54.674Z",
+      "posted": "2026-08-25",
       "contentHash": "4604758139ca840971047a3fd3fdd9d845276aef87639c7269a255512f3a5c5e",
       "competencies": [
         "aws",
@@ -2548,6 +2975,7 @@
       "department": "Applied Science",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10516454/applied-scientist-ii-international-machine-learning",
       "firstSeen": "2026-12-22T11:47:54.674Z",
+      "posted": "2026-08-27",
       "contentHash": "6d59a23c42a7fb35613424e82ec0c5e15956e87455d80925194c7da2696cfe84",
       "competencies": [
         "java",
@@ -2575,6 +3003,7 @@
         "Data structures and algorithms"
       ],
       "facts": {
+        "yearsMin": 3,
         "degree": "Master’s degree",
         "employment": "full-time"
       }
@@ -2588,6 +3017,7 @@
       "department": "Software Development",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10517918/software-development-engineer-ii-in-pharmacy",
       "firstSeen": "2026-12-22T11:47:54.674Z",
+      "posted": "2026-08-28",
       "contentHash": "576b2da0795722e42c7f08ced0d0d9e3c8407ffc3e774b5a64cbd7322532cf89",
       "competencies": [
         "ml",
@@ -2606,7 +3036,7 @@
         "Generative AI / LLMs"
       ],
       "facts": {
-        "yearsMin": 2,
+        "yearsMin": 3,
         "degree": "Bachelor’s degree",
         "employment": "full-time"
       }
@@ -2620,6 +3050,7 @@
       "department": "Software Development",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10528516/software-dev-engineer-ii-paragon",
       "firstSeen": "2026-12-22T11:47:54.674Z",
+      "posted": "2026-09-03",
       "contentHash": "13cd230e30484b5f9b6aa3e5b3a6d91aa3ffd3bcd42c14ae5b7535359d253eca",
       "competencies": [
         "aws",
@@ -2636,6 +3067,81 @@
         "Distributed systems"
       ],
       "facts": {
+        "yearsMin": 1,
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10530754",
+      "title": "Software Development Engineer",
+      "level": "Mid-Level",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Software Development",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10530754/software-development-engineer",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-09-06",
+      "contentHash": "5003d8357200f41c758e43ec6f03a61881b66f2dceaa39efda35f78309af3827",
+      "competencies": [
+        "aws",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "AWS",
+        "Algorithms",
+        "Data Structures",
+        "Object-Oriented Design"
+      ],
+      "preferredSkills": [
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "AWS",
+        "Data structures and algorithms",
+        "Object-oriented programming"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10532199",
+      "title": "Wireless Network Development Engineer, Corporate Network Engineering",
+      "level": "Mid-Level",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Operations, IT, & Support Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10532199/wireless-network-development-engineer-corporate-network-engineering",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-09-08",
+      "contentHash": "d9face214ba4e8e2aa314229e8607eed2733ff73280e883f76b51bb7c0bef5f0",
+      "competencies": [
+        "python",
+        "aws",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "AWS",
+        "System Design",
+        "Operating Systems"
+      ],
+      "preferredSkills": [
+        "Linux",
+        "Shell Scripting"
+      ],
+      "named": [
+        "Python",
+        "Shell scripting",
+        "AWS",
+        "Linux",
+        "Operating systems"
+      ],
+      "facts": {
+        "yearsMin": 2,
         "degree": "Bachelor’s degree",
         "employment": "full-time"
       }
@@ -2649,6 +3155,7 @@
       "department": "Software Development",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10533782/software-dev-engineer-ii-infra-supply-chain-automation",
       "firstSeen": "2026-12-22T11:47:54.674Z",
+      "posted": "2026-09-09",
       "contentHash": "1179eeaed17cee5f89b0fd389130ad4b1bbbda9677599d899c8f41b4f15ce33b",
       "competencies": [
         "aws",
@@ -2682,6 +3189,7 @@
       "department": "Software Development",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10535774/software-dev-engineer-2",
       "firstSeen": "2026-12-22T11:47:54.674Z",
+      "posted": "2026-09-10",
       "contentHash": "c8e916f6c56b9cb7b5bed4c19b01d66208863164ec50474f44e0f1afa10372b3",
       "competencies": [
         "concurrency",
@@ -2697,6 +3205,7 @@
         "Agile / Scrum"
       ],
       "facts": {
+        "yearsMin": 3,
         "degree": "Bachelor’s degree",
         "employment": "full-time"
       }
@@ -2710,6 +3219,7 @@
       "department": "Software Development",
       "sourceUrl": "https://www.amazon.jobs/en/jobs/10538206/software-development-engineer-ii-amazon-now",
       "firstSeen": "2026-12-22T11:47:54.674Z",
+      "posted": "2026-09-12",
       "contentHash": "495e79caa645ff244bbaccaf9ccf86a148747363fa1f8c02daa8a826aa3ded51",
       "competencies": [
         "react",
@@ -2724,407 +3234,56 @@
         "React"
       ],
       "facts": {
+        "yearsMin": 3,
         "degree": "Bachelor’s degree",
         "employment": "full-time"
       }
     },
     {
-      "id": "amzn-10544324",
-      "title": "Software Development Engineer II, India HealthCare",
+      "id": "amzn-10543432",
+      "title": "Software Development Engineer, Sidewalk Cloud",
       "level": "Mid-Level",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
       "department": "Software Development",
-      "sourceUrl": "https://www.amazon.jobs/en/jobs/10544324/software-development-engineer-ii-india-healthcare",
-      "firstSeen": "2026-12-22T11:47:54.674Z",
-      "contentHash": "62461807be537ff4e6bfff48d849685b64d09dce5e0969c5666f6f4754b03cfc",
-      "competencies": [
-        "ml",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Machine Learning",
-        "Generative AI",
-        "Object-Oriented Design"
-      ],
-      "preferredSkills": [
-        "Technical Leadership & Mentorship"
-      ],
-      "named": [
-        "Machine learning",
-        "Generative AI / LLMs"
-      ],
-      "facts": {
-        "yearsMin": 2,
-        "degree": "Bachelor’s degree",
-        "employment": "full-time"
-      }
-    },
-    {
-      "id": "amzn-10553121",
-      "title": "Software Development Engineer II",
-      "level": "Mid-Level",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "Software Development",
-      "sourceUrl": "https://www.amazon.jobs/en/jobs/10553121/software-development-engineer-ii",
-      "firstSeen": "2026-12-22T11:47:54.674Z",
-      "contentHash": "1ea6b25de42e19575fb42ea6cf82abb83ddeec7b2cb1e5b00fdd6c55b90a1f2f",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "Object-Oriented Design",
-        "System Design",
-        "Jira & Agile",
-        "Technical Leadership & Mentorship"
-      ],
-      "named": [
-        "Agile / Scrum"
-      ],
-      "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "full-time"
-      }
-    },
-    {
-      "id": "amzn-10554991",
-      "title": "Data Scientist, SCOT (Supply Chain Optimization Technologies) RoW Tech",
-      "level": "Mid-Level",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "Data Science",
-      "sourceUrl": "https://www.amazon.jobs/en/jobs/10554991/data-scientist-scot-supply-chain-optimization-technologies-row-tech",
-      "firstSeen": "2026-12-22T11:47:54.674Z",
-      "contentHash": "f6e3e6fe6e181cc572f01fba94f592d66e48f55255b754d0009223d0c463155f",
-      "competencies": [
-        "python",
-        "ml",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Algorithms",
-        "Statistical Analysis & A/B Testing",
-        "Python",
-        "SQL",
-        "R",
-        "Machine Learning"
-      ],
-      "named": [
-        "Python",
-        "R",
-        "SQL",
-        "Machine learning",
-        "Statistics",
-        "Data structures and algorithms"
-      ],
-      "facts": {
-        "yearsMin": 2,
-        "employment": "full-time"
-      }
-    },
-    {
-      "id": "amzn-10556331",
-      "title": "SDE II, Amazon Business Operations",
-      "level": "Mid-Level",
-      "location": "Hyderabad, India",
-      "workplaceType": "unspecified",
-      "department": "Software Development",
-      "sourceUrl": "https://www.amazon.jobs/en/jobs/10556331/sde-ii-amazon-business-operations",
-      "firstSeen": "2026-12-22T11:47:54.674Z",
-      "contentHash": "dcaebfba69226e9cb80918cb5004331963005cebe714f30d1eada0f111ddb24a",
-      "competencies": [
-        "ml",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "System Design",
-        "Machine Learning",
-        "Object-Oriented Design",
-        "Technical Leadership & Mentorship"
-      ],
-      "named": [
-        "Machine learning",
-        "System design"
-      ],
-      "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "full-time"
-      }
-    },
-    {
-      "id": "amzn-10557329",
-      "title": "Software Development Engineer II, Amazon Payment Services",
-      "level": "Mid-Level",
-      "location": "Chennai, India",
-      "workplaceType": "unspecified",
-      "department": "Software Development",
-      "sourceUrl": "https://www.amazon.jobs/en/jobs/10557329/software-development-engineer-ii-amazon-payment-services",
-      "firstSeen": "2026-12-22T11:47:54.674Z",
-      "contentHash": "6ed5a6de8a7cc4a5ac6c085f263d9888efa5080aa807791dba227fbc22612c10",
-      "competencies": [
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Distributed Systems",
-        "High Availability & Fault Tolerance",
-        "Object-Oriented Design",
-        "Cross-Functional Collaboration"
-      ],
-      "preferredSkills": [
-        "Technical Leadership & Mentorship"
-      ],
-      "named": [
-        "Distributed systems"
-      ],
-      "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "full-time"
-      }
-    },
-    {
-      "id": "amzn-10558453",
-      "title": "Applied Scientist II, Cross Border Science and Analytics",
-      "level": "Mid-Level",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "Applied Science",
-      "sourceUrl": "https://www.amazon.jobs/en/jobs/10558453/applied-scientist-ii-cross-border-science-and-analytics",
-      "firstSeen": "2026-12-22T11:47:54.674Z",
-      "contentHash": "643b8dbb274bb6175e6d60aedd7ba1f701e7be9c9e9e423bdc765c2903187173",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10543432/software-development-engineer-sidewalk-cloud",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-09-15",
+      "contentHash": "097ee88f9db37f64933da12163cb8c6ea65c8117f1c963e5a1be8601e3c6f3f6",
       "competencies": [
         "java",
         "python",
-        "ml",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Machine Learning",
-        "Algorithms",
-        "Generative AI",
-        "Statistical Analysis & A/B Testing",
-        "Deep Learning",
-        "Natural Language Processing",
-        "Python",
-        "Java",
-        "ETL Pipelines",
-        "Feature Engineering",
-        "MLOps",
-        "C++",
-        "Data Structures"
-      ],
-      "preferredSkills": [
-        "Linux"
-      ],
-      "named": [
-        "Python",
-        "Java",
-        "C++",
-        "Scala",
-        "Machine learning",
-        "Deep learning",
-        "Generative AI / LLMs",
-        "NLP",
-        "Linux",
-        "Data structures and algorithms"
-      ],
-      "facts": {
-        "degree": "Master’s degree",
-        "employment": "full-time"
-      }
-    },
-    {
-      "id": "amzn-10558766",
-      "title": "Software Dev Engineer II, Amazon Payment Services",
-      "level": "Mid-Level",
-      "location": "Chennai, India",
-      "workplaceType": "unspecified",
-      "department": "Software Development",
-      "sourceUrl": "https://www.amazon.jobs/en/jobs/10558766/software-dev-engineer-ii-amazon-payment-services",
-      "firstSeen": "2026-12-22T11:47:54.674Z",
-      "contentHash": "0881f0c1f618259635b51914c47ba87a00c0f1b1f6e0a24bbb88976da9c79d82",
-      "competencies": [
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Distributed Systems",
-        "High Availability & Fault Tolerance",
-        "Cross-Functional Collaboration"
-      ],
-      "named": [
-        "Distributed systems"
-      ],
-      "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "full-time"
-      }
-    },
-    {
-      "id": "amzn-10558791",
-      "title": "Software Development Engineer II, FBA Capacity and Inventory Health Management",
-      "level": "Mid-Level",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "Software Development",
-      "sourceUrl": "https://www.amazon.jobs/en/jobs/10558791/software-development-engineer-ii-fba-capacity-and-inventory-health-management",
-      "firstSeen": "2026-12-22T11:47:54.674Z",
-      "contentHash": "94eee94aad42feb81196a0e3186b3bdc0cfa3aa65a46572e45e90ca8c7269a2e",
-      "competencies": [
-        "ml",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Algorithms",
-        "Load Balancing",
-        "Microservices",
-        "Object-Oriented Design",
-        "Unit Testing",
-        "CI/CD Pipelines",
-        "Jira & Agile"
-      ],
-      "preferredSkills": [
-        "Machine Learning",
-        "Technical Leadership & Mentorship"
-      ],
-      "named": [
-        "Machine learning",
-        "Generative AI / LLMs",
-        "CI/CD",
-        "Microservices",
-        "Data structures and algorithms",
-        "Object-oriented programming",
-        "Agile / Scrum"
-      ],
-      "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "full-time"
-      }
-    },
-    {
-      "id": "amzn-10558934",
-      "title": "Software Development Engineer II, Seller Partner Services Tech",
-      "level": "Mid-Level",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "Software Development",
-      "sourceUrl": "https://www.amazon.jobs/en/jobs/10558934/software-development-engineer-ii-seller-partner-services-tech",
-      "firstSeen": "2026-12-22T11:47:54.674Z",
-      "contentHash": "0b74128941209e9fb1707fa5f3509508915491c60ac1262b32d004b940b7eadf",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "Data Structures",
-        "Algorithms",
-        "Object-Oriented Design"
-      ],
-      "preferredSkills": [
-        "Technical Leadership & Mentorship"
-      ],
-      "named": [
-        "Data structures and algorithms"
-      ],
-      "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "full-time"
-      }
-    },
-    {
-      "id": "amzn-10560146",
-      "title": "Controls Engineer, Controls Deployment & Service India",
-      "level": "Mid-Level",
-      "location": "Hyderabad, India",
-      "workplaceType": "unspecified",
-      "department": "Operations, IT, & Support Engineering",
-      "sourceUrl": "https://www.amazon.jobs/en/jobs/10560146/controls-engineer-controls-deployment-service-india",
-      "firstSeen": "2026-12-22T11:47:54.674Z",
-      "contentHash": "dd2e959c71deb6cd121bf2c773340ae2bcb51ef7ce9e38ab4791de8548249489",
-      "competencies": [
+        "golang",
         "aws",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "AWS"
-      ],
-      "named": [
-        "AWS"
-      ],
-      "facts": {
-        "yearsMin": 3,
-        "degree": "Bachelor’s degree",
-        "employment": "full-time"
-      }
-    },
-    {
-      "id": "amzn-10561098",
-      "title": "Infrastructure Deployment Engineer, OID, IT Services",
-      "level": "Mid-Level",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "Operations, IT, & Support Engineering",
-      "sourceUrl": "https://www.amazon.jobs/en/jobs/10561098/infrastructure-deployment-engineer-oid-it-services",
-      "firstSeen": "2026-12-22T11:47:54.674Z",
-      "contentHash": "a8e295dbef597cbc5e27b13834cec3f0f5305632e560445de8c2c6558bd5d02f",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "Linux",
-        "Root Cause Analysis & Debugging"
-      ],
-      "named": [
-        "Linux"
-      ],
-      "facts": {
-        "yearsMin": 3,
-        "degree": "Bachelor’s degree",
-        "employment": "full-time"
-      }
-    },
-    {
-      "id": "amzn-10565065",
-      "title": "Software Development Engineer II, Books Purchase & Payments Experience",
-      "level": "Mid-Level",
-      "location": "Chennai, India",
-      "workplaceType": "unspecified",
-      "department": "Software Development",
-      "sourceUrl": "https://www.amazon.jobs/en/jobs/10565065/software-development-engineer-ii-books-purchase-payments-experience",
-      "firstSeen": "2026-12-23T06:05:15.337Z",
-      "contentHash": "b13522d01d7b38934c0ff62bc356b47c2c7f96d33c3e99057726e8dd5de45100",
-      "competencies": [
-        "java",
-        "swift",
+        "ml",
         "kotlin",
+        "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Android Development",
-        "iOS Development",
+        "AWS",
         "Java",
-        "C++",
+        "Kotlin",
+        "Go",
+        "Rust",
+        "Python",
+        "Machine Learning",
+        "Distributed Systems",
         "Object-Oriented Design",
-        "Data Structures",
-        "Algorithms",
-        "Technical Leadership & Mentorship",
-        "Jira & Agile",
-        "Computer Science Fundamentals"
+        "Technical Leadership & Mentorship"
       ],
       "named": [
+        "Python",
         "Java",
-        "C++",
-        "Android",
-        "iOS",
-        "Data structures and algorithms",
-        "Object-oriented programming"
+        "Go",
+        "Rust",
+        "Kotlin",
+        "Machine learning",
+        "AWS",
+        "Test automation"
       ],
       "facts": {
+        "yearsMin": 4,
         "degree": "Bachelor’s degree",
         "employment": "full-time"
       }

@@ -7,12 +7,128 @@
   "sector": "Sales & Marketing Software",
   "headquarters": "Vancouver, USA",
   "website": "https://www.zoominfo.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
-  "liveRoleCount": 2,
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
+  "liveRoleCount": 3,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
   "roles": [
+    {
+      "id": "gh-8632787002",
+      "title": "Senior Data Analyst",
+      "level": "Senior",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "unspecified",
+      "department": "913 Engineering - Data Ops",
+      "sourceUrl": "https://www.zoominfo.com/careers?gh_jid=8632787002",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-07-20",
+      "contentHash": "f3dd1d395529102d7fd8b439099376191ddc377d9f81b880903aa53e1d90494d",
+      "competencies": [
+        "python",
+        "aws",
+        "ml",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "ETL Pipelines",
+        "SQL",
+        "Snowflake",
+        "Python",
+        "Apache Spark",
+        "Generative AI",
+        "Natural Language Processing",
+        "AWS",
+        "GCP",
+        "REST APIs",
+        "Machine Learning",
+        "End-to-End Testing"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Spark",
+        "Snowflake",
+        "Databricks",
+        "BigQuery",
+        "ETL / data pipelines",
+        "Tableau",
+        "Power BI",
+        "Excel",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "NLP",
+        "AWS",
+        "Google Cloud",
+        "REST APIs",
+        "Selenium",
+        "Playwright / Cypress"
+      ],
+      "facts": {
+        "yearsMin": 7
+      }
+    },
+    {
+      "id": "gh-8822475002",
+      "title": "Senior Software Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "unspecified",
+      "department": "938 Engineering - Product Foundations",
+      "sourceUrl": "https://www.zoominfo.com/careers?gh_jid=8822475002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-09-30",
+      "contentHash": "3e75952243179feb78a717db96a102aaae49743db0f067e8d2e0d7c054365d65",
+      "competencies": [
+        "java",
+        "nodejs",
+        "aws",
+        "kubernetes",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Java",
+        "Node.js",
+        "NestJS",
+        "Kafka",
+        "Object-Oriented Design",
+        "SQL Server",
+        "MongoDB",
+        "Unit Testing"
+      ],
+      "preferredSkills": [
+        "AWS",
+        "GCP",
+        "Docker",
+        "Kubernetes",
+        "Elastic Container Service",
+        "Microservices"
+      ],
+      "named": [
+        "Java",
+        "SQL",
+        "Node.js",
+        "SQL Server",
+        "MongoDB",
+        "Kafka",
+        "AWS",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "REST APIs",
+        "Microservices",
+        "System design",
+        "Unit testing"
+      ],
+      "facts": {
+        "yearsMin": 7
+      }
+    },
     {
       "id": "gh-8883897002",
       "title": "Senior Software Engineer",
@@ -22,6 +138,7 @@
       "department": "898 Corporate Engineering - G&A - Enterprise Technologies",
       "sourceUrl": "https://www.zoominfo.com/careers?gh_jid=8883897002",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-10-26",
       "contentHash": "4e4812adc560b1f0728acf21b212a553bff0169a45fb40bc86a4f7c0e1e6ed53",
       "competencies": [
         "java",
@@ -76,65 +193,8 @@
         "Unit testing"
       ],
       "facts": {
+        "yearsMin": 7,
         "degree": "Bachelor’s degree"
-      }
-    },
-    {
-      "id": "gh-8822475002",
-      "title": "Senior Software Engineer",
-      "level": "Senior",
-      "location": "Bengaluru, Karnataka, India",
-      "workplaceType": "unspecified",
-      "department": "938 Engineering - Product Foundations",
-      "sourceUrl": "https://www.zoominfo.com/careers?gh_jid=8822475002",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "3e75952243179feb78a717db96a102aaae49743db0f067e8d2e0d7c054365d65",
-      "competencies": [
-        "java",
-        "nodejs",
-        "aws",
-        "kubernetes",
-        "databases",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "System Design",
-        "Java",
-        "Node.js",
-        "NestJS",
-        "Kafka",
-        "Object-Oriented Design",
-        "SQL Server",
-        "MongoDB",
-        "Unit Testing"
-      ],
-      "preferredSkills": [
-        "AWS",
-        "GCP",
-        "Docker",
-        "Kubernetes",
-        "Elastic Container Service",
-        "Microservices"
-      ],
-      "named": [
-        "Java",
-        "SQL",
-        "Node.js",
-        "SQL Server",
-        "MongoDB",
-        "Kafka",
-        "AWS",
-        "Google Cloud",
-        "Kubernetes",
-        "Docker",
-        "REST APIs",
-        "Microservices",
-        "System design",
-        "Unit testing"
-      ],
-      "facts": {
-        "yearsMin": 7
       }
     }
   ]

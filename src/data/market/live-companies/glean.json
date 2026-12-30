@@ -7,8 +7,8 @@
   "sector": "AI & Enterprise Search",
   "headquarters": "Palo Alto, USA",
   "website": "https://www.glean.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
-  "liveRoleCount": 8,
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
+  "liveRoleCount": 4,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -22,6 +22,7 @@
       "department": "QA",
       "sourceUrl": "https://job-boards.greenhouse.io/gleanwork/jobs/4739203005",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-10-07",
       "contentHash": "0b7fc9f7d3fc85ee84307cf38e4500728b11e76591b67751de7a2a43e841d5fc",
       "competencies": [
         "ml",
@@ -52,12 +53,13 @@
     {
       "id": "gh-4739466005",
       "title": "Content Systems Engineer, Technical Documentation",
-      "level": "Unspecified",
+      "level": "Senior",
       "location": "Bangalore, India",
       "workplaceType": "unspecified",
       "department": "Product",
       "sourceUrl": "https://job-boards.greenhouse.io/gleanwork/jobs/4739466005",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-10-03",
       "contentHash": "003ce300277a5827496f70b5014d9988cb67dfa872815a5710561bb52bddb534",
       "competencies": [
         "python",
@@ -87,7 +89,10 @@
         "Test automation",
         "ServiceNow"
       ],
-      "facts": {}
+      "facts": {
+        "yearsMin": 8,
+        "yearsMax": 10
+      }
     },
     {
       "id": "gh-4737533005",
@@ -98,6 +103,7 @@
       "department": "Sales",
       "sourceUrl": "https://job-boards.greenhouse.io/gleanwork/jobs/4737533005",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-09-28",
       "contentHash": "cff192d6c9f85511f12594e3061bccf462ae62b80b4f9fa1c6ee29ffe2879c9b",
       "competencies": [
         "devops",
@@ -130,199 +136,6 @@
       }
     },
     {
-      "id": "gh-4012824005",
-      "title": "Quality Assurance Engineer",
-      "level": "Mid-Level",
-      "location": "Bangalore, India",
-      "workplaceType": "unspecified",
-      "department": "QA",
-      "sourceUrl": "https://job-boards.greenhouse.io/gleanwork/jobs/4012824005",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "4bb519b857cd58b7a5d1caa7b19595d9376bbc1e369ccfc91391f7956ce8b080",
-      "competencies": [
-        "java",
-        "python",
-        "aws",
-        "databases",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "GCP",
-        "SQL",
-        "Python",
-        "Java",
-        "REST APIs",
-        "Security Compliance",
-        "Jira"
-      ],
-      "named": [
-        "Python",
-        "Java",
-        "SQL",
-        "Generative AI / LLMs",
-        "Google Cloud",
-        "Git",
-        "REST APIs",
-        "Test automation",
-        "ServiceNow",
-        "Jira",
-        "Agile / Scrum"
-      ],
-      "facts": {
-        "yearsMin": 2,
-        "degree": "Bachelor’s degree"
-      }
-    },
-    {
-      "id": "gh-4006731005",
-      "title": "Software Engineer, Backend",
-      "level": "Senior",
-      "location": "Bangalore, India",
-      "workplaceType": "unspecified",
-      "department": "Engineering",
-      "sourceUrl": "https://job-boards.greenhouse.io/gleanwork/jobs/4006731005",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "2a36982b3378f8b86b5e2e7d2b4fc87e433b51fcbd0c800e548e2db4a51438d9",
-      "competencies": [
-        "java",
-        "python",
-        "aws",
-        "security",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Distributed Systems",
-        "Python",
-        "Java",
-        "C++",
-        "Cloud Architecture",
-        "GCP",
-        "AWS",
-        "Azure",
-        "Security Compliance"
-      ],
-      "named": [
-        "Python",
-        "Java",
-        "C++",
-        "Go",
-        "Generative AI / LLMs",
-        "AWS",
-        "Azure",
-        "Google Cloud",
-        "Git",
-        "Distributed systems",
-        "ServiceNow"
-      ],
-      "facts": {
-        "yearsMin": 6,
-        "degree": "Bachelor’s degree"
-      }
-    },
-    {
-      "id": "gh-4012745005",
-      "title": "Software Engineer, Machine Learning",
-      "level": "Senior",
-      "location": "Bangalore, India",
-      "workplaceType": "unspecified",
-      "department": "Engineering",
-      "sourceUrl": "https://job-boards.greenhouse.io/gleanwork/jobs/4012745005",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "ffc6b69ac2e56df239d84990cbda7947cc365b3a959d4053aa1ee40008511ee3",
-      "competencies": [
-        "java",
-        "python",
-        "ml",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Machine Learning",
-        "Statistical Analysis & A/B Testing",
-        "Natural Language Processing",
-        "Python",
-        "Java",
-        "C++",
-        "Security Compliance"
-      ],
-      "named": [
-        "Python",
-        "Java",
-        "C++",
-        "Go",
-        "Machine learning",
-        "Generative AI / LLMs",
-        "NLP",
-        "Git",
-        "ServiceNow"
-      ],
-      "facts": {
-        "yearsMin": 6,
-        "degree": "Bachelor’s degree"
-      }
-    },
-    {
-      "id": "gh-4536272005",
-      "title": "Software Engineer - Support Tools",
-      "level": "Mid-Level",
-      "location": "Bangalore, India",
-      "workplaceType": "unspecified",
-      "department": "Support",
-      "sourceUrl": "https://job-boards.greenhouse.io/gleanwork/jobs/4536272005",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "7e539d665d136e5a31951854f9a11043199c8da3ee56d6a1da421d2444c54ddb",
-      "competencies": [
-        "java",
-        "python",
-        "aws",
-        "kubernetes",
-        "ml",
-        "databases",
-        "devops",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Generative AI",
-        "System Design",
-        "CI/CD Pipelines",
-        "Java",
-        "Python",
-        "OAuth2 & JWT",
-        "SQL",
-        "Kubernetes",
-        "Linux",
-        "Terraform",
-        "GCP",
-        "AWS",
-        "Azure",
-        "Security Compliance",
-        "Root Cause Analysis & Debugging"
-      ],
-      "named": [
-        "Python",
-        "Java",
-        "SQL",
-        "Generative AI / LLMs",
-        "AWS",
-        "Azure",
-        "Google Cloud",
-        "Kubernetes",
-        "Terraform",
-        "CI/CD",
-        "Git",
-        "Linux",
-        "REST APIs",
-        "ServiceNow",
-        "Jira"
-      ],
-      "facts": {
-        "yearsMin": 2
-      }
-    },
-    {
       "id": "gh-4747460005",
       "title": "Solutions Engineer (EMEA Shift)",
       "level": "Mid-Level",
@@ -331,6 +144,7 @@
       "department": "503 Solutions Engineering",
       "sourceUrl": "https://job-boards.greenhouse.io/gleanwork/jobs/4747460005",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-04",
       "contentHash": "2e6d5a57ada600d8f3ad86c7527152801cfaad8feb57ab0583c616b934d6198b",
       "competencies": [
         "aws",

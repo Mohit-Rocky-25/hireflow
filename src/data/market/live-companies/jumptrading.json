@@ -7,46 +7,12 @@
   "sector": "Quantitative Trading",
   "headquarters": "Chicago, USA",
   "website": "https://www.jumptrading.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
-  "liveRoleCount": 2,
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
+  "liveRoleCount": 1,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
   "roles": [
-    {
-      "id": "gh-6786146",
-      "title": "HPC Operations Engineer",
-      "level": "Mid-Level",
-      "location": "Sydney or Mumbai",
-      "workplaceType": "unspecified",
-      "department": "IT Infrastructure + WCW",
-      "sourceUrl": "https://www.jumptrading.com/hr/job?gh_jid=6786146",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "703347062bf17a0939520b776b7733c5e857b5fb535c6c7c32ee92af64c2e19e",
-      "competencies": [
-        "python",
-        "golang",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "ETL Pipelines",
-        "Linux",
-        "Cybersecurity",
-        "Go",
-        "Python",
-        "C"
-      ],
-      "named": [
-        "Python",
-        "Go",
-        "ETL / data pipelines",
-        "Linux"
-      ],
-      "facts": {
-        "yearsMin": 2
-      }
-    },
     {
       "id": "gh-8236517",
       "title": "Lead Data Analyst",
@@ -56,6 +22,7 @@
       "department": "Research and Development",
       "sourceUrl": "https://www.jumptrading.com/hr/job?gh_jid=8236517",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-09-28",
       "contentHash": "d477d723445f126dfd0a6f095f49112890096a95e95bb0967e2b1feaa3afbc3c",
       "competencies": [
         "python",
@@ -72,7 +39,7 @@
         "Generative AI / LLMs"
       ],
       "facts": {
-        "yearsMin": 3
+        "yearsMin": 7
       }
     }
   ]

@@ -7,7 +7,7 @@
   "sector": "Ride Hailing & Delivery",
   "headquarters": "Singapore",
   "website": "https://www.grab.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 3,
   "standalone": true,
   "status": "verified",
@@ -21,6 +21,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/Grab/744000168687819",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-23",
       "contentHash": "8fab1f70db076bf37d34105252013be4bce35933cb52a4d8086c4c4f4b207c19",
       "competencies": [
         "python",
@@ -60,6 +61,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/Grab/744000163090489",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-22",
       "contentHash": "479b319c7f9c8c024d932f7bcbd1192cfcb8609b19c06758d6ca4667f6b7b107",
       "competencies": [
         "concurrency",
@@ -83,6 +85,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/Grab/744000149229199",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-09-14",
       "contentHash": "e1b42e1b30404dd8ac103efbbce9400d2a935dd7532ad11611e4a522896720cc",
       "competencies": [
         "python",
@@ -132,6 +135,7 @@
         "IAM"
       ],
       "facts": {
+        "yearsMin": 5,
         "degree": "Bachelor’s degree",
         "employment": "Full-time"
       }

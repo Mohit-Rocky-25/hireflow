@@ -7,7 +7,7 @@
   "sector": "Mobile Games",
   "headquarters": "Culver City, USA",
   "website": "https://www.scopely.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 4,
   "standalone": true,
   "status": "verified",
@@ -22,6 +22,7 @@
       "department": "Live Games Portfolio",
       "sourceUrl": "https://job-boards.greenhouse.io/scopely/jobs/5347405008?gh_jid=5347405008",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-07-14",
       "contentHash": "6e670045cd86ee649c591c9e112863e2222c538dfa83a3d4c100b46ec51ff676",
       "competencies": [
         "devops",
@@ -58,6 +59,7 @@
       "department": "Live Games Portfolio",
       "sourceUrl": "https://job-boards.greenhouse.io/scopely/jobs/5501990008?gh_jid=5501990008",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-16",
       "contentHash": "374c2df246ccb862e285f8515c98527b4752eea5c89032320fb3b99a1b5ccb96",
       "competencies": [
         "swift",
@@ -89,6 +91,7 @@
       "department": "Live Games Portfolio",
       "sourceUrl": "https://job-boards.greenhouse.io/scopely/jobs/5501992008?gh_jid=5501992008",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-11",
       "contentHash": "20dcf6fe40d97ba432a3e93a0023cf988560ed811db29dc7c1a5e69d214f4ba5",
       "competencies": [
         "nodejs",
@@ -145,6 +148,7 @@
       "department": "Live Games Portfolio",
       "sourceUrl": "https://job-boards.greenhouse.io/scopely/jobs/5501988008?gh_jid=5501988008",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-21",
       "contentHash": "0682a907d587b4ec6be36bd1b2e5eeb703148562be0c0644733c44e350d98066",
       "competencies": [
         "python",

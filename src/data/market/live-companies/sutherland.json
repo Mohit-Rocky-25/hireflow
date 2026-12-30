@@ -7,7 +7,7 @@
   "sector": "IT Services",
   "headquarters": "Rochester, USA",
   "website": "https://www.sutherlandglobal.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 24,
   "standalone": true,
   "status": "verified",
@@ -21,6 +21,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/Sutherland/744000168890109",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-24",
       "contentHash": "0f4965d6f61d7180da7fb44fabdd15a4710df4e74fffaf95125a7af025dedb2d",
       "competencies": [
         "python",
@@ -55,11 +56,12 @@
     {
       "id": "sr-744000168854519",
       "title": "Quality Assurance Engineer (Forward Deployed / Agentic AI) - L3",
-      "level": "Unspecified",
+      "level": "Mid-Level",
       "location": "Bengaluru, KA, India",
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/Sutherland/744000168854519",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-24",
       "contentHash": "5cfaff99a30fa3d97a3395d1c0a1916bb09611efd7c574c302c3088d97e7511e",
       "competencies": [
         "java",
@@ -110,6 +112,8 @@
         "Test automation"
       ],
       "facts": {
+        "yearsMin": 3,
+        "yearsMax": 5,
         "employment": "Full-time"
       }
     },
@@ -121,6 +125,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/Sutherland/744000168472459",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-22",
       "contentHash": "0bea95a5075de852ff7239057bee97c7d6df40cb8b5d3041eeb963d6343f9ba5",
       "competencies": [
         "python",
@@ -170,6 +175,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/Sutherland/744000167843649",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-18",
       "contentHash": "1e0b62f1369c66326770eef535b3a8f718f30cd210b812418de7eedbc029d30a",
       "competencies": [
         "databases",
@@ -199,6 +205,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/Sutherland/744000167812373",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-18",
       "contentHash": "b2cb39e355f59915779bc06aaa0ddfaad5401f8feaecf0decb769afc84369a75",
       "competencies": [
         "databases",
@@ -228,6 +235,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/Sutherland/744000167812529",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-18",
       "contentHash": "1e0b62f1369c66326770eef535b3a8f718f30cd210b812418de7eedbc029d30a",
       "competencies": [
         "databases",
@@ -257,6 +265,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/Sutherland/744000167805819",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-18",
       "contentHash": "e461ccd7ab9b41d75271681dd98c5fd4403932e17f9f2f041bb33395c9c63545",
       "competencies": [
         "python",
@@ -290,6 +299,7 @@
         "Test automation"
       ],
       "facts": {
+        "yearsMin": 4,
         "employment": "Full-time"
       }
     },
@@ -301,6 +311,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/Sutherland/744000167659759",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-17",
       "contentHash": "f46b454c2b956563b33d4572eaca16d9d41081b51a95bb630b618e814485e956",
       "competencies": [
         "python",
@@ -329,7 +340,7 @@
         "Agile / Scrum"
       ],
       "facts": {
-        "yearsMin": 5,
+        "yearsMin": 7,
         "employment": "Full-time"
       }
     },
@@ -341,6 +352,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/Sutherland/744000167123650",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-15",
       "contentHash": "0ce2700f40a828bb077d74e67587a92238e644b0c56b47f42f3b414af924de26",
       "competencies": [
         "java",
@@ -400,6 +412,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/Sutherland/744000167089189",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-15",
       "contentHash": "cd455f107136b15b8b02e8ae897d66f48e3f9d5605f1d2fc60a86794c0454fae",
       "competencies": [
         "databases",
@@ -434,6 +447,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/Sutherland/744000166034150",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-08",
       "contentHash": "a432a9dc0bef253c0c791c7a52ba4b385099ea41c030650559bc6b4ce84a1f59",
       "competencies": [
         "aws",
@@ -482,6 +496,7 @@
       "workplaceType": "remote",
       "sourceUrl": "https://jobs.smartrecruiters.com/Sutherland/744000166037230",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-08",
       "contentHash": "016003e016f6af688ccada24b4363b449b93d0736823269190f11a610f710c3c",
       "competencies": [
         "security",
@@ -503,6 +518,7 @@
         "ServiceNow"
       ],
       "facts": {
+        "yearsMin": 12,
         "employment": "Full-time"
       }
     },
@@ -514,6 +530,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/Sutherland/744000164292380",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-30",
       "contentHash": "43d11089db32b37f5d7f2b7b2c25f34f5473420000f6c33f8158b77b77252725",
       "competencies": [
         "python",
@@ -551,11 +568,12 @@
     {
       "id": "sr-744000163393659",
       "title": "DES - CyberArk Implementation Engineer",
-      "level": "Unspecified",
+      "level": "Senior",
       "location": "Hyderabad, TS, India",
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/Sutherland/744000163393659",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-24",
       "contentHash": "dea98dde524e65c0f2920101fc4d38feb90cbafb7e63b9f3465a91e5dc3e2e86",
       "competencies": [
         "python",
@@ -577,6 +595,7 @@
         "IAM"
       ],
       "facts": {
+        "yearsMin": 5,
         "employment": "Full-time"
       }
     },
@@ -588,6 +607,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/Sutherland/744000159330900",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-03",
       "contentHash": "23e790d9636662ed54fb129f0648dc177b7da2bcd092e485672d1623b45eafcf",
       "competencies": [
         "databases",
@@ -614,11 +634,12 @@
     {
       "id": "sr-744000152885943",
       "title": "Platform Engineer & Cloud Ops Engineer",
-      "level": "Unspecified",
+      "level": "Mid-Level",
       "location": "Hyderabad, //TS, India",
       "workplaceType": "remote",
       "sourceUrl": "https://jobs.smartrecruiters.com/Sutherland/744000152885943",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-10-01",
       "contentHash": "b39d59c3e9db40a0ca0e332facdf1fd3b7cc70a2034e7c1349265bd729c1f0ec",
       "competencies": [
         "python",
@@ -668,6 +689,7 @@
         "IAM"
       ],
       "facts": {
+        "yearsMin": 3,
         "employment": "Full-time"
       }
     },
@@ -679,6 +701,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/Sutherland/744000152464832",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-09-29",
       "contentHash": "61cc0b160bada9ca12470e0a1f758dba39fc3958b60ab2e4fc3750b253a682d1",
       "competencies": [
         "typescript",
@@ -716,6 +739,7 @@
       "workplaceType": "remote",
       "sourceUrl": "https://jobs.smartrecruiters.com/Sutherland/744000152345930",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-09-29",
       "contentHash": "f7f7521d4876e458b8a8c0645d07b79078e42fb6d5b5a19d6ad9783b412b7bfc",
       "competencies": [
         "python",
@@ -756,6 +780,8 @@
         "Agile / Scrum"
       ],
       "facts": {
+        "yearsMin": 4,
+        "yearsMax": 8,
         "employment": "Full-time"
       }
     },
@@ -767,6 +793,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/Sutherland/744000148163514",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-09-08",
       "contentHash": "a05869529542563219bb70b4bfb29cae0b19992ab1f77649f5f5eb8a53495dd7",
       "competencies": [
         "aws",
@@ -794,6 +821,7 @@
       "workplaceType": "remote",
       "sourceUrl": "https://jobs.smartrecruiters.com/Sutherland/744000147418629",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-09-04",
       "contentHash": "e6152973ee1fc5a7c4b5de9fc2898c79e294d6eb931a8a9aabea8819d5210e2e",
       "competencies": [
         "aws",
@@ -827,6 +855,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/Sutherland/744000146927689",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-09-02",
       "contentHash": "a2cd5daffb2b63a98c572068ab456fdf54d93685d276818aa07a10f9ec551b44",
       "competencies": [
         "aws",
@@ -848,6 +877,7 @@
         "Azure"
       ],
       "facts": {
+        "yearsMin": 10,
         "employment": "Full-time"
       }
     },
@@ -859,6 +889,7 @@
       "workplaceType": "remote",
       "sourceUrl": "https://jobs.smartrecruiters.com/Sutherland/744000146425589",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-08-31",
       "contentHash": "e3d4425f458a2e24b2e9538f244b74a0312673fefde4c0ba85de57cb3bbde71e",
       "competencies": [
         "systemdesign",
@@ -886,6 +917,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/Sutherland/744000145952419",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-08-27",
       "contentHash": "0baa6c7cdabcb14870372c59f44cc5a1a1ac38a20e427e1e11b55bcd9748478b",
       "competencies": [
         "python",
@@ -931,6 +963,7 @@
       "workplaceType": "remote",
       "sourceUrl": "https://jobs.smartrecruiters.com/Sutherland/744000145905779",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-08-27",
       "contentHash": "8132025eadbdd0ce95d97aca0f65c75cb3c73b382799c84ba7b5b8b5f0a7511c",
       "competencies": [
         "aws",

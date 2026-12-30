@@ -7,8 +7,8 @@
   "sector": "Subscription Billing Software",
   "headquarters": "Redwood City, USA",
   "website": "https://www.zuora.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
-  "liveRoleCount": 6,
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
+  "liveRoleCount": 4,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -22,6 +22,7 @@
       "department": "Engineering & TechOps",
       "sourceUrl": "https://boards.greenhouse.io/zuora/jobs/8417846?gh_jid=8417846",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-10",
       "contentHash": "a001c92b5296ee2cf40c69c66828aaf82c03fe591efe98f93c5014adf23a2b5c",
       "competencies": [
         "java",
@@ -72,46 +73,8 @@
         "Test automation",
         "Security testing"
       ],
-      "facts": {}
-    },
-    {
-      "id": "gh-7392887",
-      "title": "Principal Software Engineer",
-      "level": "Principal",
-      "location": "Bengaluru, Karnataka, India; Chennai, Tamil Nadu, India",
-      "workplaceType": "unspecified",
-      "department": "Engineering & TechOps",
-      "sourceUrl": "https://boards.greenhouse.io/zuora/jobs/7392887?gh_jid=7392887",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "9798170c4d7f10d8cc6be91d4c61f9514f19df02f36e28cf5a71fd016559f86d",
-      "competencies": [
-        "java",
-        "security",
-        "databases",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Distributed Systems",
-        "GraphQL",
-        "Cybersecurity",
-        "High Availability & Fault Tolerance",
-        "REST APIs",
-        "Kafka",
-        "Data Modeling",
-        "Java",
-        "Spring Boot"
-      ],
-      "named": [
-        "Java",
-        "Spring Boot",
-        "Generative AI / LLMs",
-        "GraphQL",
-        "Distributed systems",
-        "IAM"
-      ],
       "facts": {
-        "yearsMin": 12
+        "yearsMin": 7
       }
     },
     {
@@ -123,6 +86,7 @@
       "department": "Engineering & TechOps",
       "sourceUrl": "https://boards.greenhouse.io/zuora/jobs/8417848?gh_jid=8417848",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-11",
       "contentHash": "d784cfb0875ad51e927848913f1902db7c1b76dab7a7e397b8360bed238cc4a2",
       "competencies": [
         "java",
@@ -165,49 +129,7 @@
       "department": "Corporate Information Technology",
       "sourceUrl": "https://boards.greenhouse.io/zuora/jobs/8138522?gh_jid=8138522",
       "firstSeen": "2026-12-29T14:22:56.984Z",
-      "contentHash": "3b2559daf3737b195b4b06c8832ccbcf38e043b28c60794eed9cc0d852bbcb0e",
-      "competencies": [
-        "python",
-        "typescript",
-        "databases",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "System Design",
-        "Data Structures",
-        "Data Governance & Quality",
-        "Microservices",
-        "SQL",
-        "Security Compliance",
-        "JavaScript",
-        "Python",
-        "REST APIs",
-        "Cross-Functional Collaboration"
-      ],
-      "named": [
-        "Python",
-        "JavaScript",
-        "SQL",
-        "Generative AI / LLMs",
-        "REST APIs",
-        "Microservices",
-        "Data structures and algorithms",
-        "Agile / Scrum"
-      ],
-      "facts": {
-        "yearsMin": 8
-      }
-    },
-    {
-      "id": "gh-7411760",
-      "title": "Sr. Solutions Architect - Workday",
-      "level": "Staff",
-      "location": "Chennai, Tamil Nadu, India",
-      "workplaceType": "unspecified",
-      "department": "Corporate Information Technology",
-      "sourceUrl": "https://boards.greenhouse.io/zuora/jobs/7411760?gh_jid=7411760",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-08-19",
       "contentHash": "3b2559daf3737b195b4b06c8832ccbcf38e043b28c60794eed9cc0d852bbcb0e",
       "competencies": [
         "python",
@@ -251,6 +173,7 @@
       "department": "Corporate Information Technology",
       "sourceUrl": "https://boards.greenhouse.io/zuora/jobs/8098142?gh_jid=8098142",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-07-31",
       "contentHash": "3b2559daf3737b195b4b06c8832ccbcf38e043b28c60794eed9cc0d852bbcb0e",
       "competencies": [
         "python",

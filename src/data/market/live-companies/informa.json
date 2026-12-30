@@ -7,7 +7,7 @@
   "sector": "Events & Information Services",
   "headquarters": "London, UK",
   "website": "https://www.informa.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 7,
   "standalone": true,
   "status": "verified",
@@ -21,6 +21,7 @@
       "workplaceType": "hybrid",
       "sourceUrl": "https://jobs.smartrecruiters.com/InformaGroupPlc/744000163624259",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-25",
       "contentHash": "49576814b5d51e3af3193477aa8f2c1ae22afb1373cb580c41cb6dfd74370e69",
       "competencies": [
         "java",
@@ -73,6 +74,7 @@
       "workplaceType": "hybrid",
       "sourceUrl": "https://jobs.smartrecruiters.com/InformaGroupPlc/744000143137139",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-08-12",
       "contentHash": "a19e5439c218ee5728bcedd2128363cdede1932e5bfda9cda31e46373efbd0cb",
       "competencies": [
         "databases",
@@ -106,6 +108,7 @@
       "workplaceType": "hybrid",
       "sourceUrl": "https://jobs.smartrecruiters.com/InformaGroupPlc/744000140869077",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-07-31",
       "contentHash": "49576814b5d51e3af3193477aa8f2c1ae22afb1373cb580c41cb6dfd74370e69",
       "competencies": [
         "java",
@@ -158,6 +161,7 @@
       "workplaceType": "hybrid",
       "sourceUrl": "https://jobs.smartrecruiters.com/InformaGroupPlc/744000133264629",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-06-22",
       "contentHash": "57f3cbc9b15e617143068da0fe34da2967aaf699befb32d5b5915f52d73e4907",
       "competencies": [
         "java",
@@ -210,6 +214,7 @@
       "workplaceType": "hybrid",
       "sourceUrl": "https://jobs.smartrecruiters.com/InformaGroupPlc/744000131082699",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-06-09",
       "contentHash": "0794ba9c4792f7238526222e862a84e2f6a17664016872fdcc53686515fc4bec",
       "competencies": [
         "java",
@@ -262,6 +267,7 @@
       "workplaceType": "hybrid",
       "sourceUrl": "https://jobs.smartrecruiters.com/InformaGroupPlc/744000129150044",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-05-29",
       "contentHash": "82135922a7a200ec4f2480f2a503f83297430a409cc2cb505140d614627942a0",
       "competencies": [
         "java",
@@ -314,6 +320,7 @@
       "workplaceType": "hybrid",
       "sourceUrl": "https://jobs.smartrecruiters.com/InformaGroupPlc/744000127647989",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-05-21",
       "contentHash": "66a8a1600d127a08199c090a05ebf439b18ddc31c8bd4b76d3529d98c83d6cab",
       "competencies": [
         "java",

@@ -7,7 +7,7 @@
   "sector": "AI Safety & Foundation Model Research",
   "headquarters": "Remote - India",
   "website": "https://www.anthropic.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 4,
   "status": "verified",
   "confidence": "high",
@@ -21,6 +21,7 @@
       "department": "Applied AI",
       "sourceUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5424310008",
       "firstSeen": "2026-12-10T16:36:54.549Z",
+      "posted": "2026-09-21",
       "contentHash": "28b45bd37b94665bb165be4e51a21503d61f539f1fd2a917f5209df819cc14c0",
       "competencies": [
         "python",
@@ -50,6 +51,7 @@
       "department": "Applied AI",
       "sourceUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5507935008",
       "firstSeen": "2026-12-13T15:45:35.834Z",
+      "posted": "2026-12-11",
       "contentHash": "071a5b8b12623f218c575fe256682fd998a63b6877c18c653662cc95d36b7f4b",
       "competencies": [
         "python",
@@ -83,6 +85,7 @@
       "department": "Applied AI",
       "sourceUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5461252008",
       "firstSeen": "2026-12-10T16:36:54.549Z",
+      "posted": "2026-11-03",
       "contentHash": "25ce6181cae57a1b7b85d3b8afa9deefcf969c75846a4f6db6c0cab294e67a70",
       "competencies": [
         "python",
@@ -112,6 +115,7 @@
       "department": "Applied AI",
       "sourceUrl": "https://job-boards.greenhouse.io/anthropic/jobs/5447368008",
       "firstSeen": "2026-12-10T16:36:54.549Z",
+      "posted": "2026-10-08",
       "contentHash": "103ec0b1a3c22b7d184e0d5311378235eedf4111192c99aa36d2a2d4d1b2cddf",
       "competencies": [
         "ml",

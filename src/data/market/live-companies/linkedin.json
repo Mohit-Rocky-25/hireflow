@@ -7,7 +7,7 @@
   "sector": "Professional Network & Distributed Systems",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://www.linkedin.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 13,
   "status": "verified",
   "confidence": "high",
@@ -21,6 +21,7 @@
       "department": "Engineering",
       "sourceUrl": "https://jobs.smartrecruiters.com/LinkedIn3/744000168164147",
       "firstSeen": "2026-12-29T14:25:53.853Z",
+      "posted": "2026-12-21",
       "contentHash": "a8f82ec6e61dae49b4aff60fdc238cbdd8d59116a870d2f97a1ca6cba9f26a68",
       "competencies": [
         "java",
@@ -66,6 +67,7 @@
       "department": "Engineering",
       "sourceUrl": "https://jobs.smartrecruiters.com/LinkedIn3/744000167821334",
       "firstSeen": "2026-12-29T14:25:53.853Z",
+      "posted": "2026-12-18",
       "contentHash": "17beacb4815ea4a28f0edcb200cfd4ec566ea50d22fd3b02d7be1b8e4a0ddef4",
       "competencies": [
         "python",
@@ -135,6 +137,7 @@
       "department": "Engineering",
       "sourceUrl": "https://jobs.smartrecruiters.com/LinkedIn3/744000167822089",
       "firstSeen": "2026-12-29T14:25:53.853Z",
+      "posted": "2026-12-18",
       "contentHash": "5769cb5fb7f33676d8a6bf13753f200175f1f8e7fa5f8f4ac404cee48cad4d50",
       "competencies": [
         "python",
@@ -193,6 +196,7 @@
       "department": "Engineering",
       "sourceUrl": "https://jobs.smartrecruiters.com/LinkedIn3/744000167448969",
       "firstSeen": "2026-12-29T14:25:53.853Z",
+      "posted": "2026-12-16",
       "contentHash": "04bcf25ef632a55bdb6e61b241701752de7292fb110461137accee817799a5a9",
       "competencies": [
         "java",
@@ -243,6 +247,7 @@
       "department": "Engineering",
       "sourceUrl": "https://jobs.smartrecruiters.com/LinkedIn3/744000167366988",
       "firstSeen": "2026-12-29T14:25:53.853Z",
+      "posted": "2026-12-16",
       "contentHash": "be271fb464a5de2b59f7e796a502dda9702eda872d30d4348f33b74c8f4d647e",
       "competencies": [
         "python",
@@ -307,6 +312,7 @@
       "department": "Engineering",
       "sourceUrl": "https://jobs.smartrecruiters.com/LinkedIn3/744000166122959",
       "firstSeen": "2026-12-29T14:25:53.853Z",
+      "posted": "2026-12-09",
       "contentHash": "417df7b6e72393465f41964096e5111b11dfc46b023acbba6e7a33903abe561b",
       "competencies": [
         "security",
@@ -343,6 +349,7 @@
       "department": "Engineering",
       "sourceUrl": "https://jobs.smartrecruiters.com/LinkedIn3/744000164480416",
       "firstSeen": "2026-12-29T14:25:53.853Z",
+      "posted": "2026-12-01",
       "contentHash": "1cbbfc51f4b7a55b62e4af4af49e7f71585fc0eaa227164dc4eec737167b44a9",
       "competencies": [
         "security",
@@ -377,6 +384,7 @@
       "department": "Engineering",
       "sourceUrl": "https://jobs.smartrecruiters.com/LinkedIn3/744000163829666",
       "firstSeen": "2026-12-29T14:25:53.853Z",
+      "posted": "2026-11-26",
       "contentHash": "c3b867dd0e3bd87b76dfe33e9d15bd0ddc5f9a8854f4270483b383e7169d563e",
       "competencies": [
         "python",
@@ -435,6 +443,7 @@
       "department": "Engineering",
       "sourceUrl": "https://jobs.smartrecruiters.com/LinkedIn3/744000163248459",
       "firstSeen": "2026-12-29T14:25:53.853Z",
+      "posted": "2026-11-23",
       "contentHash": "a409018ed85279fe8f4052c0beab646ba817aadb67f884556adfafe92f78c1bd",
       "competencies": [
         "java",
@@ -498,6 +507,7 @@
       "department": "Engineering",
       "sourceUrl": "https://jobs.smartrecruiters.com/LinkedIn3/744000162652539",
       "firstSeen": "2026-12-29T14:25:53.853Z",
+      "posted": "2026-11-20",
       "contentHash": "b2f8fef799dee1f45c036c9d407017f499e238de4e283003c855e864de91bb13",
       "competencies": [
         "java",
@@ -557,6 +567,7 @@
       "department": "Engineering",
       "sourceUrl": "https://jobs.smartrecruiters.com/LinkedIn3/744000157720249",
       "firstSeen": "2026-12-29T14:25:53.853Z",
+      "posted": "2026-10-26",
       "contentHash": "361b3638923bf29fbbe9b3a3163094fc3edfc8cadd6844171f744e8f0001dbbf",
       "competencies": [
         "java",
@@ -608,6 +619,7 @@
       "department": "Engineering",
       "sourceUrl": "https://jobs.smartrecruiters.com/LinkedIn3/744000152611019",
       "firstSeen": "2026-12-29T14:25:53.853Z",
+      "posted": "2026-09-30",
       "contentHash": "3a66126357b3c02914447c391b7e9ccec83fa76566c59d229a1e76cf84e90371",
       "competencies": [
         "java",
@@ -663,6 +675,7 @@
       "department": "Engineering",
       "sourceUrl": "https://jobs.smartrecruiters.com/LinkedIn3/744000150596459",
       "firstSeen": "2026-12-29T14:25:53.853Z",
+      "posted": "2026-09-21",
       "contentHash": "61e5b6f7a08fa2ae6486d3fb00b1469d827e877be0d315d2ff6000ec1b84e04b",
       "competencies": [
         "java",

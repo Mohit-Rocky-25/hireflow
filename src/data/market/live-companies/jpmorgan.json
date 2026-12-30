@@ -7,7 +7,7 @@
   "sector": "Banking / Tech",
   "headquarters": "New York (India: Hyderabad)",
   "website": "https://careers.jpmorgan.com/",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 5,
   "status": "verified",
   "confidence": "high",
@@ -21,6 +21,7 @@
       "department": "Software Engineering",
       "sourceUrl": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210818688",
       "firstSeen": "2026-12-29T07:12:48.191Z",
+      "posted": "2026-12-28",
       "contentHash": "263ab6c309632fe00b845ea3999c8884649056a85c312e28a49d947c548add10",
       "competencies": [
         "java",
@@ -63,6 +64,7 @@
       "department": "Software Engineering",
       "sourceUrl": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210814709",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-21",
       "contentHash": "f3b83dc9fb0ff3b1d3396014de0eb29d30b4a0e6346f8825fcc76420bc4f6e24",
       "competencies": [
         "aws",
@@ -93,6 +95,7 @@
       "department": "Software Engineering",
       "sourceUrl": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210803399",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-09",
       "contentHash": "8228904b4f70abe4ee69285a49c4a30020275781fdc7e89660abb9a6b9c872df",
       "competencies": [
         "java",
@@ -135,6 +138,7 @@
       "department": "Software Engineering",
       "sourceUrl": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210795063",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-10-29",
       "contentHash": "71ebbd243dd5573069cb4554bc911685842c8d68dc22a596b9006a428a6e0af7",
       "competencies": [
         "java",

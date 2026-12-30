@@ -7,7 +7,7 @@
   "sector": "Observability",
   "headquarters": "Redwood City, USA",
   "website": "https://www.sumologic.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 5,
   "standalone": true,
   "status": "verified",
@@ -22,6 +22,7 @@
       "department": "Software Engineering",
       "sourceUrl": "https://job-boards.greenhouse.io/sumologic/jobs/8416329",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-25",
       "contentHash": "099a96c55b6a9010d0c804526db9d7908376fbd8716bd08221fd96301a2c5d3b",
       "competencies": [
         "python",
@@ -57,7 +58,7 @@
         "Agile / Scrum"
       ],
       "facts": {
-        "yearsMin": 2,
+        "yearsMin": 8,
         "degree": "Bachelor’s or Master’s degree"
       }
     },
@@ -70,6 +71,7 @@
       "department": "IT Operations",
       "sourceUrl": "https://job-boards.greenhouse.io/sumologic/jobs/8353318",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-12",
       "contentHash": "7a3272598cc0fc5af18af358fa1d3440df8fab345533e68d8ca4d80ef6742ce8",
       "competencies": [
         "python",
@@ -127,6 +129,7 @@
       "department": "Software Engineering",
       "sourceUrl": "https://job-boards.greenhouse.io/sumologic/jobs/8288761",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-10-28",
       "contentHash": "d18a79860e5f467eafa3a405b5bde5438fa508274e7cf4e09f078bc522304cec",
       "competencies": [
         "aws",
@@ -158,6 +161,7 @@
       "department": "Software Engineering",
       "sourceUrl": "https://job-boards.greenhouse.io/sumologic/jobs/8109723",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-08-11",
       "contentHash": "a88870ab988a48389384809afc0d2fe1fee665ec0fb18114b4b18387a5e242a5",
       "competencies": [
         "java",
@@ -217,6 +221,7 @@
       "department": "Customer Success",
       "sourceUrl": "https://job-boards.greenhouse.io/sumologic/jobs/8484691",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-14",
       "contentHash": "86fee37f08b18559791737ad18aa70934615fbf6c24fce30d7797887b1cc3ad9",
       "competencies": [
         "python",

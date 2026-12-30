@@ -7,7 +7,7 @@
   "sector": "Fintech SaaS",
   "headquarters": "Houston, USA",
   "website": "https://www.highradius.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 5,
   "standalone": true,
   "status": "verified",
@@ -22,6 +22,7 @@
       "department": "Product & Engineering",
       "sourceUrl": "https://www.highradius.com/about/careers-list/?gh_jid=7611164003",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-06-08",
       "contentHash": "19a060cda9592348f99659ca82e6c46621205a1f0d3e930658c22153e6d1d591",
       "competencies": [
         "java",
@@ -86,6 +87,7 @@
       "department": "Consulting",
       "sourceUrl": "https://www.highradius.com/about/careers-list/?gh_jid=7608479003",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-02-23",
       "contentHash": "0deda0378dbda51bdfdeb0cf020c427aa442830a8a9245220f41295b8520b458",
       "competencies": [
         "systemdesign",
@@ -108,6 +110,7 @@
       "department": "Consulting",
       "sourceUrl": "https://www.highradius.com/about/careers-list/?gh_jid=7807744003",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-09-01",
       "contentHash": "b1c0a3f4edabdcef73d81fc3fe0d969f0c45f3d5ccd8fdf7373211a52e203eda",
       "competencies": [
         "systemdesign",
@@ -119,7 +122,10 @@
         "Root Cause Analysis & Debugging"
       ],
       "named": [],
-      "facts": {}
+      "facts": {
+        "yearsMin": 2,
+        "yearsMax": 5
+      }
     },
     {
       "id": "gh-7490280003",
@@ -130,6 +136,7 @@
       "department": "Product & Engineering",
       "sourceUrl": "https://www.highradius.com/about/careers-list/?gh_jid=7490280003",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-01-30",
       "contentHash": "4c6c40489e6fc20ca41b58e6fd97bd9d5fa97aa83434bbf2c7d7edb87ba253f8",
       "competencies": [
         "java",
@@ -157,6 +164,8 @@
         "AWS"
       ],
       "facts": {
+        "yearsMin": 11,
+        "yearsMax": 15,
         "degree": "Bachelor’s or Master’s degree"
       }
     },
@@ -169,6 +178,7 @@
       "department": "Marketing",
       "sourceUrl": "https://www.highradius.com/about/careers-list/?gh_jid=8200225003",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-23",
       "contentHash": "5814d58d0b4e48076994aefe71e3581a45f879e5494091a2899b79cac93e6858",
       "competencies": [
         "react",

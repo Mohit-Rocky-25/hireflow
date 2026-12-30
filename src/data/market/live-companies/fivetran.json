@@ -7,7 +7,7 @@
   "sector": "Data Integration",
   "headquarters": "Oakland, USA",
   "website": "https://www.fivetran.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 14,
   "standalone": true,
   "status": "verified",
@@ -22,6 +22,7 @@
       "department": "Engineering Department",
       "sourceUrl": "https://www.fivetran.com/careers/job?gh_jid=8044038003",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-10-27",
       "contentHash": "3b0d4b943585bd5c637eee17a91b19f1d578ca6adbc84d7bb42d872d8d529f31",
       "competencies": [
         "java",
@@ -80,6 +81,7 @@
       "department": "Engineering Department",
       "sourceUrl": "https://www.fivetran.com/careers/job?gh_jid=7999076003",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-09-29",
       "contentHash": "c8f1903410312ffa9b9eb55db2ccf319de6cdd713a8c13abe891ac9ecdd112f0",
       "competencies": [
         "java",
@@ -136,6 +138,7 @@
       "department": "Engineering Department",
       "sourceUrl": "https://www.fivetran.com/careers/job?gh_jid=7868591003",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-08-21",
       "contentHash": "197ffb2ce7a06979242a41555d6c6739477c5e8db6fe0665abbc34eba3254cca",
       "competencies": [
         "java",
@@ -205,6 +208,46 @@
       }
     },
     {
+      "id": "gh-7787913003",
+      "title": "Senior Software Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, Karnataka, India, APAC",
+      "workplaceType": "unspecified",
+      "department": "Engineering Department",
+      "sourceUrl": "https://www.fivetran.com/careers/job?gh_jid=7787913003",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-10-07",
+      "contentHash": "ae9113e4b7efe000ec31e954bb093c56ab26a82f5adbdecc8410088ef131edc7",
+      "competencies": [
+        "python",
+        "databases",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Data Warehousing",
+        "SQL",
+        "Snowflake",
+        "Continuous Documentation",
+        "Python"
+      ],
+      "preferredSkills": [
+        "CI/CD Pipelines",
+        "GitHub Actions"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Snowflake",
+        "Databricks",
+        "BigQuery",
+        "dbt",
+        "CI/CD",
+        "Git"
+      ],
+      "facts": {}
+    },
+    {
       "id": "gh-8046982003",
       "title": "Senior Software Engineer",
       "level": "Senior",
@@ -213,6 +256,7 @@
       "department": "Engineering Department",
       "sourceUrl": "https://www.fivetran.com/careers/job?gh_jid=8046982003",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-06",
       "contentHash": "bd49853668e99f76ccaade78093c25b0152e031128da0c5477645041995a3ecb",
       "competencies": [
         "java",
@@ -262,45 +306,6 @@
       }
     },
     {
-      "id": "gh-7787913003",
-      "title": "Senior Software Engineer",
-      "level": "Senior",
-      "location": "Bengaluru, Karnataka, India, APAC",
-      "workplaceType": "unspecified",
-      "department": "Engineering Department",
-      "sourceUrl": "https://www.fivetran.com/careers/job?gh_jid=7787913003",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "ae9113e4b7efe000ec31e954bb093c56ab26a82f5adbdecc8410088ef131edc7",
-      "competencies": [
-        "python",
-        "databases",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Data Warehousing",
-        "SQL",
-        "Snowflake",
-        "Continuous Documentation",
-        "Python"
-      ],
-      "preferredSkills": [
-        "CI/CD Pipelines",
-        "GitHub Actions"
-      ],
-      "named": [
-        "Python",
-        "SQL",
-        "Snowflake",
-        "Databricks",
-        "BigQuery",
-        "dbt",
-        "CI/CD",
-        "Git"
-      ],
-      "facts": {}
-    },
-    {
       "id": "gh-8046052003",
       "title": "Senior Software Engineer, Fusion Adapters",
       "level": "Senior",
@@ -309,6 +314,7 @@
       "department": "Engineering Department",
       "sourceUrl": "https://www.fivetran.com/careers/job?gh_jid=8046052003",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-03",
       "contentHash": "7d59129d6049fb70ea0d6196329af07c48a97c38d95b3dc891350daf2097f660",
       "competencies": [
         "golang",
@@ -345,6 +351,7 @@
       "department": "Engineering Department",
       "sourceUrl": "https://www.fivetran.com/careers/job?gh_jid=7798462003",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-09-21",
       "contentHash": "c83668058c1db4d708c487f670e176fd6714409ad3f30d59261f24914fa83e03",
       "competencies": [
         "java",
@@ -402,6 +409,7 @@
       "department": "Engineering Department",
       "sourceUrl": "https://www.fivetran.com/careers/job?gh_jid=7723267003",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-05-14",
       "contentHash": "0275118f32bcee1f8e742cdff98d4ce576ad2c6eb432f78fe7d1e337c84222fd",
       "competencies": [
         "java",
@@ -460,6 +468,7 @@
       "department": "Engineering Department",
       "sourceUrl": "https://www.fivetran.com/careers/job?gh_jid=8036626003",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-09",
       "contentHash": "b7908d040be86d6fbbb1ed0c919a82dba6733afbc44c893fd9060e53450fdfa5",
       "competencies": [
         "java",
@@ -519,6 +528,7 @@
       "department": "Engineering Department",
       "sourceUrl": "https://www.fivetran.com/careers/job?gh_jid=7818352003",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-08-05",
       "contentHash": "11f6482125e4a7496b07c247d9c65991c3aee6fe7d1387f25d6d73f0644f487e",
       "competencies": [
         "python",
@@ -559,6 +569,7 @@
       "department": "Engineering Department",
       "sourceUrl": "https://www.fivetran.com/careers/job?gh_jid=7818226003",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-08-24",
       "contentHash": "0edf1ca625c1a23dd1a012a54c1f13aca085541232c857ded83d7115da847269",
       "competencies": [
         "python",
@@ -596,7 +607,9 @@
         "Generative AI / LLMs",
         "Kubernetes"
       ],
-      "facts": {}
+      "facts": {
+        "yearsMin": 8
+      }
     },
     {
       "id": "gh-7818250003",
@@ -607,6 +620,7 @@
       "department": "Engineering Department",
       "sourceUrl": "https://www.fivetran.com/careers/job?gh_jid=7818250003",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-08-13",
       "contentHash": "abd9912481c685943fbdf32bb5ab961c3d52a6abae824977da9be7de47b862a8",
       "competencies": [
         "golang",
@@ -641,6 +655,7 @@
       "department": "Engineering Department",
       "sourceUrl": "https://www.fivetran.com/careers/job?gh_jid=7818294003",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-08-10",
       "contentHash": "5c8c1f663dffcefefcc93128b9e11c1b77fc9d00b2bd7d0138a9fcdfc886ccf9",
       "competencies": [
         "python",
@@ -690,6 +705,7 @@
       "department": "Systems Engineering Department",
       "sourceUrl": "https://www.fivetran.com/careers/job?gh_jid=8201478003",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-12",
       "contentHash": "fe39f7a708e96b6dea4a58ff4cd036f6083f8acd0658b201bc8009ac3638103a",
       "competencies": [
         "python",

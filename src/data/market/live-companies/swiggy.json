@@ -7,38 +7,11 @@
   "sector": "Food Tech",
   "headquarters": "Bangalore",
   "website": "https://swiggy.com/careers",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
-  "liveRoleCount": 2,
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
+  "liveRoleCount": 1,
   "status": "verified",
   "confidence": "high",
   "roles": [
-    {
-      "id": "sr-6000000001672415",
-      "title": "Manager - Applied AI",
-      "level": "Engineering Manager",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "hybrid",
-      "sourceUrl": "https://jobs.smartrecruiters.com/swiggy/6000000001672415",
-      "firstSeen": "2026-12-24T06:10:43.788Z",
-      "contentHash": "897ea748c9d99f65c0e7166d6226381c33dbef6c90c940904b307a989368e5bf",
-      "competencies": [
-        "python",
-        "typescript",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Python",
-        "JavaScript"
-      ],
-      "named": [
-        "Python",
-        "JavaScript",
-        "Generative AI / LLMs"
-      ],
-      "facts": {
-        "employment": "Full-time"
-      }
-    },
     {
       "id": "sr-6000000001665804",
       "title": "Staff Data Scientist",
@@ -47,6 +20,7 @@
       "workplaceType": "hybrid",
       "sourceUrl": "https://jobs.smartrecruiters.com/swiggy/6000000001665804",
       "firstSeen": "2026-12-22T06:46:47.578Z",
+      "posted": "2026-12-21",
       "contentHash": "af93796d9d19a0cadc6ad375691870c28b106ebdf809f36e8594425c2c35ba07",
       "competencies": [
         "python",

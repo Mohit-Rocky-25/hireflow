@@ -7,7 +7,7 @@
   "sector": "DevOps Platform",
   "headquarters": "San Francisco, USA",
   "website": "https://www.harness.io",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 3,
   "standalone": true,
   "status": "verified",
@@ -22,6 +22,7 @@
       "department": "Cloud Engineering & DevOps",
       "sourceUrl": "https://www.harness.io/company/jobs/apply?gh_jid=5047997007&gh_jid=5047997007",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-03-19",
       "contentHash": "a878cbdd309c7c61cc7a332c99637a9871213c8dc416b1ba8673b2028b21203f",
       "competencies": [
         "python",
@@ -77,6 +78,7 @@
       "department": "Security Engineering",
       "sourceUrl": "https://www.harness.io/company/jobs/apply?gh_jid=5324142007&gh_jid=5324142007",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-13",
       "contentHash": "2b06ed5974409a726b2462eb225ee1146728c62ae8fe463fc6faa3d73fe8ae35",
       "competencies": [
         "python",
@@ -124,6 +126,7 @@
       "department": "Software Development",
       "sourceUrl": "https://www.harness.io/company/jobs/apply?gh_jid=5284038007&gh_jid=5284038007",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-05",
       "contentHash": "e733ed6f3db2a1c1d8ad0c7bfabddcc4173747f7e8fdc76c70409d03e62380d3",
       "competencies": [
         "java",

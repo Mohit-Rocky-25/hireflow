@@ -7,7 +7,7 @@
   "sector": "Cloud Networking",
   "headquarters": "Santa Clara, USA",
   "website": "https://aviatrix.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 2,
   "standalone": true,
   "status": "verified",
@@ -22,6 +22,7 @@
       "department": "QA Eng Prod",
       "sourceUrl": "https://aviatrix.com/careers/?gh_jid=4759953005",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-08",
       "contentHash": "d50a70d888aa5916913d6d45be1a5c5dfddffdd55f614bf4284210c8b7033db9",
       "competencies": [
         "java",
@@ -89,6 +90,7 @@
       "department": "Customer Engineering",
       "sourceUrl": "https://aviatrix.com/careers/?gh_jid=4751789005",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-11",
       "contentHash": "9633cb014c7e4aaaebeea19dc82b36637cae563d5fd80a5c0f1756d4707ebbfa",
       "competencies": [
         "python",

@@ -7,7 +7,7 @@
   "sector": "Telecom",
   "headquarters": "New York, USA",
   "website": "https://www.verizon.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 1,
   "standalone": true,
   "status": "verified",
@@ -21,6 +21,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://verizon.wd12.myworkdayjobs.com/verizon-careers/job/Bangalore-India/Engr-II---AI-Science_R-1104826",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-14",
       "contentHash": "e5d66141db556291f616cce34a3b98c9dc6b5d15f2fd7928ab94bd7f7264c039",
       "competencies": [
         "java",

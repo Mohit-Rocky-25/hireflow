@@ -7,7 +7,7 @@
   "sector": "AI & Enterprise Software",
   "headquarters": "Redwood City, USA",
   "website": "https://c3.ai",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 1,
   "standalone": true,
   "status": "verified",
@@ -22,6 +22,7 @@
       "department": "Customer Support",
       "sourceUrl": "https://c3.ai/job-description/8760309002?gh_jid=8760309002",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-08-28",
       "contentHash": "a33a6494e87d392a9a06f53c104256c917d26d3eb9ff7cda219cf6ffac36e668",
       "competencies": [
         "python",

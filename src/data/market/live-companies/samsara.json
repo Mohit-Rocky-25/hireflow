@@ -7,8 +7,8 @@
   "sector": "Connected Operations",
   "headquarters": "San Francisco, USA",
   "website": "https://www.samsara.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
-  "liveRoleCount": 4,
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
+  "liveRoleCount": 2,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -22,6 +22,7 @@
       "department": "Information Technology",
       "sourceUrl": "https://www.samsara.com/company/careers/roles/8393354?gh_jid=8393354",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-19",
       "contentHash": "45679f71e2f1acee73c9ed657a70d7c3c6c7ec893413f6234bdbd3447c34a0f8",
       "competencies": [
         "aws",
@@ -48,6 +49,8 @@
         "Jira"
       ],
       "facts": {
+        "yearsMin": 1,
+        "yearsMax": 3,
         "degree": "Bachelor’s degree"
       }
     },
@@ -60,6 +63,7 @@
       "department": "Engineering Support",
       "sourceUrl": "https://www.samsara.com/company/careers/roles/8438515?gh_jid=8438515",
       "firstSeen": "2026-12-24T06:10:43.788Z",
+      "posted": "2026-12-23",
       "contentHash": "db3832ff608df463b061f70bac00fe24cbd9c49ab8b603e162908f5c47221c54",
       "competencies": [
         "python",
@@ -88,109 +92,6 @@
       ],
       "facts": {
         "yearsMin": 5,
-        "degree": "Bachelor’s degree"
-      }
-    },
-    {
-      "id": "gh-7266569",
-      "title": "Senior Software Engineer II",
-      "level": "Senior",
-      "location": "Bengaluru - BLR1",
-      "workplaceType": "unspecified",
-      "department": "Platform",
-      "sourceUrl": "https://www.samsara.com/company/careers/roles/7266569?gh_jid=7266569",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "505905eee67d114fd444be0ac5d67be57f3caacb05caad364e8124c434b4d975",
-      "competencies": [
-        "java",
-        "golang",
-        "react",
-        "typescript",
-        "aws",
-        "ml",
-        "kotlin",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "React",
-        "TypeScript",
-        "GraphQL",
-        "Continuous Delivery",
-        "JavaScript",
-        "State Management",
-        "Go",
-        "Java",
-        "Kotlin",
-        "Web Performance Optimization",
-        "Data Modeling",
-        "Client-Side Caching",
-        "Scalable Logging & Monitoring",
-        "Distributed Tracing",
-        "AWS"
-      ],
-      "named": [
-        "Java",
-        "JavaScript",
-        "TypeScript",
-        "Go",
-        "Kotlin",
-        "Embedded C / firmware",
-        "React",
-        "Machine learning",
-        "AWS",
-        "Azure",
-        "Google Cloud",
-        "Datadog",
-        "GraphQL",
-        "Test automation"
-      ],
-      "facts": {
-        "yearsMin": 7,
-        "degree": "Bachelor’s degree"
-      }
-    },
-    {
-      "id": "gh-7266287",
-      "title": "Staff Software Engineer - Platform and Infrastructure",
-      "level": "Staff",
-      "location": "Bengaluru - BLR1",
-      "workplaceType": "unspecified",
-      "department": "Platform",
-      "sourceUrl": "https://www.samsara.com/company/careers/roles/7266287?gh_jid=7266287",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "512510bb1d60f9cb84eef1637e75ba0a83ef30bc8febbbe9657e0e0a535850dd",
-      "competencies": [
-        "typescript",
-        "aws",
-        "kubernetes",
-        "ml",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Kubernetes",
-        "ETL Pipelines",
-        "GraphQL",
-        "Distributed Systems",
-        "AWS",
-        "GCP",
-        "Azure",
-        "Machine Learning",
-        "JavaScript"
-      ],
-      "named": [
-        "JavaScript",
-        "Embedded C / firmware",
-        "Machine learning",
-        "AWS",
-        "Azure",
-        "Google Cloud",
-        "GraphQL",
-        "Distributed systems"
-      ],
-      "facts": {
-        "yearsMin": 12,
         "degree": "Bachelor’s degree"
       }
     }

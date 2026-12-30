@@ -7,8 +7,8 @@
   "sector": "Fintech",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://fampay.in",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
-  "liveRoleCount": 3,
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
+  "liveRoleCount": 2,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -22,6 +22,7 @@
       "team": "Product",
       "sourceUrl": "https://jobs.lever.co/fampay/811d4537-ade2-43fa-83c5-e2d07839b402",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-06",
       "contentHash": "c3a1f6924fa3fcf5b1da0d553c547e32f5b2b9996e8fcba94e92b2f42cd57074",
       "competencies": [
         "python",
@@ -56,6 +57,7 @@
       "team": "Engineering",
       "sourceUrl": "https://jobs.lever.co/fampay/9b8d4eaa-cd29-4aec-8dcc-a33fd78d5657",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-10-01",
       "contentHash": "76fd44ca94f787ccf005490e3d40f0f5a03135d4c914e06994847dd33536d2df",
       "competencies": [
         "python",
@@ -99,39 +101,8 @@
         "Operating systems"
       ],
       "facts": {
-        "employment": "Full Time"
-      }
-    },
-    {
-      "id": "lever-df8548ac-a0e4-4cd6-a97c-427231b4b3e9",
-      "title": "Security Engineer 2",
-      "level": "Mid-Level",
-      "location": "Bengaluru",
-      "workplaceType": "on-site",
-      "team": "Engineering",
-      "sourceUrl": "https://jobs.lever.co/fampay/df8548ac-a0e4-4cd6-a97c-427231b4b3e9",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "03d7a934e3bd7a7ec63804e5f2ed20f5b26b7fea5919287569017df95821c868",
-      "competencies": [
-        "aws",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Web Security & OWASP",
-        "Vulnerability Scanning",
-        "AWS",
-        "Azure"
-      ],
-      "named": [
-        "SQL",
-        "AWS",
-        "Azure",
-        "Security testing"
-      ],
-      "facts": {
-        "yearsMin": 2,
-        "yearsMax": 5,
+        "yearsMin": 3,
+        "yearsMax": 6,
         "employment": "Full Time"
       }
     }

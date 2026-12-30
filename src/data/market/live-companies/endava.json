@@ -7,7 +7,7 @@
   "sector": "IT Services",
   "headquarters": "London, UK",
   "website": "https://www.endava.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 9,
   "standalone": true,
   "status": "verified",
@@ -16,12 +16,13 @@
     {
       "id": "sr-744000169188379",
       "title": "Android Engineer",
-      "level": "Unspecified",
+      "level": "Senior",
       "location": "Bengaluru, Karnataka, India",
       "workplaceType": "hybrid",
       "department": "Client Delivery",
       "sourceUrl": "https://jobs.smartrecruiters.com/Endava/744000169188379",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-29",
       "contentHash": "55dc0a54d326e31c4fa3cf4c3991ec6d14f2396c0be2c9e1b9cbbc0b839e6857",
       "competencies": [
         "java",
@@ -42,6 +43,7 @@
         "Unit testing"
       ],
       "facts": {
+        "yearsMin": 6,
         "employment": "Full-time"
       }
     },
@@ -54,6 +56,7 @@
       "department": "Client Delivery",
       "sourceUrl": "https://jobs.smartrecruiters.com/Endava/744000169188359",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-29",
       "contentHash": "06b0173d10ec86bf7ec332903ae5b671d357ec1f76127c585a41ebf6724926ec",
       "competencies": [
         "devops",
@@ -94,6 +97,7 @@
       "department": "Client Delivery",
       "sourceUrl": "https://jobs.smartrecruiters.com/Endava/744000169188299",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-29",
       "contentHash": "cc363689e95331c9e26e0c110fb64edecffbc66aae8f58314f31fef0b3fe32f6",
       "competencies": [
         "java",
@@ -126,6 +130,7 @@
       "department": "Client Delivery",
       "sourceUrl": "https://jobs.smartrecruiters.com/Endava/744000169187924",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-29",
       "contentHash": "8b17311aa2c797cea140d41b078c5a1d25d79bf48a5234d6163ae675b72c8bba",
       "competencies": [
         "devops",
@@ -167,6 +172,7 @@
       "department": "Client Delivery",
       "sourceUrl": "https://jobs.smartrecruiters.com/Endava/744000167603389",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-17",
       "contentHash": "6d7cce39dd059deb65f5008a659958e21260965d2dff62fda15ad1992504fa2d",
       "competencies": [
         "python",
@@ -206,6 +212,7 @@
         "Networking"
       ],
       "facts": {
+        "yearsMin": 6,
         "employment": "Full-time"
       }
     },
@@ -218,6 +225,7 @@
       "department": "Client Delivery",
       "sourceUrl": "https://jobs.smartrecruiters.com/Endava/744000166872279",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-14",
       "contentHash": "7a219418a2ff74049663cff7eaa625fee4c3ac2d8337b06e17d526600aeea0f2",
       "competencies": [
         "python",
@@ -276,6 +284,8 @@
         "Agile / Scrum"
       ],
       "facts": {
+        "yearsMin": 5,
+        "yearsMax": 6,
         "employment": "Full-time"
       }
     },
@@ -288,6 +298,7 @@
       "department": "Client Delivery",
       "sourceUrl": "https://jobs.smartrecruiters.com/Endava/744000163857229",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-26",
       "contentHash": "6689c82fbbd2ecbd1ba9caa625ad7c26b7e9f92ad253ad0682c76121207e7877",
       "competencies": [
         "devops",
@@ -317,6 +328,7 @@
       "department": "Client Delivery",
       "sourceUrl": "https://jobs.smartrecruiters.com/Endava/744000163857099",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-26",
       "contentHash": "1d1b27df2f7ffecb5b8f16a5b276f808b80f78680de9a7389302f299edce7710",
       "competencies": [
         "systemdesign",
@@ -346,6 +358,7 @@
       "department": "Client Delivery",
       "sourceUrl": "https://jobs.smartrecruiters.com/Endava/744000162486819",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-19",
       "contentHash": "df3905f47a4c34e728cdc6fd528d6685754189eeb8b2c494ac1e73572bc2bb81",
       "competencies": [
         "aws",

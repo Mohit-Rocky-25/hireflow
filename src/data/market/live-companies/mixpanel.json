@@ -7,7 +7,7 @@
   "sector": "Product Analytics",
   "headquarters": "San Francisco, USA",
   "website": "https://mixpanel.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 2,
   "standalone": true,
   "status": "verified",
@@ -22,6 +22,7 @@
       "department": "Revenue",
       "sourceUrl": "https://job-boards.greenhouse.io/mixpanel/jobs/8198286",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-09-14",
       "contentHash": "d4590509dcd9793bd2df9d877509ba4a49f01a65ba84359fe080eabd7983b54f",
       "competencies": [
         "systemdesign",
@@ -47,6 +48,7 @@
       "department": "Revenue",
       "sourceUrl": "https://job-boards.greenhouse.io/mixpanel/jobs/8198277",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-09-14",
       "contentHash": "d3f693a4ff1ae0d979e04f473e459646b7e0fccdea1cfd48c73acdf149e74c63",
       "competencies": [
         "systemdesign",

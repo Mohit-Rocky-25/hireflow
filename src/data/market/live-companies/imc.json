@@ -7,7 +7,7 @@
   "sector": "Quantitative Trading",
   "headquarters": "Amsterdam, Netherlands",
   "website": "https://www.imc.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 7,
   "standalone": true,
   "status": "verified",
@@ -22,6 +22,7 @@
       "department": "Software Development",
       "sourceUrl": "https://job-boards.eu.greenhouse.io/imc/jobs/4983375101",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-09-23",
       "contentHash": "01fdf8ae01a84eb2309bfaaedb98eea955ad3f9dee093b3ff2ccdcf8cd4c7bd7",
       "competencies": [
         "python",
@@ -75,6 +76,7 @@
       "department": "Technology",
       "sourceUrl": "https://job-boards.eu.greenhouse.io/imc/jobs/4986187101",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-09-25",
       "contentHash": "963c99c4d8066b95c63f4ad05ef3cbe7c90074bd31462828c3cde4a5cc9c697c",
       "competencies": [
         "java",
@@ -127,6 +129,7 @@
       "department": "Systems & Infrastructure (Group)",
       "sourceUrl": "https://job-boards.eu.greenhouse.io/imc/jobs/5012013101",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-10-21",
       "contentHash": "900d0833f32e9e91631427bd1f08e5f5a63aa76796c4da819ec457ccf579fd1f",
       "competencies": [
         "python",
@@ -160,6 +163,7 @@
       "department": "Systems & Infrastructure (Group)",
       "sourceUrl": "https://job-boards.eu.greenhouse.io/imc/jobs/4988566101",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-09-30",
       "contentHash": "00470b273b606dcd425c3b4429106afad8a2ae175db5b0806b6c85cb35ad4f49",
       "competencies": [
         "python",
@@ -210,6 +214,7 @@
       "department": "Systems & Infrastructure (Group)",
       "sourceUrl": "https://job-boards.eu.greenhouse.io/imc/jobs/5049643101",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-27",
       "contentHash": "3e6493772ffc02181db2a869e2825a0f155d4acea5b7f4a6a109a23c4838198e",
       "competencies": [
         "java",
@@ -269,6 +274,7 @@
       "department": "Development (Group)",
       "sourceUrl": "https://job-boards.eu.greenhouse.io/imc/jobs/4976994101",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-09-16",
       "contentHash": "89d1e0caff80f28f11eb190e507b00e8afc653ad72d1871412bb3a2ea7fd22ec",
       "competencies": [
         "java",
@@ -330,6 +336,7 @@
       "department": "Development (Group)",
       "sourceUrl": "https://job-boards.eu.greenhouse.io/imc/jobs/4988565101",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-10-14",
       "contentHash": "eec2f4d3f2f7400952fc540a1c7ef7396c1dbf74406bd6bfa3dfab38d13b68b1",
       "competencies": [
         "java",

@@ -7,7 +7,7 @@
   "sector": "IT Services",
   "headquarters": "Tokyo, Japan",
   "website": "https://global.hitachi-solutions.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 12,
   "standalone": true,
   "status": "verified",
@@ -22,6 +22,7 @@
       "department": "Data & AI",
       "sourceUrl": "https://jobs.smartrecruiters.com/HitachiSolutions/744000169096189",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-28",
       "contentHash": "c789e8c4fd7f80b551f8a7f7d8c957a6b11c68c9de4022191eff16f1d90f8ba9",
       "competencies": [
         "python",
@@ -82,6 +83,7 @@
       "department": "DevTech",
       "sourceUrl": "https://jobs.smartrecruiters.com/HitachiSolutions/744000168502199",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-22",
       "contentHash": "3576a6d4d5efa97a7427979d5a471397d8ac9ae56d61796a63c015864886bf1f",
       "competencies": [
         "react",
@@ -137,6 +139,7 @@
       "department": "Data & Analytics",
       "sourceUrl": "https://jobs.smartrecruiters.com/HitachiSolutions/744000168176909",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-21",
       "contentHash": "69d0f245f6cbeea6cc6943ad3882b27bdb7d67fad1058a517455ad0d5fcaefcc",
       "competencies": [
         "python",
@@ -189,6 +192,7 @@
       "department": "Data & Analytics",
       "sourceUrl": "https://jobs.smartrecruiters.com/HitachiSolutions/744000165231285",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-04",
       "contentHash": "c835899590f9e0c4fdcff7538d5b1a8e7674f2dc876dca3420d57a75908ab12f",
       "competencies": [
         "aws",
@@ -224,6 +228,7 @@
       "department": "Empower",
       "sourceUrl": "https://jobs.smartrecruiters.com/HitachiSolutions/744000155243431",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-10-13",
       "contentHash": "7afc1594663f9e2891f6354a5b79214eb23bfcbb7513f88363d254bbaa9d6234",
       "competencies": [
         "python",
@@ -280,6 +285,7 @@
       "department": "JBU (Japan Business Unit)",
       "sourceUrl": "https://jobs.smartrecruiters.com/HitachiSolutions/744000154643709",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-10-09",
       "contentHash": "016b809168a91b0d7d548b702edfcd420e2e809910ab8986b523a20ddab069e3",
       "competencies": [
         "python",
@@ -321,6 +327,7 @@
       "department": "Managed Services",
       "sourceUrl": "https://jobs.smartrecruiters.com/HitachiSolutions/744000153763434",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-10-06",
       "contentHash": "2c344e73513b3d32c351247d0aa93e821436c59cba24a10f78f46ce511897e85",
       "competencies": [
         "aws",
@@ -346,6 +353,7 @@
       "department": "Consulting",
       "sourceUrl": "https://jobs.smartrecruiters.com/HitachiSolutions/744000152074039",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-09-28",
       "contentHash": "3cec3ab3788ff7b0b2eb49f96c95db71c31444b81822aa65ecd28a7846fb9847",
       "competencies": [
         "python",
@@ -392,6 +400,7 @@
       "department": "Empower",
       "sourceUrl": "https://jobs.smartrecruiters.com/HitachiSolutions/744000152073899",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-09-28",
       "contentHash": "544154f28e4cf3aa9cd48efaf2f49c2b67660b03723227e326f5be90a559b4b7",
       "competencies": [
         "python",
@@ -436,6 +445,7 @@
       "department": "Data & Analytics",
       "sourceUrl": "https://jobs.smartrecruiters.com/HitachiSolutions/744000151371650",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-09-23",
       "contentHash": "8555379ee4f55187fa7fc512b5a6391a359d6d7ef5e47a14e9249e811b28a760",
       "competencies": [
         "python",
@@ -507,6 +517,7 @@
       "department": "JBU (Japan Business Unit)",
       "sourceUrl": "https://jobs.smartrecruiters.com/HitachiSolutions/744000150720144",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-09-21",
       "contentHash": "d6b76ba17ac19711a9c37531baa555ab56fd118bccdbcc9e7e9557ebbf3bfb33",
       "competencies": [
         "python",
@@ -553,6 +564,7 @@
       "department": "Modern Solutions",
       "sourceUrl": "https://jobs.smartrecruiters.com/HitachiSolutions/744000144285159",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-08-19",
       "contentHash": "6bd0a42ee8647c808f6d01056cd097ff70bb77889ace75b53cbabd8797759149",
       "competencies": [
         "python",

@@ -7,7 +7,7 @@
   "sector": "Streaming & Media",
   "headquarters": "San Francisco, USA",
   "website": "https://www.crunchyroll.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 3,
   "standalone": true,
   "status": "verified",
@@ -22,6 +22,7 @@
       "department": "Engineering",
       "sourceUrl": "https://boards.greenhouse.io/crunchyroll/jobs/8042663?gh_jid=8042663",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-17",
       "contentHash": "311908a2c2fc05a4ca69be3665a91228550153cd0848f5c0c4119700a25f0862",
       "competencies": [
         "aws",
@@ -56,6 +57,7 @@
       "department": "Analytics",
       "sourceUrl": "https://boards.greenhouse.io/crunchyroll/jobs/8286468?gh_jid=8286468",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-23",
       "contentHash": "d467d95b2a193158a06d5cb27e9198b96b4dd9e5f3c6bb04870a326f68e12abb",
       "competencies": [
         "java",
@@ -86,7 +88,9 @@
         "Microservices",
         "Unit testing"
       ],
-      "facts": {}
+      "facts": {
+        "yearsMin": 8
+      }
     },
     {
       "id": "gh-8074590",
@@ -97,6 +101,7 @@
       "department": "Engineering: Platform",
       "sourceUrl": "https://boards.greenhouse.io/crunchyroll/jobs/8074590?gh_jid=8074590",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-07-21",
       "contentHash": "2dd083a398aebf945709528c1e163cedb2f0a097d323204863f9579462c93ced",
       "competencies": [
         "python",

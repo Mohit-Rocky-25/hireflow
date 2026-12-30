@@ -7,7 +7,7 @@
   "sector": "Databases",
   "headquarters": "Sunnyvale, USA",
   "website": "https://www.yugabyte.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 4,
   "standalone": true,
   "status": "verified",
@@ -22,6 +22,7 @@
       "department": "Technology",
       "sourceUrl": "https://job-boards.greenhouse.io/yugabyte/jobs/4679058006",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-05-05",
       "contentHash": "9b96bc77a8f8b7f1b66eba15211b49b8560d25c81e15e44773e56a0e646894e2",
       "competencies": [
         "python",
@@ -59,6 +60,7 @@
       "department": "Technology",
       "sourceUrl": "https://job-boards.greenhouse.io/yugabyte/jobs/4727518006",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-16",
       "contentHash": "d0abe4df44784397d6366ef597fe4d045ad62cbd053f585b7218ae5ed2b3413a",
       "competencies": [
         "java",
@@ -109,6 +111,7 @@
       "department": "Technology",
       "sourceUrl": "https://job-boards.greenhouse.io/yugabyte/jobs/4733962006",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-15",
       "contentHash": "9e73264573f63d68adb2404ed74e5c8c6d84e9f1ba232dddd02d480b4bba29a9",
       "competencies": [
         "java",
@@ -167,6 +170,7 @@
       "department": "Sales & Marketing",
       "sourceUrl": "https://job-boards.greenhouse.io/yugabyte/jobs/4677134006",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-05-05",
       "contentHash": "f5d454a5346dca8ce864d5997304213b2f4fa58809f09cf99a5c7b64d83310fb",
       "competencies": [
         "java",

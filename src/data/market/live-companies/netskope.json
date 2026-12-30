@@ -7,7 +7,7 @@
   "sector": "Cloud Security",
   "headquarters": "Santa Clara, USA",
   "website": "https://www.netskope.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 12,
   "standalone": true,
   "status": "verified",
@@ -22,6 +22,7 @@
       "department": "Data Engineering",
       "sourceUrl": "https://www.netskope.com/company/careers/open-positions/?gh_jid=8511324",
       "firstSeen": "2026-12-24T06:10:43.788Z",
+      "posted": "2026-12-23",
       "contentHash": "e4dfb08de8765f60d8a300e083da3fa957eff95f277695cd7b2c9dbb2b95390c",
       "competencies": [
         "java",
@@ -77,6 +78,7 @@
       "department": "Security Services",
       "sourceUrl": "https://www.netskope.com/company/careers/open-positions/?gh_jid=8222507",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-09-22",
       "contentHash": "36d32c2cc4fa9c0f7fc5190c1e7bfa54fe38a1b3b5ffec8700c2ad73e5ee919f",
       "competencies": [
         "python",
@@ -133,6 +135,7 @@
       "department": "Product Management",
       "sourceUrl": "https://www.netskope.com/company/careers/open-positions/?gh_jid=8260826",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-10-13",
       "contentHash": "4588d5c0f1b808f6a860f272a2f2da289150fb78be7b88f06a4584cfff2d24d9",
       "competencies": [
         "ml",
@@ -159,6 +162,7 @@
       "department": "Site Reliability Engineering",
       "sourceUrl": "https://www.netskope.com/company/careers/open-positions/?gh_jid=8088811",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-08-03",
       "contentHash": "643768c8c9980b3f6059e3c4eb9dc5cc5154226ce6ad14870c7682b008259e1f",
       "competencies": [
         "java",
@@ -219,6 +223,7 @@
       "department": "Cloud Platform",
       "sourceUrl": "https://www.netskope.com/company/careers/open-positions/?gh_jid=7906191",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-05-19",
       "contentHash": "48c1e0c28b7422dc35b84f57fc9482ce32e6efea3847f099186c014acaf2e84a",
       "competencies": [
         "concurrency",
@@ -255,6 +260,7 @@
       "department": "Cloud Data Path",
       "sourceUrl": "https://www.netskope.com/company/careers/open-positions/?gh_jid=8176573",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-09-03",
       "contentHash": "3e36e9330aea27b47b641f7dd0d6ef6266fc1cd6db833878891847c2feb5c977",
       "competencies": [
         "python",
@@ -302,6 +308,7 @@
       "department": "Security Services",
       "sourceUrl": "https://www.netskope.com/company/careers/open-positions/?gh_jid=8413320",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-25",
       "contentHash": "2a45941c5f2322c1c7fcc2d7302c9bb5fcc901ee0e990a838f2cec78ef338d81",
       "competencies": [
         "java",
@@ -365,6 +372,7 @@
       "department": "Data Engineering",
       "sourceUrl": "https://www.netskope.com/company/careers/open-positions/?gh_jid=7981775",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-06-09",
       "contentHash": "831f8fa3bf30672972ec46ba53e39d16f5eac2ec5aaffde85f95b393fb98c94b",
       "competencies": [
         "java",
@@ -414,6 +422,7 @@
       "department": "Security Services",
       "sourceUrl": "https://www.netskope.com/company/careers/open-positions/?gh_jid=8059161",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-07-12",
       "contentHash": "5cb62e57909f74e25ae854b5367fcae7cafdf44583ffeb3ce9a5d78508afe0c0",
       "competencies": [
         "ml",
@@ -448,6 +457,7 @@
       "department": "Security Services",
       "sourceUrl": "https://www.netskope.com/company/careers/open-positions/?gh_jid=8220879",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-09-21",
       "contentHash": "74cc3e75ee79c8c96af89de1b1c31a4bbd39c98984b133094c7b212be42a2701",
       "competencies": [
         "systemdesign",
@@ -477,6 +487,7 @@
       "department": "Security Services",
       "sourceUrl": "https://www.netskope.com/company/careers/open-positions/?gh_jid=8070841",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-07-17",
       "contentHash": "77bbe6c616392009e7a1ce5ef6dd650d20d851f8ed7c25b6ba9c96d60ebd491d",
       "competencies": [
         "devops",
@@ -524,6 +535,7 @@
       "department": "Quality Engineering",
       "sourceUrl": "https://www.netskope.com/company/careers/open-positions/?gh_jid=8468186",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-11",
       "contentHash": "9e341696007bc50c3824779aae0e2158ed3c12e3dbd061e2f67f3feb38feddd9",
       "competencies": [
         "java",
@@ -571,7 +583,9 @@
         "Unit testing",
         "Jira"
       ],
-      "facts": {}
+      "facts": {
+        "yearsMin": 10
+      }
     }
   ]
 }

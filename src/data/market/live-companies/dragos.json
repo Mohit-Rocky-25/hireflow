@@ -7,7 +7,7 @@
   "sector": "Industrial Cybersecurity",
   "headquarters": "Hanover, USA",
   "website": "https://www.dragos.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 2,
   "standalone": true,
   "status": "verified",
@@ -22,6 +22,7 @@
       "department": "Customer Experience ",
       "sourceUrl": "https://job-boards.greenhouse.io/dragos/jobs/5481342008",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-25",
       "contentHash": "ba5215dee1f41f38d7c2e8740513a258fca24f2a2339d8ab8b7785607f18fc1e",
       "competencies": [
         "python",
@@ -50,6 +51,7 @@
       "department": "Global Intelligence  ",
       "sourceUrl": "https://job-boards.greenhouse.io/dragos/jobs/5482769008",
       "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-12-01",
       "contentHash": "68448e55eee072ca0c7cc46e94d7e32c61275fd3c6b53761d5af289200facef0",
       "competencies": [
         "security",
@@ -59,7 +61,9 @@
         "Cybersecurity"
       ],
       "named": [],
-      "facts": {}
+      "facts": {
+        "yearsMin": 4
+      }
     }
   ]
 }

@@ -7,7 +7,7 @@
   "sector": "Fintech",
   "headquarters": "London, UK",
   "website": "https://wise.com",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
   "liveRoleCount": 4,
   "standalone": true,
   "status": "verified",
@@ -21,6 +21,7 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://jobs.smartrecruiters.com/Wise/744000169354379",
       "firstSeen": "2026-12-30T06:35:16.719Z",
+      "posted": "2026-12-30",
       "contentHash": "05a1f748bbc09d740c4b55f3cf962c83f13e115793b7d72319d5fc2823728353",
       "competencies": [
         "systemdesign",
@@ -43,6 +44,7 @@
       "workplaceType": "hybrid",
       "sourceUrl": "https://jobs.smartrecruiters.com/Wise/744000163830805",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-26",
       "contentHash": "52e27fdf4c924d0441b82a4a93de79d0bc7317c132c3bcfe39ddaad2f0aa9307",
       "competencies": [
         "python",
@@ -69,6 +71,7 @@
       "workplaceType": "hybrid",
       "sourceUrl": "https://jobs.smartrecruiters.com/Wise/744000161755949",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-16",
       "contentHash": "242d218d814e3709deff19336668c9d90ca5f1539004a084e0581504c2da7314",
       "competencies": [
         "java",
@@ -110,6 +113,7 @@
       "workplaceType": "hybrid",
       "sourceUrl": "https://jobs.smartrecruiters.com/Wise/744000155771274",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-10-15",
       "contentHash": "a8b5d5b113f3170da7a6439fd2ad92163c870dd21c6c208a9e8f0b33cfb65f43",
       "competencies": [
         "systemdesign",

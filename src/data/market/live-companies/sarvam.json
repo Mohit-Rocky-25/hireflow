@@ -7,8 +7,8 @@
   "sector": "AI Research & Platform",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://www.sarvam.ai",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
-  "liveRoleCount": 25,
+  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
+  "liveRoleCount": 26,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -23,6 +23,7 @@
       "department": "Chanakya",
       "sourceUrl": "https://jobs.ashbyhq.com/sarvam/86ae80f8-b7eb-43a4-afde-fef58e77e23e",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-08",
       "contentHash": "7a19650b4c48af5ee90faaf382dd256e140c896c76158a374d21df1e29562684",
       "competencies": [
         "python",
@@ -70,6 +71,8 @@
         "System design"
       ],
       "facts": {
+        "yearsMin": 3,
+        "yearsMax": 6,
         "degree": "Bachelor’s degree",
         "employment": "FullTime"
       }
@@ -77,13 +80,14 @@
     {
       "id": "ashby-7c42207a-bb56-413c-839f-9ad692df840e",
       "title": "Data Scientist, Evaluations",
-      "level": "Unspecified",
+      "level": "Mid-Level",
       "location": "Delhi",
       "workplaceType": "on-site",
       "team": "Chanakya",
       "department": "Chanakya",
       "sourceUrl": "https://jobs.ashbyhq.com/sarvam/7c42207a-bb56-413c-839f-9ad692df840e",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-04-17",
       "contentHash": "460d403bb1cb1288c3c6f4163b897f61e09222da97d1ac93d32d6dddee36819f",
       "competencies": [
         "python",
@@ -106,19 +110,22 @@
         "Statistics"
       ],
       "facts": {
+        "yearsMin": 3,
+        "yearsMax": 6,
         "employment": "FullTime"
       }
     },
     {
       "id": "ashby-dc047f4f-97be-4bb3-a9f1-cebbfc4de3e6",
       "title": "Embedded Data Scientist",
-      "level": "Unspecified",
+      "level": "Mid-Level",
       "location": "Delhi",
       "workplaceType": "on-site",
       "team": "Chanakya",
       "department": "Chanakya",
       "sourceUrl": "https://jobs.ashbyhq.com/sarvam/dc047f4f-97be-4bb3-a9f1-cebbfc4de3e6",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-04-17",
       "contentHash": "f089a0514b5a32a6a92e92b5a070b2bbeac607749cf8fd57992f0bcda795aea1",
       "competencies": [
         "python",
@@ -145,6 +152,8 @@
         "Data structures and algorithms"
       ],
       "facts": {
+        "yearsMin": 2,
+        "yearsMax": 5,
         "degree": "Bachelor’s degree",
         "employment": "FullTime"
       }
@@ -152,13 +161,14 @@
     {
       "id": "ashby-b2201b5e-1e96-497a-962c-bca1768f75fd",
       "title": "Embedded Infrastructure Engineer",
-      "level": "Unspecified",
+      "level": "Mid-Level",
       "location": "Delhi",
       "workplaceType": "on-site",
       "team": "Chanakya",
       "department": "Chanakya",
       "sourceUrl": "https://jobs.ashbyhq.com/sarvam/b2201b5e-1e96-497a-962c-bca1768f75fd",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-04-17",
       "contentHash": "3032457019b0860e00d4062cea7b2a7e2c8d9409cde18f7dd6b22e014fdd06f9",
       "competencies": [
         "python",
@@ -206,6 +216,8 @@
         "Terraform"
       ],
       "facts": {
+        "yearsMin": 4,
+        "yearsMax": 8,
         "degree": "Bachelor’s degree",
         "employment": "FullTime"
       }
@@ -213,13 +225,14 @@
     {
       "id": "ashby-87d5a5af-ea7d-4b94-a0fa-81dc64e54907",
       "title": "Strategic Deployment Engineer",
-      "level": "Unspecified",
+      "level": "Mid-Level",
       "location": "Delhi",
       "workplaceType": "on-site",
       "team": "Chanakya",
       "department": "Chanakya",
       "sourceUrl": "https://jobs.ashbyhq.com/sarvam/87d5a5af-ea7d-4b94-a0fa-81dc64e54907",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-04-17",
       "contentHash": "e3dd20ba4bde348878e327bc0d61c12010a2496bd2a558f0035dc8e210efa049",
       "competencies": [
         "python",
@@ -247,19 +260,22 @@
         "REST APIs"
       ],
       "facts": {
+        "yearsMin": 3,
+        "yearsMax": 6,
         "employment": "FullTime"
       }
     },
     {
       "id": "ashby-e7f783e8-6378-4158-97d5-48a397a91698",
       "title": "Machine Learning Operations Engineer",
-      "level": "Unspecified",
+      "level": "Mid-Level",
       "location": "Delhi",
       "workplaceType": "on-site",
       "team": "Chanakya",
       "department": "Chanakya",
       "sourceUrl": "https://jobs.ashbyhq.com/sarvam/e7f783e8-6378-4158-97d5-48a397a91698",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-04-17",
       "contentHash": "33c02521259b6f86cf9898f3ed157514f9020eaa4cff2c65ed7c018bc6bcecec",
       "competencies": [
         "python",
@@ -293,6 +309,8 @@
         "Grafana"
       ],
       "facts": {
+        "yearsMin": 3,
+        "yearsMax": 5,
         "employment": "FullTime"
       }
     },
@@ -306,6 +324,7 @@
       "department": "Chanakya",
       "sourceUrl": "https://jobs.ashbyhq.com/sarvam/10a352d0-a65b-4599-8998-e09deef34349",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-04-17",
       "contentHash": "20cd45deea42ee43dc1a1a3f9a2fcd403698bac8ed203068a6ee5e6586d8da80",
       "competencies": [
         "react",
@@ -332,6 +351,8 @@
         "React"
       ],
       "facts": {
+        "yearsMin": 3,
+        "yearsMax": 6,
         "employment": "FullTime"
       }
     },
@@ -345,6 +366,7 @@
       "department": "Sales/GTM",
       "sourceUrl": "https://jobs.ashbyhq.com/sarvam/0632eb6b-e99c-4e31-9a6a-c3bd36fc8512",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-05-07",
       "contentHash": "4225eae74c8c1ded2b1025d5b88684496b2c2b206c2f56ec27c4a4e6e56aa5a2",
       "competencies": [
         "ml",
@@ -357,6 +379,8 @@
         "Machine learning"
       ],
       "facts": {
+        "yearsMin": 3,
+        "yearsMax": 5,
         "degree": "Bachelor’s degree",
         "employment": "FullTime"
       }
@@ -371,6 +395,7 @@
       "department": "Engineering",
       "sourceUrl": "https://jobs.ashbyhq.com/sarvam/10f11bb2-fe15-4743-9b3f-81da6743ea6a",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-05-12",
       "contentHash": "8e870062bd1e8edc63fe1ce1cf49c7316391734ab318c628a9f4c067eba31475",
       "competencies": [
         "python",
@@ -410,6 +435,8 @@
         "Distributed systems"
       ],
       "facts": {
+        "yearsMin": 5,
+        "yearsMax": 10,
         "employment": "FullTime"
       }
     },
@@ -423,6 +450,7 @@
       "department": "Engineering",
       "sourceUrl": "https://jobs.ashbyhq.com/sarvam/48b2c236-a7e7-475d-b98b-4eb942e85dc7",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-05-21",
       "contentHash": "fcb8140c629ecdb1e6e7e621648c7f011e2172f465079a05cc7f72d0dfb91adb",
       "competencies": [
         "python",
@@ -460,19 +488,21 @@
         "Distributed systems"
       ],
       "facts": {
+        "yearsMin": 7,
         "employment": "FullTime"
       }
     },
     {
       "id": "ashby-72783205-b637-4431-9a0e-676a8223b063",
       "title": "Performance Engineer, Kernels",
-      "level": "Unspecified",
+      "level": "Senior",
       "location": "Bengaluru",
       "workplaceType": "on-site",
       "team": "Infrastructure ",
       "department": "Infrastructure ",
       "sourceUrl": "https://jobs.ashbyhq.com/sarvam/72783205-b637-4431-9a0e-676a8223b063",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-08-10",
       "contentHash": "4d37300ad28bca5a85e6b236a0fbe33e6c8200355e75429b394f9d67218af4e2",
       "competencies": [
         "ml",
@@ -489,19 +519,21 @@
         "Git"
       ],
       "facts": {
+        "yearsMin": 5,
         "employment": "FullTime"
       }
     },
     {
       "id": "ashby-d2d593e6-be5a-4431-b1fa-86f18d1c7edf",
       "title": "Deployment Engineer",
-      "level": "Unspecified",
+      "level": "Mid-Level",
       "location": "Bengaluru",
       "workplaceType": "on-site",
       "team": "Infrastructure ",
       "department": "Infrastructure ",
       "sourceUrl": "https://jobs.ashbyhq.com/sarvam/d2d593e6-be5a-4431-b1fa-86f18d1c7edf",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-03",
       "contentHash": "5a087946c442e6ac4c6b7dc9d581bdc236c7de8c80688a01946f145e652c23e8",
       "competencies": [
         "python",
@@ -536,6 +568,8 @@
         "Linux"
       ],
       "facts": {
+        "yearsMin": 3,
+        "yearsMax": 12,
         "employment": "FullTime"
       }
     },
@@ -549,6 +583,7 @@
       "department": "Engineering",
       "sourceUrl": "https://jobs.ashbyhq.com/sarvam/ae7aa8a8-1f60-45f2-ac9d-09b48d4adbef",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-10-06",
       "contentHash": "689aa20bfbe21085b1335591b66bf9d8ca6e8cee14b583238d11a3ddf6278b16",
       "competencies": [
         "python",
@@ -588,6 +623,8 @@
         "Distributed systems"
       ],
       "facts": {
+        "yearsMin": 8,
+        "yearsMax": 12,
         "employment": "FullTime"
       }
     },
@@ -601,6 +638,7 @@
       "department": "Engineering",
       "sourceUrl": "https://jobs.ashbyhq.com/sarvam/0371342b-5cb8-487b-9310-4d0eb5b37f47",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-10-13",
       "contentHash": "f172e1421018802b5a124c6b107a853e6fd5dba29364e52f131dc98a4a99de57",
       "competencies": [
         "python",
@@ -646,13 +684,14 @@
     {
       "id": "ashby-1dd07b8b-0c0b-422a-8ff4-c99bdc5add68",
       "title": "Software Development Engineer 3, Infrastructure Security (DevSecOps)",
-      "level": "Unspecified",
+      "level": "Senior",
       "location": "Bengaluru",
       "workplaceType": "on-site",
       "team": "Security Engineering",
       "department": "Security Engineering",
       "sourceUrl": "https://jobs.ashbyhq.com/sarvam/1dd07b8b-0c0b-422a-8ff4-c99bdc5add68",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-10-26",
       "contentHash": "14647f300426900733d3fade57175ea741cef986003c3120394c3792ef5b6465",
       "competencies": [
         "python",
@@ -688,6 +727,8 @@
         "IAM"
       ],
       "facts": {
+        "yearsMin": 5,
+        "yearsMax": 9,
         "employment": "FullTime"
       }
     },
@@ -701,6 +742,7 @@
       "department": "Engineering",
       "sourceUrl": "https://jobs.ashbyhq.com/sarvam/fd9ca9f7-c546-4264-acc6-ee4e58c0e693",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-10-29",
       "contentHash": "1de82e7b1d62a95c8359269925327d73460390fd543ef936dfa60219e7a8035a",
       "competencies": [
         "python",
@@ -734,6 +776,7 @@
         "Kubernetes"
       ],
       "facts": {
+        "yearsMin": 3,
         "employment": "FullTime"
       }
     },
@@ -747,6 +790,7 @@
       "department": "Engineering",
       "sourceUrl": "https://jobs.ashbyhq.com/sarvam/4c7378a7-6736-4038-b584-f2dc242d756c",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-04",
       "contentHash": "13e73c1700b2d7f1233a164fbd4f3c4832dc0b90d207b7461318fa7ac5b39929",
       "competencies": [
         "python",
@@ -826,6 +870,7 @@
       "department": "Engineering",
       "sourceUrl": "https://jobs.ashbyhq.com/sarvam/98a3eeee-68b8-4555-bdc6-3dd683980343",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-11",
       "contentHash": "bbc38dfa4beed42c46a35253dab3d3812fda090193c308e0d68204893dfdfb11",
       "competencies": [
         "python",
@@ -880,13 +925,14 @@
     {
       "id": "ashby-327d0c5d-b58f-4ed3-8df7-555b7ee39a91",
       "title": "Software Development Engineer 3, AI & Application Security",
-      "level": "Unspecified",
+      "level": "Mid-Level",
       "location": "Bengaluru",
       "workplaceType": "on-site",
       "team": "Security Engineering",
       "department": "Security Engineering",
       "sourceUrl": "https://jobs.ashbyhq.com/sarvam/327d0c5d-b58f-4ed3-8df7-555b7ee39a91",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-02",
       "contentHash": "6ce6a72f3672c02e758d25b11bb7cb8c285cd62d571dd3b550daef1d654134f9",
       "competencies": [
         "java",
@@ -917,19 +963,22 @@
         "Security testing"
       ],
       "facts": {
+        "yearsMin": 3,
+        "yearsMax": 6,
         "employment": "FullTime"
       }
     },
     {
       "id": "ashby-b0ece9d4-b18a-4847-aa25-7b7b05982961",
       "title": "Software Development Engineer 3, Governance, Risk and Compliance",
-      "level": "Unspecified",
+      "level": "Senior",
       "location": "Bengaluru",
       "workplaceType": "on-site",
       "team": "Security Engineering",
       "department": "Security Engineering",
       "sourceUrl": "https://jobs.ashbyhq.com/sarvam/b0ece9d4-b18a-4847-aa25-7b7b05982961",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-02",
       "contentHash": "f4672d1730a877b28cfa955b850de15c421433dfcf81d3b44ea2c55ffdad6c2b",
       "competencies": [
         "security",
@@ -940,6 +989,7 @@
       ],
       "named": [],
       "facts": {
+        "yearsMin": 5,
         "employment": "FullTime"
       }
     },
@@ -953,6 +1003,7 @@
       "department": "Security Engineering",
       "sourceUrl": "https://jobs.ashbyhq.com/sarvam/15f54391-eff9-4775-9846-76449ec615b4",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-02",
       "contentHash": "985ec91f0cae92f6006431e238ef45458ef20f24f224856b7ef3df0533a281bf",
       "competencies": [
         "python",
@@ -974,6 +1025,7 @@
         "Security testing"
       ],
       "facts": {
+        "yearsMin": 10,
         "employment": "FullTime"
       }
     },
@@ -987,6 +1039,7 @@
       "department": "Security Engineering",
       "sourceUrl": "https://jobs.ashbyhq.com/sarvam/717a3d3c-29b0-4d3e-b8f3-6cec938c0c87",
       "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-12-02",
       "contentHash": "703335a4a1f3672ea83587b3a50488ff1e9ce62784330df36ee610b82fc159a1",
       "competencies": [
         "python",
@@ -1001,6 +1054,7 @@
         "Python"
       ],
       "facts": {
+        "yearsMin": 5,
         "employment": "FullTime"
       }
     },
@@ -1014,6 +1068,7 @@
       "department": "Engineering",
       "sourceUrl": "https://jobs.ashbyhq.com/sarvam/c2e2e658-aa79-4805-a5ca-b33b9092b75b",
       "firstSeen": "2026-12-29T07:12:48.191Z",
+      "posted": "2026-12-28",
       "contentHash": "8e35f6a9290d120e965fc5f3cb73fb22b119a0485afdce1da6ae46c0477b67d5",
       "competencies": [
         "swift",
@@ -1047,6 +1102,7 @@
       "department": "Product",
       "sourceUrl": "https://jobs.ashbyhq.com/sarvam/9b015b98-4dc8-4e28-9ea8-15152157a87e",
       "firstSeen": "2026-12-29T07:12:48.191Z",
+      "posted": "2026-12-28",
       "contentHash": "ba4f7f08af553fcf963dbb142259d4ff4e3f28e065ebf55b809ddcdb79b81be7",
       "competencies": [
         "python",
@@ -1084,6 +1140,7 @@
       "department": "Engineering",
       "sourceUrl": "https://jobs.ashbyhq.com/sarvam/ea60e03a-dc05-4fe3-818e-f94f98404e19",
       "firstSeen": "2026-12-29T07:12:48.191Z",
+      "posted": "2026-12-28",
       "contentHash": "51a179e47a15f6258882251558bca96229935ab72c4a3fe1cd2641b3167908bb",
       "competencies": [
         "golang",
@@ -1109,6 +1166,67 @@
       "facts": {
         "yearsMin": 4,
         "yearsMax": 8,
+        "employment": "FullTime"
+      }
+    },
+    {
+      "id": "ashby-3311324f-d48a-44f1-9993-d26d837d43f8",
+      "title": "Software Development Engineer 3, Enterprise Platform",
+      "level": "Senior",
+      "location": "Bengaluru",
+      "workplaceType": "on-site",
+      "team": "Engineering",
+      "department": "Engineering",
+      "sourceUrl": "https://jobs.ashbyhq.com/sarvam/3311324f-d48a-44f1-9993-d26d837d43f8",
+      "firstSeen": "2026-12-30T18:15:12.298Z",
+      "posted": "2026-12-30",
+      "contentHash": "cc33d439dad26692f89473ff9162c2dc7abdf7a39138b6d94bede8c530c1d6bf",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "react",
+        "typescript",
+        "kubernetes",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Distributed Systems",
+        "Go",
+        "Python",
+        "Java",
+        "TypeScript",
+        "REST APIs",
+        "Linux",
+        "Kubernetes",
+        "PostgreSQL",
+        "Technical Leadership & Mentorship"
+      ],
+      "preferredSkills": [
+        "Helm",
+        "Terraform",
+        "CI/CD Pipelines",
+        "React"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "TypeScript",
+        "Go",
+        "React",
+        "PostgreSQL",
+        "Kubernetes",
+        "Terraform",
+        "CI/CD",
+        "Linux",
+        "Distributed systems",
+        "Test automation"
+      ],
+      "facts": {
+        "yearsMin": 5,
         "employment": "FullTime"
       }
     }
