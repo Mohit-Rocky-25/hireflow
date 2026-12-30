@@ -66,7 +66,7 @@ export function readYears(text: string): Pick<RoleFacts, 'yearsMin' | 'yearsMax'
   return { yearsMin: a, yearsMax: b };
 }
 
-/** No tech post asks for more than this; "building on more than 30 years of experience" is the company about itself. */
+/** No tech post asks for more than this; "we have 30 years of experience" is the company about itself. */
 const MOST_YEARS_ASKED = 20;
 
 /**
