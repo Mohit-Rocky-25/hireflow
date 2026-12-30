@@ -211,3 +211,27 @@ describe('Company Eligibility & Logo Synchronization', () => {
     expect(credRule.aggregatePercent).toBe(65);
   });
 });
+
+describe('the subject of a career is not the kind of document', () => {
+  // Pasted from PDFs that lost their line breaks, so no heading stands on its own line.
+  const work = 'Managed and maintained systems for 200 staff, trained users, handled support requests, tested upgrades and deployed servers from 2016 to 2021. Bachelor degree in science, Sample University. Skills: Linux, SQL, Python, Git.';
+  const accepted: Array<[string, string]> = [
+    ['a Mac administrator', `IT Administrator Professional profile I look after Apple laptops, Apple servers, the Apple store account and Apple phones. ${work}`],
+    ['a billing systems developer', `Software developer who built the invoice module, invoice reports, invoice search and electronic invoice delivery for clients. ${work}`],
+    ['an engineer who launches products', `Engineering technician in new product introduction, led the introduction of two product lines and the introduction of a test lab. References available on request. ${work}`],
+    ['a grocery app developer', `Android developer who built a groceries app where people order milk, bread and eggs. ${work}`],
+  ];
+  it.each(accepted)('reads %s as a resume', (_who, text) => {
+    expect(readAndClassifyDocument(text).documentType).toBe('resume');
+  });
+  const refused: Array<[string, string, string]> = [
+    ['a shopping list', 'grocery_or_shopping_list', 'Shopping list for the week\nmilk 2 litres\nbread\neggs one dozen\nbutter\nbananas\ntomatoes\nspinach\nyogurt\nrice five kilos\nsoap\nshampoo\npaper towels\nbatteries\nlight bulbs\nremember to take the bags and pay by card at the counter this time'],
+    ['an invoice', 'invoice_or_receipt', 'TAX INVOICE\nInvoice No 2041\nBill To: Sample Traders\nGSTIN 00AAAAA0000A0A0\nItem Qty Rate Amount\nCotton shirts 20 450 9000\nTrousers 10 700 7000\nSubtotal 16000\nTotal amount 18880\nPayment due within 15 days by bank transfer to the account given below thank you'],
+    ['an essay', 'research_paper_or_essay', 'The Monsoon and the City\nAbstract\nThis essay looks at how streets flood each year and what that costs people who live near them.\nIntroduction\nRain arrives in June and the drains are full by July.\nConclusion\nCities that keep their lakes flood less.\nReferences\nSample, A. (2015) Rain and drains.'],
+  ];
+  it.each(refused)('still refuses %s', (_what, type, text) => {
+    const r = readAndClassifyDocument(text);
+    expect(r.isValidResume).toBe(false);
+    expect(r.documentType).toBe(type);
+  });
+});

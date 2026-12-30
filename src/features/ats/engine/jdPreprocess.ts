@@ -4,6 +4,7 @@
 //  0. give each part of a one-paragraph post its own line ("Required: Java. Preferred: Docker.")
 //  1. drop page furniture repeated on every page (running headers/footers, "Page 2 of 3")
 //  1b. drop the job board's own form: pay, industry codes, "Current CTC:" (jobBoardForm.ts)
+//  1c. drop what the company says about itself, the recruiter's sign-off and the resume's file type (postChatter.ts)
 //  2. drop LinkedIn recruiter tags ("#LI-Hybrid", "LI-DR2")
 //  3. re-join sentences that the PDF wrapped onto the next line, so a sentence's
 //     negation ("... are handled by other teams") stays with the skills it negates.
@@ -13,6 +14,7 @@
 import { classifyJdHeader } from './jdSpecification';
 import { withoutJobBoardForm } from './jobBoardForm';
 import { cutPost } from '../facts/post';
+import { withoutChatter } from './postChatter';
 
 const BULLET_START = /^(?:[-*•▪●◦‣·]|\d+[.)])\s+/;
 const LINKEDIN_TAG_LINE = /^(?:#?LI-[A-Za-z0-9]+[\s,]*)+$/i;
@@ -33,7 +35,7 @@ function isHeadingLike(line: string): boolean {
 }
 
 export function preprocessJdText(jdText: string): string {
-  const raw = withoutJobBoardForm(cutPost(jdText).work).replace(INLINE_LABEL, '\n').split('\n');
+  const raw = withoutChatter(withoutJobBoardForm(cutPost(jdText).work)).replace(INLINE_LABEL, '\n').split('\n');
   const trimmed = raw.map((l) => l.trim());
 
   // 1. Repeated non-bullet lines (≥ 12 chars, seen 2+ times, page number ignored) are page
