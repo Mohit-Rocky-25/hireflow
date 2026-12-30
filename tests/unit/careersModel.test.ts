@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import { LIVE_COMPANY_FILES } from '../../src/data/market/live-companies/manifest.generated';
 import { LINK_ONLY } from '../../src/features/careers/directory';
 import { FIELDS, buildCareers, compareKinds, findJobs, roleLadder, shortName, skillsAsked, yearsAsked, type Opening } from '../../src/features/careers/model';
+import { when } from '../../src/features/careers/ui';
 
 type Files = Parameters<typeof buildCareers>[0];
 const role = (id: string, title: string, level: string, extra: object = {}) => ({ id, title, level, location: 'Pune, India', sourceUrl: `https://example.com/${id}`, firstSeen: '2026-12-01T00:00:00Z', ...extra });
@@ -29,6 +30,12 @@ describe('career pages: counting', () => {
   });
   it('never says a job page was read when it was not', () => {
     expect(buildCareers(files([], { lastSyncedAt: '1970-01-01T00:00:00.000Z' })).companies[0].readOn).toBeNull();
+  });
+  it('puts the newest post first by the day the employer posted it, not the day we found it', () => {
+    const c = buildCareers(files([role('old', 'Data Engineer', 'Senior', { posted: '2026-02-01', firstSeen: '2026-12-29T00:00:00Z' }), role('new', 'Java Developer', 'Senior', { posted: '2026-12-20' }), role('undated', 'Test Engineer', 'Senior')]));
+    expect(c.openings.map((o) => o.id)).toEqual(['new', 'old', 'undated']);
+    const today = new Date('2027-01-05T00:00:00');
+    expect(c.openings.map((o) => when(o, today))).toEqual(['Posted 20 Dec 2026', 'Posted 1 Feb 2026', 'Found 1 Dec']);
   });
   it('gives a skill its share of the posts that were read, not of all posts', () => {
     const list = [{ skills: ['Java', 'SQL'] }, { skills: ['Java'] }, { skills: [] }] as unknown as Opening[];

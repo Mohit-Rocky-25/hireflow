@@ -116,6 +116,12 @@ export function Pick({ label, value, onChange, options, any }: { label: string; 
   );
 }
 
+/** "Posted 4 Dec", with the year once it is not this year's. The day we found it only when its board gives no date. */
+export const when = (job: Pick<Opening, 'posted' | 'added'>, today = new Date()) => {
+  if (!job.posted) return `Found ${day(job.added)}`;
+  return `Posted ${day(job.posted)}${job.posted.slice(0, 4) === String(today.getFullYear()) ? '' : ` ${job.posted.slice(0, 4)}`}`;
+};
+
 const SHOWN_SKILLS = 5;
 /** One open job. The whole row opens the company's own post. */
 export function JobRow({ job, withCompany = true }: { job: Opening; withCompany?: boolean }) {
@@ -126,12 +132,12 @@ export function JobRow({ job, withCompany = true }: { job: Opening; withCompany?
         {withCompany && <Logo id={job.companyId} name={job.company} />}
         <span className="min-w-0 flex-1">
           <span className="block text-[16.5px] font-semibold leading-snug text-white">{job.title}</span>
-          <span className="mt-1 block text-[14px] leading-snug text-silver">{facts.join(' · ')}</span>
+          <span className="mt-1 block text-[14px] leading-snug text-silver">{facts.join(' · ')}<span className="sm:hidden"> · {when(job)}</span></span>
           {job.skills.length > 0 && <span className="mt-1.5 block text-[14px] leading-snug text-silver"><span className="sr-only">Asks for </span><span className="text-white/85">{job.skills.slice(0, SHOWN_SKILLS).join(', ')}</span>{job.skills.length > SHOWN_SKILLS && ` and ${job.skills.length - SHOWN_SKILLS} more`}</span>}
         </span>
         <span className="flex shrink-0 flex-col items-end gap-1 pt-0.5 text-[13.5px] text-silver">
           <span className="inline-flex items-center gap-1 font-semibold text-sky"><span className="max-sm:sr-only">See the post</span><ArrowUpRight className="h-4 w-4" aria-hidden="true" /></span>
-          <span className="max-sm:hidden">Found {day(job.added)}</span>
+          <span className="max-sm:hidden">{when(job)}</span>
         </span>
         <span className="sr-only">(opens the company&rsquo;s site in a new tab)</span>
       </a>
