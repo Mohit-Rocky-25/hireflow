@@ -53,9 +53,9 @@ HireFlow is built on four rules instead:
 
 | Employers | Roles | Live openings | Skills recognised | Project briefs | Opportunities |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| 282 | 2,987 | 1,336 | 2,395 | 220 | 202 |
+| 339 | 3,499 | 1,848 | 2,395 | 220 | 202 |
 
-<sub>Snapshot of 27 December 2026. Openings refresh daily, so current figures live in
+<sub>Snapshot of 29 December 2026. Openings refresh daily, so current figures live in
 [`src/data/meta.generated.ts`](src/data/meta.generated.ts), which is generated from the data and checked in CI.</sub>
 
 ## What is inside

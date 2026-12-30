@@ -47,6 +47,10 @@ const ASKED = /\b(?:require[sd]?|requirements?|required|must|should|need(?:s|ed)
 /** "with over 30 years of experience in infrastructure, we build roads". */
 const COMPANY_AFTER = /^[^.;]{0,90}\b(?:we\s+(?:are|have|build|offer|provide|deliver|serve|make|design|help|specialise|specialize)|our\s+(?:company|team|clients?|group)|the\s+company|is\s+(?:a|one\s+of)\b)/i;
 const COMPANY_TAIL = /^\s*(?:old\b|of\s+(?:legacy|heritage|history|excellence|existence|operations?|trust|presence|service)\b|in\s+(?:the\s+)?(?:business|market)\b|track\s+record|legacy|young\b)/i;
+const SENTENCE_END = /(?<!\b(?:pvt|ltd|inc|co|no|yrs?|exp|min|sr|jr))[.!?;]\s/gi;
+/** "Experience: 4 - 6 Years": a field of the post, whoever it spoke about before. */
+const LABELLED = /\bexp(?:erience|\.)?\s*(?:required|needed|range|level)?\s*[:\u2013-]+\s*$/i;
+const STUDIED_AT = /\bfrom\s+(?:an?\s+|the\s+|any\s+)?(?:[\w-]+\s+){0,4}?(?:school|college|institut\w+|universit\w+)(?:\s*(?:or|\/|,|and)\s*(?:school|college|institut\w+|universit\w+))*/gi;
 const MOST_ASKED_YEARS = 14;
 
 const EXPERIENCE_NEAR = /\b(?:exp(?:erience)?|exposure|background|tenure|worked|working|hands[\s-]?on)\b/i;
@@ -80,8 +84,13 @@ function lastMatchEnd(re: RegExp, text: string): number {
 /** The number is about the employer: "We are a firm with 25 years", "Our team brings 15+ years". */
 function isAboutCompany(before: string, after: string, years: number): boolean {
   if (COMPANY_TAIL.test(after)) return true;
-  const company = lastMatchEnd(COMPANY, before);
-  const asked = lastMatchEnd(ASKED, before);
+  // The sentence the number stands in decides. A degree "from a reputed college" is the candidate's own.
+  const told = before.replace(STUDIED_AT, (t) => ' '.repeat(t.length));
+  const own = told.slice(Math.max(0, lastMatchEnd(SENTENCE_END, told)));
+  const settled = LABELLED.test(own) || lastMatchEnd(COMPANY, own) !== lastMatchEnd(ASKED, own);
+  const where = settled ? own : told;
+  const company = lastMatchEnd(COMPANY, where);
+  const asked = LABELLED.test(own) ? where.length : lastMatchEnd(ASKED, where);
   if (company > asked) return true;
   if (asked === -1 && COMPANY_AFTER.test(after)) return true;
   // Nobody asks a candidate for 25 years without saying "minimum" or "required".
