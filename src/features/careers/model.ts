@@ -108,7 +108,13 @@ export interface CareerCompany {
   freshers: number;
   /** Null until its job page has been read for the first time. */
   readOn: string | null;
+  /** Its page was never read, or not for so long that its jobs were taken down: nothing can be said about its openings. */
+  unknown: boolean;
 }
+
+/** The daily sync takes a company's jobs down once its page could not be read for this long (STALE_AFTER_DAYS there). */
+const TAKEN_DOWN_DAYS = 14;
+export const daysBetween = (from: string, to: string) => Math.round((Date.parse(to) - Date.parse(from)) / 86_400_000);
 
 export interface Careers {
   companies: CareerCompany[];
@@ -195,11 +201,14 @@ export function buildCareers(files: Record<string, StoredCompanyData>): Careers 
     companies.push({
       id, name, sector: c.sector, field: fieldOf(c.sector, id), site: getVerifiedCompanyUrl(id) ?? (c.website || null), jobsUrl: BOARD[c.ats]?.(c.slug) ?? c.website,
       onBoard: c.boardRoleCount ?? openings.length, openings, places: topOf(openings.flatMap((o) => o.places)).map(([p]) => p), freshers: openings.filter((o) => o.step === 'fresher').length, readOn: c.lastSyncedAt.startsWith('1970') ? null : c.lastSyncedAt.slice(0, 10),
+      unknown: false,
     });
   }
+  const readOn = companies.reduce((d, c) => (c.readOn && c.readOn > d ? c.readOn : d), '');
+  for (const c of companies) c.unknown = c.openings.length === 0 && (!c.readOn || daysBetween(c.readOn, readOn) >= TAKEN_DOWN_DAYS);
   companies.sort((a, b) => b.onBoard - a.onBoard || a.name.localeCompare(b.name));
   const openings = companies.flatMap((c) => c.openings).sort((a, b) => newestFirst(a, b) || a.id.localeCompare(b.id));
-  return { companies, openings, readOn: companies.reduce((d, c) => (c.readOn && c.readOn > d ? c.readOn : d), ''), byId: new Map(companies.map((c) => [c.id, c])) };
+  return { companies, openings, readOn, byId: new Map(companies.map((c) => [c.id, c])) };
 }
 
 export interface SkillCount { skill: string; jobs: number; share: number }

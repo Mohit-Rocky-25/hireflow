@@ -1,7 +1,7 @@
 // One company, from its own open jobs: what is open, what it asks for and the titles it really uses at each step.
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { MIN_READ, STEPS, fieldName, skillsAsked, topOf, yearsAsked, type CareerCompany, type Careers } from '../../../features/careers/model';
+import { MIN_READ, STEPS, fieldName, skillsAsked, topOf, daysBetween, yearsAsked, type CareerCompany, type Careers } from '../../../features/careers/model';
 import { BASE, Block, CareerShell, CompanyRow, Empty, HowItIsMade, JobList, Logo, Out, SkillBars, day, num } from '../../../features/careers/ui';
 import { useUrlState } from '../../../lib/useUrlState';
 
@@ -18,6 +18,8 @@ export function CompanyPage() {
 }
 
 const FIRST = 12;
+/** From this many days on, the page says its jobs may have closed since. */
+const OLD_READING_DAYS = 3;
 function Company({ company: c, careers }: { company: CareerCompany; careers: Careers }) {
   const url = useUrlState();
   const level = url.get('level');
@@ -25,6 +27,11 @@ function Company({ company: c, careers }: { company: CareerCompany; careers: Car
   const all = url.get('show') === 'all';
   const asked = skillsAsked(c.openings, 10);
   const steps = STEPS.map((s) => ({ ...s, own: c.openings.filter((o) => o.step === s.id) })).filter((s) => s.own.length > 0);
+  const old = c.readOn !== null && daysBetween(c.readOn, careers.readOn) >= OLD_READING_DAYS;
+  const jobsNote = [
+    c.onBoard > c.openings.length && `Showing ${num(c.openings.length)} of ${num(c.onBoard)}. The rest are on the company’s page.`,
+    old && `HireFlow last read this page on ${day(c.readOn!)}, so some of these may have closed.`,
+  ].filter(Boolean).join(' ');
   const alike = careers.companies.filter((o) => o.field === c.field && o.id !== c.id && o.openings.length > 0).slice(0, 6);
   return (
     <>
@@ -42,16 +49,16 @@ function Company({ company: c, careers }: { company: CareerCompany; careers: Car
       </div>
       <dl className="mt-8 grid grid-cols-2 gap-x-8 gap-y-5 border-y border-charcoal py-5 sm:grid-cols-4">
         {[
-          ['Open tech jobs in India', c.readOn ? num(c.onBoard) : 'Not read yet'],
-          ['For freshers', !c.readOn ? 'Not read yet' : c.freshers > 0 ? num(c.freshers) : 'None today'],
-          ['Cities', c.places.slice(0, 3).join(', ') || 'Not stated'],
-          ['Job page read on', c.readOn ? day(c.readOn) : 'Not read yet'],
+          ['Open tech jobs in India', c.unknown ? 'See their page' : num(c.onBoard)],
+          ['For freshers', c.unknown ? 'See their page' : c.freshers > 0 ? num(c.freshers) : old ? 'None when last read' : 'None today'],
+          ['Cities', c.places.slice(0, 3).join(', ') || (c.unknown ? 'See their page' : 'Not stated')],
+          ['Job page read on', c.readOn ? day(c.readOn) : 'Not yet'],
         ].map(([k, v]) => <div key={k}><dt className="text-[13.5px] text-silver">{k}</dt><dd className="mt-1 text-[17px] font-semibold text-white">{v}</dd></div>)}
       </dl>
 
-      {c.openings.length === 0 ? <div className="mt-8"><Empty>{c.readOn ? 'No tech job in India was open on this company’s page when it was last read.' : 'HireFlow has not read this company’s job page yet. Open it with the button above.'}</Empty></div> : (
+      {c.openings.length === 0 ? <div className="mt-8"><Empty>{!c.unknown ? 'No tech job in India was open on this company’s page when it was last read.' : `HireFlow ${c.readOn ? `has not been able to read this company’s job page since ${day(c.readOn)}` : 'cannot read this company’s job page at the moment'}, so it cannot say what is open. The button above opens the page itself.`}</Empty></div> : (
         <>
-          <Block id="jobs" title="Open jobs" lead={c.onBoard > c.openings.length ? `Showing ${num(c.openings.length)} of ${num(c.onBoard)}. The rest are on the company’s page.` : undefined}>
+          <Block id="jobs" title="Open jobs" lead={jobsNote || undefined}>
             {steps.length > 1 && (
               <div role="group" aria-label="Level" className="mb-4 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
                 {[{ id: '', short: 'All', own: c.openings }, ...steps].map((s) => (
