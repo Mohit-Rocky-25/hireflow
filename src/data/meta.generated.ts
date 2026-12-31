@@ -2,14 +2,14 @@
 // Regenerate with: npm run data:meta
 
 export const GENERATED_COMPANY_COUNTS = {
-  "totalPlatformListings": 337,
-  "fullProfiles": 332,
+  "totalPlatformListings": 336,
+  "fullProfiles": 331,
   "basicListings": 5,
-  "sourcedProfiles": 227,
+  "sourcedProfiles": 226,
   "legacyProfiles": 110,
-  "employersWithRoles": 325,
-  "totalRoles": 3421,
-  "liveOpenings": 1770,
+  "employersWithRoles": 324,
+  "totalRoles": 3405,
+  "liveOpenings": 1754,
   "campusProgramRoles": 57
 } as const;
 

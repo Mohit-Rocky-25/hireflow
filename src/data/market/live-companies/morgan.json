@@ -7,85 +7,41 @@
   "sector": "Finance",
   "headquarters": "New York, NY",
   "website": "",
-  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
-  "liveRoleCount": 10,
+  "lastSyncedAt": "2026-12-31T20:15:20.831Z",
+  "liveRoleCount": 3,
   "status": "verified",
   "confidence": "high",
   "roles": [
     {
-      "id": "wd-ms-JR047418",
-      "title": "Institutional Equity Division - Senior Associate, Product Development UI Path",
+      "id": "wd-ms-PT-JR047780",
+      "title": "Production Support_Associate_Software Prod Management & Reliability Engineering",
       "level": "Senior",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://ms.wd5.myworkdayjobs.com/External/job/Bengaluru-India/Institutional-Equity-Division---Senior-Associate--Product-Development-UI-Path_JR047418",
-      "firstSeen": "2026-12-23T06:05:15.337Z",
-      "contentHash": "7e4f94df21280ef979f44fb85f5837e18d100ebd0a84b7cecd66a91c8488231c",
-      "competencies": [
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "API Gateway",
-        "Grafana"
-      ],
-      "preferredSkills": [
-        "Jira & Agile"
-      ],
-      "facts": {
-        "yearsMin": 3,
-        "yearsMax": 6,
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-ms-PT-JR047645-1",
-      "title": "AI Concierge, Platforms, Associate, Wealth Management",
-      "level": "Mid-Level",
       "location": "Mumbai, India",
       "workplaceType": "unspecified",
-      "sourceUrl": "https://ms.wd5.myworkdayjobs.com/External/job/Mumbai-India/AI-Concierge--Platforms--Associate--Wealth-Management_PT-JR047645-1",
+      "sourceUrl": "https://ms.wd5.myworkdayjobs.com/External/job/Mumbai-India/Production-Support-Associate-Software-Prod-Management---Reliability-Engineering_PT-JR047780",
       "firstSeen": "2026-12-23T06:05:15.337Z",
-      "contentHash": "01940c9d527f0c2fd1a4dd57c85c2c46e1b291ea9e9bc6c05c27e92ae0c5c082",
+      "contentHash": "97c2b29909967f54ba7558635ecb173fe8ef159dc914bf524bb749c3e0fbc7c3",
       "competencies": [
+        "java",
         "python",
-        "ml",
         "databases",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Generative AI",
-        "Natural Language Processing",
+        "Linux",
         "Python",
-        "SQL"
+        "SQL",
+        "Java",
+        ".NET",
+        "C++",
+        "Root Cause Analysis & Debugging"
       ],
       "facts": {
-        "yearsMin": 3,
-        "yearsMax": 5,
+        "yearsMin": 5,
+        "degree": "Bachelor’s degree",
         "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-ms-PT-JR046675",
-      "title": "Fraud Operations - Associate - Cybersecurity Operations",
-      "level": "Entry / Fresher",
-      "location": "Mumbai, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://ms.wd5.myworkdayjobs.com/External/job/Mumbai-India/Fraud-Operations---Associate---Cybersecurity-Operations-II_PT-JR046675",
-      "firstSeen": "2026-12-23T06:05:15.337Z",
-      "contentHash": "c98317cf1e593e18e5cacb04dc25fbed4640480e847cd1ae332ba42ecf365bbf",
-      "competencies": [
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Cybersecurity"
-      ],
-      "facts": {
-        "yearsMin": 2,
-        "degree": "Master’s degree",
-        "employment": "Full time"
-      }
+      },
+      "posted": "2026-12-15"
     },
     {
       "id": "wd-ms-JR046259",
@@ -126,184 +82,56 @@
       }
     },
     {
-      "id": "wd-ms-PT-JR038769-1",
-      "title": "Lead Java Developer - Vice President - Software Engineering",
-      "level": "Director / Leadership",
-      "location": "Mumbai, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://ms.wd5.myworkdayjobs.com/External/job/Mumbai-India/Java-Developer---Vice-President---Software-Engineering_PT-JR038769-1",
-      "firstSeen": "2026-12-23T06:05:15.337Z",
-      "contentHash": "126acc577435b477f5c8fa3eeca769945a8f6bb089deef46166868bb036a3c41",
-      "competencies": [
-        "java",
-        "ml",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Java",
-        "Microservices",
-        "Generative AI",
-        "Object-Oriented Design",
-        "Spring Boot"
-      ],
-      "facts": {
-        "yearsMin": 6,
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-ms-PT-JR047526-2",
-      "title": "Production Support- Director-Software Prod Management & Reliability Engineering",
+      "id": "wd-ms-PT-JR046868",
+      "title": "DevOps Engineer - Director- Cyber Security Engineering",
       "level": "Director / Leadership",
       "location": "Bengaluru, India",
       "workplaceType": "unspecified",
-      "sourceUrl": "https://ms.wd5.myworkdayjobs.com/External/job/Bengaluru-India/Production-Support--Director-Software-Prod-Management---Reliability-Engineering_PT-JR047526-2",
-      "firstSeen": "2026-12-23T06:05:15.337Z",
-      "contentHash": "796aafce4a99c3992494a82a479c3e383342ba3086526c2350d2cf3f25a7b7ce",
+      "sourceUrl": "https://ms.wd5.myworkdayjobs.com/External/job/Bengaluru-India/DevOps-Engineer---Director--Cyber-Security-Engineering_PT-JR046868",
+      "firstSeen": "2026-12-31T20:15:20.831Z",
+      "posted": "2026-12-07",
+      "contentHash": "b07c56a3e480cfedda62c5aa6ebbf3c577277215d099951c4808212e9c2293be",
       "competencies": [
         "java",
         "python",
-        "databases",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Linux",
-        "Python",
-        "SQL",
-        "Kafka",
-        "Java",
-        ".NET",
-        "C++",
-        "Root Cause Analysis & Debugging"
-      ],
-      "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-ms-JR047157",
-      "title": "Institutional Equity Division - Manager, Business Analytics – MIS (Mumbai)",
-      "level": "Engineering Manager",
-      "location": "Mumbai, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://ms.wd5.myworkdayjobs.com/External/job/Mumbai-India/Institutional-Equity-Division---Manager--Business-Analytics---MIS--Mumbai-_JR047157",
-      "firstSeen": "2026-12-23T06:05:15.337Z",
-      "contentHash": "666a121a5aa7065a596f68d70a0207097444013291ee673d5d1c449c62a1418f",
-      "competencies": [
-        "databases",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "API Gateway",
-        "System Design",
-        "Grafana",
-        "SQL"
-      ],
-      "facts": {
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-ms-PT-JR047780",
-      "title": "Production Support_Associate_Software Prod Management & Reliability Engineering",
-      "level": "Senior",
-      "location": "Mumbai, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://ms.wd5.myworkdayjobs.com/External/job/Mumbai-India/Production-Support-Associate-Software-Prod-Management---Reliability-Engineering_PT-JR047780",
-      "firstSeen": "2026-12-23T06:05:15.337Z",
-      "contentHash": "97c2b29909967f54ba7558635ecb173fe8ef159dc914bf524bb749c3e0fbc7c3",
-      "competencies": [
-        "java",
-        "python",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Linux",
-        "Python",
-        "SQL",
-        "Java",
-        ".NET",
-        "C++",
-        "Root Cause Analysis & Debugging"
-      ],
-      "facts": {
-        "yearsMin": 5,
-        "degree": "Bachelor’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-ms-JR047723",
-      "title": "Institutional Securities Group Central Risk Team, Full Stack Developer, Manager, Mumbai",
-      "level": "Engineering Manager",
-      "location": "Mumbai, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://ms.wd5.myworkdayjobs.com/External/job/Mumbai-India/Institutional-Securities-Group-Central-Risk-Team--Full-Stack-Developer--Manager--Mumbai_JR047723",
-      "firstSeen": "2026-12-23T06:05:15.337Z",
-      "contentHash": "9eab74fabc444d4321b8db13f32d59968d555e6380645b5b5aa5f0a4297923f0",
-      "competencies": [
-        "python",
-        "react",
-        "typescript",
-        "databases",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Grafana",
-        "System Design",
-        "Python",
-        "Pandas",
-        "JavaScript",
-        "React",
-        "Git",
-        "MongoDB",
-        "SQL",
-        "Technical Leadership & Mentorship",
-        "Root Cause Analysis & Debugging"
-      ],
-      "facts": {
-        "yearsMin": 2,
-        "yearsMax": 5,
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-ms-PT-JR047448-1",
-      "title": "Principal Software Engineer - Vice President - Software Engineering",
-      "level": "Principal",
-      "location": "Mumbai, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://ms.wd5.myworkdayjobs.com/External/job/Mumbai-India/Principal-Software-Engineer---Vice-President---Software-Engineering_PT-JR047448-1",
-      "firstSeen": "2026-12-23T06:05:15.337Z",
-      "contentHash": "39978d5705c05b41b760000749ff5e6c33bb21020bff7fcedb2bbec347237372",
-      "competencies": [
-        "java",
-        "python",
+        "aws",
         "kubernetes",
-        "ml",
-        "devops",
         "security",
-        "databases",
-        "concurrency",
         "systemdesign"
       ],
       "requiredSkills": [
+        "Operating Systems",
+        "System Design",
         "Cybersecurity",
-        "Generative AI",
-        "Java",
-        "Microservices",
+        "Web Security & OWASP",
         "Python",
-        "Kafka",
+        "Java",
+        "C++",
+        "Shell Scripting",
+        "Linux",
+        "AWS",
+        "Azure",
         "Docker",
-        "CI/CD Pipelines",
-        "Jira & Agile"
+        "Kubernetes",
+        "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "C++",
+        "C",
+        "Shell scripting",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Linux",
+        "Operating systems",
+        "Security testing"
       ],
       "facts": {
+        "yearsMin": 4,
         "employment": "Full time"
       }
     }

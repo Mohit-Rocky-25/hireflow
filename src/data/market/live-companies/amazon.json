@@ -7,7 +7,7 @@
   "sector": "E-commerce / Cloud",
   "headquarters": "Seattle, WA",
   "website": "https://amazon.jobs/en/job_categories/software-development",
-  "lastSyncedAt": "2026-12-31T06:28:00.079Z",
+  "lastSyncedAt": "2026-12-31T20:15:20.831Z",
   "liveRoleCount": 80,
   "boardRoleCount": 631,
   "noSkillIds": [
@@ -1772,6 +1772,51 @@
       }
     },
     {
+      "id": "amzn-10640267",
+      "title": "Quality Assurance Engineer I, Global Logistics",
+      "level": "Entry / Fresher",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "department": "Systems, Quality, & Security Engineering",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10640267/quality-assurance-engineer-i-global-logistics",
+      "firstSeen": "2026-12-31T20:15:20.831Z",
+      "posted": "2026-12-31",
+      "contentHash": "4cffc95cb1de8f9f261955c8162b0a66894c4d744c9016afba4ba9be9bcc8ef0",
+      "competencies": [
+        "java",
+        "python",
+        "databases",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Distributed Systems",
+        "Java",
+        "Python",
+        "SQL",
+        "End-to-End Testing"
+      ],
+      "preferredSkills": [
+        "CI/CD Pipelines",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "SQL",
+        "CI/CD",
+        "Distributed systems",
+        "Selenium",
+        "Test automation"
+      ],
+      "facts": {
+        "yearsMin": 2,
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
       "id": "amzn-3153859",
       "title": "Data Centre Linux & HW Engineer, Data Center Operations",
       "level": "Entry / Fresher",
@@ -3242,35 +3287,6 @@
       "named": [
         "Distributed systems",
         "Agile / Scrum"
-      ],
-      "facts": {
-        "yearsMin": 3,
-        "degree": "Bachelor’s degree",
-        "employment": "full-time"
-      }
-    },
-    {
-      "id": "amzn-10538206",
-      "title": "Software Development Engineer II, Amazon Now",
-      "level": "Mid-Level",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "Software Development",
-      "sourceUrl": "https://www.amazon.jobs/en/jobs/10538206/software-development-engineer-ii-amazon-now",
-      "firstSeen": "2026-12-22T11:47:54.674Z",
-      "posted": "2026-09-12",
-      "contentHash": "495e79caa645ff244bbaccaf9ccf86a148747363fa1f8c02daa8a826aa3ded51",
-      "competencies": [
-        "react",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "React",
-        "Object-Oriented Design",
-        "Technical Leadership & Mentorship"
-      ],
-      "named": [
-        "React"
       ],
       "facts": {
         "yearsMin": 3,

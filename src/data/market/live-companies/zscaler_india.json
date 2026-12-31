@@ -7,7 +7,7 @@
   "sector": "Cybersecurity & Cloud Security",
   "headquarters": "Bengaluru / Chandigarh",
   "website": "https://www.zscaler.com",
-  "lastSyncedAt": "2026-12-31T06:28:00.079Z",
+  "lastSyncedAt": "2026-12-31T20:15:20.831Z",
   "liveRoleCount": 43,
   "status": "verified",
   "confidence": "high",
@@ -1622,52 +1622,6 @@
       }
     },
     {
-      "id": "gh-5208398007",
-      "title": "Staff Software Development Engineer",
-      "level": "Staff",
-      "location": "Bangalore, IND",
-      "workplaceType": "unspecified",
-      "department": "Zero Trust Exchange",
-      "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5208398007",
-      "firstSeen": "2026-12-16T13:18:40.893Z",
-      "posted": "2026-12-14",
-      "contentHash": "07ead0ffc9491474f355bec152e9aba29bf4e54dc7a21d4c67feeeeb1145db3b",
-      "competencies": [
-        "typescript",
-        "aws",
-        "kubernetes",
-        "ml",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "CI/CD Pipelines",
-        "Machine Learning",
-        "C++",
-        "JavaScript",
-        "TypeScript",
-        "gRPC",
-        "WebSockets",
-        "Webpack & Vite",
-        "Monorepo Tooling",
-        "AWS",
-        "Kubernetes"
-      ],
-      "named": [
-        "JavaScript",
-        "TypeScript",
-        "C++",
-        "Machine learning",
-        "AWS",
-        "Kubernetes",
-        "CI/CD",
-        "gRPC",
-        "Test automation",
-        "Agile / Scrum"
-      ],
-      "facts": {}
-    },
-    {
       "id": "gh-5279068007",
       "title": "Staff Software Development Engineer",
       "level": "Staff",
@@ -1725,6 +1679,52 @@
       "facts": {
         "yearsMin": 5
       }
+    },
+    {
+      "id": "gh-5208398007",
+      "title": "Staff Software Development Engineer",
+      "level": "Staff",
+      "location": "Bangalore, IND",
+      "workplaceType": "unspecified",
+      "department": "Zero Trust Exchange",
+      "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5208398007",
+      "firstSeen": "2026-12-16T13:18:40.893Z",
+      "posted": "2026-12-14",
+      "contentHash": "07ead0ffc9491474f355bec152e9aba29bf4e54dc7a21d4c67feeeeb1145db3b",
+      "competencies": [
+        "typescript",
+        "aws",
+        "kubernetes",
+        "ml",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "CI/CD Pipelines",
+        "Machine Learning",
+        "C++",
+        "JavaScript",
+        "TypeScript",
+        "gRPC",
+        "WebSockets",
+        "Webpack & Vite",
+        "Monorepo Tooling",
+        "AWS",
+        "Kubernetes"
+      ],
+      "named": [
+        "JavaScript",
+        "TypeScript",
+        "C++",
+        "Machine learning",
+        "AWS",
+        "Kubernetes",
+        "CI/CD",
+        "gRPC",
+        "Test automation",
+        "Agile / Scrum"
+      ],
+      "facts": {}
     },
     {
       "id": "gh-5279066007",
@@ -1897,16 +1897,16 @@
       }
     },
     {
-      "id": "gh-5242480007",
+      "id": "gh-5242482007",
       "title": "Staff Software Development Engineer - Java/Go + Distributed Systems",
       "level": "Staff",
       "location": "Bangalore, IND; Hyderabad, IND",
       "workplaceType": "unspecified",
       "department": "Zero Trust Exchange",
-      "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5242480007",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5242482007",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
       "posted": "2026-09-30",
-      "contentHash": "f0a3c29cff5e5d9297e87df4d83b51093867792bb855b979e808c13198f4c659",
+      "contentHash": "36745c7713e5d330db67cd2938482c1e07283966b5fe73ef04c282878899f04f",
       "competencies": [
         "java",
         "python",
@@ -1960,16 +1960,16 @@
       }
     },
     {
-      "id": "gh-5242482007",
+      "id": "gh-5242480007",
       "title": "Staff Software Development Engineer - Java/Go + Distributed Systems",
       "level": "Staff",
       "location": "Bangalore, IND; Hyderabad, IND",
       "workplaceType": "unspecified",
       "department": "Zero Trust Exchange",
-      "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5242482007",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
+      "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5242480007",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
       "posted": "2026-09-30",
-      "contentHash": "36745c7713e5d330db67cd2938482c1e07283966b5fe73ef04c282878899f04f",
+      "contentHash": "f0a3c29cff5e5d9297e87df4d83b51093867792bb855b979e808c13198f4c659",
       "competencies": [
         "java",
         "python",

@@ -7,7 +7,7 @@
   "sector": "Process Automation, Measurement Instrumentation & SCADA",
   "headquarters": "Pune, Maharashtra",
   "website": "",
-  "lastSyncedAt": "2026-12-31T06:28:00.079Z",
+  "lastSyncedAt": "2026-12-31T20:15:20.831Z",
   "liveRoleCount": 20,
   "noSkillIds": [
     "orc-hdjq-26015803",
@@ -19,6 +19,7 @@
     "orc-hdjq-26012839",
     "orc-hdjq-26012273",
     "orc-hdjq-26011979",
+    "orc-hdjq-26013214",
     "orc-hdjq-26011272"
   ],
   "status": "verified",
@@ -380,6 +381,80 @@
       }
     },
     {
+      "id": "orc-hdjq-26013554",
+      "title": "Embedded Development Engineer",
+      "level": "Mid-Level",
+      "location": "Pune, India",
+      "workplaceType": "hybrid",
+      "department": "Firmware/Embedded Engineering",
+      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26013554",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-06",
+      "contentHash": "c20a979c5aaa8a94a96afcc94cab054056d3f970fe18cd40b0d1d2ad2bd98d67",
+      "competencies": [
+        "aws",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Azure",
+        "Cybersecurity",
+        "C++",
+        "Object-Oriented Design"
+      ],
+      "preferredSkills": [
+        "C"
+      ],
+      "named": [
+        "C++",
+        "C",
+        "Azure",
+        "Object-oriented programming"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-hdjq-26013551",
+      "title": "Senior Embedded Development Engineer",
+      "level": "Senior",
+      "location": "Pune, India",
+      "workplaceType": "hybrid",
+      "department": "Firmware/Embedded Engineering",
+      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26013551",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-06",
+      "contentHash": "cee5ab896168037913b28bc0479c2ed667238c0bc31f5acf3aa15c5d4745be64",
+      "competencies": [
+        "aws",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Azure",
+        "Cybersecurity",
+        "C++",
+        "Object-Oriented Design",
+        "Networking Protocols",
+        "C"
+      ],
+      "named": [
+        "C++",
+        "C",
+        "Azure",
+        "Object-oriented programming",
+        "Networking"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
       "id": "orc-hdjq-26013543",
       "title": "Firmware and Embedded Engineering Manager 3",
       "level": "Engineering Manager",
@@ -561,80 +636,6 @@
       "facts": {
         "yearsMin": 6,
         "yearsMax": 10,
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "orc-hdjq-26013554",
-      "title": "Embedded Development Engineer",
-      "level": "Mid-Level",
-      "location": "Pune, India",
-      "workplaceType": "hybrid",
-      "department": "Firmware/Embedded Engineering",
-      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26013554",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "posted": "2026-11-06",
-      "contentHash": "c20a979c5aaa8a94a96afcc94cab054056d3f970fe18cd40b0d1d2ad2bd98d67",
-      "competencies": [
-        "aws",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Azure",
-        "Cybersecurity",
-        "C++",
-        "Object-Oriented Design"
-      ],
-      "preferredSkills": [
-        "C"
-      ],
-      "named": [
-        "C++",
-        "C",
-        "Azure",
-        "Object-oriented programming"
-      ],
-      "facts": {
-        "yearsMin": 3,
-        "degree": "Bachelor’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "orc-hdjq-26013551",
-      "title": "Senior Embedded Development Engineer",
-      "level": "Senior",
-      "location": "Pune, India",
-      "workplaceType": "hybrid",
-      "department": "Firmware/Embedded Engineering",
-      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26013551",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "posted": "2026-11-06",
-      "contentHash": "cee5ab896168037913b28bc0479c2ed667238c0bc31f5acf3aa15c5d4745be64",
-      "competencies": [
-        "aws",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Azure",
-        "Cybersecurity",
-        "C++",
-        "Object-Oriented Design",
-        "Networking Protocols",
-        "C"
-      ],
-      "named": [
-        "C++",
-        "C",
-        "Azure",
-        "Object-oriented programming",
-        "Networking"
-      ],
-      "facts": {
-        "yearsMin": 6,
-        "degree": "Bachelor’s degree",
         "employment": "Full time"
       }
     },

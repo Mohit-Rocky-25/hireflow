@@ -7,12 +7,39 @@
   "sector": "Analytics Software",
   "headquarters": "Bozeman, USA",
   "website": "https://www.fico.com",
-  "lastSyncedAt": "2026-12-26T05:57:24.847Z",
-  "liveRoleCount": 1,
+  "lastSyncedAt": "2026-12-31T20:15:20.831Z",
+  "liveRoleCount": 2,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
   "roles": [
+    {
+      "id": "wd-fico-32314",
+      "title": "Principal, GSI Delivery Strategy & Operations (Customer Engineering)",
+      "level": "Principal",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://fico.wd1.myworkdayjobs.com/External/job/Bangalore-India/Principal--GSI-Delivery-Strategy---Operations--Customer-Engineering-_32314",
+      "firstSeen": "2026-12-31T20:15:20.831Z",
+      "posted": "2026-11-25",
+      "contentHash": "f9f2c60e1cdd18edbb109e85aebf3ef53e21174bd8df18733abf04bfdc91927d",
+      "competencies": [
+        "ml",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "SQL",
+        "Machine Learning"
+      ],
+      "named": [
+        "SQL",
+        "Machine learning"
+      ],
+      "facts": {
+        "employment": "Full time"
+      }
+    },
     {
       "id": "wd-fico-32315",
       "title": "Senior Principal Architect, Platform & AI (Customer Engineering)",
@@ -21,12 +48,12 @@
       "workplaceType": "unspecified",
       "sourceUrl": "https://fico.wd1.myworkdayjobs.com/External/job/Bangalore-India/Senior-Principal-Architect--Platform---AI--Customer-Engineering-_32315",
       "firstSeen": "2026-12-26T05:57:24.847Z",
+      "posted": "2026-11-25",
       "contentHash": "27cb394ce7a1d7fc7b69941ec8ccdd34dae3e25dd95e4908ce4912b2ba5f3b4b",
       "competencies": [
         "aws",
         "kubernetes",
         "ml",
-        "devops",
         "concurrency",
         "systemdesign"
       ],
@@ -38,10 +65,15 @@
         "AWS",
         "Serverless",
         "Kubernetes",
-        "Grafana",
-        "Natural Language Processing",
         "Machine Learning",
         "MLOps"
+      ],
+      "named": [
+        "Machine learning",
+        "Generative AI / LLMs",
+        "AWS",
+        "Kubernetes",
+        "Distributed systems"
       ],
       "facts": {
         "yearsMin": 15,

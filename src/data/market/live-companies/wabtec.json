@@ -7,38 +7,12 @@
   "sector": "Rail Technology",
   "headquarters": "Pittsburgh, USA",
   "website": "https://www.wabteccorp.com",
-  "lastSyncedAt": "2026-12-31T06:28:00.079Z",
-  "liveRoleCount": 10,
+  "lastSyncedAt": "2026-12-31T20:15:20.831Z",
+  "liveRoleCount": 9,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
   "roles": [
-    {
-      "id": "sr-3743990017626866",
-      "title": "Controls Design Engineer",
-      "level": "Mid-Level",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Wabtec/3743990017626866",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "posted": "2026-12-28",
-      "contentHash": "73aca0e5939a2a256eb169753a5c374f4b2a5044fb3d25ea49c22f9fc6dd573c",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "System Design"
-      ],
-      "named": [
-        "System design"
-      ],
-      "facts": {
-        "yearsMin": 3,
-        "yearsMax": 5,
-        "employment": "Full-time"
-      }
-    },
     {
       "id": "sr-3743990017474686",
       "title": "Senior Software Engineer",

@@ -7,82 +7,79 @@
   "sector": "Consumer Intelligence & Retail Measurement Analytics",
   "headquarters": "Bengaluru, Karnataka",
   "website": "",
-  "lastSyncedAt": "2026-12-31T06:28:00.079Z",
-  "liveRoleCount": 20,
+  "lastSyncedAt": "2026-12-31T20:15:20.831Z",
+  "liveRoleCount": 26,
   "status": "verified",
   "confidence": "high",
   "roles": [
     {
-      "id": "sr-744000169392610",
-      "title": "Software Test Engineer",
+      "id": "sr-744000169542074",
+      "title": "Associate Data Scientist",
       "level": "Entry / Fresher",
-      "location": "Chennai, TN, India",
+      "location": "Pune, MH, India",
       "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000169392610",
-      "firstSeen": "2026-12-30T18:15:12.298Z",
-      "posted": "2026-12-30",
-      "contentHash": "bf61884318d6eddeb3188ad8659413c0364945a2aa3fa3ae3bccb7ee1fe7c0e4",
+      "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000169542074",
+      "firstSeen": "2026-12-31T20:15:20.831Z",
+      "posted": "2026-12-31",
+      "contentHash": "5e103f83b262d4d1aee813c3a5a08c0597ad7748234fa1a39f5642740601daff",
       "competencies": [
         "python",
+        "aws",
         "ml",
         "databases",
         "systemdesign"
       ],
       "requiredSkills": [
-        "SQL",
-        "End-to-End Testing",
+        "Machine Learning",
+        "Algorithms",
+        "Azure",
         "Python",
-        "Shell Scripting",
-        "Machine Learning"
+        "Apache Spark",
+        "SQL",
+        "Git",
+        "Jira & Agile"
       ],
       "named": [
         "Python",
         "SQL",
-        "Shell scripting",
+        "Spark",
+        "Databricks",
         "Machine learning",
-        "Selenium",
-        "Playwright / Cypress",
-        "Test automation",
+        "Statistics",
+        "Azure",
+        "Google Cloud",
+        "Git",
+        "Data structures and algorithms",
         "Agile / Scrum"
       ],
       "facts": {
-        "yearsMin": 1,
-        "yearsMax": 3,
+        "degree": "Master’s degree",
         "employment": "Full-time"
       }
     },
     {
-      "id": "sr-744000169392689",
-      "title": "Senior Data Engineer",
-      "level": "Senior",
-      "location": "Pune, MH, India",
+      "id": "sr-744000169518139",
+      "title": "Senior Product Manager - Data Science & Measurement",
+      "level": "Engineering Manager",
+      "location": "Chennai, TN, India",
       "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000169392689",
-      "firstSeen": "2026-12-30T18:15:12.298Z",
-      "posted": "2026-12-30",
-      "contentHash": "f61570f2c3e4f0358bf61763b787295ced832e6bcf7242cd67d6427b24fceb4a",
+      "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000169518139",
+      "firstSeen": "2026-12-31T20:15:20.831Z",
+      "posted": "2026-12-31",
+      "contentHash": "f78f6b2baf343bd1b2851bc69ab5f412034a2bb448285e0385886bfe1a1573e1",
       "competencies": [
-        "python",
-        "aws",
-        "devops",
-        "databases",
+        "ml",
         "systemdesign"
       ],
       "requiredSkills": [
-        "Azure",
-        "Snowflake",
-        "Python",
-        "CI/CD Pipelines",
-        "Big Data Technologies"
+        "Machine Learning",
+        "Jira",
+        "Jira & Agile"
       ],
       "named": [
-        "Python",
-        "Scala",
-        "Oracle Database",
-        "Snowflake",
-        "Databricks",
-        "Azure",
-        "CI/CD",
+        "Excel",
+        "Machine learning",
+        "Jira",
         "Agile / Scrum"
       ],
       "facts": {
@@ -91,14 +88,237 @@
       }
     },
     {
-      "id": "sr-744000169373498",
+      "id": "sr-744000169518008",
+      "title": "Data Scientist",
+      "level": "Unspecified",
+      "location": "Vadodara, GJ, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000169518008",
+      "firstSeen": "2026-12-31T20:15:20.831Z",
+      "posted": "2026-12-31",
+      "contentHash": "488707d19bf1cbee120afb7fe5e76155af4fd3b865f1cff11e85f800246108b4",
+      "competencies": [
+        "python",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python"
+      ],
+      "named": [
+        "Python",
+        "R",
+        "Statistics"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000169517948",
+      "title": "Senior Data Scientist",
+      "level": "Senior",
+      "location": "Vadodara, GJ, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000169517948",
+      "firstSeen": "2026-12-31T20:15:20.831Z",
+      "posted": "2026-12-31",
+      "contentHash": "2e8d814b259da96e50e7aed332ae21b0cc8fa7eda6413762b60cb3bea04bf526",
+      "competencies": [
+        "python",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "SQL"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Statistics"
+      ],
+      "facts": {
+        "degree": "PhD",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000169517628",
+      "title": "Sr. Data Scientist",
+      "level": "Senior",
+      "location": "Vadodara, GJ, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000169517628",
+      "firstSeen": "2026-12-31T20:15:20.831Z",
+      "posted": "2026-12-31",
+      "contentHash": "28b57fd4205ba43b0c80fdfd603b2871254072f1fbe848295adcfdd1ad667e0b",
+      "competencies": [
+        "python",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "SQL"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Statistics"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "degree": "PhD",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000169517479",
+      "title": "Junior Technology Support Engineer",
+      "level": "Entry / Fresher",
+      "location": "Pune, MH, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000169517479",
+      "firstSeen": "2026-12-31T20:15:20.831Z",
+      "posted": "2026-12-31",
+      "contentHash": "19547028d90e2acbec7d8dac171e7a4b3472587ec727f82ad96fd04b01916bf9",
+      "competencies": [
+        "aws",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Azure",
+        "Root Cause Analysis & Debugging",
+        "Jira"
+      ],
+      "named": [
+        "Azure",
+        "ServiceNow",
+        "Jira"
+      ],
+      "facts": {
+        "yearsMin": 1,
+        "yearsMax": 3,
+        "degree": "Bachelor’s degree",
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000169514569",
+      "title": "Senior Learning Technology & Innovation Consultant",
+      "level": "Senior",
+      "location": "Pune, MH, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000169514569",
+      "firstSeen": "2026-12-31T20:15:20.831Z",
+      "posted": "2026-12-31",
+      "contentHash": "5b3deedc185d4a7ec6543df361a00d6d323636a0462e653a83afa4fcd9e6b4d1",
+      "competencies": [
+        "python",
+        "typescript",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "HTML5",
+        "CSS3",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "JavaScript",
+        "Python"
+      ],
+      "named": [
+        "Python",
+        "JavaScript",
+        "HTML / CSS",
+        "Power BI"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "yearsMax": 7,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000169500299",
+      "title": "AI Analyst, BI",
+      "level": "Senior",
+      "location": "Pune, MH, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000169500299",
+      "firstSeen": "2026-12-31T20:15:20.831Z",
+      "posted": "2026-12-31",
+      "contentHash": "d9d3254171d5201f86258a84c683508b6d8ceb74a78d047c61280e0e7222fb84",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Python",
+        "Azure",
+        "Generative AI",
+        "System Design",
+        "Object-Oriented Programming",
+        "Object-Oriented Design",
+        "Pandas",
+        "SQL Server",
+        "REST APIs",
+        "LangChain",
+        "Microservices",
+        "AWS",
+        "GCP",
+        "SQL",
+        "CI/CD Pipelines"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "SQL Server",
+        "Power BI",
+        "Generative AI / LLMs",
+        "pandas / NumPy",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Terraform",
+        "CI/CD",
+        "Git",
+        "Prometheus",
+        "Grafana",
+        "REST APIs",
+        "Microservices",
+        "Distributed systems",
+        "Data structures and algorithms",
+        "Object-oriented programming",
+        "Test automation",
+        "Unit testing",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "yearsMax": 8,
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-744000169495019",
       "title": "Principal Software Engineer",
       "level": "Principal",
       "location": "Chennai, TN, India",
       "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000169373498",
-      "firstSeen": "2026-12-30T18:15:12.298Z",
-      "posted": "2026-12-30",
+      "sourceUrl": "https://jobs.smartrecruiters.com/nielseniq/744000169495019",
+      "firstSeen": "2026-12-31T20:15:20.831Z",
+      "posted": "2026-12-31",
       "contentHash": "f88021e7d8362c294f00269f1aaf667b446fe7081b9cca8f65acc920ccdab8f7",
       "competencies": [
         "java",

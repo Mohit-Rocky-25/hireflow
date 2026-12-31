@@ -7,8 +7,8 @@
   "sector": "IT Services",
   "headquarters": "Rochester, USA",
   "website": "https://www.sutherlandglobal.com",
-  "lastSyncedAt": "2026-12-31T06:28:00.079Z",
-  "liveRoleCount": 24,
+  "lastSyncedAt": "2026-12-31T20:15:20.831Z",
+  "liveRoleCount": 19,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -50,70 +50,6 @@
         "yearsMin": 3,
         "yearsMax": 5,
         "degree": "Bachelor’s degree",
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000168854519",
-      "title": "Quality Assurance Engineer (Forward Deployed / Agentic AI) - L3",
-      "level": "Mid-Level",
-      "location": "Bengaluru, KA, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Sutherland/744000168854519",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "posted": "2026-12-24",
-      "contentHash": "5cfaff99a30fa3d97a3395d1c0a1916bb09611efd7c574c302c3088d97e7511e",
-      "competencies": [
-        "java",
-        "python",
-        "react",
-        "typescript",
-        "kubernetes",
-        "ml",
-        "databases",
-        "devops",
-        "security",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Integration Testing",
-        "Generative AI",
-        "REST APIs",
-        "Kafka",
-        "Message Queuing Patterns",
-        "OAuth2 & JWT",
-        "Security Compliance",
-        "SQL",
-        "State Management",
-        "React",
-        "Angular",
-        "JavaScript",
-        "TypeScript",
-        "Python",
-        "Java"
-      ],
-      "named": [
-        "Python",
-        "Java",
-        "JavaScript",
-        "TypeScript",
-        "SQL",
-        "React",
-        "Angular",
-        "Kafka",
-        "Generative AI / LLMs",
-        "Kubernetes",
-        "Docker",
-        "CI/CD",
-        "Git",
-        "REST APIs",
-        "Microservices",
-        "Test automation"
-      ],
-      "facts": {
-        "yearsMin": 3,
-        "yearsMax": 5,
         "employment": "Full-time"
       }
     },
@@ -566,40 +502,6 @@
       }
     },
     {
-      "id": "sr-744000163393659",
-      "title": "DES - CyberArk Implementation Engineer",
-      "level": "Senior",
-      "location": "Hyderabad, TS, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Sutherland/744000163393659",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "posted": "2026-11-24",
-      "contentHash": "dea98dde524e65c0f2920101fc4d38feb90cbafb7e63b9f3465a91e5dc3e2e86",
-      "competencies": [
-        "python",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Cybersecurity",
-        "Linux",
-        "Python",
-        "Root Cause Analysis & Debugging"
-      ],
-      "named": [
-        "Python",
-        "Shell scripting",
-        "Linux",
-        "REST APIs",
-        "SIEM",
-        "IAM"
-      ],
-      "facts": {
-        "yearsMin": 5,
-        "employment": "Full-time"
-      }
-    },
-    {
       "id": "sr-744000159330900",
       "title": "Senior Oracle Applications Developer - Order Management",
       "level": "Senior",
@@ -814,74 +716,6 @@
       }
     },
     {
-      "id": "sr-744000147418629",
-      "title": "Senior CloudOps Engineer",
-      "level": "Senior",
-      "location": "Hyderabad, //TS, India",
-      "workplaceType": "remote",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Sutherland/744000147418629",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "posted": "2026-09-04",
-      "contentHash": "e6152973ee1fc5a7c4b5de9fc2898c79e294d6eb931a8a9aabea8819d5210e2e",
-      "competencies": [
-        "aws",
-        "kubernetes",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "AWS",
-        "GCP",
-        "Kubernetes",
-        "EKS",
-        "Azure",
-        "Terraform"
-      ],
-      "named": [
-        "AWS",
-        "Google Cloud",
-        "Kubernetes",
-        "Terraform"
-      ],
-      "facts": {
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000146927689",
-      "title": "Enterprise Architect",
-      "level": "Staff",
-      "location": "Chennai, TN, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Sutherland/744000146927689",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "posted": "2026-09-02",
-      "contentHash": "a2cd5daffb2b63a98c572068ab456fdf54d93685d276818aa07a10f9ec551b44",
-      "competencies": [
-        "aws",
-        "ml",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "AWS",
-        "DynamoDB",
-        "Azure",
-        "High Availability & Fault Tolerance",
-        "Generative AI"
-      ],
-      "named": [
-        "DynamoDB",
-        "Generative AI / LLMs",
-        "AWS",
-        "Azure"
-      ],
-      "facts": {
-        "yearsMin": 10,
-        "employment": "Full-time"
-      }
-    },
-    {
       "id": "sr-744000146425589",
       "title": "CyberArk Architect",
       "level": "Staff",
@@ -906,52 +740,6 @@
         "REST APIs"
       ],
       "facts": {
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000145952419",
-      "title": "Airflow Python Developer",
-      "level": "Mid-Level",
-      "location": "Hyderabad, //TS, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Sutherland/744000145952419",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "posted": "2026-08-27",
-      "contentHash": "0baa6c7cdabcb14870372c59f44cc5a1a1ac38a20e427e1e11b55bcd9748478b",
-      "competencies": [
-        "python",
-        "aws",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Airflow",
-        "Python",
-        "Snowflake",
-        "AWS",
-        "ETL Pipelines",
-        "SQL",
-        "High Availability & Fault Tolerance",
-        "Data Warehousing",
-        "Git",
-        "Jira"
-      ],
-      "named": [
-        "Python",
-        "SQL",
-        "Airflow",
-        "Snowflake",
-        "Databricks",
-        "BigQuery",
-        "ETL / data pipelines",
-        "AWS",
-        "Git",
-        "Jira"
-      ],
-      "facts": {
-        "yearsMin": 2,
-        "yearsMax": 4,
         "employment": "Full-time"
       }
     },
