@@ -19,10 +19,10 @@ function Companies({ careers }: { careers: Careers }) {
   const named = (name: string) => !s || name.toLowerCase().includes(s);
   const list = careers.companies.filter((c) => named(c.name) && (!field || c.field === field) && (!place || c.places.includes(place)) && (!level || c.freshers > 0));
   const open = list.filter((c) => c.openings.length > 0);
-  const quiet = list.filter((c) => c.openings.length === 0 && c.readOn);
-  const unread = list.filter((c) => !c.readOn);
+  const quiet = list.filter((c) => c.openings.length === 0 && !c.unknown);
+  const unread = list.filter((c) => c.unknown).map((c) => ({ id: c.id, name: c.name, field: c.field, url: c.jobsUrl }));
   // Their jobs are not read, so a city or a level cannot be promised for them.
-  const links = place || level ? [] : LINK_ONLY.filter((c) => named(c.name) && (!field || c.field === field));
+  const links = place || level ? [] : [...unread, ...LINK_ONLY.filter((c) => named(c.name) && (!field || c.field === field))];
   const set = (patch: Record<string, string>, typing = false) => url.set({ ...patch, show: null, sites: null }, { replace: typing });
   return (
     <>
@@ -40,7 +40,7 @@ function Companies({ careers }: { careers: Careers }) {
         </Block>
       )}
       {links.length > 0 && (
-        <Block id="own-site" title={`Look on their own site (${num(links.length)})`} lead="HireFlow cannot read these job pages, so it shows no jobs or skills for them. Each link opens the company’s careers page.">
+        <Block id="own-site" title={`Look on their own site (${num(links.length)})`} lead="HireFlow cannot read these job pages at the moment, so it shows no jobs or skills for them. Each link opens the company’s careers page.">
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {links.slice(0, sites).map((c) => (
               <li key={c.id}>
@@ -55,12 +55,12 @@ function Companies({ careers }: { careers: Careers }) {
           <ShowMore left={links.length - sites} step={PAGE * 2} onClick={() => url.set({ sites: sites + PAGE * 2 }, { replace: true })} />
         </Block>
       )}
-      {[{ id: 'unread', title: 'Job pages not read yet', own: unread }, { id: 'quiet', title: 'No tech job open in India when last read', own: quiet }].map(({ id, title, own }) => own.length > 0 && (
-        <Block key={id} id={id} title={title}>
-          <ul className="flex flex-wrap gap-x-5">{own.map((c) => <li key={c.id}><a href={c.jobsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-[15px] font-medium !text-sky hover:underline">{c.name}<span className="sr-only"> job page (opens in a new tab)</span></a></li>)}</ul>
+      {quiet.length > 0 && (
+        <Block id="quiet" title="No tech job open in India when last read">
+          <ul className="flex flex-wrap gap-x-5">{quiet.map((c) => <li key={c.id}><a href={c.jobsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-[15px] font-medium !text-sky hover:underline">{c.name}<span className="sr-only"> job page (opens in a new tab)</span></a></li>)}</ul>
         </Block>
-      ))}
-      {list.length + links.length === 0 && <div className="mt-8"><Empty onClear={() => url.set({}, { clear: true })}>No company matches all of that.</Empty></div>}
+      )}
+      {open.length + quiet.length + links.length === 0 && <div className="mt-8"><Empty onClear={() => url.set({}, { clear: true })}>No company matches all of that.</Empty></div>}
       <HowItIsMade careers={careers} />
     </>
   );

@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import { LIVE_COMPANY_FILES } from '../../src/data/market/live-companies/manifest.generated';
 import { LINK_ONLY } from '../../src/features/careers/directory';
 import { FIELDS, buildCareers, compareKinds, findJobs, roleLadder, shortName, skillsAsked, yearsAsked, type Opening } from '../../src/features/careers/model';
+import { noRolesNote } from '../../src/data/market/liveDataLoader';
 import { when } from '../../src/features/careers/ui';
 
 type Files = Parameters<typeof buildCareers>[0];
@@ -30,6 +31,14 @@ describe('career pages: counting', () => {
   });
   it('never says a job page was read when it was not', () => {
     expect(buildCareers(files([], { lastSyncedAt: '1970-01-01T00:00:00.000Z' })).companies[0].readOn).toBeNull();
+  });
+  it('does not say "no job open" for a page it could not read for two weeks', () => {
+    const one = (id: string, lastSyncedAt: string) => files([], { companyId: id, companyName: id, lastSyncedAt }) as unknown as { acme: object };
+    const c = buildCareers({ fresh: one('fresh', '2027-01-07T00:00:00Z').acme, late: one('late', '2026-12-23T06:00:00Z').acme, never: one('never', '1970-01-01T00:00:00.000Z').acme, week: one('week', '2026-12-31T06:00:00Z').acme } as unknown as Files);
+    expect(Object.fromEntries(c.companies.map((x) => [x.id, x.unknown]))).toEqual({ fresh: false, late: true, never: true, week: false });
+    expect(noRolesNote('2026-12-23T06:00:00Z', '2027-01-07T00:00:00Z')).toContain('could not be read since 2026-12-23');
+    expect(noRolesNote('1970-01-01T00:00:00.000Z', '2027-01-07T00:00:00Z')).not.toContain('1970');
+    expect(noRolesNote('2027-01-06T06:00:00Z', '2027-01-07T00:00:00Z')).toBe('No open India tech roles at last sync (2027-01-06).');
   });
   it('puts the newest post first by the day the employer posted it, not the day we found it', () => {
     const c = buildCareers(files([role('old', 'Data Engineer', 'Senior', { posted: '2026-02-01', firstSeen: '2026-12-29T00:00:00Z' }), role('new', 'Java Developer', 'Senior', { posted: '2026-12-20' }), role('undated', 'Test Engineer', 'Senior')]));

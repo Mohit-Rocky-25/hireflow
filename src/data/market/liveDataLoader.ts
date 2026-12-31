@@ -87,6 +87,14 @@ export function enrichCompanyWithLiveFeed(company: Company): Company {
   };
 }
 
+/** An empty list means "none open" only when the board was really read; after 14 days unread the sync takes the roles down. */
+export function noRolesNote(readAt: string, newest: string): string {
+  if (readAt.startsWith('1970')) return 'This company’s job board has not been read yet.';
+  const day = readAt.slice(0, 10);
+  if (Date.parse(newest) - Date.parse(readAt) >= 13.5 * 86_400_000) return `This company’s job board could not be read since ${day}, so its open roles are not known.`;
+  return `No open India tech roles at last sync (${day}).`;
+}
+
 const GRADIENTS = [
   'from-blue-600 to-indigo-700', 'from-emerald-600 to-teal-700', 'from-cyan-600 to-blue-700', 'from-rose-600 to-pink-700',
   'from-violet-600 to-purple-700', 'from-slate-700 to-zinc-900',
@@ -259,6 +267,7 @@ export function getStandaloneLiveCompanies(): Company[] {
 
   const standalone: Company[] = [];
 
+  const newest = Object.values(LIVE_COMPANIES_MAP).reduce((d, c) => (c && c.lastSyncedAt > d ? c.lastSyncedAt : d), '');
   for (const cfg of newCompanyConfigs) {
     const liveData = LIVE_COMPANIES_MAP[cfg.id];
     if (!liveData) continue;
@@ -285,7 +294,7 @@ export function getStandaloneLiveCompanies(): Company[] {
       status: liveRoles.length > 0 ? 'verified' : 'unverified',
       dataStatus: 'live_verified',
       ...(liveRoles.length === 0
-        ? { noRolesNote: `No open India tech roles at last sync (${String(liveData.lastSyncedAt).slice(0, 10)}).` }
+        ? { noRolesNote: noRolesNote(String(liveData.lastSyncedAt), newest) }
         : {}),
       depth: 'deep',
       isLiveFeedActive: true,
