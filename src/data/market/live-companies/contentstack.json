@@ -7,7 +7,7 @@
   "sector": "Content Management Software",
   "headquarters": "Austin, USA",
   "website": "https://www.contentstack.com",
-  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
+  "lastSyncedAt": "2026-12-31T06:28:00.079Z",
   "liveRoleCount": 7,
   "standalone": true,
   "status": "verified",
@@ -206,48 +206,6 @@
       "facts": {}
     },
     {
-      "id": "gh-8045927003",
-      "title": "Senior Engineer I - QA",
-      "level": "Senior",
-      "location": "Pune",
-      "workplaceType": "unspecified",
-      "department": "Product Development Engineering",
-      "sourceUrl": "https://www.contentstack.com/company/careers/8045927003?gh_jid=8045927003",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "posted": "2026-11-18",
-      "contentHash": "aadb61313ecb31fa5517ceb449ff0eadfcde787f386bb0f110cdfcbe0248eb0d",
-      "competencies": [
-        "python",
-        "typescript",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "GraphQL",
-        "JavaScript",
-        "TypeScript",
-        "Python",
-        "CI/CD Pipelines",
-        "Jest",
-        "End-to-End Testing"
-      ],
-      "named": [
-        "Python",
-        "JavaScript",
-        "TypeScript",
-        "Generative AI / LLMs",
-        "CI/CD",
-        "GraphQL",
-        "Playwright / Cypress",
-        "Test automation",
-        "Unit testing"
-      ],
-      "facts": {
-        "yearsMin": 5,
-        "yearsMax": 8
-      }
-    },
-    {
       "id": "gh-8032566003",
       "title": "Senior Engineer I - QA",
       "level": "Senior",
@@ -308,6 +266,48 @@
       "facts": {
         "yearsMin": 3,
         "yearsMax": 5
+      }
+    },
+    {
+      "id": "gh-8045927003",
+      "title": "Senior Engineer I - QA",
+      "level": "Senior",
+      "location": "Pune",
+      "workplaceType": "unspecified",
+      "department": "Product Development Engineering",
+      "sourceUrl": "https://www.contentstack.com/company/careers/8045927003?gh_jid=8045927003",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-11-18",
+      "contentHash": "aadb61313ecb31fa5517ceb449ff0eadfcde787f386bb0f110cdfcbe0248eb0d",
+      "competencies": [
+        "python",
+        "typescript",
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "GraphQL",
+        "JavaScript",
+        "TypeScript",
+        "Python",
+        "CI/CD Pipelines",
+        "Jest",
+        "End-to-End Testing"
+      ],
+      "named": [
+        "Python",
+        "JavaScript",
+        "TypeScript",
+        "Generative AI / LLMs",
+        "CI/CD",
+        "GraphQL",
+        "Playwright / Cypress",
+        "Test automation",
+        "Unit testing"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "yearsMax": 8
       }
     },
     {

@@ -7,8 +7,8 @@
   "sector": "Retail Tech",
   "headquarters": "Bangalore",
   "website": "https://careers.walmart.com/",
-  "lastSyncedAt": "2026-12-30T06:35:16.719Z",
-  "liveRoleCount": 54,
+  "lastSyncedAt": "2026-12-31T06:28:00.079Z",
+  "liveRoleCount": 53,
   "status": "verified",
   "confidence": "high",
   "roles": [
@@ -57,7 +57,8 @@
         "yearsMin": 4,
         "degree": "Bachelor’s degree",
         "employment": "Full time"
-      }
+      },
+      "posted": "2026-12-25"
     },
     {
       "id": "wd-walmart-R-2716696-1",
@@ -106,7 +107,8 @@
         "yearsMin": 5,
         "degree": "Bachelor’s degree",
         "employment": "Full time"
-      }
+      },
+      "posted": "2026-12-17"
     },
     {
       "id": "wd-walmart-R-2650514",
@@ -145,7 +147,8 @@
         "yearsMin": 5,
         "degree": "Bachelor’s degree",
         "employment": "Full time"
-      }
+      },
+      "posted": "2026-12-16"
     },
     {
       "id": "wd-walmart-R-2691727",
@@ -192,44 +195,8 @@
         "yearsMin": 4,
         "degree": "Bachelor’s degree",
         "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-walmart-R-2669661",
-      "title": "DISTINGUISHED, SOFTWARE ENGINEER",
-      "level": "Principal",
-      "location": "Bengaluru, India",
-      "workplaceType": "on-site",
-      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-Building-11/DISTINGUISHED--SOFTWARE-ENGINEER_R-2669661",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "74b4d4b948129e85293145278daf35442f22eed43251824e234e6814fe94d81d",
-      "competencies": [
-        "java",
-        "golang",
-        "devops",
-        "security",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Prometheus",
-        "Distributed Systems",
-        "Distributed Tracing",
-        "High Availability & Fault Tolerance",
-        "System Design",
-        "Java",
-        "Go",
-        "Grafana",
-        "Cybersecurity"
-      ],
-      "preferredSkills": [
-        "Web Accessibility"
-      ],
-      "facts": {
-        "yearsMin": 6,
-        "degree": "Bachelor’s degree",
-        "employment": "Full time"
-      }
+      },
+      "posted": "2026-12-03"
     },
     {
       "id": "wd-walmart-R-2697713",
@@ -375,1356 +342,6 @@
       }
     },
     {
-      "id": "wd-walmart-R-2740501",
-      "title": "STAFF, SOFTWARE ENGINEER",
-      "level": "Staff",
-      "location": "Bengaluru, India",
-      "workplaceType": "on-site",
-      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-PTPP1/STAFF--SOFTWARE-ENGINEER_R-2740501",
-      "firstSeen": "2026-12-28T06:43:07.523Z",
-      "contentHash": "d32ca08f8dbb80a3c29d49f97367361b9c97d7824d8c6d1a473fa3fe8f1be253",
-      "competencies": [
-        "java",
-        "aws",
-        "kubernetes",
-        "ml",
-        "databases",
-        "devops",
-        "security",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "ETL Pipelines",
-        "Continuous Documentation",
-        "Prometheus",
-        "Distributed Tracing",
-        "Grafana",
-        "Security Compliance",
-        "REST APIs",
-        "Site Reliability Engineering",
-        "Cloud Architecture",
-        "High Availability & Fault Tolerance",
-        "Java",
-        "Distributed Systems",
-        "Memory Profiling & Optimization",
-        "Spring Boot",
-        "Kafka"
-      ],
-      "preferredSkills": [
-        "Generative AI",
-        "Machine Learning",
-        "Cybersecurity"
-      ],
-      "facts": {
-        "yearsMin": 10,
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-walmart-R-2734010-1",
-      "title": "SENIOR, SOFTWARE ENGINEER",
-      "level": "Senior",
-      "location": "Bengaluru, India",
-      "workplaceType": "on-site",
-      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-Building-11/SENIOR--SOFTWARE-ENGINEER_R-2734010-1",
-      "firstSeen": "2026-12-27T05:50:24.234Z",
-      "contentHash": "e62df9efac4c69f0ce58ea977d24e01ad63b272306a5cb7108756ba231ceab18",
-      "competencies": [
-        "java",
-        "react",
-        "typescript",
-        "aws",
-        "kubernetes",
-        "devops",
-        "security",
-        "databases",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "CI/CD Pipelines",
-        "Java",
-        "Spring Boot",
-        "Distributed Systems",
-        "React",
-        "JavaScript",
-        "System Design",
-        "Prometheus",
-        "Object-Oriented Design",
-        "Microservices",
-        "Data Structures",
-        "Algorithms",
-        "HTML5",
-        "CSS3",
-        "Kafka"
-      ],
-      "preferredSkills": [
-        "Azure",
-        "AWS",
-        "GCP",
-        "Docker",
-        "Kubernetes",
-        "Distributed Tracing",
-        "Cybersecurity",
-        "Web Accessibility"
-      ],
-      "facts": {
-        "yearsMin": 8,
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-walmart-R-2736153",
-      "title": "(IND) SENIOR, SOFTWARE ENGINEER",
-      "level": "Senior",
-      "location": "Bengaluru, India",
-      "workplaceType": "on-site",
-      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-Building-10/XMLNAME--IND--SENIOR--SOFTWARE-ENGINEER_R-2736153",
-      "firstSeen": "2026-12-27T05:50:24.234Z",
-      "contentHash": "e09a7d08602402a409ed58d1c27affa8aaa1a223d8784dae33a260a8f2c9f68e",
-      "competencies": [
-        "python",
-        "react",
-        "typescript",
-        "kubernetes",
-        "devops",
-        "security",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "System Design",
-        "Prometheus",
-        "Distributed Systems",
-        "Python",
-        "REST APIs",
-        "TypeScript",
-        "React",
-        "Natural Language Processing",
-        "Docker",
-        "CI/CD Pipelines",
-        "Cybersecurity"
-      ],
-      "preferredSkills": [
-        "Web Accessibility"
-      ],
-      "facts": {
-        "yearsMin": 3,
-        "degree": "Bachelor’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-walmart-R-2733590",
-      "title": "(IND) STAFF, SOFTWARE ENGINEER",
-      "level": "Staff",
-      "location": "Chennai, India",
-      "workplaceType": "on-site",
-      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-TN-CHENNAI-Home-Office-Capita-Land/XMLNAME--IND--STAFF--SOFTWARE-ENGINEER_R-2733590",
-      "firstSeen": "2026-12-27T05:50:24.234Z",
-      "contentHash": "8be00fa03d184c9b6b9611090c1b0f0f9402230617d45659552ecff875f4c098",
-      "competencies": [
-        "java",
-        "nodejs",
-        "react",
-        "aws",
-        "kubernetes",
-        "ml",
-        "databases",
-        "devops",
-        "security",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Continuous Documentation",
-        "Feature Engineering",
-        "Data Modeling",
-        "SQL",
-        "Natural Language Processing",
-        "Java",
-        "Microservices",
-        "Kafka",
-        "Distributed Systems",
-        "Enterprise Integration Patterns",
-        "Message Queuing Patterns",
-        "gRPC",
-        "REST APIs",
-        "Contract Testing",
-        "Design Systems"
-      ],
-      "facts": {
-        "yearsMin": 4,
-        "degree": "Bachelor’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-walmart-R-2738308",
-      "title": "SENIOR MANAGER, SOFTWARE ENGINEERING",
-      "level": "Engineering Manager",
-      "location": "Bengaluru, India",
-      "workplaceType": "on-site",
-      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-PTPP1/SENIOR-MANAGER--SOFTWARE-ENGINEERING_R-2738308",
-      "firstSeen": "2026-12-27T05:50:24.234Z",
-      "contentHash": "7bf610c40dfe84a7c00553f554fffba324b6423e40c9ffeeb327214a0f55f197",
-      "competencies": [
-        "java",
-        "aws",
-        "kubernetes",
-        "ml",
-        "databases",
-        "devops",
-        "security",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Asynchronous Programming",
-        "Algorithms",
-        "Java",
-        "Spring Boot",
-        "Kafka",
-        "Microservices",
-        "System Design",
-        "Prometheus",
-        "Scalable Logging & Monitoring",
-        "CI/CD Pipelines",
-        "Git",
-        "Jenkins",
-        "Docker",
-        "Kubernetes",
-        "Unit Testing"
-      ],
-      "preferredSkills": [
-        "Grafana",
-        "RabbitMQ",
-        "Feature Engineering",
-        "Generative AI",
-        "Cybersecurity",
-        "Web Accessibility",
-        "Jira & Agile"
-      ],
-      "facts": {
-        "yearsMin": 12,
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-walmart-R-2656780",
-      "title": "Staff, Software Engineer",
-      "level": "Staff",
-      "location": "Bengaluru, India",
-      "workplaceType": "on-site",
-      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-Building-11/Staff--Software-Engineer_R-2656780",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "91a8178e5498430685ba1affab9d7d753e8c6f2d86ab478f34575a6f12ca613d",
-      "competencies": [
-        "java",
-        "python",
-        "aws",
-        "kubernetes",
-        "ml",
-        "devops",
-        "security",
-        "databases",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "System Design",
-        "Distributed Systems",
-        "Microservices",
-        "CI/CD Pipelines",
-        "Prometheus",
-        "Grafana",
-        "Spring Boot",
-        "REST APIs",
-        "Ansible",
-        "Java",
-        "Python",
-        "Docker",
-        "Kubernetes",
-        "Azure",
-        "GCP"
-      ],
-      "facts": {
-        "yearsMin": 4,
-        "degree": "Bachelor’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-walmart-R-2632794-1",
-      "title": "(IND) STAFF, SOFTWARE ENGINEER",
-      "level": "Staff",
-      "location": "Chennai, India",
-      "workplaceType": "on-site",
-      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-TN-CHENNAI-Home-Office-Capita-Land/XMLNAME--IND--STAFF--SOFTWARE-ENGINEER_R-2632794-1",
-      "firstSeen": "2026-12-23T06:05:15.337Z",
-      "contentHash": "c828cf94fbec009b2319b1c361c0bf3a82461121dc762a14db6ab04b8e2f82a3",
-      "competencies": [
-        "devops",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "System Design",
-        "Prometheus",
-        "Cybersecurity",
-        "Cross-Functional Collaboration"
-      ],
-      "facts": {
-        "yearsMin": 4,
-        "degree": "Bachelor’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-walmart-R-2728259",
-      "title": "STAFF, SOFTWARE ENGINEER",
-      "level": "Staff",
-      "location": "Chennai, India",
-      "workplaceType": "on-site",
-      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-TN-CHENNAI-Home-Office-Capita-Land/STAFF--SOFTWARE-ENGINEER_R-2728259",
-      "firstSeen": "2026-12-23T06:05:15.337Z",
-      "contentHash": "a72d575e49e5ae296662ca393bd91cdd6037cd7c07b620588637e4dd776a7901",
-      "competencies": [
-        "java",
-        "python",
-        "aws",
-        "kubernetes",
-        "ml",
-        "devops",
-        "security",
-        "databases",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Design Systems",
-        "Machine Learning",
-        "Generative AI",
-        "Prometheus",
-        "Java",
-        "Python",
-        "Natural Language Processing",
-        "MLOps",
-        "Kubernetes",
-        "Kafka",
-        "Azure",
-        "GCP",
-        "Cybersecurity"
-      ],
-      "facts": {
-        "yearsMin": 4,
-        "degree": "Bachelor’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-walmart-R-2728248",
-      "title": "STAFF, SOFTWARE ENGINEER",
-      "level": "Staff",
-      "location": "Chennai, India",
-      "workplaceType": "on-site",
-      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-TN-CHENNAI-Home-Office-Capita-Land/STAFF--SOFTWARE-ENGINEER_R-2728248",
-      "firstSeen": "2026-12-23T06:05:15.337Z",
-      "contentHash": "b2ea1b045f17733700bc4f47764bddf46e4b457b2588ca210553ac6069d3f33a",
-      "competencies": [
-        "java",
-        "aws",
-        "databases",
-        "security",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Unit Testing",
-        "Java",
-        "Spring Boot",
-        "SQL",
-        "Kafka",
-        "Azure",
-        "Cybersecurity",
-        "Jira & Agile",
-        "Technical Leadership & Mentorship",
-        "Root Cause Analysis & Debugging"
-      ],
-      "facts": {
-        "yearsMin": 10,
-        "degree": "Bachelor’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-walmart-R-2739391",
-      "title": "DISTINGUISHED, SOFTWARE ENGINEER",
-      "level": "Principal",
-      "location": "Bengaluru, India",
-      "workplaceType": "on-site",
-      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-Building-10/DISTINGUISHED--SOFTWARE-ENGINEER_R-2739391",
-      "firstSeen": "2026-12-23T06:05:15.337Z",
-      "contentHash": "0c1dfa2011f98ab5eec55753e5052dcad7cd5a440d7ad43a1761ca648d836336",
-      "competencies": [
-        "python",
-        "golang",
-        "ml",
-        "devops",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Networking Protocols",
-        "Prometheus",
-        "State Management",
-        "Natural Language Processing",
-        "Python",
-        "Go",
-        "Root Cause Analysis & Debugging",
-        "Technical Leadership & Mentorship"
-      ],
-      "preferredSkills": [
-        "Generative AI",
-        "Ansible",
-        "Grafana",
-        "Cybersecurity",
-        "Web Accessibility"
-      ],
-      "facts": {
-        "yearsMin": 6,
-        "degree": "Bachelor’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-walmart-R-2731229-1",
-      "title": "(IND) SENIOR, DATA SCIENTIST",
-      "level": "Senior",
-      "location": "Bengaluru, India",
-      "workplaceType": "on-site",
-      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-PTPP1/XMLNAME--IND--SENIOR--DATA-SCIENTIST_R-2731229-1",
-      "firstSeen": "2026-12-23T06:05:15.337Z",
-      "contentHash": "84c1ff3ba1a0d0bbfd503c48335bfc65ba5453d6bf952fdf069e5ffb29f799b7",
-      "competencies": [
-        "python",
-        "aws",
-        "ml",
-        "security",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Machine Learning",
-        "Algorithms",
-        "Python",
-        "Apache Spark",
-        "Scikit-Learn",
-        "PyTorch",
-        "TensorFlow",
-        "Object-Oriented Design",
-        "GCP",
-        "Azure",
-        "System Design",
-        "Cybersecurity",
-        "Computer Science Fundamentals"
-      ],
-      "facts": {
-        "yearsMin": 9,
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-walmart-R-2740674-1",
-      "title": "GROUP DIRECTOR, SOFTWARE ENGINEERING",
-      "level": "Director / Leadership",
-      "location": "Bengaluru, India",
-      "workplaceType": "on-site",
-      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-Building-10/GROUP-DIRECTOR--SOFTWARE-ENGINEERING_R-2740674-1",
-      "firstSeen": "2026-12-23T06:05:15.337Z",
-      "contentHash": "925a160920241e1161339900e61dd3200aef7f097b886436b71f75b621345002",
-      "competencies": [
-        "ml",
-        "security",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Code Review & Quality Standards",
-        "System Design",
-        "Machine Learning",
-        "MLOps",
-        "Distributed Systems",
-        "Feature Engineering",
-        "Natural Language Processing",
-        "Microservices"
-      ],
-      "preferredSkills": [
-        "Cybersecurity",
-        "Web Accessibility"
-      ],
-      "facts": {
-        "yearsMin": 8,
-        "degree": "Bachelor’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-walmart-R-2731386",
-      "title": "STAFF, NETWORK ENGINEER",
-      "level": "Staff",
-      "location": "Bengaluru, India",
-      "workplaceType": "on-site",
-      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-Building-10/STAFF--NETWORK-ENGINEER_R-2731386",
-      "firstSeen": "2026-12-23T06:05:15.337Z",
-      "contentHash": "c84b5559e0062e11f03ed34f0f4d9648f9d1138ada80f60e451b15841158bdb9",
-      "competencies": [
-        "python",
-        "ml",
-        "devops",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Networking Protocols",
-        "Prometheus",
-        "Ansible",
-        "Grafana",
-        "Python",
-        "REST APIs",
-        "Generative AI",
-        "Site Reliability Engineering",
-        "Cybersecurity",
-        "Root Cause Analysis & Debugging"
-      ],
-      "facts": {
-        "yearsMin": 4,
-        "degree": "Bachelor’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-walmart-R-2731401",
-      "title": "Senior Network Engineer",
-      "level": "Senior",
-      "location": "Bengaluru, India",
-      "workplaceType": "on-site",
-      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-Building-10/Senior-Network-Engineer_R-2731401",
-      "firstSeen": "2026-12-23T06:05:15.337Z",
-      "contentHash": "60ffd68b749160a7bbd9d7f27814a30147abf2291e8ce157600b845ecaa8558e",
-      "competencies": [
-        "python",
-        "ml",
-        "devops",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Networking Protocols",
-        "Prometheus",
-        "Grafana",
-        "Ansible",
-        "Python",
-        "REST APIs",
-        "Generative AI",
-        "Site Reliability Engineering",
-        "Cybersecurity",
-        "Root Cause Analysis & Debugging"
-      ],
-      "facts": {
-        "yearsMin": 3,
-        "degree": "Bachelor’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-walmart-R-2731642",
-      "title": "PRINCIPAL, SOFTWARE ENGINEER",
-      "level": "Principal",
-      "location": "Bengaluru, India",
-      "workplaceType": "on-site",
-      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-Building-10/PRINCIPAL--SOFTWARE-ENGINEER_R-2731642",
-      "firstSeen": "2026-12-24T06:10:43.788Z",
-      "contentHash": "802c52715694342918f405bf5811eac1e30bf8d6cd7c3da274c722ff93c88d8f",
-      "competencies": [
-        "python",
-        "golang",
-        "kubernetes",
-        "ml",
-        "devops",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "System Design",
-        "Networking Protocols",
-        "Prometheus",
-        "Object-Oriented Design",
-        "Natural Language Processing",
-        "Python",
-        "Go",
-        "CI/CD Pipelines",
-        "Git",
-        "Generative AI",
-        "Ansible",
-        "Grafana",
-        "Docker",
-        "Cybersecurity",
-        "Root Cause Analysis & Debugging"
-      ],
-      "preferredSkills": [
-        "Web Accessibility"
-      ],
-      "facts": {
-        "yearsMin": 5,
-        "degree": "Bachelor’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-walmart-R-2731650",
-      "title": "Staff, Software Engineer",
-      "level": "Staff",
-      "location": "Bengaluru, India",
-      "workplaceType": "on-site",
-      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-Building-10/Staff--Software-Engineer_R-2731650",
-      "firstSeen": "2026-12-24T06:10:43.788Z",
-      "contentHash": "88542fa191c191a70843d1214428fcf31ffb12cef052b8c2bd58c64fee58b367",
-      "competencies": [
-        "python",
-        "golang",
-        "kubernetes",
-        "ml",
-        "devops",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "System Design",
-        "Networking Protocols",
-        "Prometheus",
-        "Natural Language Processing",
-        "Python",
-        "Go",
-        "CI/CD Pipelines",
-        "Git",
-        "Generative AI",
-        "Ansible",
-        "Grafana",
-        "Docker",
-        "Cybersecurity",
-        "Root Cause Analysis & Debugging",
-        "Technical Leadership & Mentorship"
-      ],
-      "facts": {
-        "yearsMin": 4,
-        "degree": "Bachelor’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-walmart-R-2731390",
-      "title": "STAFF, NETWORK ENGINEER",
-      "level": "Staff",
-      "location": "Bengaluru, India",
-      "workplaceType": "on-site",
-      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-Building-10/STAFF--NETWORK-ENGINEER_R-2731390",
-      "firstSeen": "2026-12-24T06:10:43.788Z",
-      "contentHash": "c84b5559e0062e11f03ed34f0f4d9648f9d1138ada80f60e451b15841158bdb9",
-      "competencies": [
-        "python",
-        "ml",
-        "devops",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Networking Protocols",
-        "Prometheus",
-        "Ansible",
-        "Grafana",
-        "Python",
-        "REST APIs",
-        "Generative AI",
-        "Site Reliability Engineering",
-        "Cybersecurity",
-        "Root Cause Analysis & Debugging"
-      ],
-      "facts": {
-        "yearsMin": 4,
-        "degree": "Bachelor’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-walmart-R-2731656",
-      "title": "Staff, Software Engineer",
-      "level": "Staff",
-      "location": "Bengaluru, India",
-      "workplaceType": "on-site",
-      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-Building-10/Staff--Software-Engineer_R-2731656",
-      "firstSeen": "2026-12-24T06:10:43.788Z",
-      "contentHash": "77e738f32ed675825a4b1928992892de16203f08dbbbb87e1a95e196fc934ba5",
-      "competencies": [
-        "python",
-        "golang",
-        "kubernetes",
-        "ml",
-        "devops",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "System Design",
-        "Networking Protocols",
-        "Prometheus",
-        "Natural Language Processing",
-        "Python",
-        "Go",
-        "CI/CD Pipelines",
-        "Git",
-        "Generative AI",
-        "Ansible",
-        "Grafana",
-        "Docker",
-        "Cybersecurity",
-        "Root Cause Analysis & Debugging",
-        "Technical Leadership & Mentorship"
-      ],
-      "facts": {
-        "yearsMin": 4,
-        "degree": "Bachelor’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-walmart-R-2731665",
-      "title": "Senior, Software Engineer",
-      "level": "Senior",
-      "location": "Bengaluru, India",
-      "workplaceType": "on-site",
-      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-Building-10/Senior--Software-Engineer_R-2731665",
-      "firstSeen": "2026-12-24T06:10:43.788Z",
-      "contentHash": "899e92bca7b407267e5c0b9374ccb376173a4bdaad86c2436b8ee837b1394866",
-      "competencies": [
-        "python",
-        "golang",
-        "kubernetes",
-        "ml",
-        "devops",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Networking Protocols",
-        "Prometheus",
-        "Natural Language Processing",
-        "Python",
-        "Go",
-        "REST APIs",
-        "Git",
-        "CI/CD Pipelines",
-        "Generative AI",
-        "Ansible",
-        "Grafana",
-        "Docker",
-        "Cybersecurity",
-        "Root Cause Analysis & Debugging",
-        "Technical Leadership & Mentorship"
-      ],
-      "preferredSkills": [
-        "Web Accessibility"
-      ],
-      "facts": {
-        "yearsMin": 3,
-        "degree": "Bachelor’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-walmart-R-2701334-1",
-      "title": "Staff, Software Engineer",
-      "level": "Staff",
-      "location": "Bengaluru, India",
-      "workplaceType": "on-site",
-      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-Building-11/Staff--Software-Engineer_R-2701334-1",
-      "firstSeen": "2026-12-24T06:10:43.788Z",
-      "contentHash": "407a70321c6e4b7ac867a2171671c1f0d57883c8e5ca130f39d69ec0e4411a35",
-      "competencies": [
-        "java",
-        "python",
-        "aws",
-        "kubernetes",
-        "ml",
-        "devops",
-        "security",
-        "databases",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "System Design",
-        "Distributed Systems",
-        "Microservices",
-        "CI/CD Pipelines",
-        "Prometheus",
-        "Grafana",
-        "Spring Boot",
-        "REST APIs",
-        "Ansible",
-        "Java",
-        "Python",
-        "Docker",
-        "Kubernetes",
-        "Azure",
-        "GCP"
-      ],
-      "facts": {
-        "yearsMin": 4,
-        "degree": "Bachelor’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-walmart-R-2680094",
-      "title": "Staff, Software Engineer",
-      "level": "Staff",
-      "location": "Bengaluru, India",
-      "workplaceType": "on-site",
-      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-Building-11/Staff--Software-Engineer_R-2680094",
-      "firstSeen": "2026-12-27T05:50:24.234Z",
-      "contentHash": "125d081e894c1fa6955d1ca741770fd5feee2c243f229ae34ab3356f9071163e",
-      "competencies": [
-        "java",
-        "python",
-        "nodejs",
-        "react",
-        "typescript",
-        "kubernetes",
-        "ml",
-        "databases",
-        "devops",
-        "security",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Prometheus",
-        "Node.js",
-        "Python",
-        "Java",
-        "Spring Boot",
-        "Site Reliability Engineering",
-        "Grafana",
-        "GraphQL",
-        "ETL Pipelines",
-        "Natural Language Processing",
-        "Generative AI",
-        "Docker",
-        "Kubernetes",
-        "React",
-        "FastAPI"
-      ],
-      "facts": {
-        "yearsMin": 10,
-        "degree": "Bachelor’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-walmart-R-2700258",
-      "title": "STAFF, SOFTWARE ENGINEER",
-      "level": "Staff",
-      "location": "Bengaluru, India",
-      "workplaceType": "on-site",
-      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-PTPP2/STAFF--SOFTWARE-ENGINEER_R-2700258",
-      "firstSeen": "2026-12-27T05:50:24.234Z",
-      "contentHash": "80196b3c5bf40ddccc9d8555950827122001eeea4382c372da74b792b947b17d",
-      "competencies": [
-        "java",
-        "aws",
-        "kubernetes",
-        "ml",
-        "devops",
-        "security",
-        "kotlin",
-        "databases",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Continuous Documentation",
-        "System Design",
-        "Java",
-        "Kotlin",
-        "Microservices",
-        "Kafka",
-        "Message Queuing Patterns",
-        "gRPC",
-        "Contract Testing",
-        "Feature Engineering",
-        "CI/CD Pipelines",
-        "Continuous Delivery",
-        "Prometheus",
-        "Distributed Tracing",
-        "Grafana"
-      ],
-      "facts": {
-        "yearsMin": 4,
-        "degree": "Bachelor’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-walmart-R-2728016-1",
-      "title": "Director, Data Science",
-      "level": "Director / Leadership",
-      "location": "Bengaluru, India",
-      "workplaceType": "on-site",
-      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-Building-10/Director--Data-Science_R-2728016-1",
-      "firstSeen": "2026-12-27T05:50:24.234Z",
-      "contentHash": "1fce7930628729eaf43976c13f2205aa175ef9f88b147b1c92e832b02c3c2b14",
-      "competencies": [
-        "python",
-        "ml",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Feature Engineering",
-        "Generative AI",
-        "ETL Pipelines",
-        "Machine Learning",
-        "Deep Learning",
-        "Python",
-        "PyTorch",
-        "Cross-Functional Collaboration",
-        "Computer Science Fundamentals"
-      ],
-      "preferredSkills": [
-        "Cybersecurity"
-      ],
-      "facts": {
-        "yearsMin": 15,
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-walmart-R-2732490-1",
-      "title": "(IND) DISTINGUISHED, DATA SCIENTIST",
-      "level": "Principal",
-      "location": "Bengaluru, India",
-      "workplaceType": "on-site",
-      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-Building-10/XMLNAME--IND--DISTINGUISHED--DATA-SCIENTIST_R-2732490-1",
-      "firstSeen": "2026-12-27T05:50:24.234Z",
-      "contentHash": "8973761486d949df9067364ff1b6cd28bdaca1e078c22e8c4fc12bc4d3780845",
-      "competencies": [
-        "ml",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Generative AI",
-        "Computer Vision",
-        "Machine Learning",
-        "Computer Science Fundamentals"
-      ],
-      "facts": {
-        "yearsMin": 6,
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-walmart-R-2725920-1",
-      "title": "SENIOR MANAGER, SOFTWARE ENGINEERING",
-      "level": "Engineering Manager",
-      "location": "Bengaluru, India",
-      "workplaceType": "on-site",
-      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-PTPP1/SENIOR-MANAGER--SOFTWARE-ENGINEERING_R-2725920-1",
-      "firstSeen": "2026-12-28T06:43:07.523Z",
-      "contentHash": "4d977305d0c726b1731a224b0519bb0883b8edfd03a996bc77563ac29521f47a",
-      "competencies": [
-        "java",
-        "kubernetes",
-        "ml",
-        "devops",
-        "security",
-        "databases",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Distributed Systems",
-        "System Design",
-        "Prometheus",
-        "Grafana",
-        "High Availability & Fault Tolerance",
-        "Generative AI",
-        "Technical Leadership & Mentorship",
-        "Root Cause Analysis & Debugging"
-      ],
-      "preferredSkills": [
-        "Java",
-        "Spring Boot",
-        "Kafka",
-        "Kubernetes",
-        "Cybersecurity",
-        "Web Accessibility"
-      ],
-      "facts": {
-        "yearsMin": 12,
-        "degree": "Bachelor’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-walmart-R-2663441-1",
-      "title": "Senior, Software Engineer",
-      "level": "Senior",
-      "location": "Chennai, India",
-      "workplaceType": "on-site",
-      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-TN-CHENNAI-Home-Office-Capita-Land/Senior--Software-Engineer_R-2663441-1",
-      "firstSeen": "2026-12-28T06:43:07.523Z",
-      "contentHash": "4c4d208dc6aa44edb4cdc1d63ab1207dae8ca21590c964955614c6fc160bf818",
-      "competencies": [
-        "java",
-        "python",
-        "golang",
-        "kubernetes",
-        "ml",
-        "devops",
-        "security",
-        "databases",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "ETL Pipelines",
-        "Java",
-        "Python",
-        "Kubernetes",
-        "System Design",
-        "Generative AI",
-        "Prometheus",
-        "Distributed Tracing",
-        "Grafana",
-        "Microservices",
-        "Machine Learning",
-        "Go",
-        "C++",
-        "Site Reliability Engineering",
-        "Distributed Systems"
-      ],
-      "preferredSkills": [
-        "Web Accessibility"
-      ],
-      "facts": {
-        "yearsMin": 5,
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-walmart-R-2713985",
-      "title": "STAFF, SOFTWARE ENGINEER",
-      "level": "Staff",
-      "location": "Bengaluru, India",
-      "workplaceType": "on-site",
-      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-PTPP1/STAFF--SOFTWARE-ENGINEER_R-2713985",
-      "firstSeen": "2026-12-28T06:43:07.523Z",
-      "contentHash": "855f26b5c76a12fef76d4215530a9884edf5a80217c8a132e96a4ad149aa1759",
-      "competencies": [
-        "java",
-        "react",
-        "kubernetes",
-        "ml",
-        "databases",
-        "devops",
-        "security",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Java",
-        "React",
-        "Distributed Systems",
-        "Continuous Documentation",
-        "Feature Engineering",
-        "Data Modeling",
-        "SQL",
-        "Microservices",
-        "Natural Language Processing",
-        "Kafka",
-        "Enterprise Integration Patterns",
-        "Message Queuing Patterns",
-        "CI/CD Pipelines",
-        "Security Compliance",
-        "Prometheus"
-      ],
-      "facts": {
-        "yearsMin": 4,
-        "degree": "Bachelor’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-walmart-R-2646910",
-      "title": "(IND) STAFF, SOFTWARE ENGINEER",
-      "level": "Staff",
-      "location": "Bengaluru, India",
-      "workplaceType": "on-site",
-      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-PW-II/XMLNAME--IND--STAFF--SOFTWARE-ENGINEER_R-2646910",
-      "firstSeen": "2026-12-28T06:43:07.523Z",
-      "contentHash": "136f015e4ed9d27cbb17ed22a1936a5ffaf244a405568d56290fe0161d8aaa1d",
-      "competencies": [
-        "java",
-        "python",
-        "ml",
-        "security",
-        "databases",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "GraphQL",
-        "REST APIs",
-        "Kafka",
-        "Distributed Systems",
-        "Machine Learning",
-        "Big Data Technologies",
-        "Java",
-        "Python",
-        "Linux",
-        "Cybersecurity",
-        "Technical Leadership & Mentorship"
-      ],
-      "facts": {
-        "yearsMin": 10,
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-walmart-R-2698759",
-      "title": "SENIOR MANAGER, SOFTWARE ENGINEERING",
-      "level": "Engineering Manager",
-      "location": "Bengaluru, India",
-      "workplaceType": "on-site",
-      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-PTPP2/SENIOR-MANAGER--SOFTWARE-ENGINEERING_R-2698759",
-      "firstSeen": "2026-12-28T06:43:07.523Z",
-      "contentHash": "1889d0cda02b05f8018e6b853bcd21ea601a08152bd5bbfbc274772520df08ab",
-      "competencies": [
-        "java",
-        "react",
-        "aws",
-        "kubernetes",
-        "ml",
-        "databases",
-        "devops",
-        "security",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Unit Testing",
-        "Cloud Architecture",
-        "Java",
-        "Spring Boot",
-        "GraphQL",
-        "Kubernetes",
-        "Docker",
-        "Microservices",
-        "Azure",
-        "Kafka",
-        "SQL Server",
-        "MongoDB",
-        "Jenkins",
-        "Git",
-        "React"
-      ],
-      "preferredSkills": [
-        "Web Accessibility"
-      ],
-      "facts": {
-        "yearsMin": 5,
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-walmart-R-2698634",
-      "title": "STAFF, SOFTWARE ENGINEER",
-      "level": "Staff",
-      "location": "Bengaluru, India",
-      "workplaceType": "on-site",
-      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-PTPP2/STAFF--SOFTWARE-ENGINEER_R-2698634",
-      "firstSeen": "2026-12-28T06:43:07.523Z",
-      "contentHash": "12eefbbcfc8b6457658c00392b7453ae345316e9900f2815966fa1e56ef52aa8",
-      "competencies": [
-        "java",
-        "react",
-        "aws",
-        "kubernetes",
-        "ml",
-        "databases",
-        "devops",
-        "security",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Microservices",
-        "Java",
-        "Spring Boot",
-        "Kafka",
-        "Machine Learning",
-        "Prometheus",
-        "CI/CD Pipelines",
-        "Cassandra",
-        "MongoDB",
-        "Data Modeling",
-        "Enterprise Integration Patterns",
-        "Apache Spark",
-        "React Native",
-        "Distributed Systems",
-        "Kubernetes"
-      ],
-      "facts": {
-        "yearsMin": 10,
-        "degree": "Bachelor’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-walmart-R-2725702",
-      "title": "PRINCIPAL, DATA SCIENTIST",
-      "level": "Principal",
-      "location": "Bengaluru, India",
-      "workplaceType": "on-site",
-      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-PTPP1/PRINCIPAL--DATA-SCIENTIST_R-2725702",
-      "firstSeen": "2026-12-28T06:43:07.523Z",
-      "contentHash": "d59ef245cbab6d95dc5792c9bffa4889848cccfe64d500db9ee8cbc1d8c493d0",
-      "competencies": [
-        "python",
-        "ml",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Machine Learning",
-        "Deep Learning",
-        "Python",
-        "PyTorch",
-        "Cybersecurity",
-        "Computer Science Fundamentals"
-      ],
-      "facts": {
-        "yearsMin": 10,
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-walmart-R-2676662-1",
-      "title": "Distinguished, Software Engineer",
-      "level": "Principal",
-      "location": "Bengaluru, India",
-      "workplaceType": "on-site",
-      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-PTPP1/Distinguished--Software-Engineer_R-2676662-1",
-      "firstSeen": "2026-12-28T06:43:07.523Z",
-      "contentHash": "51648efc3593673d9c00fe76d6cd5292cccf7c5987a81158118390fe08a442db",
-      "competencies": [
-        "java",
-        "python",
-        "ml",
-        "databases",
-        "devops",
-        "security",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Cybersecurity",
-        "Machine Learning",
-        "Microservices",
-        "DevSecOps",
-        "CI/CD Pipelines",
-        "Terraform",
-        "Prometheus",
-        "System Design",
-        "Distributed Systems",
-        "Java",
-        "Python",
-        "SQL",
-        "Feature Engineering",
-        "Technical Leadership & Mentorship"
-      ],
-      "preferredSkills": [
-        "Web Accessibility"
-      ],
-      "facts": {
-        "yearsMin": 6,
-        "degree": "Bachelor’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-walmart-R-2727716",
-      "title": "Staff, Machine Learning Engineer",
-      "level": "Staff",
-      "location": "Bengaluru, India",
-      "workplaceType": "on-site",
-      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-PTPP1/Staff--Machine-Learning-Engineer_R-2727716",
-      "firstSeen": "2026-12-28T06:43:07.523Z",
-      "contentHash": "8fe7f2465a67bd28a786309efecc2973c8b8ca9ae23b5491f4546fc9daacb2bd",
-      "competencies": [
-        "java",
-        "python",
-        "golang",
-        "aws",
-        "kubernetes",
-        "ml",
-        "devops",
-        "security",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Machine Learning",
-        "Generative AI",
-        "Natural Language Processing",
-        "Computer Vision",
-        "System Design",
-        "Prometheus",
-        "CI/CD Pipelines",
-        "Python",
-        "Java",
-        "C++",
-        "Go",
-        "Deep Learning",
-        "PyTorch",
-        "Docker",
-        "Kubernetes"
-      ],
-      "preferredSkills": [
-        "Apache Spark",
-        "Azure",
-        "Cybersecurity",
-        "Web Accessibility"
-      ],
-      "facts": {
-        "yearsMin": 4,
-        "degree": "Bachelor’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
       "id": "wd-walmart-R-2740575-1",
       "title": "(IND) Software Engineer II",
       "level": "Mid-Level",
@@ -1764,7 +381,8 @@
         "yearsMin": 3,
         "degree": "Bachelor’s degree",
         "employment": "Full time"
-      }
+      },
+      "posted": "2026-12-30"
     },
     {
       "id": "wd-walmart-R-2720629-1",
@@ -1815,7 +433,8 @@
         "yearsMin": 3,
         "degree": "Bachelor’s degree",
         "employment": "Full time"
-      }
+      },
+      "posted": "2026-12-30"
     },
     {
       "id": "wd-walmart-R-2740519",
@@ -1891,7 +510,8 @@
         "yearsMin": 10,
         "degree": "Bachelor’s or Master’s degree",
         "employment": "Full time"
-      }
+      },
+      "posted": "2026-12-29"
     },
     {
       "id": "wd-walmart-R-2740503",
@@ -1967,7 +587,512 @@
         "yearsMin": 10,
         "degree": "Bachelor’s or Master’s degree",
         "employment": "Full time"
-      }
+      },
+      "posted": "2026-12-29"
+    },
+    {
+      "id": "wd-walmart-R-2740501",
+      "title": "STAFF, SOFTWARE ENGINEER",
+      "level": "Staff",
+      "location": "Bengaluru, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-PTPP1/STAFF--SOFTWARE-ENGINEER_R-2740501",
+      "firstSeen": "2026-12-28T06:43:07.523Z",
+      "contentHash": "d32ca08f8dbb80a3c29d49f97367361b9c97d7824d8c6d1a473fa3fe8f1be253",
+      "competencies": [
+        "java",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "ETL Pipelines",
+        "Continuous Documentation",
+        "Prometheus",
+        "Distributed Tracing",
+        "Grafana",
+        "Security Compliance",
+        "REST APIs",
+        "Site Reliability Engineering",
+        "Cloud Architecture",
+        "High Availability & Fault Tolerance",
+        "Java",
+        "Distributed Systems",
+        "Memory Profiling & Optimization",
+        "Spring Boot",
+        "Kafka"
+      ],
+      "preferredSkills": [
+        "Generative AI",
+        "Machine Learning",
+        "Cybersecurity"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      },
+      "posted": "2026-12-29"
+    },
+    {
+      "id": "wd-walmart-R-2734010-1",
+      "title": "SENIOR, SOFTWARE ENGINEER",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-Building-11/SENIOR--SOFTWARE-ENGINEER_R-2734010-1",
+      "firstSeen": "2026-12-27T05:50:24.234Z",
+      "contentHash": "e62df9efac4c69f0ce58ea977d24e01ad63b272306a5cb7108756ba231ceab18",
+      "competencies": [
+        "java",
+        "react",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "devops",
+        "security",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "CI/CD Pipelines",
+        "Java",
+        "Spring Boot",
+        "Distributed Systems",
+        "React",
+        "JavaScript",
+        "System Design",
+        "Prometheus",
+        "Object-Oriented Design",
+        "Microservices",
+        "Data Structures",
+        "Algorithms",
+        "HTML5",
+        "CSS3",
+        "Kafka"
+      ],
+      "preferredSkills": [
+        "Azure",
+        "AWS",
+        "GCP",
+        "Docker",
+        "Kubernetes",
+        "Distributed Tracing",
+        "Cybersecurity",
+        "Web Accessibility"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      },
+      "posted": "2026-12-25"
+    },
+    {
+      "id": "wd-walmart-R-2736153",
+      "title": "(IND) SENIOR, SOFTWARE ENGINEER",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-Building-10/XMLNAME--IND--SENIOR--SOFTWARE-ENGINEER_R-2736153",
+      "firstSeen": "2026-12-27T05:50:24.234Z",
+      "contentHash": "e09a7d08602402a409ed58d1c27affa8aaa1a223d8784dae33a260a8f2c9f68e",
+      "competencies": [
+        "python",
+        "react",
+        "typescript",
+        "kubernetes",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Prometheus",
+        "Distributed Systems",
+        "Python",
+        "REST APIs",
+        "TypeScript",
+        "React",
+        "Natural Language Processing",
+        "Docker",
+        "CI/CD Pipelines",
+        "Cybersecurity"
+      ],
+      "preferredSkills": [
+        "Web Accessibility"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      },
+      "posted": "2026-12-25"
+    },
+    {
+      "id": "wd-walmart-R-2733590",
+      "title": "(IND) STAFF, SOFTWARE ENGINEER",
+      "level": "Staff",
+      "location": "Chennai, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-TN-CHENNAI-Home-Office-Capita-Land/XMLNAME--IND--STAFF--SOFTWARE-ENGINEER_R-2733590",
+      "firstSeen": "2026-12-27T05:50:24.234Z",
+      "contentHash": "8be00fa03d184c9b6b9611090c1b0f0f9402230617d45659552ecff875f4c098",
+      "competencies": [
+        "java",
+        "nodejs",
+        "react",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Continuous Documentation",
+        "Feature Engineering",
+        "Data Modeling",
+        "SQL",
+        "Natural Language Processing",
+        "Java",
+        "Microservices",
+        "Kafka",
+        "Distributed Systems",
+        "Enterprise Integration Patterns",
+        "Message Queuing Patterns",
+        "gRPC",
+        "REST APIs",
+        "Contract Testing",
+        "Design Systems"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      },
+      "posted": "2026-12-25"
+    },
+    {
+      "id": "wd-walmart-R-2656780",
+      "title": "Staff, Software Engineer",
+      "level": "Staff",
+      "location": "Bengaluru, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-Building-11/Staff--Software-Engineer_R-2656780",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "91a8178e5498430685ba1affab9d7d753e8c6f2d86ab478f34575a6f12ca613d",
+      "competencies": [
+        "java",
+        "python",
+        "aws",
+        "kubernetes",
+        "ml",
+        "devops",
+        "security",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Distributed Systems",
+        "Microservices",
+        "CI/CD Pipelines",
+        "Prometheus",
+        "Grafana",
+        "Spring Boot",
+        "REST APIs",
+        "Ansible",
+        "Java",
+        "Python",
+        "Docker",
+        "Kubernetes",
+        "Azure",
+        "GCP"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      },
+      "posted": "2026-12-23"
+    },
+    {
+      "id": "wd-walmart-R-2632794-1",
+      "title": "(IND) STAFF, SOFTWARE ENGINEER",
+      "level": "Staff",
+      "location": "Chennai, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-TN-CHENNAI-Home-Office-Capita-Land/XMLNAME--IND--STAFF--SOFTWARE-ENGINEER_R-2632794-1",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "c828cf94fbec009b2319b1c361c0bf3a82461121dc762a14db6ab04b8e2f82a3",
+      "competencies": [
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Prometheus",
+        "Cybersecurity",
+        "Cross-Functional Collaboration"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      },
+      "posted": "2026-12-23"
+    },
+    {
+      "id": "wd-walmart-R-2728259",
+      "title": "STAFF, SOFTWARE ENGINEER",
+      "level": "Staff",
+      "location": "Chennai, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-TN-CHENNAI-Home-Office-Capita-Land/STAFF--SOFTWARE-ENGINEER_R-2728259",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "a72d575e49e5ae296662ca393bd91cdd6037cd7c07b620588637e4dd776a7901",
+      "competencies": [
+        "java",
+        "python",
+        "aws",
+        "kubernetes",
+        "ml",
+        "devops",
+        "security",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Design Systems",
+        "Machine Learning",
+        "Generative AI",
+        "Prometheus",
+        "Java",
+        "Python",
+        "Natural Language Processing",
+        "MLOps",
+        "Kubernetes",
+        "Kafka",
+        "Azure",
+        "GCP",
+        "Cybersecurity"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      },
+      "posted": "2026-12-22"
+    },
+    {
+      "id": "wd-walmart-R-2728248",
+      "title": "STAFF, SOFTWARE ENGINEER",
+      "level": "Staff",
+      "location": "Chennai, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-TN-CHENNAI-Home-Office-Capita-Land/STAFF--SOFTWARE-ENGINEER_R-2728248",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "b2ea1b045f17733700bc4f47764bddf46e4b457b2588ca210553ac6069d3f33a",
+      "competencies": [
+        "java",
+        "aws",
+        "databases",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Unit Testing",
+        "Java",
+        "Spring Boot",
+        "SQL",
+        "Kafka",
+        "Azure",
+        "Cybersecurity",
+        "Jira & Agile",
+        "Technical Leadership & Mentorship",
+        "Root Cause Analysis & Debugging"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      },
+      "posted": "2026-12-22"
+    },
+    {
+      "id": "wd-walmart-R-2739391",
+      "title": "DISTINGUISHED, SOFTWARE ENGINEER",
+      "level": "Principal",
+      "location": "Bengaluru, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-Building-10/DISTINGUISHED--SOFTWARE-ENGINEER_R-2739391",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "0c1dfa2011f98ab5eec55753e5052dcad7cd5a440d7ad43a1761ca648d836336",
+      "competencies": [
+        "python",
+        "golang",
+        "ml",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Networking Protocols",
+        "Prometheus",
+        "State Management",
+        "Natural Language Processing",
+        "Python",
+        "Go",
+        "Root Cause Analysis & Debugging",
+        "Technical Leadership & Mentorship"
+      ],
+      "preferredSkills": [
+        "Generative AI",
+        "Ansible",
+        "Grafana",
+        "Cybersecurity",
+        "Web Accessibility"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      },
+      "posted": "2026-12-19"
+    },
+    {
+      "id": "wd-walmart-R-2731229-1",
+      "title": "(IND) SENIOR, DATA SCIENTIST",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-PTPP1/XMLNAME--IND--SENIOR--DATA-SCIENTIST_R-2731229-1",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "84c1ff3ba1a0d0bbfd503c48335bfc65ba5453d6bf952fdf069e5ffb29f799b7",
+      "competencies": [
+        "python",
+        "aws",
+        "ml",
+        "security",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Algorithms",
+        "Python",
+        "Apache Spark",
+        "Scikit-Learn",
+        "PyTorch",
+        "TensorFlow",
+        "Object-Oriented Design",
+        "GCP",
+        "Azure",
+        "System Design",
+        "Cybersecurity",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 9,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      },
+      "posted": "2026-12-19"
+    },
+    {
+      "id": "wd-walmart-R-2740674-1",
+      "title": "GROUP DIRECTOR, SOFTWARE ENGINEERING",
+      "level": "Director / Leadership",
+      "location": "Bengaluru, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-Building-10/GROUP-DIRECTOR--SOFTWARE-ENGINEERING_R-2740674-1",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "contentHash": "925a160920241e1161339900e61dd3200aef7f097b886436b71f75b621345002",
+      "competencies": [
+        "ml",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Code Review & Quality Standards",
+        "System Design",
+        "Machine Learning",
+        "MLOps",
+        "Distributed Systems",
+        "Feature Engineering",
+        "Natural Language Processing",
+        "Microservices"
+      ],
+      "preferredSkills": [
+        "Cybersecurity",
+        "Web Accessibility"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      },
+      "posted": "2026-12-19"
+    },
+    {
+      "id": "wd-walmart-R-2701334-1",
+      "title": "Staff, Software Engineer",
+      "level": "Staff",
+      "location": "Bengaluru, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-Building-11/Staff--Software-Engineer_R-2701334-1",
+      "firstSeen": "2026-12-24T06:10:43.788Z",
+      "contentHash": "407a70321c6e4b7ac867a2171671c1f0d57883c8e5ca130f39d69ec0e4411a35",
+      "competencies": [
+        "java",
+        "python",
+        "aws",
+        "kubernetes",
+        "ml",
+        "devops",
+        "security",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Distributed Systems",
+        "Microservices",
+        "CI/CD Pipelines",
+        "Prometheus",
+        "Grafana",
+        "Spring Boot",
+        "REST APIs",
+        "Ansible",
+        "Java",
+        "Python",
+        "Docker",
+        "Kubernetes",
+        "Azure",
+        "GCP"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      },
+      "posted": "2026-12-18"
     },
     {
       "id": "wd-walmart-R-2701336",
@@ -2027,7 +1152,115 @@
         "yearsMin": 4,
         "degree": "Bachelor’s degree",
         "employment": "Full time"
-      }
+      },
+      "posted": "2026-12-18"
+    },
+    {
+      "id": "wd-walmart-R-2700258",
+      "title": "STAFF, SOFTWARE ENGINEER",
+      "level": "Staff",
+      "location": "Bengaluru, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-PTPP2/STAFF--SOFTWARE-ENGINEER_R-2700258",
+      "firstSeen": "2026-12-27T05:50:24.234Z",
+      "contentHash": "80196b3c5bf40ddccc9d8555950827122001eeea4382c372da74b792b947b17d",
+      "competencies": [
+        "java",
+        "aws",
+        "kubernetes",
+        "ml",
+        "devops",
+        "security",
+        "kotlin",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Continuous Documentation",
+        "System Design",
+        "Java",
+        "Kotlin",
+        "Microservices",
+        "Kafka",
+        "Message Queuing Patterns",
+        "gRPC",
+        "Contract Testing",
+        "Feature Engineering",
+        "CI/CD Pipelines",
+        "Continuous Delivery",
+        "Prometheus",
+        "Distributed Tracing",
+        "Grafana"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      },
+      "posted": "2026-12-18"
+    },
+    {
+      "id": "wd-walmart-R-2728016-1",
+      "title": "Director, Data Science",
+      "level": "Director / Leadership",
+      "location": "Bengaluru, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-Building-10/Director--Data-Science_R-2728016-1",
+      "firstSeen": "2026-12-27T05:50:24.234Z",
+      "contentHash": "1fce7930628729eaf43976c13f2205aa175ef9f88b147b1c92e832b02c3c2b14",
+      "competencies": [
+        "python",
+        "ml",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Feature Engineering",
+        "Generative AI",
+        "ETL Pipelines",
+        "Machine Learning",
+        "Deep Learning",
+        "Python",
+        "PyTorch",
+        "Cross-Functional Collaboration",
+        "Computer Science Fundamentals"
+      ],
+      "preferredSkills": [
+        "Cybersecurity"
+      ],
+      "facts": {
+        "yearsMin": 15,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      },
+      "posted": "2026-12-17"
+    },
+    {
+      "id": "wd-walmart-R-2732490-1",
+      "title": "(IND) DISTINGUISHED, DATA SCIENTIST",
+      "level": "Principal",
+      "location": "Bengaluru, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-Building-10/XMLNAME--IND--DISTINGUISHED--DATA-SCIENTIST_R-2732490-1",
+      "firstSeen": "2026-12-27T05:50:24.234Z",
+      "contentHash": "8973761486d949df9067364ff1b6cd28bdaca1e078c22e8c4fc12bc4d3780845",
+      "competencies": [
+        "ml",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Generative AI",
+        "Computer Vision",
+        "Machine Learning",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      },
+      "posted": "2026-12-17"
     },
     {
       "id": "wd-walmart-R-2707450",
@@ -2080,7 +1313,8 @@
         "yearsMin": 10,
         "degree": "Bachelor’s or Master’s degree",
         "employment": "Full time"
-      }
+      },
+      "posted": "2026-12-17"
     },
     {
       "id": "wd-walmart-R-2707466",
@@ -2133,7 +1367,182 @@
         "yearsMin": 10,
         "degree": "Bachelor’s or Master’s degree",
         "employment": "Full time"
-      }
+      },
+      "posted": "2026-12-17"
+    },
+    {
+      "id": "wd-walmart-R-2725920-1",
+      "title": "SENIOR MANAGER, SOFTWARE ENGINEERING",
+      "level": "Engineering Manager",
+      "location": "Bengaluru, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-PTPP1/SENIOR-MANAGER--SOFTWARE-ENGINEERING_R-2725920-1",
+      "firstSeen": "2026-12-28T06:43:07.523Z",
+      "contentHash": "4d977305d0c726b1731a224b0519bb0883b8edfd03a996bc77563ac29521f47a",
+      "competencies": [
+        "java",
+        "kubernetes",
+        "ml",
+        "devops",
+        "security",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Distributed Systems",
+        "System Design",
+        "Prometheus",
+        "Grafana",
+        "High Availability & Fault Tolerance",
+        "Generative AI",
+        "Technical Leadership & Mentorship",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Java",
+        "Spring Boot",
+        "Kafka",
+        "Kubernetes",
+        "Cybersecurity",
+        "Web Accessibility"
+      ],
+      "facts": {
+        "yearsMin": 12,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      },
+      "posted": "2026-12-16"
+    },
+    {
+      "id": "wd-walmart-R-2713985",
+      "title": "STAFF, SOFTWARE ENGINEER",
+      "level": "Staff",
+      "location": "Bengaluru, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-PTPP1/STAFF--SOFTWARE-ENGINEER_R-2713985",
+      "firstSeen": "2026-12-28T06:43:07.523Z",
+      "contentHash": "855f26b5c76a12fef76d4215530a9884edf5a80217c8a132e96a4ad149aa1759",
+      "competencies": [
+        "java",
+        "react",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "React",
+        "Distributed Systems",
+        "Continuous Documentation",
+        "Feature Engineering",
+        "Data Modeling",
+        "SQL",
+        "Microservices",
+        "Natural Language Processing",
+        "Kafka",
+        "Enterprise Integration Patterns",
+        "Message Queuing Patterns",
+        "CI/CD Pipelines",
+        "Security Compliance",
+        "Prometheus"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      },
+      "posted": "2026-12-16"
+    },
+    {
+      "id": "wd-walmart-R-2646910",
+      "title": "(IND) STAFF, SOFTWARE ENGINEER",
+      "level": "Staff",
+      "location": "Bengaluru, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-PW-II/XMLNAME--IND--STAFF--SOFTWARE-ENGINEER_R-2646910",
+      "firstSeen": "2026-12-28T06:43:07.523Z",
+      "contentHash": "136f015e4ed9d27cbb17ed22a1936a5ffaf244a405568d56290fe0161d8aaa1d",
+      "competencies": [
+        "java",
+        "python",
+        "ml",
+        "security",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "GraphQL",
+        "REST APIs",
+        "Kafka",
+        "Distributed Systems",
+        "Machine Learning",
+        "Big Data Technologies",
+        "Java",
+        "Python",
+        "Linux",
+        "Cybersecurity",
+        "Technical Leadership & Mentorship"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      },
+      "posted": "2026-12-15"
+    },
+    {
+      "id": "wd-walmart-R-2698759",
+      "title": "SENIOR MANAGER, SOFTWARE ENGINEERING",
+      "level": "Engineering Manager",
+      "location": "Bengaluru, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-PTPP2/SENIOR-MANAGER--SOFTWARE-ENGINEERING_R-2698759",
+      "firstSeen": "2026-12-28T06:43:07.523Z",
+      "contentHash": "1889d0cda02b05f8018e6b853bcd21ea601a08152bd5bbfbc274772520df08ab",
+      "competencies": [
+        "java",
+        "react",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Unit Testing",
+        "Cloud Architecture",
+        "Java",
+        "Spring Boot",
+        "GraphQL",
+        "Kubernetes",
+        "Docker",
+        "Microservices",
+        "Azure",
+        "Kafka",
+        "SQL Server",
+        "MongoDB",
+        "Jenkins",
+        "Git",
+        "React"
+      ],
+      "preferredSkills": [
+        "Web Accessibility"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      },
+      "posted": "2026-12-14"
     },
     {
       "id": "wd-walmart-R-2711112",
@@ -2170,7 +1579,8 @@
         "yearsMin": 3,
         "degree": "Bachelor’s degree",
         "employment": "Full time"
-      }
+      },
+      "posted": "2026-12-12"
     },
     {
       "id": "wd-walmart-R-2711187",
@@ -2206,22 +1616,24 @@
         "yearsMin": 4,
         "degree": "Bachelor’s degree",
         "employment": "Full time"
-      }
+      },
+      "posted": "2026-12-12"
     },
     {
-      "id": "wd-walmart-R-2692575",
-      "title": "SOFTWARE ENGINEER III",
-      "level": "Senior",
+      "id": "wd-walmart-R-2698634",
+      "title": "STAFF, SOFTWARE ENGINEER",
+      "level": "Staff",
       "location": "Bengaluru, India",
       "workplaceType": "on-site",
-      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-Building-11/SOFTWARE-ENGINEER-III_R-2692575",
-      "firstSeen": "2026-12-30T06:35:16.719Z",
-      "contentHash": "478a3737e3c23816f8b3a428b4ab027d974946dd45bccccd6745a4d1fa6a89d5",
+      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-PTPP2/STAFF--SOFTWARE-ENGINEER_R-2698634",
+      "firstSeen": "2026-12-28T06:43:07.523Z",
+      "contentHash": "12eefbbcfc8b6457658c00392b7453ae345316e9900f2815966fa1e56ef52aa8",
       "competencies": [
         "java",
-        "python",
         "react",
         "aws",
+        "kubernetes",
+        "ml",
         "databases",
         "devops",
         "security",
@@ -2229,39 +1641,109 @@
         "systemdesign"
       ],
       "requiredSkills": [
-        "Serverless",
-        "ETL Pipelines",
-        "Distributed Systems",
+        "Microservices",
         "Java",
-        "Python",
-        "React",
-        "Cloud Architecture",
-        "SQL Server",
-        "Cassandra",
+        "Spring Boot",
         "Kafka",
+        "Machine Learning",
+        "Prometheus",
         "CI/CD Pipelines",
-        "Cybersecurity"
-      ],
-      "preferredSkills": [
-        "Web Accessibility"
-      ],
-      "named": [
-        "Python",
-        "Java",
-        "React",
-        "SQL Server",
         "Cassandra",
-        "Kafka",
-        "ETL / data pipelines",
-        "CI/CD",
-        "Distributed systems",
-        "Test automation"
+        "MongoDB",
+        "Data Modeling",
+        "Enterprise Integration Patterns",
+        "Apache Spark",
+        "React Native",
+        "Distributed Systems",
+        "Kubernetes"
       ],
       "facts": {
-        "yearsMin": 2,
+        "yearsMin": 10,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      },
+      "posted": "2026-12-12"
+    },
+    {
+      "id": "wd-walmart-R-2725702",
+      "title": "PRINCIPAL, DATA SCIENTIST",
+      "level": "Principal",
+      "location": "Bengaluru, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-PTPP1/PRINCIPAL--DATA-SCIENTIST_R-2725702",
+      "firstSeen": "2026-12-28T06:43:07.523Z",
+      "contentHash": "d59ef245cbab6d95dc5792c9bffa4889848cccfe64d500db9ee8cbc1d8c493d0",
+      "competencies": [
+        "python",
+        "ml",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Deep Learning",
+        "Python",
+        "PyTorch",
+        "Cybersecurity",
+        "Computer Science Fundamentals"
+      ],
+      "facts": {
+        "yearsMin": 10,
         "degree": "Bachelor’s or Master’s degree",
         "employment": "Full time"
-      }
+      },
+      "posted": "2026-12-12"
+    },
+    {
+      "id": "wd-walmart-R-2727716",
+      "title": "Staff, Machine Learning Engineer",
+      "level": "Staff",
+      "location": "Bengaluru, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-PTPP1/Staff--Machine-Learning-Engineer_R-2727716",
+      "firstSeen": "2026-12-28T06:43:07.523Z",
+      "contentHash": "8fe7f2465a67bd28a786309efecc2973c8b8ca9ae23b5491f4546fc9daacb2bd",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "aws",
+        "kubernetes",
+        "ml",
+        "devops",
+        "security",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Generative AI",
+        "Natural Language Processing",
+        "Computer Vision",
+        "System Design",
+        "Prometheus",
+        "CI/CD Pipelines",
+        "Python",
+        "Java",
+        "C++",
+        "Go",
+        "Deep Learning",
+        "PyTorch",
+        "Docker",
+        "Kubernetes"
+      ],
+      "preferredSkills": [
+        "Apache Spark",
+        "Azure",
+        "Cybersecurity",
+        "Web Accessibility"
+      ],
+      "facts": {
+        "yearsMin": 4,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      },
+      "posted": "2026-12-12"
     },
     {
       "id": "wd-walmart-R-2727691",
@@ -2309,7 +1791,8 @@
         "yearsMin": 3,
         "degree": "Bachelor’s or Master’s degree",
         "employment": "Full time"
-      }
+      },
+      "posted": "2026-12-11"
     },
     {
       "id": "wd-walmart-R-2707438",
@@ -2367,7 +1850,712 @@
         "yearsMax": 14,
         "degree": "Bachelor’s degree",
         "employment": "Full time"
+      },
+      "posted": "2026-12-11"
+    },
+    {
+      "id": "wd-walmart-R-2716701-1",
+      "title": "Staff, Software Engineer",
+      "level": "Staff",
+      "location": "Chennai, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-TN-CHENNAI-Home-Office-Capita-Land/Staff--Software-Engineer_R-2716701-1",
+      "firstSeen": "2026-12-31T06:28:00.079Z",
+      "posted": "2026-12-30",
+      "contentHash": "c65b2101138500edffb22b85a5671434b29c545699f0e36cc425b9b38a217d1d",
+      "competencies": [
+        "java",
+        "typescript",
+        "kubernetes",
+        "devops",
+        "security",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Distributed Systems",
+        "Java",
+        "Message Queuing Patterns",
+        "System Design",
+        "High Availability & Fault Tolerance",
+        "Spring Boot",
+        "Object-Oriented Design",
+        "Data Structures",
+        "Algorithms",
+        "Microservices",
+        "Kafka",
+        "Data Modeling",
+        "ETL Pipelines",
+        "Kubernetes",
+        "CI/CD Pipelines"
+      ],
+      "preferredSkills": [
+        "Enterprise Integration Patterns",
+        "Real-Time Analytics",
+        "TypeScript",
+        "Cybersecurity"
+      ],
+      "named": [
+        "Java",
+        "TypeScript",
+        "React",
+        "Spring Boot",
+        "Kafka",
+        "BigQuery",
+        "Kubernetes",
+        "CI/CD",
+        "Microservices",
+        "Distributed systems",
+        "Data structures and algorithms",
+        "Object-oriented programming",
+        "Test automation"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
       }
+    },
+    {
+      "id": "wd-walmart-R-2669661",
+      "title": "DISTINGUISHED, SOFTWARE ENGINEER",
+      "level": "Principal",
+      "location": "Bengaluru, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-Building-11/DISTINGUISHED--SOFTWARE-ENGINEER_R-2669661",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-16",
+      "contentHash": "74b4d4b948129e85293145278daf35442f22eed43251824e234e6814fe94d81d",
+      "competencies": [
+        "java",
+        "golang",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Prometheus",
+        "Distributed Systems",
+        "Distributed Tracing",
+        "High Availability & Fault Tolerance",
+        "System Design",
+        "Java",
+        "Go",
+        "Grafana",
+        "Cybersecurity"
+      ],
+      "preferredSkills": [
+        "Web Accessibility"
+      ],
+      "named": [
+        "Java",
+        "Go",
+        "Rust",
+        "Prometheus",
+        "Grafana",
+        "Distributed systems"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-walmart-R-2679386",
+      "title": "STAFF, SOFTWARE ENGINEER",
+      "level": "Staff",
+      "location": "Bengaluru, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-Building-11/STAFF--SOFTWARE-ENGINEER_R-2679386",
+      "firstSeen": "2026-12-31T06:28:00.079Z",
+      "posted": "2026-12-30",
+      "contentHash": "f08949c9c982f14c15000d9c499026e9cb8576d1ad6501b8f9df39a36285d799",
+      "competencies": [
+        "java",
+        "golang",
+        "aws",
+        "kubernetes",
+        "databases",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Java",
+        "Kubernetes",
+        "Azure",
+        "OAuth2 & JWT",
+        "gRPC",
+        "Go",
+        "Rust",
+        "Distributed Systems",
+        "System Design",
+        "Object-Oriented Design",
+        "Microservices",
+        "REST APIs",
+        "PostgreSQL",
+        "Cybersecurity",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Java",
+        "Go",
+        "Rust",
+        "SQL",
+        "PostgreSQL",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Git",
+        "gRPC",
+        "Microservices",
+        "Distributed systems"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-walmart-R-2663441-1",
+      "title": "Senior, Software Engineer",
+      "level": "Senior",
+      "location": "Chennai, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-TN-CHENNAI-Home-Office-Capita-Land/Senior--Software-Engineer_R-2663441-1",
+      "firstSeen": "2026-12-28T06:43:07.523Z",
+      "posted": "2026-12-15",
+      "contentHash": "4c4d208dc6aa44edb4cdc1d63ab1207dae8ca21590c964955614c6fc160bf818",
+      "competencies": [
+        "java",
+        "python",
+        "golang",
+        "kubernetes",
+        "ml",
+        "devops",
+        "security",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "ETL Pipelines",
+        "Java",
+        "Python",
+        "Kubernetes",
+        "System Design",
+        "Generative AI",
+        "Distributed Tracing",
+        "Microservices",
+        "Machine Learning",
+        "Go",
+        "C++",
+        "Site Reliability Engineering",
+        "Distributed Systems",
+        "REST APIs",
+        "CI/CD Pipelines"
+      ],
+      "preferredSkills": [
+        "Web Accessibility"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "C++",
+        "Go",
+        "Scala",
+        "Kafka",
+        "Spark",
+        "Hadoop",
+        "ETL / data pipelines",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Kubernetes",
+        "CI/CD",
+        "Microservices",
+        "Distributed systems",
+        "System design"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-walmart-R-2676662-1",
+      "title": "Distinguished, Software Engineer",
+      "level": "Principal",
+      "location": "Bengaluru, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-PTPP1/Distinguished--Software-Engineer_R-2676662-1",
+      "firstSeen": "2026-12-28T06:43:07.523Z",
+      "posted": "2026-12-11",
+      "contentHash": "51648efc3593673d9c00fe76d6cd5292cccf7c5987a81158118390fe08a442db",
+      "competencies": [
+        "java",
+        "python",
+        "ml",
+        "databases",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Cybersecurity",
+        "Machine Learning",
+        "Microservices",
+        "DevSecOps",
+        "CI/CD Pipelines",
+        "System Design",
+        "Distributed Systems",
+        "Java",
+        "Python",
+        "SQL",
+        "Technical Leadership & Mentorship"
+      ],
+      "preferredSkills": [
+        "Web Accessibility"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Scala",
+        "SQL",
+        "Machine learning",
+        "CI/CD",
+        "Microservices",
+        "Distributed systems"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-walmart-R-2720617",
+      "title": "Staff, Software engineer",
+      "level": "Staff",
+      "location": "Bengaluru, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-PTPP1/Staff--Software-engineer_R-2720617",
+      "firstSeen": "2026-12-31T06:28:00.079Z",
+      "posted": "2026-12-09",
+      "contentHash": "770327996d3bae04462ce9bc67b4649435194f71cd9e4d15cafb6ed9937b0dc4",
+      "competencies": [
+        "java",
+        "nodejs",
+        "react",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "ETL Pipelines",
+        "System Design",
+        "Java",
+        "Data Structures",
+        "Algorithms",
+        "Object-Oriented Design",
+        "Web Accessibility",
+        "Distributed Systems",
+        "Microservices",
+        "JavaScript",
+        "TypeScript",
+        "React",
+        "Node.js",
+        "High Availability & Fault Tolerance",
+        "Kafka"
+      ],
+      "named": [
+        "Java",
+        "JavaScript",
+        "TypeScript",
+        "SQL",
+        "React",
+        "Node.js",
+        "Spring Boot",
+        "PostgreSQL",
+        "MySQL",
+        "MongoDB",
+        "Cassandra",
+        "Elasticsearch",
+        "Kafka",
+        "Airflow",
+        "ETL / data pipelines",
+        "Machine learning",
+        "Statistics",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "Jenkins",
+        "CI/CD",
+        "REST APIs",
+        "GraphQL",
+        "Microservices",
+        "Distributed systems",
+        "System design",
+        "Data structures and algorithms",
+        "Object-oriented programming",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-walmart-R-2725907",
+      "title": "SENIOR MANAGER, SOFTWARE ENGINEERING",
+      "level": "Engineering Manager",
+      "location": "Bengaluru, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-PTPP1/SENIOR-MANAGER--SOFTWARE-ENGINEERING_R-2725907",
+      "firstSeen": "2026-12-31T06:28:00.079Z",
+      "posted": "2026-12-09",
+      "contentHash": "d73a5718415d5ff6efb4fc47261a4ee94aa2264033dac565f31e3bbf2df6e81b",
+      "competencies": [
+        "java",
+        "nodejs",
+        "aws",
+        "ml",
+        "devops",
+        "security",
+        "swift",
+        "kotlin",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Android Development",
+        "iOS Development",
+        "Java",
+        "Azure",
+        "Node.js",
+        "Distributed Systems",
+        "Data Structures",
+        "Algorithms",
+        "Object-Oriented Design",
+        "Microservices",
+        "CI/CD Pipelines",
+        "Machine Learning",
+        "Generative AI",
+        "Cybersecurity",
+        "Jira & Agile"
+      ],
+      "preferredSkills": [
+        "Web Accessibility"
+      ],
+      "named": [
+        "Java",
+        "Node.js",
+        "Android",
+        "iOS",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Azure",
+        "CI/CD",
+        "REST APIs",
+        "Microservices",
+        "Distributed systems",
+        "Data structures and algorithms",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 12,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-walmart-R-2721784",
+      "title": "Senior Manager, Data Science — Compass (Payments Intelligence)",
+      "level": "Engineering Manager",
+      "location": "Bengaluru, Chennai, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-TN-CHENNAI-Home-Office-Capita-Land/Senior-Manager--Data-Science---Compass--Payments-Intelligence-_R-2721784",
+      "firstSeen": "2026-12-31T06:28:00.079Z",
+      "posted": "2026-12-08",
+      "contentHash": "f968253edb79a3f17907be289583d522f3e950480678cbe686701d8edbdf0483",
+      "competencies": [
+        "python",
+        "aws",
+        "ml",
+        "databases",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Statistical Analysis & A/B Testing",
+        "MLOps",
+        "Feature Engineering",
+        "System Design",
+        "Site Reliability Engineering",
+        "CI/CD Pipelines",
+        "Deep Learning",
+        "SQL",
+        "Python",
+        "Apache Spark",
+        "GCP",
+        "TensorFlow",
+        "PyTorch",
+        "Scikit-Learn"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Spark",
+        "BigQuery",
+        "Machine learning",
+        "Deep learning",
+        "Generative AI / LLMs",
+        "PyTorch",
+        "TensorFlow",
+        "Statistics",
+        "Google Cloud",
+        "CI/CD"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-walmart-R-2724901-1",
+      "title": "STAFF, SOFTWARE ENGINEER",
+      "level": "Staff",
+      "location": "Bengaluru, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-PTPP1/STAFF--SOFTWARE-ENGINEER_R-2724901-1",
+      "firstSeen": "2026-12-31T06:28:00.079Z",
+      "posted": "2026-12-08",
+      "contentHash": "901c27ef74b31829e7a52cec5a524cc83bdc47b3b03f2ee239d09e37263527cd",
+      "competencies": [
+        "java",
+        "nodejs",
+        "react",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Next.js",
+        "Distributed Systems",
+        "Java",
+        "Spring Boot",
+        "Node.js",
+        "Server-Side Rendering",
+        "REST APIs",
+        "Data Modeling",
+        "TypeScript",
+        "GraphQL",
+        "Kafka",
+        "SQL",
+        "Web Performance Optimization",
+        "CI/CD Pipelines",
+        "Web Security & OWASP"
+      ],
+      "named": [
+        "Java",
+        "TypeScript",
+        "SQL",
+        "React",
+        "Next.js",
+        "Node.js",
+        "Spring Boot",
+        "Kafka",
+        "Generative AI / LLMs",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "CI/CD",
+        "Splunk",
+        "REST APIs",
+        "GraphQL",
+        "Microservices",
+        "Distributed systems",
+        "Data structures and algorithms",
+        "Security testing",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-walmart-R-2724909",
+      "title": "STAFF, SOFTWARE ENGINEER",
+      "level": "Staff",
+      "location": "Bengaluru, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-PTPP1/STAFF--SOFTWARE-ENGINEER_R-2724909",
+      "firstSeen": "2026-12-31T06:28:00.079Z",
+      "posted": "2026-12-08",
+      "contentHash": "b433854444f8fcede31485e1494d98bba9bc13d2427ba1ea8bdfa7697633c955",
+      "competencies": [
+        "java",
+        "aws",
+        "kubernetes",
+        "databases",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Distributed Systems",
+        "Spring Boot",
+        "Java",
+        "Azure",
+        "SQL",
+        "Cassandra",
+        "CI/CD Pipelines",
+        "Data Structures",
+        "Algorithms",
+        "Object-Oriented Design",
+        "Microservices",
+        "Cloud Architecture",
+        "REST APIs",
+        "Kafka",
+        "RabbitMQ"
+      ],
+      "named": [
+        "Java",
+        "SQL",
+        "Spring Boot",
+        "Cassandra",
+        "Kafka",
+        "Generative AI / LLMs",
+        "Azure",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "CI/CD",
+        "Splunk",
+        "REST APIs",
+        "Microservices",
+        "Distributed systems",
+        "Data structures and algorithms",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-walmart-R-2697734",
+      "title": "STAFF, DATA SCIENTIST",
+      "level": "Staff",
+      "location": "Bengaluru, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-PTPP1/STAFF--DATA-SCIENTIST_R-2697734",
+      "firstSeen": "2026-12-31T06:28:00.079Z",
+      "posted": "2026-12-08",
+      "contentHash": "46bf799c8ff77abf5d0d77c4ab4d53f59cb41e964679717f98a01a7fc7560b2c",
+      "competencies": [
+        "ml",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Generative AI",
+        "Machine Learning",
+        "Deep Learning",
+        "Computer Vision",
+        "Natural Language Processing",
+        "System Design"
+      ],
+      "preferredSkills": [
+        "Cybersecurity"
+      ],
+      "named": [
+        "Machine learning",
+        "Deep learning",
+        "Generative AI / LLMs",
+        "NLP",
+        "Computer vision",
+        "Statistics"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "degree": "Bachelor’s or Master’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-walmart-R-2680094",
+      "title": "Staff, Software Engineer",
+      "level": "Staff",
+      "location": "Bengaluru, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://walmart.wd504.myworkdayjobs.com/WalmartExternal/job/IN-KA-BANGALORE-Home-Office-Building-11/Staff--Software-Engineer_R-2680094",
+      "firstSeen": "2026-12-27T05:50:24.234Z",
+      "contentHash": "125d081e894c1fa6955d1ca741770fd5feee2c243f229ae34ab3356f9071163e",
+      "competencies": [
+        "java",
+        "python",
+        "nodejs",
+        "react",
+        "typescript",
+        "kubernetes",
+        "ml",
+        "databases",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Prometheus",
+        "Node.js",
+        "Python",
+        "Java",
+        "Spring Boot",
+        "Site Reliability Engineering",
+        "Grafana",
+        "GraphQL",
+        "ETL Pipelines",
+        "Natural Language Processing",
+        "Generative AI",
+        "Docker",
+        "Kubernetes",
+        "React",
+        "FastAPI"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      },
+      "lastVerified": "2026-12-30T06:35:16.719Z"
     }
   ]
 }

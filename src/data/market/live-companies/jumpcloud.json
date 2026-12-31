@@ -7,65 +7,12 @@
   "sector": "Identity & Device Management",
   "headquarters": "Louisville, USA",
   "website": "https://jumpcloud.com",
-  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
-  "liveRoleCount": 7,
+  "lastSyncedAt": "2026-12-31T06:28:00.079Z",
+  "liveRoleCount": 4,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
   "roles": [
-    {
-      "id": "lever-5021c758-9273-43f3-ac21-8d1b4fdb57fa",
-      "title": "Chief Architect - India",
-      "level": "Staff",
-      "location": "Bangalore, India - Remote",
-      "workplaceType": "remote",
-      "team": "Software Engineering",
-      "department": "Engineering",
-      "sourceUrl": "https://jobs.lever.co/jumpcloud/5021c758-9273-43f3-ac21-8d1b4fdb57fa",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "posted": "2026-10-27",
-      "contentHash": "be452cc44c08adc093d91e6d7fff5c93d40db95036a6c26d96c5753501a9bed3",
-      "competencies": [
-        "python",
-        "golang",
-        "aws",
-        "kubernetes",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "AWS",
-        "ETL Pipelines"
-      ],
-      "preferredSkills": [
-        "Security Compliance",
-        "Python",
-        "Go",
-        "Cloud Architecture",
-        "GCP",
-        "Azure",
-        "Kubernetes",
-        "Docker"
-      ],
-      "named": [
-        "Python",
-        "Go",
-        "Rust",
-        "ETL / data pipelines",
-        "AWS",
-        "Azure",
-        "Google Cloud",
-        "Kubernetes",
-        "Docker",
-        "IAM",
-        "Agile / Scrum"
-      ],
-      "facts": {
-        "yearsMin": 4,
-        "degree": "Bachelor’s degree",
-        "employment": "Full Time"
-      }
-    },
     {
       "id": "lever-5e232fd2-36cf-4826-9a8f-73203e7554dd",
       "title": "Engineering Manager, Authorization - India",
@@ -173,72 +120,6 @@
       }
     },
     {
-      "id": "lever-0dce2d6a-7e11-40a3-bd2c-a96055f4ee12",
-      "title": "Senior Software Engineer - Privileged Access Management (PAM / IAM)- India",
-      "level": "Senior",
-      "location": "Bangalore, India - Remote",
-      "workplaceType": "remote",
-      "team": "Software Engineering",
-      "department": "Engineering",
-      "sourceUrl": "https://jobs.lever.co/jumpcloud/0dce2d6a-7e11-40a3-bd2c-a96055f4ee12",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "posted": "2026-09-22",
-      "contentHash": "e7c514942b71679d61263b756f5d2ac5785a2ae0142ca098cb9d1f9a4cb732d2",
-      "competencies": [
-        "golang",
-        "typescript",
-        "aws",
-        "kubernetes",
-        "databases",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "AWS",
-        "Microservices",
-        "C#",
-        ".NET",
-        "Go",
-        "TypeScript",
-        "gRPC",
-        "Continuous Delivery",
-        "End-to-End Testing",
-        "System Design",
-        "Linux",
-        "Site Reliability Engineering",
-        "PostgreSQL",
-        "SQL Server",
-        "Docker"
-      ],
-      "named": [
-        "TypeScript",
-        "C#",
-        "Go",
-        "SQL",
-        ".NET",
-        "PostgreSQL",
-        "SQL Server",
-        "AWS",
-        "Kubernetes",
-        "Docker",
-        "CI/CD",
-        "Git",
-        "Linux",
-        "REST APIs",
-        "gRPC",
-        "Microservices",
-        "Playwright / Cypress",
-        "Test automation",
-        "IAM",
-        "Agile / Scrum"
-      ],
-      "facts": {
-        "yearsMin": 8,
-        "degree": "Bachelor’s degree",
-        "employment": "Full Time"
-      }
-    },
-    {
       "id": "lever-0c72f8ee-8074-4d46-ba36-5217fba8cfa6",
       "title": "Senior Software Engineer, Authorization - India",
       "level": "Senior",
@@ -283,62 +164,6 @@
       ],
       "facts": {
         "yearsMin": 8,
-        "degree": "Bachelor’s degree",
-        "employment": "Full Time"
-      }
-    },
-    {
-      "id": "lever-60f9796e-9f63-416e-8c7b-8e16cd2ee3dc",
-      "title": "Staff Data Engineer , India",
-      "level": "Staff",
-      "location": "Bangalore, India - Remote",
-      "workplaceType": "remote",
-      "team": "Data Analytics",
-      "department": "Engineering",
-      "sourceUrl": "https://jobs.lever.co/jumpcloud/60f9796e-9f63-416e-8c7b-8e16cd2ee3dc",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "posted": "2026-09-02",
-      "contentHash": "cb7a7fb063aca59e6427f3826566214cd777ee7b8f540325fc0502b41ef0df77",
-      "competencies": [
-        "python",
-        "ml",
-        "databases",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Data Warehousing",
-        "Data Modeling",
-        "ETL Pipelines",
-        "Machine Learning",
-        "SQL",
-        "Python",
-        "Airflow",
-        "Kafka",
-        "MLOps",
-        "Feature Engineering",
-        "Generative AI"
-      ],
-      "preferredSkills": [
-        "Snowflake",
-        "gRPC",
-        "Data Lake Architecture"
-      ],
-      "named": [
-        "Python",
-        "Go",
-        "SQL",
-        "Kafka",
-        "Airflow",
-        "Snowflake",
-        "ETL / data pipelines",
-        "Machine learning",
-        "Generative AI / LLMs",
-        "Statistics"
-      ],
-      "facts": {
-        "yearsMin": 10,
-        "yearsMax": 12,
         "degree": "Bachelor’s degree",
         "employment": "Full Time"
       }

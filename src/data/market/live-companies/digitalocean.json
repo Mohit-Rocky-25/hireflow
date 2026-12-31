@@ -7,23 +7,23 @@
   "sector": "Cloud Infrastructure",
   "headquarters": "Broomfield, USA",
   "website": "https://www.digitalocean.com",
-  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
+  "lastSyncedAt": "2026-12-31T06:28:00.079Z",
   "liveRoleCount": 12,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
   "roles": [
     {
-      "id": "gh-8325573",
+      "id": "gh-8096333",
       "title": "Cloud Support Engineer",
       "level": "Unspecified",
       "location": "Hyderabad",
       "workplaceType": "unspecified",
       "department": "Customer Support",
-      "sourceUrl": "https://www.digitalocean.com/careers/position/apply/?gh_jid=8325573",
+      "sourceUrl": "https://www.digitalocean.com/careers/position/apply/?gh_jid=8096333",
       "firstSeen": "2026-12-29T14:22:56.984Z",
       "posted": "2026-12-14",
-      "contentHash": "a934604f28f27025c332417a34ce281736ecdcc852d392d2e9a7abe65e33b71f",
+      "contentHash": "a058057529aa3332f820fc29e9730ae17bc28a8eac797e2f9ee230ef4b19fefa",
       "competencies": [
         "systemdesign",
         "dsa"
@@ -45,16 +45,16 @@
       "facts": {}
     },
     {
-      "id": "gh-8096333",
+      "id": "gh-8325573",
       "title": "Cloud Support Engineer",
       "level": "Unspecified",
       "location": "Hyderabad",
       "workplaceType": "unspecified",
       "department": "Customer Support",
-      "sourceUrl": "https://www.digitalocean.com/careers/position/apply/?gh_jid=8096333",
+      "sourceUrl": "https://www.digitalocean.com/careers/position/apply/?gh_jid=8325573",
       "firstSeen": "2026-12-29T14:22:56.984Z",
       "posted": "2026-12-14",
-      "contentHash": "a058057529aa3332f820fc29e9730ae17bc28a8eac797e2f9ee230ef4b19fefa",
+      "contentHash": "a934604f28f27025c332417a34ce281736ecdcc852d392d2e9a7abe65e33b71f",
       "competencies": [
         "systemdesign",
         "dsa"
@@ -443,16 +443,16 @@
       }
     },
     {
-      "id": "gh-7986414",
+      "id": "gh-7986418",
       "title": "Staff Software Engineer, Applied ML",
       "level": "Staff",
-      "location": "Hyderabad",
+      "location": "Bengaluru",
       "workplaceType": "unspecified",
       "department": "Agentic AI",
-      "sourceUrl": "https://www.digitalocean.com/careers/position/apply/?gh_jid=7986414",
+      "sourceUrl": "https://www.digitalocean.com/careers/position/apply/?gh_jid=7986418",
       "firstSeen": "2026-12-29T14:22:56.984Z",
-      "posted": "2026-06-12",
-      "contentHash": "7318666ddbef2689d55d872bb7ab10484a4baca7d483741f59925f8625a7dd29",
+      "posted": "2026-11-25",
+      "contentHash": "569063d9f71cf8df723da1c33d6bf4d42f8e0e15cca80e3c45137a999b48e2ea",
       "competencies": [
         "ml",
         "systemdesign"
@@ -473,16 +473,16 @@
       }
     },
     {
-      "id": "gh-7986418",
+      "id": "gh-7986414",
       "title": "Staff Software Engineer, Applied ML",
       "level": "Staff",
-      "location": "Bengaluru",
+      "location": "Hyderabad",
       "workplaceType": "unspecified",
       "department": "Agentic AI",
-      "sourceUrl": "https://www.digitalocean.com/careers/position/apply/?gh_jid=7986418",
+      "sourceUrl": "https://www.digitalocean.com/careers/position/apply/?gh_jid=7986414",
       "firstSeen": "2026-12-29T14:22:56.984Z",
-      "posted": "2026-11-25",
-      "contentHash": "569063d9f71cf8df723da1c33d6bf4d42f8e0e15cca80e3c45137a999b48e2ea",
+      "posted": "2026-06-12",
+      "contentHash": "7318666ddbef2689d55d872bb7ab10484a4baca7d483741f59925f8625a7dd29",
       "competencies": [
         "ml",
         "systemdesign"

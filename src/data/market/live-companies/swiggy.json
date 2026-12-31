@@ -7,11 +7,96 @@
   "sector": "Food Tech",
   "headquarters": "Bangalore",
   "website": "https://swiggy.com/careers",
-  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
-  "liveRoleCount": 1,
+  "lastSyncedAt": "2026-12-31T06:28:00.079Z",
+  "liveRoleCount": 3,
   "status": "verified",
   "confidence": "high",
   "roles": [
+    {
+      "id": "sr-6000000001676498",
+      "title": "Engineering Manager (Data Platform)",
+      "level": "Engineering Manager",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://jobs.smartrecruiters.com/swiggy/6000000001676498",
+      "firstSeen": "2026-12-31T06:28:00.079Z",
+      "posted": "2026-12-31",
+      "contentHash": "632a1a8405051215f87f22eafbd871bad637653107cb7581c3ebc347f1866118",
+      "competencies": [
+        "aws",
+        "ml",
+        "devops",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Data Warehousing",
+        "Machine Learning",
+        "Kafka",
+        "Snowflake",
+        "AWS",
+        "Apache Spark",
+        "System Design",
+        "CI/CD Pipelines",
+        "Cross-Functional Collaboration"
+      ],
+      "named": [
+        "Kafka",
+        "Spark",
+        "Snowflake",
+        "Databricks",
+        "Machine learning",
+        "AWS",
+        "CI/CD",
+        "System design"
+      ],
+      "facts": {
+        "employment": "Full-time"
+      }
+    },
+    {
+      "id": "sr-6000000001676492",
+      "title": "Software Dev Engineer III",
+      "level": "Senior",
+      "location": "Bengaluru, KA, India",
+      "workplaceType": "hybrid",
+      "sourceUrl": "https://jobs.smartrecruiters.com/swiggy/6000000001676492",
+      "firstSeen": "2026-12-31T06:28:00.079Z",
+      "posted": "2026-12-31",
+      "contentHash": "1b6cac55ebd5d01ec255fc78b320f7b73c7bd90ee52e26e73bdafc9697ff0c52",
+      "competencies": [
+        "python",
+        "aws",
+        "kubernetes",
+        "devops",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Design Systems",
+        "AWS",
+        "Kubernetes",
+        "Site Reliability Engineering",
+        "CI/CD Pipelines",
+        "Distributed Systems",
+        "Python",
+        "Unit Testing",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Python",
+        "AWS",
+        "Kubernetes",
+        "CI/CD",
+        "Distributed systems",
+        "Unit testing"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "employment": "Full-time"
+      }
+    },
     {
       "id": "sr-6000000001665804",
       "title": "Staff Data Scientist",

@@ -7,8 +7,8 @@
   "sector": "Developer Tools",
   "headquarters": "San Francisco (India: Bangalore)",
   "website": "",
-  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
-  "liveRoleCount": 12,
+  "lastSyncedAt": "2026-12-31T06:28:00.079Z",
+  "liveRoleCount": 11,
   "status": "verified",
   "confidence": "high",
   "roles": [
@@ -60,240 +60,6 @@
         "employment": "Full time"
       },
       "posted": "2026-12-17"
-    },
-    {
-      "id": "wd-postman-JR1000159",
-      "title": "Software Engineer",
-      "level": "Unspecified",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://postman.wd108.myworkdayjobs.com/careers/job/Bangalore-India/Software-Engineer_JR1000159",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "3bedd5885ada5e1a13bd6ea31d54fbb56e730a75c4b62a42e5c765319295e489",
-      "competencies": [
-        "nodejs",
-        "react",
-        "typescript",
-        "aws",
-        "kubernetes",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Postman",
-        "JavaScript",
-        "TypeScript",
-        "Node.js",
-        "REST APIs",
-        "Technical Leadership & Mentorship"
-      ],
-      "preferredSkills": [
-        "AWS",
-        "Kubernetes",
-        "React"
-      ],
-      "facts": {
-        "employment": "Full time"
-      },
-      "posted": "2026-11-30"
-    },
-    {
-      "id": "wd-postman-JR1000160-1",
-      "title": "Solutions Architect",
-      "level": "Staff",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://postman.wd108.myworkdayjobs.com/careers/job/Bangalore-India/Solutions-Architect_JR1000160-1",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "7eb7f56c0e806d8059e19b84add5471f89c7eb42d57699af207c9bcc7d73741b",
-      "competencies": [
-        "python",
-        "typescript",
-        "aws",
-        "kubernetes",
-        "ml",
-        "devops",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Postman",
-        "Ansible",
-        "REST APIs",
-        "GraphQL",
-        "OAuth2 & JWT",
-        "Generative AI",
-        "Security Compliance",
-        "Git",
-        "CI/CD Pipelines",
-        "Jenkins",
-        "GitHub Actions",
-        "GitLab CI",
-        "Azure",
-        "Docker",
-        "Kubernetes"
-      ],
-      "facts": {
-        "yearsMin": 5,
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-postman-JR1000146",
-      "title": "Staff Engineer - Fabric Gateway",
-      "level": "Staff",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://postman.wd108.myworkdayjobs.com/careers/job/Bangalore-India/Staff-Engineer---Fabric-Gateway_JR1000146",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "fb5e78f3964c00ea3fe43544be16fc026a9c14ef2f3d2895bb5be1fd89211d3a",
-      "competencies": [
-        "java",
-        "nodejs",
-        "aws",
-        "kubernetes",
-        "devops",
-        "security",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Postman",
-        "Natural Language Processing",
-        "gRPC",
-        "Kubernetes",
-        "Cloud Architecture",
-        "Prometheus",
-        "Distributed Systems",
-        "API Gateway",
-        "Nginx",
-        "Zero Trust Security",
-        "Networking Protocols",
-        "WebSockets",
-        "Data Encryption & SSL/TLS",
-        "OAuth2 & JWT",
-        "Java"
-      ],
-      "preferredSkills": [
-        "Security Compliance"
-      ],
-      "facts": {
-        "yearsMin": 10,
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-postman-JR1000118",
-      "title": "Engineering Manager",
-      "level": "Engineering Manager",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://postman.wd108.myworkdayjobs.com/careers/job/Bangalore-India/Engineering-Manager_JR1000118",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "13f0e3f1b544b15b42675a4d3255f6a955162fb879a9fcdd39b2889e151429f1",
-      "competencies": [
-        "aws",
-        "kubernetes",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Postman",
-        "Kubernetes",
-        "Helm",
-        "Zero Trust Security",
-        "AWS",
-        "Azure",
-        "Site Reliability Engineering",
-        "Root Cause Analysis & Debugging"
-      ],
-      "preferredSkills": [
-        "Continuous Delivery",
-        "Cloud Cost Optimization"
-      ],
-      "facts": {
-        "yearsMin": 8,
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-postman-JR1000082",
-      "title": "Engineering Manager",
-      "level": "Engineering Manager",
-      "location": "Hyderabad, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://postman.wd108.myworkdayjobs.com/careers/job/Hyderabad-India/Engineering-Manager_JR1000082",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "37ad4a194ff94f88290d463b71b66a752182e4d6401404f9ecc0ff277a0a7606",
-      "competencies": [
-        "java",
-        "nodejs",
-        "typescript",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Postman",
-        "Prometheus",
-        "JavaScript",
-        "Node.js",
-        "Java",
-        "Data Encryption & SSL/TLS",
-        "Feature Engineering"
-      ],
-      "facts": {
-        "yearsMin": 10,
-        "degree": "Bachelor’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-postman-JR1000070",
-      "title": "Engineering Manager",
-      "level": "Engineering Manager",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://postman.wd108.myworkdayjobs.com/careers/job/Bangalore-India/Engineering-Manager_JR1000070",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "e70a6f58136a497b27dbf93f34f3bf06bfe735ec7139ad05885059cd61a91eb1",
-      "competencies": [
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Postman",
-        "Feature Engineering",
-        "Distributed Systems"
-      ],
-      "preferredSkills": [
-        "Integration Testing"
-      ],
-      "facts": {
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-postman-JR1000103",
-      "title": "Senior Engineer, API Access and Sharing Platform",
-      "level": "Senior",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://postman.wd108.myworkdayjobs.com/careers/job/Bangalore-India/Senior-Engineer--API-Access-and-Sharing-Platform_JR1000103",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "ae2c71090a69633af348ced67966ba554720aaf7875e83506308943ac86102bd",
-      "competencies": [
-        "typescript",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Postman",
-        "Distributed Systems",
-        "JavaScript"
-      ],
-      "facts": {
-        "yearsMin": 6,
-        "employment": "Full time"
-      }
     },
     {
       "id": "wd-postman-JR1000017",
@@ -351,6 +117,47 @@
       }
     },
     {
+      "id": "wd-postman-JR1000160-1",
+      "title": "Solutions Architect",
+      "level": "Staff",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://postman.wd108.myworkdayjobs.com/careers/job/Bangalore-India/Solutions-Architect_JR1000160-1",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "7eb7f56c0e806d8059e19b84add5471f89c7eb42d57699af207c9bcc7d73741b",
+      "competencies": [
+        "python",
+        "typescript",
+        "aws",
+        "kubernetes",
+        "ml",
+        "devops",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Postman",
+        "Ansible",
+        "REST APIs",
+        "GraphQL",
+        "OAuth2 & JWT",
+        "Generative AI",
+        "Security Compliance",
+        "Git",
+        "CI/CD Pipelines",
+        "Jenkins",
+        "GitHub Actions",
+        "GitLab CI",
+        "Azure",
+        "Docker",
+        "Kubernetes"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "employment": "Full time"
+      }
+    },
+    {
       "id": "wd-postman-JR1000041",
       "title": "Senior Engineer, IAM",
       "level": "Senior",
@@ -395,6 +202,50 @@
       ],
       "facts": {
         "yearsMin": 5,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-postman-JR1000146",
+      "title": "Staff Engineer - Fabric Gateway",
+      "level": "Staff",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://postman.wd108.myworkdayjobs.com/careers/job/Bangalore-India/Staff-Engineer---Fabric-Gateway_JR1000146",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "contentHash": "fb5e78f3964c00ea3fe43544be16fc026a9c14ef2f3d2895bb5be1fd89211d3a",
+      "competencies": [
+        "java",
+        "nodejs",
+        "aws",
+        "kubernetes",
+        "devops",
+        "security",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Postman",
+        "Natural Language Processing",
+        "gRPC",
+        "Kubernetes",
+        "Cloud Architecture",
+        "Prometheus",
+        "Distributed Systems",
+        "API Gateway",
+        "Nginx",
+        "Zero Trust Security",
+        "Networking Protocols",
+        "WebSockets",
+        "Data Encryption & SSL/TLS",
+        "OAuth2 & JWT",
+        "Java"
+      ],
+      "preferredSkills": [
+        "Security Compliance"
+      ],
+      "facts": {
+        "yearsMin": 10,
         "employment": "Full time"
       }
     },
@@ -479,6 +330,143 @@
       ],
       "facts": {
         "yearsMin": 10,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-postman-JR1000118",
+      "title": "Engineering Manager",
+      "level": "Engineering Manager",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://postman.wd108.myworkdayjobs.com/careers/job/Bangalore-India/Engineering-Manager_JR1000118",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-13",
+      "contentHash": "13f0e3f1b544b15b42675a4d3255f6a955162fb879a9fcdd39b2889e151429f1",
+      "competencies": [
+        "aws",
+        "kubernetes",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Postman",
+        "Kubernetes",
+        "Helm",
+        "Zero Trust Security",
+        "AWS",
+        "Azure",
+        "Site Reliability Engineering",
+        "Root Cause Analysis & Debugging"
+      ],
+      "preferredSkills": [
+        "Continuous Delivery",
+        "Cloud Cost Optimization"
+      ],
+      "named": [
+        "AWS",
+        "Azure",
+        "Kubernetes",
+        "API testing"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-postman-JR1000082",
+      "title": "Engineering Manager",
+      "level": "Engineering Manager",
+      "location": "Hyderabad, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://postman.wd108.myworkdayjobs.com/careers/job/Hyderabad-India/Engineering-Manager_JR1000082",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-04",
+      "contentHash": "37ad4a194ff94f88290d463b71b66a752182e4d6401404f9ecc0ff277a0a7606",
+      "competencies": [
+        "java",
+        "nodejs",
+        "typescript",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Postman",
+        "JavaScript",
+        "Node.js",
+        "Java",
+        "Data Encryption & SSL/TLS"
+      ],
+      "named": [
+        "Java",
+        "JavaScript",
+        "Node.js",
+        "API testing"
+      ],
+      "facts": {
+        "yearsMin": 10,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-postman-JR1000070",
+      "title": "Engineering Manager",
+      "level": "Engineering Manager",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://postman.wd108.myworkdayjobs.com/careers/job/Bangalore-India/Engineering-Manager_JR1000070",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-03",
+      "contentHash": "e70a6f58136a497b27dbf93f34f3bf06bfe735ec7139ad05885059cd61a91eb1",
+      "competencies": [
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Postman",
+        "Distributed Systems"
+      ],
+      "preferredSkills": [
+        "Integration Testing"
+      ],
+      "named": [
+        "Distributed systems",
+        "Test automation",
+        "API testing"
+      ],
+      "facts": {
+        "yearsMin": 8,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "wd-postman-JR1000103",
+      "title": "Senior Engineer, API Access and Sharing Platform",
+      "level": "Senior",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "sourceUrl": "https://postman.wd108.myworkdayjobs.com/careers/job/Bangalore-India/Senior-Engineer--API-Access-and-Sharing-Platform_JR1000103",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-02",
+      "contentHash": "ae2c71090a69633af348ced67966ba554720aaf7875e83506308943ac86102bd",
+      "competencies": [
+        "typescript",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Postman",
+        "Distributed Systems",
+        "JavaScript"
+      ],
+      "named": [
+        "JavaScript",
+        "Distributed systems",
+        "API testing"
+      ],
+      "facts": {
+        "yearsMin": 6,
         "employment": "Full time"
       }
     }

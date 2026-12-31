@@ -7,61 +7,12 @@
   "sector": "Data Integration",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://hevodata.com",
-  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
-  "liveRoleCount": 12,
+  "lastSyncedAt": "2026-12-31T06:28:00.079Z",
+  "liveRoleCount": 11,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
   "roles": [
-    {
-      "id": "lever-4eccaf98-ba19-42ea-b040-e0976d4dadfe",
-      "title": "Associate SDE",
-      "level": "Entry / Fresher",
-      "location": "Bangalore, India",
-      "workplaceType": "on-site",
-      "team": "Backend",
-      "department": "Engineering",
-      "sourceUrl": "https://jobs.lever.co/hevodata/4eccaf98-ba19-42ea-b040-e0976d4dadfe",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "posted": "2026-11-18",
-      "contentHash": "34d730b74dc170bba37c0a2e34d526cdacf251e237c46c55534f54481eba08b3",
-      "competencies": [
-        "java",
-        "python",
-        "typescript",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Snowflake",
-        "Postman",
-        "Object-Oriented Programming",
-        "ETL Pipelines",
-        "REST APIs",
-        "Java",
-        "TypeScript",
-        "Python",
-        "Data Structures",
-        "Algorithms",
-        "Computer Science Fundamentals"
-      ],
-      "named": [
-        "Python",
-        "Java",
-        "TypeScript",
-        "Snowflake",
-        "BigQuery",
-        "ETL / data pipelines",
-        "REST APIs",
-        "Data structures and algorithms",
-        "Object-oriented programming",
-        "API testing"
-      ],
-      "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "Full time"
-      }
-    },
     {
       "id": "lever-96993ebc-609a-4733-84cd-e1a0c3e69fda",
       "title": "Customer Experience Engineer",

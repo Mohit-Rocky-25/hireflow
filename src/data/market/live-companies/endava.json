@@ -7,8 +7,8 @@
   "sector": "IT Services",
   "headquarters": "London, UK",
   "website": "https://www.endava.com",
-  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
-  "liveRoleCount": 9,
+  "lastSyncedAt": "2026-12-31T06:28:00.079Z",
+  "liveRoleCount": 7,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -286,66 +286,6 @@
       "facts": {
         "yearsMin": 5,
         "yearsMax": 6,
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000163857229",
-      "title": "QA Automation Lead with AI Agent Testing experience",
-      "level": "Lead",
-      "location": "Bengaluru, Karnataka, India",
-      "workplaceType": "hybrid",
-      "department": "Client Delivery",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Endava/744000163857229",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "posted": "2026-11-26",
-      "contentHash": "6689c82fbbd2ecbd1ba9caa625ad7c26b7e9f92ad253ad0682c76121207e7877",
-      "competencies": [
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "End-to-End Testing",
-        "CI/CD Pipelines"
-      ],
-      "named": [
-        "CI/CD",
-        "Playwright / Cypress",
-        "Test automation"
-      ],
-      "facts": {
-        "yearsMin": 7,
-        "yearsMax": 10,
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000163857099",
-      "title": "Senior Automation Tester with AI Agent Testing experience",
-      "level": "Senior",
-      "location": "Bengaluru, Karnataka, India",
-      "workplaceType": "hybrid",
-      "department": "Client Delivery",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Endava/744000163857099",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "posted": "2026-11-26",
-      "contentHash": "1d1b27df2f7ffecb5b8f16a5b276f808b80f78680de9a7389302f299edce7710",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "Integration Testing",
-        "End-to-End Testing"
-      ],
-      "named": [
-        "Playwright / Cypress",
-        "Test automation",
-        "API testing"
-      ],
-      "facts": {
-        "yearsMin": 4,
-        "yearsMax": 7,
         "employment": "Full-time"
       }
     },

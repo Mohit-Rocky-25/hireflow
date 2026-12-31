@@ -7,40 +7,12 @@
   "sector": "Consumer Electronics",
   "headquarters": "Lausanne, Switzerland",
   "website": "https://www.logitech.com",
-  "lastSyncedAt": "2026-12-23T06:05:15.337Z",
+  "lastSyncedAt": "2026-12-31T06:28:00.079Z",
   "liveRoleCount": 8,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
   "roles": [
-    {
-      "id": "wd-logitech-147519",
-      "title": "Senior Integration Engineer",
-      "level": "Senior",
-      "location": "Chennai, India",
-      "workplaceType": "on-site",
-      "sourceUrl": "https://logitech.wd5.myworkdayjobs.com/Logitech/job/Chennai-India/Sr-Integration-Engineer_147519",
-      "firstSeen": "2026-12-23T06:05:15.337Z",
-      "contentHash": "d6fb22b48447a7fbe50f750dd5ac8fe4b9f2732b2d51d3dcbef0c99ef8ca7db9",
-      "competencies": [
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "System Design",
-        "CI/CD Pipelines",
-        "Jenkins",
-        "Git",
-        "Jira & Agile",
-        "Root Cause Analysis & Debugging"
-      ],
-      "facts": {
-        "yearsMin": 6,
-        "yearsMax": 8,
-        "degree": "Bachelor’s degree",
-        "employment": "Full time"
-      }
-    },
     {
       "id": "wd-logitech-148745",
       "title": "Firmware Engineer",
@@ -63,7 +35,8 @@
         "yearsMin": 1,
         "yearsMax": 2,
         "employment": "Full time"
-      }
+      },
+      "posted": "2026-12-08"
     },
     {
       "id": "wd-logitech-148759",
@@ -160,6 +133,42 @@
       }
     },
     {
+      "id": "wd-logitech-147519",
+      "title": "Senior Integration Engineer",
+      "level": "Senior",
+      "location": "Chennai, India",
+      "workplaceType": "on-site",
+      "sourceUrl": "https://logitech.wd5.myworkdayjobs.com/Logitech/job/Chennai-India/Sr-Integration-Engineer_147519",
+      "firstSeen": "2026-12-23T06:05:15.337Z",
+      "posted": "2026-12-08",
+      "contentHash": "d6fb22b48447a7fbe50f750dd5ac8fe4b9f2732b2d51d3dcbef0c99ef8ca7db9",
+      "competencies": [
+        "devops",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "CI/CD Pipelines",
+        "Jenkins",
+        "Git",
+        "Jira & Agile",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "Unit testing",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "yearsMax": 8,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
       "id": "wd-logitech-145992",
       "title": "EPM Tech Lead(One Stream)",
       "level": "Lead",
@@ -167,6 +176,7 @@
       "workplaceType": "on-site",
       "sourceUrl": "https://logitech.wd5.myworkdayjobs.com/Logitech/job/Bangalore-India/EPM-Tech-Lead_145992",
       "firstSeen": "2026-12-23T06:05:15.337Z",
+      "posted": "2026-10-05",
       "contentHash": "beca5c968ab5268eb20a7fed86f8117d8f425557a4e15ccf1434dd635c04f466",
       "competencies": [
         "databases",
@@ -184,6 +194,15 @@
         "Technical Leadership & Mentorship",
         "Root Cause Analysis & Debugging"
       ],
+      "named": [
+        "C#",
+        "SQL",
+        ".NET",
+        "Snowflake",
+        "Tableau",
+        "REST APIs",
+        "Unit testing"
+      ],
       "facts": {
         "yearsMin": 6,
         "yearsMax": 9,
@@ -199,6 +218,7 @@
       "workplaceType": "on-site",
       "sourceUrl": "https://logitech.wd5.myworkdayjobs.com/Logitech/job/Chennai-India/Manager--Firmware-Engineering_148406-1",
       "firstSeen": "2026-12-23T06:05:15.337Z",
+      "posted": "2026-09-23",
       "contentHash": "87e22ed69f5803e2949fe1de1fd9c1d0ca8be350624250ea4deaf7286931d2b6",
       "competencies": [
         "systemdesign",
@@ -207,8 +227,15 @@
       "requiredSkills": [
         "C++",
         "Git",
-        "Unit Testing",
-        "Computer Science Fundamentals"
+        "Unit Testing"
+      ],
+      "named": [
+        "C++",
+        "C",
+        "Embedded C / firmware",
+        "Git",
+        "Unit testing",
+        "Agile / Scrum"
       ],
       "facts": {
         "yearsMin": 8,
@@ -223,6 +250,7 @@
       "workplaceType": "on-site",
       "sourceUrl": "https://logitech.wd5.myworkdayjobs.com/Logitech/job/Chennai-India/Sr-Audio-ML-Engineer_144985",
       "firstSeen": "2026-12-23T06:05:15.337Z",
+      "posted": "2026-04-21",
       "contentHash": "94600a7be23d59de527424181c2c0bfae5c878eea15c2a86e09e76b92f50f5ba",
       "competencies": [
         "python",
@@ -233,6 +261,11 @@
         "Machine Learning",
         "Python",
         "Deep Learning"
+      ],
+      "named": [
+        "Python",
+        "Machine learning",
+        "Deep learning"
       ],
       "facts": {
         "yearsMin": 7,

@@ -7,8 +7,8 @@
   "sector": "Banking / Tech",
   "headquarters": "New York (India: Hyderabad)",
   "website": "https://careers.jpmorgan.com/",
-  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
-  "liveRoleCount": 5,
+  "lastSyncedAt": "2026-12-31T06:28:00.079Z",
+  "liveRoleCount": 4,
   "status": "verified",
   "confidence": "high",
   "roles": [
@@ -83,49 +83,6 @@
       ],
       "facts": {
         "yearsMin": 5,
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "orc-jpmc-210803399",
-      "title": "Director of Software Engineering - Data Engineering & Transformation",
-      "level": "Director / Leadership",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "Software Engineering",
-      "sourceUrl": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210803399",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "posted": "2026-12-09",
-      "contentHash": "8228904b4f70abe4ee69285a49c4a30020275781fdc7e89660abb9a6b9c872df",
-      "competencies": [
-        "java",
-        "python",
-        "aws",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "API Gateway",
-        "Cloud Architecture",
-        "Snowflake",
-        "AWS",
-        "Apache Spark",
-        "Python",
-        "Java",
-        "SQL"
-      ],
-      "named": [
-        "Python",
-        "Java",
-        "SQL",
-        "Spark",
-        "Snowflake",
-        "Databricks",
-        "AWS",
-        "Test automation"
-      ],
-      "facts": {
-        "yearsMin": 10,
         "employment": "Full time"
       }
     },

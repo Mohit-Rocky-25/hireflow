@@ -7,13 +7,12 @@
   "sector": "Process Automation, Measurement Instrumentation & SCADA",
   "headquarters": "Pune, Maharashtra",
   "website": "",
-  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
-  "liveRoleCount": 22,
+  "lastSyncedAt": "2026-12-31T06:28:00.079Z",
+  "liveRoleCount": 20,
   "noSkillIds": [
     "orc-hdjq-26015803",
     "orc-hdjq-26015742",
     "orc-hdjq-26013310",
-    "orc-hdjq-26013214",
     "orc-hdjq-26014831",
     "orc-hdjq-26013854",
     "orc-hdjq-26012540",
@@ -25,71 +24,6 @@
   "status": "verified",
   "confidence": "high",
   "roles": [
-    {
-      "id": "orc-hdjq-26013554",
-      "title": "Embedded Development Engineer",
-      "level": "Unspecified",
-      "location": "Pune, India",
-      "workplaceType": "hybrid",
-      "department": "Firmware/Embedded Engineering",
-      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26013554",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "c20a979c5aaa8a94a96afcc94cab054056d3f970fe18cd40b0d1d2ad2bd98d67",
-      "competencies": [
-        "aws",
-        "devops",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Azure",
-        "Cybersecurity",
-        "C++",
-        "Object-Oriented Design",
-        "Computer Science Fundamentals"
-      ],
-      "preferredSkills": [
-        "C",
-        "Ansible"
-      ],
-      "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "Full time"
-      },
-      "posted": "2026-11-06"
-    },
-    {
-      "id": "orc-hdjq-26013551",
-      "title": "Senior Embedded Development Engineer",
-      "level": "Senior",
-      "location": "Pune, India",
-      "workplaceType": "hybrid",
-      "department": "Firmware/Embedded Engineering",
-      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26013551",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "cee5ab896168037913b28bc0479c2ed667238c0bc31f5acf3aa15c5d4745be64",
-      "competencies": [
-        "aws",
-        "devops",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Azure",
-        "Cybersecurity",
-        "C++",
-        "Object-Oriented Design",
-        "Networking Protocols",
-        "C",
-        "Ansible",
-        "Computer Science Fundamentals"
-      ],
-      "facts": {
-        "degree": "Bachelor’s degree",
-        "employment": "Full time"
-      },
-      "posted": "2026-11-06"
-    },
     {
       "id": "orc-hdjq-26016022",
       "title": "Simulation Engineer",
@@ -325,32 +259,6 @@
       }
     },
     {
-      "id": "orc-hdjq-26010691",
-      "title": "Technical Support Engineer",
-      "level": "Entry / Fresher",
-      "location": "Chennai, India",
-      "workplaceType": "on-site",
-      "department": "Technical Support Engineering",
-      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26010691",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "posted": "2026-12-01",
-      "contentHash": "2f126b8851c9a71218a2bd6a30602ae54f62ed79a7daa04f2e14c1301be9bfdc",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "Root Cause Analysis & Debugging"
-      ],
-      "named": [],
-      "facts": {
-        "yearsMin": 0,
-        "yearsMax": 2,
-        "degree": "Bachelor’s degree",
-        "employment": "Full time"
-      }
-    },
-    {
       "id": "orc-hdjq-26012845",
       "title": "Engineer - Order Management",
       "level": "Unspecified",
@@ -569,30 +477,6 @@
       }
     },
     {
-      "id": "orc-hdjq-26011215",
-      "title": "Steam Turbine Engineer",
-      "level": "Mid-Level",
-      "location": "Noida, India",
-      "workplaceType": "hybrid",
-      "department": "Engineering Project Management",
-      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26011215",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "posted": "2026-10-13",
-      "contentHash": "b8a67a9b06c566c23e36ef0ba9baa6832a0f17895d871c13368d7f207e343ecd",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "Root Cause Analysis & Debugging"
-      ],
-      "named": [],
-      "facts": {
-        "yearsMin": 4,
-        "employment": "Full time"
-      }
-    },
-    {
       "id": "orc-hdjq-26010754",
       "title": "SW Test Lead Engineer",
       "level": "Lead",
@@ -677,6 +561,80 @@
       "facts": {
         "yearsMin": 6,
         "yearsMax": 10,
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-hdjq-26013554",
+      "title": "Embedded Development Engineer",
+      "level": "Mid-Level",
+      "location": "Pune, India",
+      "workplaceType": "hybrid",
+      "department": "Firmware/Embedded Engineering",
+      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26013554",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-06",
+      "contentHash": "c20a979c5aaa8a94a96afcc94cab054056d3f970fe18cd40b0d1d2ad2bd98d67",
+      "competencies": [
+        "aws",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Azure",
+        "Cybersecurity",
+        "C++",
+        "Object-Oriented Design"
+      ],
+      "preferredSkills": [
+        "C"
+      ],
+      "named": [
+        "C++",
+        "C",
+        "Azure",
+        "Object-oriented programming"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "degree": "Bachelor’s degree",
+        "employment": "Full time"
+      }
+    },
+    {
+      "id": "orc-hdjq-26013551",
+      "title": "Senior Embedded Development Engineer",
+      "level": "Senior",
+      "location": "Pune, India",
+      "workplaceType": "hybrid",
+      "department": "Firmware/Embedded Engineering",
+      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26013551",
+      "firstSeen": "2026-12-22T11:32:29.820Z",
+      "posted": "2026-11-06",
+      "contentHash": "cee5ab896168037913b28bc0479c2ed667238c0bc31f5acf3aa15c5d4745be64",
+      "competencies": [
+        "aws",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Azure",
+        "Cybersecurity",
+        "C++",
+        "Object-Oriented Design",
+        "Networking Protocols",
+        "C"
+      ],
+      "named": [
+        "C++",
+        "C",
+        "Azure",
+        "Object-oriented programming",
+        "Networking"
+      ],
+      "facts": {
+        "yearsMin": 6,
+        "degree": "Bachelor’s degree",
         "employment": "Full time"
       }
     },

@@ -7,9 +7,9 @@
   "sector": "E-commerce / Cloud",
   "headquarters": "Seattle, WA",
   "website": "https://amazon.jobs/en/job_categories/software-development",
-  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
+  "lastSyncedAt": "2026-12-31T06:28:00.079Z",
   "liveRoleCount": 80,
-  "boardRoleCount": 630,
+  "boardRoleCount": 631,
   "noSkillIds": [
     "amzn-10637640",
     "amzn-10636423",
@@ -40,7 +40,6 @@
     "amzn-10436667",
     "amzn-3178607",
     "amzn-3146219",
-    "amzn-3132982",
     "amzn-3122817"
   ],
   "status": "verified",
@@ -1733,6 +1732,46 @@
       }
     },
     {
+      "id": "amzn-10639715",
+      "title": "Data Engineer I, SCOT BizOps Infrastructure",
+      "level": "Entry / Fresher",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Business Intelligence",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10639715/data-engineer-i-scot-bizops-infrastructure",
+      "firstSeen": "2026-12-31T06:28:00.079Z",
+      "posted": "2026-12-31",
+      "contentHash": "ef137b1b7b8f98309a7155447fa0aa9041da65b47b2c759013e7d0c11ec3bf3f",
+      "competencies": [
+        "python",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "ETL Pipelines",
+        "SQL",
+        "Apache Spark",
+        "Data Modeling",
+        "Python"
+      ],
+      "preferredSkills": [
+        "Big Data Technologies"
+      ],
+      "named": [
+        "Python",
+        "Scala",
+        "SQL",
+        "Oracle Database",
+        "Spark",
+        "Hadoop",
+        "ETL / data pipelines"
+      ],
+      "facts": {
+        "yearsMin": 1,
+        "employment": "full-time"
+      }
+    },
+    {
       "id": "amzn-3153859",
       "title": "Data Centre Linux & HW Engineer, Data Center Operations",
       "level": "Entry / Fresher",
@@ -3235,55 +3274,6 @@
       ],
       "facts": {
         "yearsMin": 3,
-        "degree": "Bachelor’s degree",
-        "employment": "full-time"
-      }
-    },
-    {
-      "id": "amzn-10543432",
-      "title": "Software Development Engineer, Sidewalk Cloud",
-      "level": "Mid-Level",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "Software Development",
-      "sourceUrl": "https://www.amazon.jobs/en/jobs/10543432/software-development-engineer-sidewalk-cloud",
-      "firstSeen": "2026-12-30T18:15:12.298Z",
-      "posted": "2026-09-15",
-      "contentHash": "097ee88f9db37f64933da12163cb8c6ea65c8117f1c963e5a1be8601e3c6f3f6",
-      "competencies": [
-        "java",
-        "python",
-        "golang",
-        "aws",
-        "ml",
-        "kotlin",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "AWS",
-        "Java",
-        "Kotlin",
-        "Go",
-        "Rust",
-        "Python",
-        "Machine Learning",
-        "Distributed Systems",
-        "Object-Oriented Design",
-        "Technical Leadership & Mentorship"
-      ],
-      "named": [
-        "Python",
-        "Java",
-        "Go",
-        "Rust",
-        "Kotlin",
-        "Machine learning",
-        "AWS",
-        "Test automation"
-      ],
-      "facts": {
-        "yearsMin": 4,
         "degree": "Bachelor’s degree",
         "employment": "full-time"
       }

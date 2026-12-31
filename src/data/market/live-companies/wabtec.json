@@ -7,8 +7,8 @@
   "sector": "Rail Technology",
   "headquarters": "Pittsburgh, USA",
   "website": "https://www.wabteccorp.com",
-  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
-  "liveRoleCount": 11,
+  "lastSyncedAt": "2026-12-31T06:28:00.079Z",
+  "liveRoleCount": 10,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -36,30 +36,6 @@
       "facts": {
         "yearsMin": 3,
         "yearsMax": 5,
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-3743990017500846",
-      "title": "Engineer - Product Definition",
-      "level": "Mid-Level",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Wabtec/3743990017500846",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "posted": "2026-12-17",
-      "contentHash": "1bd99a3458caf1d22a2291df64db1677ecec1f6508d7dffae4cb225869045c91",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "Monorepo Tooling"
-      ],
-      "named": [],
-      "facts": {
-        "yearsMin": 3,
-        "degree": "Bachelor’s degree",
         "employment": "Full-time"
       }
     },

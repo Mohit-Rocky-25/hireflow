@@ -7,8 +7,8 @@
   "sector": "IT Services",
   "headquarters": "India",
   "website": "",
-  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
-  "liveRoleCount": 11,
+  "lastSyncedAt": "2026-12-31T06:28:00.079Z",
+  "liveRoleCount": 9,
   "noSkillIds": [
     "orc-fa-etvl-saasfaprod1-154074"
   ],
@@ -40,26 +40,6 @@
       }
     },
     {
-      "id": "orc-fa-etvl-saasfaprod1-154961_2",
-      "title": "OIC Developer || 6+ Yrs || India",
-      "level": "Unspecified",
-      "location": "India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://fa-etvl-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/154961_2",
-      "firstSeen": "2026-12-24T06:10:43.788Z",
-      "posted": "2026-12-23",
-      "contentHash": "196f58150f2300fbdecabe7ccbb24cace4923566cb81a0779b54d39c40a40d6a",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "Technical Leadership & Mentorship"
-      ],
-      "named": [],
-      "facts": {}
-    },
-    {
       "id": "orc-fa-etvl-saasfaprod1-154985",
       "title": "DE&A - Core - Advanced Visualization & Cloud Reporting - Power BI",
       "level": "Senior",
@@ -86,30 +66,6 @@
         "yearsMin": 5,
         "yearsMax": 8
       }
-    },
-    {
-      "id": "orc-fa-etvl-saasfaprod1-154961",
-      "title": "OIC Developer || 6+ Yrs || India",
-      "level": "Unspecified",
-      "location": "India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://fa-etvl-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/154961",
-      "firstSeen": "2026-12-23T06:05:15.337Z",
-      "posted": "2026-12-22",
-      "contentHash": "826a8f41d8bf140cc189e5ff3f879a20e2f0ca7f9102393acb6668671f3c43a6",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "Microservices",
-        "Technical Leadership & Mentorship",
-        "Jira & Agile"
-      ],
-      "named": [
-        "Agile / Scrum"
-      ],
-      "facts": {}
     },
     {
       "id": "orc-fa-etvl-saasfaprod1-154987",

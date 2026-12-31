@@ -7,7 +7,7 @@
   "sector": "Sales & Marketing Software",
   "headquarters": "Vancouver, USA",
   "website": "https://www.zoominfo.com",
-  "lastSyncedAt": "2026-12-30T18:15:12.298Z",
+  "lastSyncedAt": "2026-12-31T06:28:00.079Z",
   "liveRoleCount": 3,
   "standalone": true,
   "status": "verified",
@@ -65,65 +65,6 @@
         "REST APIs",
         "Selenium",
         "Playwright / Cypress"
-      ],
-      "facts": {
-        "yearsMin": 7
-      }
-    },
-    {
-      "id": "gh-8822475002",
-      "title": "Senior Software Engineer",
-      "level": "Senior",
-      "location": "Bengaluru, Karnataka, India",
-      "workplaceType": "unspecified",
-      "department": "938 Engineering - Product Foundations",
-      "sourceUrl": "https://www.zoominfo.com/careers?gh_jid=8822475002",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "posted": "2026-09-30",
-      "contentHash": "3e75952243179feb78a717db96a102aaae49743db0f067e8d2e0d7c054365d65",
-      "competencies": [
-        "java",
-        "nodejs",
-        "aws",
-        "kubernetes",
-        "databases",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "System Design",
-        "Java",
-        "Node.js",
-        "NestJS",
-        "Kafka",
-        "Object-Oriented Design",
-        "SQL Server",
-        "MongoDB",
-        "Unit Testing"
-      ],
-      "preferredSkills": [
-        "AWS",
-        "GCP",
-        "Docker",
-        "Kubernetes",
-        "Elastic Container Service",
-        "Microservices"
-      ],
-      "named": [
-        "Java",
-        "SQL",
-        "Node.js",
-        "SQL Server",
-        "MongoDB",
-        "Kafka",
-        "AWS",
-        "Google Cloud",
-        "Kubernetes",
-        "Docker",
-        "REST APIs",
-        "Microservices",
-        "System design",
-        "Unit testing"
       ],
       "facts": {
         "yearsMin": 7
@@ -195,6 +136,65 @@
       "facts": {
         "yearsMin": 7,
         "degree": "Bachelor’s degree"
+      }
+    },
+    {
+      "id": "gh-8822475002",
+      "title": "Senior Software Engineer",
+      "level": "Senior",
+      "location": "Bengaluru, Karnataka, India",
+      "workplaceType": "unspecified",
+      "department": "938 Engineering - Product Foundations",
+      "sourceUrl": "https://www.zoominfo.com/careers?gh_jid=8822475002",
+      "firstSeen": "2026-12-29T14:22:56.984Z",
+      "posted": "2026-09-30",
+      "contentHash": "3e75952243179feb78a717db96a102aaae49743db0f067e8d2e0d7c054365d65",
+      "competencies": [
+        "java",
+        "nodejs",
+        "aws",
+        "kubernetes",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "System Design",
+        "Java",
+        "Node.js",
+        "NestJS",
+        "Kafka",
+        "Object-Oriented Design",
+        "SQL Server",
+        "MongoDB",
+        "Unit Testing"
+      ],
+      "preferredSkills": [
+        "AWS",
+        "GCP",
+        "Docker",
+        "Kubernetes",
+        "Elastic Container Service",
+        "Microservices"
+      ],
+      "named": [
+        "Java",
+        "SQL",
+        "Node.js",
+        "SQL Server",
+        "MongoDB",
+        "Kafka",
+        "AWS",
+        "Google Cloud",
+        "Kubernetes",
+        "Docker",
+        "REST APIs",
+        "Microservices",
+        "System design",
+        "Unit testing"
+      ],
+      "facts": {
+        "yearsMin": 7
       }
     }
   ]

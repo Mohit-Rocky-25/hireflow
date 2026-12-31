@@ -7,51 +7,47 @@
   "sector": "Open Source Software",
   "headquarters": "Raleigh, USA",
   "website": "https://www.redhat.com",
-  "lastSyncedAt": "2026-12-28T06:43:07.523Z",
-  "liveRoleCount": 5,
+  "lastSyncedAt": "2026-12-31T06:28:00.079Z",
+  "liveRoleCount": 4,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
   "roles": [
     {
-      "id": "wd-redhat-R-060236-2",
-      "title": "Senior Consultant - Platform",
-      "level": "Senior",
-      "location": "Pune, Mumbai, Delhi, India",
+      "id": "wd-redhat-R-060607-1",
+      "title": "Associate Technical Support Engineer",
+      "level": "Entry / Fresher",
+      "location": "Bengaluru, India",
       "workplaceType": "hybrid",
-      "sourceUrl": "https://redhat.wd5.myworkdayjobs.com/Jobs/job/New-Delhi/Senior-Consultant---Platform_R-060236-2",
-      "firstSeen": "2026-12-23T06:05:15.337Z",
-      "contentHash": "c8032eb8a5d9c71fbc99a2e8f15ac9ef3647f291384cd664986bbd26d9d87992",
+      "sourceUrl": "https://redhat.wd5.myworkdayjobs.com/Jobs/job/Bangalore---Carina/Associate-Technical-Support-Engineer_R-060607-1",
+      "firstSeen": "2026-12-28T06:43:07.523Z",
+      "posted": "2026-12-24",
+      "contentHash": "97b77e42bb4e61ea3fbb831c2f7b8c9702e24dd41530d13ba4ce7ff1e341ed26",
       "competencies": [
         "python",
-        "golang",
+        "aws",
         "kubernetes",
-        "ml",
         "devops",
-        "security",
         "systemdesign"
       ],
       "requiredSkills": [
+        "Linux",
         "Ansible",
-        "Prometheus",
-        "Natural Language Processing",
-        "Machine Learning",
-        "Generative AI",
-        "Docker",
-        "OAuth2 & JWT",
-        "MLOps",
-        "Kubernetes",
+        "Cloud Architecture",
+        "Shell Scripting",
         "Python",
-        "REST APIs",
-        "Go",
-        "Helm"
+        "Kubernetes"
       ],
-      "preferredSkills": [
+      "named": [
+        "Python",
+        "Shell scripting",
+        "Kubernetes",
+        "Ansible",
         "Linux"
       ],
       "facts": {
-        "yearsMin": 10,
-        "yearsMax": 12,
+        "yearsMin": 2,
+        "degree": "Bachelor’s degree",
         "employment": "Full time"
       }
     },
@@ -63,6 +59,7 @@
       "workplaceType": "on-site",
       "sourceUrl": "https://redhat.wd5.myworkdayjobs.com/Jobs/job/Pune---Tower-6/Apprentice---Associate-Data-Scientist--AI---Data-_R-061138",
       "firstSeen": "2026-12-23T06:05:15.337Z",
+      "posted": "2026-12-15",
       "contentHash": "883f9937a611f4305232c106ac7eff08a14f33efda59dd5b1a56f840cd258628",
       "competencies": [
         "python",
@@ -87,7 +84,24 @@
         "Scikit-Learn",
         "PyTorch",
         "TensorFlow",
-        "Docker"
+        "Kubernetes"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Machine learning",
+        "Deep learning",
+        "Generative AI / LLMs",
+        "NLP",
+        "PyTorch",
+        "TensorFlow",
+        "pandas / NumPy",
+        "Statistics",
+        "Kubernetes",
+        "Ansible",
+        "Git",
+        "Linux",
+        "Data structures and algorithms"
       ],
       "facts": {
         "degree": "Bachelor’s degree",
@@ -102,6 +116,7 @@
       "workplaceType": "on-site",
       "sourceUrl": "https://redhat.wd5.myworkdayjobs.com/Jobs/job/Pune---Tower-6/Apprentice---Associate-Software-Engineer_R-061139",
       "firstSeen": "2026-12-23T06:05:15.337Z",
+      "posted": "2026-12-15",
       "contentHash": "a543ef971974a37159b75fb71fb198e066d941151b6cd87512f4918a826462a3",
       "competencies": [
         "python",
@@ -127,36 +142,24 @@
         "Docker",
         "Kubernetes"
       ],
-      "facts": {
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "wd-redhat-R-060607-1",
-      "title": "Associate Technical Support Engineer",
-      "level": "Entry / Fresher",
-      "location": "Bengaluru, India",
-      "workplaceType": "hybrid",
-      "sourceUrl": "https://redhat.wd5.myworkdayjobs.com/Jobs/job/Bangalore---Carina/Associate-Technical-Support-Engineer_R-060607-1",
-      "firstSeen": "2026-12-28T06:43:07.523Z",
-      "contentHash": "97b77e42bb4e61ea3fbb831c2f7b8c9702e24dd41530d13ba4ce7ff1e341ed26",
-      "competencies": [
-        "python",
-        "aws",
-        "kubernetes",
-        "devops",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Linux",
-        "Ansible",
-        "Cloud Architecture",
-        "Shell Scripting",
+      "named": [
         "Python",
-        "Kubernetes"
+        "C++",
+        "Go",
+        "C",
+        "Shell scripting",
+        "Generative AI / LLMs",
+        "Kubernetes",
+        "Docker",
+        "Ansible",
+        "Jenkins",
+        "CI/CD",
+        "Git",
+        "Linux",
+        "Operating systems",
+        "Test automation"
       ],
       "facts": {
-        "degree": "Bachelor’s degree",
         "employment": "Full time"
       }
     },
@@ -187,7 +190,8 @@
       ],
       "facts": {
         "employment": "Full time"
-      }
+      },
+      "lastVerified": "2026-12-28T06:43:07.523Z"
     }
   ]
 }
