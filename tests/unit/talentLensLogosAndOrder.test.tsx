@@ -99,10 +99,23 @@ describe('TalentLens default browse order', () => {
 
   it('puts well-known, role-rich employers on the first screens', () => {
     const top30 = ordered.slice(0, 30).map((c) => c.name);
-    for (const name of ['Google', 'Microsoft', 'Amazon', 'Databricks India', 'Okta India', 'Meesho']) {
+    for (const name of ['Google', 'Microsoft', 'Amazon', 'Databricks India', 'Okta India']) {
       expect(top30, name).toContain(name);
     }
     expect(ordered.slice(0, 30).every((c) => c.roles.length > 0)).toBe(true);
+  });
+
+  // Fixed numbers: how many jobs one employer has open changes with the daily sync.
+  it('ranks by how well known an employer is and how many roles it has', () => {
+    const roles = (n: number) => Array.from({ length: n }, (_, i) => i);
+    const list = [
+      { name: 'Quiet Unicorn', tier: 'Unicorn', roles: roles(6) },
+      { name: 'Startup', tier: 'Startup', roles: roles(13) },
+      { name: 'Busy Unicorn', tier: 'Unicorn', roles: roles(13) },
+      { name: 'Giant', tier: 'FAANG', roles: roles(13) },
+      { name: 'Empty Giant', tier: 'FAANG', roles: [] },
+    ];
+    expect(orderByProminence(list, () => true).map((c) => c.name)).toEqual(['Giant', 'Busy Unicorn', 'Quiet Unicorn', 'Startup', 'Empty Giant']);
   });
 
   it('places companies with no roles after every company with roles', () => {
