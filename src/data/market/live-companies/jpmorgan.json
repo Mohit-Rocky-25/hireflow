@@ -7,11 +7,44 @@
   "sector": "Banking / Tech",
   "headquarters": "New York (India: Hyderabad)",
   "website": "https://careers.jpmorgan.com/",
-  "lastSyncedAt": "2026-12-31T20:15:20.831Z",
+  "lastSyncedAt": "2027-01-01T06:59:22.610Z",
   "liveRoleCount": 5,
   "status": "verified",
   "confidence": "high",
   "roles": [
+    {
+      "id": "orc-jpmc-210812261",
+      "title": "Associate - Business Management - Data Analytics & Transformation",
+      "level": "Entry / Fresher",
+      "location": "Mumbai, India",
+      "workplaceType": "unspecified",
+      "department": "Business Management",
+      "sourceUrl": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210812261",
+      "firstSeen": "2026-12-31T20:15:20.831Z",
+      "posted": "2026-12-31",
+      "contentHash": "b3a5d65d189ef9cb00f0f0734b73129fd708e65ed58382286cd8aa5d61991ba1",
+      "competencies": [
+        "python",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [],
+      "preferredSkills": [
+        "Python",
+        "SQL",
+        "HTML5"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "HTML / CSS",
+        "Tableau",
+        "Excel"
+      ],
+      "facts": {
+        "employment": "Full time"
+      }
+    },
     {
       "id": "orc-jpmc-210818688",
       "title": "Senior Lead Site Reliability Engineer",
@@ -137,39 +170,6 @@
       ],
       "facts": {
         "yearsMin": 10,
-        "employment": "Full time"
-      }
-    },
-    {
-      "id": "orc-jpmc-210812261",
-      "title": "Associate - Business Management - Data Analytics & Transformation",
-      "level": "Entry / Fresher",
-      "location": "Mumbai, India",
-      "workplaceType": "unspecified",
-      "department": "Business Management",
-      "sourceUrl": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210812261",
-      "firstSeen": "2026-12-31T20:15:20.831Z",
-      "posted": "2026-12-31",
-      "contentHash": "b3a5d65d189ef9cb00f0f0734b73129fd708e65ed58382286cd8aa5d61991ba1",
-      "competencies": [
-        "python",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [],
-      "preferredSkills": [
-        "Python",
-        "SQL",
-        "HTML5"
-      ],
-      "named": [
-        "Python",
-        "SQL",
-        "HTML / CSS",
-        "Tableau",
-        "Excel"
-      ],
-      "facts": {
         "employment": "Full time"
       }
     },

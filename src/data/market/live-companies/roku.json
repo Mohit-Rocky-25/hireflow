@@ -7,8 +7,8 @@
   "sector": "Streaming & Media",
   "headquarters": "San Jose, USA",
   "website": "https://www.roku.com",
-  "lastSyncedAt": "2026-12-31T20:15:20.831Z",
-  "liveRoleCount": 3,
+  "lastSyncedAt": "2027-01-01T06:59:22.610Z",
+  "liveRoleCount": 4,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -59,6 +59,47 @@
       "facts": {
         "yearsMin": 5,
         "degree": "Bachelor’s or Master’s degree"
+      }
+    },
+    {
+      "id": "gh-7648993",
+      "title": "Senior Manager, Software Engineering",
+      "level": "Engineering Manager",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "224 - Search & Recommendations",
+      "sourceUrl": "https://www.weareroku.com/jobs/7648993?gh_jid=7648993",
+      "firstSeen": "2027-01-01T06:59:22.610Z",
+      "posted": "2026-02-24",
+      "contentHash": "0c799c0455670b72905db5e370d8faaf833443941cf7a315dbc1582dacc9dd02",
+      "competencies": [
+        "java",
+        "aws",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Distributed Systems",
+        "Statistical Analysis & A/B Testing",
+        "Java",
+        "Microservices",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "Java",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "REST APIs",
+        "Microservices",
+        "Distributed systems"
+      ],
+      "facts": {
+        "yearsMin": 12,
+        "degree": "Bachelor’s degree"
       }
     },
     {
