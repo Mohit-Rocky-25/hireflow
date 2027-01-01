@@ -359,6 +359,7 @@ export function BuildBriefsPage() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
+              aria-label="Search projects or skills"
               placeholder="Search projects or skills"
               className="w-full h-10 pl-9 pr-3 text-xs rounded bg-black border border-charcoal text-white placeholder-silver/60 focus:outline-none focus:border-white/60 font-medium"
             />

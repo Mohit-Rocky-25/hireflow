@@ -8,7 +8,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { useAuthStore } from './useAuthStore';
 import { SignInButton } from './SignInButton';
 import { isSupabaseRuntimeConfigured } from './supabaseClient';
-import { FlaskConical, ArrowRight } from 'lucide-react';
+import { Lock, ArrowRight } from 'lucide-react';
 
 interface RequireAuthProps {
   children: React.ReactNode;
@@ -19,8 +19,8 @@ interface RequireAuthProps {
 
 export const RequireAuth: React.FC<RequireAuthProps> = ({
   children,
-  title = 'Workspace access required',
-  description = 'Sign in with Google to open your workspace.',
+  title = 'Sign in to open My Space',
+  description = 'Your plan, saved projects and saved work are kept in your own account.',
   returnTo,
 }) => {
   const status = useAuthStore((s) => s.status);
@@ -45,8 +45,8 @@ export const RequireAuth: React.FC<RequireAuthProps> = ({
     return (
       <div className="rounded-2xl border border-[#24241c] bg-[#10100d] p-7 max-w-md mx-auto my-12 space-y-4 text-[#f1f1e8]">
         <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border border-[#faff69]/30 bg-[#faff69]/10 text-[#faff69] font-mono text-[10px] font-bold uppercase tracking-wider">
-          <FlaskConical className="w-3 h-3" />
-          Protected Workspace
+          <Lock className="w-3 h-3" />
+          Private to you
         </div>
         <h1 className="text-lg font-bold text-[#f1f1e8]">{title}</h1>
         <p className="text-xs text-[#9b9b8c] leading-relaxed">{description}</p>
@@ -61,6 +61,7 @@ export const RequireAuth: React.FC<RequireAuthProps> = ({
             </Link>
           )}
           {cloudConfigured && <SignInButton returnTo={effectiveReturnTo} />}
+          <Link to="/tools" className="inline-flex min-h-11 items-center justify-center text-sm font-semibold !text-sky hover:underline">See the open tools</Link>
         </div>
       </div>
     );

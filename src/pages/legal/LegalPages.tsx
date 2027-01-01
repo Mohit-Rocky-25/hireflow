@@ -12,7 +12,7 @@ import { LEGAL } from '../../config/legal';
 
 function Contact() {
   return LEGAL.contactEmail ? (
-    <a href={`mailto:${LEGAL.contactEmail}`} className="text-sky hover:underline">
+    <a href={`mailto:${LEGAL.contactEmail}`} className="text-sky underline underline-offset-2">
       {LEGAL.contactEmail}
     </a>
   ) : (
@@ -30,9 +30,9 @@ function Layout({ title, lead, children }: { title: string; lead: string; childr
         <p className="mt-4 text-[17px] leading-relaxed text-silver">{lead}</p>
         <div className="legal-prose mt-12 space-y-10 text-[16px] leading-[1.75] text-foreground">{children}</div>
         <p className="mt-16 border-t border-charcoal pt-6 text-[14px] text-silver">
-          See also: <Link to="/privacy" className="text-sky hover:underline">Privacy policy</Link> ·{' '}
-          <Link to="/terms" className="text-sky hover:underline">Terms of use</Link> ·{' '}
-          <Link to="/data" className="text-sky hover:underline">Your data on this device</Link>
+          See also: <Link to="/privacy" className="text-sky underline underline-offset-2">Privacy policy</Link> ·{' '}
+          <Link to="/terms" className="text-sky underline underline-offset-2">Terms of use</Link> ·{' '}
+          <Link to="/data" className="text-sky underline underline-offset-2">Your data on this device</Link>
         </p>
       </main>
     </div>
@@ -119,7 +119,7 @@ export function PrivacyPage() {
 
       <S h="How long we keep it">
         <ul className={ul}>
-          <li>Settings in your browser: until you clear them on the <Link to="/data" className="text-sky hover:underline">Your data</Link> page or clear your browser data.</li>
+          <li>Settings in your browser: until you clear them on the <Link to="/data" className="text-sky underline underline-offset-2">Your data</Link> page or clear your browser data.</li>
           <li>With an account: until you delete the item or ask us to delete your account.</li>
           <li>Analytics and error reports: kept by Vercel for its standard retention period.</li>
         </ul>

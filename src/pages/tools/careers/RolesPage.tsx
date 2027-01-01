@@ -3,6 +3,7 @@ import React from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ROLE_KINDS, compareKinds, roleKind, roleLadder, skillsAsked, stepLabel, topOf, type Careers, type LadderStep, type RoleKind } from '../../../features/careers/model';
 import { BASE, Block, CareerShell, Empty, HowItIsMade, JobList, Logo, PageTitle, Pick, SkillBars, jobs, num } from '../../../features/careers/ui';
+import { usePageTitle } from '../../../lib/usePageTitle';
 import { useUrlState } from '../../../lib/useUrlState';
 
 const of = (careers: Careers, id: string) => careers.openings.filter((o) => o.kind === id);
@@ -38,6 +39,7 @@ export function RolePage() {
 }
 
 function Role({ kind, careers }: { kind: RoleKind; careers: Careers }) {
+  usePageTitle(`${kind.name}: skills and jobs`);
   const own = of(careers, kind.id);
   const ladder = roleLadder(own);
   const asked = skillsAsked(own, 10);
