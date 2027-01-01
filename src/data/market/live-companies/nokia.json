@@ -7,8 +7,8 @@
   "sector": "Telecom & Networking",
   "headquarters": "Espoo, Finland",
   "website": "https://www.nokia.com",
-  "lastSyncedAt": "2027-01-01T06:59:22.610Z",
-  "liveRoleCount": 3,
+  "lastSyncedAt": "2027-01-01T20:32:05.679Z",
+  "liveRoleCount": 2,
   "standalone": true,
   "noSkillIds": [
     "orc-fa-evmr-saasfaprod1-41021"
@@ -76,29 +76,6 @@
         "yearsMax": 12,
         "employment": "Full time"
       }
-    },
-    {
-      "id": "orc-fa-evmr-saasfaprod1-41021",
-      "title": "Regional Technology Specialist – Mission Critical & Enterprise",
-      "level": "Senior",
-      "location": "India",
-      "workplaceType": "hybrid",
-      "department": "Product, Portfolio & Solution Management",
-      "sourceUrl": "https://fa-evmr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/41021",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "c5189f9cf00968e8156a1364825e0b8cd10670c1bfeb20b6b367bc6ca9bc6c5c",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "Computer Science Fundamentals"
-      ],
-      "facts": {
-        "yearsMin": 8,
-        "employment": "Full time"
-      },
-      "lastVerified": "2026-12-29T07:12:48.191Z"
     }
   ]
 }

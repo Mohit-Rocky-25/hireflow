@@ -7,8 +7,8 @@
   "sector": "Process Automation, Measurement Instrumentation & SCADA",
   "headquarters": "Pune, Maharashtra",
   "website": "",
-  "lastSyncedAt": "2027-01-01T06:59:22.610Z",
-  "liveRoleCount": 20,
+  "lastSyncedAt": "2027-01-01T20:32:05.679Z",
+  "liveRoleCount": 19,
   "noSkillIds": [
     "orc-hdjq-26013214",
     "orc-hdjq-26015803",
@@ -638,29 +638,6 @@
         "yearsMax": 10,
         "employment": "Full time"
       }
-    },
-    {
-      "id": "orc-hdjq-26011272",
-      "title": "Global Engineering Director",
-      "level": "Director / Leadership",
-      "location": "Pune, India",
-      "workplaceType": "on-site",
-      "department": "Development Engineering General",
-      "sourceUrl": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26011272",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "9d430b4f49b707b0a9ae177a928df9be5aa6e78068ded23c5bdbfb255531b407",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "Computer Science Fundamentals"
-      ],
-      "facts": {
-        "yearsMin": 20,
-        "employment": "Full time"
-      },
-      "lastVerified": "2026-12-29T07:12:48.191Z"
     }
   ]
 }

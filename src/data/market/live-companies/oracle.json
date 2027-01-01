@@ -7,8 +7,8 @@
   "sector": "Technology",
   "headquarters": "Austin, TX",
   "website": "https://oracle.com/careers",
-  "lastSyncedAt": "2027-01-01T06:59:22.610Z",
-  "liveRoleCount": 20,
+  "lastSyncedAt": "2027-01-01T20:32:05.679Z",
+  "liveRoleCount": 19,
   "status": "verified",
   "confidence": "high",
   "roles": [
@@ -735,53 +735,6 @@
         "System design"
       ],
       "facts": {}
-    },
-    {
-      "id": "orc-eeho-347834",
-      "title": "Principal Platform Software Engineer",
-      "level": "Principal",
-      "location": "India",
-      "workplaceType": "unspecified",
-      "department": "Product and Research",
-      "sourceUrl": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/347834",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "14a756c6f76ef600f1582428c80beba7ba2af1e0a38c9410b0db37c2a02e67b6",
-      "competencies": [
-        "java",
-        "nodejs",
-        "typescript",
-        "aws",
-        "databases",
-        "devops",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Java",
-        "SQL",
-        "Distributed Systems",
-        "Microservices",
-        "Prometheus",
-        "Terraform",
-        "CI/CD Pipelines",
-        "Grafana",
-        "System Design",
-        "Root Cause Analysis & Debugging",
-        "Technical Leadership & Mentorship"
-      ],
-      "preferredSkills": [
-        "AWS",
-        "Azure",
-        "GCP",
-        "Git",
-        "JavaScript",
-        "Node.js"
-      ],
-      "facts": {
-        "yearsMin": 7,
-        "degree": "Bachelor’s or Master’s degree"
-      },
-      "lastVerified": "2026-12-29T07:12:48.191Z"
     }
   ]
 }

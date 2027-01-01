@@ -7,8 +7,8 @@
   "sector": "AI & Enterprise Search",
   "headquarters": "Palo Alto, USA",
   "website": "https://www.glean.com",
-  "lastSyncedAt": "2027-01-01T06:59:22.610Z",
-  "liveRoleCount": 4,
+  "lastSyncedAt": "2027-01-01T20:32:05.679Z",
+  "liveRoleCount": 3,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -132,48 +132,6 @@
       "facts": {
         "yearsMin": 7,
         "yearsMax": 10,
-        "degree": "Bachelor’s degree"
-      }
-    },
-    {
-      "id": "gh-4747460005",
-      "title": "Solutions Engineer (EMEA Shift)",
-      "level": "Mid-Level",
-      "location": "Bangalore, India",
-      "workplaceType": "unspecified",
-      "department": "503 Solutions Engineering",
-      "sourceUrl": "https://job-boards.greenhouse.io/gleanwork/jobs/4747460005",
-      "firstSeen": "2026-12-29T14:22:56.984Z",
-      "posted": "2026-11-04",
-      "contentHash": "2e6d5a57ada600d8f3ad86c7527152801cfaad8feb57ab0583c616b934d6198b",
-      "competencies": [
-        "aws",
-        "ml",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Generative AI",
-        "Data Encryption & SSL/TLS",
-        "AWS",
-        "GCP",
-        "Azure",
-        "OAuth2 & JWT",
-        "Security Compliance",
-        "Jira",
-        "Jira & Agile"
-      ],
-      "named": [
-        "Generative AI / LLMs",
-        "AWS",
-        "Azure",
-        "Google Cloud",
-        "Git",
-        "ServiceNow",
-        "Jira"
-      ],
-      "facts": {
-        "yearsMin": 4,
         "degree": "Bachelor’s degree"
       }
     }

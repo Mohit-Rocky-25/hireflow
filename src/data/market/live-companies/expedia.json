@@ -7,8 +7,8 @@
   "sector": "Travel Tech",
   "headquarters": "Seattle, USA",
   "website": "https://www.expediagroup.com",
-  "lastSyncedAt": "2027-01-01T06:59:22.610Z",
-  "liveRoleCount": 3,
+  "lastSyncedAt": "2027-01-01T20:32:05.679Z",
+  "liveRoleCount": 1,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -50,81 +50,6 @@
         "yearsMin": 5,
         "employment": "Full time"
       }
-    },
-    {
-      "id": "wd-expedia-R-111464-1",
-      "title": "Oracle Cloud EPM TRCS Engineer",
-      "level": "Senior",
-      "location": "Bengaluru, Gurugram, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://expedia.wd108.myworkdayjobs.com/search/job/India---Gurgaon/Oracle-Cloud-EPM-TRCS-Engineer_R-111464-1",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "dc595fec2f8e99a43beeffdebcb36fd21bdb5b1351284cd70fe857cd26db8ffa",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "System Design",
-        "Data Governance & Quality",
-        "Release Management",
-        "REST APIs",
-        "ETL Pipelines",
-        "Root Cause Analysis & Debugging"
-      ],
-      "facts": {
-        "yearsMin": 7,
-        "degree": "Bachelor’s or Master’s degree",
-        "employment": "Full time"
-      },
-      "lastVerified": "2026-12-29T07:12:48.191Z"
-    },
-    {
-      "id": "wd-expedia-R-112012",
-      "title": "Data Engineer III",
-      "level": "Senior",
-      "location": "Gurugram, India",
-      "workplaceType": "unspecified",
-      "sourceUrl": "https://expedia.wd108.myworkdayjobs.com/search/job/India---Gurgaon/Data-Engineer-III_R-112012",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "contentHash": "8b2125c05727251da5da2360ab3e2f5e6662d905197118d586cb1c18ca2dcd3d",
-      "competencies": [
-        "java",
-        "python",
-        "ml",
-        "databases",
-        "devops",
-        "security",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Distributed Systems",
-        "Message Queuing Patterns",
-        "ETL Pipelines",
-        "Grafana",
-        "Machine Learning",
-        "Generative AI",
-        "SQL",
-        "Python",
-        "Java",
-        "Data Modeling",
-        "CI/CD Pipelines",
-        "REST APIs",
-        "OAuth2 & JWT",
-        "Big Data Technologies",
-        "Apache Spark"
-      ],
-      "preferredSkills": [
-        "Kafka",
-        "Data Governance & Quality",
-        "Statistical Analysis & A/B Testing"
-      ],
-      "facts": {
-        "yearsMin": 5,
-        "employment": "Full time"
-      },
-      "lastVerified": "2026-12-29T07:12:48.191Z"
     }
   ]
 }

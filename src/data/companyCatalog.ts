@@ -8225,7 +8225,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "gradient": "from-violet-600 to-purple-700",
     "dataStatus": "live_verified",
     "sourceUrl": "https://www.expediagroup.com",
-    "openRoles": 3,
+    "openRoles": 1,
     "depth": "deep",
     "roles": [
       {
@@ -8244,42 +8244,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "5+ years of relevant experience",
           "Hands-on with System Design, SQL, Python, Machine Learning and Statistical Analysis & A/B Testing",
           "Nice to have: Big Data Technologies"
-        ]
-      },
-      {
-        "title": "Oracle Cloud EPM TRCS Engineer",
-        "level": "Senior",
-        "experienceLevel": "7+ years",
-        "desc": "Oracle Cloud EPM TRCS Engineer at Expedia Group (Bengaluru, Gurugram, India). The posting centres on System Design, Data Governance & Quality, Release Management and REST APIs, plus 2 more skills. It asks for 7+ years of experience and a bachelor's or master's degree.",
-        "location": "Bengaluru, Gurugram, India",
-        "competencies": [
-          "systemdesign",
-          "dsa"
-        ],
-        "requiredQualifications": [
-          "7+ years of relevant experience",
-          "Bachelor’s or Master’s degree",
-          "Hands-on with System Design, Data Governance & Quality, Release Management, REST APIs, ETL Pipelines and Root Cause Analysis & Debugging"
-        ]
-      },
-      {
-        "title": "Data Engineer III",
-        "level": "Senior",
-        "experienceLevel": "5+ years",
-        "desc": "Data Engineer III at Expedia Group (Gurugram, India). The posting centres on Distributed Systems, Message Queuing Patterns, ETL Pipelines and Grafana, plus 11 more skills. It asks for 5+ years of experience.",
-        "location": "Gurugram, India",
-        "competencies": [
-          "java",
-          "python",
-          "ml",
-          "databases",
-          "devops",
-          "security"
-        ],
-        "requiredQualifications": [
-          "5+ years of relevant experience",
-          "Hands-on with Distributed Systems, Message Queuing Patterns, ETL Pipelines, Grafana, Machine Learning and Generative AI",
-          "Nice to have: Kafka, Data Governance & Quality and Statistical Analysis & A/B Testing"
         ]
       }
     ]
@@ -9021,7 +8985,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "gradient": "from-rose-600 to-pink-700",
     "dataStatus": "live_verified",
     "sourceUrl": "https://www.glean.com",
-    "openRoles": 4,
+    "openRoles": 3,
     "depth": "deep",
     "roles": [
       {
@@ -9074,24 +9038,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "7–10 years of relevant experience",
           "Bachelor’s degree",
           "Hands-on with System Design, Message Queuing Patterns, Git, Release Management, CI/CD Pipelines and Data Modeling"
-        ]
-      },
-      {
-        "title": "Solutions Engineer (EMEA Shift)",
-        "level": "Mid-Level",
-        "experienceLevel": "4+ years",
-        "desc": "Solutions Engineer (EMEA Shift) at Glean, 503 Solutions Engineering (Bangalore, India). The posting centres on Generative AI, Data Encryption & SSL/TLS, AWS and GCP, plus 5 more skills. It asks for 4+ years of experience and a bachelor's degree.",
-        "location": "Bangalore, India",
-        "competencies": [
-          "aws",
-          "ml",
-          "security",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "4+ years of relevant experience",
-          "Bachelor’s degree",
-          "Hands-on with Generative AI, Data Encryption & SSL/TLS, AWS, GCP, Azure and OAuth2 & JWT"
         ]
       }
     ]
@@ -12530,7 +12476,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "gradient": "from-cyan-600 to-blue-700",
     "dataStatus": "live_verified",
     "sourceUrl": "https://www.nokia.com",
-    "openRoles": 3,
+    "openRoles": 2,
     "depth": "deep",
     "roles": [
       {
@@ -12562,21 +12508,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "requiredQualifications": [
           "8–12 years of relevant experience",
           "Hands-on with C++, Linux, Algorithms and Computer Science Fundamentals"
-        ]
-      },
-      {
-        "title": "Regional Technology Specialist – Mission Critical & Enterprise",
-        "level": "Senior",
-        "experienceLevel": "8+ years",
-        "desc": "Regional Technology Specialist – Mission Critical & Enterprise at Nokia, Product, Portfolio & Solution Management (hybrid, India). The posting centres on Computer Science Fundamentals. It asks for 8+ years of experience.",
-        "location": "India",
-        "competencies": [
-          "systemdesign",
-          "dsa"
-        ],
-        "requiredQualifications": [
-          "8+ years of relevant experience",
-          "Hands-on with Computer Science Fundamentals"
         ]
       }
     ]
@@ -18294,7 +18225,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "gradient": "from-cyan-600 to-blue-700",
     "dataStatus": "live_verified",
     "sourceUrl": "https://www.tower-research.com",
-    "openRoles": 6,
+    "openRoles": 5,
     "depth": "deep",
     "roles": [
       {
@@ -18348,24 +18279,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "3–7 years of relevant experience",
           "PhD",
           "Hands-on with Machine Learning, System Design, Kubernetes, Python, Rust and Go"
-        ]
-      },
-      {
-        "title": "Reliability Engineer II",
-        "level": "Mid-Level",
-        "experienceLevel": "2–6 years",
-        "desc": "Reliability Engineer II at Tower Research Capital, Post-Trade (Gurgaon). The posting centres on Machine Learning, System Design, Java and Python, plus 8 more skills. It asks for 2–6 years of experience.",
-        "location": "Gurgaon",
-        "competencies": [
-          "java",
-          "python",
-          "ml",
-          "databases",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "2–6 years of relevant experience",
-          "Hands-on with Machine Learning, System Design, Java, Python, Linux and Shell Scripting"
         ]
       },
       {
@@ -18441,24 +18354,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "title": "Forward Deployed Engineer",
         "level": "Senior",
         "experienceLevel": "8+ years",
-        "desc": "Forward Deployed Engineer at Turing, Enterprise AI (Gurugram, Haryana, India). The posting centres on Generative AI, ETL Pipelines, Distributed Systems and System Design, plus 2 more skills. It asks for 8+ years of experience.",
-        "location": "Gurugram, Haryana, India",
-        "competencies": [
-          "python",
-          "ml",
-          "security",
-          "concurrency",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "8+ years of relevant experience",
-          "Hands-on with Generative AI, ETL Pipelines, Distributed Systems, System Design, Python and Security Compliance"
-        ]
-      },
-      {
-        "title": "Forward Deployed Engineer",
-        "level": "Senior",
-        "experienceLevel": "8+ years",
         "desc": "Forward Deployed Engineer at Turing, Enterprise AI (Mumbai, Maharashtra, India). The posting centres on Generative AI, ETL Pipelines, Distributed Systems and System Design, plus 2 more skills. It asks for 8+ years of experience.",
         "location": "Mumbai, Maharashtra, India",
         "competencies": [
@@ -18479,6 +18374,24 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "experienceLevel": "8+ years",
         "desc": "Forward Deployed Engineer at Turing, Enterprise AI (Bengaluru, Karnataka, India). The posting centres on Generative AI, ETL Pipelines, Distributed Systems and System Design, plus 2 more skills. It asks for 8+ years of experience.",
         "location": "Bengaluru, Karnataka, India",
+        "competencies": [
+          "python",
+          "ml",
+          "security",
+          "concurrency",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "8+ years of relevant experience",
+          "Hands-on with Generative AI, ETL Pipelines, Distributed Systems, System Design, Python and Security Compliance"
+        ]
+      },
+      {
+        "title": "Forward Deployed Engineer",
+        "level": "Senior",
+        "experienceLevel": "8+ years",
+        "desc": "Forward Deployed Engineer at Turing, Enterprise AI (Gurugram, Haryana, India). The posting centres on Generative AI, ETL Pipelines, Distributed Systems and System Design, plus 2 more skills. It asks for 8+ years of experience.",
+        "location": "Gurugram, Haryana, India",
         "competencies": [
           "python",
           "ml",
@@ -29040,7 +28953,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "dataStatus": "legacy_unaudited",
     "sourceUrl": "https://careers.jpmorgan.com/",
     "avgPackage": "₹25-55 LPA",
-    "openRoles": 5,
+    "openRoles": 4,
     "depth": "deep",
     "roles": [
       {
@@ -29642,27 +29555,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "10+ years of relevant experience",
           "Hands-on with OAuth2 & JWT, Data Governance & Quality, CI/CD Pipelines, SQL, Continuous Documentation and Data Modeling",
           "Nice to have: Kafka, Apache Spark, Big Data Technologies and Terraform"
-        ]
-      },
-      {
-        "title": "Site Reliability Engineer II",
-        "level": "Mid-Level",
-        "experienceLevel": "2+ years",
-        "desc": "Site Reliability Engineer II at J.P. Morgan, Software Engineering (Mumbai, India). The posting centres on Prometheus, Grafana, Site Reliability Engineering and API Gateway, plus 6 more skills. It asks for 2+ years of experience.",
-        "compensation": "₹25-55 LPA",
-        "location": "Mumbai, India",
-        "competencies": [
-          "java",
-          "aws",
-          "kubernetes",
-          "databases",
-          "devops",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "2+ years of relevant experience",
-          "Hands-on with Prometheus, Grafana, Site Reliability Engineering, API Gateway, Docker and Linux",
-          "Nice to have: Java, Microservices, AWS, Kubernetes and Elastic Container Service"
         ]
       },
       {
@@ -43045,22 +42937,19 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         ]
       },
       {
-        "title": "Technical Architect - Communication Cloud",
-        "level": "Lead / Staff",
-        "experienceLevel": "8+ years",
-        "desc": "Technical Architect - Communication Cloud at Salesforce (India) (Bengaluru, Hyderabad, Pune, India). The posting centres on Generative AI, Natural Language Processing, Data Modeling and Object-Oriented Design, plus 6 more skills. It asks for 8+ years of experience.",
+        "title": "Product Management Director, AI SRE and Event Intelligence",
+        "level": "Manager",
+        "experienceLevel": "12+ years",
+        "desc": "Product Management Director, AI SRE and Event Intelligence at Salesforce (India) (Hyderabad, India). The posting centres on Site Reliability Engineering, Machine Learning and Root Cause Analysis & Debugging. It asks for 12+ years of experience.",
         "compensation": "₹28-60 LPA",
-        "location": "Bengaluru, Hyderabad, Pune, India",
+        "location": "Hyderabad, India",
         "competencies": [
-          "typescript",
           "ml",
-          "devops",
-          "security",
           "systemdesign"
         ],
         "requiredQualifications": [
-          "8+ years of relevant experience",
-          "Hands-on with Generative AI, Natural Language Processing, Data Modeling, Object-Oriented Design, OAuth2 & JWT and CI/CD Pipelines"
+          "12+ years of relevant experience",
+          "Hands-on with Site Reliability Engineering, Machine Learning and Root Cause Analysis & Debugging"
         ]
       },
       {
@@ -43116,6 +43005,24 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         ]
       },
       {
+        "title": "Salesforce Technical Architect(Education cloud )",
+        "level": "Lead / Staff",
+        "experienceLevel": "9–14 years",
+        "desc": "Salesforce Technical Architect(Education cloud ) at Salesforce (India) (Bengaluru, Hyderabad, Pune, India). The posting centres on Generative AI, Object-Oriented Design, OAuth2 & JWT and Release Management, plus 3 more skills. It asks for 9–14 years of experience.",
+        "compensation": "₹28-60 LPA",
+        "location": "Bengaluru, Hyderabad, Pune, India",
+        "competencies": [
+          "ml",
+          "devops",
+          "security",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "9–14 years of relevant experience",
+          "Hands-on with Generative AI, Object-Oriented Design, OAuth2 & JWT, Release Management, Data Encryption & SSL/TLS and CI/CD Pipelines"
+        ]
+      },
+      {
         "title": "Director, Technical Consulting – Salesforce Principal Architect (Consumer Goods Domain)",
         "level": "Lead / Staff",
         "experienceLevel": "18+ years",
@@ -43129,6 +43036,22 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "requiredQualifications": [
           "18+ years of relevant experience",
           "Hands-on with Generative AI and Object-Oriented Design"
+        ]
+      },
+      {
+        "title": "Salesforce Technical Architect - B2B Commerce",
+        "level": "Lead / Staff",
+        "experienceLevel": "9–14 years",
+        "desc": "Salesforce Technical Architect - B2B Commerce at Salesforce (India) (Bengaluru, Hyderabad, Pune, India). The posting centres on Object-Oriented Design, OAuth2 & JWT, Release Management and Data Encryption & SSL/TLS, plus 1 more skill. It asks for 9–14 years of experience.",
+        "compensation": "₹28-60 LPA",
+        "location": "Bengaluru, Hyderabad, Pune, India",
+        "competencies": [
+          "security",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "9–14 years of relevant experience",
+          "Hands-on with Object-Oriented Design, OAuth2 & JWT, Release Management, Data Encryption & SSL/TLS and Technical Leadership & Mentorship"
         ]
       },
       {
@@ -43181,6 +43104,23 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "14+ years of relevant experience",
           "Hands-on with Data Modeling, Object-Oriented Design, Generative AI, Natural Language Processing, Feature Engineering and OAuth2 & JWT",
           "Nice to have: Machine Learning"
+        ]
+      },
+      {
+        "title": "Agentforce Technical Architect( Salesforce exp is a must)",
+        "level": "Lead / Staff",
+        "experienceLevel": "10+ years",
+        "desc": "Agentforce Technical Architect( Salesforce exp is a must) at Salesforce (India) (Bengaluru, Hyderabad, Pune, India). The posting centres on Object-Oriented Design, Generative AI, Release Management and OAuth2 & JWT, plus 2 more skills. It asks for 10+ years of experience.",
+        "compensation": "₹28-60 LPA",
+        "location": "Bengaluru, Hyderabad, Pune, India",
+        "competencies": [
+          "ml",
+          "security",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "10+ years of relevant experience",
+          "Hands-on with Object-Oriented Design, Generative AI, Release Management, OAuth2 & JWT, Data Encryption & SSL/TLS and Technical Leadership & Mentorship"
         ]
       },
       {
@@ -43342,24 +43282,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         ]
       },
       {
-        "title": "Data Cloud/Data 360 Architect (MC experience also required)",
-        "level": "Lead / Staff",
-        "experienceLevel": "9–14 years",
-        "desc": "Data Cloud/Data 360 Architect (MC experience also required) at Salesforce (India) (Bengaluru, Hyderabad, Pune, India). The posting centres on HTML5, CSS3, SQL and Generative AI, plus 5 more skills. It asks for 9–14 years of experience.",
-        "compensation": "₹28-60 LPA",
-        "location": "Bengaluru, Hyderabad, Pune, India",
-        "competencies": [
-          "ml",
-          "databases",
-          "security",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "9–14 years of relevant experience",
-          "Hands-on with HTML5, CSS3, SQL, Generative AI, Object-Oriented Design and OAuth2 & JWT"
-        ]
-      },
-      {
         "title": "Salesforce Success Architect - AMER Shifts (Salesforce Exp is mandatory)",
         "level": "Lead / Staff",
         "experienceLevel": "8+ years",
@@ -43373,24 +43295,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "requiredQualifications": [
           "8+ years of relevant experience",
           "Hands-on with System Design and GraphQL"
-        ]
-      },
-      {
-        "title": "Salesforce Technical Architect (Revenue Cloud Or Salesforce CPQ)/Healthcare/FINS",
-        "level": "Lead / Staff",
-        "experienceLevel": "10+ years",
-        "desc": "Salesforce Technical Architect (Revenue Cloud Or Salesforce CPQ)/Healthcare/FINS at Salesforce (India) (Bengaluru, Hyderabad, India). The posting centres on Generative AI, Java, HTML5 and JavaScript, plus 1 more skill. It asks for 10+ years of experience.",
-        "compensation": "₹28-60 LPA",
-        "location": "Bengaluru, Hyderabad, India",
-        "competencies": [
-          "java",
-          "typescript",
-          "ml",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "10+ years of relevant experience",
-          "Hands-on with Generative AI, Java, HTML5, JavaScript and Root Cause Analysis & Debugging"
         ]
       },
       {
@@ -43426,23 +43330,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "requiredQualifications": [
           "Bachelor’s degree",
           "Hands-on with Computer Science Fundamentals"
-        ]
-      },
-      {
-        "title": "Salesforce Technical Manager ( Salesforce Technical Architect exp is Manadatory )",
-        "level": "Manager",
-        "experienceLevel": "9–15 years",
-        "desc": "Salesforce Technical Manager ( Salesforce Technical Architect exp is Manadatory ) at Salesforce (India) (Bengaluru, Hyderabad, Pune, India). The posting centres on Generative AI, Object-Oriented Design, OAuth2 & JWT and Release Management, plus 1 more skill. It asks for 9–15 years of experience.",
-        "compensation": "₹28-60 LPA",
-        "location": "Bengaluru, Hyderabad, Pune, India",
-        "competencies": [
-          "ml",
-          "security",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "9–15 years of relevant experience",
-          "Hands-on with Generative AI, Object-Oriented Design, OAuth2 & JWT, Release Management and Technical Leadership & Mentorship"
         ]
       },
       {
@@ -43516,70 +43403,74 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         ]
       },
       {
-        "title": "Product Management Director, AI SRE and Event Intelligence",
-        "level": "Manager",
-        "experienceLevel": "12+ years",
-        "desc": "Product Management Director, AI SRE and Event Intelligence at Salesforce (India) (Hyderabad, India). The posting centres on Site Reliability Engineering, Machine Learning and Root Cause Analysis & Debugging. It asks for 12+ years of experience.",
-        "compensation": "₹28-60 LPA",
-        "location": "Hyderabad, India",
-        "competencies": [
-          "ml",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "12+ years of relevant experience",
-          "Hands-on with Site Reliability Engineering, Machine Learning and Root Cause Analysis & Debugging"
-        ]
-      },
-      {
-        "title": "Salesforce Technical Architect(Education cloud )",
+        "title": "Technical Architect - Communication Cloud",
         "level": "Lead / Staff",
-        "experienceLevel": "9–14 years",
-        "desc": "Salesforce Technical Architect(Education cloud ) at Salesforce (India) (Bengaluru, Hyderabad, Pune, India). The posting centres on Generative AI, Object-Oriented Design, OAuth2 & JWT and Release Management, plus 3 more skills. It asks for 9–14 years of experience.",
+        "experienceLevel": "8+ years",
+        "desc": "Technical Architect - Communication Cloud at Salesforce (India) (Bengaluru, Hyderabad, Pune, India). The posting centres on Generative AI, Data Modeling, Object-Oriented Design and CI/CD Pipelines, plus 4 more skills. It asks for 8+ years of experience.",
         "compensation": "₹28-60 LPA",
         "location": "Bengaluru, Hyderabad, Pune, India",
         "competencies": [
+          "typescript",
           "ml",
           "devops",
-          "security",
           "systemdesign"
         ],
         "requiredQualifications": [
-          "9–14 years of relevant experience",
-          "Hands-on with Generative AI, Object-Oriented Design, OAuth2 & JWT, Release Management, Data Encryption & SSL/TLS and CI/CD Pipelines"
+          "8+ years of relevant experience",
+          "Hands-on with Generative AI, Data Modeling, Object-Oriented Design, CI/CD Pipelines, Git and HTML5"
         ]
       },
       {
-        "title": "Salesforce Technical Architect - B2B Commerce",
+        "title": "Data Cloud/Data 360 Architect (MC experience also required)",
         "level": "Lead / Staff",
         "experienceLevel": "9–14 years",
-        "desc": "Salesforce Technical Architect - B2B Commerce at Salesforce (India) (Bengaluru, Hyderabad, Pune, India). The posting centres on Object-Oriented Design, OAuth2 & JWT, Release Management and Data Encryption & SSL/TLS, plus 1 more skill. It asks for 9–14 years of experience.",
-        "compensation": "₹28-60 LPA",
-        "location": "Bengaluru, Hyderabad, Pune, India",
-        "competencies": [
-          "security",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "9–14 years of relevant experience",
-          "Hands-on with Object-Oriented Design, OAuth2 & JWT, Release Management, Data Encryption & SSL/TLS and Technical Leadership & Mentorship"
-        ]
-      },
-      {
-        "title": "Agentforce Technical Architect( Salesforce exp is a must)",
-        "level": "Lead / Staff",
-        "experienceLevel": "10+ years",
-        "desc": "Agentforce Technical Architect( Salesforce exp is a must) at Salesforce (India) (Bengaluru, Hyderabad, Pune, India). The posting centres on Object-Oriented Design, Generative AI, Release Management and OAuth2 & JWT, plus 2 more skills. It asks for 10+ years of experience.",
+        "desc": "Data Cloud/Data 360 Architect (MC experience also required) at Salesforce (India) (Bengaluru, Hyderabad, Pune, India). The posting centres on HTML5, CSS3, SQL and Generative AI, plus 5 more skills. It asks for 9–14 years of experience.",
         "compensation": "₹28-60 LPA",
         "location": "Bengaluru, Hyderabad, Pune, India",
         "competencies": [
           "ml",
+          "databases",
           "security",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "9–14 years of relevant experience",
+          "Hands-on with HTML5, CSS3, SQL, Generative AI, Object-Oriented Design and OAuth2 & JWT"
+        ]
+      },
+      {
+        "title": "Salesforce Technical Architect (Revenue Cloud Or Salesforce CPQ)/Healthcare/FINS",
+        "level": "Lead / Staff",
+        "experienceLevel": "10+ years",
+        "desc": "Salesforce Technical Architect (Revenue Cloud Or Salesforce CPQ)/Healthcare/FINS at Salesforce (India) (Bengaluru, Hyderabad, India). The posting centres on Generative AI, Java, HTML5 and JavaScript, plus 1 more skill. It asks for 10+ years of experience.",
+        "compensation": "₹28-60 LPA",
+        "location": "Bengaluru, Hyderabad, India",
+        "competencies": [
+          "java",
+          "typescript",
+          "ml",
           "systemdesign"
         ],
         "requiredQualifications": [
           "10+ years of relevant experience",
-          "Hands-on with Object-Oriented Design, Generative AI, Release Management, OAuth2 & JWT, Data Encryption & SSL/TLS and Technical Leadership & Mentorship"
+          "Hands-on with Generative AI, Java, HTML5, JavaScript and Root Cause Analysis & Debugging"
+        ]
+      },
+      {
+        "title": "Salesforce Technical Manager ( Salesforce Technical Architect exp is Manadatory )",
+        "level": "Manager",
+        "experienceLevel": "9–15 years",
+        "desc": "Salesforce Technical Manager ( Salesforce Technical Architect exp is Manadatory ) at Salesforce (India) (Bengaluru, Hyderabad, Pune, India). The posting centres on Generative AI, Object-Oriented Design, OAuth2 & JWT and Release Management, plus 1 more skill. It asks for 9–15 years of experience.",
+        "compensation": "₹28-60 LPA",
+        "location": "Bengaluru, Hyderabad, Pune, India",
+        "competencies": [
+          "ml",
+          "security",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "9–15 years of relevant experience",
+          "Hands-on with Generative AI, Object-Oriented Design, OAuth2 & JWT, Release Management and Technical Leadership & Mentorship"
         ]
       },
       {
@@ -43621,7 +43512,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "dataStatus": "legacy_unaudited",
     "sourceUrl": "https://oracle.com/careers",
     "avgPackage": "₹12-25 LPA",
-    "openRoles": 20,
+    "openRoles": 19,
     "depth": "deep",
     "roles": [
       {
@@ -44348,28 +44239,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         ],
         "requiredQualifications": [
           "Hands-on with Distributed Systems, System Design, High Availability & Fault Tolerance, State Management, Design Systems and Root Cause Analysis & Debugging"
-        ]
-      },
-      {
-        "title": "Principal Platform Software Engineer",
-        "level": "Lead / Staff",
-        "experienceLevel": "7+ years",
-        "desc": "Principal Platform Software Engineer at Oracle, Product and Research (India). The posting centres on Java, SQL, Distributed Systems and Microservices, plus 7 more skills. It asks for 7+ years of experience and a bachelor's or master's degree.",
-        "compensation": "₹12-25 LPA",
-        "location": "India",
-        "competencies": [
-          "java",
-          "nodejs",
-          "typescript",
-          "aws",
-          "databases",
-          "devops"
-        ],
-        "requiredQualifications": [
-          "7+ years of relevant experience",
-          "Bachelor’s or Master’s degree",
-          "Hands-on with Java, SQL, Distributed Systems, Microservices, Prometheus and Terraform",
-          "Nice to have: AWS, Azure, GCP, Git and JavaScript"
         ]
       },
       {
@@ -62978,23 +62847,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         ]
       },
       {
-        "title": "Sr. Manager - Security Engineering and Architecture 4D",
-        "level": "Manager",
-        "experienceLevel": "Manager",
-        "desc": "Sr. Manager - Security Engineering and Architecture 4D at Genpact (hybrid, Bengaluru, India). The posting centres on Cybersecurity, Web Security & OWASP, AWS and Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Bengaluru, India",
-        "competencies": [
-          "aws",
-          "security",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with Cybersecurity, Web Security & OWASP, AWS and Computer Science Fundamentals"
-        ]
-      },
-      {
         "title": "Tech Lead, Application Development 4C",
         "level": "Lead / Staff",
         "experienceLevel": "Lead / Staff",
@@ -63030,22 +62882,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "requiredQualifications": [
           "Bachelor’s or Master’s degree",
           "Hands-on with Java, Spring Boot, Microservices, REST APIs, Object-Oriented Design and Unit Testing"
-        ]
-      },
-      {
-        "title": "Architect, Automation 4D",
-        "level": "Lead / Staff",
-        "experienceLevel": "Lead / Staff",
-        "desc": "Architect, Automation 4D at Genpact (Hyderabad, India). The posting centres on SQL and Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Hyderabad, India",
-        "competencies": [
-          "databases",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with SQL and Computer Science Fundamentals"
         ]
       },
       {
@@ -63087,35 +62923,37 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         ]
       },
       {
-        "title": "Sr. Solution Architect 3",
+        "title": "Sr. Technical Architect 3",
         "level": "Lead / Staff",
         "experienceLevel": "Lead / Staff",
-        "desc": "Sr. Solution Architect 3 at Genpact (hybrid, Bengaluru, India). The posting centres on AWS and Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
+        "desc": "Sr. Technical Architect 3 at Genpact (hybrid, Gurugram, India). The posting centres on AWS, Kubernetes and Cloud Architecture. It asks for a bachelor's or master's degree.",
         "compensation": "₹3.5-12 LPA",
-        "location": "Bengaluru, India",
+        "location": "Gurugram, India",
         "competencies": [
           "aws",
+          "kubernetes",
           "systemdesign"
         ],
         "requiredQualifications": [
           "Bachelor’s or Master’s degree",
-          "Hands-on with AWS and Computer Science Fundamentals"
+          "Hands-on with AWS, Kubernetes and Cloud Architecture"
         ]
       },
       {
-        "title": "Solution Architect - Data and Analytics 3",
-        "level": "Lead / Staff",
-        "experienceLevel": "Lead / Staff",
-        "desc": "Solution Architect - Data and Analytics 3 at Genpact (hybrid, Bengaluru, India). The posting centres on System Design and Computer Science Fundamentals. It asks for a bachelor's or master's degree.",
+        "title": "Sr. Data Scientist 4B",
+        "level": "Senior",
+        "experienceLevel": "Senior",
+        "desc": "Sr. Data Scientist 4B at Genpact (hybrid, Bengaluru, India). The posting centres on Machine Learning, Algorithms, Deep Learning and AWS, plus 3 more skills. It asks for a bachelor's or master's degree.",
         "compensation": "₹3.5-12 LPA",
         "location": "Bengaluru, India",
         "competencies": [
-          "systemdesign",
-          "dsa"
+          "aws",
+          "ml",
+          "systemdesign"
         ],
         "requiredQualifications": [
           "Bachelor’s or Master’s degree",
-          "Hands-on with System Design and Computer Science Fundamentals"
+          "Hands-on with Machine Learning, Algorithms, Deep Learning, AWS, Azure and Natural Language Processing"
         ]
       },
       {
@@ -63267,6 +63105,43 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "requiredQualifications": [
           "Bachelor’s degree",
           "Hands-on with AWS, Azure, GCP, Cloud Architecture, Linux and Kubernetes"
+        ]
+      },
+      {
+        "title": "Sr. Engineer, Cybersecurity 4B",
+        "level": "Senior",
+        "experienceLevel": "Senior",
+        "desc": "Sr. Engineer, Cybersecurity 4B at Genpact (hybrid, Hyderabad, India). The posting centres on Cybersecurity, High Availability & Fault Tolerance, Security Compliance and Azure. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Hyderabad, India",
+        "competencies": [
+          "aws",
+          "security",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Cybersecurity, High Availability & Fault Tolerance, Security Compliance and Azure"
+        ]
+      },
+      {
+        "title": "Sr. Data Engineer 4B",
+        "level": "Senior",
+        "experienceLevel": "Senior",
+        "desc": "Sr. Data Engineer 4B at Genpact (hybrid, Bengaluru, India). The posting centres on Snowflake, Data Warehousing, SQL and AWS, plus 9 more skills. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "python",
+          "aws",
+          "ml",
+          "databases",
+          "devops",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Snowflake, Data Warehousing, SQL, AWS, Scalable Logging & Monitoring and Data Lake Architecture"
         ]
       },
       {
@@ -63491,77 +63366,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         ]
       },
       {
-        "title": "Sr. Technical Architect 3",
-        "level": "Lead / Staff",
-        "experienceLevel": "Lead / Staff",
-        "desc": "Sr. Technical Architect 3 at Genpact (hybrid, Gurugram, India). The posting centres on AWS, Kubernetes and Cloud Architecture. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Gurugram, India",
-        "competencies": [
-          "aws",
-          "kubernetes",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with AWS, Kubernetes and Cloud Architecture"
-        ]
-      },
-      {
-        "title": "Sr. Data Scientist 4B",
-        "level": "Senior",
-        "experienceLevel": "Senior",
-        "desc": "Sr. Data Scientist 4B at Genpact (hybrid, Bengaluru, India). The posting centres on Machine Learning, Algorithms, Deep Learning and AWS, plus 3 more skills. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Bengaluru, India",
-        "competencies": [
-          "aws",
-          "ml",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with Machine Learning, Algorithms, Deep Learning, AWS, Azure and Natural Language Processing"
-        ]
-      },
-      {
-        "title": "Sr. Engineer, Cybersecurity 4B",
-        "level": "Senior",
-        "experienceLevel": "Senior",
-        "desc": "Sr. Engineer, Cybersecurity 4B at Genpact (hybrid, Hyderabad, India). The posting centres on Cybersecurity, High Availability & Fault Tolerance, Security Compliance and Azure. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Hyderabad, India",
-        "competencies": [
-          "aws",
-          "security",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with Cybersecurity, High Availability & Fault Tolerance, Security Compliance and Azure"
-        ]
-      },
-      {
-        "title": "Sr. Data Engineer 4B",
-        "level": "Senior",
-        "experienceLevel": "Senior",
-        "desc": "Sr. Data Engineer 4B at Genpact (hybrid, Bengaluru, India). The posting centres on Snowflake, Data Warehousing, SQL and AWS, plus 9 more skills. It asks for a bachelor's or master's degree.",
-        "compensation": "₹3.5-12 LPA",
-        "location": "Bengaluru, India",
-        "competencies": [
-          "python",
-          "aws",
-          "ml",
-          "databases",
-          "devops",
-          "systemdesign"
-        ],
-        "requiredQualifications": [
-          "Bachelor’s or Master’s degree",
-          "Hands-on with Snowflake, Data Warehousing, SQL, AWS, Scalable Logging & Monitoring and Data Lake Architecture"
-        ]
-      },
-      {
         "title": "Sr. Integration Engineer, Product 4B",
         "level": "Senior",
         "experienceLevel": "Senior",
@@ -63576,6 +63380,70 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
         "requiredQualifications": [
           "Bachelor’s or Master’s degree",
           "Hands-on with REST APIs, Java, Microservices, Spring Boot, System Design and Integration Testing"
+        ]
+      },
+      {
+        "title": "Sr. Manager - Security Engineering and Architecture 4D",
+        "level": "Manager",
+        "experienceLevel": "Manager",
+        "desc": "Sr. Manager - Security Engineering and Architecture 4D at Genpact (hybrid, Bengaluru, India). The posting centres on Cybersecurity and Web Security & OWASP. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "security",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with Cybersecurity and Web Security & OWASP"
+        ]
+      },
+      {
+        "title": "Architect, Automation 4D",
+        "level": "Lead / Staff",
+        "experienceLevel": "Lead / Staff",
+        "desc": "Architect, Automation 4D at Genpact (Hyderabad, India). The posting centres on SQL. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Hyderabad, India",
+        "competencies": [
+          "databases",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with SQL"
+        ]
+      },
+      {
+        "title": "Sr. Solution Architect 3",
+        "level": "Lead / Staff",
+        "experienceLevel": "Lead / Staff",
+        "desc": "Sr. Solution Architect 3 at Genpact (hybrid, Bengaluru, India). The posting centres on AWS. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "aws",
+          "systemdesign"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with AWS"
+        ]
+      },
+      {
+        "title": "Solution Architect - Data and Analytics 3",
+        "level": "Lead / Staff",
+        "experienceLevel": "Lead / Staff",
+        "desc": "Solution Architect - Data and Analytics 3 at Genpact (hybrid, Bengaluru, India). The posting centres on System Design. It asks for a bachelor's or master's degree.",
+        "compensation": "₹3.5-12 LPA",
+        "location": "Bengaluru, India",
+        "competencies": [
+          "systemdesign",
+          "dsa"
+        ],
+        "requiredQualifications": [
+          "Bachelor’s or Master’s degree",
+          "Hands-on with System Design"
         ]
       }
     ]
@@ -75296,7 +75164,7 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
     "gradient": "from-blue-600 to-indigo-600",
     "dataStatus": "sourced",
     "sourceUrl": null,
-    "openRoles": 20,
+    "openRoles": 19,
     "depth": "standard",
     "roles": [
       {
@@ -75638,21 +75506,6 @@ export const CATALOG_COMPANIES: CatalogCompany[] = [
           "6–10 years of relevant experience",
           "Hands-on with Performance & Load Testing",
           "Nice to have: Python"
-        ]
-      },
-      {
-        "title": "Global Engineering Director",
-        "level": "Manager",
-        "experienceLevel": "20+ years",
-        "desc": "Global Engineering Director at Emerson Process Management (India) Private Limited, Development Engineering General (Pune, India). The posting centres on Computer Science Fundamentals. It asks for 20+ years of experience.",
-        "location": "Pune, India",
-        "competencies": [
-          "systemdesign",
-          "dsa"
-        ],
-        "requiredQualifications": [
-          "20+ years of relevant experience",
-          "Hands-on with Computer Science Fundamentals"
         ]
       }
     ]
