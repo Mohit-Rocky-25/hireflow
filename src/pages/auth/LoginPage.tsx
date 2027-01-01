@@ -147,13 +147,13 @@ export function LoginPage({ initialMode }: { initialMode?: 'signin' | 'signup' }
             </div>
             <div>
               <h2 className="text-base font-bold text-white tracking-tight">HireFlow</h2>
-              <span className="text-[11px] text-silver">Cloud-First Career Workspace</span>
+              <span className="text-[11px] text-silver">Career tools for students</span>
             </div>
           </div>
 
           <div className="pt-1">
             <h1 className="text-xl font-bold text-white tracking-tight">
-              {mode === 'signin' ? 'Sign in to your account' : 'Create your cloud account'}
+              {mode === 'signin' ? 'Sign in to your account' : 'Create your account'}
             </h1>
             <p className="text-xs text-silver mt-1 leading-relaxed">
               <span className="max-md:hidden">{TOOLS_HELD ? 'Sign in with Google to keep your plan and saved work in a private account.' : 'Sign in with Google to check your resume and keep your scans in a private account.'}</span>
@@ -166,9 +166,8 @@ export function LoginPage({ initialMode }: { initialMode?: 'signin' | 'signup' }
               role="alert"
               className="p-3 text-xs bg-warning-text/10 border border-warning-text/30 text-warning-text rounded-xl leading-relaxed"
             >
-              Cloud auth not configured:{' '}
-              {configStatus.invalidReason ||
-                `missing ${configStatus.missingVars.join(', ')}. Configure Supabase env vars to enable sign-in.`}
+              Sign-in is not available right now. You can keep using every open tool.
+              {import.meta.env.DEV && ` (${configStatus.invalidReason || `missing ${configStatus.missingVars.join(', ')}`})`}
             </div>
           )}
 
@@ -226,10 +225,11 @@ export function LoginPage({ initialMode }: { initialMode?: 'signin' | 'signup' }
           <form onSubmit={handleSubmit} className="space-y-3.5">
             {mode === 'signup' && (
               <div>
-                <label className="block text-xs font-medium text-foreground mb-1">Full Name</label>
+                <label htmlFor="loginpage-full-name" className="block text-xs font-medium text-foreground mb-1">Full Name</label>
                 <div className="relative">
                   <User className="w-4 h-4 absolute left-3 top-3 text-silver" />
                   <input
+ id="loginpage-full-name"
                     type="text"
                     required
                     value={fullName}
@@ -242,10 +242,11 @@ export function LoginPage({ initialMode }: { initialMode?: 'signin' | 'signup' }
             )}
 
             <div>
-              <label className="block text-xs font-medium text-foreground mb-1">Email Address</label>
+              <label htmlFor="loginpage-email-address" className="block text-xs font-medium text-foreground mb-1">Email Address</label>
               <div className="relative">
                 <Mail className="w-4 h-4 absolute left-3 top-3 text-silver" />
                 <input
+ id="loginpage-email-address"
                   type="email"
                   required
                   value={email}
@@ -257,10 +258,11 @@ export function LoginPage({ initialMode }: { initialMode?: 'signin' | 'signup' }
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-foreground mb-1">Password</label>
+              <label htmlFor="loginpage-password" className="block text-xs font-medium text-foreground mb-1">Password</label>
               <div className="relative">
                 <Lock className="w-4 h-4 absolute left-3 top-3 text-silver" />
                 <input
+ id="loginpage-password"
                   type={showPassword ? 'text' : 'password'}
                   required
                   value={password}

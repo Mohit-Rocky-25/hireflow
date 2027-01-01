@@ -3,7 +3,7 @@
 // ============================================================
 import { PrivacyChoicesGate, useAnalyticsAllowed } from './features/privacy/PrivacyChoicesGate';
 import { SignOutConfirmDialog } from './features/auth/SignOutConfirm';
-import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { reportError } from './lib/monitoring/errorReporter';
 // Loaded only on Vercel production builds, so dev servers and other hosts never request it.
 const VercelAnalytics = React.lazy(() => import('@vercel/analytics/react').then((m) => ({ default: m.Analytics })));
@@ -20,6 +20,7 @@ import { SignInSheet } from './features/auth/SignInSheet';
 import { CloudSyncBanner } from './components/common/CloudSyncBanner';
 
 // Lazy-loaded Pages & Tools (C13: Code-splitting)
+const NotFoundPage = React.lazy(() => import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })));
 const LandingPage = React.lazy(() => import('./pages/LandingPage').then((m) => ({ default: m.LandingPage })));
 const MatchingDemo = React.lazy(() => import('./pages/demo/MatchingDemo').then((m) => ({ default: m.MatchingDemo })));
 const CompanyRolesPage = React.lazy(() => import('./pages/demo/CompanyRolesPage').then((m) => ({ default: m.CompanyRolesPage })));
@@ -110,7 +111,10 @@ function RouteChangeHandler() {
       document.title = exact;
     } else if (location.pathname.startsWith('/demo/company/')) {
       document.title = TOOLS_HELD ? ROUTE_TITLES['/demo'] : 'Company roles | HireFlow';
+    } else if (location.pathname.startsWith('/my-space')) {
+      document.title = 'My Space | HireFlow';
     } else {
+      // Career pages name their own company or role; an unknown address names itself too.
       document.title = 'HireFlow';
     }
 
@@ -130,24 +134,18 @@ function SkipToContent() {
   return (
     <a
       href="#main-content"
+      // Most pages mark their content with <main> or a heading rather than this id.
+      onClick={(e) => {
+        const target = document.querySelector<HTMLElement>('#main-content, main, h1');
+        if (!target) return;
+        e.preventDefault();
+        target.setAttribute('tabindex', '-1');
+        target.focus();
+      }}
       className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[999999] focus:px-4 focus:py-2 focus:bg-volt focus:text-black focus:rounded-md focus:font-bold focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-volt"
     >
       Skip to content
     </a>
-  );
-}
-
-function NotFoundPage() {
-  const navigate = useNavigate();
-  return (
-    <div className="min-h-screen bg-black text-white flex items-center justify-center p-6" id="main-content">
-      <ErrorState
-        title="Page not found"
-        message="This page does not exist, or it has moved."
-        actionLabel="Go to the home page"
-        onAction={() => navigate('/', { replace: true })}
-      />
-    </div>
   );
 }
 
@@ -367,7 +365,7 @@ export default function App() {
             <Route path="/login" element={<LoginPage initialMode="signin" />} />
             <Route path="/register" element={demoModeAvailable() ? <DemoRegisterPage /> : <Navigate to="/login" replace />} />
 
-            {/* Catch-all: robust 404 handler with ErrorState primitive (R-WAY-3) */}
+            {/* Any other address */}
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Suspense>

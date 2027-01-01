@@ -294,10 +294,10 @@ export function EventsTab({
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1.5 max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-warning-text/15 border border-warning-text/30 text-warning-text dark:text-warning-text text-xs font-black uppercase tracking-wider">
-              <span>National & Collegiate Flagship Hub</span>
+              <span>For college students</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-black text-foreground tracking-tight">
-              Premier Hackathons, Codathons & Direct Hiring Pathways
+              Hackathons and contests that can lead to a job
             </h2>
             <p className="text-xs sm:text-sm text-text-secondary leading-relaxed">
               Target premier campus challenges like <strong>Smart India Hackathon</strong>, <strong>Flipkart GRiD</strong>, <strong>Goldman Sachs India Hackathon</strong>, <strong>Tata Steel AI</strong>, and <strong>TCS CodeVita</strong> offering direct Pre-Placement Interviews (PPIs) and verifiable project evidence.
@@ -314,7 +314,7 @@ export function EventsTab({
               }`}
             >
               <Briefcase className="w-3.5 h-3.5" />
-              <span>{onlyHiringPipeline ? 'Showing PPO/PPI Routes Only' : 'Filter Direct Hiring Routes'}</span>
+              <span>{onlyHiringPipeline ? 'Showing hiring contests only' : 'Only contests that hire'}</span>
             </button>
 
             <button
@@ -337,6 +337,7 @@ export function EventsTab({
         <div className="relative">
           <Search className="w-5 h-5 text-primary absolute left-4 top-1/2 -translate-y-1/2" />
           <input
+ aria-label="Search hackathons by name, company, or domain"
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -348,10 +349,11 @@ export function EventsTab({
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
           {/* Event Type */}
           <div className="space-y-1.5">
-            <label className="text-xs font-black uppercase tracking-wider text-foreground block">
+            <label htmlFor="eventstab-event-type" className="text-xs font-black uppercase tracking-wider text-foreground block">
               Event Type
             </label>
             <select
+ id="eventstab-event-type"
               value={selectedType}
               onChange={(e) => setSelectedType(e.target.value)}
               className="w-full px-3 py-2.5 rounded-xl bg-surface-2 hover:bg-surface border-2 border-border/90 hover:border-warning-text/50 focus:border-warning-text text-sm font-bold text-foreground focus:outline-none transition-all cursor-pointer shadow-2xs"
@@ -368,10 +370,11 @@ export function EventsTab({
 
           {/* College Branch */}
           <div className="space-y-1.5">
-            <label className="text-xs font-black uppercase tracking-wider text-foreground block">
+            <label htmlFor="eventstab-college-branch" className="text-xs font-black uppercase tracking-wider text-foreground block">
               College Branch
             </label>
             <select
+ id="eventstab-college-branch"
               value={selectedBranch}
               onChange={(e) => setSelectedBranch(e.target.value)}
               className="w-full px-3 py-2.5 rounded-xl bg-surface-2 hover:bg-surface border-2 border-border/90 hover:border-warning-text/50 focus:border-warning-text text-sm font-bold text-foreground focus:outline-none transition-all cursor-pointer shadow-2xs"
@@ -385,10 +388,11 @@ export function EventsTab({
 
           {/* Target Role */}
           <div className="space-y-1.5">
-            <label className="text-xs font-black uppercase tracking-wider text-foreground block">
+            <label htmlFor="eventstab-target-role" className="text-xs font-black uppercase tracking-wider text-foreground block">
               Target Role
             </label>
             <select
+ id="eventstab-target-role"
               value={selectedRole}
               onChange={(e) => setSelectedRole(e.target.value)}
               className="w-full px-3 py-2.5 rounded-xl bg-surface-2 hover:bg-surface border-2 border-border/90 hover:border-warning-text/50 focus:border-warning-text text-sm font-bold text-foreground focus:outline-none transition-all cursor-pointer shadow-2xs"
@@ -404,10 +408,11 @@ export function EventsTab({
 
           {/* Verification Trust */}
           <div className="space-y-1.5">
-            <label className="text-xs font-black uppercase tracking-wider text-foreground block">
+            <label htmlFor="eventstab-trust-level" className="text-xs font-black uppercase tracking-wider text-foreground block">
               Trust Level
             </label>
             <select
+ id="eventstab-trust-level"
               value={selectedTrust}
               onChange={(e) => setSelectedTrust(e.target.value)}
               className="w-full px-3 py-2.5 rounded-xl bg-surface-2 hover:bg-surface border-2 border-border/90 hover:border-warning-text/50 focus:border-warning-text text-sm font-bold text-foreground focus:outline-none transition-all cursor-pointer shadow-2xs"
@@ -421,10 +426,11 @@ export function EventsTab({
 
                     {/* Eligibility Filter */}
           <div className="space-y-1.5">
-            <label className="text-xs font-black uppercase tracking-wider text-foreground block">
+            <label htmlFor="eventstab-eligibility" className="text-xs font-black uppercase tracking-wider text-foreground block">
               Eligibility
             </label>
             <select
+ id="eventstab-eligibility"
               value={selectedEligibility}
               onChange={(e) => setSelectedEligibility(e.target.value)}
               className="w-full px-3 py-2.5 rounded-xl bg-surface-2 hover:bg-surface border-2 border-border/90 hover:border-warning-text/50 focus:border-warning-text text-sm font-bold text-foreground focus:outline-none transition-all cursor-pointer shadow-2xs"
@@ -438,10 +444,11 @@ export function EventsTab({
 
           {/* Special Flag */}
           <div className="space-y-1.5">
-            <label className="text-xs font-black uppercase tracking-wider text-foreground block">
+            <label htmlFor="eventstab-attribute-flag" className="text-xs font-black uppercase tracking-wider text-foreground block">
               Attribute / Flag
             </label>
             <select
+ id="eventstab-attribute-flag"
               value={selectedFlag}
               onChange={(e) => setSelectedFlag(e.target.value)}
               className="w-full px-3 py-2.5 rounded-xl bg-surface-2 hover:bg-surface border-2 border-border/90 hover:border-warning-text/50 focus:border-warning-text text-sm font-bold text-foreground focus:outline-none transition-all cursor-pointer shadow-2xs"
@@ -481,6 +488,7 @@ export function EventsTab({
           <div className="flex items-center gap-2">
             <span className="text-xs font-bold text-text-secondary">Sort by:</span>
             <select
+ aria-label="Sort by"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as any)}
               className="px-3 py-1.5 rounded-xl bg-surface-2 hover:bg-surface border border-border text-xs font-bold text-foreground focus:outline-none transition-all cursor-pointer"
@@ -626,9 +634,6 @@ export function EventsTab({
               key={event.id}
               onClick={() => onSelectOpportunity(event)}
               className="shiny-edge-card group relative bg-black border border-charcoal rounded-lg p-5 flex flex-col justify-between hover:border-volt transition-colors cursor-pointer space-y-4"
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') onSelectOpportunity(event); }}
             >
               {/* Top Section */}
               <div>

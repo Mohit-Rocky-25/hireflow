@@ -57,9 +57,6 @@ export function BriefCard({
     <div
       className="shiny-edge-card group relative bg-black border border-charcoal rounded-lg p-4 sm:p-5 flex flex-col justify-between hover:border-white/40 transition-colors cursor-pointer space-y-3"
       onClick={onOpen}
-      role="button"
-      tabIndex={0}
-      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onOpen(); } }}
     >
       <div className="space-y-2.5">
         {/* Badges row */}

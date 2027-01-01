@@ -100,7 +100,7 @@ export function AuthModal({ isOpen, onClose, initialMode = 'signin' }: AuthModal
             </div>
             <div>
               <h2 className="text-base font-bold text-white tracking-tight">HireFlow</h2>
-              <span className="text-[11px] text-silver">Cloud-First Career Workspace</span>
+              <span className="text-[11px] text-silver">Career tools for students</span>
             </div>
           </div>
           <button
@@ -139,8 +139,8 @@ export function AuthModal({ isOpen, onClose, initialMode = 'signin' }: AuthModal
             role="alert"
             className="p-3 text-xs bg-warning-text/10 border border-warning-text/30 text-warning-text rounded-xl"
           >
-            Cloud auth not configured:{' '}
-            {configStatus.invalidReason || `missing ${configStatus.missingVars.join(', ')}.`}
+            Sign-in is not available right now. You can keep using every open tool.
+              {import.meta.env.DEV && ` (${configStatus.invalidReason || `missing ${configStatus.missingVars.join(', ')}`})`}
           </div>
         )}
 
@@ -173,6 +173,7 @@ export function AuthModal({ isOpen, onClose, initialMode = 'signin' }: AuthModal
             <div className="relative">
               <User className="w-4 h-4 absolute left-3 top-3 text-silver" />
               <input
+ aria-label="Full Name"
                 type="text"
                 required
                 value={fullName}
@@ -186,6 +187,7 @@ export function AuthModal({ isOpen, onClose, initialMode = 'signin' }: AuthModal
           <div className="relative">
             <Mail className="w-4 h-4 absolute left-3 top-3 text-silver" />
             <input
+ aria-label="name@example.com"
               type="email"
               required
               value={email}
@@ -198,6 +200,7 @@ export function AuthModal({ isOpen, onClose, initialMode = 'signin' }: AuthModal
           <div className="relative">
             <Lock className="w-4 h-4 absolute left-3 top-3 text-silver" />
             <input
+ aria-label="Password"
               type={showPassword ? 'text' : 'password'}
               required
               value={password}

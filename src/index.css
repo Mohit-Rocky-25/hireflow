@@ -195,9 +195,12 @@ a.text-muted:hover {
 }
 
 /* ── Interactive Links (§2, §4, §7) ── */
-a {
-  text-decoration: none;
-  transition: color 150ms ease-out;
+/* In the base layer, so an `underline` class on a link still wins. */
+@layer base {
+  a {
+    text-decoration: none;
+    transition: color 150ms ease-out;
+  }
 }
 
 /* Default unstyled links get white text, without overriding utility classes */

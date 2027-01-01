@@ -16,7 +16,7 @@ export const SEMANTIC_TOKENS_DARK = {
 
   textPrimary: '#f2f2ef',
   textSecondary: '#a5a59e',
-  textTertiary: '#72726a',
+  textTertiary: '#8c8c83',
   textDisabled: '#484841',
   textOnAccent: '#12140a',
 

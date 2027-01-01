@@ -104,6 +104,7 @@ export interface ExposureDataPoint {
   month: number;
   bondExposure: number;
   clawbackExposure: number;
+  noticeExposure: number;
   totalAtStake: number;
   exposurePercentOfYearOneCash: number;
 }

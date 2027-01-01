@@ -9,6 +9,7 @@
 // ============================================================
 
 import type { ConfidenceLevel, OpportunityFlag, OpportunityRecord, OpportunityWindow, TrustLevel } from '../types';
+import { USD_TO_INR_EXCHANGE_RATE } from '../types';
 import { VERIFIED_CORRECTIONS, VERIFIED_ON, type VerifiedCorrection } from './verifiedCorrections';
 import DAILY_UPDATES from './dailyUpdates.json';
 
@@ -47,6 +48,23 @@ function feeIsUnknown(o: OpportunityRecord): boolean {
   const usd = o.feeDisplay?.usd;
   if (typeof usd === 'number') return false;
   return UNKNOWN_FEE_PATTERN.test(o.cost ?? '') || UNKNOWN_FEE_PATTERN.test(o.studentDiscountNote ?? '');
+}
+
+/** Rupee amounts written into the catalogue next to a dollar price, such as "$180 (~₹15,624)", follow today's one rate. */
+const DOLLARS_THEN_RUPEES = /(\$\s?([\d,]+(?:\.\d+)?)[^$₹]{0,12}~\s?₹\s?)([\d,]+)(?![\d.]*\s?(?:k|L|lakh|crore)\b)/gi;
+const ALREADY_CLOSE = 0.1;
+export const withCurrentRate = (text: string): string =>
+  text.replace(DOLLARS_THEN_RUPEES, (all, before: string, usd: string, inr: string) => {
+    const now = Math.round(Number(usd.replace(/,/g, '')) * USD_TO_INR_EXCHANGE_RATE);
+    // A very different amount is not this price in rupees (tax added, or another item): leave it as written.
+    return Math.abs(Number(inr.replace(/,/g, '')) / now - 1) <= ALREADY_CLOSE ? `${before}${now.toLocaleString('en-IN')}` : all;
+  });
+
+export function atCurrentRate<T>(value: T): T {
+  if (typeof value === 'string') return withCurrentRate(value) as T;
+  if (Array.isArray(value)) return value.map(atCurrentRate) as T;
+  if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, atCurrentRate(v)])) as T;
+  return value;
 }
 
 export function normaliseRecord(o: OpportunityRecord): OpportunityRecord {
@@ -130,7 +148,7 @@ function removeClaims(text: string | undefined, claims: string[]): string | unde
 function feeText(fee: NonNullable<VerifiedCorrection['fee']>): string {
   if (fee.isFree) return 'Free';
   if (typeof fee.inr === 'number' && fee.inr > 0) return `₹${fee.inr.toLocaleString('en-IN', { minimumFractionDigits: Number.isInteger(fee.inr) ? 0 : 2, maximumFractionDigits: 2 })}`;
-  if (typeof fee.usd === 'number' && fee.usd > 0) return `$${fee.usd} (~₹${Math.round(fee.usd * 86.8).toLocaleString('en-IN')})`;
+  if (typeof fee.usd === 'number' && fee.usd > 0) return `$${fee.usd} (~₹${Math.round(fee.usd * USD_TO_INR_EXCHANGE_RATE).toLocaleString('en-IN')})`;
   return UNKNOWN_FEE_TEXT;
 }
 

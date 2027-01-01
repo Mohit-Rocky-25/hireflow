@@ -3,6 +3,7 @@ import React from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { MIN_READ, STEPS, fieldName, skillsAsked, topOf, daysBetween, yearsAsked, type CareerCompany, type Careers } from '../../../features/careers/model';
 import { BASE, Block, CareerShell, CompanyRow, Empty, HowItIsMade, JobList, Logo, Out, SkillBars, day, num } from '../../../features/careers/ui';
+import { usePageTitle } from '../../../lib/usePageTitle';
 import { useUrlState } from '../../../lib/useUrlState';
 
 export function CompanyPage() {
@@ -21,6 +22,7 @@ const FIRST = 12;
 /** From this many days on, the page says its jobs may have closed since. */
 const OLD_READING_DAYS = 3;
 function Company({ company: c, careers }: { company: CareerCompany; careers: Careers }) {
+  usePageTitle(`${c.name}: open tech jobs in India`);
   const url = useUrlState();
   const level = url.get('level');
   const list = level ? c.openings.filter((o) => o.step === level) : c.openings;

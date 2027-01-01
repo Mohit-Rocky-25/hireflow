@@ -279,7 +279,7 @@ export function YourDataPage() {
 
           <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
             <span className="text-[11px] font-mono text-silver">
-              {lastSyncedAt ? `Last synced: ${new Date(lastSyncedAt).toLocaleString()}` : 'Session active'}
+              {lastSyncedAt ? `Last synced: ${new Date(lastSyncedAt).toLocaleString()}` : 'Nothing saved to an account'}
             </span>
             <div className="flex flex-wrap gap-2">
               {isSignedIn && (
@@ -425,7 +425,7 @@ export function YourDataPage() {
                 {isSignedIn ? 'Delete everything' : 'Clear this browser'}
               </h2>
             </div>
-            <p className="mt-1 text-xs font-mono text-danger-text/80 leading-relaxed">
+            <p className="mt-1 text-xs font-mono text-danger-text leading-relaxed">
               {isSignedIn
                 ? 'Deletes every scan, saved item and file in your account. This cannot be undone.'
                 : 'Removes everything HireFlow keeps in this browser.'}

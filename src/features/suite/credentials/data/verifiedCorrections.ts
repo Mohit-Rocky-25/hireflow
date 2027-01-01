@@ -39,12 +39,17 @@ export const VERIFIED_CORRECTIONS: VerifiedCorrection[] = [
       "₹1,65,000 to ₹2,50,000 INR Stipend (India PPP)"
     ],
     "window": {
-      "label": "GSoC 2026 (contributor applications 16–31 Mar 2026; coding from 25 May; final submissions by 2 Nov 2026). 2027 dates not yet seen",
-      "opens": "2026-03-16",
-      "closes": "2026-11-02",
-      "status": "closed"
+      "label": "GSoC 2027: organisations announced 18 Feb, contributor applications 15 to 30 March 2027 (closes 18:00 UTC, 11:30 pm IST)",
+      "opens": "2027-03-15",
+      "closes": "2027-03-30",
+      "status": "upcoming"
     },
     "sources": [
+      {
+        "title": "GSoC 2027 flyer (Google)",
+        "url": "https://developers.google.com/open-source/gsoc/resources/downloads/GSoC2027Flyer.pdf",
+        "type": "official"
+      },
       {
         "title": "GSoC Timeline",
         "url": "https://developers.google.com/open-source/gsoc/timeline",
@@ -75,12 +80,17 @@ export const VERIFIED_CORRECTIONS: VerifiedCorrection[] = [
     },
     "removeClaims": [],
     "window": {
-      "label": "SIH 2025 Grand Finale began 8 Dec 2025 at 60 nodal centres; SIH 2026 dates not found",
-      "opens": "2025-12-08",
-      "closes": null,
-      "status": "check_official"
+      "label": "SIH 2026 is closed: ideas were due 9 October 2026 and the finale was planned for December. It starts each year with a round at your own college, in August to September; 2027 dates are not out",
+      "opens": null,
+      "closes": "2026-10-09",
+      "status": "closed"
     },
     "sources": [
+      {
+        "title": "Smart India Hackathon",
+        "url": "https://sih.gov.in/",
+        "type": "official"
+      },
       {
         "title": "PIB: SIH 2025 Grand Finale",
         "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2201244",
@@ -894,12 +904,17 @@ export const VERIFIED_CORRECTIONS: VerifiedCorrection[] = [
       "₹2,50,000 – ₹5,00,000 INR"
     ],
     "window": {
-      "label": "Three terms per year (2026 Term 3 referenced by projects); check LFX for Term 1 2027",
-      "opens": null,
-      "closes": null,
-      "status": "check_official"
+      "label": "CNCF Term 1 2027: applications 3 to 16 February 2027, term 8 March to 28 May. Other LFX projects set their own dates",
+      "opens": "2027-02-03",
+      "closes": "2027-02-16",
+      "status": "upcoming"
     },
     "sources": [
+      {
+        "title": "CNCF project newsletter, December 2026",
+        "url": "https://contribute.cncf.io/blog/2026/12/14/cloud-native-project-monthly-december-2026/",
+        "type": "official"
+      },
       {
         "title": "LF blog: A Fairer Stipend Model (2026)",
         "url": "https://www.linuxfoundation.org/blog/strengthening-lfx-mentoring-a-fairer-stipend-model-and-a-shared-standard-of-excellence",
@@ -930,12 +945,17 @@ export const VERIFIED_CORRECTIONS: VerifiedCorrection[] = [
     },
     "removeClaims": [],
     "window": {
-      "label": "SoK 2026 ran 15 Dec 2025 – 20 Mar 2026 (work 23 Jan–20 Mar). SoK 2027 dates not yet published; prior pattern: starts mid-Dec, applications close mid-Jan",
-      "opens": null,
-      "closes": null,
-      "status": "upcoming"
+      "label": "SoK 2027: applications 15 December 2026 to 14 January 2027, work 23 January to 20 March",
+      "opens": "2026-12-15",
+      "closes": "2027-01-14",
+      "status": "open_now"
     },
     "sources": [
+      {
+        "title": "Beginning of Season of KDE 2027",
+        "url": "https://mentorship.kde.org/blog/2026-12-12-sok-2027/",
+        "type": "official"
+      },
       {
         "title": "Season of KDE – KDE Mentorship",
         "url": "https://mentorship.kde.org/sok/",

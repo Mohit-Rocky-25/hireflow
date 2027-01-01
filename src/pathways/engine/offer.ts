@@ -240,6 +240,7 @@ export function evaluateOffer(input: OfferInput): OfferResult {
       month: m,
       bondExposure: currentBond,
       clawbackExposure: currentClawback,
+      noticeExposure: noticeBuyoutCost,
       totalAtStake,
       exposurePercentOfYearOneCash: exposurePercent
     });
@@ -275,12 +276,12 @@ export function evaluateOffer(input: OfferInput): OfferResult {
   const redFlags: OfferRedFlag[] = [];
   const questionsForHr: string[] = [];
 
-  if (bondMonths > 12) {
+  if (bondMonths > 12 && bondAmount > 0) {
     redFlags.push({
       id: 'bond_duration_excessive',
       severity: 'critical',
-      title: 'Extended Service Agreement (> 12 Months)',
-      description: `Offer mandates a ${bondMonths}-month service bond. Standard campus norms are 12 months or nil.`,
+      title: 'Bond longer than 12 months',
+      description: `This offer has a ${bondMonths}-month service bond. Campus offers usually have 12 months or none.`,
       thresholdUsed: 'bondMonths > 12',
       suggestedHrQuestion: `Can you clarify the legal basis of the ${bondMonths}-month bond and whether training expenses are amortized pro-rata?`
     });
@@ -438,12 +439,16 @@ export function compareOffers(offers: Array<{ name: string; input: OfferInput }>
 
   const summaryTradeoffs: string[] = [];
   if (evaluatedOffers.length > 1) {
-    summaryTradeoffs.push(
-      `Offer "${highestCash}" delivers the highest baseline monthly in-hand (₹${maxCash.toLocaleString('en-IN')}/mo at 0% variable).`
-    );
-    summaryTradeoffs.push(
-      `Offer "${lowestExposure}" imposes the lowest financial exit liability across 36 months.`
-    );
+    const cash = evaluatedOffers.map((o) => o.result.scenarios.zeroVariable.netInHandMonthly);
+    const atStake = evaluatedOffers.map((o) => Math.max(...o.result.exposureTimeline.map((e) => e.totalAtStake)));
+    const rupees = (n: number) => `₹${n.toLocaleString('en-IN')}`;
+    const same = (xs: number[]) => xs.every((x) => x === xs[0]);
+    summaryTradeoffs.push(same(cash)
+      ? `The monthly pay without any variable is the same: ${rupees(maxCash)}.`
+      : `${highestCash} pays the most each month without any variable: ${rupees(maxCash)}.`);
+    summaryTradeoffs.push(same(atStake)
+      ? `Leaving early can cost the same in each: up to ${rupees(minExposure)}, notice pay included.`
+      : `${lowestExposure} costs the least if you leave early: up to ${rupees(minExposure)}, against ${rupees(Math.max(...atStake))}. Both include notice pay.`);
   }
 
   return {

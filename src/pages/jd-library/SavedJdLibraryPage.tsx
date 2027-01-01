@@ -88,10 +88,10 @@ export function SavedJdLibraryPage() {
       <header className="max-md:hidden max-w-5xl mx-auto px-4 pt-4 pb-4 text-center sm:text-left">
         <h1 className="text-2xl font-mono font-bold tracking-tight text-white flex items-center gap-2 uppercase">
           <Briefcase className="h-6 w-6 text-volt" />
-          <span>Saved Job Description Library</span>
+          <span>Saved job posts</span>
         </h1>
         <p className="mt-1 text-sm font-mono text-silver">
-          Target postings, cross-posting skill demand aggregation, and fast multi-JD comparisons.
+          The job posts you kept, and the skills they share.
         </p>
       </header>
 
@@ -102,11 +102,11 @@ export function SavedJdLibraryPage() {
             <div className="flex items-center gap-2">
               <TrendingUp className="h-5 w-5 text-volt" />
               <h2 className="text-sm font-mono font-semibold text-white uppercase tracking-wider">
-                Demanded Skills Across Your Saved JDs
+                Skills your saved posts ask for
               </h2>
             </div>
             <span className="text-xs text-silver font-mono">
-              Based on {jds.length} saved JD{jds.length === 1 ? '' : 's'}
+              Based on {jds.length} saved post{jds.length === 1 ? '' : 's'}
             </span>
           </div>
 
@@ -116,14 +116,14 @@ export function SavedJdLibraryPage() {
               <div>
                 <p className="text-foreground font-medium font-mono">{demandResult.message}</p>
                 <p className="mt-0.5 text-silver font-mono text-[11px]">
-                  Save 3 or more postings to reveal overlapping skill requirements and evidence gaps.
+                  With 3 or more, you can see which skills come up most and which your resume is missing.
                 </p>
               </div>
             </div>
           ) : (
             <div className="space-y-4 overflow-x-auto">
               <p className="text-xs font-mono text-silver">
-                Sorted by weighted demand (mandatory requirements count 3x). Click any metric info icon to inspect calculation.
+                Most asked first. A must-have skill counts three times. Open the info icon to see how a number is worked out.
               </p>
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
                 {demandResult.skills.slice(0, 8).map((skill) => (
@@ -167,6 +167,7 @@ export function SavedJdLibraryPage() {
             <Search className="h-4 w-4 text-silver absolute left-3 top-2.5" />
             <input
               type="text"
+              aria-label="Search saved job posts"
               placeholder="Search title, company, skills..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -177,6 +178,7 @@ export function SavedJdLibraryPage() {
           <div className="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-end">
             {allTags.length > 0 && (
               <select
+                aria-label="Filter by tag"
                 value={selectedTag}
                 onChange={(e) => setSelectedTag(e.target.value)}
                 className="rounded border border-charcoal bg-surface px-3 py-2 text-xs font-mono text-white focus:border-volt focus:outline-none"
@@ -195,11 +197,11 @@ export function SavedJdLibraryPage() {
         {filteredJds.length === 0 ? (
           <div className="rounded border border-charcoal bg-surface p-8 text-center space-y-2">
             <Briefcase className="h-8 w-8 text-silver mx-auto" />
-            <h3 className="text-sm font-mono font-semibold text-white uppercase tracking-wider">No Job Descriptions Match</h3>
+            <h3 className="text-sm font-mono font-semibold text-white uppercase tracking-wider">{jds.length === 0 ? 'No saved job posts yet' : 'No saved post matches'}</h3>
             <p className="text-xs font-mono text-silver">
               {TOOLS_HELD
                 ? 'Saving new job posts opens with the resume check, which is coming soon.'
-                : 'Save job descriptions during ATS scanning or paste them into your library.'}
+                : 'Posts you check your resume against can be saved here.'}
             </p>
           </div>
         ) : (

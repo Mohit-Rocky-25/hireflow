@@ -31,7 +31,7 @@ export const OfferEvaluatorPage: React.FC = () => {
 
   // Contract Terms
   const [bondMonths, setBondMonths] = useState<number>(24);
-  const [bondAmount, setBondAmount] = useState<number>(200000);
+  const [bondAmount, setBondAmount] = useState<number>(0); // only a bond the user types counts
   const [bondProRata, setBondProRata] = useState<boolean>(true);
   const [clawbackMonths, setClawbackMonths] = useState<number>(12);
   const [clawbackPercent, setClawbackPercent] = useState<number>(100);
@@ -101,8 +101,8 @@ export const OfferEvaluatorPage: React.FC = () => {
       pfMode: 'statutory_ceiling'
     };
     return compareOffers([
-      { name: 'Primary Offer (Offer A)', input: offerAInput },
-      { name: 'Comparison Offer (Offer B)', input: offerBInput }
+      { name: 'Offer A', input: offerAInput },
+      { name: 'Offer B', input: offerBInput }
     ]);
   }, [showCompareModal, offerInput, offerBFixed, offerBVariable, offerBBond]);
 
@@ -125,16 +125,13 @@ export const OfferEvaluatorPage: React.FC = () => {
         <div className="max-md:hidden flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-charcoal pb-4">
           <div>
             <div className="flex items-center gap-2">
-              <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-volt/10 text-volt border border-volt/30 uppercase">
-                Zero Bias Engine
-              </span>
-              <span className="text-silver text-xs font-mono">FY 2026-27 Statutory Rules</span>
+              <span className="text-silver text-xs font-mono">Rules for FY 2026-27</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-bold text-white mt-2 tracking-tight">
-              Offer Evaluator & Take-Home Simulator
+              Offer calculator
             </h1>
             <p className="text-xs sm:text-sm text-silver mt-1">
-              Stays in your browser. Never uploaded. Uses income tax, EPF and labour rules for FY 2026-27.
+              Your take-home pay from any CTC. The numbers stay in your browser.
             </p>
           </div>
 
@@ -158,10 +155,8 @@ export const OfferEvaluatorPage: React.FC = () => {
         <div className="bg-near-black/60 border border-charcoal rounded-xl p-5 space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-xs font-mono uppercase tracking-wider text-silver font-semibold">
-              <span className="max-md:hidden">Step 1: 3-Input Fast Estimate (Budget 3)</span>
-              <span className="md:hidden">Quick estimate</span>
+              Quick estimate
             </h2>
-            <span className="text-[11px] font-mono text-silver">Live Simulation</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -453,23 +448,24 @@ export const OfferEvaluatorPage: React.FC = () => {
           <div className="flex items-center justify-between border-b border-charcoal pb-3">
             <div>
               <h2 className="text-sm font-bold text-white uppercase tracking-wider">
-                Exit Exposure Timeline (Months 0–36)
+                What leaving early can cost
               </h2>
               <p className="text-xs text-silver mt-0.5">
-                Financial obligation if you resign or leave before bond / clawback maturity.
+                The most you could be asked to pay, month by month. Notice pay applies only if you leave without serving your notice.
               </p>
             </div>
           </div>
 
-          <div className="overflow-x-auto max-md:max-h-[420px] max-md:overflow-y-auto">
-            <table className="w-full text-left text-xs font-mono">
+          <div role="region" aria-label="Cost of leaving, month by month" tabIndex={0} className="overflow-x-auto max-md:max-h-[420px] max-md:overflow-y-auto">
+            <table className="w-full text-left text-xs font-mono max-md:!table max-md:!max-w-none max-md:min-w-[460px]">
               <thead className="bg-black border-b border-charcoal text-silver">
                 <tr>
-                  <th className="p-2.5">Exit Month</th>
-                  <th className="p-2.5">Bond at Stake</th>
-                  <th className="p-2.5">Clawback at Stake</th>
-                  <th className="p-2.5">Total at Stake</th>
-                  <th className="p-2.5">% Year 1 Cash</th>
+                  <th className="p-2.5">If you leave in</th>
+                  <th className="p-2.5">Bond</th>
+                  <th className="p-2.5">Joining bonus to return</th>
+                  <th className="p-2.5">Notice pay</th>
+                  <th className="p-2.5">Total</th>
+                  <th className="p-2.5">Share of first-year pay</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-zinc-800/60 text-foreground">
@@ -478,6 +474,7 @@ export const OfferEvaluatorPage: React.FC = () => {
                     <td className="p-2.5 font-bold text-white">Month {item.month}</td>
                     <td className="p-2.5">{formatRupees(item.bondExposure)}</td>
                     <td className="p-2.5">{formatRupees(item.clawbackExposure)}</td>
+                    <td className="p-2.5">{formatRupees(item.noticeExposure)}</td>
                     <td className="p-2.5 font-bold text-volt">{formatRupees(item.totalAtStake)}</td>
                     <td className="p-2.5">{item.exposurePercentOfYearOneCash}%</td>
                   </tr>
@@ -496,14 +493,14 @@ export const OfferEvaluatorPage: React.FC = () => {
           <div className="flex items-center justify-between border-b border-charcoal pb-3">
             <div>
               <h2 className="text-sm font-bold text-white uppercase tracking-wider">
-                Red Flags & Verification Checklist
+                Things to check and ask HR
               </h2>
               <p className="text-xs text-silver mt-0.5">
-                Evaluated against statutory rules and standard compensation hygiene.
+                Worked out from the numbers you entered.
               </p>
             </div>
             <span className="text-xs font-mono text-silver">
-              {result.redFlags.length} Flag(s) Identified
+              {result.redFlags.length === 0 ? 'Nothing to flag' : `${result.redFlags.length} to check`}
             </span>
           </div>
 
@@ -564,7 +561,7 @@ export const OfferEvaluatorPage: React.FC = () => {
           <div className="bg-near-black border border-border-default rounded-xl max-w-3xl w-full p-5 space-y-5 max-h-[90vh] overflow-y-auto font-sans">
             <div className="flex items-center justify-between border-b border-charcoal pb-3">
               <h3 className="text-sm font-bold text-white uppercase tracking-wider">
-                Side-by-Side Offer Comparison
+                Compare two offers
               </h3>
               <button
                 onClick={() => setShowCompareModal(false)}
@@ -578,14 +575,14 @@ export const OfferEvaluatorPage: React.FC = () => {
 
             <div className="grid grid-cols-2 gap-4">
               <div className="p-3 bg-black rounded-lg border border-charcoal space-y-2">
-                <div className="font-bold text-white text-xs">Primary Offer (Offer A)</div>
+                <div className="font-bold text-white text-xs">Offer A</div>
                 <div className="text-xs font-mono text-silver">Fixed: {formatRupees(fixedAnnual)}</div>
                 <div className="text-xs font-mono text-silver">Variable: {formatRupees(variableAnnual)}</div>
-                <div className="text-xs font-mono text-silver">Bond: {formatRupees(bondAmount)}</div>
+                <div className="text-xs font-mono text-silver">Bond: {bondAmount > 0 ? formatRupees(bondAmount) : 'none'}</div>
               </div>
 
               <div className="p-3 bg-black rounded-lg border border-charcoal space-y-2">
-                <div className="font-bold text-white text-xs">Comparison Offer (Offer B)</div>
+                <div className="font-bold text-white text-xs">Offer B</div>
                 <div>
                   <label htmlFor="offer-input-8" className="block text-[11px] font-mono text-silver">Fixed Annual</label>
                   <input
@@ -610,7 +607,7 @@ export const OfferEvaluatorPage: React.FC = () => {
             </div>
 
             <div className="space-y-2 text-xs">
-              <div className="font-mono text-silver uppercase">Comparison Tradeoffs:</div>
+              <div className="font-mono text-silver uppercase">What differs:</div>
               <ul className="list-disc pl-5 space-y-1 text-foreground">
                 {comparisonResult.summaryTradeoffs.map((item, idx) => (
                   <li key={idx}>{item}</li>

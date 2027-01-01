@@ -80,10 +80,10 @@ export function ScanHistoryPage() {
       <header className="max-md:hidden max-w-5xl mx-auto px-4 pt-4 pb-4 text-center sm:text-left">
         <h1 className="text-2xl font-mono font-bold tracking-tight text-white flex items-center gap-2 uppercase">
           <History className="h-6 w-6 text-volt" />
-          <span>Scan History & Progression</span>
+          <span>Scan history</span>
         </h1>
         <p className="mt-1 text-sm font-mono text-silver">
-          Audit trail of resume evaluations, score trends over time, and side-by-side scan comparisons.
+          Every check you ran, and how your score moved.
         </p>
       </header>
 
@@ -91,11 +91,11 @@ export function ScanHistoryPage() {
         {scans.length === 0 ? (
           <div className="rounded border border-charcoal bg-surface p-12 text-center space-y-3">
             <History className="h-10 w-10 text-silver mx-auto" />
-            <h3 className="text-base font-mono font-semibold text-white uppercase tracking-wider">No Scan Records Yet</h3>
+            <h3 className="text-base font-mono font-semibold text-white uppercase tracking-wider">No checks yet</h3>
             <p className="text-xs font-mono text-silver max-w-sm mx-auto">
               {TOOLS_HELD
                 ? 'Resume checks are coming soon. Your checks will appear here once they open.'
-                : 'Run an ATS Resume scan or JD Match evaluation to automatically begin recording your progression.'}
+                : 'Check your resume against a job post and it will be listed here.'}
             </p>
           </div>
         ) : (

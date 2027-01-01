@@ -96,11 +96,11 @@ export function Top30DirectoryModal({
             <div className="flex items-center gap-2">
               <Award className="w-5 h-5 text-primary" />
               <h2 className="text-xl sm:text-2xl font-black text-foreground">
-                Verified Career Evidence Catalog Directory
+                All certificates, contests and programs
               </h2>
             </div>
             <p className="text-xs text-text-secondary mt-1">
-              Curated, verified benchmark catalog of {ALL_OPPORTUNITIES.length} high-value certifications, Indian hackathons, and open-source programs.
+              {ALL_OPPORTUNITIES.length} entries, each with its fee, usual dates and official page.
             </p>
           </div>
           <DialogNav onClose={onClose} closeLabel="Close modal" className="shrink-0" />
@@ -111,6 +111,7 @@ export function Top30DirectoryModal({
           <div className="relative w-full sm:max-w-md">
             <Search className="w-4 h-4 text-text-secondary absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
+ aria-label="Search by title, role, skill, or issuer"
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -132,7 +133,7 @@ export function Top30DirectoryModal({
               <span>Indian Flagships</span>
             </button>
 
-            <select
+            <select aria-label="Filter by tier"
               value={tierFilter}
               onChange={(e) => setTierFilter(e.target.value)}
               className="px-2.5 py-1.5 rounded-lg bg-surface-2 border border-border text-xs text-foreground focus:outline-none focus:border-primary font-medium"
@@ -143,7 +144,7 @@ export function Top30DirectoryModal({
               <option value="tier3">Tier 3 · Post-Core</option>
             </select>
 
-            <select
+            <select aria-label="Filter by kind"
               value={kindFilter}
               onChange={(e) => setKindFilter(e.target.value)}
               className="px-2.5 py-1.5 rounded-lg bg-surface-2 border border-border text-xs text-foreground focus:outline-none focus:border-primary font-medium"
@@ -164,7 +165,7 @@ export function Top30DirectoryModal({
                 <th className="py-3 px-3">#</th>
                 <th className="py-3 px-3">Opportunity Name</th>
                 <th className="py-3 px-3">Type</th>
-                <th className="py-3 px-3">Indian Market Fee (INR)</th>
+                <th className="py-3 px-3">Fee in India</th>
                 <th className="py-3 px-3">Best-For Roles</th>
                 <th className="py-3 px-3">Resume Val</th>
                 <th className="py-3 px-3">Typical Window</th>
