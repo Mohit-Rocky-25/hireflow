@@ -232,6 +232,15 @@ describe('Pathways Offer Evaluator Engine', () => {
   });
 
   describe('4. Side-by-Side Offer Comparison', () => {
+    it('names a better offer only when they really differ', () => {
+      const plain = { fixedAnnual: 600000, variableAnnualTarget: 0, joiningBonus: 0, bondMonths: 24, bondAmount: 0, taxRegime: 'new', pfMode: 'statutory_ceiling' } as const;
+      expect(compareOffers([{ name: 'Offer A', input: plain }, { name: 'Offer B', input: plain }]).summaryTradeoffs).toEqual([expect.stringContaining('is the same'), expect.stringContaining('can cost the same in each')]);
+      expect(evaluateOffer(plain).redFlags.map((f) => f.id)).not.toContain('bond_duration_excessive');
+      const bonded = compareOffers([{ name: 'Offer A', input: { ...plain, bondAmount: 200000 } }, { name: 'Offer B', input: plain }]).summaryTradeoffs;
+      expect(bonded[1]).toMatch(/^Offer B costs the least if you leave early/);
+      for (const m of evaluateOffer({ ...plain, bondAmount: 200000, joiningBonus: 50000 }).exposureTimeline) expect(Math.abs(m.bondExposure + m.clawbackExposure + m.noticeExposure - m.totalAtStake)).toBeLessThanOrEqual(1);
+    });
+
     it('evaluates and compares 3 offers side-by-side', () => {
       const comparison = compareOffers([
         {
