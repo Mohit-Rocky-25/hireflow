@@ -271,6 +271,7 @@ export function OpenSourceTab({
         <div className="relative">
           <Search className="w-5 h-5 text-primary absolute left-4 top-1/2 -translate-y-1/2" />
           <input
+ aria-label="Search open-source programs"
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -282,10 +283,11 @@ export function OpenSourceTab({
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
           {/* Program Type */}
           <div className="space-y-1.5">
-            <label className="text-xs font-black uppercase tracking-wider text-foreground block">
+            <label htmlFor="opensourcetab-program-type" className="text-xs font-black uppercase tracking-wider text-foreground block">
               Program Type
             </label>
             <select
+ id="opensourcetab-program-type"
               value={selectedType}
               onChange={(e) => setSelectedType(e.target.value)}
               className="w-full px-3 py-2.5 rounded-xl bg-surface-2 hover:bg-surface border-2 border-border/90 hover:border-success-text/50 focus:border-success-text text-sm font-bold text-foreground focus:outline-none transition-all cursor-pointer shadow-2xs"
@@ -299,10 +301,11 @@ export function OpenSourceTab({
 
           {/* Active Status / Flag */}
           <div className="space-y-1.5">
-            <label className="text-xs font-black uppercase tracking-wider text-foreground block">
+            <label htmlFor="opensourcetab-active-status-flag" className="text-xs font-black uppercase tracking-wider text-foreground block">
               Active Status & Flag
             </label>
             <select
+ id="opensourcetab-active-status-flag"
               value={selectedFlag}
               onChange={(e) => setSelectedFlag(e.target.value)}
               className="w-full px-3 py-2.5 rounded-xl bg-surface-2 hover:bg-surface border-2 border-border/90 hover:border-success-text/50 focus:border-success-text text-sm font-bold text-foreground focus:outline-none transition-all cursor-pointer shadow-2xs"
@@ -318,10 +321,11 @@ export function OpenSourceTab({
 
           {/* College Branch */}
           <div className="space-y-1.5">
-            <label className="text-xs font-black uppercase tracking-wider text-foreground block">
+            <label htmlFor="opensourcetab-college-branch" className="text-xs font-black uppercase tracking-wider text-foreground block">
               College Branch
             </label>
             <select
+ id="opensourcetab-college-branch"
               value={selectedBranch}
               onChange={(e) => setSelectedBranch(e.target.value)}
               className="w-full px-3 py-2.5 rounded-xl bg-surface-2 hover:bg-surface border-2 border-border/90 hover:border-success-text/50 focus:border-success-text text-sm font-bold text-foreground focus:outline-none transition-all cursor-pointer shadow-2xs"
@@ -335,10 +339,11 @@ export function OpenSourceTab({
 
           {/* Trust Level */}
           <div className="space-y-1.5">
-            <label className="text-xs font-black uppercase tracking-wider text-foreground block">
-              Verification Trust
+            <label htmlFor="opensourcetab-verification-trust" className="text-xs font-black uppercase tracking-wider text-foreground block">
+              How sure we are
             </label>
             <select
+ id="opensourcetab-verification-trust"
               value={selectedTrust}
               onChange={(e) => setSelectedTrust(e.target.value)}
               className="w-full px-3 py-2.5 rounded-xl bg-surface-2 hover:bg-surface border-2 border-border/90 hover:border-success-text/50 focus:border-success-text text-sm font-bold text-foreground focus:outline-none transition-all cursor-pointer shadow-2xs"
@@ -366,6 +371,7 @@ export function OpenSourceTab({
           <div className="flex items-center gap-2">
             <span className="text-xs font-bold text-text-secondary">Sort by:</span>
             <select
+ aria-label="Sort by"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as any)}
               className="px-3 py-1.5 rounded-xl bg-surface-2 hover:bg-surface border border-border text-xs font-bold text-foreground focus:outline-none transition-all cursor-pointer"
@@ -499,9 +505,6 @@ export function OpenSourceTab({
               key={opp.id}
               onClick={() => onSelectOpportunity(opp)}
               className="shiny-edge-card group relative bg-black border border-charcoal rounded-lg p-5 flex flex-col justify-between hover:border-volt transition-colors cursor-pointer space-y-4"
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') onSelectOpportunity(opp); }}
             >
               {/* Top Section */}
               <div>

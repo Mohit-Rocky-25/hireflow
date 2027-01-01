@@ -27,7 +27,7 @@ import { OpenSourceTab } from './components/OpenSourceTab';
 import { OpportunityPlanTab } from './components/OpportunityPlanTab';
 import { OpportunityDetailModal, ModalTab } from './components/OpportunityDetailModal';
 import { Top30DirectoryModal } from './components/Top30DirectoryModal';
-import { OpportunityRecord, USD_TO_INR_EXCHANGE_RATE, OPPORTUNITY_DOMAINS } from './types';
+import { OpportunityRecord, USD_TO_INR_DATE, USD_TO_INR_EXCHANGE_RATE, OPPORTUNITY_DOMAINS } from './types';
 import { CredentialsStorage, isDevicePersistenceAvailable } from './storage';
 import { ALL_OPPORTUNITIES } from './data/opportunitiesData';
 import { useRevealOnChange } from '../../../lib/useRevealOnChange';
@@ -105,12 +105,12 @@ export function CredentialOpportunityEnginePage() {
             <div className="space-y-3 max-w-3xl">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-volt/10 border border-volt/30 text-volt text-xs font-mono font-bold tracking-wider uppercase">
-                  <span>Credential & Opportunity Engine</span>
+                  <span>Opportunities</span>
                 </span>
 
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-elevated border border-charcoal text-foreground text-xs font-mono font-bold">
                   <span className="w-1.5 h-1.5 rounded-full bg-volt" />
-                  <span>1 USD ≈ ₹{USD_TO_INR_EXCHANGE_RATE} INR (Oct 2026 Reference)</span>
+                  <span>1 USD ≈ ₹{USD_TO_INR_EXCHANGE_RATE} on {USD_TO_INR_DATE}</span>
                 </span>
 
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-elevated border border-charcoal text-silver text-xs font-mono font-medium">
@@ -120,7 +120,7 @@ export function CredentialOpportunityEnginePage() {
               </div>
 
               <h1 className="text-2xl sm:text-4xl lg:text-5xl font-mono font-black text-white tracking-tight leading-tight uppercase">
-                Verifiable Career Evidence & Opportunity Engine
+                Certificates, contests and programs
               </h1>
 
               <p className="text-sm sm:text-base text-silver font-medium leading-relaxed max-w-2xl">
@@ -135,7 +135,7 @@ export function CredentialOpportunityEnginePage() {
                 className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-black !text-white border border-white/25 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.95)] hover:border-white/50 hover:bg-hover-gray active:shadow-[inset_0_2px_4px_rgba(0,0,0,0.6)] text-xs sm:text-sm font-mono font-bold uppercase tracking-wider transition-all cursor-pointer group shadow-xs"
               >
                 <Award className="w-4 h-4 !text-white" />
-                <span>Browse Directory ({totalCount} Opportunities)</span>
+                <span>Browse all {totalCount}</span>
               </button>
 
               <button
@@ -143,7 +143,7 @@ export function CredentialOpportunityEnginePage() {
                 className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-surface hover:bg-surface-elevated border border-charcoal text-white text-xs sm:text-sm font-mono font-bold uppercase tracking-wider transition-all cursor-pointer"
               >
                 <Target className="w-4 h-4 text-volt" />
-                <span>Personalized Career Roadmap</span>
+                <span>My roadmap</span>
                 {savedCount > 0 && (
                   <span className="px-2 py-0.5 text-[11px] font-mono font-black rounded bg-volt/20 text-volt">
                     {savedCount}

@@ -1295,10 +1295,11 @@ export function OpportunityDetailModal({
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       <div>
-                        <label className="block text-[11px] font-bold text-text-secondary mb-1">
+                        <label htmlFor="opportunitydetailmodal-credential-id-badge-url" className="block text-[11px] font-bold text-text-secondary mb-1">
                           Credential ID / Badge URL *
                         </label>
                         <input
+ id="opportunitydetailmodal-credential-id-badge-url"
                           type="text"
                           value={truthDetails.credentialId || ''}
                           onChange={(e) => handleUpdateTruthField('credentialId', e.target.value)}
@@ -1307,10 +1308,11 @@ export function OpportunityDetailModal({
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-bold text-text-secondary mb-1">
+                        <label htmlFor="opportunitydetailmodal-date-earned" className="block text-[11px] font-bold text-text-secondary mb-1">
                           Date Earned *
                         </label>
                         <input
+ id="opportunitydetailmodal-date-earned"
                           type="text"
                           value={truthDetails.dateEarned || ''}
                           onChange={(e) => handleUpdateTruthField('dateEarned', e.target.value)}
@@ -1319,10 +1321,11 @@ export function OpportunityDetailModal({
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-bold text-text-secondary mb-1">
+                        <label htmlFor="opportunitydetailmodal-score-percentile-optional" className="block text-[11px] font-bold text-text-secondary mb-1">
                           Score / Percentile (Optional)
                         </label>
                         <input
+ id="opportunitydetailmodal-score-percentile-optional"
                           type="text"
                           value={truthDetails.score || ''}
                           onChange={(e) => handleUpdateTruthField('score', e.target.value)}
@@ -1345,10 +1348,11 @@ export function OpportunityDetailModal({
                         </p>
                       </div>
                       <div className="w-full sm:w-64">
-                        <label className="block text-[10px] font-bold text-text-secondary mb-1">
+                        <label htmlFor="opportunitydetailmodal-expected-completion-date" className="block text-[10px] font-bold text-text-secondary mb-1">
                           Expected Completion Date *
                         </label>
                         <input
+ id="opportunitydetailmodal-expected-completion-date"
                           type="text"
                           value={truthDetails.expectedDate || ''}
                           onChange={(e) => handleUpdateTruthField('expectedDate', e.target.value)}

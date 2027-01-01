@@ -201,10 +201,10 @@ export function OpportunityPlanTab({
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 border border-primary/25 text-primary text-xs font-black uppercase">
-              <span>Personalized Career Engine</span>
+              <span>Your roadmap</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-black text-foreground tracking-tight">
-              Actionable 30-, 60-, and 90-Day Evidence Roadmap
+              Your next 30, 60 and 90 days
             </h2>
             <p className="text-xs sm:text-sm text-text-secondary">
               Personalized based on your target role, college stream, weekly hours, and budget.
@@ -213,7 +213,7 @@ export function OpportunityPlanTab({
 
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs font-bold text-text-secondary">Target Role:</span>
-            <select
+            <select aria-label="Target role"
               value={effectiveRole}
               onChange={(e) => setSelectedRoleOverride(e.target.value)}
               className="px-3 py-1.5 rounded-xl bg-surface-2 border border-border text-xs font-bold text-foreground focus:outline-none focus:border-primary cursor-pointer"
@@ -230,9 +230,9 @@ export function OpportunityPlanTab({
           <div className="p-3 rounded-2xl bg-surface-2 border border-border space-y-1">
             <label className="text-[11px] font-bold uppercase tracking-wider text-text-secondary flex items-center gap-1.5">
               <GraduationCap className="w-3.5 h-3.5 text-primary" />
-              <span>College Stream / Branch</span>
+              <span>College branch</span>
             </label>
-            <select
+            <select aria-label="College branch"
               value={selectedBranch}
               onChange={(e) => setSelectedBranch(e.target.value)}
               className="w-full px-2.5 py-1.5 rounded-lg bg-surface border border-border text-xs font-bold text-foreground focus:outline-none focus:border-primary"
@@ -250,7 +250,7 @@ export function OpportunityPlanTab({
               <Clock className="w-3.5 h-3.5 text-primary" />
               <span>Weekly Availability</span>
             </label>
-            <select
+            <select aria-label="Time you have each week"
               value={weeklyAvailability}
               onChange={(e) => setWeeklyAvailability(e.target.value)}
               className="w-full px-2.5 py-1.5 rounded-lg bg-surface border border-border text-xs font-bold text-foreground focus:outline-none focus:border-primary"
@@ -264,9 +264,9 @@ export function OpportunityPlanTab({
           <div className="p-3 rounded-2xl bg-surface-2 border border-border space-y-1">
             <label className="text-[11px] font-bold uppercase tracking-wider text-text-secondary flex items-center gap-1.5">
               <IndianRupee className="w-3.5 h-3.5 text-success-text" />
-              <span>Student Budget Threshold</span>
+              <span>Your budget</span>
             </label>
-            <select
+            <select aria-label="Your budget"
               value={budgetLimit}
               onChange={(e) => setBudgetLimit(e.target.value)}
               className="w-full px-2.5 py-1.5 rounded-lg bg-surface border border-border text-xs font-bold text-foreground focus:outline-none focus:border-primary"
@@ -873,7 +873,7 @@ export function OpportunityPlanTab({
 
                       <div className="flex items-center gap-3 text-xs pt-1 flex-wrap">
                         <span className="text-text-muted">Target Timeline:</span>
-                        <select
+                        <select aria-label="Target timeline"
                           value={item.targetTimeline}
                           onChange={(e) => handleTimelineChange(item.opportunityId, e.target.value as OpportunityPlanTimeline)}
                           className="px-2 py-0.5 rounded bg-surface border border-border text-[11px] font-bold text-foreground focus:outline-none focus:border-primary cursor-pointer"
@@ -915,7 +915,7 @@ export function OpportunityPlanTab({
                     </div>
 
                     <div className="flex items-center gap-3 shrink-0">
-                      <select
+                      <select aria-label="Status"
                         value={item.status}
                         onChange={(e) => handleStatusChange(item.opportunityId, e.target.value as OpportunityPlanStatus)}
                         className={`px-3 py-1.5 rounded-xl text-xs font-bold border focus:outline-none cursor-pointer ${

@@ -445,6 +445,7 @@ export function CertificationsTab({
         <div className="relative">
           <Search className="w-5 h-5 text-primary absolute left-4 top-1/2 -translate-y-1/2" />
           <input
+ aria-label="Search credentials by name, skill, issuer"
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -465,10 +466,11 @@ export function CertificationsTab({
         <div className={`${filtersOpen ? 'grid' : 'hidden'} md:grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5`}>
           {/* Target Role */}
           <div className="space-y-1.5">
-            <label className="text-xs font-black uppercase tracking-wider text-foreground block">
+            <label htmlFor="certificationstab-target-role" className="text-xs font-black uppercase tracking-wider text-foreground block">
               Target Role
             </label>
             <select
+ id="certificationstab-target-role"
               value={selectedRole}
               onChange={(e) => setSelectedRole(e.target.value)}
               className="w-full px-3 py-2.5 rounded-xl bg-surface-2 hover:bg-surface border-2 border-border/90 hover:border-primary/50 focus:border-primary text-sm font-bold text-foreground focus:outline-none transition-all cursor-pointer shadow-2xs"
@@ -484,10 +486,11 @@ export function CertificationsTab({
 
           {/* Branch Edge Filter */}
           <div className="space-y-1.5">
-            <label className="text-xs font-black uppercase tracking-wider text-foreground block">
+            <label htmlFor="certificationstab-college-branch" className="text-xs font-black uppercase tracking-wider text-foreground block">
               College Branch
             </label>
             <select
+ id="certificationstab-college-branch"
               value={selectedBranch}
               onChange={(e) => setSelectedBranch(e.target.value)}
               className="w-full px-3 py-2.5 rounded-xl bg-surface-2 hover:bg-surface border-2 border-border/90 hover:border-primary/50 focus:border-primary text-sm font-bold text-foreground focus:outline-none transition-all cursor-pointer shadow-2xs"
@@ -501,10 +504,11 @@ export function CertificationsTab({
 
           {/* Level */}
           <div className="space-y-1.5">
-            <label className="text-xs font-black uppercase tracking-wider text-foreground block">
+            <label htmlFor="certificationstab-exam-level" className="text-xs font-black uppercase tracking-wider text-foreground block">
               Exam Level
             </label>
             <select
+ id="certificationstab-exam-level"
               value={selectedLevel}
               onChange={(e) => setSelectedLevel(e.target.value)}
               className="w-full px-3 py-2.5 rounded-xl bg-surface-2 hover:bg-surface border-2 border-border/90 hover:border-primary/50 focus:border-primary text-sm font-bold text-foreground focus:outline-none transition-all cursor-pointer shadow-2xs"
@@ -518,10 +522,11 @@ export function CertificationsTab({
 
           {/* Trust Level */}
           <div className="space-y-1.5">
-            <label className="text-xs font-black uppercase tracking-wider text-foreground block">
-              Verification Trust
+            <label htmlFor="certificationstab-verification-trust" className="text-xs font-black uppercase tracking-wider text-foreground block">
+              How sure we are
             </label>
             <select
+ id="certificationstab-verification-trust"
               value={selectedTrust}
               onChange={(e) => setSelectedTrust(e.target.value)}
               className="w-full px-3 py-2.5 rounded-xl bg-surface-2 hover:bg-surface border-2 border-border/90 hover:border-primary/50 focus:border-primary text-sm font-bold text-foreground focus:outline-none transition-all cursor-pointer shadow-2xs"
@@ -535,10 +540,11 @@ export function CertificationsTab({
 
           {/* Budget */}
           <div className="space-y-1.5">
-            <label className="text-xs font-black uppercase tracking-wider text-foreground block">
-              Indian Market Fee
+            <label htmlFor="certificationstab-indian-market-fee" className="text-xs font-black uppercase tracking-wider text-foreground block">
+              Fee in India
             </label>
             <select
+ id="certificationstab-indian-market-fee"
               value={selectedBudget}
               onChange={(e) => setSelectedBudget(e.target.value)}
               className="w-full px-3 py-2.5 rounded-xl bg-surface-2 hover:bg-surface border-2 border-border/90 hover:border-primary/50 focus:border-primary text-sm font-bold text-foreground focus:outline-none transition-all cursor-pointer shadow-2xs"
@@ -553,10 +559,11 @@ export function CertificationsTab({
 
           {/* Flag filter */}
           <div className="space-y-1.5">
-            <label className="text-xs font-black uppercase tracking-wider text-foreground block">
-              Special Attribute
+            <label htmlFor="certificationstab-special-attribute" className="text-xs font-black uppercase tracking-wider text-foreground block">
+              Good for
             </label>
             <select
+ id="certificationstab-special-attribute"
               value={selectedFlag}
               onChange={(e) => setSelectedFlag(e.target.value)}
               className="w-full px-3 py-2.5 rounded-xl bg-surface-2 hover:bg-surface border-2 border-border/90 hover:border-primary/50 focus:border-primary text-sm font-bold text-foreground focus:outline-none transition-all cursor-pointer shadow-2xs"
@@ -586,6 +593,7 @@ export function CertificationsTab({
           <div className="flex items-center gap-2">
             <span className="text-xs font-bold text-text-secondary">Sort by:</span>
             <select
+ aria-label="Sort by"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as any)}
               className="px-3 py-1.5 rounded-xl bg-surface-2 hover:bg-surface border border-border text-xs font-bold text-foreground focus:outline-none transition-all cursor-pointer"
@@ -729,9 +737,6 @@ export function CertificationsTab({
               key={cert.id}
               onClick={() => onSelectOpportunity(cert)}
               className="shiny-edge-card group relative bg-black border border-charcoal rounded-lg p-5 flex flex-col justify-between hover:border-volt transition-colors cursor-pointer space-y-4"
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') onSelectOpportunity(cert); }}
             >
               {/* Top Section */}
               <div>

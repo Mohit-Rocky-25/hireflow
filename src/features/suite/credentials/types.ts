@@ -457,8 +457,9 @@ export interface OpportunityRichDetails {
   sources?: OfficialSourceCitation[];
 }
 
-// Live exchange rate reference (October 2026 baseline: 1 USD = 86.8 INR)
-export const USD_TO_INR_EXCHANGE_RATE = 86.8;
+/** Market close on USD_TO_INR_DATE. Every rupee amount worked out from a dollar fee uses this one number. */
+export const USD_TO_INR_EXCHANGE_RATE = 93.5;
+export const USD_TO_INR_DATE = '31 Dec 2026';
 
 export function formatComputedInr(usd: number | null, inrOfficial?: number | null): string {
   if (inrOfficial != null && inrOfficial > 0) {

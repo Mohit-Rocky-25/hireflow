@@ -8,6 +8,7 @@
 // Fees and dates come only from the catalogue; unknown fees stay unknown.
 // ============================================================
 
+import { USD_TO_INR_EXCHANGE_RATE } from '../types';
 import type { OpportunityCategory, OpportunityRecord, OpportunityWindow } from '../types';
 
 export type RoadmapPhase = '30_day' | '60_day' | '90_day';
@@ -121,7 +122,7 @@ export function feeInr(o: OpportunityRecord): number | null {
   const f = o.feeDisplay;
   const inr = f?.inr_official ?? f?.inrOfficial;
   if (typeof inr === 'number') return inr;
-  if (typeof f?.usd === 'number') return f.usd === 0 ? 0 : Math.round(f.usd * 86.8);
+  if (typeof f?.usd === 'number') return f.usd === 0 ? 0 : Math.round(f.usd * USD_TO_INR_EXCHANGE_RATE);
   if (/fee not published/i.test(o.costInr ?? '')) return null;
   if (/free/i.test(o.costInr ?? '') && !/\$|₹\s?[1-9]/.test(o.costInr ?? '')) return 0;
   const m = (o.costInr ?? o.cost ?? '').match(/₹\s?([\d,]+)/);
