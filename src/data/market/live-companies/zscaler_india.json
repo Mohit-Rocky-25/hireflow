@@ -7,7 +7,7 @@
   "sector": "Cybersecurity & Cloud Security",
   "headquarters": "Bengaluru / Chandigarh",
   "website": "https://www.zscaler.com",
-  "lastSyncedAt": "2027-01-01T20:32:05.679Z",
+  "lastSyncedAt": "2027-01-02T06:26:35.571Z",
   "liveRoleCount": 43,
   "status": "verified",
   "confidence": "high",
@@ -1142,6 +1142,88 @@
       }
     },
     {
+      "id": "gh-5253925007",
+      "title": "Sr. Staff Software Development Engineer",
+      "level": "Staff",
+      "location": "Bangalore, IND",
+      "workplaceType": "unspecified",
+      "department": "Zero Trust Exchange",
+      "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5253925007",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-11-24",
+      "contentHash": "017d32bc3906ce254e3e9d849ac05d3dfebe80e09ddf68d874bc984c696ab0d6",
+      "competencies": [
+        "java",
+        "kubernetes",
+        "ml",
+        "security",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "OAuth2 & JWT",
+        "Machine Learning",
+        "Java",
+        "Object-Oriented Programming",
+        "Spring Boot",
+        "Docker",
+        "Kubernetes"
+      ],
+      "named": [
+        "Java",
+        "Spring Boot",
+        "Machine learning",
+        "Kubernetes",
+        "Docker",
+        "REST APIs",
+        "Object-oriented programming",
+        "IAM",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 8
+      }
+    },
+    {
+      "id": "gh-5271588007",
+      "title": "Sr. Staff Software Development Engineer",
+      "level": "Staff",
+      "location": "Bangalore, IND",
+      "workplaceType": "unspecified",
+      "department": "Zero Trust Exchange",
+      "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5271588007",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
+      "posted": "2026-11-10",
+      "contentHash": "9543e3a32a1a641ae782bd8e646fd4727ed7f3241759bdfdf1b00e5f81a2faed",
+      "competencies": [
+        "python",
+        "golang",
+        "ml",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Distributed Systems",
+        "Machine Learning",
+        "Python",
+        "Go",
+        "Linux",
+        "Networking Protocols",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "Python",
+        "Go",
+        "Machine learning",
+        "Generative AI / LLMs",
+        "Linux",
+        "Distributed systems",
+        "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 5
+      }
+    },
+    {
       "id": "gh-5287169007",
       "title": "Sr. Staff Software Development Engineer",
       "level": "Staff",
@@ -1200,88 +1282,6 @@
         "Prometheus",
         "Grafana",
         "Microservices",
-        "Agile / Scrum"
-      ],
-      "facts": {
-        "yearsMin": 8
-      }
-    },
-    {
-      "id": "gh-5271588007",
-      "title": "Sr. Staff Software Development Engineer",
-      "level": "Staff",
-      "location": "Bangalore, IND",
-      "workplaceType": "unspecified",
-      "department": "Zero Trust Exchange",
-      "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5271588007",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "posted": "2026-11-10",
-      "contentHash": "9543e3a32a1a641ae782bd8e646fd4727ed7f3241759bdfdf1b00e5f81a2faed",
-      "competencies": [
-        "python",
-        "golang",
-        "ml",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Distributed Systems",
-        "Machine Learning",
-        "Python",
-        "Go",
-        "Linux",
-        "Networking Protocols",
-        "Root Cause Analysis & Debugging"
-      ],
-      "named": [
-        "Python",
-        "Go",
-        "Machine learning",
-        "Generative AI / LLMs",
-        "Linux",
-        "Distributed systems",
-        "Agile / Scrum"
-      ],
-      "facts": {
-        "yearsMin": 5
-      }
-    },
-    {
-      "id": "gh-5253925007",
-      "title": "Sr. Staff Software Development Engineer",
-      "level": "Staff",
-      "location": "Bangalore, IND",
-      "workplaceType": "unspecified",
-      "department": "Zero Trust Exchange",
-      "sourceUrl": "https://job-boards.greenhouse.io/zscaler/jobs/5253925007",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "posted": "2026-11-24",
-      "contentHash": "017d32bc3906ce254e3e9d849ac05d3dfebe80e09ddf68d874bc984c696ab0d6",
-      "competencies": [
-        "java",
-        "kubernetes",
-        "ml",
-        "security",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "OAuth2 & JWT",
-        "Machine Learning",
-        "Java",
-        "Object-Oriented Programming",
-        "Spring Boot",
-        "Docker",
-        "Kubernetes"
-      ],
-      "named": [
-        "Java",
-        "Spring Boot",
-        "Machine learning",
-        "Kubernetes",
-        "Docker",
-        "REST APIs",
-        "Object-oriented programming",
-        "IAM",
         "Agile / Scrum"
       ],
       "facts": {

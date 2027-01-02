@@ -7,9 +7,9 @@
   "sector": "E-commerce / Cloud",
   "headquarters": "Seattle, WA",
   "website": "https://amazon.jobs/en/job_categories/software-development",
-  "lastSyncedAt": "2027-01-01T20:32:05.679Z",
+  "lastSyncedAt": "2027-01-02T06:26:35.571Z",
   "liveRoleCount": 80,
-  "boardRoleCount": 627,
+  "boardRoleCount": 625,
   "noSkillIds": [
     "amzn-10637640",
     "amzn-10636423",
@@ -39,6 +39,7 @@
     "amzn-10479660",
     "amzn-10436667",
     "amzn-3178607",
+    "amzn-3151212",
     "amzn-3146219",
     "amzn-3122817"
   ],
@@ -2271,48 +2272,6 @@
       }
     },
     {
-      "id": "amzn-10432009",
-      "title": "Applied Scientist, Alexa Edge AI",
-      "level": "Mid-Level",
-      "location": "Bengaluru, India",
-      "workplaceType": "unspecified",
-      "department": "Applied Science",
-      "sourceUrl": "https://www.amazon.jobs/en/jobs/10432009/applied-scientist-alexa-edge-ai",
-      "firstSeen": "2026-12-30T18:15:12.298Z",
-      "posted": "2026-05-27",
-      "contentHash": "dbd8854d851b4a245dde1db612c40586cf6e783f4ab593c19e6efe9186f3dc46",
-      "competencies": [
-        "java",
-        "python",
-        "ml",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Machine Learning",
-        "Computer Vision",
-        "Deep Learning",
-        "Statistical Analysis & A/B Testing",
-        "Algorithms",
-        "Java",
-        "C++",
-        "Python"
-      ],
-      "named": [
-        "Python",
-        "Java",
-        "C++",
-        "Machine learning",
-        "Deep learning",
-        "Computer vision",
-        "Data structures and algorithms"
-      ],
-      "facts": {
-        "yearsMin": 3,
-        "degree": "Master’s degree",
-        "employment": "full-time"
-      }
-    },
-    {
       "id": "amzn-10435882",
       "title": "Software Development Engineer, FTV Frameworks and Performance",
       "level": "Mid-Level",
@@ -3287,6 +3246,35 @@
       "named": [
         "Distributed systems",
         "Agile / Scrum"
+      ],
+      "facts": {
+        "yearsMin": 3,
+        "degree": "Bachelor’s degree",
+        "employment": "full-time"
+      }
+    },
+    {
+      "id": "amzn-10538206",
+      "title": "Software Development Engineer II, Amazon Now",
+      "level": "Mid-Level",
+      "location": "Bengaluru, India",
+      "workplaceType": "unspecified",
+      "department": "Software Development",
+      "sourceUrl": "https://www.amazon.jobs/en/jobs/10538206/software-development-engineer-ii-amazon-now",
+      "firstSeen": "2027-01-02T06:26:35.571Z",
+      "posted": "2026-09-12",
+      "contentHash": "495e79caa645ff244bbaccaf9ccf86a148747363fa1f8c02daa8a826aa3ded51",
+      "competencies": [
+        "react",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "React",
+        "Object-Oriented Design",
+        "Technical Leadership & Mentorship"
+      ],
+      "named": [
+        "React"
       ],
       "facts": {
         "yearsMin": 3,

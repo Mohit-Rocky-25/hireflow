@@ -7,8 +7,8 @@
   "sector": "IT Services",
   "headquarters": "Munich, Germany",
   "website": "https://www.nagarro.com",
-  "lastSyncedAt": "2027-01-01T20:32:05.679Z",
-  "liveRoleCount": 15,
+  "lastSyncedAt": "2027-01-02T06:26:35.571Z",
+  "liveRoleCount": 13,
   "standalone": true,
   "status": "verified",
   "confidence": "high",
@@ -335,65 +335,6 @@
       ],
       "facts": {
         "yearsMin": 7,
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000148457229",
-      "title": "Associate Principal Engineer, ServiceNow(CMDB,ITOM,ITSM)",
-      "level": "Principal",
-      "location": "Remote, India",
-      "workplaceType": "remote",
-      "department": "Engineering",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Nagarro1/744000148457229",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "posted": "2026-09-09",
-      "contentHash": "7f147d47fbe01f699b325111c67c6411d0929d1e13d6f6e0da2b4337fc088470",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "Integration Testing",
-        "Cross-Functional Collaboration",
-        "Technical Leadership & Mentorship"
-      ],
-      "named": [
-        "ServiceNow"
-      ],
-      "facts": {
-        "yearsMin": 9,
-        "employment": "Full-time"
-      }
-    },
-    {
-      "id": "sr-744000146888359",
-      "title": "Staff Engineer, ServiceNow (CMDB & ATF)",
-      "level": "Staff",
-      "location": "Remote, India",
-      "workplaceType": "remote",
-      "department": "Engineering",
-      "sourceUrl": "https://jobs.smartrecruiters.com/Nagarro1/744000146888359",
-      "firstSeen": "2026-12-22T11:32:29.820Z",
-      "posted": "2026-09-02",
-      "contentHash": "01fd4123fce26376d915de091874da7a896c053f947477a07e2af8abc0d66a32",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "REST APIs",
-        "End-to-End Testing",
-        "Root Cause Analysis & Debugging",
-        "Cross-Functional Collaboration"
-      ],
-      "named": [
-        "REST APIs",
-        "Test automation",
-        "ServiceNow"
-      ],
-      "facts": {
-        "yearsMin": 5,
         "employment": "Full-time"
       }
     },

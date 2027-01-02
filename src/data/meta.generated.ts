@@ -8,8 +8,8 @@ export const GENERATED_COMPANY_COUNTS = {
   "sourcedProfiles": 226,
   "legacyProfiles": 110,
   "employersWithRoles": 324,
-  "totalRoles": 3406,
-  "liveOpenings": 1755,
+  "totalRoles": 3404,
+  "liveOpenings": 1753,
   "campusProgramRoles": 57
 } as const;
 

@@ -7,7 +7,7 @@
   "sector": "Data, Analytics & AI Platform",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://www.databricks.com",
-  "lastSyncedAt": "2027-01-01T20:32:05.679Z",
+  "lastSyncedAt": "2027-01-02T06:26:35.571Z",
   "liveRoleCount": 29,
   "status": "verified",
   "confidence": "high",
@@ -295,56 +295,6 @@
       }
     },
     {
-      "id": "gh-8972004002",
-      "title": "Senior Solutions Engineer",
-      "level": "Senior",
-      "location": "Delhi, India",
-      "workplaceType": "unspecified",
-      "department": "Field Engineering - Other",
-      "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8972004002",
-      "firstSeen": "2026-12-11T02:27:35.612Z",
-      "posted": "2026-12-04",
-      "contentHash": "e9f9c4f496f5a9d3dbba6aa317ca02dfad1eabf1be1c30462e0dc259d7986e70",
-      "competencies": [
-        "python",
-        "aws",
-        "ml",
-        "databases",
-        "concurrency",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Machine Learning",
-        "Python",
-        "SQL",
-        "AWS",
-        "Azure",
-        "GCP",
-        "Apache Spark",
-        "Data Lake Architecture",
-        "Big Data Technologies",
-        "Kafka",
-        "MLOps"
-      ],
-      "named": [
-        "Python",
-        "SQL",
-        "Kafka",
-        "Spark",
-        "Hadoop",
-        "Databricks",
-        "ETL / data pipelines",
-        "Machine learning",
-        "AWS",
-        "Azure",
-        "Google Cloud"
-      ],
-      "facts": {
-        "yearsMin": 5,
-        "degree": "Bachelor’s or Master’s degree"
-      }
-    },
-    {
       "id": "gh-8972003002",
       "title": "Senior Solutions Engineer",
       "level": "Senior",
@@ -403,6 +353,56 @@
       "department": "Field Engineering - Other",
       "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8918882002",
       "firstSeen": "2026-12-10T16:36:54.549Z",
+      "posted": "2026-12-04",
+      "contentHash": "e9f9c4f496f5a9d3dbba6aa317ca02dfad1eabf1be1c30462e0dc259d7986e70",
+      "competencies": [
+        "python",
+        "aws",
+        "ml",
+        "databases",
+        "concurrency",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "Python",
+        "SQL",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Apache Spark",
+        "Data Lake Architecture",
+        "Big Data Technologies",
+        "Kafka",
+        "MLOps"
+      ],
+      "named": [
+        "Python",
+        "SQL",
+        "Kafka",
+        "Spark",
+        "Hadoop",
+        "Databricks",
+        "ETL / data pipelines",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Google Cloud"
+      ],
+      "facts": {
+        "yearsMin": 5,
+        "degree": "Bachelor’s or Master’s degree"
+      }
+    },
+    {
+      "id": "gh-8972004002",
+      "title": "Senior Solutions Engineer",
+      "level": "Senior",
+      "location": "Delhi, India",
+      "workplaceType": "unspecified",
+      "department": "Field Engineering - Other",
+      "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8972004002",
+      "firstSeen": "2026-12-11T02:27:35.612Z",
       "posted": "2026-12-04",
       "contentHash": "e9f9c4f496f5a9d3dbba6aa317ca02dfad1eabf1be1c30462e0dc259d7986e70",
       "competencies": [
@@ -946,58 +946,6 @@
       }
     },
     {
-      "id": "gh-8874902002",
-      "title": "Sr. Solutions Architect",
-      "level": "Staff",
-      "location": "Mumbai, India",
-      "workplaceType": "unspecified",
-      "department": "Field Engineering - Other",
-      "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8874902002",
-      "firstSeen": "2026-12-10T16:36:54.549Z",
-      "posted": "2026-12-01",
-      "contentHash": "5b972a70ed3d14834c8b9c4e4a91f9f3ba55a783f0ce2fea528636a238a4eae5",
-      "competencies": [
-        "java",
-        "python",
-        "aws",
-        "ml",
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "Machine Learning",
-        "SQL",
-        "Data Lake Architecture",
-        "MLOps",
-        "Big Data Technologies",
-        "Apache Spark",
-        "Cassandra",
-        "Python",
-        "Java",
-        "AWS",
-        "Azure",
-        "GCP"
-      ],
-      "named": [
-        "Python",
-        "Java",
-        "Scala",
-        "R",
-        "SQL",
-        "Cassandra",
-        "Spark",
-        "Hadoop",
-        "Databricks",
-        "Machine learning",
-        "AWS",
-        "Azure",
-        "Google Cloud"
-      ],
-      "facts": {
-        "yearsMin": 10
-      }
-    },
-    {
       "id": "gh-8476064002",
       "title": "Sr. Solutions Architect",
       "level": "Staff",
@@ -1047,6 +995,58 @@
       ],
       "facts": {
         "yearsMin": 8
+      }
+    },
+    {
+      "id": "gh-8874902002",
+      "title": "Sr. Solutions Architect",
+      "level": "Staff",
+      "location": "Mumbai, India",
+      "workplaceType": "unspecified",
+      "department": "Field Engineering - Other",
+      "sourceUrl": "https://databricks.com/company/careers/open-positions/job?gh_jid=8874902002",
+      "firstSeen": "2026-12-10T16:36:54.549Z",
+      "posted": "2026-12-01",
+      "contentHash": "5b972a70ed3d14834c8b9c4e4a91f9f3ba55a783f0ce2fea528636a238a4eae5",
+      "competencies": [
+        "java",
+        "python",
+        "aws",
+        "ml",
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "Machine Learning",
+        "SQL",
+        "Data Lake Architecture",
+        "MLOps",
+        "Big Data Technologies",
+        "Apache Spark",
+        "Cassandra",
+        "Python",
+        "Java",
+        "AWS",
+        "Azure",
+        "GCP"
+      ],
+      "named": [
+        "Python",
+        "Java",
+        "Scala",
+        "R",
+        "SQL",
+        "Cassandra",
+        "Spark",
+        "Hadoop",
+        "Databricks",
+        "Machine learning",
+        "AWS",
+        "Azure",
+        "Google Cloud"
+      ],
+      "facts": {
+        "yearsMin": 10
       }
     },
     {

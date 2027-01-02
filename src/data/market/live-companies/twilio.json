@@ -7,7 +7,7 @@
   "sector": "Cloud Communications & Customer Engagement",
   "headquarters": "Bengaluru, Karnataka",
   "website": "https://www.twilio.com",
-  "lastSyncedAt": "2027-01-01T20:32:05.679Z",
+  "lastSyncedAt": "2027-01-02T06:26:35.571Z",
   "liveRoleCount": 9,
   "status": "verified",
   "confidence": "high",
@@ -241,60 +241,6 @@
       }
     },
     {
-      "id": "gh-8486142",
-      "title": "Technical Support Engineer 2",
-      "level": "Mid-Level",
-      "location": "Remote - India",
-      "workplaceType": "remote",
-      "department": "Customer Support",
-      "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8486142",
-      "firstSeen": "2026-12-16T13:18:40.893Z",
-      "posted": "2026-12-16",
-      "contentHash": "4c7137367b1a92d05c367d9a121c359e0d6e08492c686ee1170cf311d507d26d",
-      "competencies": [
-        "databases",
-        "systemdesign"
-      ],
-      "requiredSkills": [
-        "SQL",
-        "REST APIs",
-        "Root Cause Analysis & Debugging"
-      ],
-      "named": [
-        "SQL",
-        "Excel",
-        "REST APIs"
-      ],
-      "facts": {}
-    },
-    {
-      "id": "gh-8028473",
-      "title": "Technical Support Engineer 2",
-      "level": "Mid-Level",
-      "location": "Remote - India",
-      "workplaceType": "remote",
-      "department": "Customer Support",
-      "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8028473",
-      "firstSeen": "2026-12-13T15:45:35.834Z",
-      "posted": "2026-11-05",
-      "contentHash": "a42fded33591325ae2c240e9381231bae5a18041bf6cfd1b1f866b49afc1241f",
-      "competencies": [
-        "systemdesign",
-        "dsa"
-      ],
-      "requiredSkills": [
-        "Root Cause Analysis & Debugging",
-        "Jira"
-      ],
-      "named": [
-        "REST APIs",
-        "Jira"
-      ],
-      "facts": {
-        "yearsMin": 3
-      }
-    },
-    {
       "id": "gh-8414242",
       "title": "Technical Support Engineer 2",
       "level": "Mid-Level",
@@ -345,6 +291,33 @@
       }
     },
     {
+      "id": "gh-8486142",
+      "title": "Technical Support Engineer 2",
+      "level": "Mid-Level",
+      "location": "Remote - India",
+      "workplaceType": "remote",
+      "department": "Customer Support",
+      "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8486142",
+      "firstSeen": "2026-12-16T13:18:40.893Z",
+      "posted": "2026-12-16",
+      "contentHash": "4c7137367b1a92d05c367d9a121c359e0d6e08492c686ee1170cf311d507d26d",
+      "competencies": [
+        "databases",
+        "systemdesign"
+      ],
+      "requiredSkills": [
+        "SQL",
+        "REST APIs",
+        "Root Cause Analysis & Debugging"
+      ],
+      "named": [
+        "SQL",
+        "Excel",
+        "REST APIs"
+      ],
+      "facts": {}
+    },
+    {
       "id": "gh-8473209",
       "title": "Technical Support Engineer 2",
       "level": "Mid-Level",
@@ -392,6 +365,33 @@
       ],
       "facts": {
         "yearsMin": 2
+      }
+    },
+    {
+      "id": "gh-8028473",
+      "title": "Technical Support Engineer 2",
+      "level": "Mid-Level",
+      "location": "Remote - India",
+      "workplaceType": "remote",
+      "department": "Customer Support",
+      "sourceUrl": "https://job-boards.greenhouse.io/twilio/jobs/8028473",
+      "firstSeen": "2026-12-13T15:45:35.834Z",
+      "posted": "2026-11-05",
+      "contentHash": "a42fded33591325ae2c240e9381231bae5a18041bf6cfd1b1f866b49afc1241f",
+      "competencies": [
+        "systemdesign",
+        "dsa"
+      ],
+      "requiredSkills": [
+        "Root Cause Analysis & Debugging",
+        "Jira"
+      ],
+      "named": [
+        "REST APIs",
+        "Jira"
+      ],
+      "facts": {
+        "yearsMin": 3
       }
     }
   ]
